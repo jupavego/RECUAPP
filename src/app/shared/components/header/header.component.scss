@@ -54,13 +54,9 @@
 
   &__marca {
     flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; padding: 0 0 0 8px; text-decoration: none; color: var(--lado-texto);
-    i {
-      width: 34px; height: 34px; flex: none; display: grid; place-items: center; color: #fff;
-      border-radius: 4px 50% 50% 50%;   // forma de hoja
-      background: linear-gradient(140deg, #8CC63F, #3F8A3A 70%);
-      box-shadow: 0 4px 12px rgba(63, 138, 58, .28);
-      .ico { width: 17px; height: 17px; }
-    }
+    // la marca es la Loma serena: solo los tres anillos, sin fondo
+    i { width: 36px; height: 36px; flex: none; display: grid; place-items: center; }
+    .loma { width: 36px; height: 36px; stroke-width: 3.4; }
     span { display: flex; flex-direction: column; font: 800 1.12rem/1.05 var(--font-heading); letter-spacing: -.01em; }
     small { font: 500 .7rem/1.4 var(--font-body); color: var(--lado-tenue); letter-spacing: .03em; }
   }
@@ -306,4 +302,14 @@
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .lado__panel, .lado__velo, .lado__menu svg path { transition: none; }
+}
+
+// degradado de la marca (un solo tono verde); en el tema oscuro sube de luz para no perderse
+.marca-a { stop-color: #1F3A27; }
+.marca-b { stop-color: #2F7D45; }
+.marca-c { stop-color: #66AA33; }
+:host-context(html.tema-oscuro) {
+  .marca-a { stop-color: #3E8E52; }
+  .marca-b { stop-color: #66AA33; }
+  .marca-c { stop-color: #B9DB4A; }
 }
