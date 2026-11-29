@@ -785,6 +785,18 @@ function mulberry32(semilla: number): () => number {
   };
 }
 
+/** Municipio vecino que asoma en el borde del relieve: muestras (x, y, z) de su parte visible y su rótulo. */
+interface Vecino {
+  nombre: string;
+  geometria: Geometria;
+  xs: Float32Array; ys: Float32Array; zs: Float32Array;
+  rotulo: HTMLElement;
+  medida?: { w: number; h: number };
+}
+
+/** Separación (m) de las muestras con que se ubica el nombre de cada municipio vecino en la parte que se ve de él. */
+const PASO_MUESTRA_VECINO = 180;
+
 interface Pieza {
   zona: Zona;
   geometria: Geometria;
@@ -1372,7 +1384,17 @@ const TIPOS_ZONA: Record<string, string> = {
     .rotulos ::ng-deep .rot.agua i { background: #2c88c8; }
     .rotulos ::ng-deep .rot.fabrica { background: #fff7e0; z-index: 4; }
     /* al conducir (modo foto) solo quedan los nombres de las zonas; el código escribe display en línea, de ahí el !important */
-    .rotulos.solo-zonas ::ng-deep .rot.agua, .rotulos.solo-zonas ::ng-deep .rot.fabrica { display: none !important; }
+    .rotulos.solo-zonas ::ng-deep .rot.agua, .rotulos.solo-zonas ::ng-deep .rot.fabrica,
+    .rotulos.solo-zonas ::ng-deep .rot.limitrofe { display: none !important; }
+    /* zonas limítrofes: otro municipio, con cápsula oscura de borde discontinuo y sin colita (nombra un área, no un punto) */
+    .rotulos ::ng-deep .rot.limitrofe { flex-direction: column; align-items: center; gap: 0; padding: 3px 11px 4px;
+      background: rgba(38,50,63,.86); color: #f1f5f9; border: 1.5px dashed rgba(255,255,255,.75); z-index: 2;
+      box-shadow: 0 2px 10px rgba(10,20,30,.35); transform-origin: 50% 50%; }
+    .rotulos ::ng-deep .rot.limitrofe::after { display: none; }
+    .rotulos ::ng-deep .rot.limitrofe.activo { background: rgba(28,38,49,.95); border-style: solid; border-color: #fff;
+      box-shadow: 0 0 0 2.5px rgba(255,255,255,.45), 0 6px 16px rgba(10,20,30,.45); z-index: 5; }
+    .rotulos ::ng-deep .rot.limitrofe b { font: 800 10.5px/1.1 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .rotulos ::ng-deep .rot.limitrofe small { font: 700 8px/1.1 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: .04em; color: #b9c6d3; }
     .rotulos ::ng-deep .rot.fabrica i { background: #6b7280; }
     .creditos { position: absolute; left: 16px; bottom: 8px; margin: 0; max-width: calc(100% - 90px); pointer-events: none;
       font: 600 10px/1.3 system-ui; color: rgba(255,255,255,.92); text-shadow: 0 1px 3px rgba(0,0,0,.7); }
@@ -2235,6 +2257,14 @@ export class Mapa3dComponent implements AfterViewInit {
   private rioHover: string | null = null;
   private rioElegido: string | null = null;
   private rotuloRio: HTMLElement | null = null;
+  /** municipios colindantes que caen dentro del relieve (zonas limítrofes) */
+  private vecinos: Vecino[] = [];
+  /** municipio vecino bajo el cursor (índice en vecinos) o -1 */
+  private vecinoHover = -1;
+  /** croquis de identificadores de los vecinos (rojo = (i + 1) * 30), para saber cuál está bajo el cursor */
+  private ctxVecinos: CanvasRenderingContext2D | null = null;
+  /** cápsulas de vecinos dibujadas en pantalla, para el hover sobre el nombre */
+  private cajasVecinos: { id: number; x0: number; y0: number; x1: number; y1: number }[] = [];
   private pantallaCauces = new Float32Array(0);
   readonly rioSeleccion = signal<{ nombre: string; detalle: string } | null>(null);
   /** levantamiento actual de cada vereda para la GPU (los árboles lo leen como uniform) */
@@ -2494,9 +2524,14 @@ export class Mapa3dComponent implements AfterViewInit {
     }));
     this.alzado = this.piezas.map(() => 0);
     const contorno = decodeGeometria(muni.g);
+    this.vecinos = municipios.filter(m => muni.vec?.includes(m.id)).map(m => ({
+      nombre: m.n, geometria: decodeGeometria(m.g), xs: new Float32Array(0), ys: new Float32Array(0), zs: new Float32Array(0),
+      rotulo: document.createElement('div'),
+    }));
 
     this.iniciarRender();
     this.pintarTerreno(contorno);
+    this.muestrearVecinos(contorno);
     this.construirTerreno();
     this.construirBorde(contorno, tono);
     this.construirLuces();
@@ -2675,6 +2710,7 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     c.globalAlpha = 1;
     c.lineCap = 'butt';
+    this.pintarVecinos(c, contorno, W, H);
     this.trazar(c, contorno, W, H);
     c.lineWidth = 4;
     c.strokeStyle = 'rgba(255,255,255,.95)';
@@ -2704,6 +2740,161 @@ export class Mapa3dComponent implements AfterViewInit {
     this.texturaResalte = new THREE.CanvasTexture(this.lienzoResalte);
     // sin conversión de color: el shader del terreno la mezcla ya codificada, como lo hacía la capa transparente
     this.texturaResalte.colorSpace = THREE.NoColorSpace;
+  }
+
+  /**
+   * Zonas limítrofes: lo que ya es de otro municipio se apaga con un velo gris pizarra y un rayado diagonal, y la
+   * frontera entre dos vecinos queda en línea discontinua; así se distingue de un vistazo de las veredas propias.
+   */
+  private pintarVecinos(c: CanvasRenderingContext2D, contorno: Geometria, W: number, H: number): void {
+    if (!this.vecinos.length) return;
+    const trama = document.createElement('canvas');
+    trama.width = trama.height = 22;
+    const t = trama.getContext('2d')!;
+    t.strokeStyle = 'rgba(255,255,255,.55)';
+    t.lineWidth = 2.2;
+    t.beginPath();
+    for (const d of [-22, 0, 22]) { t.moveTo(d, 22); t.lineTo(d + 22, 0); }
+    t.stroke();
+    const rayado = c.createPattern(trama, 'repeat')!;
+    c.save();
+    // fuera de Girardota (por si un contorno vecino se monta unos metros sobre el propio)
+    c.beginPath();
+    c.rect(0, 0, W, H);
+    this.trazarAnillos(c, contorno, W, H);
+    c.clip('evenodd');
+    for (const v of this.vecinos) {
+      this.trazar(c, v.geometria, W, H);
+      // la foto pierde casi todo el color: lo de afuera se lee gris frente al verde vivo de Girardota
+      c.globalCompositeOperation = 'saturation';
+      c.globalAlpha = 0.8;
+      c.fillStyle = '#808080';
+      c.fill('evenodd');
+      c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = 0.26;
+      c.fillStyle = '#2f3d4c';
+      c.fill('evenodd');
+      c.globalAlpha = 0.3;
+      c.fillStyle = rayado;
+      c.fill('evenodd');
+    }
+    c.globalAlpha = 0.8;
+    c.lineWidth = 3.2;
+    c.lineCap = 'round';
+    c.setLineDash([12, 9]);
+    c.strokeStyle = '#e8edf2';
+    for (const v of this.vecinos) { this.trazar(c, v.geometria, W, H); c.stroke(); }
+    c.setLineDash([]);
+    c.restore();
+  }
+
+  /** Como trazar, pero sin abrir un camino nuevo: suma los anillos al camino en curso. */
+  private trazarAnillos(ctx: CanvasRenderingContext2D, g: Geometria, w: number, h: number): void {
+    const [o, s, e, n] = this.relieve.bbox;
+    for (const poligono of g) {
+      for (const anillo of poligono) {
+        anillo.forEach(([lat, lon], i) => {
+          const x = (lon - o) / (e - o) * w, y = (n - lat) / (n - s) * h;
+          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        });
+        ctx.closePath();
+      }
+    }
+  }
+
+  /**
+   * Muestras de cada municipio vecino dentro del relieve (y fuera de Girardota), en una rejilla de PASO_MUESTRA_VECINO
+   * metros: el nombre se pone en la que quede más al centro de la parte que se ve en pantalla.
+   */
+  private muestrearVecinos(contorno: Geometria): void {
+    const nx = Math.ceil(this.ancho / PASO_MUESTRA_VECINO), ny = Math.ceil(this.alto / PASO_MUESTRA_VECINO);
+    const lienzo = document.createElement('canvas');
+    lienzo.width = nx; lienzo.height = ny;
+    const ctx = lienzo.getContext('2d', { willReadFrequently: true })!;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, nx, ny);
+    this.vecinos.forEach((v, i) => { this.trazar(ctx, v.geometria, nx, ny); ctx.fillStyle = `rgb(${(i + 1) * 30},0,0)`; ctx.fill('evenodd'); });
+    this.trazar(ctx, contorno, nx, ny);
+    ctx.fillStyle = '#000';
+    ctx.fill('evenodd');
+    const px = ctx.getImageData(0, 0, nx, ny).data;
+    const [o, s, e, n] = this.relieve.bbox;
+    const listas = this.vecinos.map(() => [] as number[]);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const k = (j * nx + i) * 4, r = px[k];
+      // el borde suavizado mezcla colores: solo cuentan los píxeles con el valor exacto de un vecino
+      if (!r || r % 30 || px[k + 1] || px[k + 2]) continue;
+      const lon = o + (i + 0.5) / nx * (e - o), lat = n - (j + 0.5) / ny * (n - s);
+      listas[r / 30 - 1]?.push(this.aX(lon), this.alturaEn(lon, lat) + 50, this.aZ(lat));
+    }
+    this.vecinos.forEach((v, i) => {
+      const l = listas[i], m = l.length / 3;
+      v.xs = new Float32Array(m); v.ys = new Float32Array(m); v.zs = new Float32Array(m);
+      for (let q = 0; q < m; q++) { v.xs[q] = l[q * 3]; v.ys[q] = l[q * 3 + 1]; v.zs[q] = l[q * 3 + 2]; }
+    });
+    // solo los que de verdad asoman en el relieve
+    this.vecinos = this.vecinos.filter(v => v.xs.length >= 6);
+    // croquis de ~30 m por píxel para el hover (el de las veredas no se toca: muchas cosas leen idEn)
+    const fw = Math.round(this.ancho / 30), fh = Math.round(this.alto / 30);
+    const fino = document.createElement('canvas');
+    fino.width = fw; fino.height = fh;
+    const cf = fino.getContext('2d', { willReadFrequently: true })!;
+    cf.fillStyle = '#000';
+    cf.fillRect(0, 0, fw, fh);
+    this.vecinos.forEach((v, i) => { this.trazar(cf, v.geometria, fw, fh); cf.fillStyle = `rgb(${(i + 1) * 30},0,0)`; cf.fill('evenodd'); });
+    this.trazar(cf, contorno, fw, fh);
+    cf.fillStyle = '#000';
+    cf.fill('evenodd');
+    this.ctxVecinos = cf;
+    for (const v of this.vecinos) {
+      v.rotulo.className = 'rot limitrofe';
+      v.rotulo.style.display = 'none';
+      const nombre = document.createElement('b');
+      nombre.textContent = v.nombre;
+      const nota = document.createElement('small');
+      nota.textContent = 'Municipio vecino';
+      v.rotulo.append(nombre, nota);
+      this.contenedorRotulos.nativeElement.appendChild(v.rotulo);
+    }
+  }
+
+  /**
+   * Nombre de cada municipio vecino en el centro de la parte que se ve de él: se proyectan sus muestras y se elige la
+   * visible más cercana al promedio (así no cae fuera en una zona cóncava). Cede el lugar a los nombres de las veredas.
+   */
+  private actualizarVecinos(w: number, h: number, escala: number, ocupados: { x0: number; y0: number; x1: number; y1: number }[]): void {
+    const v = new THREE.Vector3(), margen = 36;
+    this.cajasVecinos = [];
+    for (const [id, vec] of this.vecinos.entries()) {
+      const el = vec.rotulo;
+      el.classList.toggle('activo', id === this.vecinoHover);
+      const sx: number[] = [], sy: number[] = [];
+      for (let q = 0; q < vec.xs.length; q++) {
+        v.set(vec.xs[q], vec.ys[q], vec.zs[q]).project(this.camara);
+        const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
+        if (v.z < 1 && x > margen && x < w - margen && y > margen && y < h - margen) { sx.push(x); sy.push(y); }
+      }
+      if (sx.length < 4) { el.style.display = 'none'; continue; }
+      const mx = sx.reduce((a, b) => a + b, 0) / sx.length, my = sy.reduce((a, b) => a + b, 0) / sy.length;
+      let mejor = 0, dm = Infinity;
+      for (let q = 0; q < sx.length; q++) { const d = (sx[q] - mx) ** 2 + (sy[q] - my) ** 2; if (d < dm) { dm = d; mejor = q; } }
+      el.style.display = '';
+      if (!vec.medida && el.offsetWidth) vec.medida = { w: el.offsetWidth, h: el.offsetHeight };
+      const ancho = (vec.medida?.w ?? 90) * escala, alto = (vec.medida?.h ?? 26) * escala;
+      // la cápsula entera queda en pantalla y por debajo de la barra de capas
+      const x = Math.min(Math.max(sx[mejor], ancho / 2 + 8), w - ancho / 2 - 8), y = Math.min(Math.max(sy[mejor], 110), h - alto - 8);
+      let caja = { x0: 0, y0: 0, x1: 0, y1: 0 }, libre = false, dy = 0;
+      for (const k of [0, -1, 1, -2, 2]) {
+        dy = k * (alto + 2);
+        caja = { x0: x - ancho / 2, y0: y - alto / 2 + dy, x1: x + ancho / 2, y1: y + alto / 2 + dy };
+        libre = caja.y0 >= 90 && caja.y1 <= h - 4 && !ocupados.some(o => caja.x0 < o.x1 && caja.x1 > o.x0 && caja.y0 < o.y1 && caja.y1 > o.y0);
+        if (libre) break;
+      }
+      if (!libre) { el.style.display = 'none'; continue; }
+      ocupados.push(caja);
+      this.cajasVecinos.push({ id, ...caja });
+      el.style.transform = `translate(${x - (vec.medida?.w ?? 0) / 2}px, ${y - (vec.medida?.h ?? 0) / 2 + dy}px) scale(${escala})`;
+    }
   }
 
   /** La foto satelital tal cual, solo aclarada para que el terreno se vea más luminoso. */
@@ -8718,12 +8909,50 @@ export class Mapa3dComponent implements AfterViewInit {
 
   /** Borde de la vereda elegida y de la que está bajo el cursor: el mismo muro translúcido con línea blanca que rodea el municipio. */
   private mostrarBordeHover(): void {
-    const claves = `${this.elegida}|${this.hover}|${[...this.aisladas].join(',')}|${this.modoFoto()}`;
+    const claves = `${this.elegida}|${this.hover}|${this.vecinoHover}|${[...this.aisladas].join(',')}|${this.modoFoto()}`;
     if (claves === this.bordeClaves) return;
     this.bordeClaves = claves;
     for (const g of this.bordesHover.values()) g.visible = false;
     if (this.modoFoto()) return;
     for (const id of new Set([this.elegida, this.hover, ...this.aisladas])) if (id >= 0) this.bordeDe(id).visible = true;
+    if (this.vecinoHover >= 0) this.bordeVecino(this.vecinoHover).visible = true;
+  }
+
+  /**
+   * Muro del municipio vecino bajo el cursor, como el de las veredas pero gris pizarra. El contorno vecino sigue más allá
+   * del relieve: solo se levantan los tramos que caen dentro de él.
+   */
+  private bordeVecino(i: number): THREE.Group {
+    const clave = -100 - i;
+    let g = this.bordesHover.get(clave);
+    if (!g) {
+      const [o, s, e, n] = this.relieve.bbox;
+      const dentro = (la: number, lo: number) => lo > o && lo < e && la > s && la < n;
+      const v: number[] = [], linea: number[] = [];
+      const ALTO = 140;
+      for (const poligono of this.vecinos[i].geometria) {
+        const anillo = poligono[0];
+        for (let k = 0; k < anillo.length; k++) {
+          const [la, lo] = anillo[k], [lb, lob] = anillo[(k + 1) % anillo.length];
+          if (!dentro(la, lo) || !dentro(lb, lob)) continue;
+          const ya = this.alturaEn(lo, la), yb = this.alturaEn(lob, lb);
+          const ax = this.aX(lo), az = this.aZ(la), bx = this.aX(lob), bz = this.aZ(lb);
+          v.push(ax, ya, az, ax, ya + ALTO, az, bx, yb, bz, bx, yb, bz, ax, ya + ALTO, az, bx, yb + ALTO, bz);
+          linea.push(ax, ya + ALTO, az, bx, yb + ALTO, bz);
+        }
+      }
+      g = new THREE.Group();
+      const m = new THREE.BufferGeometry();
+      m.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+      g.add(new THREE.Mesh(m, new THREE.MeshBasicMaterial({ color: '#5b6b7c', transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false })));
+      const l = new THREE.BufferGeometry();
+      l.setAttribute('position', new THREE.Float32BufferAttribute(linea, 3));
+      g.add(new THREE.LineSegments(l, new THREE.LineBasicMaterial({ color: '#ffffff' })));
+      g.traverse(c => { c.frustumCulled = false; c.userData['sinMascara'] = true; });
+      this.escena.add(g);
+      this.bordesHover.set(clave, g);
+    }
+    return g;
   }
 
   private bordeDe(id: number): THREE.Group {
@@ -8814,6 +9043,7 @@ export class Mapa3dComponent implements AfterViewInit {
       for (const p of this.piezas) p.rotulo!.style.display = 'none';
       if (this.rotuloRio) this.rotuloRio.style.display = 'none';
       for (const el of this.rotulosRios.values()) el.style.display = 'none';
+      for (const vec of this.vecinos) vec.rotulo.style.display = 'none';
       return;
     }
     // los rótulos se encogen al alejar la cámara para que quepan todos, y crecen al acercarse
@@ -8849,6 +9079,7 @@ export class Mapa3dComponent implements AfterViewInit {
       el.classList.toggle('activo', activo);
       el.style.transform = `translate(${x - (activo ? el.offsetWidth : medida?.w ?? 0) / 2}px, ${y - (activo ? el.offsetHeight : medida?.h ?? 0) - 8 + dy}px) scale(${escala})`;
     }
+    this.actualizarVecinos(w, h, Math.max(0.8, escala), ocupados);
     this.actualizarNombresRios(w, h, Math.max(0.9, escala), ocupados);
     this.actualizarRotuloRio(w, h, Math.max(0.9, escala));
     this.actualizarRotuloFabrica(w, h, Math.max(0.9, escala));
@@ -8861,7 +9092,7 @@ export class Mapa3dComponent implements AfterViewInit {
    */
   private rotulosCambiaron(w: number, h: number): boolean {
     const f = this.firmaRotulos, m = this.camara.matrixWorld.elements, p = this.camara.projectionMatrix.elements;
-    const estado = [w, h, p[0], p[5], this.elegida, this.hover, this.fabricaHover, this.equipHover, this.servicioHover, this.rioElegido, this.nombresRios() || this.sistemaHidrico() ? 1 : 0];
+    const estado = [w, h, p[0], p[5], this.elegida, this.hover, this.vecinoHover, this.fabricaHover, this.equipHover, this.servicioHover, this.rioElegido, this.nombresRios() || this.sistemaHidrico() ? 1 : 0];
     let igual = this.cuadrosRotulos++ > 60 && f.length === 16 + estado.length;
     for (let i = 0; i < 16 && igual; i++) if (f[i] !== m[i]) igual = false;
     for (let i = 0; i < estado.length && igual; i++) if (f[16 + i] !== estado[i]) igual = false;
@@ -8958,6 +9189,30 @@ export class Mapa3dComponent implements AfterViewInit {
     return id < this.piezas.length ? id : -1;
   }
 
+  /** Municipio vecino bajo el cursor: su cápsula o su terreno (fuera de Girardota). -1 si no hay. */
+  private vecinoBajoCursor(ev: PointerEvent): number {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    const cx = ev.clientX - r.left, cy = ev.clientY - r.top;
+    const caja = this.cajasVecinos.find(b => cx >= b.x0 && cx <= b.x1 && cy >= b.y0 && cy <= b.y1);
+    if (caja) return caja.id;
+    if (!this.proxy || !this.ctxVecinos) return -1;
+    const ndc = new THREE.Vector2((cx / r.width) * 2 - 1, -(cy / r.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camara);
+    const hit = this.raycaster.intersectObject(this.proxy)[0];
+    if (!hit?.uv) return -1;
+    const c = this.ctxVecinos.canvas;
+    const d = this.ctxVecinos.getImageData(Math.floor(hit.uv.x * c.width), Math.floor((1 - hit.uv.y) * c.height), 1, 1).data;
+    if (d[1] || d[2] || d[0] % 30) return d[0] ? this.vecinoHover : -1;   // píxel de borde: conserva el anterior
+    const id = d[0] / 30 - 1;
+    return id >= 0 && id < this.vecinos.length ? id : -1;
+  }
+
+  private marcarVecinoHover(id: number): void {
+    if (id === this.vecinoHover) return;
+    this.vecinoHover = id;
+    this.pintarResalte();
+  }
+
   /** Zona cuya cápsula de nombre está bajo el cursor (o -1). Los rótulos son HTML sin eventos, así que se buscan en pantalla. */
   private rotuloBajoCursor(ev: PointerEvent): number {
     const r = this.renderer.domElement.getBoundingClientRect();
@@ -9052,6 +9307,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const sv = ref?.tipo === 'servicio' ? ref.i : -1;
       if (sv !== this.servicioHover) this.marcarServicioHover(sv);
       if (this.hover !== -1) { this.hover = -1; this.pintarResalte(); }
+      this.marcarVecinoHover(-1);
       if (this.rioHover) { this.rioHover = null; this.pintarHalos(); }
       this.lienzo.nativeElement.style.cursor = 'pointer';
       return;
@@ -9059,6 +9315,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (this.servicioHover >= 0) this.marcarServicioHover(-1);
     const rot = this.rotuloBajoCursor(ev);
     if (rot >= 0) {                                      // la cápsula de una zona tapa ríos y edificios que tenga detrás
+      this.marcarVecinoHover(-1);
       if (this.fabricaHover >= 0) this.marcarFabricaHover(-1);
       if (this.equipHover >= 0) this.marcarEquipHover(-1);
       if (this.rioHover) { this.rioHover = null; this.pintarHalos(); }
@@ -9075,6 +9332,7 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     if (this.fabricaHover >= 0) {
       if (this.hover !== -1) { this.hover = -1; this.pintarResalte(); }
+      this.marcarVecinoHover(-1);
       if (this.rioHover) { this.rioHover = null; this.pintarHalos(); }
       this.lienzo.nativeElement.style.cursor = 'pointer';
       return;
@@ -9086,6 +9344,7 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     if (this.equipHover >= 0) {
       if (this.hover !== -1) { this.hover = -1; this.pintarResalte(); }
+      this.marcarVecinoHover(-1);
       if (this.rioHover) { this.rioHover = null; this.pintarHalos(); }
       this.lienzo.nativeElement.style.cursor = 'pointer';
       return;
@@ -9098,6 +9357,7 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     if (this.redHover) {
       if (this.hover !== -1) { this.hover = -1; this.pintarResalte(); }
+      this.marcarVecinoHover(-1);
       if (this.rioHover) { this.rioHover = null; this.pintarHalos(); }
       this.lienzo.nativeElement.style.cursor = 'pointer';
       return;
@@ -9107,12 +9367,15 @@ export class Mapa3dComponent implements AfterViewInit {
     if (rio !== this.rioHover) { this.rioHover = rio; this.pintarHalos(); }
     if (rio) {
       if (this.hover !== -1) { this.hover = -1; this.pintarResalte(); }
+      this.marcarVecinoHover(-1);
       this.lienzo.nativeElement.style.cursor = 'pointer';
       return;
     }
     let id = this.idBajoCursor(ev);
     if (this.aisladas.size && !this.aisladas.has(id)) id = -1;
     if (id !== this.hover) { this.hover = id; this.pintarResalte(); }
+    // fuera de Girardota: el municipio vecino se resalta igual que una vereda (solo con el cursor; no tiene ficha)
+    this.marcarVecinoHover(id < 0 && !this.aisladas.size ? this.vecinoBajoCursor(ev) : -1);
     this.lienzo.nativeElement.style.cursor = id >= 0 ? 'pointer' : 'grab';
   }
 
@@ -9122,6 +9385,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.marcarFabricaHover(-1);
     this.marcarEquipHover(-1);
     this.hover = -1;
+    this.vecinoHover = -1;
     this.rioHover = null;
     this.tipRio.set(null);
     if (this.redHover) { this.redHover = null; this.pintarHalosRed(); }
@@ -9784,6 +10048,11 @@ export class Mapa3dComponent implements AfterViewInit {
     dibujar(this.elegida, 'rgba(255,200,60,.3)', 'rgba(255,190,30,1)', 0);
     for (const a of this.aisladas) if (a !== this.elegida) dibujar(a, 'rgba(255,200,60,.3)', 'rgba(255,190,30,1)', 0);
     if (this.hover !== this.elegida) dibujar(this.hover, 'rgba(255,255,255,.2)', 'rgba(255,255,255,1)', 0);
+    if (this.vecinoHover >= 0) {
+      this.trazar(c, this.vecinos[this.vecinoHover].geometria, w, h);
+      c.fillStyle = 'rgba(255,255,255,.2)';
+      c.fill('evenodd');
+    }
     this.texturaResalte.needsUpdate = true;
   }
 }
