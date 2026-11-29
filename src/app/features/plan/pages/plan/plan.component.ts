@@ -113,8 +113,17 @@ export class PlanComponent {
   });
   /** programas del eje activo con más productos: sirve de escala a las barras de esa lista */
   readonly ejeMax = computed(() => Math.max(1, ...(this.ejeActivo()?.items ?? []).map(x => x.productos)));
+  /** la lista muestra los primeros 7 programas y un «Ver más»; con una búsqueda se ven todos los que coinciden */
+  readonly progLimite = 7;
+  readonly progAbierta = signal(false);
+  readonly progVisibles = computed(() => {
+    const items = this.ejeActivo()?.items ?? [];
+    return this.progAbierta() || this.buscaProg().trim() ? items : items.slice(0, this.progLimite);
+  });
+  readonly progOcultos = computed(() => (this.ejeActivo()?.items.length ?? 0) - this.progVisibles().length);
 
   elegirEje(id: string): void {
+    if (id !== this.ejeActivo()?.id) this.progAbierta.set(false);
     this.ejeElegido.set(id);
   }
 
@@ -125,6 +134,7 @@ export class PlanComponent {
     const i = gs.findIndex(g => g.id === this.ejeActivo()?.id);
     const sig = gs[(i + d + gs.length) % gs.length];
     if (!sig) return;
+    this.progAbierta.set(false);
     this.ejeElegido.set(sig.id);
     setTimeout(() => document.getElementById('eje-tab-' + sig.id)?.focus());
   }

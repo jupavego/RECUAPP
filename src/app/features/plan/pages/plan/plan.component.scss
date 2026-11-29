@@ -830,6 +830,17 @@ html { scroll-behavior: smooth; }
 #programas .prog__n { grid-area: n; text-align: right; font-size: 1.35rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--acento); }
 #programas .prog__ir { grid-area: ir; font-size: 1.3rem; line-height: 1; color: var(--acento); opacity: 0; transform: translateX(-4px); transition: opacity .18s ease, transform .18s ease; }
 #programas .prog__fila:hover .prog__ir, #programas .prog__fila:focus-visible .prog__ir { opacity: 1; transform: none; }
+// «Ver más»: centrado bajo la lista, en el color del eje
+#programas .prog__mas {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; margin: 6px auto 8px; padding: 8px 20px; border-radius: 999px; font-size: .88rem; font-weight: 700; color: var(--acento);
+  border: 1px solid color-mix(in srgb, var(--acento) 40%, var(--color-border-tertiary)); background: var(--color-background-primary);
+  transition: background .18s ease, border-color .18s ease;
+  &:hover { background: color-mix(in srgb, var(--acento) 10%, var(--color-background-primary)); border-color: var(--acento); }
+  &:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
+}
+#programas .prog__mas-ico { font-size: 1.2rem; line-height: 1; transform: rotate(90deg); transition: transform .2s ease; }
+#programas .prog__mas[aria-expanded='true'] .prog__mas-ico { transform: rotate(-90deg); }
 
 // al cambiar de eje las barras crecen desde cero: responde a la acción de la persona
 @media (prefers-reduced-motion: no-preference) {

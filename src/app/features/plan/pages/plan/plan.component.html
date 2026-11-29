@@ -124,7 +124,7 @@
           </div>
           <div class="prog__panel" id="eje-panel" role="tabpanel" [attr.aria-labelledby]="'eje-tab-' + e.id" [style.--eje]="e.matiz">
             <ul class="prog__lista">
-              @for (x of e.items; track x.cod; let i = $index) {
+              @for (x of progVisibles(); track x.cod; let i = $index) {
                 <li>
                   <button type="button" class="prog__fila" [style.--i]="i" (click)="verGrupo('programa', x.cod, x.nombre)">
                     <span class="prog__nombre">{{ x.nombre }}</span>
@@ -137,6 +137,12 @@
                 </li>
               }
             </ul>
+            @if (!buscaProg().trim() && e.items.length > progLimite) {
+              <button type="button" class="prog__mas" aria-controls="eje-panel" [attr.aria-expanded]="progAbierta()" (click)="progAbierta.set(!progAbierta())">
+                {{ progAbierta() ? 'Ver menos' : 'Ver ' + progOcultos() + (progOcultos() === 1 ? ' programa más' : ' programas más') }}
+                <span class="prog__mas-ico" aria-hidden="true">›</span>
+              </button>
+            }
           </div>
         } @else {
           <p class="nota">Ningún programa coincide con la búsqueda.</p>
