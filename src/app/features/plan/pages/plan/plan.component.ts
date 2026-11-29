@@ -214,6 +214,16 @@ export class PlanComponent {
     return rutaIcono3d(id) ?? this.urlIcono(id);
   }
 
+  /** cinta del selector de iconos (el hover de la leyenda del mapa 3D): a qué icono apunta y dónde, relativo al carrusel */
+  readonly globo = signal<{ i: number; x: number; y: number } | null>(null);
+  mostrarGlobo(i: number, ev: Event): void {
+    const btn = ev.currentTarget as HTMLElement;
+    const cf = btn.closest('.cf');
+    if (!cf) return;
+    const b = btn.getBoundingClientRect(), c = cf.getBoundingClientRect();
+    this.globo.set({ i, x: b.left + b.width / 2 - c.left, y: b.bottom - c.top + 10 });
+  }
+
   ir(i: number): void {
     const n = this.ordenCarrusel().length;
     this.elegida.set(Math.min(n - 1, Math.max(0, i)));

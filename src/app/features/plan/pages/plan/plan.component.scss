@@ -920,10 +920,27 @@ html { scroll-behavior: smooth; }
   transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), background .2s ease, box-shadow .2s ease;
   img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
   .ico__vacio { font-style: normal; font-weight: 700; color: var(--acento); }
-  &:hover { transform: translateY(-3px); background: color-mix(in srgb, var(--acento) 24%, var(--color-background-primary)); }
+  &:hover, &:focus-visible { transform: translateY(-4px) scale(1.14) rotate(-8deg); background: color-mix(in srgb, var(--acento) 24%, var(--color-background-primary)); }
   &:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
   &--on { transform: translateY(-3px) scale(1.12); border-color: var(--acento); background: color-mix(in srgb, var(--acento) 28%, var(--color-background-primary));
     box-shadow: 0 8px 16px -6px color-mix(in srgb, var(--acento) 60%, transparent); }
+}
+// cinta con el nombre (la misma de la leyenda del mapa 3D): brota del icono y desliza el nombre; el borde inferior lleva el color de la secretaría
+#responsables .cf__globo {
+  position: absolute; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 6px 12px; border-radius: 10px; white-space: nowrap; pointer-events: none;
+  background: #26425a; color: #fff; box-shadow: 0 8px 22px rgba(20, 40, 60, .3); border-bottom: 3px solid var(--acento);
+  transform: translate(-50%, 0); transform-origin: 50% -8px; animation: globoBrota .16s cubic-bezier(.3, 1.5, .6, 1) both;
+  &::before { content: ''; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; background: #26425a; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+  b { position: relative; font-size: .8rem; font-weight: 700; letter-spacing: .01em; animation: globoNombre .18s ease-out .03s both; }
+  i { position: relative; font-style: normal; font-size: .66rem; color: #b9cbd8; animation: globoSub .12s .1s both; }
+}
+@keyframes globoBrota { from { opacity: 0; transform: translate(-50%, -6px) scale(.85); } }
+@keyframes globoNombre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes globoSub { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #responsables .cf__globo, #responsables .cf__globo b, #responsables .cf__globo i { animation: none; }
+  #responsables .cf__ico:hover, #responsables .cf__ico:focus-visible { transform: none; }
 }
 #responsables .cf__pos { margin: 0 0 22px; text-align: center; font-size: .8rem; color: var(--neutral-600, #52525b);
   b { color: var(--acento); font-variant-numeric: tabular-nums; } }

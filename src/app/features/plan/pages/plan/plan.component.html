@@ -176,12 +176,22 @@
         <div class="cf__selector" role="tablist" aria-label="Elegir una dependencia">
           @for (d of ordenCarrusel(); track d.id; let i = $index) {
             <button type="button" role="tab" class="cf__ico" [id]="'cf-ico-' + i" [class.cf__ico--on]="i === activo()"
-                    [attr.aria-selected]="i === activo()" [attr.aria-label]="d.nombre" [title]="d.nombre"
-                    [style.--eje]="matizDep(d.id)" (click)="ir(i)">
+                    [attr.aria-selected]="i === activo()" [attr.aria-label]="d.nombre"
+                    [style.--eje]="matizDep(d.id)" (click)="ir(i)"
+                    (mouseenter)="mostrarGlobo(i, $event)" (focus)="mostrarGlobo(i, $event)" (mouseleave)="globo.set(null)" (blur)="globo.set(null)">
               @if (icono3d(d.id); as u) { <img [src]="u" alt="" width="44" height="44" /> } @else { <i class="ico__vacio">{{ d.nombre.charAt(0) }}</i> }
             </button>
           }
         </div>
+        <!-- cinta con el nombre, como en la leyenda del mapa 3D; va fuera del selector para que su desplazamiento no la recorte -->
+        @for (g of (globo() ? [globo()!] : []); track g.i) {
+          @if (ordenCarrusel()[g.i]; as d) {
+            <span class="cf__globo" aria-hidden="true" [style.left.px]="g.x" [style.top.px]="g.y" [style.--eje]="matizDep(d.id)">
+              <b>{{ d.nombre }}</b>
+              <i>{{ totalDep(d.id) }} {{ totalDep(d.id) === 1 ? 'producto' : 'productos' }} · {{ g.i === activo() ? 'en el centro' : 'clic para ver' }}</i>
+            </span>
+          }
+        }
         <p class="cf__pos" aria-live="polite"><b>{{ activo() + 1 }}</b> de {{ ordenCarrusel().length }} · {{ ordenCarrusel()[activo()]?.nombre }}</p>
 
         <div class="cf__escena" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Responsables del plan; use las flechas del teclado para cambiar de dependencia"
