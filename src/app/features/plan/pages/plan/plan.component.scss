@@ -596,13 +596,14 @@ html { scroll-behavior: smooth; }
     &:hover { transform: translateY(-3px); filter: brightness(1.08); } }
   &__leyenda { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 14px;
     li { --acento: hsl(var(--eje, 120), 62%, 40%); }
-    button { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; cursor: pointer; display: grid; grid-template-columns: 12px auto minmax(0, 1fr); align-items: center; gap: 0 10px;
+    // el nombre completo de la línea se ve siempre (sin cortar con «…»); número y punto alineados a la primera línea
+    button { all: unset; box-sizing: border-box; width: 100%; height: 100%; min-height: 44px; cursor: pointer; display: grid; grid-template-columns: 12px auto minmax(0, 1fr); align-items: baseline; gap: 0 10px;
       padding: 4px 8px; border-radius: 12px; transition: background .18s ease;
       &:hover { background: color-mix(in srgb, var(--acento) 10%, transparent); }
       &:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 1px; } }
-    i { width: 12px; height: 12px; border-radius: 4px 50% 50% 50%; background: var(--acento); }
+    i { width: 12px; height: 12px; border-radius: 4px 50% 50% 50%; background: var(--acento); align-self: start; margin-top: .3rem; }
     b { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--acento); }
-    span { font-size: .82rem; line-height: 1.3; color: var(--dark-800, #1e293b); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } }
+    span { font-size: .82rem; line-height: 1.3; color: var(--dark-800, #1e293b); text-wrap: pretty; } }
   &__resumen { margin: 0; font-size: .85rem; line-height: 1.45; color: var(--neutral-700, #3f3f46); }
   // línea de tiempo del cuatrienio
   &__tiempo { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--color-brand-border, #c8d9c0) 80%, transparent); }
