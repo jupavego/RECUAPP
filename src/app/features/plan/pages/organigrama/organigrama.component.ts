@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { Dependencia, PersonaResponsable, PlanEntidad, PlanService } from '../../services/plan.service';
+import { icono3d } from '../../services/iconos-3d';
 
 /** Entidad que se abre cuando la ruta no trae código DANE (mientras dure el piloto). */
 const ENTIDAD_PILOTO = '05308';
@@ -297,7 +298,7 @@ export class OrganigramaComponent {
   resp(d: Dependencia): PersonaResponsable | null { return d.id === 'des' ? (this.plan()?.alcalde ?? null) : d.responsable; }
   tipo(d: Dependencia): string { return NOMBRE_TIPO[d.tipo]; }
   padre(d: Dependencia): string | null { return madre(d) ? (this.plan()?.dependencias.find(x => x.id === madre(d))?.nombre ?? null) : null; }
-  icono(d: Dependencia | null): string | null { return d?.icono ? `/img/iconos/${d.icono}.png` : null; }
+  icono(d: Dependencia | null): string | null { return d ? icono3d(d.id) ?? (d.icono ? `/img/iconos/${d.icono}.png` : null) : null; }
   atenuado(id: string): boolean { const f = this.foco(); return !!f && !f.has(id); }
   viva(a: Arista): boolean { const f = this.foco(); return !!f && f.has(a.a) && f.has(a.de); }
 

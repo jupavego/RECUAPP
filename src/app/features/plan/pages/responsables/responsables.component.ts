@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { TemaService } from '../../../../core/services/tema.service';
 import { AvanceDependencia, AvanceIndicador, Confianza, Dependencia, Funcionario, PlanAccion, PlanAccionDependencia, PlanEntidad, PlanService, ProductoPlan, ProyectoPlanAccion, ProyectoZona, Seguimiento, ZonasPlan } from '../../services/plan.service';
+import { icono3d } from '../../services/iconos-3d';
 
 /** Entidad que se abre cuando la ruta no trae código DANE (mientras dure el piloto). */
 const ENTIDAD_PILOTO = '05308';
@@ -482,7 +483,8 @@ export class ResponsablesComponent {
   }
 
   urlIcono(d: Dependencia): string | null {
-    return d.icono ? `/img/iconos/${d.icono}.png` : null;
+    // icono 3D nuevo para las dependencias de primer nivel; el resto conserva su icono de siempre
+    return icono3d(d.id) ?? (d.icono ? `/img/iconos/${d.icono}.png` : null);
   }
 
   /** años con informe, del más reciente al más antiguo */
