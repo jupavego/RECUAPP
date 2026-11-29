@@ -56,7 +56,7 @@
     flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; padding: 0 0 0 8px; text-decoration: none; color: var(--lado-texto);
     // la marca es la Loma serena: solo los tres anillos, sin fondo
     i { width: 36px; height: 36px; flex: none; display: grid; place-items: center; }
-    .loma { width: 36px; height: 36px; stroke-width: 3.4; }
+    .loma { width: 36px; height: 36px; stroke-width: 1.35; }
     span { display: flex; flex-direction: column; font: 800 1.12rem/1.05 var(--font-heading); letter-spacing: -.01em; }
     small { font: 500 .7rem/1.4 var(--font-body); color: var(--lado-tenue); letter-spacing: .03em; }
   }
