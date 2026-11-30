@@ -36,7 +36,26 @@
     </button>
   </div>
 
-  <p class="leyenda" aria-live="polite"><b>{{ escenas[escena()].n }}:</b> {{ escenas[escena()].t }}</p>
+  <!-- bienvenida: el número de visitante sube hasta el suyo y, al llegar, el cono suelta confeti -->
+  <p class="leyenda bienvenida" [attr.aria-label]="bienvenidaTexto()">
+    <span class="confeti" aria-hidden="true">
+      <svg class="confeti__ico" [class.pum]="rafaga() > 0" viewBox="0 0 24 24">
+        <path d="M4.5 19.5 8 9.5l6.5 6.5z"/><path d="M6.3 14.3 9.7 17.7"/>
+        <path d="M13 3.5c.6 1.7-.6 2.9 0 4.6"/><path d="M20.5 11c-1.7-.6-2.9.6-4.6 0"/><path d="m15 9 3.5-3.5"/>
+        <circle class="confeti__punto" cx="18.5" cy="3.5" r=".9"/><circle class="confeti__punto" cx="21" cy="7" r=".9"/><circle class="confeti__punto" cx="10.5" cy="5" r=".9"/>
+      </svg>
+      @for (r of [rafaga()]; track r) {
+        @for (q of piezas(); track $index) {
+          <i class="confeti__p" [class.redondo]="q.redondo" [style.--dx.px]="q.dx" [style.--dy.px]="q.dy" [style.--cae.px]="q.cae"
+             [style.--giro.deg]="q.giro" [style.--t.ms]="q.t" [style.--c]="q.c"></i>
+        }
+      }
+    </span>
+    <span aria-hidden="true">
+      @if (numeroFallo() || contador.numero() === 0) { ¡Bienvenido a RECUAPP! }
+      @else { ¡Bienvenido! Eres el visitante número <b class="bienvenida__n">{{ cuentaTexto() }}</b> }
+    </span>
+  </p>
 
   <div class="cristal">
     <nav class="puertas" aria-label="Secciones de RECUAPP" [style.--vc]="verboActivo()?.c">

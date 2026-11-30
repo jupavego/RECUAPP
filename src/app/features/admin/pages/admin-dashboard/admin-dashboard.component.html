@@ -32,6 +32,41 @@
         </div>
       </div>
 
+      <section class="visitas">
+        <h2 class="visitas__titulo">Visitantes del sitio</h2>
+        @if (visitas(); as v) {
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-card__value">{{ v.hoy }}</span>
+              <span class="stat-card__label">Hoy</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value">{{ v.semana }}</span>
+              <span class="stat-card__label">Últimos 7 días</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value">{{ v.mes }}</span>
+              <span class="stat-card__label">Últimos 30 días</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value">{{ v.total }}</span>
+              <span class="stat-card__label">Desde el inicio</span>
+            </div>
+          </div>
+          <div class="visitas__barras" role="img" aria-label="Visitantes por día en los últimos 30 días">
+            @for (b of barras(); track b.dia) {
+              <span class="visitas__barra" [style.height.%]="b.alto || 2" [title]="b.dia + ': ' + b.visitantes"></span>
+            }
+          </div>
+        } @else {
+          <p class="visitas__nota">No se pudieron leer las visitas.</p>
+        }
+        <p class="visitas__nota">
+          @if (excluido()) { Este navegador no cuenta en el contador. } @else { Este navegador todavía cuenta. }
+          Cuenta un visitante por navegador y por día; las visitas de los administradores no suman.
+        </p>
+      </section>
+
       <div class="admin-actions">
         <a routerLink="/admin/users" class="admin-action-card">
           <span class="admin-action-card__icon admin-action-card__icon--purple">

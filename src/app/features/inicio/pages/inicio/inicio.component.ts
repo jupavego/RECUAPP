@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { CargadorComponent } from '../../../../shared/components/cargador/cargador.component';
@@ -9,6 +9,7 @@ import { PuebloComponent } from '../../../plan/pages/pueblo/pueblo.component';
 import { Mapa3dComponent } from '../../../mapa3d/pages/mapa3d/mapa3d.component';
 import { MapaComponent } from '../../../mapa/pages/mapa/mapa.component';
 import { QuienesSomosComponent } from '../../../../shared/pages/quienes-somos/quienes-somos.component';
+import { ContadorVisitasService } from '../../../../core/services/contador-visitas.service';
 
 /** Una sección de la portada: a dónde lleva y cómo se dibuja. */
 interface Seccion {
@@ -22,6 +23,12 @@ interface Seccion {
 
 /** Lo que la gente puede hacer y en qué secciones se hace. */
 interface Verbo { v: string; c: string; ms: Seccion['id'][]; }
+
+/** Una pieza de confeti de la cápsula de bienvenida: a dónde vuela, cuánto cae, cómo gira y cuándo sale. */
+interface Pieza { dx: number; dy: number; cae: number; giro: number; t: number; c: string; redondo: boolean; }
+
+/** colores del confeti: lima y oro de la marca, más acentos alegres */
+const COLORES_CONFETI = ['#B6E05A', '#E0B33A', '#3F7A1E', '#F26B5B', '#4FB3D9', '#FFFFFF', '#F4A3C0'];
 
 /** Una escena del fondo: toma real del visor 3D con sus capas y su ángulo. */
 interface Escena { id: string; n: string; f: string; t: string; }
@@ -110,6 +117,48 @@ export class InicioComponent implements OnInit, AfterViewInit {
   }
 
   elegirEscena(k: number): void { this.escena.set(k); }
+
+  // ── bienvenida: número de visitante ─────────────────────────────────────────
+  /** 0 = aún nadie ha contado (solo pasa antes de la primera visita real): la cápsula solo da la bienvenida */
+  readonly contador = inject(ContadorVisitasService);
+  /** número que se ve mientras sube hasta el del visitante */
+  readonly cuenta = signal(0);
+  readonly cuentaTexto = computed(() => this.contador.numero() == null ? '…' : this.cuenta().toLocaleString('es-CO'));
+  /** sin respuesta de la base en 8 s, la cápsula solo da la bienvenida */
+  readonly numeroFallo = signal(false);
+  readonly bienvenidaTexto = computed(() => {
+    const n = this.contador.numero();
+    return !n ? '¡Bienvenido a RECUAPP!' : `¡Bienvenido! Eres el visitante número ${n.toLocaleString('es-CO')}`;
+  });
+  /** cada ráfaga vuelve a dibujar las piezas (y con ello reinicia su animación) */
+  readonly rafaga = signal(0);
+  readonly piezas = signal<Pieza[]>([]);
+
+  private readonly animarNumero = effect(() => {
+    const n = this.contador.numero();
+    if (!n) return;
+    this.numeroFallo.set(false);
+    if (this.poco || typeof requestAnimationFrame === 'undefined') { this.cuenta.set(n); return; }
+    const t0 = performance.now(), dur = 1600;
+    const paso = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur);
+      this.cuenta.set(Math.round(n * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(paso);
+      else this.lanzarConfeti();
+    };
+    requestAnimationFrame(paso);
+  });
+
+  /** Ráfaga de confeti desde la boca del cono: hacia arriba y a los lados, luego cae. */
+  lanzarConfeti(): void {
+    if (this.poco) return;
+    const azar = (a: number, b: number) => a + Math.random() * (b - a);
+    this.piezas.set(Array.from({ length: 34 }, () => ({
+      dx: azar(-70, 110), dy: azar(-70, -18), cae: azar(40, 90), giro: azar(-540, 540),
+      t: azar(0, 140), c: COLORES_CONFETI[Math.floor(Math.random() * COLORES_CONFETI.length)], redondo: Math.random() < .3,
+    })));
+    this.rafaga.update(r => r + 1);
+  }
 
   ngAfterViewInit(): void {
     const hero = document.getElementById('sec-inicio');
@@ -206,6 +255,7 @@ export class InicioComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.destroy.onDestroy(() => { this.relojes.forEach(clearTimeout); if (this.intervalo) clearInterval(this.intervalo); });
+    this.relojes.push(setTimeout(() => { if (this.contador.numero() == null) this.numeroFallo.set(true); }, 8000));
     if (!this.poco) this.mostrar(0);
     this.cargarPoblacion();
   }

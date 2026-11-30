@@ -4,8 +4,8 @@
 // NUNCA pongas aquí la service_role key.
 export const environment = {
   production: false,
-  supabaseUrl: 'https://udppzdmtxxipvfchpksl.supabase.co',
-  supabaseAnonKey: 'sb_publishable_UQFcAbMVh6PZobTsqKn-Vg_8O6bXQjV',
+  supabaseUrl: 'https://fqgpfeyrjrgxknbpjkvf.supabase.co',
+  supabaseAnonKey: 'sb_publishable_q6Uw2kOYKC1smmJtMJWAAQ_Nlu4nnpT',
   sentryDsn: '',          // vacío en desarrollo — Sentry solo activo en producción
   turnstileSiteKey: '',   // clave pública de Cloudflare Turnstile (vacío = sin captcha)
   googleMapsApiKey: 'AIzaSyDbJTm65fipASI_Q93Y_qo3DGIqKhbIoco',   // Maps JavaScript API (clave de Comeren) — restringida a localhost:* en Google Cloud Console

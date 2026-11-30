@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { filter, map } from 'rxjs/operators';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { esRecorrido } from './core/recorrido';
+import { ContadorVisitasService } from './core/services/contador-visitas.service';
 
 @Component({
   selector: 'app-root',
@@ -36,6 +37,8 @@ export class AppComponent {
   get isNoChrome(): boolean { return !this.showChrome(); }
 
   constructor() {
+    inject(ContadorVisitasService).iniciar();
+
     // Cada página nueva arranca arriba, como antes, salvo las secciones del recorrido (las desplaza la propia página)
     // y los enlaces con fragmento (los baja el enrutador hasta su ancla).
     this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd)).subscribe(e => {
