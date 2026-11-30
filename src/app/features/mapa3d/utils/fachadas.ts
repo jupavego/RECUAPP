@@ -16,6 +16,8 @@ export interface EstiloFachada {
   persiana: boolean;
   /** vidrio de las ventanas */
   vidrio: string;
+  /** muro de ladrillo a la vista (autoconstrucción de los barrios): hiladas en vez de revoque liso */
+  ladrillo?: boolean;
 }
 
 const hash = (n: number): number => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
@@ -62,6 +64,88 @@ function revoque(ctx: CanvasRenderingContext2D, w: number, h: number, color: str
     ctx.fillStyle = hash(semilla + i * 1.7) > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
     ctx.fillRect(hash(semilla + i * 2.3) * w, hash(semilla + i * 5.9) * h, 1.5, 1.5);
   }
+}
+
+/** Ladrillo a la vista: hiladas de soga con juntas de mortero y piezas de tono desigual. */
+function muroLadrillo(ctx: CanvasRenderingContext2D, w: number, h: number, color: string, semilla: number): void {
+  ctx.fillStyle = matiz(color, 0.35);                    // mortero
+  ctx.fillRect(0, 0, w, h);
+  const alto = 6, largo = 16;
+  for (let f = 0, y = 0; y < h; f++, y += alto) {
+    for (let x = f % 2 ? -largo / 2 : 0, i = 0; x < w; x += largo, i++) {
+      const r = hash(semilla + f * 31.7 + i * 7.3);
+      ctx.fillStyle = matiz(color, r < 0.5 ? -r * 0.3 : (r - 0.5) * 0.22);
+      ctx.fillRect(x + 0.8, y + 0.8, largo - 1.6, alto - 1.6);
+    }
+  }
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, 'rgba(255,255,255,0.06)');
+  g.addColorStop(1, 'rgba(40,20,10,0.14)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
+/**
+ * Estructura de concreto a la vista de la autoconstrucción: viga de la losa arriba y media columna en cada borde de la celda (al
+ * repetirse las celdas, entre dos huecos queda una columna entera). Grises con manchas de formaleta.
+ */
+function estructuraConcreto(ctx: CanvasRenderingContext2D, w: number, h: number, baja: boolean): void {
+  const gris = '#a3a29b';
+  ctx.fillStyle = gris;
+  ctx.fillRect(0, 0, 6, h); ctx.fillRect(w - 6, 0, 6, h);
+  ctx.fillRect(0, 0, w, baja ? 8 : 10);
+  ctx.fillStyle = 'rgba(0,0,0,0.12)';                    // juntas de formaleta y sombra bajo la viga
+  for (let y = 18; y < h; y += 24) { ctx.fillRect(0, y, 6, 1); ctx.fillRect(w - 6, y, 6, 1); }
+  ctx.fillRect(0, baja ? 8 : 10, w, 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  ctx.fillRect(1, 0, 1.5, h); ctx.fillRect(w - 5, 0, 1.5, h);
+}
+
+/** Cordón de la losa en las fachadas pintadas: moldura saliente con su luz arriba y su sombra abajo. */
+function cordonLosa(ctx: CanvasRenderingContext2D, w: number, pared: string): void {
+  ctx.fillStyle = matiz(pared, 0.45); ctx.fillRect(0, 0, w, 5);
+  ctx.fillStyle = matiz(pared, -0.12); ctx.fillRect(0, 5, w, 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.14)'; ctx.fillRect(0, 7, w, 2);
+}
+
+/** Dintel sobre un vano: de concreto en el ladrillo, moldura clara en el revoque. */
+function dintel(ctx: CanvasRenderingContext2D, cx: number, w: number, y: number, e: EstiloFachada): void {
+  const x = cx - w / 2 - 6, ancho = w + 12, alto = e.ladrillo ? 8 : 6;
+  ctx.fillStyle = e.ladrillo ? '#a3a29b' : matiz(e.pared, 0.4);
+  ctx.fillRect(x, y - alto - 4, ancho, alto);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.fillRect(x, y - 4, ancho, 1.5);
+  if (!e.ladrillo) { ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillRect(x, y - alto - 4, ancho, 1.2); }
+}
+
+/** Zócalo de piedra de cantera pegada, el de las casonas y las casas de finca. */
+function zocaloPiedra(ctx: CanvasRenderingContext2D, w: number, h: number, alto: number, color: string, semilla: number): void {
+  const y0 = h - alto;
+  ctx.fillStyle = matiz(color, -0.35); ctx.fillRect(0, y0, w, alto);
+  for (let f = 0, y = y0 + 1; y < h; f++, y += 11) {
+    for (let x = f % 2 ? -7 : 0, i = 0; x < w; i++) {
+      const r = hash(semilla + f * 13.1 + i * 3.7), ancho = 12 + r * 12;
+      ctx.fillStyle = matiz(color, (r - 0.5) * 0.4 + 0.1);
+      ctx.fillRect(x + 1, y + 1, ancho - 2, Math.min(9, h - y - 1));
+      x += ancho;
+    }
+  }
+}
+
+/** Revoque desconchado: parches donde se cayó el pañete y asoma el ladrillo, más abajo que arriba (la humedad sube del piso). */
+function desconchados(ctx: CanvasRenderingContext2D, w: number, h: number, semilla: number): void {
+  const n = Math.floor(hash(semilla * 1.3) * 3);
+  for (let i = 0; i < n; i++) {
+    const r1 = hash(semilla + i * 9.1), r2 = hash(semilla + i * 4.3);
+    const pw = 10 + r1 * 14, ph = 6 + r2 * 8, px = r2 * (w - pw), py = h * (0.45 + r1 * 0.45) - ph;
+    ctx.fillStyle = 'rgba(70,45,30,0.25)'; ctx.fillRect(px - 1, py - 1, pw + 2, ph + 2);
+    ctx.fillStyle = '#b4644a'; ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = 'rgba(255,230,210,0.5)';
+    for (let y = py + 3; y < py + ph; y += 4) ctx.fillRect(px, y, pw, 0.8);
+  }
+  const g = ctx.createLinearGradient(0, h * 0.75, 0, h);    // humedad al pie del muro
+  g.addColorStop(0, 'rgba(60,50,30,0)'); g.addColorStop(1, 'rgba(60,50,30,0.14)');
+  ctx.fillStyle = g; ctx.fillRect(0, h * 0.75, w, h * 0.25);
 }
 
 /** Ventana con marco, vidrio con reflejo, cruceta, antepecho y, si se pide, reja o persiana. */
@@ -425,25 +509,62 @@ function pintarFrenteNegocio(x: CanvasRenderingContext2D, W: number, H: number, 
 }
 
 /**
- * Atlas único con todas las fachadas del mapa: a la izquierda las celdas de un hueco (4,4 × 6,6 m, 128 × 192 px), una por tipo
- * y por paleta; a la derecha los frentes de negocio (8,8 × 6,6 m, 256 × 192 px) con letrero y mercancía. Todos los edificios
+ * Atlas único con todas las fachadas del mapa: arriba las celdas de un hueco (4,4 m de ancho × un piso de 4,2 m, 192 × 192 px), una por tipo y por
+ * paleta, dos paletas por fila; abajo los frentes de negocio (8,8 × 6,6 m, 256 × 192 px) con letrero y mercancía. Todos los edificios
  * comparten esta textura, así que el costo es una sola imagen y una sola malla por tesela.
  */
-const ESC_ATLAS = 1.5;                                  // píxeles reales por píxel de dibujo: celdas más nítidas sin cambiar los trazos
-export const CELDA_W = 128 * ESC_ATLAS, CELDA_H = 192 * ESC_ATLAS, LOCAL_W = 256 * ESC_ATLAS;
-export const ATLAS_W = 2048 * ESC_ATLAS, ATLAS_H = 1152 * ESC_ATLAS;
+const ESC_ATLAS = 1;                                    // píxeles reales por píxel de dibujo (~44 px por metro)
+/** ancho de dibujo de una celda: 4,4 m de muro a la misma escala que su alto (un piso de 3 m × ESCALA_ALTURA 1,4 = 4,2 m en 192 px) */
+const DIBUJO_W = 192;
+export const CELDA_W = DIBUJO_W * ESC_ATLAS, CELDA_H = 192 * ESC_ATLAS, LOCAL_W = 256 * ESC_ATLAS;
 export const TIPOS_BAHIA = ['ventanaBaja', 'puerta', 'garaje', 'ventana', 'balcon', 'persiana', 'doble', 'ciego'] as const;
-export const COLUMNAS_LOCAL = 4;
-const X_LOCAL = 1024 * ESC_ATLAS;
+/** dos paletas por fila de celdas; debajo, los frentes de negocio en filas de COLUMNAS_LOCAL */
+const PALETAS_POR_FILA = 2;
+export const COLUMNAS_LOCAL = 8;
 
-/** Cinco paletas de la región: cal y ladrillo, añil, amarillo y rojo, rosa y verde, y gris de edificio. */
+/**
+ * Paletas de la región, tomadas de las tipologías del catálogo de edificios: casonas coloniales del parque, casas tradicionales de
+ * colores vivos, ladrillo a la vista de la autoconstrucción, casas campestres de finca, edificios urbanos y modernos. FAMILIAS_FACHADA
+ * dice qué paletas usa cada clase de construcción del catastro.
+ */
 export const PALETAS_ATLAS: EstiloFachada[] = [
+  // 0-1 coloniales: cal blanca, zócalo de ladrillo, madera ocre
   { pared: '#fbfaf5', zocalo: '#a8553a', marcos: '#2f6b4a', puerta: '#d9a21b', reja: true, persiana: false, vidrio: '#d9a21b' },
+  { pared: '#faf8f0', zocalo: '#9c4a30', marcos: '#25508a', puerta: '#c98f17', reja: true, persiana: false, vidrio: '#c98f17' },
+  // 2-6 tradicionales
   { pared: '#f6f0e2', zocalo: '#25508a', marcos: '#25508a', puerta: '#1f3f6e', reja: true, persiana: false, vidrio: '#8fb8d0' },
   { pared: '#f2dfa5', zocalo: '#a3382c', marcos: '#a3382c', puerta: '#5b3a22', reja: false, persiana: true, vidrio: '#9cc4d8' },
   { pared: '#f1d6cf', zocalo: '#3d7a58', marcos: '#3d7a58', puerta: '#3d7a58', reja: true, persiana: false, vidrio: '#8fb8d0' },
+  { pared: '#d9e8ee', zocalo: '#27476b', marcos: '#27476b', puerta: '#27476b', reja: true, persiana: false, vidrio: '#9cc4d8' },
+  { pared: '#f4efe4', zocalo: '#c4622d', marcos: '#c4622d', puerta: '#2f5d46', reja: true, persiana: false, vidrio: '#8fb8d0' },
+  // 7-9 ladrillo a la vista y bloque
+  { pared: '#b4583a', zocalo: '#7d7f82', marcos: '#2b3440', puerta: '#2b3440', reja: true, persiana: false, vidrio: '#7fa9c2', ladrillo: true },
+  { pared: '#c46a45', zocalo: '#8a8f94', marcos: '#1f2937', puerta: '#2f5d46', reja: true, persiana: false, vidrio: '#8fb8d0', ladrillo: true },
+  { pared: '#a64d2e', zocalo: '#6b4226', marcos: '#26282b', puerta: '#4b3426', reja: true, persiana: true, vidrio: '#7fa9c2', ladrillo: true },
+  // 10-11 campestres
+  { pared: '#efe2c2', zocalo: '#7a4b32', marcos: '#5b3a22', puerta: '#5b3a22', reja: false, persiana: false, vidrio: '#9cc4d8' },
+  { pared: '#dde5d3', zocalo: '#3d7a58', marcos: '#5b3a22', puerta: '#5b3a22', reja: false, persiana: false, vidrio: '#8fb8d0' },
+  // 12-13 urbanas
   { pared: '#dad4c6', zocalo: '#7a4b32', marcos: '#4b5563', puerta: '#374151', reja: false, persiana: true, vidrio: '#7fa9c2' },
+  { pared: '#e9d3c0', zocalo: '#8c4a35', marcos: '#5a4a3f', puerta: '#4b5563', reja: true, persiana: true, vidrio: '#7fa9c2' },
+  // 14-15 modernas
+  { pared: '#f4f4f1', zocalo: '#4b5563', marcos: '#2b3440', puerta: '#8a5a35', reja: false, persiana: false, vidrio: '#6f9bb5' },
+  { pared: '#d7dad9', zocalo: '#52585f', marcos: '#202833', puerta: '#8a5a35', reja: false, persiana: true, vidrio: '#6f9bb5' },
 ];
+
+/** Paletas de cada familia (índices de PALETAS_ATLAS). */
+export const FAMILIAS_FACHADA = {
+  colonial: [0, 1],
+  tradicional: [2, 3, 4, 5, 6],
+  ladrillo: [7, 8, 9],
+  campestre: [10, 11],
+  urbana: [12, 13],
+  moderna: [14, 15],
+} as const;
+export type FamiliaFachada = keyof typeof FAMILIAS_FACHADA;
+
+const FILAS_PALETAS = Math.ceil(PALETAS_ATLAS.length / PALETAS_POR_FILA);
+const Y_LOCAL = FILAS_PALETAS * CELDA_H;
 
 /** Negocios del atlas: tipo, nombres posibles y colores. Cada tipo ocupa dos celdas con letreros distintos. */
 export const NEGOCIOS_ATLAS: { frente: NegocioDef['frente']; interior: Interior; subtitulo: string; bandera: string; nombres: string[]; letreros: [string, string][] }[] = [
@@ -461,15 +582,23 @@ export const NEGOCIOS_ATLAS: { frente: NegocioDef['frente']; interior: Interior;
   { frente: 'reja', interior: 'licor', subtitulo: 'Aguardiente · Ron · Cerveza', bandera: 'LICORES', nombres: ['Licorera La 20', 'Estanco El Trago', 'Licores Don Pepe'], letreros: [['#111111', '#ffcc00'], ['#0d3b66', '#faf0ca']] },
 ];
 
+export const ATLAS_W = PALETAS_POR_FILA * TIPOS_BAHIA.length * CELDA_W;
+export const ATLAS_H = Y_LOCAL + Math.ceil(NEGOCIOS_ATLAS.length * 2 / COLUMNAS_LOCAL) * CELDA_H;
+
+/** Esquina superior izquierda (px) de la celda de un hueco. */
+const origenBahia = (tipo: number, paleta: number): [number, number] =>
+  [((paleta % PALETAS_POR_FILA) * TIPOS_BAHIA.length + tipo) * CELDA_W, Math.floor(paleta / PALETAS_POR_FILA) * CELDA_H];
+const origenLocal = (i: number): [number, number] => [(i % COLUMNAS_LOCAL) * LOCAL_W, Y_LOCAL + Math.floor(i / COLUMNAS_LOCAL) * CELDA_H];
+
 /** Rectángulo (u0, v0, u1, v1) de una celda de hueco en el atlas, con medio píxel de margen para que no se cuele la vecina. */
 export function celdaBahia(tipo: number, paleta: number): [number, number, number, number] {
-  const x0 = tipo * CELDA_W, y0 = paleta * CELDA_H, m = 1.5;
+  const [x0, y0] = origenBahia(tipo, paleta), m = 1.5;
   return [(x0 + m) / ATLAS_W, 1 - (y0 + CELDA_H - m) / ATLAS_H, (x0 + CELDA_W - m) / ATLAS_W, 1 - (y0 + m) / ATLAS_H];
 }
 
 /** Rectángulo de un frente de negocio (índice 0..23: tipo × 2 + variante). */
 export function celdaLocal(i: number): [number, number, number, number] {
-  const x0 = X_LOCAL + (i % COLUMNAS_LOCAL) * LOCAL_W, y0 = Math.floor(i / COLUMNAS_LOCAL) * CELDA_H, m = 1.5;
+  const [x0, y0] = origenLocal(i), m = 1.5;
   return [(x0 + m) / ATLAS_W, 1 - (y0 + CELDA_H - m) / ATLAS_H, (x0 + LOCAL_W - m) / ATLAS_W, 1 - (y0 + m) / ATLAS_H];
 }
 
@@ -485,18 +614,34 @@ export function crearTexturaTeja(): THREE.CanvasTexture {
 export function crearAtlasFachadas(): THREE.CanvasTexture {
   const [c, x] = lienzo(ATLAS_W, ATLAS_H);
   x.fillStyle = '#d8d2c4'; x.fillRect(0, 0, ATLAS_W, ATLAS_H);
-  const W = 128, H = 192;                                // tamaño de dibujo de una celda
+  const W = DIBUJO_W, H = 192;                           // tamaño de dibujo de una celda
   PALETAS_ATLAS.forEach((e, p) => {
     TIPOS_BAHIA.forEach((tipo, t) => {
       x.save();
-      x.translate(t * CELDA_W, p * CELDA_H);
+      x.translate(...origenBahia(t, p));
       x.scale(ESC_ATLAS, ESC_ATLAS);
       x.beginPath(); x.rect(0, 0, W, H); x.clip();
-      revoque(x, W, H, e.pared, p * 17 + t * 5);
+      const semilla = p * 17 + t * 5;
+      const antigua = (FAMILIAS_FACHADA.colonial as readonly number[]).includes(p) || (FAMILIAS_FACHADA.campestre as readonly number[]).includes(p)
+        || (FAMILIAS_FACHADA.tradicional as readonly number[]).includes(p);
+      if (e.ladrillo) muroLadrillo(x, W, H, e.pared, semilla);
+      else revoque(x, W, H, e.pared, semilla);
+      if (!e.ladrillo && antigua) desconchados(x, W, H, semilla);
       const baja = tipo === 'ventanaBaja' || tipo === 'puerta' || tipo === 'garaje';
-      if (baja) { x.fillStyle = e.zocalo; x.fillRect(0, H - 34, W, 34); x.fillStyle = 'rgba(0,0,0,0.18)'; x.fillRect(0, H - 34, W, 2); }
-      else { x.fillStyle = 'rgba(255,255,255,0.35)'; x.fillRect(0, 0, W, 4); }      // moldura que marca la losa
+      if (e.ladrillo) estructuraConcreto(x, W, H, baja);
+      if (baja) {
+        const piedra = (FAMILIAS_FACHADA.colonial as readonly number[]).includes(p) || (FAMILIAS_FACHADA.campestre as readonly number[]).includes(p);
+        if (piedra) zocaloPiedra(x, W, H, 34, e.zocalo, semilla);
+        else { x.fillStyle = e.zocalo; x.fillRect(0, H - 34, W, 34); }
+        x.fillStyle = 'rgba(0,0,0,0.18)'; x.fillRect(0, H - 34, W, 2);
+      } else if (!e.ladrillo) cordonLosa(x, W, e.pared);
       const cx = W / 2, piso = baja ? H : H - 6;
+      // dintel sobre cada vano (se pinta antes que el vano para que el marco quede encima)
+      const vanos: Record<string, [number, number, number][]> = {
+        ventanaBaja: [[cx, 56, H - 148]], puerta: [[cx, 54, H - 128]], garaje: [[cx, 96, H - 118]], ventana: [[cx, 56, piso - 148]],
+        persiana: [[cx, 56, piso - 148]], doble: [[cx, 82, piso - 142]], balcon: [[cx, 64, piso - 138]],
+      };
+      for (const [vx, vw, vy] of vanos[tipo] ?? []) dintel(x, vx, vw, vy, e);
       switch (tipo) {
         case 'ventanaBaja': ventana(x, cx, H - 52, 56, 96, e, e.reja, false); break;
         case 'puerta': puerta(x, cx, H, 54, 128, e.puerta, e.marcos); break;
@@ -520,7 +665,7 @@ export function crearAtlasFachadas(): THREE.CanvasTexture {
       const i = t * 2 + v, [fondo, tinta] = n.letreros[v];
       const e = PALETAS_ATLAS[(t + v * 2) % PALETAS_ATLAS.length];
       x.save();
-      x.translate(X_LOCAL + (i % COLUMNAS_LOCAL) * LOCAL_W, Math.floor(i / COLUMNAS_LOCAL) * CELDA_H);
+      x.translate(...origenLocal(i));
       x.scale(ESC_ATLAS, ESC_ATLAS);
       x.beginPath(); x.rect(0, 0, 256, 192); x.clip();
       pintarFrenteNegocio(x, 256, 192, { nombre: n.nombres[(t + v) % n.nombres.length], subtitulo: n.subtitulo, fondo, tinta, frente: n.frente, interior: n.interior, bandera: n.bandera }, e, t * 7 + v);

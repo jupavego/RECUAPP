@@ -1,7 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { CargadorComponent } from '../../../../shared/components/cargador/cargador.component';
 import { PERIODO_CERCA, crearTexturaCercas, filaCerca } from '../../utils/cercas';
-import { NEGOCIOS_ATLAS, PALETAS_ATLAS, celdaBahia, celdaLocal, crearAtlasFachadas, crearTexturaTeja } from '../../utils/fachadas';
+import { FAMILIAS_FACHADA, FamiliaFachada, NEGOCIOS_ATLAS, PALETAS_ATLAS, celdaBahia, celdaLocal, crearAtlasFachadas, crearTexturaTeja } from '../../utils/fachadas';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import {
@@ -120,10 +120,14 @@ const FACTOR_VIVIENDAS = 1.15;
 const AREA_VIVIENDA: [number, number] = [30, 250];
 /** Una huella rural de este tamaño (m²) o mayor, de uno o dos pisos y sin otro uso, es una bodega: cubierta de lámina en vez de teja. */
 const AREA_BODEGA = 350;
-/** Los edificios son diminutos frente al municipio: se agrandan en vertical para que se lean. */
-const ESCALA_EDIFICIOS = 3.2;
-/** Las construcciones del catastro llevan pisos reales (3 m cada uno): con la misma exageración se verían como torres, así que se agrandan menos. */
-const ESCALA_CATASTRO = 2.2;
+/**
+ * Altura de las construcciones: pisos de 3 m reales × ESCALA_ALTURA, la misma para el catastro y el complemento. En planta todo es
+ * real (huellas, calles, autos y personas: ESCALA_ACTIVOS = 1); solo la altura se exagera un poco para que se lea desde lejos.
+ */
+const ESCALA_ALTURA = 1.4;
+/** equipamientos sobre la calzada: holgura mínima (m) al borde, corrida máxima (m) y cuánto se pueden achicar (sitios fijos menos) */
+const DESPEJE = 0.3, DESPEJE_CORRIDA = 20, DESPEJE_MIN = 0.6, DESPEJE_MIN_FIJO = 0.8;
+const ALTO_PISO = 3;
 /** lado (m) de las teselas en que se parten edificios, árboles y terreno para descartar lo que no se ve */
 const TESELA = 1500;
 /** lado (m) de las teselas de árboles: más chicas que TESELA para que la GPU descarte los que quedan fuera del encuadre */
@@ -157,7 +161,40 @@ const TESELA_FACHADA = 400;
 const DISTANCIA_FACHADA = 900;
 const ANCHO_BAHIA = 4.4;
 const LARGO_FACHADA_MIN = 5;
+/** con el catastro ordenado: cuántos muros libres de una construcción llevan fachada, como mucho */
+const LADOS_LIBRES_MAX = 3;
+/** muro libre sin puerta más corto que esto queda liso (la puerta va aunque su muro sea corto) */
+const LARGO_LIBRE_MIN = 3;
 const PALETAS_COLOR = PALETAS_ATLAS.map(p => new THREE.Color(p.pared));
+/** Alrededor del parque principal (m) las casas de 1 y 2 pisos son casonas coloniales: cal blanca y madera ocre. */
+const RADIO_COLONIAL = 230;
+const PARQUE_LON = -75.446118, PARQUE_LAT = 6.377512;
+/**
+ * Mezcla de familias de fachada por clase de construcción del catastro: [familia, peso]. Sale de lo que se ve en Girardota: en el
+ * barrio, casas pintadas de colores con mucho ladrillo a la vista y algo de casa moderna; en el campo, casas de finca y ladrillo.
+ */
+const MEZCLAS: Record<string, [FamiliaFachada, number][]> = {
+  colonial: [['colonial', 7], ['tradicional', 3]],
+  casa: [['tradicional', 5], ['ladrillo', 3], ['moderna', 1.5], ['urbana', 0.5]],
+  tresPisos: [['ladrillo', 4], ['tradicional', 3], ['urbana', 2], ['moderna', 1]],
+  edificio: [['urbana', 5], ['moderna', 4], ['ladrillo', 1]],
+  torre: [['moderna', 6], ['urbana', 4]],
+  comercio: [['tradicional', 4], ['urbana', 4], ['moderna', 2]],
+  rural: [['campestre', 5], ['ladrillo', 3], ['tradicional', 2]],
+  conjunto: [['moderna', 5], ['tradicional', 3], ['ladrillo', 2]],
+};
+/** Elige una paleta del atlas: la familia según la mezcla y, dentro de ella, la paleta, con dos números al azar en [0, 1). */
+function paletaDe(mezcla: [FamiliaFachada, number][], r1: number, r2: number): number {
+  const total = mezcla.reduce((s, [, w]) => s + w, 0);
+  let x = r1 * total;
+  for (const [f, w] of mezcla) {
+    if ((x -= w) < 0) { const ps = FAMILIAS_FACHADA[f]; return ps[Math.floor(r2 * ps.length)]; }
+  }
+  const ps = FAMILIAS_FACHADA[mezcla[0][0]];
+  return ps[0];
+}
+/** Número al azar estable en [0, 1) a partir de un entero y una sal. */
+const aleatorio = (n: number, sal: number): number => ((((n + 1) * 2654435761) ^ (sal * 40503)) >>> 0) % 10007 / 10007;
 interface LadoFachada { i: number; j: number; x0: number; z0: number; dx: number; dz: number; nx: number; nz: number; largo: number }
 /** scripts/generar_cercas.py: linderos de los predios urbanos (u) y rurales (r), como líneas abiertas. */
 interface Cercas { k: number; u: number[][]; r: number[][] }
@@ -173,10 +210,10 @@ const CERCA_COLORES = ['#ffffff', '#f6e3b0', '#bcd7e6', '#cfe3c0', '#f0c9b8', '#
 /** metros de techo que cubre una repetición de la textura de teja */
 const ESCALA_TEJA = 3;
 interface TeselaTeja { pos: number[]; uv: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[] }
-interface PendienteFachada { lado: LadoFachada; a: [number, number]; c: [number, number]; b: { n: number; hash: number; pisos: number; uso: number; pal: number; suelo: number; techo: number; id: number; peso: number } }
+interface PendienteFachada { lado: LadoFachada; a: [number, number]; c: [number, number]; b: { n: number; hash: number; pisos: number; uso: number; pal: number; vari: number; garaje: number; puerta: number; suelo: number; techo: number; id: number; peso: number } }
 interface TeselaFachada { pos: number[]; uv: number[]; nor: number[]; idx: number[]; ids: number[]; pesos: number[]; sx: number; sz: number; k: number }
 /** Ancho dibujado de las vías por clase (principal, local, sendero), en metros del modelo. */
-const ANCHO_VIA = [34, 13, 6];
+const ANCHO_VIA = [34, 13, 3];
 /** Arbolado de calle: separación media entre árboles (m) a cada lado y fracción de sitios que se siembran. */
 const PASO_ARBOL_CALLE = 20, FRACCION_ARBOL_CALLE = 0.4;
 /** Repinta de grava o tierra las vías que la red oficial (IGAC) dice que no están pavimentadas (vias-estado-<id>.json). */
@@ -463,6 +500,10 @@ interface Compacto {
   r?: number[];
   /** catastro asentado (scripts/asentar_vias_edificios.py): piso de cada construcción, el nivel de la acera frente a ella (cm sobre el mínimo del relieve, sin exagerar), o null */
   n?: (number | null)[];
+  /** catastro ordenado (scripts/ordenar_viviendas.py): acceso = muro × 1000 + posición de la puerta (0-99) × 10 + garaje (0/1), o -1 */
+  a?: number[];
+  /** muros de fachada (libres, no medianeras) como máscara de bits: bit i = muro del vértice i al i+1 */
+  f?: number[];
 }
 
 /** scripts/generar_jardines.py: contornos de patios y jardines del casco urbano (j) y puntos de árboles (a) y matas (m) de cada uno. */
@@ -2302,8 +2343,10 @@ export class Mapa3dComponent implements AfterViewInit {
       foto: this.cargarImagen(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`),
       vias: this.http.get<Compacto>(`data/mapa3d/vias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasEstado: this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
-      // el catastro asentado trae las casas alineadas con su calle y el piso al nivel de la acera; si falta, el crudo
-      edificios: this.http.get<Compacto>(`data/mapa3d/catastro-asentado-${ID_MUNICIPIO}.json`).pipe(
+      // el catastro ordenado (sin duplicados, con muros libres y la puerta de cada casa) sale del asentado, que trae las casas
+      // alineadas con su calle y el piso al nivel de la acera; si faltan, el crudo
+      edificios: this.http.get<Compacto>(`data/mapa3d/catastro-ordenado-${ID_MUNICIPIO}.json`).pipe(
+        catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-asentado-${ID_MUNICIPIO}.json`)),
         catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-${ID_MUNICIPIO}.json`)), catchError(() => of(null))),
       rasante: this.http.get<DatosRasante>(`data/mapa3d/rasante-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       cauces: this.http.get<Cauces>(`data/mapa3d/cauces-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
@@ -2336,6 +2379,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           this.rasante = rasante?.v?.length ? new Rasante(rasante, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
           this.fabricas = this.ubicarIndustrias(industrias, vias, industriasCat);
+          this.despejarFabricas(this.fabricas);
           this.equipamientos = await this.ubicarEquipamientos(puntos, vias, ajustes);
           if (this.destruido) return;
           this.nivelarPlazas();
@@ -2655,6 +2699,22 @@ export class Mapa3dComponent implements AfterViewInit {
     const v = h(x0, y0) * (1 - tx) * (1 - ty) + h(x1, y0) * tx * (1 - ty)
       + h(x0, y1) * (1 - tx) * ty + h(x1, y1) * tx * ty;
     return (v - min) * EXAGERACION;
+  }
+
+  /**
+   * Altura del terreno tal como se dibuja: la mayor entre la interpolación (alturaEn) y el triángulo de la malla que cae ahí
+   * (diagonal de b a c, como en construirTerreno). Lo que se pega al suelo con ella no queda ni flotando ni enterrado.
+   */
+  private alturaSuelo(lon: number, lat: number): number {
+    const { bbox: [o, s, e, n], nx, ny, min } = this.relieve;
+    const fx = Math.min(Math.max((lon - o) / (e - o), 0), 1) * (nx - 1);
+    const fy = Math.min(Math.max((n - lat) / (n - s), 0), 1) * (ny - 1);
+    const x0 = Math.min(Math.floor(fx), nx - 2), y0 = Math.min(Math.floor(fy), ny - 2);
+    const tx = fx - x0, ty = fy - y0;
+    const h = (x: number, y: number) => this.alturas[y * nx + x] / 10;
+    const a = h(x0, y0), b = h(x0 + 1, y0), c = h(x0, y0 + 1), d = h(x0 + 1, y0 + 1);
+    const tri = tx + ty <= 1 ? a + (b - a) * tx + (c - a) * ty : d + (c - d) * (1 - tx) + (b - d) * (1 - ty);
+    return Math.max(this.alturaEn(lon, lat), (tri - min) * EXAGERACION);
   }
 
   /** Traza los anillos de una geometría (lat/lon) sobre un canvas que cubre todo el bbox. */
@@ -3106,16 +3166,17 @@ export class Mapa3dComponent implements AfterViewInit {
    * Agrega al grupo una cinta de `ancho` metros (el ancho total) pegada al relieve a lo largo de la línea
    * [lon, lat]. `periodo` es el largo de un ciclo de la textura a lo largo de la cinta.
    */
-  private agregarCinta(g: GrupoCinta, linea: [number, number][], ancho: number, periodo: number, sobreRasante = false): void {
+  private agregarCinta(g: GrupoCinta, linea: [number, number][], ancho: number, periodo: number, sobreRasante = false, alSuelo = false): void {
     // las líneas que cruzan el borde del terreno se recortan: fuera de él quedarían flotando
     const [bo, bs, be, bn] = this.relieve.bbox;
     const crudo = linea.filter(q => q[0] >= bo && q[0] <= be && q[1] >= bs && q[1] <= bn);
     if (crudo.length < 2) return;
-    // se densifica (un punto cada ~30 m) para que la cinta siga el relieve
+    // se densifica (un punto cada ~30 m; cada ~6 m si va pegada al suelo) para que la cinta siga el relieve
+    const paso = alSuelo ? 6 : 30;
     const pts: [number, number][] = [crudo[0]];
     for (let i = 1; i < crudo.length; i++) {
       const a = crudo[i - 1], b = crudo[i];
-      const pasos = Math.max(1, Math.ceil(Math.hypot((b[0] - a[0]) * this.mLon, (b[1] - a[1]) * this.mLat) / 30));
+      const pasos = Math.max(1, Math.ceil(Math.hypot((b[0] - a[0]) * this.mLon, (b[1] - a[1]) * this.mLat) / paso));
       for (let t = 1; t <= pasos; t++) pts.push([a[0] + (b[0] - a[0]) * t / pasos, a[1] + (b[1] - a[1]) * t / pasos]);
     }
     const mitad = ancho / 2;
@@ -3134,7 +3195,14 @@ export class Mapa3dComponent implements AfterViewInit {
         const ex = xs[i] - xs[i - 1], ez = zs[i] - zs[i - 1], el = Math.hypot(ex, ez) || 1;
         ancho1 = mitad / Math.max(0.6, (dx * ex + dz * ez) / el);
       }
+      // pegada al suelo (senderos): cada borde a 40 cm sobre el terreno dibujado; si no, 3 m sobre el terreno del eje
       let ya = this.alturaEn(q[0], q[1]) + 3, yb = ya, ma = ancho1, mb = ancho1;
+      if (alSuelo) {
+        const sl = (x: number, z: number) => this.alturaSuelo(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat) + 0.4;
+        const centro = sl(xs[i], zs[i]);
+        ya = Math.max(centro, sl(xs[i] - dz * ma, zs[i] + dx * ma));
+        yb = Math.max(centro, sl(xs[i] + dz * mb, zs[i] - dx * mb));
+      }
       // encima de una vía de la rasante (estado del pavimento): su mismo ancho y su misma superficie, apenas por encima
       const c = sobreRasante ? this.rasante?.consultar(xs[i], zs[i]) : null;
       if (c && c.d < 3) {
@@ -3312,7 +3380,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); }
       // con rasante, las principales y locales salen de ella (ancho entre fachadas y altura asentada); los senderos, de siempre
       if (v[0] > 2 || (ras && v[0] < 2)) continue;
-      this.agregarCinta(grupos[v[0]], this.desdeDeltas(v, d.k, 1), ANCHO_VIA[v[0]], ANCHO_VIA[v[0]] * 1.8);
+      this.agregarCinta(grupos[v[0]], this.desdeDeltas(v, d.k, 1), ANCHO_VIA[v[0]], ANCHO_VIA[v[0]] * 1.8, false, v[0] === 2);
     }
     if (ras) for (const t of ras.tramos) {
       if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); }
@@ -4066,7 +4134,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (!base?.e || !this.poblacion) return base;
     const quitar = this.ajustarAPoblacion(base.e, base.k, this.poblacion, anio, base.r);
     const sin = <T>(a?: T[]) => a?.filter((_, n) => !quitar.has(n));
-    return { ...base, e: sin(base.e), p: sin(base.p), u: sin(base.u), r: sin(base.r), n: sin(base.n) };
+    return { ...base, e: sin(base.e), p: sin(base.p), u: sin(base.u), r: sin(base.r), n: sin(base.n), a: sin(base.a), f: sin(base.f) };
   }
 
   /** Población y viviendas dibujadas de una vereda en el año elegido. */
@@ -4149,7 +4217,9 @@ export class Mapa3dComponent implements AfterViewInit {
       const urbano = real ? !hilera && !industria && (pisos >= 4 || area > 900 || (uso === 1 && area > 400))
         : denso && (area > AREA_VIVIENDA[1] || (area > 120 && hash > 0.85));
       const casa = real ? hilera || (!urbano && !industria && area <= 400) : area <= AREA_VIVIENDA[1] && !urbano;
-      const h = real ? e[0] * ESCALA_CATASTRO : (urbano ? 3 * (3 + Math.floor(hash * 2.2)) * 0.6 : denso ? 3 * (1 + Math.floor(hash * 3)) * 0.6 : e[0] || 4.5 + hash * 4) * ESCALA_EDIFICIOS;
+      // complemento sin pisos: en lo urbano de 3 a 5 pisos, en lo denso de 1 a 3, en el campo los que da su altura (o 1-2)
+      const pisosEst = real ? pisos : urbano ? 3 + Math.floor(hash * 2.2) : denso ? 1 + Math.floor(hash * 3) : Math.max(1, Math.min(2, Math.round((e[0] || 4.5 + hash * 4) / ALTO_PISO)));
+      const h = (real ? e[0] : pisosEst * ALTO_PISO) * ESCALA_ALTURA;
       // piso: el nivel de la acera frente a la casa (catastro asentado), para que la puerta quede al ras de la calle y no tapada;
       // sin él, el punto más bajo de la huella. Las paredes bajan siempre hasta 4 m bajo el terreno más bajo (zócalo en ladera).
       const bajo = Math.min(...ring.map(q => this.alturaEn(q[0], q[1])));
@@ -4158,12 +4228,36 @@ export class Mapa3dComponent implements AfterViewInit {
       const peso = id >= 0 ? this.pesoBorde(cLon, cLat, id) : 0;
       let pared = industria ? BODEGAS[n % BODEGAS.length] : real && uso === 1 && !casa ? COMERCIALES[n % COMERCIALES.length] : urbano ? URBANOS[n % URBANOS.length] : casa ? (denso && n % 2 ? URBANOS[n % URBANOS.length] : LADRILLOS[n % LADRILLOS.length]) : PAREDES[n % PAREDES.length];
       const tejado = industria ? CUBIERTAS[(n * 5 + Math.floor(hash * 7)) % CUBIERTAS.length] : urbano ? LOSA : casa ? TEJAS[n % TEJAS.length] : TECHOS[(n * 7 + Math.floor(hash * 10)) % TECHOS.length];
-      // fachada con ventanas, puertas, balcones o letrero en el lado más largo de los edificios del casco urbano del catastro
-      const lados = real && d.r?.[n] === 0 && !industria ? this.ladosDeFachada(xs, zs) : [];
+      // fachada con ventanas, puertas, balcones o letrero en las construcciones del catastro (urbano y rural) y en las casas del complemento
+      // (Overture/OSM). Con el catastro ordenado (scripts/ordenar_viviendas.py) va en los muros libres —las medianeras quedan lisas— y la
+      // puerta en el muro y el punto que dan a la vía; sin él, en los dos lados más largos. La paleta sale de la clase de construcción (MEZCLAS).
+      const origen = d.r?.[n];
+      const acc = d.a?.[n] ?? -1, mascara = d.f?.[n];
+      const muroPuerta = acc >= 0 ? Math.floor(acc / 1000) : -1;
+      const lados = industria || !(real || (casa && area >= 30)) ? []
+        : mascara != null ? this.ladosLibres(xs, zs, mascara, muroPuerta) : this.ladosDeFachada(xs, zs);
       if (lados.length) {
-        const pal = urbano ? 4 : Math.floor(hash * 4);
+        const pf = Math.max(1, real ? Math.round(e[0] / ALTO_PISO) || pisos : pisosEst);
+        const dParque = Math.hypot((cLon - PARQUE_LON) * this.mLon, (cLat - PARQUE_LAT) * this.mLat);
+        const clase = origen === 1 ? (uso === 1 ? 'comercio' : 'rural')
+          : !real || hilera ? (denso ? 'conjunto' : 'rural')
+          : uso === 1 ? 'comercio'
+          : pf >= 6 ? 'torre' : urbano ? 'edificio' : pf >= 3 ? 'tresPisos' : dParque < RADIO_COLONIAL ? 'colonial' : 'casa';
+        // las casas de un mismo conjunto se pintan igual: la paleta sale de una celda de 36 m y no de cada casa
+        const semilla = clase === 'conjunto' ? Math.floor(this.aX(cLon) / 36) * 7919 + Math.floor(this.aZ(cLat) / 36) : n;
+        const pal = paletaDe(MEZCLAS[clase], aleatorio(semilla, 1), aleatorio(semilla, 2));
+        const familia = (Object.keys(FAMILIAS_FACHADA) as FamiliaFachada[]).find(f => (FAMILIAS_FACHADA[f] as readonly number[]).includes(pal));
+        const garaje = familia === 'moderna' || familia === 'ladrillo' ? 0.5 : familia === 'urbana' || clase === 'conjunto' ? 0.35 : familia === 'campestre' ? 0 : 0.12;
         pared = PALETAS_COLOR[pal];
-        lados.forEach((lado, q) => pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q, hash: (hash + q * 0.37) % 1, pisos, uso, pal, suelo: nivel != null ? piso : NaN, techo, id, peso } }));
+        const vari = aleatorio(n, 3);
+        // puerta: con acceso conocido, solo en su muro y en su punto (y garaje solo si la vía es de carros y está al frente); si no, al azar
+        const conAcceso = mascara != null && muroPuerta >= 0;
+        lados.forEach((lado, q) => {
+          const esAcceso = lado.i === muroPuerta;
+          const puerta = !conAcceso ? NaN : esAcceso ? Math.floor(acc / 10) % 100 / 100 : -1;
+          const gar = !conAcceso ? garaje : esAcceso && acc % 10 === 1 ? Math.max(garaje, 0.25) : 0;
+          pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q, hash: (hash + q * 0.37) % 1, pisos: pf, uso, pal, vari: (vari + q * 0.29) % 1, garaje: gar, puerta, suelo: nivel != null ? piso : NaN, techo, id, peso } });
+        });
       }
       const clave = this.claveTesela(this.aX(cLon), this.aZ(cLat));
       let t = teselas.get(clave);
@@ -4204,7 +4298,7 @@ export class Mapa3dComponent implements AfterViewInit {
         if (cuadro) {
           const largo = (i: number, j: number) => Math.hypot(xs[cuadro[j]] - xs[cuadro[i]], zs[cuadro[j]] - zs[cuadro[i]]);
           const q = largo(0, 1) >= largo(1, 2) ? cuadro : [cuadro[1], cuadro[2], cuadro[3], cuadro[0]];
-          const sube = Math.min(largo(1, 2), largo(0, 1)) * 0.3 * ESCALA_EDIFICIOS / 2;
+          const sube = Math.min(largo(1, 2), largo(0, 1)) * 0.3 * ESCALA_ALTURA / 2;     // teja con ~30 % de pendiente
           const m1 = [(xs[q[1]] + xs[q[2]]) / 2, (zs[q[1]] + zs[q[2]]) / 2], m2 = [(xs[q[3]] + xs[q[0]]) / 2, (zs[q[3]] + zs[q[0]]) / 2];
           const P = (i: number, c: THREE.Color) => poner(xs[q[i]], techo, zs[q[i]], c);
           if (conTeja) {
@@ -4349,10 +4443,32 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /**
+   * Muros libres del catastro ordenado (máscara de bits de scripts/ordenar_viviendas.py): todos los que no son medianera, los más
+   * largos primero y hasta LADOS_LIBRES_MAX, más el de la puerta aunque sea corto.
+   */
+  private ladosLibres(xs: number[], zs: number[], mascara: number, muroPuerta: number): LadoFachada[] {
+    const cx = xs.reduce((a, v) => a + v, 0) / xs.length, cz = zs.reduce((a, v) => a + v, 0) / zs.length;
+    const lados: LadoFachada[] = [];
+    let puerta: LadoFachada | undefined;
+    for (let i = 0; i < xs.length && i < 31; i++) {
+      if (!(mascara & (1 << i))) continue;
+      const j = (i + 1) % xs.length, largo = Math.hypot(xs[j] - xs[i], zs[j] - zs[i]);
+      if (largo < 1) continue;
+      const dx = (xs[j] - xs[i]) / largo, dz = (zs[j] - zs[i]) / largo;
+      let nx = dz, nz = -dx;
+      if (nx * ((xs[i] + xs[j]) / 2 - cx) + nz * ((zs[i] + zs[j]) / 2 - cz) < 0) { nx = -nx; nz = -nz; }
+      const lado = { i, j, x0: xs[i], z0: zs[i], dx, dz, nx, nz, largo };
+      if (i === muroPuerta) puerta = lado; else if (largo >= LARGO_LIBRE_MIN) lados.push(lado);
+    }
+    const otros = lados.sort((a, b) => b.largo - a.largo).slice(0, puerta ? LADOS_LIBRES_MAX - 1 : LADOS_LIBRES_MAX);
+    return puerta ? [puerta, ...otros] : otros;
+  }
+
+  /**
    * Pone los cuadros de fachada de un edificio: un cuadro por hueco y por piso, con la celda del atlas que le toca. La planta baja
    * de un local comercial es un solo frente con letrero; la de una casa lleva puerta al centro y ventanas con reja.
    */
-  private agregarFachada(mapa: Map<number, TeselaFachada>, l: LadoFachada, b: { n: number; hash: number; pisos: number; uso: number; pal: number; suelo: number; techo: number; id: number; peso: number }): void {
+  private agregarFachada(mapa: Map<number, TeselaFachada>, l: LadoFachada, b: { n: number; hash: number; pisos: number; uso: number; pal: number; vari: number; garaje: number; puerta: number; suelo: number; techo: number; id: number; peso: number }): void {
     const cx = l.x0 + l.dx * l.largo / 2, cz = l.z0 + l.dz * l.largo / 2;
     const clave = Math.floor((cx + this.ancho / 2) / TESELA_FACHADA) + Math.floor((cz + this.alto / 2) / TESELA_FACHADA) * 1000;
     let t = mapa.get(clave);
@@ -4360,9 +4476,18 @@ export class Mapa3dComponent implements AfterViewInit {
     t.sx += cx; t.sz += cz; t.k++;
     const pisos = Math.max(1, b.pisos), alto = (b.techo - b.suelo) / pisos, eps = 0.4;
     const nb = Math.max(1, Math.round(l.largo / ANCHO_BAHIA)), w = l.largo / nb;
-    const local = b.uso === 1 && b.pisos >= 1;
+    // el local comercial abre hacia la vía: con acceso conocido, solo en el muro de la puerta
+    const local = b.uso === 1 && b.pisos >= 1 && b.puerta !== -1;
     const estiloAlto = Math.floor(b.hash * 4 * 97) % 4;                       // ventana, balcón, persiana o doble
     const TIPO_ALTO = [3, 4, 5, 6][estiloAlto === 1 && pisos < 2 ? 0 : estiloAlto];
+    const TIPO_ALTERNO = TIPO_ALTO === 6 || TIPO_ALTO === 4 ? 3 : 6;
+    const arreglo = Math.floor(b.vari * 4);
+    // puerta: en el punto de acceso que da a la vía (scripts/ordenar_viviendas.py), ninguna en los demás muros; sin ese dato, al centro
+    // (la mitad de las veces) o en una punta. El garaje, si cabe, en la punta más lejana de la puerta.
+    const vp = b.vari * 7 % 1;
+    const kPuerta = b.puerta === -1 ? -1 : !Number.isNaN(b.puerta) ? Math.min(nb - 1, Math.floor(b.puerta * nb))
+      : nb === 1 ? 0 : vp < 0.5 ? Math.floor(nb / 2) : vp < 0.75 ? 0 : nb - 1;
+    const kGaraje = kPuerta < 0 || nb < 2 || b.vari * 13 % 1 >= b.garaje ? -1 : kPuerta < nb / 2 ? nb - 1 : 0;
     const cuadro = (u: [number, number, number, number], a: number, c: number, y0: number, y1: number) => {
       const ax = l.x0 + l.dx * a + l.nx * eps, az = l.z0 + l.dz * a + l.nz * eps, bx = l.x0 + l.dx * c + l.nx * eps, bz = l.z0 + l.dz * c + l.nz * eps;
       const v = t!.pos.length / 3;
@@ -4380,8 +4505,14 @@ export class Mapa3dComponent implements AfterViewInit {
       }
       for (let k = 0; k < nb; k++) {
         let tipo: number;
-        if (f === 0) tipo = k === Math.floor(nb / 2) ? 1 : nb > 1 && k === 0 && b.hash > 0.8 ? 2 : 0;
-        else tipo = b.hash * 10 % 1 > 0.88 && k % 2 ? 7 : TIPO_ALTO;
+        if (f === 0) tipo = k === kPuerta ? 1 : k === kGaraje ? 2 : 0;
+        else if (b.hash * 10 % 1 > 0.88 && k % 2) tipo = 7;
+        else switch (arreglo) {
+          case 1: tipo = k % 2 ? TIPO_ALTERNO : TIPO_ALTO; break;                 // huecos alternos
+          case 2: tipo = k === kPuerta ? 4 : TIPO_ALTO; break;                    // balcón sobre la puerta
+          case 3: tipo = f === pisos - 1 && pisos > 2 ? 5 : TIPO_ALTO; break;     // último piso con persianas
+          default: tipo = TIPO_ALTO;
+        }
         cuadro(celdaBahia(tipo, b.pal), k * w, (k + 1) * w, y0, y1);
       }
     }
@@ -4412,8 +4543,17 @@ export class Mapa3dComponent implements AfterViewInit {
         for (const k of capa.porPieza[id] ?? []) capa.atributo.setY(k, capa.base[k] + alto * capa.peso[k]);
       });
       capa.atributo.needsUpdate = true;
-      this.mallasFachadas.push({ malla, centro: new THREE.Vector3(t.sx / t.k, 0, t.sz / t.k) });
+      this.mallasFachadas.push({ malla, centro: new THREE.Vector3(t.sx / t.k, this.pisoDe(geo), t.sz / t.k) });
     }
+  }
+
+  /**
+   * Nivel más bajo de una tesela: la cámara se mide por su altura sobre él y no sobre el fondo del relieve; si no, en las veredas altas
+   * (más de 1.800 m sobre el valle) las fachadas y cercas nunca entraban en la distancia de dibujo.
+   */
+  private pisoDe(geo: THREE.BufferGeometry): number {
+    geo.computeBoundingBox();
+    return geo.boundingBox!.min.y;
   }
 
   /** Las fachadas detalladas solo existen para la cámara que está cerca de la tesela. */
@@ -4421,7 +4561,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const cam = this.camara.position;
     for (const f of this.mallasFachadas) {
       const dx = cam.x - f.centro.x, dz = cam.z - f.centro.z;
-      f.malla.visible = Math.hypot(dx, cam.y * 0.5, dz) < DISTANCIA_FACHADA;
+      f.malla.visible = Math.hypot(dx, (cam.y - f.centro.y) * 0.5, dz) < DISTANCIA_FACHADA;
     }
   }
 
@@ -4524,7 +4664,7 @@ export class Mapa3dComponent implements AfterViewInit {
         for (const k of capa.porPieza[id] ?? []) capa.atributo.setY(k, capa.base[k] + alto * capa.peso[k]);
       });
       capa.atributo.needsUpdate = true;
-      this.mallasCercas.push({ malla, centro: new THREE.Vector3(t.sx / t.k, 0, t.sz / t.k), alcance: t.urbano ? DISTANCIA_CERCA_URBANA : DISTANCIA_CERCA_RURAL });
+      this.mallasCercas.push({ malla, centro: new THREE.Vector3(t.sx / t.k, this.pisoDe(geo), t.sz / t.k), alcance: t.urbano ? DISTANCIA_CERCA_URBANA : DISTANCIA_CERCA_RURAL });
     }
   }
 
@@ -4532,7 +4672,7 @@ export class Mapa3dComponent implements AfterViewInit {
   private actualizarCercas(): void {
     const cam = this.camara.position;
     for (const f of this.mallasCercas) {
-      f.malla.visible = Math.hypot(cam.x - f.centro.x, cam.y * 0.5, cam.z - f.centro.z) < f.alcance;
+      f.malla.visible = Math.hypot(cam.x - f.centro.x, (cam.y - f.centro.y) * 0.5, cam.z - f.centro.z) < f.alcance;
     }
   }
 
@@ -5753,6 +5893,7 @@ export class Mapa3dComponent implements AfterViewInit {
       colocar(lista[i], i);
       if (i % 6 === 5 && await this.ceder()) return out;
     }
+    this.despejarDeVias(out, holgura);
     // sin edificio propio: el modelo del sitio ya las dibuja; van al final para que el clic sobre la malla no las confunda con el sitio
     for (const p of partes) {
       const parte = PARTES.get(p.n)!, s = sitiosPuestos.get(parte.sitio);
@@ -5815,6 +5956,80 @@ export class Mapa3dComponent implements AfterViewInit {
       });
     }
     return res;
+  }
+
+  /**
+   * Ningún equipamiento pisa la calzada: se revisa su huella girada (losa del modelo) contra la vía con la misma medida que dibuja
+   * el mapa (Rasante.consultar, con puntas y codos redondos). Si la pisa, se corre hasta DESPEJE_CORRIDA m hacia donde quepa y, si
+   * no basta, se achica de a 5 % hasta DESPEJE_MIN. Los sitios fijos (medidos en la realidad) no se corren: solo se achican sobre
+   * su centro, hasta DESPEJE_MIN_FIJO; los que comparten edificio con otros lugares (PARTES) no se tocan, para no mover sus pines.
+   */
+  private despejarDeVias(out: typeof this.equipamientos, holgura: (x: number, z: number) => number): void {
+    const borde = (x: number, z: number) => this.rasante ? (this.rasante.consultar(x, z)?.d ?? 99) : holgura(x, z);
+    const conPartes = new Set([...PARTES.values()].map(p => p.sitio));
+    const peor = (x: number, z: number, yaw: number, w: number, d: number) => {
+      const cy = Math.cos(yaw), sn = Math.sin(yaw);
+      let m = Infinity;
+      for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
+        const a = i / 5 * w / 2, b = j / 5 * d / 2;
+        m = Math.min(m, borde(x + a * cy + b * sn, z - a * sn + b * cy));
+      }
+      return m;
+    };
+    const corridas: [number, number][] = [[0, 0]];
+    for (let r = 2; r <= DESPEJE_CORRIDA; r += 2) for (let k = 0; k < 16; k++) corridas.push([r * Math.cos(k * Math.PI / 8), r * Math.sin(k * Math.PI / 8)]);
+    let arreglados = 0;
+    const sinArreglo: string[] = [];
+    for (const o of out) {
+      const m = o.datos.modelo;
+      if (!m.piezas.length || m.sobreVia || m.plaza || conPartes.has(o.n)) continue;
+      const [w, d] = m.losa ?? m.huella ?? [m.radio * 2, m.radio * 2], yaw = o.yaw ?? 0;
+      if (peor(o.x, o.z, yaw, w, d) >= DESPEJE) continue;
+      const fijo = SITIOS_FIJOS.has(o.n);
+      let hecho: [number, number, number] | null = null;
+      for (let f = 1; f >= (fijo ? DESPEJE_MIN_FIJO : DESPEJE_MIN) - 1e-6 && !hecho; f -= 0.05) {
+        for (const [dx, dz] of fijo ? [[0, 0] as [number, number]] : corridas) {
+          if (peor(o.x + dx, o.z + dz, yaw, w * f, d * f) >= DESPEJE) { hecho = [dx, dz, f]; break; }
+        }
+      }
+      if (!hecho) { sinArreglo.push(o.n); continue; }
+      const [dx, dz, f] = hecho;
+      if (f < 1) {
+        m.piezas.forEach(pz => pz.g.scale(f, 1, f));
+        m.radio *= f;
+        if (m.losa) m.losa = [m.losa[0] * f, m.losa[1] * f];
+        if (m.huella) m.huella = [m.huella[0] * f, m.huella[1] * f];
+        o.r *= f;
+      }
+      o.x += dx; o.z += dz;
+      o.lon = this.lon0 + o.x / this.mLon; o.lat = this.lat0 - o.z / this.mLat;
+      arreglados++;
+    }
+    if (arreglados || sinArreglo.length) console.info(`[mapa3d] equipamientos despejados de la calzada: ${arreglados}${sinArreglo.length ? `; sin arreglo: ${sinArreglo.join(', ')}` : ''}`);
+  }
+
+  /** Las bodegas de las fábricas (contorno real del catastro o su radio) tampoco pisan la calzada: se corren hasta DESPEJE_CORRIDA m. */
+  private despejarFabricas(lista: FabricaMapa[]): void {
+    if (!this.rasante) return;
+    const borde = (x: number, z: number) => this.rasante!.consultar(x, z)?.d ?? 99;
+    const puntos = (f: FabricaMapa): [number, number][] => {
+      const cy = Math.cos(f.yaw), sn = Math.sin(f.yaw);
+      if (f.cat?.poly) return f.cat.poly.map(([a, b]) => [a * cy + b * sn, -a * sn + b * cy] as [number, number]);
+      return Array.from({ length: 12 }, (_, k) => [Math.cos(k * Math.PI / 6) * f.r * 0.6, Math.sin(k * Math.PI / 6) * f.r * 0.6] as [number, number]);
+    };
+    const corridas: [number, number][] = [];
+    for (let r = 2; r <= DESPEJE_CORRIDA; r += 2) for (let k = 0; k < 16; k++) corridas.push([r * Math.cos(k * Math.PI / 8), r * Math.sin(k * Math.PI / 8)]);
+    for (const f of lista) {
+      const pts = puntos(f);
+      // muestras: los vértices y los puntos entre cada vértice y el centro
+      const muestras = pts.flatMap(([a, b]) => [[a, b], [a * 0.5, b * 0.5]] as [number, number][]).concat([[0, 0]]);
+      const libre = (dx: number, dz: number) => muestras.every(([a, b]) => borde(f.x + dx + a, f.z + dz + b) >= DESPEJE);
+      if (libre(0, 0)) continue;
+      const c = corridas.find(([dx, dz]) => libre(dx, dz));
+      if (!c) { console.info(`[mapa3d] ${f.n}: pisa la calzada y no cabe corriéndola ${DESPEJE_CORRIDA} m`); continue; }
+      f.x += c[0]; f.z += c[1];
+      f.lon = this.lon0 + f.x / this.mLon; f.lat = this.lat0 - f.z / this.mLat;
+    }
   }
 
   /** Función (x, z) → distancia al borde de la vía más cercana (principales y locales; los senderos no cuentan). */
@@ -5933,7 +6148,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (performance.now() - t0 > 25) { if (await this.ceder()) return e; t0 = performance.now(); }
     }
     const sin = <T>(a?: T[]) => a?.filter((_, n) => quedan[n]);
-    return { ...e, e: sin(e.e), p: sin(e.p), u: sin(e.u), r: sin(e.r), n: sin(e.n) };
+    return { ...e, e: sin(e.e), p: sin(e.p), u: sin(e.u), r: sin(e.r), n: sin(e.n), a: sin(e.a), f: sin(e.f) };
   }
 
   /**
@@ -7135,7 +7350,7 @@ export class Mapa3dComponent implements AfterViewInit {
       let largo = 48 + rnd() * 20, fondo = 30 + rnd() * 10, alto = 13 + rnd() * 3;
       if (f.parque) { largo = 50 + (largo - 48) * 0.5; fondo = 32 + (fondo - 30) * 0.4; alto = 10.5 + (alto - 13) * 0.5; }   // bodega modular
       const cat = f.cat;
-      if (cat) { largo = cat.largo; fondo = cat.fondo; alto = Math.max(9, cat.pisos * 3 * ESCALA_CATASTRO); }              // bodega real del catastro
+      if (cat) { largo = cat.largo; fondo = cat.fondo; alto = Math.max(6, cat.pisos * ALTO_PISO * ESCALA_ALTURA); }              // bodega real del catastro
       const yaw = cat ? cat.yaw : f.parque ? f.yaw : rnd() * Math.PI * 2, cos = Math.cos(yaw), sin = Math.sin(yaw);
       const alturas = [[0, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([a, b]) => this.alturaXZ(f.x + (a * (largo / 2 + 20) * esc) * cos + (b * (fondo / 2 + 15) * esc) * sin, f.z - (a * (largo / 2 + 20) * esc) * sin + (b * (fondo / 2 + 15) * esc) * cos));
       const base = Math.max(...alturas) + 1, minimo = Math.min(...alturas);
