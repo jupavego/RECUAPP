@@ -283,36 +283,55 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
   @keyframes llenar { from { stroke-dashoffset: 326.73; } }
   @keyframes brotar { from { opacity: 0; transform: translateY(8px); } }
 }
-// Pestañas con el mismo lenguaje del menú lateral: ítem sin caja, brote de color en círculo y nombre; la activa se tiñe
-// suave, su brote pasa a hoja sólida y lleva la hoja indicadora a la izquierda. Cada una con el color de su tarjeta.
-.pestanas { scroll-margin-top: calc(var(--alto-barra, 64px) + 12px); display: flex; gap: 4px; flex-wrap: wrap; padding: 4px 0 10px;
-  border-bottom: 1px solid color-mix(in srgb, var(--dark-900, #0f172a) 8%, transparent); }
+// Pestañas: riel de cristal con cuatro segmentos iguales, cada uno con el color de su tarjeta de la portada.
+// En reposo llevan una franja de su color abajo; la activa se llena de su color, su insignia pasa a hoja blanca y
+// un pico la une con el contenido de abajo. Se quedan pegadas bajo la barra al bajar por la página.
+.pestanas { position: sticky; top: calc(var(--alto-barra, 0px) + 8px); z-index: 5; scroll-margin-top: calc(var(--alto-barra, 64px) + 12px);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 6px; padding: 6px; margin: 4px 0 14px;
+  border-radius: 20px; border: 1px solid color-mix(in srgb, var(--dark-900, #0f172a) 8%, transparent);
+  background: color-mix(in srgb, var(--color-background-primary, #fff) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 1px 2px rgb(20 30 20 / .04), 0 10px 30px rgb(20 30 20 / .07); }
 .pest {
   --tinta: color-mix(in srgb, var(--c) 72%, var(--dark-900, #0f172a));
-  position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 8px;
-  border: 0; border-radius: 12px; background: none; font: inherit; font-size: .9rem; font-weight: 500; color: var(--dark-700, #334155); cursor: pointer;
-  transition: background .18s, color .18s;
-  &__insig { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%;
-    background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c);
-    transition: border-radius .25s, background .2s, color .2s, transform .25s;
-    svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } }
-  &__n { padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; font-variant-numeric: tabular-nums;
-    background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--tinta); }
-  // hoja indicadora
-  &::before { content: ''; position: absolute; left: -2px; top: 50%; width: 7px; height: 14px; border-radius: 0 100% 0 100%; background: var(--c);
-    transform: translateY(-50%) scale(0); transform-origin: left center; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); }
-  &:hover { background: color-mix(in srgb, var(--c) 7%, transparent); .pest__insig { border-radius: 4px 50% 50% 50%; transform: rotate(-8deg); } }
-  &:focus-visible { outline: 2px solid var(--c); outline-offset: 1px; }
-  &.on { background: color-mix(in srgb, var(--c) 11%, transparent); color: var(--tinta); font-weight: 700;
-    &::before { transform: translateY(-50%) scale(1); }
-    .pest__insig { background: var(--c); color: #fff; border-radius: 4px 50% 50% 50%; box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 35%, transparent); } }
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 14px 8px 9px;
+  border: 0; border-radius: 15px; background: color-mix(in srgb, var(--c) 6%, transparent); font: inherit; font-size: .95rem; font-weight: 600;
+  color: var(--dark-700, #334155); cursor: pointer; text-align: left; white-space: nowrap;
+  transition: background .25s, color .25s, box-shadow .3s, translate .3s cubic-bezier(.2, .8, .2, 1);
+  &__insig { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 11px;
+    background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c);
+    transition: border-radius .3s, background .25s, color .25s, transform .35s cubic-bezier(.3, 1.5, .5, 1);
+    svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } }
+  &__n { margin-left: auto; min-width: 26px; padding: 2px 8px; border-radius: 999px; text-align: center; font-size: .74rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--tinta); transition: background .25s, color .25s; }
+  // franja de color abajo: corta en reposo, crece al pasar el ratón
+  &::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 5px; height: 3px; border-radius: 3px; background: var(--c);
+    opacity: .35; transform: scaleX(.18); transform-origin: left center; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
+  // pico que une la pestaña activa con el contenido
+  &::before { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 3px;
+    background: var(--c); rotate: 45deg; scale: 0; transition: scale .3s cubic-bezier(.3, 1.5, .5, 1); z-index: -1; }
+  &:hover { background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--tinta);
+    &::after { transform: scaleX(1); opacity: .7; }
+    .pest__insig { border-radius: 4px 50% 50% 50%; transform: rotate(-8deg) scale(1.05); } }
+  &:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+  &.on { background: linear-gradient(135deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c) 55%); color: var(--sobre, #fff); translate: 0 -1px;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 38%, transparent), inset 0 1px 0 rgb(255 255 255 / .25);
+    &::after { opacity: 0; }
+    &::before { scale: 1; }
+    .pest__insig { background: var(--sobre, #fff); color: var(--c); border-radius: 4px 50% 50% 50%; }
+    .pest__n { background: rgb(255 255 255 / .24); color: var(--sobre, #fff); } }
 }
-:host(.tema-oscuro) .pest {
-  --tinta: color-mix(in srgb, var(--c) 80%, #fff);
-  .pest__insig { background: color-mix(in srgb, var(--c) 20%, transparent); }
-  &.on { background: color-mix(in srgb, var(--c) 16%, transparent); .pest__insig { background: var(--c); color: #121A14; } }
+:host(.tema-oscuro) {
+  .pestanas { background: color-mix(in srgb, var(--color-background-primary, #0f1712) 70%, transparent); border-color: rgb(255 255 255 / .08); }
+  .pest { --tinta: color-mix(in srgb, var(--c) 80%, #fff); color: var(--color-text-secondary, #cbd5e1);
+    .pest__insig { background: color-mix(in srgb, var(--c) 20%, transparent); }
+    &.on { color: #121A14; .pest__insig { background: #121A14; color: var(--c); } .pest__n { background: rgb(0 0 0 / .18); color: #121A14; } } }
 }
-@media (prefers-reduced-motion: reduce) { .pest, .pest__insig, .pest::before { transition: none; } }
+@media (max-width: 599px) {
+  .pestanas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pest { min-height: 48px; font-size: .88rem; gap: 8px; padding-right: 10px; &__insig { width: 32px; height: 32px; } &::before { display: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .pest, .pest__insig, .pest::before, .pest::after { transition: none; } }
 .detalle > [class^='oficial'], .detalle > .reparto2, .detalle > .equipo, .detalle > .personas, .detalle > .tabla-marco, .detalle > .prod-cab { margin-top: 2px; }
 
 /* ── Portada de un responsable: nombre y quien la dirige arriba, tres tarjetas translúcidas que abren sus pestañas ──
@@ -320,7 +339,8 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
    cambia a lo largo de cada línea y de una línea a otra, y un velo muy suave detrás. Lo demás queda sobrio: tarjetas
    translúcidas como las del inicio (dejan ver las curvas), bordes finos y el color de cada tarjeta solo en detalles. */
 .v-conocer { --c: #5B8A47; }
-.v-vigilar { --c: #A47E2C; }
+// dorado vivo de la marca; sobre él la letra va oscura (el blanco no se leería)
+.v-vigilar { --c: #EDB323; --sobre: #2E2608; .pest__n { color: #6B4E00; } }
 .v-entender { --c: #7066A6; }
 .v-seguir { --c: #3D78A3; }
 :host(.tema-oscuro) {
@@ -606,3 +626,88 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
 }
 .pa__dep .cuenta { white-space: nowrap; }
 :host(.tema-botanico.tema-oscuro) .pa__f0 { background: #C3CFBF; }
+
+/* ── Panorama: el informe año por año y el reparto de los productos ──
+   Misma piel de las tarjetas de la portada (cristal, borde fino, sombra suave). Cada cifra lleva su barra y la marca del
+   plan completo del municipio; la diferencia va con flecha y texto, no solo color. «Sin auditar» queda siempre visible. */
+.informe { display: grid; gap: 14px; margin-top: 4px; }
+.informe__cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  h3 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; color: var(--dark-900, #0f172a); } }
+.informe__sello { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 999px; font-size: .75rem; font-weight: 600;
+  color: #6B4E00; background: color-mix(in srgb, #EDB323 18%, transparent); border: 1px solid color-mix(in srgb, #EDB323 45%, transparent);
+  svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } }
+.informe__anios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+
+.anio { display: grid; gap: 16px; align-content: start; padding: 18px 20px 20px; border-radius: 22px;
+  background: color-mix(in srgb, var(--color-background-primary, #fff) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dark-900, #0f172a) 8%, transparent);
+  box-shadow: 0 1px 2px rgb(20 30 20 / .04), 0 8px 28px rgb(20 30 20 / .05);
+  &--ultimo { border-color: color-mix(in srgb, #EDB323 55%, transparent);
+    background: linear-gradient(160deg, color-mix(in srgb, #EDB323 10%, var(--color-background-primary, #fff)) 0, var(--color-background-primary, #fff) 60%);
+    box-shadow: 0 1px 2px rgb(20 30 20 / .05), 0 14px 34px color-mix(in srgb, #EDB323 16%, transparent); }
+  &__cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  &__n { font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--dark-900, #0f172a); font-variant-numeric: tabular-nums; }
+  &__tag { padding: 3px 10px; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #EDB323; color: #2E2608; }
+  &__metas { margin-left: auto; font-size: .78rem; color: var(--neutral-600, #52525b); b { color: var(--dark-900, #0f172a); font-size: .9rem; } }
+}
+
+.medida { --av: var(--neutral-400, #a1a1aa); display: grid; gap: 7px;
+  &.av--ok { --av: var(--av-ok); } &.av--medio { --av: var(--av-medio); } &.av--bajo { --av: var(--av-bajo); }
+  &__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  &__t { display: grid; font-size: .86rem; font-weight: 600; color: var(--dark-800, #1e293b);
+    small { font-size: .72rem; font-weight: 400; color: var(--neutral-600, #52525b); } }
+  &__v { font-size: clamp(1.7rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--av); font-variant-numeric: tabular-nums;
+    small { margin-left: 2px; font-size: .55em; font-weight: 700; } }
+  // riel 0–100: relleno con el color del avance y una marca con el plan completo del municipio
+  &__riel { position: relative; height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--dark-900, #0f172a) 7%, transparent); }
+  &__val { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--av) 65%, #fff), var(--av));
+    transform-origin: left center; animation: crece .9s cubic-bezier(.2, .8, .2, 1) both; }
+  &__ref { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--dark-800, #1e293b);
+    box-shadow: 0 0 0 2px var(--color-background-primary, #fff); }
+  &__vs { font-size: .74rem; line-height: 1.4; color: var(--neutral-600, #52525b); }
+}
+.dif { display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; padding: 1px 8px; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums;
+  i { font-style: normal; font-size: .8em; }
+  &--mas { background: color-mix(in srgb, var(--av-ok) 14%, transparent); color: var(--av-ok); }
+  &--menos { background: color-mix(in srgb, var(--av-bajo) 13%, transparent); color: var(--av-bajo); }
+  &--igual { background: color-mix(in srgb, var(--dark-900, #0f172a) 7%, transparent); color: var(--dark-700, #334155); } }
+
+.informe__como { font-size: .8rem; color: var(--neutral-600, #52525b);
+  summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; font-weight: 600; color: var(--dark-700, #334155); list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::before { content: 'i'; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; font: italic 700 .7rem/1 Georgia, serif;
+      background: color-mix(in srgb, var(--dark-900, #0f172a) 8%, transparent); }
+    &:focus-visible { outline: 2px solid var(--color-brand-dark, #29422F); outline-offset: 2px; border-radius: 6px; } }
+  p { margin: 6px 0 0; max-width: 90ch; line-height: 1.55; } }
+
+.reparto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(10px, 1.4vw, 16px); margin-top: 6px; }
+.rep { display: grid; gap: 12px; align-content: start; padding: 18px 20px; border-radius: 22px;
+  background: color-mix(in srgb, var(--color-background-primary, #fff) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dark-900, #0f172a) 8%, transparent);
+  box-shadow: 0 1px 2px rgb(20 30 20 / .04), 0 8px 28px rgb(20 30 20 / .05);
+  h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 700; color: var(--dark-900, #0f172a);
+    small { margin-left: auto; font-size: .74rem; font-weight: 500; color: var(--neutral-600, #52525b); } }
+  &__ico { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--c);
+    svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } }
+  &__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+    li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; align-items: end; } }
+  &__n { font-size: .84rem; line-height: 1.3; color: var(--dark-800, #1e293b); }
+  &__c { min-width: 26px; padding: 1px 8px; border-radius: 999px; text-align: center; font-size: .78rem; font-variant-numeric: tabular-nums;
+    background: color-mix(in srgb, var(--c) 14%, transparent); color: color-mix(in srgb, var(--c) 70%, var(--dark-900, #0f172a)); }
+  &__b { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 10%, transparent); overflow: hidden;
+    i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c));
+      transform-origin: left center; animation: crece .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 60ms) both; } }
+}
+@keyframes crece { from { transform: scaleX(0); } }
+
+:host(.tema-oscuro) {
+  .anio, .rep { background: color-mix(in srgb, var(--color-background-primary, #0f1712) 60%, transparent); border-color: rgb(255 255 255 / .08); }
+  .anio--ultimo { background: linear-gradient(160deg, color-mix(in srgb, #EDB323 12%, var(--color-background-primary, #0f1712)) 0, var(--color-background-primary, #0f1712) 60%); border-color: color-mix(in srgb, #EDB323 45%, transparent); }
+  .informe__cab h3, .anio__n, .anio__metas b, .rep h3, .medida__t { color: var(--color-text-primary, #f1f5f9); }
+  .rep__n { color: var(--color-text-secondary, #cbd5e1); }
+  .informe__sello { color: #F5D06A; }
+  .medida__ref { background: #fff; box-shadow: 0 0 0 2px var(--color-background-primary, #0f1712); }
+  .medida__riel { background: rgb(255 255 255 / .1); }
+  .rep__c { color: color-mix(in srgb, var(--c) 80%, #fff); }
+}
+@media (prefers-reduced-motion: reduce) { .medida__val, .rep__b i { animation: none; } }

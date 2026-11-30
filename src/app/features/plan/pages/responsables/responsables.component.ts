@@ -558,6 +558,33 @@ export class ResponsablesComponent {
     return p === null ? 'av--nd' : p >= 100 ? 'av--ok' : p >= 50 ? 'av--medio' : 'av--bajo';
   }
 
+  /** las dos cifras del informe de un año, cada una con la del plan completo del municipio de referencia */
+  medidas(o: { plan_accion: number | null; cuatrienio: number | null }, gl: { plan_accion: number | null; cuatrienio: number | null } | null) {
+    return [
+      { t: 'Plan de acción', v: o.plan_accion, ref: gl?.plan_accion ?? null, ayuda: 'lo programado para el año' },
+      { t: 'Avance al cuatrienio', v: o.cuatrienio, ref: gl?.cuatrienio ?? null, ayuda: 'frente a la meta de 2024 a 2027' },
+    ];
+  }
+
+  /** reparto de sus productos por línea y por sector, para las tarjetas del panorama */
+  readonly repartos = computed(() => [
+    { t: 'Por línea estratégica', l: this.porLinea(), d: 'M4 19h16M6 15l4-4 3 3 5-6' },
+    { t: 'Por sector', l: this.porSector(), d: 'M12 3v9l7 4M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' },
+  ].filter(g => g.l.length));
+
+  /** porcentaje para dibujar una barra: entre 0 y 100 */
+  tope(v: number | null): number {
+    return v === null ? 0 : Math.max(0, Math.min(100, v));
+  }
+
+  /** diferencia en puntos frente a una referencia, con flecha y texto (no solo color) */
+  diferencia(v: number, ref: number): { k: 'mas' | 'menos' | 'igual'; g: string; t: string } {
+    const d = v - ref;
+    if (Math.abs(d) < 0.5) return { k: 'igual', g: '=', t: 'igual' };
+    const pts = Math.abs(d).toLocaleString('es-CO', { maximumFractionDigits: 1 }) + ' pts';
+    return d > 0 ? { k: 'mas', g: '▲', t: pts + ' arriba' } : { k: 'menos', g: '▼', t: pts + ' abajo' };
+  }
+
   num(v: number | null): string {
     return v === null ? '—' : v.toLocaleString('es-CO', { maximumFractionDigits: 2 });
   }

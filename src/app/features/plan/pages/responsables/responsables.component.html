@@ -175,52 +175,68 @@
 
         @if (pestana() === 'panorama') {
         @if (aniosOficiales(r).length) {
-          <section class="oficial" aria-label="Lo que dice el informe de seguimiento">
-            <h3>Lo que dice el informe de seguimiento de la alcaldía</h3>
-            <div class="oficial__anios">
-              @for (a of aniosOficiales(r); track a) {
+          <!-- el informe de la alcaldía, año por año: cada cifra con su barra y, de referencia, dónde va el plan completo -->
+          <section class="informe" aria-labelledby="informe-t">
+            <header class="informe__cab">
+              <h3 id="informe-t">Lo que dice el informe de seguimiento</h3>
+              <span class="informe__sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z" /><path d="M12 8v5M12 16h.01" /></svg>Reportado por la alcaldía · sin auditar</span>
+            </header>
+            <div class="informe__anios">
+              @for (a of aniosOficiales(r); track a; let primero = $first) {
                 @let o = r.oficial![a];
                 @let gl = globalDe(a);
-                <article class="oficial__anio">
-                  <h4>{{ a }}</h4>
-                  <dl>
-                    <div [class]="claseAvance(o.plan_accion)">
-                      <dt>Plan de acción</dt><dd>{{ o.plan_accion !== null ? num(o.plan_accion) + ' %' : '—' }}</dd>
-                      @if (gl?.plan_accion != null) { <small>plan completo: {{ num(gl!.plan_accion) }} %</small> }
-                    </div>
-                    @if (o.cuatrienio !== null) {
-                      <div>
-                        <dt>Avance al cuatrienio</dt><dd>{{ num(o.cuatrienio) }} %</dd>
-                        @if (gl?.cuatrienio != null) { <small>plan completo: {{ num(gl!.cuatrienio) }} %</small> }
+                <article class="anio" [class.anio--ultimo]="primero" [attr.aria-label]="'Informe ' + a">
+                  <div class="anio__cab">
+                    <span class="anio__n">{{ a }}</span>
+                    @if (primero) { <span class="anio__tag">más reciente</span> }
+                    <span class="anio__metas"><b>{{ o.metas ?? '—' }}</b> {{ o.metas === 1 ? 'meta' : 'metas' }} en el informe</span>
+                  </div>
+                  @for (m of medidas(o, gl); track m.t) {
+                    @if (m.v !== null) {
+                      <div [class]="'medida ' + claseAvance(m.v)">
+                        <div class="medida__top">
+                          <span class="medida__t">{{ m.t }}<small>{{ m.ayuda }}</small></span>
+                          <b class="medida__v">{{ num(m.v) }}<small>%</small></b>
+                        </div>
+                        <div class="medida__riel" role="img"
+                             [attr.aria-label]="m.t + ' ' + a + ': ' + num(m.v) + ' %' + (m.ref !== null ? '; plan completo del municipio: ' + num(m.ref) + ' %' : '')">
+                          <i class="medida__val" [style.width.%]="tope(m.v)"></i>
+                          @if (m.ref !== null) { <i class="medida__ref" [style.left.%]="tope(m.ref)"></i> }
+                        </div>
+                        @if (m.ref !== null) {
+                          @let d = diferencia(m.v, m.ref);
+                          <small class="medida__vs"><span [class]="'dif dif--' + d.k"><i aria-hidden="true">{{ d.g }}</i>{{ d.t }}</span> frente al plan completo del municipio ({{ num(m.ref) }} %)</small>
+                        }
                       </div>
                     }
-                    <div><dt>Metas en el informe</dt><dd>{{ o.metas ?? '—' }}</dd></div>
-                  </dl>
+                  }
                 </article>
               }
             </div>
-            <p class="nota">Cuadros publicados por la alcaldía como imagen y transcritos. El plan de acción mide lo programado para el año (en {{ seguimiento()!.anio }}, con corte al tercer trimestre); el avance al cuatrienio, lo logrado frente a la meta de los cuatro años. Son cifras reportadas por la alcaldía, sin auditar.</p>
+            <details class="informe__como">
+              <summary>Cómo leer estas cifras</summary>
+              <p>Son los cuadros que la alcaldía publicó como imagen, transcritos. El <b>plan de acción</b> mide lo programado para el año (en {{ seguimiento()!.anio }}, con corte al tercer trimestre); el <b>avance al cuatrienio</b>, lo logrado frente a la meta de los cuatro años. La marca vertical de cada barra es el <b>plan completo del municipio</b> en ese mismo año. Son cifras reportadas por la alcaldía, sin auditar.</p>
+            </details>
           </section>
         }
 
-        @if (porLinea().length) {
-          <div class="reparto2">
-            <div>
-              <h3>Por línea estratégica</h3>
-              <ul class="mini">
-                @for (l of porLinea(); track l.nombre) {
-                  <li><span class="mini__n">{{ l.nombre }}</span><span class="mini__b"><i [style.width.%]="pct(l.n, cantidad(r))"></i></span><b>{{ l.n }}</b></li>
-                }
-              </ul>
-            </div>
-            <div>
-              <h3>Por sector</h3>
-              <ul class="mini">
-                @for (l of porSector(); track l.nombre) {
-                  <li><span class="mini__n">{{ l.nombre }}</span><span class="mini__b"><i [style.width.%]="pct(l.n, cantidad(r))"></i></span><b>{{ l.n }}</b></li>
-                }
-              </ul>
-            </div>
+        @if (repartos().length) {
+          <!-- cómo se reparten sus productos: mismo violeta de «Qué prometió» -->
+          <div class="reparto">
+            @for (g of repartos(); track g.t) {
+              <article class="rep v-entender">
+                <h3><span class="rep__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="g.d" /></svg></span>{{ g.t }}<small>{{ cantidad(r) }} {{ cantidad(r) === 1 ? 'producto' : 'productos' }}</small></h3>
+                <ul class="rep__lista">
+                  @for (l of g.l; track l.nombre; let i = $index) {
+                    <li [style.--i]="i">
+                      <span class="rep__n">{{ l.nombre }}</span>
+                      <b class="rep__c">{{ l.n }}</b>
+                      <span class="rep__b" aria-hidden="true"><i [style.width.%]="pct(l.n, g.l[0].n)"></i></span>
+                    </li>
+                  }
+                </ul>
+              </article>
+            }
           </div>
         }
 
