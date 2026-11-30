@@ -43,6 +43,11 @@ export class ContadorVisitasService {
     }, { injector: this.injector });
   }
 
+  /** id anónimo de este navegador (null si aún no tiene); lo usan los mensajes para frenar envíos en ráfaga */
+  get idVisitante(): string | null {
+    return leer(CLAVE_ID);
+  }
+
   get excluido(): boolean {
     return leer(CLAVE_EXCLUIR) === '1';
   }

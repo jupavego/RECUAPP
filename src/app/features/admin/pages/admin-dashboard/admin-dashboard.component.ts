@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AdminService, AdminStats } from '../../services/admin.service';
 import { ContadorVisitasService, ResumenVisitas } from '../../../../core/services/contador-visitas.service';
+import { EstadoMensaje, MOTIVOS, Mensaje, MensajesService } from '../../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -16,6 +17,12 @@ export class AdminDashboardComponent implements OnInit {
   private adminService = inject(AdminService);
 
   private contador = inject(ContadorVisitasService);
+  private mensajesSrv = inject(MensajesService);
+
+  /** mensajes de la ciudadanía a las secretarías; null si no se pudieron leer */
+  mensajes = signal<Mensaje[] | null>(null);
+  nuevos = computed(() => (this.mensajes() ?? []).filter(m => m.estado === 'nuevo').length);
+  private nombresMotivo = new Map(MOTIVOS.map(m => [m.k, m.n]));
 
   stats   = signal<AdminStats | null>(null);
   visitas = signal<ResumenVisitas | null>(null);
@@ -31,10 +38,23 @@ export class AdminDashboardComponent implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    const [stats, visitas] = await Promise.all([this.adminService.getStats(), this.contador.resumen()]);
+    const [stats, visitas, mensajes] = await Promise.all([this.adminService.getStats(), this.contador.resumen(), this.mensajesSrv.listar()]);
     this.stats.set(stats);
     this.visitas.set(visitas);
+    this.mensajes.set(mensajes);
     this.excluido.set(this.contador.excluido);
     this.loading.set(false);
+  }
+
+  motivo(k: string): string { return this.nombresMotivo.get(k as never) ?? k; }
+
+  fecha(iso: string): string {
+    return new Date(iso).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+
+  async marcar(m: Mensaje, estado: EstadoMensaje): Promise<void> {
+    if (await this.mensajesSrv.marcar(m.id, estado)) {
+      this.mensajes.update(l => (l ?? []).map(x => x.id === m.id ? { ...x, estado } : x));
+    }
   }
 }

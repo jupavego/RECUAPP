@@ -5,6 +5,7 @@ import { catchError, map, of, switchMap } from 'rxjs';
 import { TemaService } from '../../../../core/services/tema.service';
 import { AvanceDependencia, AvanceIndicador, Confianza, Dependencia, Funcionario, PlanAccion, PlanAccionDependencia, PlanEntidad, PlanService, ProductoPlan, ProyectoPlanAccion, ProyectoZona, Seguimiento, ZonasPlan } from '../../services/plan.service';
 import { icono3d } from '../../services/iconos-3d';
+import { ContactoSecretariaComponent, OpcionPlan } from './contacto-secretaria.component';
 
 /** Entidad que se abre cuando la ruta no trae código DANE (mientras dure el piloto). */
 const ENTIDAD_PILOTO = '05308';
@@ -153,7 +154,7 @@ export function construirResumenes(p: PlanEntidad, seguimiento: Seguimiento | nu
 @Component({
   selector: 'app-responsables',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ContactoSecretariaComponent],
   templateUrl: './responsables.component.html',
   styleUrl: './responsables.component.scss',
 })
@@ -400,6 +401,33 @@ export class ResponsablesComponent {
 
   /** indicadores distintos del responsable que el informe ubica en alguna vereda */
   readonly indicadoresConVereda = computed(() => new Set(this.veredasActual().flatMap(v => v.proyectos.map(p => p.ip))).size);
+
+  // ── opciones para relacionar un mensaje a la secretaría con su parte del plan ──
+  /** líneas estratégicas en las que tiene productos */
+  readonly relLineas = computed<OpcionPlan[]>(() => {
+    const r = this.actual(), p = this.plan();
+    if (!r || !p) return [];
+    const ids = this.agrupar(r, f => f.x.linea);
+    return p.lineas.filter(l => ids.has(l.id)).map(l => ({ id: l.id, nombre: l.nombre }));
+  });
+
+  /** programas de sus productos */
+  readonly relProgramas = computed<OpcionPlan[]>(() => {
+    const r = this.actual(), p = this.plan();
+    if (!r || !p) return [];
+    const ids = this.agrupar(r, f => f.x.programa);
+    return p.programas.filter(g => ids.has(g.cod)).map(g => ({ id: g.cod, nombre: g.nombre })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  });
+
+  /** proyectos de su plan de acción del año (y de sus subsecretarías), sin repetir */
+  readonly relProyectos = computed<OpcionPlan[]>(() => {
+    const vistos = new Map<string, OpcionPlan>();
+    for (const pa of this.planesActual()) for (const pr of pa.pa.proyectos) {
+      const id = pr.bpin ?? pr.nombre;
+      if (!vistos.has(id)) vistos.set(id, { id, nombre: pr.nombre });
+    }
+    return [...vistos.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  });
 
   /** planes de acción del año de la dependencia y sus subsecretarías (solo las que lo publicaron) */
   readonly planesActual = computed<PlanAccionDe[]>(() => {

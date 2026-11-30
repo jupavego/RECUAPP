@@ -127,6 +127,8 @@
             </article>
           </div>
 
+          <!-- pie de la portada: subdependencias a la izquierda y, a la derecha, la invitación a escribirle -->
+          <div class="portada__pie" [class.portada__pie--solo]="!subsActual().length">
           <!-- subdependencias y entidades vinculadas: cada una tiene su propia vista -->
           @if (subsActual().length) {
             <section class="subs" aria-labelledby="subs-t">
@@ -154,6 +156,9 @@
               </ul>
             </section>
           }
+            <app-contacto-secretaria class="portada__contacto" [depId]="r.dep.id" [depNombre]="r.dep.nombre"
+              [lineas]="relLineas()" [programas]="relProgramas()" [proyectos]="relProyectos()" [anioProyectos]="anioPlanAccion" />
+          </div>
         </header>
 
         <div class="pestanas" id="secciones" role="tablist" aria-label="Secciones del responsable">

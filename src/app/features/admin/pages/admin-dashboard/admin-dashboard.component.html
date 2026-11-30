@@ -67,6 +67,43 @@
         </p>
       </section>
 
+      <section class="mensajes">
+        <h2 class="visitas__titulo">Mensajes a las secretarías @if (nuevos()) { <span class="mensajes__nuevos">{{ nuevos() }} nuevos</span> }</h2>
+        @if (mensajes(); as lista) {
+          @if (lista.length) {
+            <ul class="mensajes__lista">
+              @for (m of lista; track m.id) {
+                <li class="mensaje" [class.mensaje--nuevo]="m.estado === 'nuevo'">
+                  <div class="mensaje__cab">
+                    <span class="mensaje__motivo">{{ motivo(m.motivo) }}</span>
+                    <b>{{ m.dependencia_nombre ?? m.dependencia }}</b>
+                    <time [attr.datetime]="m.creado">{{ fecha(m.creado) }}</time>
+                  </div>
+                  <p class="mensaje__txt">{{ m.mensaje }}</p>
+                  @if (m.relacionados.length) {
+                    <ul class="mensaje__rel" aria-label="Relacionado con">
+                      @for (r of m.relacionados; track r.tipo + r.id) { <li>{{ r.nombre }}</li> }
+                    </ul>
+                  }
+                  <div class="mensaje__pie">
+                    <span>{{ m.nombre }} · <a [href]="'mailto:' + m.correo">{{ m.correo }}</a>@if (m.telefono) { · {{ m.telefono }} }</span>
+                    <span class="mensaje__acc">
+                      @if (m.estado !== 'leido') { <button type="button" (click)="marcar(m, 'leido')">Marcar leído</button> }
+                      @if (m.estado !== 'respondido') { <button type="button" (click)="marcar(m, 'respondido')">Marcar respondido</button> }
+                      @if (m.estado !== 'nuevo') { <span class="mensaje__estado">{{ m.estado === 'leido' ? 'Leído' : 'Respondido' }}</span> }
+                    </span>
+                  </div>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="visitas__nota">Aún no llegan mensajes. Aparecen aquí cuando alguien escribe desde la ficha de una secretaría.</p>
+          }
+        } @else {
+          <p class="visitas__nota">No se pudieron leer los mensajes.</p>
+        }
+      </section>
+
       <div class="admin-actions">
         <a routerLink="/admin/users" class="admin-action-card">
           <span class="admin-action-card__icon admin-action-card__icon--purple">
