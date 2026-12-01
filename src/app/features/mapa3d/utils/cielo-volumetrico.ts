@@ -58,6 +58,11 @@ const VERTICE_PANTALLA = /* glsl */`
   varying vec2 vUv;
   void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
+/** Cuadro a pantalla completa en el fondo de la profundidad: lo que tape el relieve se descarta antes de calcularse. */
+const VERTICE_FONDO = /* glsl */`
+  varying vec2 vUv;
+  void main(){ vUv = uv; gl_Position = vec4(position.xy, 1.0, 1.0); }`;
+
 /**
  * Dirección del rayo de un píxel, a partir de las inversas de la cámara (sin la traslación: fondo en el infinito).
  * uHorizonteAng baja (si es negativo) todo el cielo: su horizonte queda donde termina la maqueta vista desde la cámara.
@@ -92,10 +97,13 @@ export class CieloVolumetrico {
   private horizonte = 0;
   private horizonteCalculado = 0;
   private readonly colorPrevio = new THREE.Color();
+  /** profundidad del relieve grueso, pintada antes de las nubes: donde el mapa tapa el cielo no se calcula nada */
+  private readonly escenaRelieve = new THREE.Scene();
+  private relieve?: THREE.Mesh;
 
   constructor(private readonly renderer: THREE.WebGLRenderer, sol: THREE.Vector3, private readonly quieto = false) {
     this.escala = matchMedia('(pointer: coarse)').matches ? 1 / 3 : 1 / 2;
-    this.rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
+    this.rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: true });
     this.rt.texture.minFilter = this.rt.texture.magFilter = THREE.LinearFilter;
     const dirSol = sol.clone().normalize();
     const comunes = {
@@ -111,7 +119,7 @@ export class CieloVolumetrico {
         uCentro: { value: CELDAS.map(c => new THREE.Vector3(c[0] * LEJANIA, c[1] * ALTURA, c[2] * LEJANIA)) },
         uRadio: { value: CELDAS.map(c => new THREE.Vector3(c[3], c[4] * ALTURA, c[5])) },
       },
-      vertexShader: VERTICE_PANTALLA,
+      vertexShader: VERTICE_FONDO,
       fragmentShader: /* glsl */`
         precision highp float;
         precision highp sampler3D;
@@ -210,7 +218,7 @@ export class CieloVolumetrico {
           if (tPrimera > 0.0) col = mix(col, uHorizonte * alfa, smoothstep(14000.0, 36000.0, tPrimera) * 0.5);
           gl_FragColor = vec4(col, alfa);   // color ya multiplicado por la opacidad
         }`,
-      depthTest: false, depthWrite: false,
+      depthTest: true, depthWrite: false,   // el relieve pintado antes descarta lo que tapa
     });
 
     this.matCielo = new THREE.ShaderMaterial({
@@ -258,6 +266,21 @@ export class CieloVolumetrico {
     this.generarRuido(64);
   }
 
+  /**
+   * Relieve grueso del mapa (la malla de sombras). Se pinta solo su profundidad antes de las nubes, y unos metros más
+   * abajo que el real: así nunca descarta cielo que sí se ve en el borde de las montañas (lo que sobra lo tapa el mapa).
+   */
+  usarRelieve(malla: THREE.Mesh): void {
+    if (this.relieve) return;
+    malla.updateMatrixWorld();
+    this.relieve = new THREE.Mesh(malla.geometry, new THREE.MeshBasicMaterial({ colorWrite: false }));
+    this.relieve.matrixAutoUpdate = false;
+    this.relieve.matrix.copy(malla.matrixWorld).premultiply(new THREE.Matrix4().makeTranslation(0, -60, 0));
+    this.relieve.frustumCulled = false;
+    this.escenaRelieve.add(this.relieve);
+    this.ultimoCalculo = -1e9;
+  }
+
   /** Gira los cúmulos para que la nube protagonista quede hacia donde mira `dir` (la vista inicial). */
   orientar(dir: THREE.Vector3): void {
     const giro = Math.atan2(-dir.x, -dir.z);
@@ -300,7 +323,8 @@ export class CieloVolumetrico {
     const conNubes = !!this.ruido && Math.asin(this.alturaBordeSuperior(camara)) - this.horizonte > 0.01;
     this.matCielo.uniforms['uConNubes'].value = conNubes ? 1 : 0;
     if (conNubes) {
-      const giro = !camara.quaternion.equals(this.ultimaRotacion) || !camara.position.equals(this.ultimaPosicion)
+      // umbrales: el amortiguamiento de los controles mueve la cámara milímetros durante un rato y eso no se ve
+      const giro = camara.quaternion.angleTo(this.ultimaRotacion) > 2e-4 || camara.position.distanceToSquared(this.ultimaPosicion) > 4
         || Math.abs(this.horizonte - this.horizonteCalculado) > 0.002;
       if (giro || segundos - this.ultimoCalculo > 1 / 12) {
         this.ultimaRotacion.copy(camara.quaternion);
@@ -312,7 +336,11 @@ export class CieloVolumetrico {
         this.renderer.setRenderTarget(this.rt);
         this.renderer.setClearColor(0x000000, 0);
         this.renderer.clear();
+        const auto = this.renderer.autoClear;
+        this.renderer.autoClear = false;
+        if (this.relieve) this.renderer.render(this.escenaRelieve, camara);
         this.renderer.render(this.escenaNubes, this.camOrto);
+        this.renderer.autoClear = auto;
         this.renderer.setRenderTarget(null);
         this.renderer.setClearColor(this.colorPrevio, alfa);
       }
@@ -327,6 +355,7 @@ export class CieloVolumetrico {
     this.geo.dispose();
     this.matNubes.dispose();
     this.matCielo.dispose();
+    (this.relieve?.material as THREE.Material | undefined)?.dispose();
     this.ruido?.dispose();
   }
 

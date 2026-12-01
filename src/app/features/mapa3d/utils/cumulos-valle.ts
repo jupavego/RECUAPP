@@ -14,7 +14,12 @@ import * as THREE from 'three';
  * - Las cajas se dibujan por su cara de atrás: así funciona aunque la cámara quede dentro de una nube, y como las
  *   nubes flotan por encima de la cima más alta, la prueba de profundidad contra esa cara basta.
  * - Si ninguna caja entra en cuadro no se hace nada (ni la pasada de profundidad).
+ * - Nivel de detalle según el zoom: una nube que en pantalla mediría menos de unos pocos píxeles no se calcula; las que
+ *   se ven pequeñas dan menos pasos (de 44 a 16) y las cercanas conservan todo el detalle.
  */
+
+/** Por debajo de este tamaño en pantalla (px de radio) la nube no se calcula; por encima de TAM_PLENO, detalle completo. */
+const TAM_MINIMO = 4, TAM_PLENO = 140;
 
 export interface FormaNube {
   /** centro (m) */
@@ -42,7 +47,7 @@ const FRAGMENTO = /* glsl */`
   precision highp sampler3D;
   uniform mat4 uInv;              // del mundo a la caja ([-1,1]³)
   uniform vec3 uCentro, uSol, uColorNiebla;
-  uniform float uOpacidad, uDispersion, uTiempo, uSemilla, uEscala, uNieblaCerca, uNieblaLejos;
+  uniform float uOpacidad, uDispersion, uTiempo, uSemilla, uEscala, uNieblaCerca, uNieblaLejos, uPasos;
   uniform sampler3D uRuido;
   varying vec3 vW;
   const float SIGMA = 0.0045;
@@ -82,7 +87,7 @@ const FRAGMENTO = /* glsl */`
     float tIn = max(max(tmin.x, max(tmin.y, tmin.z)), 0.0), tOut = min(tmax.x, min(tmax.y, tmax.z));
     if (tOut <= tIn) discard;
 
-    float paso = max(12.0, (tOut - tIn) / 44.0);
+    float paso = max(12.0, (tOut - tIn) / uPasos);
     float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
     float t = tIn + ruido * paso;
     float mu = dot(rd, uSol);
@@ -127,6 +132,9 @@ export class CumulosValle {
   private readonly colorPrevio = new THREE.Color();
   private readonly escala: number;
   private visibles = false;
+  private cuadro = 0;
+  private readonly ultimaRotacion = new THREE.Quaternion();
+  private readonly ultimaPosicion = new THREE.Vector3();
 
   constructor(private readonly renderer: THREE.WebGLRenderer, sol: THREE.Vector3, relieveGrueso: THREE.Mesh, n: number) {
     this.escala = matchMedia('(pointer: coarse)').matches ? 1 / 3 : 1 / 2;
@@ -148,7 +156,7 @@ export class CumulosValle {
           uInv: { value: new THREE.Matrix4() }, uCentro: { value: new THREE.Vector3() }, uSol: { value: dirSol },
           uColorNiebla: { value: new THREE.Color('#dbeaf5') }, uOpacidad: { value: 0 }, uDispersion: { value: 0 },
           uTiempo: { value: 0 }, uSemilla: { value: i * 0.37 }, uEscala: { value: 1000 },
-          uNieblaCerca: { value: 26000 }, uNieblaLejos: { value: 56000 }, uRuido: { value: null },
+          uNieblaCerca: { value: 26000 }, uNieblaLejos: { value: 56000 }, uRuido: { value: null }, uPasos: { value: 44 },
         },
         vertexShader: VERTICE, fragmentShader: FRAGMENTO,
         side: THREE.BackSide, transparent: true, depthWrite: false, depthTest: true,
@@ -201,13 +209,27 @@ export class CumulosValle {
 
   /** Calcula las nubes en su lienzo (antes o después del mapa, da igual: no toca la pantalla). */
   calcular(camara: THREE.PerspectiveCamera, niebla: THREE.Fog | null, segundos: number): void {
+    // Con la cámara quieta basta recalcular uno de cada tres cuadros: entre cálculos el viento las corre menos de un
+    // píxel. Si la cámara se mueve, cada cuadro (si no, las nubes se atrasarían respecto del relieve).
+    const quieta = camara.quaternion.angleTo(this.ultimaRotacion) < 2e-4 && camara.position.distanceToSquared(this.ultimaPosicion) < 4;
+    this.ultimaRotacion.copy(camara.quaternion);
+    this.ultimaPosicion.copy(camara.position);
+    if (quieta && this.cuadro++ % 3 !== 0) return;
+    if (!quieta) this.cuadro = 1;
     this.pv.multiplyMatrices(camara.projectionMatrix, camara.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.pv);
     this.visibles = false;
-    for (const c of this.cajas) {
+    // píxeles por metro a 1 m de distancia, con la altura del lienzo de las nubes
+    const escalaPx = this.rt.height / (2 * Math.tan(THREE.MathUtils.degToRad(camara.fov) / 2));
+    c0: for (const c of this.cajas) {
       if (!c.visible) continue;
       c.geometry.boundingSphere ?? c.geometry.computeBoundingSphere();
-      if (this.frustum.intersectsObject(c)) { this.visibles = true; break; }
+      const radio = Math.max(c.scale.x, c.scale.y, c.scale.z);
+      const dist = Math.max(1, c.position.distanceTo(camara.position) - radio);
+      const px = radio / dist * escalaPx;
+      if (px < TAM_MINIMO || !this.frustum.intersectsObject(c)) { c.visible = false; continue c0; }
+      (c.material as THREE.ShaderMaterial).uniforms['uPasos'].value = THREE.MathUtils.lerp(16, 44, THREE.MathUtils.clamp(px / TAM_PLENO, 0, 1));
+      this.visibles = true;
     }
     if (!this.visibles) return;
 

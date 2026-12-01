@@ -8092,6 +8092,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (!this.cumulos && this.sombraTerreno && this.renderer && this.cielo) {
       this.sombraTerreno.updateMatrixWorld();
       this.cumulos = new CumulosValle(this.renderer, SOL_DIRECCION, this.sombraTerreno, NUBES);
+      this.cielo.usarRelieve(this.sombraTerreno);
       this.cumulos.redimensionar(this.renderer.domElement.width, this.renderer.domElement.height);
       this.cielo.alListo = r => this.cumulos?.ponerRuido(r);
       if (this.cielo.ruido) this.cumulos.ponerRuido(this.cielo.ruido);
