@@ -785,7 +785,10 @@ interface LuzAvion {
 }
 
 interface PuffEstela {
-  sprite: THREE.Sprite;
+  /** sitio en la malla instanciada de la estela */
+  i: number;
+  /** giro en pantalla (rad) y textura de bocanada (0–3), fijos */
+  giro: number; tex: number;
   /** segundos de vida; −1 = libre para reutilizarse */
   edad: number;
   x: number; y: number; z: number;
@@ -2250,6 +2253,10 @@ export class Mapa3dComponent implements AfterViewInit {
   private tiempoAvion = 0;
   private brilloLuz: THREE.Texture | null = null;
   private estela: PuffEstela[] = [];
+  /** la estela entera es una sola malla instanciada (una llamada de dibujo en vez de una por bocanada) */
+  private estelaMalla?: THREE.Mesh;
+  private estelaPosTam?: THREE.InstancedBufferAttribute;
+  private estelaOpGiroTex?: THREE.InstancedBufferAttribute;
   private estelaSiguiente = 0;
   private readonly estelaUltima = new THREE.Vector3();
   private nubeAvion: { x: number; y: number; z: number; sprites: THREE.Sprite[] } | null = null;
@@ -7933,15 +7940,58 @@ export class Mapa3dComponent implements AfterViewInit {
     const a = this.avion;
     if (!a || !this.texturasNubes.length) return;
     const rnd = mulberry32(8087);
+    // Partículas instanciadas, como en un juego: cada bocanada es un cuadrado que mira a la cámara (igual que un sprite),
+    // con su posición, tamaño, opacidad, giro y textura en atributos. Antes eran 320 sprites: hasta 300 llamadas de dibujo.
+    const plano = new THREE.PlaneGeometry(1, 1);
+    const geo = new THREE.InstancedBufferGeometry();
+    geo.index = plano.index;
+    geo.setAttribute('position', plano.getAttribute('position'));
+    geo.setAttribute('uv', plano.getAttribute('uv'));
+    geo.instanceCount = ESTELA_PUFFS;
+    this.estelaPosTam = new THREE.InstancedBufferAttribute(new Float32Array(ESTELA_PUFFS * 4), 4).setUsage(THREE.DynamicDrawUsage);
+    this.estelaOpGiroTex = new THREE.InstancedBufferAttribute(new Float32Array(ESTELA_PUFFS * 3), 3).setUsage(THREE.DynamicDrawUsage);
+    geo.setAttribute('aPosTam', this.estelaPosTam);
+    geo.setAttribute('aOpGiroTex', this.estelaOpGiroTex);
+    const tx = (i: number) => this.texturasNubes[i % this.texturasNubes.length];
+    const material = new THREE.ShaderMaterial({
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), t0: { value: tx(0) }, t1: { value: tx(1) }, t2: { value: tx(2) }, t3: { value: tx(3) } },
+      vertexShader: `
+        attribute vec4 aPosTam;
+        attribute vec3 aOpGiroTex;
+        varying vec2 vUv;
+        varying float vOp, vTex;
+        #include <fog_pars_vertex>
+        void main() {
+          vOp = aOpGiroTex.x; vTex = aOpGiroTex.z; vUv = uv;
+          if (vOp < 0.004) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }   // libre: fuera de pantalla, sin costo
+          float c = cos(aOpGiroTex.y), s = sin(aOpGiroTex.y);
+          vec4 mvPosition = viewMatrix * vec4(aPosTam.xyz, 1.0);
+          mvPosition.xy += vec2(c * position.x - s * position.y, s * position.x + c * position.y) * aPosTam.w;
+          gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `
+        uniform sampler2D t0, t1, t2, t3;
+        varying vec2 vUv;
+        varying float vOp, vTex;
+        #include <fog_pars_fragment>
+        void main() {
+          vec4 m = vTex < 0.5 ? texture2D(t0, vUv) : vTex < 1.5 ? texture2D(t1, vUv) : vTex < 2.5 ? texture2D(t2, vUv) : texture2D(t3, vUv);
+          gl_FragColor = vec4(m.rgb, m.a * vOp);
+          #include <colorspace_fragment>
+          #include <fog_fragment>
+        }`,
+      transparent: true, depthWrite: false, fog: true,
+    });
+    this.estelaMalla = new THREE.Mesh(geo, material);
+    this.estelaMalla.frustumCulled = false;
+    this.estelaMalla.renderOrder = 8;
+    this.estelaMalla.userData['sinMascara'] = true;
+    this.escena.add(this.estelaMalla);
     for (let i = 0; i < ESTELA_PUFFS; i++) {
-      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: this.texturasNubes[i % this.texturasNubes.length], color: '#ffffff', transparent: true, depthWrite: false, opacity: 0,
-        rotation: rnd() * Math.PI * 2,
-      }));
-      sprite.visible = false;
-      sprite.renderOrder = 8;
-      this.escena.add(sprite);
-      this.estela.push({ sprite, edad: -1, x: 0, y: 0, z: 0, base: 8 + rnd() * 4 });
+      const p: PuffEstela = { i, giro: rnd() * Math.PI * 2, tex: i % 4, edad: -1, x: 0, y: 0, z: 0, base: 8 + rnd() * 4 };
+      this.estelaOpGiroTex.setXYZ(i, 0, p.giro, p.tex);
+      this.estela.push(p);
     }
 
     // la nube: un racimo de bocanadas centrado sobre la S, a la altura del avión
@@ -7988,11 +8038,13 @@ export class Mapa3dComponent implements AfterViewInit {
     const cam = this.camara.position, nube = this.nubeAvion;
     const { rumbo } = this.vientoEn(performance.now() / 1000);
     const vx = Math.cos(rumbo) * ESTELA_DERIVA * dt, vz = Math.sin(rumbo) * ESTELA_DERIVA * dt;
+    let cambio = false;
     for (const p of this.estela) {
       if (p.edad < 0) continue;
+      cambio = true;
       p.edad += dt;
       const u = p.edad / ESTELA_VIDA;
-      if (u >= 1) { p.edad = -1; p.sprite.visible = false; continue; }
+      if (u >= 1) { p.edad = -1; this.estelaOpGiroTex!.setX(p.i, 0); cambio = true; continue; }
       p.x += vx;
       p.z += vz;
       // de lejos se agranda como el avión, para que la estela siga leyéndose
@@ -8004,11 +8056,10 @@ export class Mapa3dComponent implements AfterViewInit {
         const k = Math.min(1, Math.max(0, (NUBE_AVION_RADIO * 1.1 - Math.hypot(p.x - nube.x, p.z - nube.z)) / (NUBE_AVION_RADIO * 0.7)));
         op *= 1 - 0.92 * k * k * (3 - 2 * k);
       }
-      p.sprite.visible = op > 0.004;
-      p.sprite.position.set(p.x, p.y, p.z);
-      p.sprite.scale.set(tam, tam, 1);
-      p.sprite.material.opacity = op;
+      this.estelaPosTam!.setXYZW(p.i, p.x, p.y, p.z, tam);
+      this.estelaOpGiroTex!.setX(p.i, op);
     }
+    if (cambio) { this.estelaPosTam!.needsUpdate = true; this.estelaOpGiroTex!.needsUpdate = true; }
   }
 
   /** Brillo suave y redondo, blanco: el sprite lo tiñe del color de cada luz. */
@@ -9212,9 +9263,13 @@ export class Mapa3dComponent implements AfterViewInit {
     materialBajas.onBeforeCompile = material.onBeforeCompile;
     // copias semitransparentes (alphaHash: punteado estocástico, sin ordenar ni perder el z-buffer) para los árboles junto a construcciones
     const velada = (m: THREE.MeshStandardMaterial) => { const v = m.clone(); v.alphaHash = true; v.opacity = OPACIDAD_ARBOLES; v.onBeforeCompile = m.onBeforeCompile; return v; };
-    const especies: { cerca: THREE.BufferGeometry; lejos: THREE.BufferGeometry; material: THREE.Material; velado: THREE.Material }[] = [
-      { cerca: arbol, lejos: simple, material, velado: velada(material) },
+    // La versión lejana se dibuja por una sola cara: el cono del pino y la elipsoide de las demás especies son cerrados o
+    // nunca se ven por dentro. Las copas cercanas del catálogo son medias esferas abiertas y siguen por las dos caras.
+    const veladoUnaCara = velada(material);
+    const especies: { cerca: THREE.BufferGeometry; lejos: THREE.BufferGeometry; material: THREE.Material; velado: THREE.Material; matLejos: THREE.Material; veladoLejos: THREE.Material }[] = [
+      { cerca: arbol, lejos: simple, material, velado: veladoUnaCara, matLejos: material, veladoLejos: veladoUnaCara },
     ];
+    const veladoBajas = velada(materialBajas);
     for (const e of ESPECIES_BAJAS) {
       const m = modelarEquipamiento('naturaleza', 'Vegetación', e.nombre, () => 0.5);
       const partes = m.piezas.map(({ g, color }) => {
@@ -9236,7 +9291,7 @@ export class Mapa3dComponent implements AfterViewInit {
       copa.deleteAttribute('uv');
       const cc = new THREE.Color(e.copa), n3 = copa.getAttribute('position').count;
       copa.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n3 }, () => [cc.r, cc.g, cc.b]).flat(), 3));
-      especies.push({ cerca: completo, lejos: copa, material: materialBajas, velado: velada(materialBajas) });
+      especies.push({ cerca: completo, lejos: copa, material: materialBajas, velado: veladoBajas, matLejos: material, veladoLejos: veladoUnaCara });
     }
 
     // una malla instanciada por tesela, por especie y por nivel de detalle: la GPU descarta las que no se ven
@@ -9255,6 +9310,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const sp = especies[grupo[0].especie];
       const aZona = new Float32Array(grupo.length), aPeso = new Float32Array(grupo.length);
       const mat = grupo[0].junto ? sp.velado : sp.material;
+      const matLejos = grupo[0].junto ? sp.veladoLejos : sp.matLejos;
       const cerca = new THREE.InstancedMesh(compartirGeometria(sp.cerca), mat, grupo.length);
       grupo.forEach((a, i) => {
         // el pino conserva su escala; las demás especies se escalan parejo (con la variación de tamaño del pino)
@@ -9270,7 +9326,7 @@ export class Mapa3dComponent implements AfterViewInit {
       cerca.geometry.setAttribute('aZona', atributos[0]);
       cerca.geometry.setAttribute('aPeso', atributos[1]);
       // la versión simple comparte matrices, colores y atributos con la completa
-      const lejos = new THREE.InstancedMesh(compartirGeometria(sp.lejos), mat, grupo.length);
+      const lejos = new THREE.InstancedMesh(compartirGeometria(sp.lejos), matLejos, grupo.length);
       lejos.instanceMatrix = cerca.instanceMatrix;
       lejos.instanceColor = cerca.instanceColor;
       lejos.geometry.setAttribute('aZona', atributos[0]);
@@ -9286,7 +9342,7 @@ export class Mapa3dComponent implements AfterViewInit {
       // la tesela cae entera dentro de un bloque (los dos parten del mismo borde y 3 km es múltiplo de 750 m)
       const tx = Math.floor((grupo[0].x + this.ancho / 2) / TESELA_ARBOL), tz = Math.floor((grupo[0].z + this.alto / 2) / TESELA_ARBOL);
       const claveBloque = ((Math.floor(tx / TESELAS_POR_BLOQUE) + Math.floor(tz / TESELAS_POR_BLOQUE) * 1000) * 8 + grupo[0].especie) * 2 + (grupo[0].junto ? 1 : 0);
-      const b = porBloque.get(claveBloque) ?? porBloque.set(claveBloque, { geo: sp.lejos, mat, hijos: [], zona: [], peso: [] }).get(claveBloque)!;
+      const b = porBloque.get(claveBloque) ?? porBloque.set(claveBloque, { geo: sp.lejos, mat: matLejos, hijos: [], zona: [], peso: [] }).get(claveBloque)!;
       b.hijos.push(this.teselasArboles.length - 1);
       b.zona.push(aZona);
       b.peso.push(aPeso);
@@ -9365,7 +9421,8 @@ export class Mapa3dComponent implements AfterViewInit {
       else if (o instanceof THREE.Sprite) o.material.dispose();
     });
     this.brilloLuz?.dispose();
-    for (const p of this.estela) p.sprite.material.dispose();
+    this.estelaMalla?.geometry.dispose();
+    (this.estelaMalla?.material as THREE.Material | undefined)?.dispose();
     for (const s of this.nubeAvion?.sprites ?? []) s.material.dispose();
   }
 
