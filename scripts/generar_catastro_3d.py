@@ -11,7 +11,7 @@ otra, a la más baja se le resta lo que cubre la más alta, para no dibujar dos 
 
     insumos/catastro/construcciones-<capa>-<id>.geojson   copia cruda de la descarga (se reutiliza; --refrescar la baja de nuevo)
     public/data/mapa3d/catastro-<id>.json
-        {"k": 1e6, "e": [[altura_m, x0, y0, dx, dy, ...], ...], "p": [pisos], "u": [uso], "r": [origen]}
+        {"k": 1e6, "e": [[altura_m, x0, y0, dx, dy, ...], ...], "p": [pisos], "u": [uso], "r": [origen], "s": [sótanos]}
         enteros = grados × k, primera pareja absoluta y el resto diferencias; el contorno va abierto.
         pisos: 0 si se desconoce. uso: 0 residencial o sin dato, 1 comercial, 2 industrial.
         origen: 0 catastro urbano, 1 catastro rural, 2 complemento (huellas de Overture/OSM de edificios-<id>.json, solo donde
@@ -131,10 +131,11 @@ def sin_huecos(g):
     return listos
 
 
-edificios, pisos_l, usos_l, rural_l = [], [], [], []
+edificios, pisos_l, usos_l, rural_l, sotanos_l = [], [], [], [], []
 descartadas = Counter()
 piscinas = defaultdict(list)       # predio -> polígonos en metros
 canchas = []                       # polígonos en metros
+sotanos = {}                       # (predio, pisos, uso) -> sótanos (NO_SOTANOS, hasta 2)
 huellas = []                       # (polígono en metros, pisos, uso, origen)
 for nombre, capa in CAPAS.items():
     feats = descargar(nombre, capa)
@@ -151,8 +152,11 @@ for nombre, capa in CAPAS.items():
             canchas.append(make_valid(a_metros(shape(f['geometry']))))
             continue
         pisos = min(max(int(p.get('NO_PISOS') or 1), 1), MAX_PISOS)
-        grupos[(p['PK_PREDIOS'], pisos, USOS.get(p.get('USO'), 0))].append(make_valid(a_metros(shape(f['geometry']))))
-    for (_, pisos, uso), gs in grupos.items():
+        clave = (p['PK_PREDIOS'], pisos, USOS.get(p.get('USO'), 0))
+        grupos[clave].append(make_valid(a_metros(shape(f['geometry']))))
+        sotanos[clave] = max(sotanos.get(clave, 0), min(int(p.get('NO_SOTANOS') or 0), 2))
+    for clave, gs in grupos.items():
+        _, pisos, uso = clave
         # una hilera de bodegas de un mismo predio (parque industrial en propiedad horizontal) se queda en módulos, uno al lado del otro
         modulos = len(gs) >= MODULOS_MINIMOS and sorted(g.area for g in gs)[len(gs) // 2] >= AREA_MODULO
         fundida = unary_union([g.buffer(0) for g in gs]) if modulos else unary_union([g.buffer(UNIR) for g in gs]).buffer(-UNIR)
@@ -160,13 +164,13 @@ for nombre, capa in CAPAS.items():
             if parte.is_empty or parte.geom_type != 'Polygon' or parte.area < AREA_MINIMA:
                 descartadas[nombre] += 1
                 continue
-            huellas.append((parte, pisos, uso, 1 if nombre == 'rurales' else 0))
+            huellas.append((parte, pisos, uso, 1 if nombre == 'rurales' else 0, sotanos.get(clave, 0)))
 
 # ── traslapes: el catastro guarda huellas montadas unas sobre otras (un zócalo de 1 piso con una torre dentro, por ejemplo).
 # Dibujarlas completas pone dos volúmenes en el mismo sitio, así que a la más baja se le resta lo que cubre la más alta.
 arbol = STRtree([h[0] for h in huellas])
 recortadas = 0
-for i, (g, pisos, uso, origen) in enumerate(huellas):
+for i, (g, pisos, uso, origen, sot) in enumerate(huellas):
     resta = [huellas[j][0] for j in arbol.query(g)
              if j != i and (huellas[j][1] > pisos or (huellas[j][1] == pisos and j < i)) and huellas[j][0].intersection(g).area > TRASLAPE_MINIMO]
     if resta:
@@ -182,7 +186,7 @@ for i, (g, pisos, uso, origen) in enumerate(huellas):
         if len(anillo) < 3:
             continue
         edificios.append([round(pisos * ALTO_PISO, 1)] + deltas(anillo))
-        pisos_l.append(pisos); usos_l.append(uso); rural_l.append(origen)
+        pisos_l.append(pisos); usos_l.append(uso); rural_l.append(origen); sotanos_l.append(sot)
 print(f'catastro: {len(edificios)} construcciones ({recortadas} recortadas por traslape; descartadas por pequeñas: {dict(descartadas)})')
 
 # ── complemento: huellas de Overture/OSM solo donde el catastro no llega ──────────────────────────────
@@ -298,16 +302,16 @@ for b in overture['e']:
         x += b[i]; y += b[i + 1]; pts.append((x, y))
     anillo = [((px / overture['k'] - oeste) * M_LON, (py / overture['k'] - sur) * M_LAT) for px, py in pts]
     edificios.append([b[0]] + deltas(anillo))
-    pisos_l.append(0); usos_l.append(0); rural_l.append(2)
+    pisos_l.append(0); usos_l.append(0); rural_l.append(2); sotanos_l.append(0)
     nuevos += 1
 for zona in ZONAS_URBANIZACION:
     casas = bloques_de_urbanizacion(zona)
     for g in casas:
         edificios.append([2 * ALTO_PISO] + deltas(list(orient(g, 1.0).exterior.coords)[:-1]))
-        pisos_l.append(2); usos_l.append(0); rural_l.append(2)
+        pisos_l.append(2); usos_l.append(0); rural_l.append(2); sotanos_l.append(0)
     print(f'urbanización {zona}: {len(casas)} bloques de casas adosadas (2 pisos)')
 print(f'complemento: {nuevos} huellas de Overture fuera de la cobertura del catastro ({en_cubierta} dentro de ella, ignoradas)')
 
-SALIDA.write_text(json.dumps({'k': K, 'e': edificios, 'p': pisos_l, 'u': usos_l, 'r': rural_l}, separators=(',', ':')), encoding='utf-8')
+SALIDA.write_text(json.dumps({'k': K, 'e': edificios, 'p': pisos_l, 'u': usos_l, 'r': rural_l, 's': sotanos_l}, separators=(',', ':')), encoding='utf-8')
 print(f'{SALIDA.name}: {len(edificios)} construcciones, {SALIDA.stat().st_size / 1e6:.2f} MB')
 print('pisos:', dict(sorted(Counter(pisos_l).items())), '| uso:', dict(Counter(usos_l)))

@@ -131,6 +131,8 @@ const ESCALA_ALTURA = 1.0;
 const ZOCALO = new THREE.Color('#5f5a52');
 /** desnivel (m) entre el piso y el terreno más bajo de la huella desde el que se pinta el zócalo */
 const ZOCALO_MIN = 0.4;
+/** desnivel (m en el mapa) bajo el piso que hace falta para que un sótano del catastro se vea como un piso con ventanas */
+const SOTANO_MIN = 2.4;
 /** equipamientos sobre la calzada: holgura mínima (m) al borde, corrida máxima (m) y cuánto se pueden achicar (sitios fijos menos) */
 const DESPEJE = 0.3, DESPEJE_CORRIDA = 20, DESPEJE_MIN = 0.6, DESPEJE_MIN_FIJO = 0.8;
 const ALTO_PISO = 3;
@@ -515,6 +517,8 @@ interface Compacto {
   a?: number[];
   /** muros de fachada (libres, no medianeras) como máscara de bits: bit i = muro del vértice i al i+1 */
   f?: number[];
+  /** catastro (scripts/generar_catastro_3d.py): sótanos de cada construcción (NO_SOTANOS, hasta 2; 0 en el complemento) */
+  s?: number[];
 }
 
 /** scripts/generar_jardines.py: contornos de patios y jardines del casco urbano (j) y puntos de árboles (a) y matas (m) de cada uno. */
@@ -4151,7 +4155,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (!base?.e || !this.poblacion) return base;
     const quitar = this.ajustarAPoblacion(base.e, base.k, this.poblacion, anio, base.r);
     const sin = <T>(a?: T[]) => a?.filter((_, n) => !quitar.has(n));
-    return { ...base, e: sin(base.e), p: sin(base.p), u: sin(base.u), r: sin(base.r), n: sin(base.n), a: sin(base.a), f: sin(base.f) };
+    return { ...base, e: sin(base.e), p: sin(base.p), u: sin(base.u), r: sin(base.r), n: sin(base.n), a: sin(base.a), f: sin(base.f), s: sin(base.s) };
   }
 
   /** Población y viviendas dibujadas de una vereda en el año elegido. */
@@ -4239,9 +4243,21 @@ export class Mapa3dComponent implements AfterViewInit {
       const pisosEst = real ? pisos : denso ? 1 + Math.floor(hash * 2) : Math.max(1, Math.min(2, Math.round((e[0] || 4.5 + hash * 4) / ALTO_PISO)));
       const h = (real ? e[0] : pisosEst * ALTO_PISO) * ESCALA_ALTURA;
       // piso: el nivel de la acera frente a la casa (catastro asentado), para que la puerta quede al ras de la calle y no tapada;
-      // sin él, el punto más bajo de la huella. Las paredes bajan siempre hasta 4 m bajo el terreno más bajo (zócalo en ladera).
+      // sin él, el terreno en el punto de la puerta (scripts/ordenar_viviendas.py): antes era el punto más bajo de la huella y, en
+      // ladera, la casa quedaba hundida y la puerta por debajo de la vía. Sin acera ni puerta, el punto más bajo. Las paredes bajan
+      // siempre hasta 4 m bajo el terreno más bajo (zócalo en ladera).
       const bajo = Math.min(...ring.map(q => this.alturaEn(q[0], q[1])));
-      const nivel = d.n?.[n], piso = nivel != null ? nivel / 100 * EXAGERACION : bajo;
+      const acc = d.a?.[n] ?? -1, mascara = d.f?.[n];
+      const nivel = d.n?.[n];
+      let piso = bajo, pisoFijo = nivel != null;
+      if (nivel != null) piso = nivel / 100 * EXAGERACION;
+      else if (acc >= 0) {
+        const i = Math.floor(acc / 1000) % ring.length, j = (i + 1) % ring.length, t = Math.floor(acc / 10) % 100 / 100;
+        piso = this.alturaEn(ring[i][0] + (ring[j][0] - ring[i][0]) * t, ring[i][1] + (ring[j][1] - ring[i][1]) * t) + 0.05;
+        pisoFijo = true;
+      }
+      // sótanos del catastro que se ven: en ladera, los pisos enteros que caben entre el piso y el terreno más bajo
+      const sotanos = Math.min(d.s?.[n] ?? 0, Math.floor((piso - bajo) / SOTANO_MIN));
       const suelo = Math.min(bajo, piso) - 4, techo = piso + h;
       const peso = id >= 0 ? this.pesoBorde(cLon, cLat, id) : 0;
       let pared = industria ? BODEGAS[n % BODEGAS.length] : real && uso === 1 && !casa ? COMERCIALES[n % COMERCIALES.length] : urbano ? URBANOS[n % URBANOS.length] : casa ? (denso && n % 2 ? URBANOS[n % URBANOS.length] : LADRILLOS[n % LADRILLOS.length]) : PAREDES[n % PAREDES.length];
@@ -4250,7 +4266,6 @@ export class Mapa3dComponent implements AfterViewInit {
       // (Overture/OSM). Con el catastro ordenado (scripts/ordenar_viviendas.py) va en los muros libres —las medianeras quedan lisas— y la
       // puerta en el muro y el punto que dan a la vía; sin él, en los dos lados más largos. La paleta sale de la clase de construcción (MEZCLAS).
       const origen = d.r?.[n];
-      const acc = d.a?.[n] ?? -1, mascara = d.f?.[n];
       const muroPuerta = acc >= 0 ? Math.floor(acc / 1000) : -1;
       const lados = industria || !(real || (casa && area >= 30)) ? []
         : mascara != null ? this.ladosLibres(xs, zs, mascara, muroPuerta) : this.ladosDeFachada(xs, zs);
@@ -4274,7 +4289,10 @@ export class Mapa3dComponent implements AfterViewInit {
           const esAcceso = lado.i === muroPuerta;
           const puerta = !conAcceso ? NaN : esAcceso ? Math.floor(acc / 10) % 100 / 100 : -1;
           const gar = !conAcceso ? garaje : esAcceso && acc % 10 === 1 ? Math.max(garaje, 0.25) : 0;
-          pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q, hash: (hash + q * 0.37) % 1, pisos: pf, uso, pal, vari: (vari + q * 0.29) % 1, garaje: gar, puerta, suelo: nivel != null ? piso : NaN, techo, id, peso } });
+          pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q, hash: (hash + q * 0.37) % 1, pisos: pf, uso, pal, vari: (vari + q * 0.29) % 1, garaje: gar, puerta, suelo: pisoFijo ? piso : NaN, techo, id, peso } });
+          // sótano: un piso más con ventanas bajo el piso de la casa (cubre el zócalo), sin puerta ni garaje; donde el terreno
+          // está más alto, queda enterrado
+          if (sotanos > 0) pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q + 7, hash: (hash + q * 0.37) % 1, pisos: sotanos, uso: 0, pal, vari: (vari + q * 0.29) % 1, garaje: 0, puerta: -1, suelo: piso - sotanos * ALTO_PISO, techo: piso, id, peso } });
         });
       }
       const clave = this.claveTesela(this.aX(cLon), this.aZ(cLat));
@@ -6179,7 +6197,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (performance.now() - t0 > 25) { if (await this.ceder()) return e; t0 = performance.now(); }
     }
     const sin = <T>(a?: T[]) => a?.filter((_, n) => quedan[n]);
-    return { ...e, e: sin(e.e), p: sin(e.p), u: sin(e.u), r: sin(e.r), n: sin(e.n), a: sin(e.a), f: sin(e.f) };
+    return { ...e, e: sin(e.e), p: sin(e.p), u: sin(e.u), r: sin(e.r), n: sin(e.n), a: sin(e.a), f: sin(e.f), s: sin(e.s) };
   }
 
   /**
