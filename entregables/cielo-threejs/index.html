@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECUAPP · Cielo de cúmulos volumétricos (three.js)</title>
+<!--
+  Prototipo: cielo y cúmulos realistas para el mapa 3D, pensado para costar poco.
+
+  Técnica (la de los juegos con nubes volumétricas; referencia: leoawen/volumetric-clouds, MIT):
+  - Cielo + sol + cirros: un shader en una esfera.
+  - Cúmulos: ray marching por un volumen. La forma general sale de unas pocas "celdas" (cúpulas) y el ruido 3D
+    Perlin-Worley las erosiona en bultos de coliflor con borde de algodón. La luz se calcula atravesando la nube
+    hacia el sol (Beer + "powder") con dispersión hacia adelante (ribete plateado).
+
+  Medidas de eficiencia:
+  - El ruido 3D (64³) se genera una sola vez al cargar; no hay imágenes que descargar.
+  - Las nubes se calculan a media resolución (un cuarto de los píxeles) y se escalan al componer.
+  - Pasos adaptativos: el rayo salta rápido por el cielo vacío y solo da pasos finos dentro de una nube;
+    se corta en cuanto la nube ya es opaca.
+  - 3 llamadas de dibujo por cuadro. ?calidad=baja calcula las nubes a un tercio de la resolución.
+  Se sirve desde la raíz del proyecto (usa node_modules/three).
+-->
+<script type="importmap">
+  { "imports": { "three": "../../node_modules/three/build/three.module.js" } }
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2f86ff; font-family: Inter, system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  .rotulo {
+    position: fixed; left: 20px; bottom: 20px; max-width: 340px; padding: 14px 16px; border-radius: 14px;
+    background: rgba(255, 255, 255, .8); color: #14324f; font-size: 13px; line-height: 1.45;
+    box-shadow: 0 10px 30px -12px rgba(10, 40, 90, .45); backdrop-filter: blur(6px);
+  }
+  .rotulo b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .medidor {
+    position: fixed; right: 16px; top: 16px; padding: 8px 12px; border-radius: 10px;
+    background: rgba(8, 30, 70, .55); color: #eaf3ff; font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+  }
+</style>
+</head>
+<body>
+<div class="rotulo">
+  <b>Cúmulos volumétricos · prototipo</b>
+  Arrastra para mirar alrededor. Todo es código, sin imágenes.
+  Con <code>?calidad=baja</code> rinde en equipos modestos.
+</div>
+<div class="medidor" id="medidor">–</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const baja = new URLSearchParams(location.search).get('calidad') === 'baja';
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ESCALA_NUBES = baja ? 1 / 3 : 1 / 2;   // fracción de la resolución a la que se calculan las nubes
+
+// ───────── render ─────────
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+renderer.autoClear = false;
+document.body.prepend(renderer.domElement);
+
+const escena = new THREE.Scene();
+const camara = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 1, 30000);
+
+const SOL = new THREE.Vector3(-0.72, 0.55, 0.05).normalize();   // alto a la izquierda: ilumina de lado la cara que vemos
+const HORIZONTE = new THREE.Color('#d9ebff');
+
+// ───────── ruido 3D Perlin-Worley, una sola vez ─────────
+// R: forma (Worley invertido en 3 octavas: bultos redondos, mezclado con ruido suave)
+// G: detalle (Worley más fino para erosionar los bordes)
+function ruido3D(T) {
+  const datos = new Uint8Array(T * T * T * 2);
+  const puntos = f => {   // un punto al azar por celda, en una rejilla de f³ que se repite
+    const p = new Float32Array(f * f * f * 3);
+    let s = f * 7919;
+    const a = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < p.length; i++) p[i] = a();
+    return p;
+  };
+  const worley = (x, y, z, f, pts) => {   // distancia al punto más cercano, repetible en los bordes
+    const fx = x * f, fy = y * f, fz = z * f;
+    const ix = Math.floor(fx), iy = Math.floor(fy), iz = Math.floor(fz);
+    let min = 9;
+    for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const cx = ix + dx, cy = iy + dy, cz = iz + dz;
+      const wx = ((cx % f) + f) % f, wy = ((cy % f) + f) % f, wz = ((cz % f) + f) % f;
+      const k = ((wz * f + wy) * f + wx) * 3;
+      const px = cx + pts[k] - fx, py = cy + pts[k + 1] - fy, pz = cz + pts[k + 2] - fz;
+      const d = px * px + py * py + pz * pz;
+      if (d < min) min = d;
+    }
+    return Math.min(1, Math.sqrt(min));
+  };
+  const P = [4, 8, 16, 32].map(f => ({ f, pts: puntos(f) }));
+  for (let z = 0; z < T; z++) for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
+    const u = x / T, v = y / T, w = z / T;
+    const w4 = 1 - worley(u, v, w, 4, P[0].pts), w8 = 1 - worley(u, v, w, 8, P[1].pts);
+    const w16 = 1 - worley(u, v, w, 16, P[2].pts), w32 = 1 - worley(u, v, w, 32, P[3].pts);
+    const forma = w4 * 0.625 + w8 * 0.25 + w16 * 0.125;
+    const detalle = w8 * 0.5 + w16 * 0.3 + w32 * 0.2;
+    const i = (z * T * T + y * T + x) * 2;
+    datos[i] = Math.round(Math.min(1, Math.max(0, forma)) * 255);
+    datos[i + 1] = Math.round(Math.min(1, Math.max(0, detalle)) * 255);
+  }
+  const t = new THREE.Data3DTexture(datos, T, T, T);
+  t.format = THREE.RGFormat;
+  t.minFilter = t.magFilter = THREE.LinearFilter;
+  t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping;
+  t.unpackAlignment = 1;
+  t.needsUpdate = true;
+  return t;
+}
+const t0 = performance.now();
+const texRuido = ruido3D(64);
+const msRuido = Math.round(performance.now() - t0);
+
+// ───────── cielo: degradado radiante, sol y cirros (una esfera, un shader) ─────────
+const RUIDO2 = /* glsl */`
+  float hash2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float ruido2(vec2 p){
+    vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash2(i), hash2(i + vec2(1,0)), f.x), mix(hash2(i + vec2(0,1)), hash2(i + vec2(1,1)), f.x), f.y);
+  }
+  float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a * ruido2(p); p *= 2.03; a *= 0.5; } return s; }
+`;
+const cielo = new THREE.Mesh(
+  new THREE.SphereGeometry(20000, 32, 16),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: { uSol: { value: SOL }, uTiempo: { value: 0 }, uHorizonte: { value: HORIZONTE } },
+    vertexShader: /* glsl */`
+      varying vec3 vDir;
+      void main(){
+        vDir = position;
+        vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_Position = p.xyww;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform vec3 uSol, uHorizonte; uniform float uTiempo;
+      varying vec3 vDir;
+      ${RUIDO2}
+      void main(){
+        vec3 d = normalize(vDir);
+        float y = d.y;
+        vec3 zenit = vec3(0.03, 0.30, 0.82), medio = vec3(0.16, 0.55, 1.0);
+        vec3 c = mix(uHorizonte, medio, smoothstep(0.0, 0.22, y));
+        c = mix(c, zenit, smoothstep(0.2, 0.95, y));
+        c = mix(c, vec3(0.62, 0.74, 0.88), smoothstep(0.0, -0.35, y));
+        float s = max(dot(d, uSol), 0.0);
+        c += vec3(1.0, 0.95, 0.84) * (pow(s, 6.0) * 0.22 + pow(s, 80.0) * 0.6);
+        c += smoothstep(0.9994, 0.9997, s) * 0.8;
+        if (y > 0.0) {
+          vec2 uv = d.xz / (y + 0.12);
+          float n = fbm2(vec2(uv.x * 0.9 + uv.y * 0.5, uv.y * 4.0 - uv.x) + uTiempo * 0.004);
+          c = mix(c, vec3(1.0), smoothstep(0.6, 0.92, n) * 0.35 * smoothstep(0.1, 0.45, y));
+        }
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  }),
+);
+cielo.frustumCulled = false;
+escena.add(cielo);
+
+// ───────── cúmulos: celdas que dan la forma general ─────────
+// Cada celda es una cúpula (elipsoide); el ruido las convierte en coliflor. La base de todas es la misma altura:
+// los cúmulos de un mismo día tienen la base plana al nivel de condensación.
+const BASE = 650, TOPE = 4200;
+const celdas = [
+  // [x, y, z, radio x, radio y, radio z]
+  [0, 1700, -5600, 1900, 2300, 1500],          // la protagonista: torre alta de frente
+  [-1400, 1150, -5000, 1100, 1100, 1000],      // hombro izquierdo
+  [1700, 1050, -5300, 1200, 950, 1000],        // hombro derecho
+  [3900, 1050, -6800, 1500, 900, 1200],
+  [-4300, 1150, -6200, 1700, 1100, 1300],
+  [-7500, 1000, -2600, 1800, 900, 1500],
+  [7200, 1100, -1800, 1700, 1100, 1400],
+  [5200, 1000, 5200, 2000, 900, 1600],
+  [-5600, 1050, 5600, 1800, 1000, 1500],
+  [300, 1100, 8200, 2200, 1100, 1600],
+];
+const NC = celdas.length;
+
+const pasoNubes = new THREE.ShaderMaterial({
+  defines: { NC },
+  uniforms: {
+    uProjInv: { value: new THREE.Matrix4() }, uViewInv: { value: new THREE.Matrix4() },
+    uCam: { value: new THREE.Vector3() }, uSol: { value: SOL }, uHorizonte: { value: HORIZONTE },
+    uTiempo: { value: 0 }, uRuido: { value: texRuido },
+    uCentro: { value: celdas.map(c => new THREE.Vector3(c[0], c[1], c[2])) },
+    uRadio: { value: celdas.map(c => new THREE.Vector3(c[3], c[4], c[5])) },
+  },
+  vertexShader: /* glsl */`
+    varying vec2 vUv;
+    void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: /* glsl */`
+    precision highp float;
+    precision highp sampler3D;
+    uniform mat4 uProjInv, uViewInv;
+    uniform vec3 uCam, uSol, uHorizonte;
+    uniform float uTiempo;
+    uniform sampler3D uRuido;
+    uniform vec3 uCentro[NC], uRadio[NC];
+    varying vec2 vUv;
+    const float BASE = ${BASE.toFixed(1)}, TOPE = ${TOPE.toFixed(1)}, TMAX = 16000.0;
+    const float SIGMA = 0.012;   // extinción por metro con densidad 1
+
+    float remap(float v, float a, float b, float c, float d){ return c + (v - a) / (b - a) * (d - c); }
+
+    // cuánto "dentro" de alguna cúpula está el punto (>0 dentro); la mitad baja más achatada
+    float cobertura(vec3 p){
+      float c = -1.0;
+      for (int i = 0; i < NC; i++){
+        vec3 q = (p - uCentro[i]) / uRadio[i];
+        if (q.y < 0.0) q.y *= 1.6;
+        c = max(c, 1.0 - length(q));
+      }
+      return c;
+    }
+
+    float densidad(vec3 p, float cov){
+      float h = clamp((p.y - BASE) / (TOPE - BASE), 0.0, 1.0);
+      vec3 viento = vec3(uTiempo * 0.004, -uTiempo * 0.0015, 0.0);
+      vec2 n = texture(uRuido, p / 1700.0 + viento).rg;
+      // forma: la cobertura decide qué tanto del ruido sobrevive; en el centro casi todo, en el borde solo los bultos
+      float d = remap(n.r, 1.0 - clamp(cov * 1.7, 0.0, 1.0), 1.0, 0.0, 1.0);
+      d = clamp(d, 0.0, 1.0);
+      // erosión fina: más fuerte en la base (desflecada) que arriba (bultos limpios)
+      float det = texture(uRuido, p / 480.0 + viento * 3.0).g;
+      d = remap(d, det * mix(0.35, 0.18, h), 1.0, 0.0, 1.0);
+      d *= smoothstep(0.0, 0.025, h);   // base plana
+      return clamp(d, 0.0, 1.0);
+    }
+
+    // luz que llega del sol a un punto: densidad acumulada en 6 pasos hacia el sol
+    float luzSol(vec3 p){
+      float od = 0.0, paso = 70.0;
+      for (int i = 0; i < 6; i++){
+        p += uSol * paso;
+        float cov = cobertura(p);
+        if (cov > 0.0) od += densidad(p, cov) * paso;
+        paso *= 1.6;
+      }
+      float beer = exp(-od * SIGMA);
+      float multiple = exp(-od * SIGMA * 0.25) * 0.4;   // dispersión múltiple: la luz que rebota dentro y la blanquea
+      float powder = 1.0 - exp(-od * SIGMA * 2.0);       // oscurece apenas los bordes vistos de frente
+      return (beer + multiple) * mix(1.0, powder, 0.25);
+    }
+
+    float hg(float g, float mu){ float g2 = g * g; return (1.0 - g2) / pow(1.0 + g2 - 2.0 * g * mu, 1.5) / 12.566; }
+
+    void main(){
+      vec4 v = uProjInv * vec4(vUv * 2.0 - 1.0, 1.0, 1.0);
+      vec3 dir = normalize((uViewInv * vec4(v.xyz / v.w, 0.0)).xyz);
+      if (dir.y < 0.01) { gl_FragColor = vec4(0.0); return; }   // la capa de nubes está por encima de la cámara
+      float tIn = (BASE - uCam.y) / dir.y, tOut = min((TOPE - uCam.y) / dir.y, TMAX);
+      if (tIn >= tOut) { gl_FragColor = vec4(0.0); return; }
+
+      float mu = dot(dir, uSol);
+      float fase = 0.85 + hg(0.6, mu) * 4.0;   // parte pareja + lóbulo hacia adelante (ribete plateado al trasluz)
+      vec3 colorSol = vec3(1.0, 0.975, 0.94) * 1.25;
+
+      float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+      float t = tIn + ruido * 60.0;
+      vec3 col = vec3(0.0);
+      float trans = 1.0, tPrimera = -1.0;
+      for (int i = 0; i < 140; i++){
+        if (t > tOut || trans < 0.03) break;
+        vec3 p = uCam + dir * t;
+        float cov = cobertura(p);
+        if (cov <= 0.0) { t += max(150.0, -cov * 1200.0); continue; }   // cielo vacío: salto largo
+        float paso = max(35.0, t * 0.006);
+        float d = densidad(p, cov);
+        if (d > 0.002){
+          if (tPrimera < 0.0) tPrimera = t;
+          float h = clamp((p.y - BASE) / (TOPE - BASE), 0.0, 1.0);
+          // luz ambiente: azul del cielo arriba, gris azulado en el vientre
+          vec3 amb = mix(vec3(0.50, 0.60, 0.76), vec3(0.80, 0.88, 1.0), smoothstep(0.0, 0.6, h));
+          vec3 luz = colorSol * luzSol(p) * fase + amb * 0.6;
+          float a = 1.0 - exp(-d * SIGMA * paso);
+          col += trans * a * luz;
+          trans *= 1.0 - a;
+        }
+        t += paso;
+      }
+      float alfa = 1.0 - trans;
+      // perspectiva aérea: las nubes lejanas se funden con el horizonte
+      if (tPrimera > 0.0) col = mix(col, uHorizonte * alfa, smoothstep(5000.0, 15000.0, tPrimera) * 0.6);
+      gl_FragColor = vec4(col, alfa);   // color ya multiplicado por la opacidad
+    }`,
+  depthTest: false, depthWrite: false,
+});
+
+// ───────── tuberías: nubes a media resolución y composición encima del cielo ─────────
+const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
+rt.texture.minFilter = rt.texture.magFilter = THREE.LinearFilter;
+const camOrto = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const cuadro = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pasoNubes);
+cuadro.frustumCulled = false;
+const escenaNubes = new THREE.Scene().add(cuadro);
+
+const componer = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: { uNubes: { value: rt.texture } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `uniform sampler2D uNubes; varying vec2 vUv; void main(){ gl_FragColor = texture2D(uNubes, vUv); }`,
+  transparent: true, depthTest: false, depthWrite: false,
+  blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+}));
+componer.frustumCulled = false;
+const escenaComponer = new THREE.Scene().add(componer);
+
+function ajustarTamano() {
+  camara.aspect = innerWidth / innerHeight; camara.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  const pr = renderer.getPixelRatio();
+  rt.setSize(Math.max(1, Math.round(innerWidth * pr * ESCALA_NUBES)), Math.max(1, Math.round(innerHeight * pr * ESCALA_NUBES)));
+}
+ajustarTamano();
+addEventListener('resize', ajustarTamano);
+
+// ───────── mirada: arrastrar para girar; deriva lenta si nadie toca ─────────
+let yaw = 0.0, pitch = 0.2, arrastre = null, ultimoToque = -1e9;
+renderer.domElement.addEventListener('pointerdown', e => { arrastre = { x: e.clientX, y: e.clientY, yaw, pitch }; renderer.domElement.setPointerCapture(e.pointerId); });
+addEventListener('pointerup', () => { arrastre = null; ultimoToque = performance.now(); });
+addEventListener('pointermove', e => {
+  if (!arrastre) return;
+  yaw = arrastre.yaw + (e.clientX - arrastre.x) * 0.0035;
+  pitch = THREE.MathUtils.clamp(arrastre.pitch + (e.clientY - arrastre.y) * 0.0025, -0.1, 0.9);
+});
+
+// ───────── bucle ─────────
+const medidor = document.getElementById('medidor');
+let cuadros = 0, marca = performance.now();
+renderer.setAnimationLoop(t => {
+  const s = t / 1000;
+  if (!arrastre && !quieto && t - ultimoToque > 2500) yaw += 0.00008;
+  camara.rotation.set(pitch, -yaw, 0, 'YXZ');
+  camara.updateMatrixWorld();
+  cielo.position.copy(camara.position);
+
+  const u = pasoNubes.uniforms;
+  u.uProjInv.value.copy(camara.projectionMatrixInverse);
+  u.uViewInv.value.copy(camara.matrixWorld);
+  u.uCam.value.copy(camara.position);
+  u.uTiempo.value = quieto ? 0 : s;
+  cielo.material.uniforms.uTiempo.value = quieto ? 0 : s;
+
+  // 1) nubes a media resolución  2) cielo en pantalla  3) nubes encima
+  renderer.setRenderTarget(rt);
+  renderer.setClearColor(0x000000, 0);
+  renderer.clear();
+  renderer.render(escenaNubes, camOrto);
+  renderer.setRenderTarget(null);
+  renderer.clear();
+  renderer.render(escena, camara);
+  renderer.render(escenaComponer, camOrto);
+
+  cuadros++;
+  if (t - marca > 1000) {
+    medidor.textContent = `${Math.round(cuadros * 1000 / (t - marca))} fps · nubes a ${rt.width}×${rt.height} · ruido 3D en ${msRuido} ms`;
+    cuadros = 0; marca = t;
+  }
+});
+</script>
+</body>
+</html>

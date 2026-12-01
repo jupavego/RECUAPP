@@ -8,6 +8,14 @@
       "port": 4200
     },
     {
+      "name": "cielo-prototipo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4240", "--bind", "127.0.0.1"],
+      "port": 4240,
+      "autoPort": false,
+      "url": "http://localhost:4240"
+    },
+    {
       "name": "recuapp-dev-alt",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start", "--", "--port", "4210"],

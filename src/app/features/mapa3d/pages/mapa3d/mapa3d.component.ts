@@ -11,6 +11,7 @@ import { Observable, catchError, forkJoin, of, tap } from 'rxjs';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { CieloVolumetrico } from '../../utils/cielo-volumetrico';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MapaService, Municipio, Punto, Zona } from '../../../mapa/services/mapa.service';
 import { CATEGORIA, CATEGORIAS } from '../../../mapa/utils/puntos';
@@ -2027,6 +2028,10 @@ export class Mapa3dComponent implements AfterViewInit {
   // sombra de las nubes en una textura sobre todo el terreno, repintada cada dos cuadros
   private rtNubes!: THREE.WebGLRenderTarget;
   private pasoNubes!: { escena: THREE.Scene; camara: THREE.OrthographicCamera };
+  /** cielo de fondo: degradado, sol y cúmulos volumétricos; se dibuja antes que el mapa (utils/cielo-volumetrico) */
+  private cielo?: CieloVolumetrico;
+  private limitesMaqueta?: THREE.Box3;
+  private readonly dirHorizonte = new THREE.Vector3();
   private cuadroNubes = 0;
   // normales del terreno: solo se recalculan las de las veredas que se movieron
   private capaTerreno!: Capa;
@@ -2623,6 +2628,8 @@ export class Mapa3dComponent implements AfterViewInit {
     if (new URLSearchParams(location.search).has('perf')) this.crearPanelPerf(el);
 
     this.escena.fog = new THREE.Fog('#dbeaf5', 26000, 56000);
+    this.cielo = new CieloVolumetrico(this.renderer, SOL_DIRECCION, matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.cielo.redimensionar(el.clientWidth * this.renderer.getPixelRatio(), el.clientHeight * this.renderer.getPixelRatio());
 
     this.camara = new THREE.PerspectiveCamera(38, el.clientWidth / el.clientHeight, 200, 90000);
     this.controles = new OrbitControls(this.camara, this.renderer.domElement);
@@ -2692,6 +2699,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const redim = () => {
       if (!el.clientWidth || !el.clientHeight) return;
       this.renderer.setSize(el.clientWidth, el.clientHeight);
+      this.cielo?.redimensionar(el.clientWidth * this.renderer.getPixelRatio(), el.clientHeight * this.renderer.getPixelRatio());
       this.camara.aspect = el.clientWidth / el.clientHeight;
       this.camara.updateProjectionMatrix();
     };
@@ -8318,6 +8326,29 @@ export class Mapa3dComponent implements AfterViewInit {
     }
   }
 
+  /**
+   * Ángulo (radianes, negativo = bajo la horizontal) con que la cámara ve el borde de la maqueta en la dirección en que
+   * mira: ahí termina el mundo y ahí se asienta el horizonte del cielo, para que los cúmulos asomen tras las montañas
+   * del fondo en la vista normal (mirando el valle desde arriba) y no solo al inclinar la cámara al máximo.
+   */
+  private horizonteMaqueta(): number {
+    if (!this.terreno) return 0;
+    if (!this.limitesMaqueta) {
+      this.terreno.geometry.computeBoundingBox();
+      this.limitesMaqueta = this.terreno.geometry.boundingBox!.clone().applyMatrix4(this.terreno.matrixWorld);
+    }
+    const b = this.limitesMaqueta, p = this.camara.position;
+    const f = this.camara.getWorldDirection(this.dirHorizonte).setY(0);
+    if (f.lengthSq() < 1e-6) return 0;
+    f.normalize();
+    // distancia en planta hasta donde el rayo sale de la caja de la maqueta
+    const sale = (o: number, d: number, lo: number, hi: number) => d > 1e-6 ? (hi - o) / d : d < -1e-6 ? (lo - o) / d : Infinity;
+    const dist = Math.max(500, Math.min(sale(p.x, f.x, b.min.x, b.max.x), sale(p.z, f.z, b.min.z, b.max.z)));
+    // el borde visible no es el nivel cero: las montañas del contorno rondan un tercio de la altura máxima
+    const alturaBorde = b.min.y + (b.max.y - b.min.y) * 0.35;
+    return THREE.MathUtils.clamp(-Math.atan2(p.y - alturaBorde, dist), -0.6, 0);
+  }
+
   /** Repinta el mapa de sombras solo si hace falta; la malla fina del relieve se sustituye por la gruesa. */
   private renderizar(): void {
     this.pintarNubes();
@@ -8325,7 +8356,14 @@ export class Mapa3dComponent implements AfterViewInit {
     this.sombraSucia = false;
     this.renderer.shadowMap.needsUpdate = repintar;
     if (this.sombraTerreno) this.sombraTerreno.visible = repintar;
+    if (this.cielo) {
+      // primero el cielo (limpia el lienzo), luego el mapa encima sin volver a limpiar
+      this.camara.updateMatrixWorld();
+      this.cielo.dibujar(this.camara, performance.now() / 1000, this.horizonteMaqueta());
+      this.renderer.autoClear = false;
+    }
     this.renderer.render(this.escena, this.camara);
+    this.renderer.autoClear = true;
     if (this.sombraTerreno) this.sombraTerreno.visible = false;
     if (repintar && this.perf) this.perf.sombras++;
   }
@@ -8432,6 +8470,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.controles.target.copy(objetivo);
     this.controles.update();
     this.vistaInicial = { pos: pos.clone(), objetivo: objetivo.clone() };
+    this.cielo?.orientar(objetivo.clone().sub(pos));
   }
 
   // ───────────────────────── bucle e interacción ─────────────────────────
@@ -9309,6 +9348,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.matFachadas?.dispose(); this.atlasFachadas?.dispose();
     this.matTejado?.map?.dispose(); this.matTejado?.dispose();
     this.rtNubes?.dispose();
+    this.cielo?.liberar();
     this.texturasNubes.forEach(t => t.dispose());
     for (const n of this.nubes) for (const b of n.bocanadas) b.sprite.material.dispose();
     this.disco?.material.dispose();
