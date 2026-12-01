@@ -122,9 +122,14 @@ const AREA_VIVIENDA: [number, number] = [30, 250];
 const AREA_BODEGA = 350;
 /**
  * Altura de las construcciones: pisos de 3 m reales × ESCALA_ALTURA, la misma para el catastro y el complemento. En planta todo es
- * real (huellas, calles, autos y personas: ESCALA_ACTIVOS = 1); solo la altura se exagera un poco para que se lea desde lejos.
+ * real (huellas, calles, autos y personas: ESCALA_ACTIVOS = 1) y la altura también: un piso del catastro mide 3 m. Con 1,4 (hasta
+ * 2026-12-01) una casa de 1 piso se veía de 4,2 m y las cuadras de casas bajas parecían de edificios.
  */
-const ESCALA_ALTURA = 1.4;
+const ESCALA_ALTURA = 1.0;
+/** Pared bajo el piso de una casa en ladera (contención entre la acera y el terreno más bajo): piedra oscura, para que no se lea como un piso más. */
+const ZOCALO = new THREE.Color('#5f5a52');
+/** desnivel (m) entre el piso y el terreno más bajo de la huella desde el que se pinta el zócalo */
+const ZOCALO_MIN = 0.4;
 /** equipamientos sobre la calzada: holgura mínima (m) al borde, corrida máxima (m) y cuánto se pueden achicar (sitios fijos menos) */
 const DESPEJE = 0.3, DESPEJE_CORRIDA = 20, DESPEJE_MIN = 0.6, DESPEJE_MIN_FIJO = 0.8;
 const ALTO_PISO = 3;
@@ -4217,8 +4222,9 @@ export class Mapa3dComponent implements AfterViewInit {
       const urbano = real ? !hilera && !industria && (pisos >= 4 || area > 900 || (uso === 1 && area > 400))
         : denso && (area > AREA_VIVIENDA[1] || (area > 120 && hash > 0.85));
       const casa = real ? hilera || (!urbano && !industria && area <= 400) : area <= AREA_VIVIENDA[1] && !urbano;
-      // complemento sin pisos: en lo urbano de 3 a 5 pisos, en lo denso de 1 a 3, en el campo los que da su altura (o 1-2)
-      const pisosEst = real ? pisos : urbano ? 3 + Math.floor(hash * 2.2) : denso ? 1 + Math.floor(hash * 3) : Math.max(1, Math.min(2, Math.round((e[0] || 4.5 + hash * 4) / ALTO_PISO)));
+      // complemento sin pisos: en el casco solo el catastro dice qué es alto (decisión del usuario, 2026-12-01), así que lo que el
+      // catastro no trae va de 1 a 2 pisos, como la mayoría del casco; en el campo, los que da su altura (o 1-2)
+      const pisosEst = real ? pisos : denso ? 1 + Math.floor(hash * 2) : Math.max(1, Math.min(2, Math.round((e[0] || 4.5 + hash * 4) / ALTO_PISO)));
       const h = (real ? e[0] : pisosEst * ALTO_PISO) * ESCALA_ALTURA;
       // piso: el nivel de la acera frente a la casa (catastro asentado), para que la puerta quede al ras de la calle y no tapada;
       // sin él, el punto más bajo de la huella. Las paredes bajan siempre hasta 4 m bajo el terreno más bajo (zócalo en ladera).
@@ -4286,9 +4292,17 @@ export class Mapa3dComponent implements AfterViewInit {
         return tp!.pos.length / 3 - 1;
       };
       const tejaIdx = tp?.idx ?? [];
+      // en ladera, de suelo al piso va el zócalo (muro de contención oscuro) y del piso al techo la pared de la casa
+      const conZocalo = piso - bajo > ZOCALO_MIN;
+      const zocalo = conZocalo ? pared.clone().lerp(ZOCALO, 0.75) : pared, corte = conZocalo ? piso : suelo;
       for (let i = 0; i < ring.length; i++) {
         const j = (i + 1) % ring.length;
-        const a = poner(xs[i], suelo, zs[i], pared), b = poner(xs[j], suelo, zs[j], pared);
+        if (conZocalo) {
+          const za = poner(xs[i], suelo, zs[i], zocalo), zb = poner(xs[j], suelo, zs[j], zocalo);
+          const zc = poner(xs[j], corte, zs[j], zocalo), zd = poner(xs[i], corte, zs[i], zocalo);
+          idx.push(za, zb, zc, za, zc, zd);
+        }
+        const a = poner(xs[i], corte, zs[i], pared), b = poner(xs[j], corte, zs[j], pared);
         const c = poner(xs[j], techo, zs[j], pared), dd = poner(xs[i], techo, zs[i], pared);
         idx.push(a, b, c, a, c, dd);
       }
