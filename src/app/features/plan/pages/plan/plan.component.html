@@ -158,7 +158,10 @@
           @for (r of resultadoVisible(); track r.id) {
             <li [style.--eje]="matizLinea(r.linea)">
               <span class="metas__ind">{{ r.indicador }}</span>
-              <b class="metas__valor">{{ r.meta }}</b>
+              <b class="metas__valor">{{ metaCifra(r.meta) }}</b>
+              @if (metaRevisar().get(r.id); as nota) {
+                <small class="metas__revisar" tabindex="0" [attr.title]="nota" [attr.aria-label]="'Revisar en el SisPT: ' + nota">⚠ revisar en el SisPT</small>
+              }
             </li>
           } @empty { <li class="nota">Ningún indicador coincide con la búsqueda.</li> }
         </ul>

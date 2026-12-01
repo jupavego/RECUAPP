@@ -721,8 +721,12 @@ html { scroll-behavior: smooth; }
     border-radius: var(--plan-radio-s, 12px); background: var(--neutral-50); border-left: 4px solid var(--acento); }
   &__ind { font-size: .82rem; line-height: 1.3; color: var(--dark-800); }
   &__valor { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--acento); }
+  // meta que no encaja con su indicador: aviso discreto bajo la fila, la explicación al pasar el cursor o enfocar
+  &__revisar { grid-column: 1 / -1; justify-self: end; margin-top: -6px; font-size: .72rem; font-weight: 600; color: #8a5a00; cursor: help;
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; } }
 }
 :host(.tema-botanico.tema-oscuro) .metas li { --acento: hsl(var(--eje, 120), 55%, 62%); }
+:host(.tema-botanico.tema-oscuro) .metas__revisar { color: #f0c062; }
 
 // todos los indicadores a la vista: dos columnas dentro de un contenedor con desplazamiento propio y barra estilizada
 .metas--todas {

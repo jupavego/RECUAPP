@@ -150,6 +150,27 @@ export class PlanComponent {
     const q = this.buscaRes().trim().toLowerCase();
     return q ? todos.filter(r => r.indicador.toLowerCase().includes(q)) : todos;
   });
+  private readonly cifra = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
+  /** la meta con separador de miles (1.236.014.884; 44,4); si no es un número, tal cual */
+  metaCifra(meta: string): string {
+    const n = Number(meta);
+    return meta.trim() !== '' && Number.isFinite(n) ? this.cifra.format(n) : meta;
+  }
+  /** metas que no encajan con su indicador, por id: no se corrigen (son lo reportado al SisPT), se señalan */
+  readonly metaRevisar = computed(() => {
+    const m = new Map<string, string>();
+    for (const r of this.plan()?.resultado ?? []) {
+      const n = Number(r.meta);
+      if (!Number.isFinite(n)) continue;
+      const nombre = r.indicador.toLowerCase();
+      // porcentajes, coberturas e índices van de 0 a 100 (la cobertura bruta puede pasar algo de 100)
+      const tope = /cobertura bruta/.test(nombre) ? 150
+        : /porcentaje|cobertura|déficit|índice|formalidad|desempeño|idf/.test(nombre) ? 100 : Infinity;
+      if (n > tope) m.set(r.id, `Así está reportado por la entidad en el SisPT; una meta de ${this.metaCifra(r.meta)} no cabe en un indicador que se mide de 0 a 100.`);
+      else if (n >= 1_000_000) m.set(r.id, `Así está reportado por la entidad en el SisPT; la cifra es desproporcionada para este indicador y parece un valor en otra unidad (¿pesos?).`);
+    }
+    return m;
+  });
   matizLinea(id: string): number {
     return this.matiz(Math.max(0, (this.plan()?.lineas ?? []).findIndex(l => l.id === id)));
   }
