@@ -54,6 +54,12 @@
 
   .cuenta { color: #F0DC8A; }
   .chip--sugerida { background: #2D2A14; color: #F0DC8A; }
+  // contador del título en oscuro: pastilla del matiz de su tarjeta sobre el verde de fondo, con texto claro y borde fino
+  .tarjeta .cuenta {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--acento) 30%, #1A261D), color-mix(in srgb, var(--acento) 16%, #121A14));
+    color: color-mix(in srgb, var(--acento) 35%, #F4F8EE);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--acento) 40%, transparent), 0 0 0 1px color-mix(in srgb, var(--acento) 55%, transparent);
+  }
   .marca { background: #3A3418; border-color: #8A7424; color: #F0DC8A; }
   .tip__caja { --tip-bg: #E8EFE4; color: #1A261D; }
   .barras__pista { background: #233229; }
@@ -617,6 +623,14 @@ html { scroll-behavior: smooth; }
   &__fuente { grid-column: 1 / -1; position: relative; margin: 0; font-size: .75rem; color: var(--neutral-600); }
 }
 :host(.tema-oscuro) .hero__franja { background: color-mix(in srgb, var(--color-background-primary) 60%, transparent); border-color: color-mix(in srgb, #fff 14%, transparent); }
+// En oscuro el globo toma la «Verde redonda» de la marca: verde bosque, borde lima tenue y la cifra en el degradado claro de la Loma
+:host(.tema-oscuro) .hero__gran {
+  background: linear-gradient(135deg, #2F5A3A, #1B3324);
+  border: 1px solid color-mix(in srgb, #B9DB4A 34%, transparent);
+  color: #D8E1D4; box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(210, 236, 114, .14);
+  &::after { background: #22402A; border: solid color-mix(in srgb, #B9DB4A 34%, transparent); border-width: 0 1px 1px 0; }
+  strong { background: linear-gradient(135deg, #D2EC72, #66AA33); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
 :host(.tema-oscuro) .hero__seg { --acento: hsl(var(--eje, 120), 60%, 62%); }
 :host(.tema-oscuro) .hero__leyenda li { --acento: hsl(var(--eje, 120), 60%, 66%); }
 @media (max-width: 860px) {
