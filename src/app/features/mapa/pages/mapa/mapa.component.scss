@@ -475,7 +475,6 @@ a.mapa__volver {
   .mapa__tipos button.is-activa { background: #29422F; box-shadow: inset 0 -3px 0 #E0B33A; }
   .mapa__deslizador input { accent-color: #66AA33; }
   .campo select:focus-visible { outline-color: #66AA33; }
-  .mapa__leyenda button.is-activa { box-shadow: inset 0 -2px 0 #E0B33A; }
 }
 
 :host-context(body.tema-oscuro) {

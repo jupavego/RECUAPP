@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 
 export type TipoCargador = 'mapa3d' | 'plan' | 'resp' | 'mapa' | 'catalogo' | 'nosotros';
 
@@ -40,6 +40,7 @@ const CADA_FRASE_MS = 2600;
  */
 @Component({
   selector: 'app-cargador',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   template: `
     <div class="cargador" role="status" [style.--c]="cfg().c">

@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { CATEGORIAS, CategoriaFuente, FUENTES, Fuente, citar } from '../../../data/biblioteca.data';
 
 /** Minúsculas y sin tildes, para que «planeacion» encuentre «Planeación». */
@@ -6,6 +6,7 @@ const sinTildes = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 
 @Component({
   selector: 'app-biblioteca',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   template: `
     <article class="bib">

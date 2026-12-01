@@ -1,5 +1,5 @@
 import {
-  AfterViewInit, Component, DestroyRef, ElementRef, NgZone, OnDestroy, ViewChild,
+  AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, OnDestroy, ViewChild,
   computed, effect, inject, signal, untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -69,6 +69,7 @@ function limitesDe(rutas: Ruta[]): google.maps.LatLngBounds {
 
 @Component({
   selector: 'app-mapa',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterLink],
   templateUrl: './mapa.component.html',

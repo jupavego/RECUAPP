@@ -8,7 +8,7 @@ export type Geometria = LatLon[][][];
 /** Lo mismo, pero con cada anillo aún codificado. */
 export type GeometriaCodificada = string[][];
 
-export function decodePolyline(str: string): LatLon[] {
+function decodePolyline(str: string): LatLon[] {
   const pts: LatLon[] = [];
   let i = 0, lat = 0, lon = 0;
   while (i < str.length) {

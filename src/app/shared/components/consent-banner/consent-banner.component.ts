@@ -1,10 +1,11 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 const CONSENT_KEY = 'privacy_consent_v1';
 
 @Component({
   selector: 'app-consent-banner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterModule],
   templateUrl: './consent-banner.component.html',

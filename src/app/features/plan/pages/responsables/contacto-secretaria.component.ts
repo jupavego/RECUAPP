@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostBinding, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostBinding, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TemaService } from '../../../../core/services/tema.service';
 import { MOTIVOS, MensajesService, MotivoMensaje, Relacionado } from '../../../../core/services/mensajes.service';
@@ -17,6 +17,7 @@ const CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  */
 @Component({
   selector: 'app-contacto-secretaria',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterLink],
   templateUrl: './contacto-secretaria.component.html',

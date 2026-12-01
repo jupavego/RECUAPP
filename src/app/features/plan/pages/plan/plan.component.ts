@@ -1,15 +1,15 @@
-import { Component, HostBinding, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, computed, effect, inject, signal } from '@angular/core';
 import { TemaService } from '../../../../core/services/tema.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { catchError, map, of, switchMap } from 'rxjs';
-import { matizDe } from '../responsables/responsables.component';
+import { catchError, of, switchMap } from 'rxjs';
+import { matizDe } from '../responsables/responsables.datos';
 import { icono3d as rutaIcono3d } from '../../services/iconos-3d';
 import { CargadorComponent } from '../../../../shared/components/cargador/cargador.component';
-import { Confianza, Dependencia, PlanEntidad, PlanService, ProductoPlan } from '../../services/plan.service';
+import { Confianza, Dependencia, PlanEntidad, PlanService, ProductoPlan, daneDeRuta } from '../../services/plan.service';
 
-/** Entidad que se abre cuando la ruta no trae código DANE (mientras dure el piloto). */
-const ENTIDAD_PILOTO = '05308';
+/** lista vacía compartida para las dependencias sin subsecretarías ni entidades externas */
+const SIN_DEPENDENCIAS: Dependencia[] = [];
 
 /** icono de cada ODS, por el nombre con que llega en el plan */
 const ICONO_ODS: Record<string, string> = {
@@ -36,6 +36,7 @@ type Tarjeta = 'lineas' | 'sectores' | 'programas' | 'resultado' | 'responsables
 
 @Component({
   selector: 'app-plan',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [CargadorComponent],
   templateUrl: './plan.component.html',
@@ -48,8 +49,7 @@ export class PlanComponent {
 
   /** undefined mientras carga, null si no hay datos de la entidad */
   readonly plan = toSignal<PlanEntidad | null | undefined>(
-    this.ruta.paramMap.pipe(
-      map(p => p.get('dane') ?? ENTIDAD_PILOTO),
+    daneDeRuta(this.ruta).pipe(
       switchMap(d => this.servicio.entidad(d).pipe(catchError(() => of(null)))),
     ),
     { initialValue: undefined },
@@ -365,25 +365,42 @@ export class PlanComponent {
     this.abierta.set(this.abierta() === t ? null : t);
   }
 
+  /**
+   * Subsecretarías, entidades externas y total de productos de cada dependencia, calculados una vez por plan.
+   * La plantilla del carrusel los pide varias veces por tarjeta; antes cada llamada recorría todas las dependencias.
+   */
+  private readonly arbol = computed(() => {
+    const deps = this.plan()?.dependencias ?? [];
+    const hijos = new Map<string, Dependencia[]>(), externas = new Map<string, Dependencia[]>();
+    for (const d of deps) {
+      if (d.padre) hijos.set(d.padre, [...(hijos.get(d.padre) ?? []), d]);
+      if (d.vinculo) externas.set(d.vinculo, [...(externas.get(d.vinculo) ?? []), d]);
+    }
+    const total = new Map<string, number>();
+    for (const [id, d] of this.dependencias()) {
+      total.set(id, this.total(d.productos) + (hijos.get(id) ?? []).reduce((a, h) => a + this.total(h.productos), 0));
+    }
+    const max = Math.max(1, ...this.raices().map(r => total.get(r.id) ?? 0));
+    return { hijos, externas, total, max };
+  });
+
   /** entidades externas que se muestran en un tercer nivel bajo esta dependencia */
   externas(id: string): Dependencia[] {
-    return (this.plan()?.dependencias ?? []).filter(d => d.vinculo === id);
+    return this.arbol().externas.get(id) ?? SIN_DEPENDENCIAS;
   }
 
   hijos(id: string): Dependencia[] {
-    return (this.plan()?.dependencias ?? []).filter(d => d.padre === id);
+    return this.arbol().hijos.get(id) ?? SIN_DEPENDENCIAS;
   }
 
   /** productos de una dependencia, contando los de sus subsecretarías */
   totalDep(id: string): number {
-    const d = this.dependencias().get(id);
-    return d ? this.total(d.productos) + this.hijos(id).reduce((a, h) => a + this.total(h.productos), 0) : 0;
+    return this.arbol().total.get(id) ?? 0;
   }
 
   /** 0 a 1: peso de la dependencia frente a la que más productos tiene (los porcentajes son chicos, así que se escala al máximo) */
   intensidad(id: string): number {
-    const max = Math.max(1, ...this.raices().map((r) => this.totalDep(r.id)));
-    return Math.min(1, this.totalDep(id) / max);
+    return Math.min(1, this.totalDep(id) / this.arbol().max);
   }
 
   /** verde normal para las que tienen pocos productos, verde fosforescente para las que más */

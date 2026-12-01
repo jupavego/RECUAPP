@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /** Sistema documental de RECUAPP (pitch deck, canvas, blueprint, memorandum y one-pager): vive en public/sistema-documental.html. */
 @Component({
   selector: 'app-documentos',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   template: `<iframe class="documentos" src="/sistema-documental.html" title="Sistema documental de RECUAPP"></iframe>`,
   styles: [`

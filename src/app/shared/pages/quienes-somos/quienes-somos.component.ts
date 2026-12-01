@@ -1,4 +1,4 @@
-import { Component, afterNextRender, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter } from 'rxjs';
@@ -14,6 +14,7 @@ import { CargadorComponent } from '../../components/cargador/cargador.component'
  */
 @Component({
   selector: 'app-quienes-somos',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterModule, HomeComponent, BibliotecaComponent, DocumentosComponent, CatalogoEdificiosComponent, CargadorComponent],
   template: `

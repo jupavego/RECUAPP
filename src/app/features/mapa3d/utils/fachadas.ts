@@ -678,7 +678,3 @@ export function crearAtlasFachadas(): THREE.CanvasTexture {
   t.generateMipmaps = true;
   return t;
 }
-
-export function liberarFachadas(f: Fachadas): void {
-  for (const t of [f.baja, f.alta, f.lateral, f.ciego, f.teja, f.baranda, f.toldo]) t.dispose();
-}

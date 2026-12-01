@@ -1,12 +1,10 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, map, of, switchMap } from 'rxjs';
-import { Dependencia, PersonaResponsable, PlanEntidad, PlanService } from '../../services/plan.service';
+import { catchError, of, switchMap } from 'rxjs';
+import { Dependencia, ENTIDAD_PILOTO, PersonaResponsable, PlanEntidad, PlanService, daneDeRuta } from '../../services/plan.service';
 import { icono3d } from '../../services/iconos-3d';
 
-/** Entidad que se abre cuando la ruta no trae código DANE (mientras dure el piloto). */
-const ENTIDAD_PILOTO = '05308';
 /** lienzo apaisado; cada nivel del organigrama es una fila */
 export const ANCHO = 1800;
 export const ALTO = 1000;
@@ -80,6 +78,7 @@ const madre = (d: Dependencia): string | null | undefined => d.padre ?? d.vincul
 
 @Component({
   selector: 'app-organigrama',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterLink],
   templateUrl: './organigrama.component.html',
@@ -92,11 +91,10 @@ export class OrganigramaComponent {
   /** dentro de otra vista (Responsables): el título lo pone la sección que lo contiene */
   readonly incrustado = input(false);
 
-  readonly dane = toSignal(this.ruta.paramMap.pipe(map(p => p.get('dane') ?? ENTIDAD_PILOTO)), { initialValue: ENTIDAD_PILOTO });
+  readonly dane = toSignal(daneDeRuta(this.ruta), { initialValue: ENTIDAD_PILOTO });
   /** undefined mientras carga, null si no hay datos de la entidad */
   readonly plan = toSignal<PlanEntidad | null | undefined>(
-    this.ruta.paramMap.pipe(
-      map(p => p.get('dane') ?? ENTIDAD_PILOTO),
+    daneDeRuta(this.ruta).pipe(
       switchMap(d => this.servicio.entidad(d).pipe(catchError(() => of(null)))),
     ),
     { initialValue: undefined },

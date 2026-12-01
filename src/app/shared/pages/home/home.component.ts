@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SessionService } from '../../../core/services/session.service';
 import { SITE } from '../../../data/site.data';
@@ -6,6 +6,7 @@ import { PinNetworkComponent } from '../../components/pin-network/pin-network.co
 
 @Component({
   selector: 'app-home',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterModule, PinNetworkComponent],
   template: `

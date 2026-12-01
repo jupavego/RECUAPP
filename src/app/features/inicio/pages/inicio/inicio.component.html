@@ -1,13 +1,9 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="in-plan" viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="m9 13 2 2 4-4"/></symbol>
   <symbol id="in-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.1 4.4 1.9 5 4.4"/></symbol>
-  <symbol id="in-org" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
   <symbol id="in-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
   <symbol id="in-book" viewBox="0 0 24 24"><path d="M4 5c3-1 5.5-.6 8 1v14c-2.5-1.6-5-2-8-1z"/><path d="M20 5c-3-1-5.5-.6-8 1v14c2.5-1.6 5-2 8-1z"/></symbol>
-  <symbol id="in-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
   <symbol id="in-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-  <symbol id="in-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
-  <symbol id="in-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
 <section class="portada" id="sec-inicio" aria-label="Inicio" [class.fuera]="!heroVisible()">
@@ -60,7 +56,7 @@
   <div class="cristal">
     <nav class="puertas" aria-label="Secciones de RECUAPP" [style.--vc]="verboActivo()?.c">
       @for (s of secciones; track s.id) {
-        <a [routerLink]="s.r" [fragment]="s.frag" [class.hot]="resaltada(s.id)" [class.out]="saliendo()">
+        <a [routerLink]="s.r" [fragment]="s.frag" [class.hot]="resaltadas().has(s.id)" [class.out]="saliendo()">
           <svg class="ico" aria-hidden="true"><use [attr.href]="'#in-' + s.g"/></svg>
           <b>{{ s.n }}</b>
           <small>{{ s.s }}</small>
@@ -69,10 +65,8 @@
     </nav>
     <a class="pob" routerLink="/mapa3d" title="Ver la población en el mapa 3D">
       <span class="pir" aria-hidden="true">
-        @if (pob(); as p) {
-          @for (g of p.pir; track $index) {
-            <span><b [style.width.%]="ancho(g[0])"></b><s [style.width.%]="ancho(g[1])"></s></span>
-          }
+        @for (a of anchos(); track $index) {
+          <span><b [style.width.%]="a[0]"></b><s [style.width.%]="a[1]"></s></span>
         }
       </span>
       <span><b>{{ pobTexto() }}</b><br>habitantes en {{ pob()?.anio ?? '—' }}</span>

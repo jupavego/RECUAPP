@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, computed, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, signal } from '@angular/core';
 
 export interface Pin {
   x: number;
@@ -28,6 +28,7 @@ const T_ENLACE = 12.15;
  */
 @Component({
   selector: 'app-pin-network',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   templateUrl: './pin-network.component.html',
   styleUrl: './pin-network.component.scss',

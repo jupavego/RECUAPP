@@ -1,6 +1,14 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
+import { Observable, map } from 'rxjs';
+import { DatosJsonService } from '../../../core/services/datos-json.service';
+
+/** Entidad que se abre cuando la ruta no trae código DANE (mientras dure el piloto). */
+export const ENTIDAD_PILOTO = '05308';
+
+/** Código DANE de la ruta (/plan/:dane…) o el de la entidad piloto. */
+export const daneDeRuta = (ruta: ActivatedRoute): Observable<string> =>
+  ruta.paramMap.pipe(map(p => p.get('dane') ?? ENTIDAD_PILOTO));
 
 export type Confianza = 'alta' | 'media' | 'baja';
 
@@ -233,25 +241,29 @@ export interface PlanAccion {
 
 @Injectable({ providedIn: 'root' })
 export class PlanService {
-  private readonly http = inject(HttpClient);
+  /** cada archivo se pide una sola vez aunque lo usen varias vistas (el plan, el pueblo, el organigrama y la ficha) */
+  private readonly datos = inject(DatosJsonService);
+  private cargar<T>(url: string): Observable<T> {
+    return this.datos.obtener<T>(url);
+  }
 
   /** Datos de una entidad, generados por scripts/plan_desarrollo/tarjetas_app.py. */
   entidad(dane: string): Observable<PlanEntidad> {
-    return this.http.get<PlanEntidad>(`/data/plan/${dane}.json`);
+    return this.cargar<PlanEntidad>(`/data/plan/${dane}.json`);
   }
 
   /** Veredas nombradas en los informes de seguimiento; falla (404) si la entidad no las tiene. */
   zonas(dane: string): Observable<ZonasPlan> {
-    return this.http.get<ZonasPlan>(`/data/plan/${dane}-zonas.json`);
+    return this.cargar<ZonasPlan>(`/data/plan/${dane}-zonas.json`);
   }
 
   /** Seguimiento del último año informado; falla (404) si la entidad aún no tiene informe. */
   seguimiento(dane: string): Observable<Seguimiento> {
-    return this.http.get<Seguimiento>(`/data/plan/${dane}-seguimiento.json`);
+    return this.cargar<Seguimiento>(`/data/plan/${dane}-seguimiento.json`);
   }
 
   /** Planes de acción del año publicados por la alcaldía; falla (404) si la entidad no los tiene. */
   planAccion(dane: string, anio: number): Observable<PlanAccion> {
-    return this.http.get<PlanAccion>(`/data/plan/${dane}-plan-accion-${anio}.json`);
+    return this.cargar<PlanAccion>(`/data/plan/${dane}-plan-accion-${anio}.json`);
   }
 }

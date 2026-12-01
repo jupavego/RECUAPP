@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -8,7 +8,7 @@ import { SessionService } from '../../../core/services/session.service';
 import { UserWidgetComponent } from '../user-widget/user-widget.component';
 import { SITE } from '../../../data/site.data';
 
-type Glifo = 'home' | 'plan' | 'users' | 'org' | 'pin' | 'cube' | 'grid' | 'db' | 'flag' | 'key' | 'shield' | 'login' | 'leaf' | 'nosotros';
+type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros';
 
 interface ItemNav {
   t: string;
@@ -32,6 +32,7 @@ const leerPlegado = () => { try { return localStorage.getItem(CLAVE_PLEGADO) ===
  */
 @Component({
   selector: 'app-header',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterModule, NgTemplateOutlet, UserWidgetComponent],
   templateUrl: './header.component.html',

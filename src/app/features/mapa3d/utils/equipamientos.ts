@@ -1564,7 +1564,3 @@ export const VARIANTES: Variante[] = [
   { categoria: 'patrimonio', etiqueta: 'Yacimiento', tipo: 'Sitio arqueológico · yacimiento', nombre: 'Yacimiento' },
   { categoria: 'patrimonio', etiqueta: 'Punto de hallazgo', tipo: 'Sitio arqueológico · punto de hallazgo', nombre: 'Hallazgo' },
 ];
-
-export const COLOR_ACENTO: Record<CategoriaPunto, string> = {
-  educacion: AZUL, cultura: ROSA, salud: CIAN, turismo: VERDE, deporte: LIMA, justicia: ROJO, patrimonio: CAFE,
-};

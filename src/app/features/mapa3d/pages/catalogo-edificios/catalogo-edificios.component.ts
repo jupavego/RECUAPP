@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, ElementRef, ViewChild, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, ViewChild, inject, signal } from '@angular/core';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { CATEGORIAS } from '../../../mapa/utils/puntos';
@@ -12,6 +12,7 @@ const SIN_AURA: string[] = ['vivienda', 'vehiculos', 'vias', 'agua', 'naturaleza
 /** Catálogo de los edificios que representan los puntos de interés en el mapa 3D, uno a la vez y a escala real. */
 @Component({
   selector: 'app-catalogo-edificios',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   template: `
     <div #lienzo class="lienzo"></div>
@@ -69,6 +70,7 @@ const SIN_AURA: string[] = ['vivienda', 'vehiculos', 'vias', 'agua', 'naturaleza
 export class CatalogoEdificiosComponent implements AfterViewInit {
   @ViewChild('lienzo', { static: true }) private lienzo!: ElementRef<HTMLDivElement>;
   private readonly destroyRef = inject(DestroyRef);
+  private readonly zona = inject(NgZone);
 
   readonly total = VARIANTES.length;
   readonly grupos = [
@@ -100,7 +102,15 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
   private sol!: THREE.DirectionalLight;
   private triangulos = 0;
 
+  /**
+   * El bucle de dibujo y los controles del visor corren fuera de la zona de Angular: cada cuadro y cada movimiento del
+   * cursor ya no revisan toda la app. Lo que muestra la plantilla son signals, que siguen refrescando la vista.
+   */
   ngAfterViewInit(): void {
+    this.zona.runOutsideAngular(() => this.montar());
+  }
+
+  private montar(): void {
     const el = this.lienzo.nativeElement;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

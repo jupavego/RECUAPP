@@ -1,20 +1,18 @@
 import { HttpClient } from '@angular/common/http';
 import { TemaService } from '../../../../core/services/tema.service';
-import { AfterViewInit, Component, DestroyRef, ElementRef, HostBinding, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostBinding, NgZone, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, map, of, switchMap } from 'rxjs';
+import { catchError, of, switchMap } from 'rxjs';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Aura, crearAuras } from '../../../mapa3d/utils/aura';
 import { CategoriaCatalogo, Modelo, modelarEquipamiento } from '../../../mapa3d/utils/equipamientos';
 import { icono3d } from '../../services/iconos-3d';
-import { PlanEntidad, PlanService, Seguimiento } from '../../services/plan.service';
+import { PlanEntidad, PlanService, Seguimiento, daneDeRuta } from '../../services/plan.service';
 import { OrganigramaComponent } from '../organigrama/organigrama.component';
-import { Resumen, construirResumenes, matizDe } from '../responsables/responsables.component';
-
-const ENTIDAD_PILOTO = '05308';
+import { Resumen, construirResumenes, matizDe } from '../responsables/responsables.datos';
 
 /** Qué edificio del catálogo del mapa 3D representa a cada responsable de primer nivel. */
 const EDIFICIOS: Record<string, { cat: CategoriaCatalogo; tipo: string; nombre: string }> = {
@@ -100,7 +98,7 @@ let PLATAFORMAS: { x: number; z: number; r: number; y: number }[] = [];
 let ZONAS_PUENTE: { x: number; z: number; r: number }[] = [];
 const HONDO_RIO = 5;
 /** Altura del terreno (exagerada) en x, z metros desde el centro del casco urbano. */
-export function alturaTerreno(x: number, z: number, conPlataformas = true): number {
+function alturaTerreno(x: number, z: number, conPlataformas = true): number {
   const d = RELIEVE;
   if (!d) return 0;
   const fx = Math.min(Math.max((x + d.ancho / 2) / d.paso, 0), d.nx - 1.001), fz = Math.min(Math.max((z + d.fondo / 2) / d.paso, 0), d.nz - 1.001);
@@ -205,6 +203,7 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
 /** Pueblo 3D: cada responsable de la alcaldía es un edificio sobre el casco urbano real de Girardota; se explora, se toca y se salta a su ficha. */
 @Component({
   selector: 'app-pueblo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterLink, OrganigramaComponent],
   template: `
@@ -274,7 +273,7 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
         <div class="reloj" [class.abierto]="relojAbierto()" role="group" aria-label="Hora del día en la maqueta">
           <button type="button" class="reloj__h" (click)="relojAbierto.set(!relojAbierto())" [attr.aria-expanded]="relojAbierto()" aria-label="Cambiar la hora del día">{{ hora() }}</button>
           <span class="reloj__mando">
-          <input type="range" min="0" max="24" step="0.25" [value]="horaSim" (input)="fijarHora($any($event.target).value)" aria-label="Elegir la hora del día" />
+          <input #mandoHora type="range" min="0" max="24" step="0.25" [value]="horaSim" (input)="fijarHora($any($event.target).value)" aria-label="Elegir la hora del día" />
           <button type="button" (click)="alternarCiclo()" [attr.aria-label]="enPausa ? 'Reanudar el ciclo del día' : 'Pausar el ciclo del día'">{{ enPausa ? '▶' : '⏸' }}</button>
           </span>
         </div>
@@ -445,6 +444,9 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
 })
 export class PuebloComponent implements AfterViewInit {
   @ViewChild('lienzo', { static: true }) private lienzo!: ElementRef<HTMLDivElement>;
+  /** deslizador de la hora: el bucle lo mueve directamente, porque corre fuera de la detección de cambios de Angular */
+  @ViewChild('mandoHora') private mandoHora?: ElementRef<HTMLInputElement>;
+  private readonly zona = inject(NgZone);
   private readonly destroyRef = inject(DestroyRef);
   private readonly tema = inject(TemaService);
   @HostBinding('class.tema-oscuro') get oscuro(): boolean { return this.tema.oscuro(); }
@@ -453,11 +455,11 @@ export class PuebloComponent implements AfterViewInit {
   private readonly http = inject(HttpClient);
 
   readonly plan = toSignal<PlanEntidad | null | undefined>(
-    this.ruta.paramMap.pipe(map(p => p.get('dane') ?? ENTIDAD_PILOTO), switchMap(d => this.servicio.entidad(d).pipe(catchError(() => of(null))))),
+    daneDeRuta(this.ruta).pipe(switchMap(d => this.servicio.entidad(d).pipe(catchError(() => of(null))))),
     { initialValue: undefined },
   );
   private readonly seguimiento = toSignal<Seguimiento | null>(
-    this.ruta.paramMap.pipe(map(p => p.get('dane') ?? ENTIDAD_PILOTO), switchMap(d => this.servicio.seguimiento(d).pipe(catchError(() => of(null))))),
+    daneDeRuta(this.ruta).pipe(switchMap(d => this.servicio.seguimiento(d).pipe(catchError(() => of(null))))),
     { initialValue: null },
   );
   private readonly datos = toSignal<Diorama | null>(this.http.get<Diorama>('data/plan/girardota-diorama.json').pipe(catchError(() => of(null))), { initialValue: null });
@@ -540,6 +542,7 @@ export class PuebloComponent implements AfterViewInit {
   private estrellas: THREE.Points | null = null;
   private horaMostrada = -1;
   private fondoMapa: HTMLElement | null = null;
+  private fondoPuesto = '';
   /** ventanas encendidas de las casas: x, y, z de cada una */
   private ventanas: number[] = [];
   private ventanasEd: number[] = [];
@@ -551,7 +554,15 @@ export class PuebloComponent implements AfterViewInit {
 
   private rnd = (): number => (this.semilla = (this.semilla * 16807) % 2147483647) / 2147483647;
 
+  /**
+   * El bucle de dibujo y los eventos del lienzo corren fuera de la zona de Angular: así cada cuadro (60 por segundo) no
+   * dispara la detección de cambios de toda la app. Lo que la plantilla muestra son signals, que siguen refrescando la vista.
+   */
   ngAfterViewInit(): void {
+    this.zona.runOutsideAngular(() => this.montar());
+  }
+
+  private montar(): void {
     const el = this.lienzo.nativeElement;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -1608,7 +1619,10 @@ export class PuebloComponent implements AfterViewInit {
   alternarCiclo(): void { this.enPausa = !this.enPausa; }
 
   private animarCiclo(t: number, dt: number): void {
-    if (!this.enPausa) this.horaSim = (this.horaSim + dt * 24 / 180) % 24;
+    if (!this.enPausa) {
+      this.horaSim = (this.horaSim + dt * 24 / 180) % 24;
+      if (this.mandoHora) this.mandoHora.nativeElement.value = String(this.horaSim);
+    }
     const hh = this.horaSim;
     const a = (hh - 6) / 12 * Math.PI, alto = Math.sin(a);                 // alto > 0: de día
     const dia = THREE.MathUtils.smoothstep(alto, -0.3, 0.12), noche = 1 - dia;
@@ -1648,7 +1662,9 @@ export class PuebloComponent implements AfterViewInit {
     // el cielo es el degradado del recuadro del mapa
     const arriba = mezcla('#a9cdee', '#e9936a', '#0a1230'), abajo = mezcla('#e6eff7', '#f7c98b', '#222f5a');
     if (!this.fondoMapa) this.fondoMapa = this.lienzo.nativeElement.parentElement;
-    if (this.fondoMapa) this.fondoMapa.style.background = `linear-gradient(#${arriba.getHexString()}, #${abajo.getHexString()})`;
+    const fondo = `linear-gradient(#${arriba.getHexString()}, #${abajo.getHexString()})`;
+    // solo se escribe si cambió: reescribirlo en cada cuadro obligaba al navegador a recalcular y repintar el fondo
+    if (this.fondoMapa && fondo !== this.fondoPuesto) { this.fondoMapa.style.background = fondo; this.fondoPuesto = fondo; }
     const hora = Math.floor(hh);
     if (hora !== this.horaMostrada) {
       this.horaMostrada = hora;

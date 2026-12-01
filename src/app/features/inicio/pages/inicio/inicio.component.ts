@@ -1,5 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, OnInit, computed, effect, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, NgZone, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { CargadorComponent } from '../../../../shared/components/cargador/cargador.component';
 import { filter } from 'rxjs/operators';
@@ -10,6 +9,7 @@ import { Mapa3dComponent } from '../../../mapa3d/pages/mapa3d/mapa3d.component';
 import { MapaComponent } from '../../../mapa/pages/mapa/mapa.component';
 import { QuienesSomosComponent } from '../../../../shared/pages/quienes-somos/quienes-somos.component';
 import { ContadorVisitasService } from '../../../../core/services/contador-visitas.service';
+import { DatosJsonService } from '../../../../core/services/datos-json.service';
 
 /** Una sección de la portada: a dónde lleva y cómo se dibuja. */
 interface Seccion {
@@ -74,6 +74,7 @@ const ANIOS_POB = [2018, 2025, 2030, 2035, 2042, 2050];
  */
 @Component({
   selector: 'app-inicio',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   // las vistas solo se usan dentro de @defer: Angular las separa en trozos que se descargan al llegar a ellas
   imports: [RouterLink, CargadorComponent, Mapa3dComponent, PlanComponent, PuebloComponent, MapaComponent, QuienesSomosComponent],
@@ -81,7 +82,8 @@ const ANIOS_POB = [2018, 2025, 2030, 2035, 2042, 2050];
   styleUrl: './inicio.component.scss',
 })
 export class InicioComponent implements OnInit, AfterViewInit {
-  private readonly http = inject(HttpClient);
+  /** archivos de datos compartidos (la proyección por edad también la lee el mapa 3D) */
+  private readonly datos = inject(DatosJsonService);
   private readonly destroy = inject(DestroyRef);
 
   /** escena del fondo y si la portada está a la vista (fuera de pantalla la deriva se detiene) */
@@ -260,10 +262,21 @@ export class InicioComponent implements OnInit, AfterViewInit {
     this.cargarPoblacion();
   }
 
-  resaltada(id: Seccion['id']): boolean {
-    const v = this.verboActivo();
-    return !!v && v.ms.includes(id);
-  }
+  /** secciones que resalta el verbo activo */
+  readonly resaltadas = computed(() => new Set<Seccion['id']>(this.verboActivo()?.ms ?? []));
+
+  /**
+   * Con la portada fuera de pantalla, el verbo y la población no avanzan: el turno pendiente espera aquí y sigue
+   * al volver la portada a la vista. Los relojes corren fuera de la zona de Angular: solo los signals refrescan la vista.
+   */
+  private readonly zona = inject(NgZone);
+  private verboPendiente: number | null = null;
+  private readonly reanudar = effect(() => {
+    if (!this.heroVisible() || this.verboPendiente === null) return;
+    const i = this.verboPendiente;
+    this.verboPendiente = null;
+    untracked(() => this.mostrar(i));
+  });
 
   /**
    * Holograma: una franja de escáner recorre el verbo y lo deja escrito, tenue y con leve brillo; tras unos segundos
@@ -273,15 +286,16 @@ export class InicioComponent implements OnInit, AfterViewInit {
     this.saliendo.set(false);
     this.mostrado.set(i);
     this.pasada.update(n => n + 1);
-    this.relojes.push(
+    const sig = (i + 1) % VERBOS.length;
+    this.zona.runOutsideAngular(() => this.relojes.push(
       setTimeout(() => this.activo.set(i), 900),
       setTimeout(() => { this.saliendo.set(true); this.activo.set(-1); }, 5100),
-      setTimeout(() => this.mostrar((i + 1) % VERBOS.length), 5650),
-    );
+      setTimeout(() => { if (this.heroVisible()) this.mostrar(sig); else this.verboPendiente = sig; }, 5650),
+    ));
   }
 
   private cargarPoblacion(): void {
-    this.http.get<ProyeccionEdad>('data/poblacion/05308-edad.json').subscribe({
+    this.datos.obtener<ProyeccionEdad>('data/poblacion/05308-edad.json').subscribe({
       next: d => {
         const anios = d.metadata.anios;
         const zonas = Object.values(d.municipio);
@@ -295,20 +309,25 @@ export class InicioComponent implements OnInit, AfterViewInit {
         let k = Math.max(0, this.cortes.findIndex(c => c.anio === 2025));
         this.mostrarCorte(k);
         if (!this.poco && this.cortes.length > 1) {
-          this.intervalo = setInterval(() => { k = (k + 1) % this.cortes.length; this.mostrarCorte(k); }, 5200);
+          // fuera de pantalla el año no avanza: al volver sigue desde el que quedó
+          this.intervalo = this.zona.runOutsideAngular(() => setInterval(() => {
+            if (!this.heroVisible()) return;
+            k = (k + 1) % this.cortes.length;
+            this.mostrarCorte(k);
+          }, 5200));
         }
       },
       error: () => this.pob.set(null),
     });
   }
 
-  /** ancho de cada barra de la pirámide, en % de su mitad */
-  ancho(v: number): number {
+  /** ancho de cada barra de la pirámide (hombres, mujeres), en % de su mitad; se calcula una vez por corte */
+  readonly anchos = computed<[number, number][]>(() => {
     const p = this.pob();
-    if (!p) return 0;
+    if (!p) return [];
     const mx = Math.max(...p.pir.map(g => Math.max(g[0], g[1]))) || 1;
-    return (v / mx) * 46;
-  }
+    return p.pir.map(g => [(g[0] / mx) * 46, (g[1] / mx) * 46]);
+  });
 
   private mostrarCorte(k: number): void {
     const antes = this.pob()?.total ?? 0;

@@ -92,12 +92,6 @@
 }
 
 .detalle { scroll-margin-top: 80px; display: grid; gap: 18px; }
-.det-cab {
-  display: flex; align-items: center; gap: 16px;
-  &__ico { border-radius: 12px; }
-  h2 { margin: 0; font-size: 1.4rem; color: var(--dark-900, #0f172a); }
-  &__tipo { font-size: .78rem; text-transform: capitalize; color: var(--neutral-600, #52525b); }
-}
 
 .personas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .persona {
@@ -114,14 +108,6 @@
 }
 
 h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
-.reparto2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-.mini {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: 6px;
-  li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(60px, 1fr) 28px; align-items: center; gap: 10px; font-size: .78rem; }
-  &__n { color: var(--dark-700, #334155); line-height: 1.2; }
-  &__b { height: 8px; border-radius: 999px; background: var(--neutral-100, #f4f4f5); overflow: hidden; i { display: block; height: 100%; background: var(--plan-barra, #14b8a6); } }
-  b { text-align: right; color: var(--dark-800, #1e293b); }
-}
 
 .equipo {
   summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--dark-700, #334155); }
@@ -188,7 +174,6 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
   .filtros__fila { flex-direction: column; align-items: stretch; }
   .fsel, .fsel select { flex: 1 1 100%; max-width: none; width: 100%; }
 }
-.chk { font-size: .78rem; color: var(--neutral-600, #52525b); display: flex; align-items: center; gap: 6px; }
 
 .tabla-marco { overflow-x: auto; /* solo respaldo en pantallas muy angostas */ border: 1px solid var(--color-border-tertiary, #e4e4e7); border-radius: var(--plan-radio-s, 12px); }
 .tabla {
@@ -332,7 +317,7 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
   .pest { min-height: 48px; font-size: .88rem; gap: 8px; padding-right: 10px; &__insig { width: 32px; height: 32px; } &::before { display: none; } }
 }
 @media (prefers-reduced-motion: reduce) { .pest, .pest__insig, .pest::before, .pest::after { transition: none; } }
-.detalle > [class^='oficial'], .detalle > .reparto2, .detalle > .equipo, .detalle > .personas, .detalle > .tabla-marco, .detalle > .prod-cab { margin-top: 2px; }
+.detalle > [class^='oficial'], .detalle > .equipo, .detalle > .personas, .detalle > .tabla-marco, .detalle > .prod-cab { margin-top: 2px; }
 
 /* ── Portada de un responsable: nombre y quien la dirige arriba, tres tarjetas translúcidas que abren sus pestañas ──
    Cada dependencia tiene su atmósfera (--at1..3, matices de atmosferaDe): tiñe las curvas de nivel con un degradado que
