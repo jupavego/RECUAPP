@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RECUAPP · Iconos v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --fondo: #F5F0EA; --tarjeta: #FFFFFF; --borde: rgba(41,66,47,.09); --texto: #17231A; --texto-2: #5B6B5E;
+    --escenario: radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #F3F6EC 100%);
+    --sombra: 0 1px 2px rgba(27,51,36,.05), 0 18px 40px -22px rgba(27,51,36,.35);
+  }
+  body.oscuro {
+    --fondo: #0E1510; --tarjeta: #162019; --borde: rgba(232,239,228,.08); --texto: #E8EFE4; --texto-2: #9DB09A;
+    --escenario: radial-gradient(120% 90% at 50% 0%, #1F2D22 0%, #141D16 100%);
+    --sombra: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -20px rgba(0,0,0,.7);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--fondo); color: var(--texto); transition: background .3s, color .3s; }
+  .pagina { max-width: 1160px; margin: 0 auto; padding: 44px 24px 64px; }
+  header { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 34px; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo b { font-family: Nunito, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: 3px; }
+  .separa { width: 1px; height: 46px; background: var(--borde); }
+  .lema { color: var(--texto-2); line-height: 1.35; font-size: 16px; }
+  .tema { margin-left: auto; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--tarjeta); box-shadow: 0 0 0 1px var(--borde); }
+  .tema button { border: 0; background: transparent; color: var(--texto-2); font: 600 13px Inter, sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .tema button[aria-pressed="true"] { background: #29422F; color: #fff; }
+  body.oscuro .tema button[aria-pressed="true"] { background: #66AA33; color: #0E1510; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .tarjeta { background: var(--tarjeta); border-radius: 26px; box-shadow: 0 0 0 1px var(--borde), var(--sombra); padding: 14px 14px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .escenario { width: 100%; height: 210px; border-radius: 18px; background: var(--escenario); display: grid; place-items: center; }
+  .escenario svg { width: 148px; height: 148px; overflow: visible; }
+  h2 { font-family: Nunito, sans-serif; font-weight: 800; font-size: 19px; margin: 18px 0 8px; }
+  .raya { width: 30px; height: 3px; border-radius: 3px; margin-bottom: 10px; }
+  .lema-c { margin: 0; color: var(--texto-2); font-size: 14px; }
+  .muestras { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+  .muestras .app { width: 54px; height: 54px; filter: drop-shadow(0 6px 10px rgba(27,51,36,.22)); }
+  .muestras .fav { display: flex; align-items: end; gap: 6px; margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--borde); }
+  .nota { margin: 16px 6px 0; font-size: 12.5px; line-height: 1.5; color: var(--texto-2); text-align: left; border-top: 1px dashed var(--borde); padding-top: 12px; }
+  .nota b { color: var(--texto); font-weight: 600; }
+  footer { margin-top: 30px; font-size: 13px; color: var(--texto-2); text-align: center; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <div class="logo"><span id="logo"></span><b>RECUAPP</b></div>
+    <div class="separa"></div>
+    <div class="lema">Conectando territorios,<br />construyendo futuro</div>
+    <div class="tema" role="group" aria-label="Tema">
+      <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+      <button type="button" data-tema="oscuro" aria-pressed="false">Oscuro</button>
+    </div>
+  </header>
+  <main class="rejilla" id="rejilla"></main>
+  <footer>Retícula de 100 × 100 con zona viva de 14 a 86 · un solo ángulo de luz (arriba a la izquierda) · sombra de contacto común · cada icono se ve en claro, verde de marca y oscuro, y a 32 y 16 px.</footer>
+</div>
+
+<script>
+/* ── Paleta de marca: misma familia en los dos temas; en oscuro los verdes suben de luz para no hundirse ── */
+const PAL = {
+  claro:  { B0:'#1B3324', B1:'#2F7D45', L0:'#5FA22F', L1:'#B9DB4A', D0:'#F4CF5D', D1:'#D3901A', T0:'#0F8A72', T1:'#3CC4A2', C:'#FBF8F3', S:'#1B3324' },
+  oscuro: { B0:'#2E7040', B1:'#74C653', L0:'#7DBB3A', L1:'#D2EC72', D0:'#F7D66E', D1:'#E0A02A', T0:'#1BA588', T1:'#64DDBD', C:'#FBF8F3', S:'#000000' },
+};
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+
+/** Curvas de nivel de un cerro (de la base a la cima), dibujadas a mano: no concéntricas, con estribo hacia abajo a la izquierda. */
+const CURVAS = [
+  'M20 62 C14 46 24 26 44 20 C62 14 82 22 84 40 C86 56 76 66 70 74 C62 84 44 86 32 80 C26 76 23 70 20 62 Z',
+  'M28 60 C24 48 32 32 47 27 C61 22 76 29 77 42 C78 54 70 60 64 67 C57 75 44 76 36 71 C32 68 30 64 28 60 Z',
+  'M37 57 C35 47 41 37 51 33 C61 29 71 34 71 44 C71 52 65 56 59 61 C53 66 45 66 41 63 C39 61 38 59 37 57 Z',
+  'M46 52 C45 45 50 39 56 37 C62 35 67 39 66 45 C65 50 61 52 57 55 C53 58 48 57 46 52 Z',
+  'M53.5 46.5 C52.5 42.5 55.5 39.5 58.5 39.5 C61.5 39.5 62.5 42.5 61.5 45.5 C60.5 48.5 55.5 50.5 53.5 46.5 Z',
+];
+
+let cuenta = 0;
+/** Devuelve el SVG del glifo n con sus propios degradados (ids únicos) para el tema dado. */
+function glifo(n, tema, attrs = '') {
+  const p = PAL[tema], u = 'g' + (++cuenta) + '_';
+  const R = k => `url(#${u}${k})`;
+  const lin = (k, a, b, x1 = 0, y1 = 0, x2 = 1, y2 = 1) => `<linearGradient id="${u}${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const esf = (k, c) => `<radialGradient id="${u}${k}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${mix(c, '#ffffff', .55)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, '#000000', .38)}"/></radialGradient>`;
+  const varilla = (k, x1, y1, x2, y2, a, b) => `<linearGradient id="${u}${k}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  let defs = [
+    lin('B', p.B0, p.B1), lin('Bh', p.B0, p.B1, 0, 0, 1, 0), lin('L', p.L0, p.L1, 0, 1, 1, 0), lin('D', p.D0, p.D1, 0, 0, 1, 1),
+    lin('T', p.T0, p.T1, 0, 1, 1, 0), lin('BL', p.B1, p.L1, 0, 1, 1, 0),
+    `<linearGradient id="${u}Arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${p.B1}"/><stop offset=".55" stop-color="${p.L0}"/><stop offset="1" stop-color="${p.D0}"/></linearGradient>`,
+    `<linearGradient id="${u}H" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
+    `<radialGradient id="${u}Brillo" cx=".34" cy=".28" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`,
+    `<filter id="${u}Som" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2.4" stdDeviation="2.4" flood-color="${p.S}" flood-opacity="${tema === 'claro' ? .22 : .5}"/></filter>`,
+  ];
+  const brillo = d => `<path d="${d}" fill="${R('H')}"/>`;
+  const bola = (k, x, y, r, c) => { defs.push(esf(k, c)); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${R(k)}"/>`; };
+  let cuerpo = '';
+
+  switch (n) {
+    case 1: { // R de hoja: cinta plegada + hoja dorada (asta) + hoja lima (pata)
+      const cinta = 'M24 66 V24 C24 20.1 27.1 17 31 17 H58 C71.3 17 82 27.7 82 41 C82 54.3 71.3 65 58 65 H50 V51 H58 C63.5 51 68 46.5 68 41 C68 35.5 63.5 31 58 31 H38 V52 Z';
+      const oro = 'M19 84 C18 65 31 51 53 51 C52 71 39 83 19 84 Z';
+      const hoja = 'M49 53 C68 53 82 67 86 86 C66 87 51 74 49 53 Z';
+      cuerpo = `<path d="${cinta}" fill="${R('Bh')}"/><path d="M24 31 H38 V52 L24 66 Z" fill="${p.B0}" opacity=".35"/>${brillo(cinta)}
+        <path d="${oro}" fill="${R('D')}"/>${brillo(oro)}
+        <path d="${hoja}" fill="${R('L')}"/>${brillo(hoja)}<path d="M53 57 C62 66 72 75 82 83" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      break;
+    }
+    case 2: { // Pin con hoja
+      const pin = 'M50 9 C31.2 9 17 23 17 41.5 C17 63 39 81 50 92 C61 81 83 63 83 41.5 C83 23 68.8 9 50 9 Z';
+      const giro = 'M50 9 C68.8 9 83 23 83 41.5 C83 55 74 67 64 77 C70 64 70 52 62 44 C57 39 53 37 50 37 Z';
+      const hoja = 'M50 92 C41 84 33 72 37 59 C48 63 55 76 50 92 Z';
+      cuerpo = `<path d="${pin}" fill="${R('B')}"/><path d="${giro}" fill="${R('D')}" opacity=".96"/><path d="${hoja}" fill="${R('L')}"/>${brillo(pin)}
+        <circle cx="50" cy="40" r="12.5" fill="${p.C}"/><circle cx="50" cy="40" r="12.5" fill="none" stroke="${p.B0}" stroke-opacity=".18" stroke-width="2"/>`;
+      break;
+    }
+    case 3: { // Red de territorios: anillo hexagonal de esferas con núcleo de cuatro colores
+      const col = [p.B1, p.D0, p.L0, p.T0, p.B0, p.L1];
+      const pts = col.map((_, i) => { const a = (-90 + 60 * i) * Math.PI / 180; return [50 + 31 * Math.cos(a), 50 + 31 * Math.sin(a)]; });
+      pts.forEach(([x, y], i) => { const [x2, y2] = pts[(i + 1) % 6]; defs.push(varilla('v' + i, x, y, x2, y2, col[i], col[(i + 1) % 6])); cuerpo += `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${R('v' + i)}" stroke-width="4.6" stroke-linecap="round"/>`; });
+      pts.forEach(([x, y]) => cuerpo += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="${p.B1}" stroke-opacity=".16" stroke-width="1.6" stroke-dasharray="2 3"/>`);
+      pts.forEach(([x, y], i) => cuerpo += bola('n' + i, x, y, 7.2, col[i]));
+      const cuartos = [['M50 50 L50 39.5 A10.5 10.5 0 0 1 60.5 50 Z', p.D0], ['M50 50 L60.5 50 A10.5 10.5 0 0 1 50 60.5 Z', p.L0], ['M50 50 L50 60.5 A10.5 10.5 0 0 1 39.5 50 Z', p.T0], ['M50 50 L39.5 50 A10.5 10.5 0 0 1 50 39.5 Z', p.B1]];
+      cuerpo += cuartos.map(([d, c]) => `<path d="${d}" fill="${c}"/>`).join('') + `<circle cx="50" cy="50" r="10.5" fill="${R('Brillo')}"/>`;
+      break;
+    }
+    case 4: { // Capas de información: tres placas con canto
+      const capa = (c, base, k) => {
+        defs.push(lin(k, mix(base, '#ffffff', .25), base, 0, 0, 1, 1));
+        const cara = `M50 ${c - 16} L84 ${c} L50 ${c + 16} L16 ${c} Z`;
+        return `<path d="M16 ${c} L50 ${c + 16} L84 ${c} L84 ${c + 5} L50 ${c + 21} L16 ${c + 5} Z" fill="${mix(base, '#000000', .3)}" stroke="${mix(base, '#000000', .3)}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="${cara}" fill="${R(k)}" stroke="${R(k)}" stroke-width="2" stroke-linejoin="round"/>${brillo(cara)}`;
+      };
+      cuerpo = capa(64, p.L0, 'c3') + capa(47, p.D0, 'c2') + capa(30, p.B1, 'c1')
+        + `<path d="M50 23 C46 23 43.5 26 43.5 29 C43.5 33.5 50 38 50 38 C50 38 56.5 33.5 56.5 29 C56.5 26 54 23 50 23 Z" fill="${p.C}"/><circle cx="50" cy="29" r="2.6" fill="${p.D1}"/>`;
+      break;
+    }
+    case 5: { // Nodos y redes: molécula
+      const N = { a: [50, 22, 9, p.D0], b: [24, 42, 8, p.B1], c: [78, 41, 8, p.L0], d: [56, 58, 6, p.L1], e: [33, 73, 8, p.T0], f: [68, 80, 7, p.B0] };
+      [['a','b'],['a','c'],['a','d'],['c','d'],['b','e'],['d','e'],['d','f']].forEach(([s, t], i) => {
+        const [x1, y1, , c1] = N[s], [x2, y2, , c2] = N[t];
+        defs.push(varilla('e' + i, x1, y1, x2, y2, c1, c2));
+        cuerpo += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${R('e' + i)}" stroke-width="5" stroke-linecap="round"/>`;
+      });
+      Object.entries(N).forEach(([k, [x, y, r, c]]) => cuerpo += bola('s' + k, x, y, r, c));
+      break;
+    }
+    case 6: { // Analítica territorial: barras + trayectoria
+      const barras = [[17, 64, p.B0, p.B1], [35, 52, p.T0, p.T1], [53, 38, p.L0, p.L1], [71, 26, p.D1, p.D0]];
+      barras.forEach(([x, y, a, b], i) => {
+        defs.push(lin('b' + i, b, a, 0, 0, 0, 1));
+        const d = `M${x + 4} ${y} H${x + 9} A4 4 0 0 1 ${x + 13} ${y + 4} V80 A4 4 0 0 1 ${x + 9} 84 H${x + 4} A4 4 0 0 1 ${x} 80 V${y + 4} A4 4 0 0 1 ${x + 4} ${y} Z`;
+        cuerpo += `<path d="${d}" fill="${R('b' + i)}"/><rect x="${x + 2}" y="${y + 3}" width="3" height="${78 - y}" rx="1.5" fill="#fff" opacity=".28"/>`;
+      });
+      defs.push(varilla('tr', 14, 50, 84, 14, p.B1, p.D0));
+      cuerpo += `<path d="M14 50 C30 32 52 19 82 15" stroke="${R('tr')}" stroke-width="4.5" fill="none" stroke-linecap="round"/>` + bola('pt', 83, 15, 4.8, p.D0);
+      break;
+    }
+    case 7: { // Sostenibilidad: anillo hexagonal + hoja
+      const hoja = 'M33 69 C32 47 46 33 69 31 C70 54 55 68 33 69 Z';
+      cuerpo = `<path d="M50 17 L78.6 33.5 V66.5 L50 83 L21.4 66.5 V33.5 Z" fill="none" stroke="${R('Arc')}" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M33 69 L26 76" stroke="${p.B1}" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="${hoja}" fill="${R('BL')}"/>${brillo(hoja)}
+        <g stroke="#fff" stroke-opacity=".6" stroke-linecap="round" fill="none"><path d="M36 66 C46 56 56 46 65 35" stroke-width="2"/><path d="M46 56 L45 47 M54 48 L62 47" stroke-width="1.4"/></g>`;
+      break;
+    }
+    case 8: { // Gestión inteligente: cuatro cubos isométricos
+      const cubo = (cx, cy, s, base) => {
+        const w = s * .866;
+        const top = `M${cx} ${cy - s} L${cx + w} ${cy - s / 2} L${cx} ${cy} L${cx - w} ${cy - s / 2} Z`;
+        const izq = `M${cx - w} ${cy - s / 2} L${cx} ${cy} L${cx} ${cy + s} L${cx - w} ${cy + s / 2} Z`;
+        const der = `M${cx} ${cy} L${cx + w} ${cy - s / 2} L${cx + w} ${cy + s / 2} L${cx} ${cy + s} Z`;
+        const f = (d, c) => `<path d="${d}" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`;
+        return f(izq, base) + f(der, mix(base, '#000000', .25)) + f(top, mix(base, '#ffffff', .3));
+      };
+      cuerpo = cubo(50, 26, 14, p.D0) + cubo(31, 46, 14, p.B1) + cubo(69, 46, 14, p.L0) + cubo(50, 66, 14, p.T0);
+      break;
+    }
+    case 9: { // Transformación: dos cintas que avanzan y una punta dorada
+      defs.push(varilla('ab', 30, 76, 68, 53, p.L1, p.L0), varilla('ar', 30, 24, 68, 47, p.B0, p.B1));
+      cuerpo = `<path d="M30 76 L66 54" stroke="${R('ab')}" stroke-width="17" stroke-linecap="round"/>
+        <path d="M30 24 L66 46" stroke="${R('ar')}" stroke-width="17" stroke-linecap="round"/>
+        <path d="M33 18 L66 38" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+        <path d="M58 34 L84 50 L58 66 Z" fill="${R('D')}" stroke="${R('D')}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M58 34 L84 50 L58 50 Z" fill="#fff" opacity=".22"/>`;
+      break;
+    }
+    case 10: { // Panal territorial: siete celdas como teselas de un mapa, cruzadas por curvas de nivel
+      const celdas = [[50, 50, p.D0], [50, 29.2, p.B1], [68, 39.6, p.L0], [68, 60.4, p.T0], [50, 70.8, p.L1], [32, 60.4, p.B0], [32, 39.6, p.L0]];
+      // celdas de lado plano arriba (flat-top girado): vértices a 0°, 60°…; radio 10,2 + trazo 2 deja 1,4 de junta
+      const hx = (cx, cy, r) => 'M' + [0, 1, 2, 3, 4, 5].map(i => { const a = (60 * i - 90 + 30) * Math.PI / 180; return `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`; }).join(' L') + ' Z';
+      defs.push(`<clipPath id="${u}panal">${celdas.map(([x, y]) => `<path d="${hx(x, y, 11.2)}"/>`).join('')}</clipPath>`);
+      celdas.forEach(([x, y, c], i) => {
+        defs.push(lin('h' + i, mix(c, '#ffffff', .22), mix(c, '#000000', .12), 0, 0, 1, 1));
+        cuerpo += `<path d="${hx(x, y, 10.2)}" fill="${R('h' + i)}" stroke="${R('h' + i)}" stroke-width="2" stroke-linejoin="round"/>`;
+      });
+      cuerpo += `<g clip-path="url(#${u}panal)" fill="none" stroke="#fff" stroke-linecap="round">
+          <path d="M14 44 C28 34 40 44 52 38 C64 32 74 22 88 26" stroke-opacity=".38" stroke-width="1.5"/>
+          <path d="M14 58 C30 48 42 60 56 52 C68 45 76 40 88 44" stroke-opacity=".3" stroke-width="1.5"/>
+          <path d="M14 72 C30 64 44 76 58 68 C70 61 78 60 88 62" stroke-opacity=".24" stroke-width="1.5"/></g>`;
+      cuerpo = `<g transform="translate(50 50) scale(1.18) translate(-50 -50)">${cuerpo}`;
+      cuerpo += `<path d="M50 40.5 C46.2 40.5 43.8 43.3 43.8 46.3 C43.8 50.6 50 55.5 50 55.5 C50 55.5 56.2 50.6 56.2 46.3 C56.2 43.3 53.8 40.5 50 40.5 Z" fill="${p.C}"/><circle cx="50" cy="46.3" r="2.3" fill="${p.D1}"/></g>`;
+      break;
+    }
+    case 11: { // Curvas de nivel: un cerro con estribo hacia el valle, en cinco bandas de altura
+      CURVAS.forEach((d, i) => {
+        const c = [p.B0, p.B1, p.L0, p.L1, p.D0][i];
+        defs.push(lin('k' + i, mix(c, '#ffffff', .18), mix(c, '#000000', .1), 0, 0, 1, 1));
+        cuerpo += `<path d="${d}" fill="${R('k' + i)}" stroke="#fff" stroke-opacity="${i ? .6 : 0}" stroke-width="1"/>`;
+      });
+      cuerpo += `<path d="${CURVAS[0]}" fill="${R('H')}"/>` + bola('cima', 58, 43.5, 2.6, p.D1);
+      break;
+    }
+    case 12: { // Hexágono topográfico: el panal hecho mapa, con curvas de nivel y la cima marcada
+      const hexa = 'M50 12 L82.9 31 V69 L50 88 L17.1 69 V31 Z';
+      defs.push(`<clipPath id="${u}hx"><path d="${hexa}"/></clipPath>`);
+      defs.push(varilla('cv', 20, 80, 66, 30, p.L0, p.D0));
+      let lineas = '';
+      [1.7, 1.35].forEach((s, i) => lineas += `<path d="${CURVAS[0]}" transform="translate(52 50) scale(${s}) translate(-52 -50)" fill="none" stroke="${p.L0}" stroke-opacity="${.3 + i * .1}" stroke-width="${(1.8 / s).toFixed(2)}"/>`);
+      CURVAS.forEach((d, i) => lineas += `<path d="${d}" fill="none" stroke="${R('cv')}" stroke-opacity="${.55 + i * .1}" stroke-width="${i === 4 ? 2.4 : 1.8}"/>`);
+      cuerpo = `<path d="${hexa}" fill="${R('B')}" stroke="${R('B')}" stroke-width="7" stroke-linejoin="round"/>
+        <g clip-path="url(#${u}hx)" transform="translate(50 50) scale(.92) translate(-50 -50)">${lineas}</g>${brillo(hexa)}` + bola('cim', 57.4, 44, 3.6, p.D0);
+      break;
+    }
+  }
+  return `<svg viewBox="0 0 100 100" ${attrs} aria-hidden="true"><defs>${defs.join('')}</defs><g filter="${R('Som')}">${cuerpo}</g></svg>`;
+}
+
+/** Icono de app: baldosa supereliptica con el glifo al 68 %. */
+const SQUIRCLE = 'M50 0 C88 0 100 12 100 50 C100 88 88 100 50 100 C12 100 0 88 0 50 C0 12 12 0 50 0 Z';
+function baldosa(n, estilo, px) {
+  const fondo = { claro: ['#FFFFFF', '#F1EEE7'], marca: ['#2F5A3A', '#1B3324'], oscuro: ['#1F2B22', '#0E1510'] }[estilo];
+  const tema = estilo === 'claro' ? 'claro' : 'oscuro';
+  const id = 'f' + (++cuenta);
+  return `<svg viewBox="0 0 100 100" width="${px}" height="${px}" class="app" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fondo[0]}"/><stop offset="1" stop-color="${fondo[1]}"/></linearGradient></defs>
+    <path d="${SQUIRCLE}" fill="url(#${id})"/><path d="${SQUIRCLE}" fill="none" stroke="#fff" stroke-opacity="${estilo === 'claro' ? .9 : .08}" stroke-width="1.2"/>
+    ${glifo(n, tema, 'x="16" y="16" width="68" height="68"')}</svg>`;
+}
+
+const ICONOS = [
+  ['R de hoja', 'La R de RECUAPP, con la fuerza de la naturaleza.', '#29422F', 'Cinta con pliegue real y dos hojas sobre un mismo eje de 45°: el asta es la hoja dorada y la pata la lima. Se lee como R incluso a 16 px.'],
+  ['Pin con hoja', 'El territorio en tus manos.', '#66AA33', 'Silueta de pin de proporción 1:1,26 como los mapas de referencia; el giro dorado y la hoja en la punta sustituyen el degradado arcoíris.'],
+  ['Red de territorios', 'Conexiones que transforman.', '#E0B33A', 'Esferas con luz de arriba a la izquierda, varillas que heredan el color de sus extremos y un núcleo de cuatro cuadrantes (los cuatro colores de marca).'],
+  ['Capas de información', 'Todo en un solo lugar.', '#29422F', 'Placas con canto visible y la misma isometría de 30°; un pin crema en la capa superior para que hable de territorio y no de “archivos”.'],
+  ['Nodos y redes', 'Un territorio, una red.', '#66AA33', 'Molécula equilibrada (el centro de masa cae en el centro óptico) con tres tamaños de nodo: jerarquía sin texto.'],
+  ['Analítica territorial', 'Datos que inspiran decisiones.', '#E0B33A', 'Barras con radio único de 4, brillo lateral y una trayectoria que termina en una esfera: el dato “llega” a algún lado.'],
+  ['Sostenibilidad', 'Un territorio en equilibrio.', '#66AA33', 'Anillo hexagonal con trazo de 8 y uniones redondeadas; el tallo de la hoja sale del anillo y rompe la simetría a propósito.'],
+  ['Gestión inteligente', 'Planear, gestionar, avanzar.', '#29422F', 'Cuatro cubos isométricos con tres valores de luz por cara; cada color es una etapa: planear, ejecutar, medir, avanzar.'],
+  ['Transformación', 'Por un mejor mañana.', '#E0B33A', 'Dos cintas paralelas que convergen en una punta dorada: avance, sin parecer un botón de reproducir.'],
+  ['Panal territorial', 'Cada barrio, una celda; juntos, un municipio.', '#E0B33A', 'Nuevo. Siete celdas de panal como teselas de un mapa, con juntas finas y curvas de nivel que cruzan todo el panal; la celda central, dorada, lleva el pin.'],
+  ['Curvas de nivel', 'El relieve de Girardota, en datos.', '#66AA33', 'Nuevo. Un cerro vectorizado en cinco bandas de altura (bosque → lima → dorado), con las cotas desplazadas hacia la cima como en un mapa real.'],
+  ['Hexágono topográfico', 'El panal hecho mapa.', '#29422F', 'Nuevo. Fusión de los dos: una celda de panal verde bosque con curvas de nivel que pasan de lima a dorado y una esfera que marca la cima.'],
+];
+
+let tema = 'claro';
+function pintar() {
+  cuenta = 0;
+  document.body.classList.toggle('oscuro', tema === 'oscuro');
+  document.getElementById('logo').innerHTML = glifo(1, tema, 'width="58" height="58"');
+  document.getElementById('rejilla').innerHTML = ICONOS.map(([nombre, lema, color, nota], i) => {
+    const n = i + 1;
+    return `<article class="tarjeta">
+      <div class="escenario">${glifo(n, tema)}</div>
+      <h2>${nombre}</h2><div class="raya" style="background:${tema === 'oscuro' && color === '#29422F' ? '#74C653' : color}"></div>
+      <p class="lema-c">${lema}</p>
+      <div class="muestras">${baldosa(n, 'claro', 54)}${baldosa(n, 'marca', 54)}${baldosa(n, 'oscuro', 54)}
+        <div class="fav">${glifo(n, tema, 'width="32" height="32"')}${glifo(n, tema, 'width="16" height="16"')}</div></div>
+      <p class="nota"><b>Qué cambió:</b> ${nota}</p>
+    </article>`;
+  }).join('');
+}
+document.querySelectorAll('.tema button').forEach(b => b.addEventListener('click', () => {
+  tema = b.dataset.tema;
+  document.querySelectorAll('.tema button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  pintar();
+}));
+pintar();
+</script>
+</body>
+</html>

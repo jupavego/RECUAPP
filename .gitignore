@@ -85,3 +85,10 @@ insumos/plan/*.pdf
 
 .vercel
 .env*
+
+# Entregables pesados: videos, audio, fotogramas del render y PDFs de propuestas (GitHub no admite >100 MB)
+/entregables/*.mp4
+/entregables/*.wav
+/entregables/video-alcaldes/
+/entregables/muestra-municipios/**/*.pdf
+__pycache__/

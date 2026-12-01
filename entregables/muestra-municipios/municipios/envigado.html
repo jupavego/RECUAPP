@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECUAPP · Propuesta para Envigado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* Marca RECUAPP · Earthy Botanical + el terracota de los techos del mapa 3D */
+  :root {
+    --bosque: #29422F; --noche: #17261B; --bosque-2: #2F6B3F;
+    --lima: #66AA33; --lima-2: #99CC33; --dorado: #E0B33A; --teja: #E07A4B;
+    --crema: #F5F0EA; --crema-2: #FBF8F3; --niebla: #DDE8D5;
+  }
+  @page { size: 297mm 210mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0f1912; }
+  body { font-family: Inter, system-ui, sans-serif; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* ---------- hoja a sangre: la foto del mapa ocupa todo el ancho ---------- */
+  .hoja {
+    width: 297mm; height: 210mm; margin: 10mm auto; position: relative; overflow: hidden; isolation: isolate;
+    background: var(--noche); page-break-after: always; break-after: page;
+    box-shadow: 0 6px 30px rgba(0,0,0,.45);
+  }
+  @media print { html, body { background: none; } .hoja { margin: 0; box-shadow: none; } }
+  .bg { position: absolute; inset: 0; z-index: -3; background: var(--img) var(--pos, center) / var(--tam, cover) no-repeat; }
+  /* tenue degradado de la marca + un resplandor del color de la página */
+  .tinte { position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(ellipse 60% 70% at var(--glow, 95% 100%), color-mix(in srgb, var(--c) 55%, transparent), transparent 70%),
+      linear-gradient(var(--ang, 100deg), rgba(23,38,27,.96) 0%, rgba(30,50,35,.84) 40%, rgba(30,50,35,.40) 100%);
+  }
+  .banda { position: absolute; left: 0; top: 0; bottom: 0; width: 4.5mm; z-index: 5;
+    background: linear-gradient(180deg, var(--bosque-2) 0 30%, var(--lima-2) 30% 66%, var(--dorado) 66% 100%); }
+  .hoja.der .banda { left: auto; right: 0; }
+  .hoja.der .tinte { --ang: 260deg; }
+
+  /* forma-hoja de la marca, gigante y de color */
+  .hojon { position: absolute; z-index: -1; border-radius: 50% 0; transform: rotate(-45deg);
+    background: linear-gradient(140deg, color-mix(in srgb, var(--c) 70%, transparent), transparent 72%); }
+
+  /* ---------- membrete y pie ---------- */
+  .membrete { position: absolute; left: 0; right: 0; top: 0; padding: 8mm 16mm 0 20mm; display: flex; align-items: center; justify-content: space-between; z-index: 4; }
+  .marca { display: flex; align-items: center; gap: 3mm; }
+  .insignia { width: 9.5mm; height: 9.5mm; border-radius: 2.6mm; display: grid; place-items: center;
+    background: linear-gradient(140deg, #4C9B3F, #2F6B3F 70%); box-shadow: 0 1.5px 5px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.28); }
+  .insignia svg { width: 5.6mm; height: 5.6mm; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+  .marca b { font-family: Nunito, sans-serif; font-weight: 900; font-size: 13pt; letter-spacing: .02em; display: block; line-height: 1; }
+  .marca small { font-size: 6.4pt; color: var(--niebla); letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+  .ref { font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--niebla); }
+  .ref i { font-style: normal; color: var(--c); }
+  .pie { position: absolute; left: 20mm; right: 16mm; bottom: 6.5mm; display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; z-index: 4; font-size: 5.8pt; line-height: 1.45; color: rgba(221,232,213,.78); }
+  .pie p { max-width: 190mm; }
+  .pie .num { font-family: Nunito, sans-serif; font-weight: 900; font-size: 11pt; color: #fff; white-space: nowrap; }
+  .pie .num i { font-style: normal; color: var(--c); }
+
+  /* ---------- tipografía ---------- */
+  .zona { position: absolute; inset: 25mm 16mm 17mm 20mm; display: flex; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 2.6mm; font-size: 7.4pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--c); }
+  .eyebrow .n { font-family: Nunito, sans-serif; font-size: 8.6pt; letter-spacing: 0; color: var(--noche); background: var(--c); width: 7.4mm; height: 7.4mm; border-radius: 50%; display: grid; place-items: center; }
+  h2 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 34pt; line-height: 1.02; letter-spacing: -.02em; margin: 5mm 0 5mm; }
+  h2 em { font-style: normal; color: var(--c); }
+  .bajada { font-size: 11pt; line-height: 1.52; color: var(--niebla); max-width: 112mm; }
+  .bajada b { color: #fff; }
+
+  /* ---------- vidrio ---------- */
+  .vidrio { background: rgba(23,38,27,.62); border: 1px solid rgba(255,255,255,.16); border-radius: 4mm; }
+
+  /* ---------- capturas de la app, sobre la foto ---------- */
+  .marco { position: absolute; border-radius: 3.6mm; overflow: hidden; background: #fff; border: 1px solid rgba(255,255,255,.5);
+    box-shadow: 0 14px 38px rgba(0,0,0,.5), 0 0 0 1.2mm rgba(255,255,255,.1); display: flex; flex-direction: column; }
+  .barra { height: 6.4mm; flex: none; display: flex; align-items: center; gap: 1.4mm; padding: 0 3mm; background: #F1ECE4; border-bottom: 1px solid #E3DDD2; }
+  .barra i { width: 2mm; height: 2mm; border-radius: 50%; background: #D6CFC3; }
+  .barra span { margin-left: 3mm; font-size: 6pt; color: #8A8A80; background: #fff; border-radius: 1.6mm; padding: .6mm 3mm; }
+  .marco img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top left; }
+  .sticker { position: absolute; z-index: 6; background: var(--c); color: var(--noche); font-family: Nunito, sans-serif; font-weight: 900; border-radius: 50% 0 50% 50%; display: grid; place-items: center; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+
+  /* ---------- cifras ---------- */
+  .cifras { display: flex; gap: 3mm; margin-top: 7mm; }
+  .cifra { border-radius: 3mm; padding: 3mm 4.2mm 3.2mm; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-top: 1.4mm solid var(--k); }
+  .cifra b { font-family: Nunito, sans-serif; font-size: 25pt; font-weight: 900; line-height: 1; display: block; color: #fff; }
+  .cifra span { font-size: 7pt; color: var(--niebla); }
+  .lista { list-style: none; display: grid; gap: 3mm; margin-top: 7mm; max-width: 112mm; }
+  .lista li { font-size: 9.6pt; line-height: 1.42; padding-left: 8mm; position: relative; color: #EAF2E4; }
+  .lista li::before { content: ""; position: absolute; left: 0; top: .6mm; width: 4.6mm; height: 4.6mm; border-radius: 50% 0; background: var(--c); transform: rotate(-45deg); }
+  .lista b { color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2.2mm; max-width: 112mm; margin-top: 7mm; }
+  .chip { font-size: 8pt; font-weight: 600; padding: 1.6mm 3.4mm; border-radius: 10mm; background: rgba(255,255,255,.12); border: 1px solid var(--k); color: #fff; }
+  .chip::before { content: ""; display: inline-block; width: 2mm; height: 2mm; border-radius: 50%; background: var(--k); margin-right: 1.8mm; vertical-align: .1mm; }
+
+  /* ===== 1 · PORTADA ===== */
+  .portada .tinte { --ang: 95deg;
+    background:
+      radial-gradient(ellipse 50% 60% at 100% 100%, color-mix(in srgb, var(--dorado) 35%, transparent), transparent 70%),
+      linear-gradient(95deg, rgba(23,38,27,.95) 0%, rgba(30,50,35,.84) 36%, rgba(30,50,35,.22) 66%, rgba(30,50,35,0) 82%),
+      linear-gradient(0deg, rgba(18,26,20,.6) 0%, rgba(18,26,20,0) 32%); }
+  .portada .zona { flex-direction: column; inset: 12mm 16mm 14mm 22mm; }
+  .portada .marca b { font-size: 16pt; } .portada .insignia { width: 12mm; height: 12mm; }
+  .portada .titulo { margin-top: auto; width: 158mm; }
+  .sello { display: inline-flex; align-items: center; gap: 2mm; font-size: 7.2pt; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--noche); background: var(--dorado); border-radius: 10mm; padding: 1.8mm 4.4mm; }
+  .portada h1 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 44pt; line-height: .98; letter-spacing: -.025em; margin: 6mm 0 6mm; }
+  .portada h1 em { font-style: normal; color: var(--lima-2); display: block; }
+  .portada p.sub { font-size: 11.4pt; line-height: 1.52; color: var(--niebla); max-width: 136mm; }
+  .portada .datos { margin-top: 9mm; display: flex; gap: 9mm; font-size: 7.4pt; color: #BFD3B3; border-top: 1px solid rgba(255,255,255,.2); padding-top: 4mm; }
+  .portada .datos b { display: block; color: #fff; font-size: 8.8pt; font-weight: 600; margin-top: .7mm; }
+  .portada .sticker { right: 22mm; bottom: 30mm; width: 62mm; height: 62mm; transform: rotate(8deg); --c: var(--dorado); }
+  .portada .sticker b { font-size: 46pt; line-height: .9; display: block; letter-spacing: -.03em; }
+  .portada .sticker span { font-size: 8.4pt; font-weight: 800; line-height: 1.2; display: block; margin-top: 1.4mm; text-transform: uppercase; letter-spacing: .06em; }
+  .creditos { position: absolute; right: 8mm; bottom: 4.5mm; font-size: 5.4pt; color: rgba(255,255,255,.7); z-index: 4; }
+
+  /* ===== 2 · EL PROBLEMA ===== */
+  .p2 h2 { font-size: 46pt; line-height: .96; }
+  .p2 .izq { width: 150mm; display: flex; flex-direction: column; justify-content: center; }
+  .p2 .der { margin-left: auto; width: 98mm; display: grid; gap: 4.5mm; align-content: center; }
+  .pregunta { padding: 5.4mm 6mm; display: grid; grid-template-columns: 15mm 1fr; gap: 4mm; align-items: center; border-left: 1.6mm solid var(--k); }
+  .pregunta .q { font-family: Nunito, sans-serif; font-weight: 900; font-size: 34pt; color: var(--k); line-height: 1; }
+  .pregunta h3 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 15pt; line-height: 1.1; }
+  .pregunta p { font-size: 8.2pt; line-height: 1.4; color: var(--niebla); margin-top: 1.2mm; }
+  .p2 .nota-grande { margin-top: 8mm; font-size: 9pt; line-height: 1.5; color: var(--niebla); max-width: 125mm; border-left: 1.2mm solid var(--dorado); padding-left: 4mm; }
+  .p2 .nota-grande b { color: var(--dorado); }
+
+  /* ===== 3-6 · páginas de producto ===== */
+  .col { width: 112mm; display: flex; flex-direction: column; justify-content: center; }
+  .hoja.der .col { margin-left: auto; }
+  .reto-mini { margin-top: 7mm; display: inline-flex; align-items: center; gap: 3mm; font-size: 8.6pt; font-weight: 700; color: var(--noche); background: var(--c); border-radius: 3mm; padding: 2.6mm 4.4mm; max-width: 112mm; line-height: 1.3; }
+  .reto-mini::before { content: "?"; font-family: Nunito, sans-serif; font-weight: 900; font-size: 14pt; width: 7mm; height: 7mm; border-radius: 50%; background: var(--noche); color: var(--c); display: grid; place-items: center; flex: none; }
+
+  /* ===== 7 · RUTA ===== */
+  .p7 .zona { flex-direction: column; }
+  .p7 h2 { font-size: 38pt; margin-bottom: 8mm; }
+  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; position: relative; }
+  .pasos::before { content: ""; position: absolute; left: 6mm; right: 6mm; top: 8mm; border-top: 1.2mm dashed rgba(255,255,255,.35); }
+  .paso { position: relative; padding: 0; }
+  .paso .nodo { width: 16mm; height: 16mm; border-radius: 50% 0 50% 50%; background: var(--k); color: var(--noche); font-family: Nunito, sans-serif; font-weight: 900; font-size: 20pt; display: grid; place-items: center; position: relative; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .paso .cuerpo { margin-top: 5mm; padding: 6mm 5.4mm 6mm; min-height: 48mm; }
+  .paso h3 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 15pt; line-height: 1.1; color: var(--k); margin-bottom: 2mm; }
+  .paso p { font-size: 9.6pt; line-height: 1.48; color: #EAF2E4; }
+  .fuentes { margin-top: auto; padding: 5mm 6mm; display: flex; align-items: center; gap: 6mm; }
+  .fuentes h4 { font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; color: var(--lima-2); line-height: 1.4; width: 38mm; flex: none; }
+  .fuentes .chips { margin: 0; max-width: none; }
+
+  /* ===== 8 · EL RETO ===== */
+  .p8 .izq { width: 160mm; display: flex; flex-direction: column; justify-content: center; }
+  .p8 h2 { font-size: 40pt; line-height: .98; }
+  .prueba { display: grid; gap: 3mm; margin-top: 3mm; }
+  .prueba div { display: flex; align-items: center; gap: 4mm; padding: 3.4mm 5mm; border-radius: 3mm; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-family: Nunito, sans-serif; font-weight: 800; font-size: 13.5pt; }
+  .prueba div::before { content: ""; width: 6mm; height: 6mm; border-radius: 1.6mm; border: 1.2mm solid var(--k); flex: none; }
+  .p8 .remate { margin-top: 7mm; font-size: 10.6pt; line-height: 1.45; color: var(--niebla); max-width: 140mm; }
+  .p8 .remate b { color: var(--dorado); }
+  .tarjeta { margin-left: auto; width: 88mm; align-self: center; padding: 9mm 8mm; border-radius: 4.5mm; background: var(--crema-2); color: var(--noche); position: relative; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .tarjeta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.4mm; border-radius: 4.5mm 4.5mm 0 0; background: linear-gradient(90deg, var(--bosque) 0 25%, var(--lima) 25% 65%, var(--dorado) 65% 100%); }
+  .tarjeta .eyebrow { color: var(--bosque-2); }
+  .tarjeta h3 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 22pt; line-height: 1.04; color: var(--bosque); margin: 3.4mm 0 3mm; letter-spacing: -.015em; }
+  .tarjeta p { font-size: 9.2pt; line-height: 1.5; color: #3A4A3D; }
+  .tarjeta .contacto { margin-top: 6mm; border-top: 1px solid #D9D3C7; padding-top: 5mm; display: grid; gap: 2.4mm; font-size: 9pt; color: #34443A; }
+  .tarjeta .contacto b { font-family: Nunito, sans-serif; font-size: 13pt; font-weight: 900; color: var(--bosque); }
+  .tarjeta .contacto small { color: #6B7B6E; font-size: 7.6pt; }
+  .tarjeta .dato { display: flex; align-items: center; gap: 2.6mm; font-weight: 600; }
+  .tarjeta .dato svg { width: 4.4mm; height: 4.4mm; fill: none; stroke: var(--lima); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* ===== fotos tomadas en el mapa 3D (modo fotografía) ===== */
+  .foto { position: absolute; z-index: 3; background: #fff; padding: 2.2mm 2.2mm 0; box-shadow: 0 10px 26px rgba(0,0,0,.5); transform: rotate(var(--r, 0deg)); }
+  .foto::before { content: ""; position: absolute; left: 50%; top: -2.4mm; width: 17mm; height: 5mm; margin-left: -8.5mm; background: rgba(224,179,58,.8); transform: rotate(-3deg); }
+  .foto img { display: block; width: 100%; object-fit: cover; }
+  .foto figcaption { font-family: Nunito, sans-serif; font-weight: 800; font-size: 7.4pt; color: #3A4A3D; text-align: center; padding: 2mm 0 2.4mm; letter-spacing: .01em; }
+  .p-paseo h2 { font-size: 28pt; }
+  .p-paseo .zona > * { max-width: 104mm; }
+  .p-paseo .bajada { font-size: 10pt; max-width: 104mm; }
+
+  /* ===== beneficio por decisor ===== */
+  .actores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; margin-top: 2mm; }
+  .actor { padding: 8mm 6.4mm 9mm; border-top: 1.8mm solid var(--k); border-radius: 4mm; }
+  .actor .rol { font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; color: var(--k); }
+  .actor h3 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 17pt; line-height: 1.08; margin: 3mm 0 3.4mm; }
+  .actor p { font-size: 10.6pt; line-height: 1.5; color: #EAF2E4; }
+  .ahora { margin-top: auto; display: flex; align-items: center; gap: 7mm; padding: 6mm 8mm; border-radius: 4mm; background: var(--dorado); color: var(--noche); }
+  .ahora b { font-family: Nunito, sans-serif; font-weight: 900; font-size: 22pt; line-height: 1; letter-spacing: -.015em; flex: none; width: 62mm; }
+  .ahora span { font-size: 10.2pt; line-height: 1.46; font-weight: 600; }
+  /* ===== objeciones ===== */
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 2mm; }
+  .qa { padding: 8.5mm 8mm; display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; border-left: 1.8mm solid var(--k); }
+  .qa .q { font-family: Nunito, sans-serif; font-weight: 900; font-size: 38pt; line-height: 1; color: var(--k); }
+  .qa h3 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 15.5pt; line-height: 1.12; margin-bottom: 2.6mm; }
+  .cierra { margin-top: auto; padding: 6mm 8mm; border-radius: 4mm; background: var(--lima-2); color: var(--noche); font-family: Nunito, sans-serif; font-weight: 900; font-size: 15pt; line-height: 1.25; }
+  .qa p { font-size: 10.6pt; line-height: 1.5; color: #EAF2E4; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="hoja" viewBox="0 0 24 24"><path d="M20 4C9 4 4 9.5 4 15c0 1.7.5 3 1.2 4C6 14 10 10.5 15 9c-4 2.5-7 6-8 11 1 .6 2.2 1 3.5 1C17 21 20 13 20 4z"/></symbol>
+</defs></svg>
+
+<!-- 1 · PORTADA -->
+<section class="hoja portada" style="--c: var(--lima-2)">
+  <div class="bg" style="--img:url(../img/portada.jpg); --pos:72% center"></div>
+  <div class="tinte"></div>
+  <div class="banda"></div>
+  <div class="zona">
+    <div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div>
+    <div class="titulo">
+      <span class="sello">Convocatoria abierta</span>
+      <h1>Girardota ya puso su plan en el mapa. <em>¿Y Envigado?</em></h1>
+      <p class="sub">RECUAPP convierte el Plan de Desarrollo de una alcaldía en un territorio que se puede recorrer: qué se prometió, quién responde y dónde ocurre. Ya funciona con datos reales. Falta Envigado.</p>
+      <div class="datos">
+        <div>Dirigido a<b>Alcaldía, Secretaría de Planeación y Concejo de Envigado</b></div>
+        <div>Fecha<b>Noviembre de 2026</b></div>
+      </div>
+    </div>
+  </div>
+  <figure class="foto" style="--r:3deg; right:17mm; top:24mm; width:78mm"><img src="../img/fotos/f-panoramica.jpg" style="height:51.5mm" alt="Panorámica del valle de Girardota en el mapa 3D"><figcaption>El valle de Girardota, en modo fotografía</figcaption></figure>
+  <div class="sticker"><div><b>686</b><span>páginas tiene<br>el plan de Envigado.<br>¿Cuánto sabe su gente?</span></div></div>
+  <div class="creditos">Vista 3D de RECUAPP · Datos: OpenStreetMap, IGAC, Catastro Alcaldía de Girardota, Sentinel-2</div>
+</section>
+
+<!-- 2 · EL PROBLEMA -->
+<section class="hoja p2" style="--c: var(--dorado)">
+  <div class="bg" style="--img:url(../img/bg-valle.jpg); --pos:50% 40%"></div>
+  <div class="tinte" style="--glow: 100% 0%"></div>
+  <div class="hojon" style="width:90mm;height:90mm;right:-24mm;bottom:-36mm;opacity:.55"></div>
+  <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> El problema</div></header>
+  <div class="zona">
+    <div class="izq">
+      <div class="eyebrow"><span class="n">01</span>La incómoda verdad</div>
+      <h2>Un plan de 686 páginas. <em>¿Quién alcanza a leerlo?</em></h2>
+      <p class="bajada">Así de largo es el Plan de Desarrollo de Envigado 2024-2027. Un plan que nadie entiende es un plan que nadie puede exigir, ni defender, ni celebrar. <b>¿Cuánto de su propio plan podría explicar su comunidad hoy?</b></p>
+      <p class="nota-grande">Cumplir el plan empieza por que la gente <b>sepa qué dice</b>. Hoy las respuestas viven en tres lugares distintos: el PDF, los informes de seguimiento y la memoria de cada secretario.</p>
+    </div>
+    <div class="der">
+      <div class="pregunta vidrio" style="--k:var(--lima-2)"><span class="q">?</span><div><h3>¿Qué se prometió?</h3><p>Metas, programas y productos, dispersos en cientos de páginas.</p></div></div>
+      <div class="pregunta vidrio" style="--k:var(--dorado)"><span class="q">?</span><div><h3>¿Quién responde?</h3><p>Cada meta tiene una secretaría a cargo, pero casi nadie lo sabe.</p></div></div>
+      <div class="pregunta vidrio" style="--k:var(--teja)"><span class="q">?</span><div><h3>¿Dónde ocurre?</h3><p>Los planes hablan del territorio sin mostrarlo.</p></div></div>
+    </div>
+  </div>
+  <div class="pie"><p>Fuente: Plan de Desarrollo 2024-2027 de Envigado, documento oficial (686 páginas).</p><span class="num">02 <i>/</i> 11</span></div>
+</section>
+
+<!-- · PASEO EN MODO FOTO -->
+<section class="hoja p-paseo" style="--c: var(--lima-2)">
+  <div class="bg" style="--img:url(../img/bg-valle.jpg); --pos:50% 45%"></div>
+  <div class="tinte" style="--ang: 100deg; --glow: 70% 100%"></div>
+  <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> Modo fotografía</div></header>
+  <div class="zona" style="display:block">
+    <div class="eyebrow"><span class="n">02</span>Paseo por el municipio</div>
+    <h2>Esto no es un dron. <em>Podría ser Envigado en 3D.</em></h2>
+    <p class="bajada">Cada imagen salió del mapa 3D de RECUAPP en <b>modo fotografía</b>, a ras de calle, con el catastro, las vías y las veredas de Girardota.</p>
+  </div>
+  <figure class="foto" style="--r:-3deg; left:21mm; top:99mm; width:100mm"><img src="../img/fotos/f-calle-1.jpg" style="height:66mm" alt=""><figcaption>Una calle del casco urbano</figcaption></figure>
+  <figure class="foto" style="--r:2deg; left:130mm; top:27mm; width:98mm"><img src="../img/fotos/f-paisaje-valle.jpg" style="height:36mm" alt=""><figcaption>El valle, desde la vereda San Esteban</figcaption></figure>
+  <figure class="foto" style="--r:4deg; left:214mm; top:76mm; width:68mm"><img src="../img/fotos/f-casco-detalle.jpg" style="height:40mm" alt=""><figcaption>Vecinos a pie y en moto</figcaption></figure>
+  <figure class="foto" style="--r:-2.5deg; left:130mm; top:80mm; width:80mm"><img src="../img/fotos/f-placa-huella.jpg" style="height:53mm" alt=""><figcaption>Placa huella en una vereda</figcaption></figure>
+  <figure class="foto" style="--r:-1.5deg; left:130mm; top:148mm; width:100mm"><img src="../img/fotos/f-avion-banda.jpg" style="height:34mm" alt=""><figcaption>Zona alta de la vereda La Calera, desde la avioneta</figcaption></figure>
+  <figure class="foto" style="--r:3deg; left:236mm; top:130mm; width:46mm"><img src="../img/fotos/f-autopista.jpg" style="height:52mm" alt=""><figcaption>Autopista Norte, peaje El Trapiche</figcaption></figure>
+  <div class="pie"><p>Imágenes capturadas del mapa 3D de RECUAPP en Girardota, primer municipio en la herramienta; Envigado se vería así. Representación ilustrativa, sin valor catastral.</p><span class="num">03 <i>/</i> 11</span></div>
+</section>
+
+<!-- 3 · EL PLAN EN CLARO -->
+<section class="hoja p3" style="--c: var(--lima-2)">
+  <div class="bg" style="--img:url(../img/bg-casco.jpg); --pos:50% 50%"></div>
+  <div class="tinte"></div>
+    <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> La respuesta</div></header>
+  <div class="zona"><div class="col">
+    <div class="eyebrow"><span class="n">03</span>El plan en claro</div>
+    <h2>Su plan, <em>por fin legible.</em></h2>
+    <p class="bajada">Líneas estratégicas, sectores, programas y cada producto del plan en una sola vista, con su <b>avance según los informes de seguimiento</b> de la propia alcaldía.</p>
+    <div class="cifras">
+      <div class="cifra" style="--k:var(--lima-2)"><b>244</b><span>productos e indicadores</span></div>
+      <div class="cifra" style="--k:var(--dorado)"><b>49</b><span>programas</span></div>
+      <div class="cifra" style="--k:var(--teja)"><b>15</b><span>dependencias</span></div>
+    </div>
+    <div class="reto-mini">¿Cuánto tardaría hoy Envigado en armar este tablero?</div>
+  </div></div>
+  <div class="marco" style="left:136mm; top:34mm; width:166mm; height:128mm; transform: rotate(-1.6deg)"><div class="barra"><i></i><i></i><i></i><span>recuapp · El plan en claro · ejemplo con Girardota</span></div><img src="../img/plan.jpg" alt="Vista El plan en claro de RECUAPP"></div>
+  <div class="pie"><p>Ejemplo con las cifras de Girardota, primer municipio en RECUAPP. Fuente: DNP, SisPT (plan indicativo) y PDF oficial del plan, consultados el 30 de octubre de 2026. Avance según informes de la Alcaldía, sin auditar.</p><span class="num">04 <i>/</i> 11</span></div>
+</section>
+
+<!-- 4 · RESPONSABLES -->
+<section class="hoja der p4" style="--c: var(--dorado)">
+  <div class="bg" style="--img:url(../img/bg-colinas.jpg); --pos:50% 50%"></div>
+  <div class="tinte" style="--glow: 0% 100%"></div>
+  <div class="hojon" style="width:140mm;height:140mm;right:-50mm;top:-80mm"></div>
+  <div class="banda"></div>
+  <header class="membrete" style="padding-left:20mm"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> Responsables</div></header>
+  <div class="zona"><div class="col">
+    <div class="eyebrow"><span class="n">04</span>Qué le toca a quién</div>
+    <h2>Cada secretaría, <em>un lugar en su pueblo.</em></h2>
+    <p class="bajada">Las dependencias aparecen como pines sobre un modelo 3D del casco urbano. Un toque abre su ficha: <b>quién la dirige, qué productos tiene a cargo y cómo avanzan</b>.</p>
+    <ul class="lista">
+      <li>Audiencias públicas y ferias de servicio con un mapa que la gente reconoce.</li>
+      <li>Una forma cercana de que la comunidad conozca a su administración.</li>
+    </ul>
+  </div></div>
+  <div class="marco" style="left:8mm; top:30mm; width:140mm; height:122mm; transform: rotate(1.4deg)"><div class="barra"><i></i><i></i><i></i><span>recuapp · Responsables · ejemplo con Girardota</span></div><img src="../img/pueblo.jpg" alt="Pueblo 3D con un pin por dependencia"></div>
+  <div class="sticker" style="left:122mm; top:22mm; width:30mm; height:30mm; transform: rotate(10deg)"><div style="font-size:7pt;line-height:1.15">un pin<br><span style="font-size:20pt;display:block;line-height:1">15</span>secretarías</div></div>
+  <div class="pie" style="left:20mm"><p>Ejemplo: el pueblo 3D de Girardota, construido con su catastro. La representación es ilustrativa y no tiene valor catastral.</p><span class="num">05 <i>/</i> 11</span></div>
+</section>
+
+<!-- 5 · FICHA + ORGANIGRAMA -->
+<section class="hoja p5" style="--c: var(--teja)">
+  <div class="bg" style="--img:url(../img/bg-autopista.jpg); --pos:50% 60%"></div>
+  <div class="tinte" style="--glow: 100% 100%"></div>
+  <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> Coordinación</div></header>
+  <div class="zona"><div class="col">
+    <div class="eyebrow"><span class="n">05</span>Cada meta, con nombre propio</div>
+    <h2>Nadie se esconde <em>detrás del plan.</em></h2>
+    <p class="bajada">Cada secretaría tiene su ficha con <b>productos a cargo, avance reportado y veredas</b> donde se menciona cada indicador. El organigrama muestra dónde se concentra la carga del plan.</p>
+    <ul class="lista">
+      <li>Cada cifra dice de qué documento sale, para poder verificarla.</li>
+      <li>Secretarías, contratistas y concejo trabajan con la misma información.</li>
+    </ul>
+  </div></div>
+  <div class="marco" style="left:150mm; top:32mm; width:140mm; height:112mm; transform: rotate(-1.2deg)"><div class="barra"><i></i><i></i><i></i><span>recuapp · Ficha de la secretaría</span></div><img src="../img/ficha.jpg" alt="Ficha de una secretaría en RECUAPP"></div>
+  <div class="marco" style="left:132mm; top:118mm; width:118mm; height:70mm; transform: rotate(2deg); z-index:3"><div class="barra"><i></i><i></i><i></i><span>recuapp · Así se organiza la alcaldía</span></div><img src="../img/organigrama.jpg" alt="Organigrama de la alcaldía" style="object-position:center"></div>
+  <div class="pie"><p>Ejemplo con la Secretaría de Planeación de Girardota. Fuente: informes de seguimiento publicados por la Alcaldía (cifras reportadas, sin auditar) y directorio de girardota.gov.co.</p><span class="num">06 <i>/</i> 11</span></div>
+</section>
+
+<!-- 6 · TERRITORIO -->
+<section class="hoja der p6" style="--c: #8FD6B0">
+  <div class="bg" style="--img:url(../img/bg-sur.jpg); --pos:50% 50%"></div>
+  <div class="tinte" style="--glow: 0% 0%"></div>
+  <div class="hojon" style="width:130mm;height:130mm;right:-40mm;bottom:-70mm"></div>
+  <div class="banda"></div>
+  <header class="membrete" style="padding-left:20mm"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> Territorio</div></header>
+  <div class="zona"><div class="col">
+    <div class="eyebrow"><span class="n">06</span>Datos del territorio</div>
+    <h2>Su municipio completo, <em>con datos para decidir.</em></h2>
+    <p class="bajada">El mapa 3D reúne el relieve, las veredas, las vías, los ríos y las redes de servicios. Encima se activan capas como el <b>tráfico estimado por vía</b> o las <b>proyecciones de población</b>.</p>
+    <div class="chips">
+      <span class="chip" style="--k:var(--lima-2)">Relieve</span><span class="chip" style="--k:var(--dorado)">Veredas</span><span class="chip" style="--k:var(--teja)">Vías</span><span class="chip" style="--k:#8FD6B0">Ríos</span>
+      <span class="chip" style="--k:var(--lima-2)">Redes de servicios</span><span class="chip" style="--k:var(--dorado)">Catastro</span><span class="chip" style="--k:var(--teja)">Tráfico estimado</span><span class="chip" style="--k:#8FD6B0">Población por edad</span>
+    </div>
+  </div></div>
+  <div class="marco" style="left:8mm; top:34mm; width:150mm; height:118mm; transform: rotate(-1.2deg)"><div class="barra"><i></i><i></i><i></i><span>recuapp · Girardota en 3D · Tráfico estimado</span></div><img src="../img/trafico.jpg" alt="Mapa 3D con la capa de tráfico estimado"></div>
+  <div class="pie" style="left:20mm"><p>Datos: OpenStreetMap, Overture Maps, IGAC, catastro municipal y Sentinel-2. El tráfico es una estimación del modelo, no un aforo.</p><span class="num">07 <i>/</i> 11</span></div>
+</section>
+
+<!-- · QUÉ GANA CADA UNO -->
+<section class="hoja p9" style="--c: var(--dorado)">
+  <div class="bg" style="--img:url(../img/bg-colinas.jpg); --pos:50% 60%"></div>
+  <div class="tinte" style="--ang: 180deg; --glow: 100% 100%"></div>
+  <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición municipios</small></span></div><div class="ref"><i>●</i> Qué gana cada uno</div></header>
+  <div class="zona" style="flex-direction:column">
+    <div class="eyebrow"><span class="n">07</span>Para Envigado</div>
+    <h2 style="font-size:36pt">Cuatro públicos. <em>Una misma ganancia.</em></h2>
+    <div class="actores">
+      <div class="actor vidrio" style="--k:var(--dorado)"><div class="rol">Alcalde</div><h3>Evidencia de lo que cumplió</h3><p>Un mapa para mostrar su gestión, en lugar de un informe de cientos de páginas.</p></div>
+      <div class="actor vidrio" style="--k:var(--lima-2)"><div class="rol">Secretaría de Planeación</div><h3>Informes con menos esfuerzo</h3><p>Metas, responsables y avance ya organizados, cada cifra con su fuente.</p></div>
+      <div class="actor vidrio" style="--k:var(--teja)"><div class="rol">Concejo municipal</div><h3>Control político con datos</h3><p>Ver qué se prometió, quién responde y cuánto avanza antes del debate.</p></div>
+      <div class="actor vidrio" style="--k:#8FD6B0"><div class="rol">Comunidad</div><h3>Entender y confiar</h3><p>Su plan explicado sobre el territorio que conoce, en un formato cercano.</p></div>
+    </div>
+    <div class="ahora"><b>¿Por qué ahora?</b><span>El periodo 2024-2027 entra en su último año. El mejor momento para mostrar lo que se cumplió es mientras todavía se está cumpliendo.</span></div>
+  </div>
+  <div class="pie"><p>Las cifras de avance son las que reporta cada alcaldía en sus informes de seguimiento; RECUAPP las organiza y no las audita.</p><span class="num">08 <i>/</i> 11</span></div>
+</section>
+
+<!-- 7 · RUTA -->
+<section class="hoja p7" style="--c: var(--lima-2)">
+  <div class="bg" style="--img:url(../img/portada.jpg); --pos:20% 80%; --tam:190%"></div>
+  <div class="tinte" style="--ang: 180deg; --glow: 50% 100%"></div>
+  <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> Ruta propuesta</div></header>
+  <div class="zona">
+    <div class="eyebrow"><span class="n">08</span>Cómo llega a su municipio</div>
+    <h2>Del PDF de su plan <em>a su propio mapa.</em></h2>
+    <div class="pasos">
+      <div class="paso" style="--k:var(--lima-2)"><div class="nodo">1</div><div class="cuerpo vidrio"><h3>Conversamos 30 minutos</h3><p>Le mostramos RECUAPP funcionando y escuchamos qué necesita su alcaldía.</p></div></div>
+      <div class="paso" style="--k:var(--dorado)"><div class="nodo">2</div><div class="cuerpo vidrio"><h3>Reunimos los insumos</h3><p>Plan de desarrollo, informes de seguimiento, directorio de dependencias y catastro.</p></div></div>
+      <div class="paso" style="--k:var(--teja)"><div class="nodo">3</div><div class="cuerpo vidrio"><h3>Armamos su edición</h3><p>Plan en claro, ficha por secretaría, organigrama y el mapa 3D de su municipio.</p></div></div>
+      <div class="paso" style="--k:#8FD6B0"><div class="nodo">4</div><div class="cuerpo vidrio"><h3>La revisamos con su equipo</h3><p>Cada cifra con su fuente. La alcaldía valida antes de mostrarla a la comunidad.</p></div></div>
+    </div>
+    <div class="fuentes vidrio">
+      <h4>Se construye con información pública y la de su alcaldía</h4>
+      <div class="chips"><span class="chip" style="--k:var(--lima-2)">DNP · SisPT</span><span class="chip" style="--k:var(--dorado)">IGAC</span><span class="chip" style="--k:var(--teja)">Catastro municipal</span><span class="chip" style="--k:#8FD6B0">OpenStreetMap</span><span class="chip" style="--k:var(--lima-2)">Overture Maps</span><span class="chip" style="--k:var(--dorado)">Sentinel-2</span></div>
+    </div>
+  </div>
+  <div class="pie"><p>Ruta propuesta, sujeta a lo que acuerde cada alcaldía. La reunión inicial no implica ningún compromiso.</p><span class="num">09 <i>/</i> 11</span></div>
+</section>
+
+<!-- · OBJECIONES -->
+<section class="hoja der p10" style="--c: var(--lima-2)">
+  <div class="bg" style="--img:url(../img/bg-sur.jpg); --pos:50% 40%"></div>
+  <div class="tinte" style="--ang: 180deg; --glow: 0% 100%"></div>
+  <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición municipios</small></span></div><div class="ref"><i>●</i> Lo que usted se pregunta</div></header>
+  <div class="zona" style="flex-direction:column">
+    <div class="eyebrow"><span class="n">09</span>Preguntas honestas</div>
+    <h2 style="font-size:36pt">Antes de decir que sí, <em>pregunte esto.</em></h2>
+    <div class="faq">
+      <div class="qa vidrio" style="--k:var(--lima-2)"><span class="q">?</span><div><h3>¿Qué tiene que hacer mi equipo?</h3><p>Entregar el plan, los informes de seguimiento, el directorio de dependencias y, si existe, el catastro. Después, validar las cifras antes de que se publiquen.</p></div></div>
+      <div class="qa vidrio" style="--k:var(--dorado)"><span class="q">?</span><div><h3>¿Y si muestra que vamos atrasados?</h3><p>Las cifras son las que la propia alcaldía reportó en sus informes. Usted las revisa y decide qué se muestra y cuándo.</p></div></div>
+      <div class="qa vidrio" style="--k:var(--teja)"><span class="q">?</span><div><h3>¿Y si no tenemos todos los datos?</h3><p>Se empieza con lo público: el plan, DNP SisPT, IGAC y OpenStreetMap. El mapa gana detalle cuando se suman los datos propios del municipio.</p></div></div>
+      <div class="qa vidrio" style="--k:#8FD6B0"><span class="q">?</span><div><h3>¿Cuánto cuesta y cuánto demora?</h3><p>Depende del alcance que escoja Envigado. Se lo presentamos por escrito, con plazos, después de la reunión de 30 minutos.</p></div></div>
+    </div>
+    <div class="cierra">¿Alguna respuesta le preocupa? Esa es justamente la conversación de 30 minutos.</div>
+  </div>
+  <div class="pie" style="left:20mm"><p>La reunión inicial no implica ningún compromiso.</p><span class="num">10 <i>/</i> 11</span></div>
+</section>
+
+<!-- 8 · EL RETO + CONTACTO -->
+<section class="hoja p8" style="--c: var(--dorado)">
+  <div class="bg" style="--img:url(../img/portada.jpg); --pos:35% 50%; --tam:150%"></div>
+  <div class="tinte" style="--ang: 100deg; --glow: 100% 100%"></div>
+  <div class="hojon" style="width:150mm;height:150mm;left:-70mm;top:-70mm"></div>
+  <div class="banda"></div>
+  <header class="membrete"><div class="marca"><span class="insignia"><svg><use href="#hoja"/></svg></span><span><b>RECUAPP</b><small>Edición Envigado</small></span></div><div class="ref"><i>●</i> El reto</div></header>
+  <div class="zona">
+    <div class="izq">
+      <div class="eyebrow"><span class="n">10</span>La prueba de los 10 segundos</div>
+      <h2>Elija una meta de su plan. <em>Respóndanos:</em></h2>
+      <div class="prueba">
+        <div style="--k:var(--lima-2)">¿Qué prometió el plan?</div>
+        <div style="--k:var(--dorado)">¿Qué secretaría responde?</div>
+        <div style="--k:var(--teja)">¿Dónde ocurre y cuánto ha avanzado?</div>
+      </div>
+      <p class="remate">Si alguna respuesta se le atascó, <b>Envigado es el siguiente.</b></p>
+    </div>
+    <aside class="tarjeta">
+      <div class="eyebrow">Acepte el reto</div>
+      <h3>Una reunión de 30 minutos</h3>
+      <p>Le mostramos RECUAPP funcionando con el plan de Girardota y cómo se vería el de Envigado. Escuchamos qué le serviría a su alcaldía. No implica ningún compromiso.</p>
+      <div class="contacto">
+        <div><b>Juan Pablo Velásquez Gómez</b><br><small>Creador de RECUAPP</small></div>
+        <span class="dato"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>311 688 9049</span>
+        <span class="dato"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>jupavego@hotmail.com</span>
+      </div>
+    </aside>
+  </div>
+  <div class="pie"><p>Las cifras de avance provienen de informes publicados por la Alcaldía de Girardota y se presentan como fueron reportadas. Los modelos 3D son ilustrativos y no tienen valor catastral.</p><span class="num">11 <i>/</i> 11</span></div>
+</section>
+
+</body>
+</html>

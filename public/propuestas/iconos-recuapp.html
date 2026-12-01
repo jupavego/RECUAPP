@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RECUAPP · 9 propuestas de icono</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bosque: #29422F; --bosque-2: #2F7D45; --lima: #66AA33; --lima-2: #99CC33;
+    --dorado: #E0B33A; --ambar: #D99A14; --crema: #F5F0EA; --borde: #C8D9C0;
+    --superficie: #EAF2D6; --texto: #1A1A1A; --texto-2: #5B6B5E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--texto); background: var(--crema); }
+  .pagina { max-width: 1180px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+  h1 { font-family: Nunito, sans-serif; font-weight: 900; font-size: clamp(28px, 4vw, 40px); color: var(--bosque); margin: 0 0 6px; letter-spacing: -0.5px; }
+  header p { margin: 0; color: var(--texto-2); max-width: 560px; line-height: 1.5; }
+  .paleta { display: flex; gap: 10px; align-items: center; }
+  .paleta span { width: 28px; height: 28px; border-radius: 4px 50% 50% 50%; box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(41,66,47,.18); }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+  .tarjeta { background: #FCF9F6; border: 1px solid var(--borde); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+  .principal { display: grid; place-items: center; background: linear-gradient(160deg, #fff, var(--superficie)); border-radius: 14px; padding: 26px 0; }
+  .baldosa { width: 150px; height: 150px; border-radius: 34px; background: #fff; display: grid; place-items: center;
+             box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 30px -12px rgba(41,66,47,.35), 0 0 0 1px rgba(41,66,47,.06); }
+  .baldosa svg { width: 104px; height: 104px; }
+  .variantes { display: flex; align-items: center; gap: 12px; }
+  .mini { width: 52px; height: 52px; border-radius: 13px; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(41,66,47,.1); }
+  .mini svg { width: 36px; height: 36px; }
+  .mini.blanco { background: #fff; } .mini.crema { background: var(--crema); } .mini.sup { background: var(--superficie); }
+  .fav { display: flex; align-items: center; gap: 8px; margin-left: auto; color: var(--texto-2); font-size: 11px; }
+  .fav svg { background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgba(41,66,47,.12); }
+  .marca { display: flex; align-items: center; gap: 10px; }
+  .marca svg { width: 34px; height: 34px; }
+  .marca b { font-family: Nunito, sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 1.5px; color: var(--bosque); }
+  .num { font-family: Nunito, sans-serif; font-weight: 800; color: var(--ambar); font-size: 13px; letter-spacing: 1px; }
+  h2 { font-family: Nunito, sans-serif; font-weight: 800; font-size: 19px; color: var(--bosque); margin: 2px 0 4px; }
+  .idea { margin: 0; font-size: 14px; color: var(--texto-2); line-height: 1.5; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--texto-2); }
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- Degradados y símbolos compartidos -->
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3826"/><stop offset="1" stop-color="#2F7D45"/></linearGradient>
+    <linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66AA33"/><stop offset="1" stop-color="#B5D640"/></linearGradient>
+    <linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C64A"/><stop offset="1" stop-color="#D99A14"/></linearGradient>
+    <linearGradient id="gDL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0B33A"/><stop offset="1" stop-color="#66AA33"/></linearGradient>
+    <linearGradient id="gBL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29422F"/><stop offset=".55" stop-color="#2F7D45"/><stop offset="1" stop-color="#99CC33"/></linearGradient>
+    <linearGradient id="gArco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#29422F"/><stop offset=".5" stop-color="#66AA33"/><stop offset="1" stop-color="#E0B33A"/></linearGradient>
+  </defs>
+
+  <!-- 1 · R de hoja -->
+  <symbol id="i1" viewBox="0 0 100 100">
+    <rect x="24" y="14" width="16" height="72" rx="5" fill="url(#gB)"/>
+    <path d="M30 14 H56 A22 22 0 0 1 56 58 H40 V44 H55 A8 8 0 0 0 55 28 H30 Z" fill="url(#gB)"/>
+    <path d="M44 52 C66 50 81 66 84 86 C62 87 48 73 44 52 Z" fill="url(#gL)"/>
+    <path d="M18 86 C18 68 30 56 50 56 C48 74 36 86 18 86 Z" fill="url(#gD)" opacity=".95"/>
+  </symbol>
+
+  <!-- 2 · Pin con hoja -->
+  <symbol id="i2" viewBox="0 0 100 100">
+    <path d="M50 8 C30 8 17 23 17 41 C17 64 50 92 50 92 C50 92 83 64 83 41 C83 23 70 8 50 8 Z" fill="url(#gB)"/>
+    <path d="M50 92 C50 92 83 64 83 41 C83 33 80 26 75 20 L50 41 Z" fill="url(#gDL)" opacity=".92"/>
+    <circle cx="50" cy="41" r="15" fill="#F5F0EA"/>
+    <path d="M42 48 C42 38 48 32 59 32 C59 43 53 48 42 48 Z" fill="url(#gL)"/>
+    <path d="M44 46 L55 36" stroke="#29422F" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 3 · R de vías -->
+  <symbol id="i3" viewBox="0 0 100 100">
+    <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 86 V18 H56 A22 22 0 0 1 56 62 H70 L82 86" stroke="#29422F"/>
+      <path d="M32 86 V26 H56 A14 14 0 0 1 56 54 H58 L74 86" stroke="#66AA33"/>
+      <path d="M40 86 V34 H56 A6 6 0 0 1 56 46 H46 L66 86" stroke="#E0B33A"/>
+    </g>
+  </symbol>
+
+  <!-- 4 · R con chispa -->
+  <symbol id="i4" viewBox="0 0 100 100">
+    <path d="M22 14 Q24 24 33 27 Q24 30 22 40 Q20 30 11 27 Q20 24 22 14 Z" fill="url(#gD)"/>
+    <rect x="36" y="16" width="15" height="70" rx="5" fill="url(#gBL)"/>
+    <path d="M42 16 H62 A20 20 0 0 1 62 56 H51 V43 H61 A7 7 0 0 0 61 29 H42 Z" fill="url(#gB)"/>
+    <path d="M53 49 H67 L88 86 H73 Z" fill="url(#gL)"/>
+  </symbol>
+
+  <!-- 5 · Hexágono con R -->
+  <symbol id="i5" viewBox="0 0 100 100">
+    <path d="M50 8 L86.4 29 V71 L50 92 L13.6 71 V29 Z" fill="url(#gB)" stroke="url(#gB)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M50 8 L86.4 29 V71 L50 92 Z" fill="url(#gDL)" stroke="url(#gDL)" stroke-width="6" stroke-linejoin="round" opacity=".95"/>
+    <g fill="none" stroke="#F5F0EA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M38 72 V32 H54 A10.5 10.5 0 0 1 54 53 H44"/>
+      <path d="M53 55 L64 71"/>
+    </g>
+  </symbol>
+
+  <!-- 6 · R de nodos -->
+  <symbol id="i6" viewBox="0 0 100 100">
+    <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 84 V18" stroke="#29422F"/>
+      <path d="M28 18 L62 20 L74 38 L58 54 L28 54" stroke="url(#gArco)"/>
+      <path d="M58 54 L76 84" stroke="#66AA33"/>
+    </g>
+    <circle cx="28" cy="84" r="8" fill="#29422F"/>
+    <circle cx="28" cy="18" r="8" fill="#2F7D45"/>
+    <circle cx="74" cy="38" r="8" fill="#E0B33A"/>
+    <circle cx="58" cy="54" r="7" fill="#29422F"/>
+    <circle cx="76" cy="84" r="9" fill="url(#gL)"/>
+  </symbol>
+
+  <!-- 7 · Capas del territorio -->
+  <symbol id="i7" viewBox="0 0 100 100">
+    <path d="M16 62 L50 80 L84 62 L84 70 L50 88 L16 70 Z" fill="url(#gD)" stroke="url(#gD)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M16 46 L50 64 L84 46 L84 54 L50 72 L16 54 Z" fill="url(#gL)" stroke="url(#gL)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 12 L84 30 L50 48 L16 30 Z" fill="url(#gB)" stroke="url(#gB)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 22 C45 22 42 26 42 29 C42 34 50 39 50 39 C50 39 58 34 58 29 C58 26 55 22 50 22 Z" fill="#F5F0EA"/>
+    <circle cx="50" cy="29" r="3" fill="#E0B33A"/>
+  </symbol>
+
+  <!-- 8 · R con sol -->
+  <symbol id="i8" viewBox="0 0 100 100">
+    <circle cx="22" cy="22" r="10" fill="url(#gD)"/>
+    <path d="M38 84 V42 C38 28 47 20 60 20 C73 20 82 29 82 41 C82 52 73 60 61 60 H50" fill="none" stroke="url(#gB)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46 56 C66 54 80 67 86 86 C65 88 50 78 46 56 Z" fill="url(#gL)"/>
+    <path d="M14 86 C16 72 26 63 40 62 C38 76 28 85 14 86 Z" fill="#16A085" opacity=".85"/>
+  </symbol>
+
+  <!-- 9 · Hoja del territorio -->
+  <symbol id="i9" viewBox="0 0 100 100">
+    <path d="M14 86 C14 42 42 14 88 12 C86 58 58 86 14 86 Z" fill="url(#gBL)"/>
+    <g fill="none" stroke="#F5F0EA" stroke-width="3.2" stroke-linecap="round">
+      <path d="M20 80 C36 64 52 48 76 24"/>
+      <path d="M38 62 C36 54 37 48 40 42"/>
+      <path d="M52 48 C60 50 66 50 72 46"/>
+    </g>
+    <path d="M60 30 C54 30 50 35 50 39 C50 45 60 53 60 53 C60 53 70 45 70 39 C70 35 66 30 60 30 Z" fill="url(#gD)" transform="translate(-6 8) scale(.9)"/>
+    <circle cx="48" cy="43" r="3" fill="#29422F"/>
+  </symbol>
+</svg>
+
+<div class="pagina">
+  <header>
+    <div>
+      <h1>9 propuestas de icono para RECUAPP</h1>
+      <p>Inspiradas en las referencias (R con hoja, pin, hexágono, nodos, capas), llevadas a la paleta de la marca: verde bosque, lima, dorado y crema. Cada una se ve en grande, sobre tres fondos de la app y a tamaño de favicon.</p>
+    </div>
+    <div class="paleta" aria-label="Paleta">
+      <span style="background:#29422F" title="Verde bosque #29422F"></span>
+      <span style="background:#2F7D45" title="Verde #2F7D45"></span>
+      <span style="background:#66AA33" title="Lima #66AA33"></span>
+      <span style="background:#99CC33" title="Lima claro #99CC33"></span>
+      <span style="background:#E0B33A" title="Dorado #E0B33A"></span>
+      <span style="background:#F5F0EA" title="Crema #F5F0EA"></span>
+    </div>
+  </header>
+
+  <main class="rejilla" id="rejilla"></main>
+
+  <footer>Todos los iconos son SVG vectoriales: el elegido se puede pasar tal cual a <code>favicon.svg</code>, al encabezado y a la portada.</footer>
+</div>
+
+<script>
+  const propuestas = [
+    ['R de hoja', 'La R en verde bosque y la pata convertida en hoja lima, con un brote dorado al pie: una gestión que hace crecer el territorio.'],
+    ['Pin con hoja', 'El marcador de mapa con una hoja en el centro y la mitad cálida en dorado y lima: el territorio en el corazón de la plataforma.'],
+    ['R de vías', 'Tres trazos paralelos que forman la R como si fueran carreteras: conecta veredas, barrios y secretarías.'],
+    ['R con chispa', 'La R sólida con una estrella dorada: lo nuevo que llega al municipio. Funciona bien pequeña.'],
+    ['Hexágono', 'Un hexágono partido en bosque y dorado-lima con la R calada en crema: orden, estructura y plan.'],
+    ['R de nodos', 'La R trazada como una red de puntos que se unen: personas, dependencias y datos conectados.'],
+    ['Capas del territorio', 'Tres capas apiladas (bosque, lima, dorado) con un pin encima: mapa, plan y seguimiento en una sola vista.'],
+    ['R con sol', 'La R en un solo trazo grueso, la pata en hoja y un sol dorado arriba: optimista y amable.'],
+    ['Hoja del territorio', 'Una hoja grande cuyas nervaduras son caminos, con un pin dorado: Girardota verde y bien ubicada.'],
+  ];
+  const usar = (n, w) => `<svg viewBox="0 0 100 100"${w ? ` width="${w}" height="${w}"` : ''} aria-hidden="true"><use href="#i${n}"/></svg>`;
+  document.getElementById('rejilla').innerHTML = propuestas.map(([nombre, idea], i) => {
+    const n = i + 1;
+    return `<article class="tarjeta">
+      <div class="principal"><div class="baldosa">${usar(n)}</div></div>
+      <div class="variantes">
+        <div class="mini blanco">${usar(n)}</div>
+        <div class="mini crema">${usar(n)}</div>
+        <div class="mini sup">${usar(n)}</div>
+        <div class="fav">${usar(n, 32)}${usar(n, 16)}</div>
+      </div>
+      <div class="marca">${usar(n)}<b>RECUAPP</b></div>
+      <div>
+        <div class="num">PROPUESTA ${String(n).padStart(2, '0')}</div>
+        <h2>${nombre}</h2>
+        <p class="idea">${idea}</p>
+      </div>
+    </article>`;
+  }).join('');
+</script>
+</body>
+</html>
