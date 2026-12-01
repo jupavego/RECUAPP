@@ -16,6 +16,15 @@ otra, a la más baja se le resta lo que cubre la más alta, para no dibujar dos 
         pisos: 0 si se desconoce. uso: 0 residencial o sin dato, 1 comercial, 2 industrial.
         origen: 0 catastro urbano, 1 catastro rural, 2 complemento (huellas de Overture/OSM de edificios-<id>.json, solo donde
         el catastro no tiene cobertura: el servicio no cubre todo el municipio).
+    public/data/mapa3d/piscinas-<id>.json
+        {"k": 1e6, "e": [[x0, y0, dx, dy, ...], ...]}: las piscinas del catastro (construcción no convencional NO_CONVENC = 020,
+        sin pisos), unidas por predio. No van en catastro-<id>.json: antes salían como casas de 1 piso con puerta y techo.
+    public/data/mapa3d/canchas-<id>.json
+        {"k": 1e6, "e": [[tipo, x0, y0, dx, dy, ...], ...]}: canchas y placas deportivas (NO_CONVENC = 077); tipo 0 placa
+        abierta, 1 placa cubierta (CANCHAS_CUBIERTAS), 2 campo de grama (AREA_GRAMA m² o más). Antes, bloques macizos de 1 piso.
+
+La descarga trae además TIPO (B balcón, H propiedad horizontal, N no PH, M mejora), NO_CONVENC (construcción no convencional:
+020 piscina; 077 placas o cubiertas grandes; 019, 076, 085 otras) y NO_SOTANOS, para usarlos en el mapa.
 
 Uso:      python scripts/generar_catastro_3d.py [id_municipio] [--refrescar]   (por defecto 49 = Girardota)
 Requiere: pip install shapely
@@ -36,7 +45,16 @@ MUNICIPIO = int(args[0]) if args else 49
 REFRESCAR = '--refrescar' in sys.argv
 SERVICIO = 'https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer'
 CAPAS = {'urbanas': 4, 'rurales': 5}
-CAMPOS = 'PK_PREDIOS,USO,NO_PISOS'
+CAMPOS = 'PK_PREDIOS,USO,NO_PISOS,TIPO,NO_CONVENC,NO_SOTANOS'
+PISCINA = '020'           # NO_CONVENC de las piscinas (de 13 a 60 m², casi todas en fincas de recreo)
+AREA_MIN_PISCINA = 4      # m²
+SALIDA_PISCINAS = RAIZ / f'public/data/mapa3d/piscinas-{MUNICIPIO}.json'
+CANCHA = '077'            # NO_CONVENC de las canchas y placas deportivas (casi todas de ~30 × 18 m; las del INDER, de 6.000 m²)
+AREA_GRAMA = 2000         # m²: desde aquí es un campo de fútbol de grama, no una placa
+# La mayoría de las canchas son abiertas (revisadas en la foto satelital, 2026-12-01: 12 de 15). Las que tienen techo, por un punto
+# dentro de ellas; el catastro no lo distingue (todas traen 1 piso).
+CANCHAS_CUBIERTAS = [(6.378671, -75.443635), (6.375174, -75.444422), (6.376022, -75.447863)]
+SALIDA_CANCHAS = RAIZ / f'public/data/mapa3d/canchas-{MUNICIPIO}.json'
 CRUDO = RAIZ / 'insumos/catastro'
 SALIDA = RAIZ / f'public/data/mapa3d/catastro-{MUNICIPIO}.json'
 K = 1_000_000
@@ -115,6 +133,8 @@ def sin_huecos(g):
 
 edificios, pisos_l, usos_l, rural_l = [], [], [], []
 descartadas = Counter()
+piscinas = defaultdict(list)       # predio -> polígonos en metros
+canchas = []                       # polígonos en metros
 huellas = []                       # (polígono en metros, pisos, uso, origen)
 for nombre, capa in CAPAS.items():
     feats = descargar(nombre, capa)
@@ -123,6 +143,13 @@ for nombre, capa in CAPAS.items():
         if not f.get('geometry'):
             continue
         p = f['properties']
+        # el catastro urbano las trae con 0 pisos y el rural con 1; la única 020 de 2 pisos (95 m²) es un edificio y se queda
+        if (p.get('NO_CONVENC') or '').strip() == PISCINA and (p.get('NO_PISOS') or 0) <= 1:
+            piscinas[p['PK_PREDIOS']].append(make_valid(a_metros(shape(f['geometry']))))
+            continue
+        if (p.get('NO_CONVENC') or '').strip() == CANCHA:
+            canchas.append(make_valid(a_metros(shape(f['geometry']))))
+            continue
         pisos = min(max(int(p.get('NO_PISOS') or 1), 1), MAX_PISOS)
         grupos[(p['PK_PREDIOS'], pisos, USOS.get(p.get('USO'), 0))].append(make_valid(a_metros(shape(f['geometry']))))
     for (_, pisos, uso), gs in grupos.items():
@@ -223,8 +250,37 @@ def bloques_de_urbanizacion(zona):
     return bloques
 
 
+agua = []
+for gs in piscinas.values():
+    u = unary_union([g.buffer(0) for g in gs])
+    for parte in (u.geoms if hasattr(u, 'geoms') else [u]):
+        s = parte.simplify(0.2, preserve_topology=True) if parte.geom_type == 'Polygon' else None
+        if s is None or s.is_empty or s.geom_type != 'Polygon' or s.area < AREA_MIN_PISCINA:
+            continue
+        agua.append(deltas(list(orient(Polygon(s.exterior), 1.0).exterior.coords)[:-1]))
+SALIDA_PISCINAS.write_text(json.dumps({'k': K, 'e': agua}, separators=(',', ':')), encoding='utf-8')
+print(f'{SALIDA_PISCINAS.name}: {len(agua)} piscinas')
+
+from shapely.geometry import Point
+cubiertas = [Point((lon - oeste) * M_LON, (lat - sur) * M_LAT) for lat, lon in CANCHAS_CUBIERTAS]
+deporte, tipos = [], Counter()
+for g in canchas:
+    for parte in (g.geoms if hasattr(g, 'geoms') else [g]):
+        s = parte.buffer(0).simplify(0.3, preserve_topology=True)
+        if s.is_empty or s.geom_type != 'Polygon' or s.area < AREA_MINIMA:
+            continue
+        tipo = 1 if any(s.buffer(5).contains(c) for c in cubiertas) else 2 if s.area >= AREA_GRAMA else 0
+        tipos[tipo] += 1
+        deporte.append([tipo] + deltas(list(orient(Polygon(s.exterior), 1.0).exterior.coords)[:-1]))
+SALIDA_CANCHAS.write_text(json.dumps({'k': K, 'e': deporte}, separators=(',', ':')), encoding='utf-8')
+print(f'{SALIDA_CANCHAS.name}: {len(deporte)} canchas (0 placa abierta, 1 cubierta, 2 grama: {dict(tipos)})')
+
 por_celda = Counter()
 for b in edificios:
+    por_celda[celda(*centro_delta(b, K))] += 1
+for b in agua:                     # piscinas y canchas también son cobertura del catastro: ahí no se rellena con Overture
+    por_celda[celda(*centro_delta([0] + b, K))] += 1
+for b in deporte:
     por_celda[celda(*centro_delta(b, K))] += 1
 overture = json.loads((RAIZ / f'public/data/mapa3d/edificios-{MUNICIPIO}.json').read_text(encoding='utf-8'))
 nuevos, en_cubierta = 0, 0
