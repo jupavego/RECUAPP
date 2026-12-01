@@ -16,8 +16,15 @@ export const SITE = {
     email: '',   // ej: 'hola@miapp.com'
   },
 
+  /** redes oficiales: el footer invita a seguirlas */
+  social: [
+    { id: 'facebook',  name: 'Facebook',  url: 'https://www.facebook.com/profile.php?id=61596819610796' },
+    { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/recua_app/' },
+    { id: 'youtube',   name: 'YouTube',   url: 'https://www.youtube.com/@RecuaApp' },
+  ],
+
   legal: {
-    developer:    'Tu Estudio',
+    developer:    'JP V. Gomez',
     developerUrl: '#',
   },
 } as const;

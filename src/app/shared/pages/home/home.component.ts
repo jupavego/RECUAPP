@@ -3,12 +3,13 @@ import { RouterModule } from '@angular/router';
 import { SessionService } from '../../../core/services/session.service';
 import { SITE } from '../../../data/site.data';
 import { PinNetworkComponent } from '../../components/pin-network/pin-network.component';
+import { RedesSocialesComponent } from '../../components/redes-sociales/redes-sociales.component';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterModule, PinNetworkComponent],
+  imports: [RouterModule, PinNetworkComponent, RedesSocialesComponent],
   template: `
     <section class="home">
       <div class="home__relieve" aria-hidden="true" [style.animation-delay.s]="faseInicial" [style.--rel-y.%]="alturaInicial"></div>
@@ -25,6 +26,7 @@ import { PinNetworkComponent } from '../../components/pin-network/pin-network.co
           <a routerLink="/auth/login" class="btn-secondary">Ingresar</a>
         }
       </div>
+      <app-redes-sociales class="home__redes" [destacado]="true" />
       </div>
     </section>
   `,
@@ -54,6 +56,9 @@ import { PinNetworkComponent } from '../../components/pin-network/pin-network.co
     .home .home__lema { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 600; line-height: 1.4; color: #29422F; margin-bottom: 16px; }
     :host-context(body.tema-oscuro) .home .home__lema { color: #99CC33; text-shadow: 0 0 18px rgba(153, 204, 51, .35); }
     .home__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    /* invitación a las redes, destacada bajo el botón */
+    .home__redes { margin-top: 32px; --rs-ink: #4a5a4f; --rs-accent: #3d6b24; --rs-fondo: #fffdf9; }
+    :host-context(body.tema-oscuro) .home__redes { --rs-ink: #b4c2b4; --rs-accent: #99CC33; --rs-fondo: #1a2b20; --rs-viveza: 55%; }
   `],
 })
 export class HomeComponent {

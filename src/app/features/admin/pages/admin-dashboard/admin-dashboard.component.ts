@@ -31,10 +31,21 @@ export class AdminDashboardComponent implements OnInit {
   excluido = signal(this.contador.excluido);
 
   // Barras de los últimos 30 días, en proporción al día con más visitantes.
+  // Los días sin visitas quedan como una marca tenue en la base, no como barra.
   barras = computed(() => {
     const dias = this.visitas()?.porDia ?? [];
     const max = Math.max(1, ...dias.map(d => d.visitantes));
-    return dias.map(d => ({ ...d, alto: Math.round((d.visitantes / max) * 100) }));
+    return dias.map((d, i) => ({
+      ...d,
+      alto: Math.round((d.visitantes / max) * 100),
+      fecha: i === dias.length - 1 ? 'hoy' : fechaCorta(d.dia),
+    }));
+  });
+
+  // Fechas bajo el eje: el primer día, el del medio y hoy.
+  ejeFechas = computed(() => {
+    const b = this.barras();
+    return b.length ? [b[0].fecha, b[Math.floor(b.length / 2)].fecha, b[b.length - 1].fecha] : [];
   });
 
   async ngOnInit(): Promise<void> {
@@ -57,4 +68,11 @@ export class AdminDashboardComponent implements OnInit {
       this.mensajes.update(l => (l ?? []).map(x => x.id === m.id ? { ...x, estado } : x));
     }
   }
+}
+
+/** '2026-11-03' → '3 nov' (sin pasar por zona horaria) */
+function fechaCorta(iso: string): string {
+  const [, m, d] = iso.split('-').map(Number);
+  const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  return `${d} ${meses[m - 1]}`;
 }

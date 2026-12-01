@@ -53,10 +53,22 @@
               <span class="stat-card__label">Desde el inicio</span>
             </div>
           </div>
-          <div class="visitas__barras" role="img" aria-label="Visitantes por día en los últimos 30 días">
-            @for (b of barras(); track b.dia) {
-              <span class="visitas__barra" [style.height.%]="b.alto || 2" [title]="b.dia + ': ' + b.visitantes"></span>
-            }
+          <div class="visitas__grafico">
+            <div class="visitas__barras" role="img" aria-label="Visitantes por día en los últimos 30 días">
+              @for (b of barras(); track b.dia) {
+                <span class="visitas__dia" [title]="b.fecha + ': ' + b.visitantes + (b.visitantes === 1 ? ' visitante' : ' visitantes')">
+                  @if (b.visitantes > 0) {
+                    <span class="visitas__cifra">{{ b.visitantes }}</span>
+                    <span class="visitas__barra" [style.height.%]="b.alto"></span>
+                  } @else {
+                    <span class="visitas__barra visitas__barra--cero"></span>
+                  }
+                </span>
+              }
+            </div>
+            <div class="visitas__eje" aria-hidden="true">
+              @for (f of ejeFechas(); track $index) { <span>{{ f }}</span> }
+            </div>
           </div>
         } @else {
           <p class="visitas__nota">No se pudieron leer las visitas.</p>

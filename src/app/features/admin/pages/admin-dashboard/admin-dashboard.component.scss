@@ -7,22 +7,61 @@
 
   &__titulo { font-size: 1rem; font-weight: 600; margin: 0; }
 
-  &__barras {
-    display: flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 64px;
-    padding: 8px;
+  &__grafico {
+    padding: 10px 12px 8px;
     border: 1px solid var(--color-border-tertiary);
     border-radius: 8px;
   }
 
-  &__barra {
+  &__barras {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    height: 96px;
+    padding-top: 18px; // aire para la cifra de la barra más alta
+    border-bottom: 1px solid var(--color-border-tertiary);
+  }
+
+  // Cada día ocupa su columna; la barra crece desde la base y la cifra va encima.
+  &__dia {
     flex: 1;
-    min-height: 2px;
-    border-radius: 2px 2px 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__cifra {
+    font-size: .7rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 3px;
+    color: var(--color-text-secondary);
+  }
+
+  &__barra {
+    width: 100%;
+    max-width: 28px;
+    border-radius: 3px 3px 0 0;
     background: var(--color-text-info);
-    opacity: .75;
+    opacity: .8;
+
+    &--cero {
+      height: 2px;
+      max-width: 6px;
+      border-radius: 1px;
+      background: var(--color-border-tertiary);
+      opacity: 1;
+    }
+  }
+
+  &__eje {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: .7rem;
+    color: var(--color-text-secondary);
   }
 
   &__nota { margin: 0; font-size: .8125rem; color: var(--color-text-secondary); }

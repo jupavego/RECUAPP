@@ -81,6 +81,14 @@
   &:hover { color: var(--f-accent); }
 }
 
+/* ── Redes: invitación discreta ── */
+.footer__social {
+  --rs-ink: var(--f-ink-soft);
+  --rs-accent: var(--f-accent);
+  padding-left: .9rem;
+  border-left: 1px solid var(--f-line);
+}
+
 .footer__links {
   list-style: none;
   margin: 0;
