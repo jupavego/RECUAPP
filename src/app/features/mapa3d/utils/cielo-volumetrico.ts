@@ -14,7 +14,7 @@ import * as THREE from 'three';
  * - Las nubes se calculan a media resolución (un tercio en pantallas táctiles) y se componen sobre el cielo.
  * - Si el cuadro no alcanza a ver el cielo por encima del horizonte (la vista normal, mirando al valle), las nubes
  *   no se calculan.
- * - Con la cámara quieta las nubes se recalculan unas 12 veces por segundo (derivan muy despacio); al girar, cada cuadro.
+ * - Con la cámara quieta las nubes se recalculan unas 12 veces por segundo (derivan despacio); al moverla, cada cuadro.
  * - El rayo salta rápido por el cielo vacío, da pasos finos solo dentro de una nube y se corta cuando ya es opaca.
  */
 
@@ -24,7 +24,7 @@ const BASE = 100, TOPE = 3000;
  * del fondo: los cúmulos se alejan (×LEJANIA en planta) y se achatan (×ALTURA) para que su cuerpo quepa en esa franja,
  * con la base pegada al horizonte (ver horizonte en dibujar()).
  */
-const LEJANIA = 2.6, ALTURA = 0.55;
+const LEJANIA = 2.1, ALTURA = 0.55;
 /**
  * Cúpulas que dan la forma general; el ruido las vuelve coliflor. [x, y, z, radio x, radio y, radio z], frente = -z.
  * Un anillo parejo alrededor del valle: la franja de cielo que asoma entre montañas cambia según hacia dónde se mire,
@@ -44,6 +44,13 @@ const CELDAS: number[][] = (() => {
   return celdas;
 })();
 const NC = CELDAS.length;
+/**
+ * Paralaje: cuánto cuenta la posición de la cámara (0 = fondo en el infinito, 1 = nubes en su sitio real). A 14 km un
+ * poco basta para que, al recorrer el valle, se desplacen despacio contra las montañas.
+ */
+const PARALAJE = 0.6;
+/** Deriva: el anillo de cúmulos gira despacio alrededor del valle (rad/s; una vuelta en ~20 min), y se nota que avanzan. */
+const DERIVA = 0.005;
 const TMAX = 42000;
 const HORIZONTE = new THREE.Color('#d9ebff');
 
@@ -73,10 +80,14 @@ export class CieloVolumetrico {
   private readonly matNubes: THREE.ShaderMaterial;
   private readonly matCielo: THREE.ShaderMaterial;
   private readonly geo = new THREE.PlaneGeometry(2, 2);
-  private ruido?: THREE.Data3DTexture;
+  /** ruido 3D compartido (lo usan también los cúmulos del valle); undefined hasta que termina de generarse */
+  ruido?: THREE.Data3DTexture;
   private cancelado = false;
   private readonly escala: number;
   private readonly ultimaRotacion = new THREE.Quaternion();
+  private readonly ultimaPosicion = new THREE.Vector3();
+  /** Avisa cuando el ruido 3D está listo (lo reutilizan los cúmulos del valle). */
+  alListo?: (ruido: THREE.Data3DTexture) => void;
   private ultimoCalculo = -1e9;
   private horizonte = 0;
   private horizonteCalculado = 0;
@@ -96,7 +107,7 @@ export class CieloVolumetrico {
       defines: { NC },
       uniforms: {
         ...comunes,
-        uRuido: { value: null },
+        uRuido: { value: null }, uOrigen: { value: new THREE.Vector3() }, uGiro: { value: 0 },
         uCentro: { value: CELDAS.map(c => new THREE.Vector3(c[0] * LEJANIA, c[1] * ALTURA, c[2] * LEJANIA)) },
         uRadio: { value: CELDAS.map(c => new THREE.Vector3(c[3], c[4] * ALTURA, c[5])) },
       },
@@ -109,6 +120,8 @@ export class CieloVolumetrico {
         uniform float uTiempo;
         uniform sampler3D uRuido;
         uniform vec3 uCentro[NC], uRadio[NC];
+        uniform vec3 uOrigen;   // dónde está la cámara para las nubes (paralaje)
+        uniform float uGiro;    // cuánto ha girado el anillo con el viento
         varying vec2 vUv;
         const float BASE = ${BASE.toFixed(1)}, TOPE = ${TOPE.toFixed(1)}, TMAX = ${TMAX.toFixed(1)};
         const float SIGMA = 0.012;   // extinción por metro con densidad 1
@@ -117,6 +130,9 @@ export class CieloVolumetrico {
         float remap(float v, float a, float b, float c, float d){ return c + (v - a) / (b - a) * (d - c); }
 
         // cuánto "dentro" de alguna cúpula está el punto (>0 dentro); la mitad baja más achatada
+        // el anillo gira con el viento: se evalúa en su propio marco, así forma y ruido viajan juntos
+        vec3 enAnillo(vec3 p){ float c = cos(uGiro), s = sin(uGiro); return vec3(c * p.x - s * p.z, p.y, s * p.x + c * p.z); }
+
         float cobertura(vec3 p){
           float c = -1.0;
           for (int i = 0; i < NC; i++){
@@ -129,7 +145,7 @@ export class CieloVolumetrico {
 
         float densidad(vec3 p, float cov){
           float h = clamp((p.y - BASE) / (TOPE - BASE), 0.0, 1.0);
-          vec3 viento = vec3(uTiempo * 0.004, -uTiempo * 0.0015, 0.0);
+          vec3 viento = vec3(uTiempo * 0.006, -uTiempo * 0.002, 0.0);   // además las coliflores se revuelven
           float forma = texture(uRuido, p / 1700.0 + viento).r;
           // en el centro de la cúpula sobrevive casi todo el ruido; en el borde, solo los bultos
           float d = clamp(remap(forma, 1.0 - clamp(cov * 1.7, 0.0, 1.0), 1.0, 0.0, 1.0), 0.0, 1.0);
@@ -145,8 +161,9 @@ export class CieloVolumetrico {
           float od = 0.0, paso = 70.0;
           for (int i = 0; i < 6; i++){
             p += uSol * paso;
-            float cov = cobertura(p);
-            if (cov > 0.0) od += densidad(p, cov) * paso;
+            vec3 q = enAnillo(p);
+            float cov = cobertura(q);
+            if (cov > 0.0) od += densidad(q, cov) * paso;
             paso *= 1.6;
           }
           float beer = exp(-od * SIGMA);
@@ -173,7 +190,7 @@ export class CieloVolumetrico {
           float trans = 1.0, tPrimera = -1.0;
           for (int i = 0; i < 160; i++){
             if (t > tOut || trans < 0.03) break;
-            vec3 p = dir * t;
+            vec3 p = enAnillo(uOrigen + dir * t);
             float cov = cobertura(p);
             if (cov <= 0.0) { t += max(150.0, -cov * 1200.0); continue; }   // cielo vacío: salto largo
             float paso = max(35.0, t * 0.006);
@@ -182,7 +199,7 @@ export class CieloVolumetrico {
               if (tPrimera < 0.0) tPrimera = t;
               float h = clamp((p.y - BASE) / (TOPE - BASE), 0.0, 1.0);
               vec3 amb = mix(vec3(0.50, 0.60, 0.76), vec3(0.80, 0.88, 1.0), smoothstep(0.0, 0.6, h));
-              vec3 luz = colorSol * luzSol(p) * fase + amb * 0.6;
+              vec3 luz = colorSol * luzSol(uOrigen + dir * t) * fase + amb * 0.6;
               float a = 1.0 - exp(-d * SIGMA * paso);
               col += trans * a * luz;
               trans *= 1.0 - a;
@@ -276,13 +293,18 @@ export class CieloVolumetrico {
       m.uniforms['uHorizonteAng'].value = this.horizonte;
     }
 
+    this.matNubes.uniforms['uOrigen'].value.set(camara.position.x * PARALAJE, 0, camara.position.z * PARALAJE);
+    this.matNubes.uniforms['uGiro'].value = t * DERIVA;
+
     // ¿se ve cielo por encima del horizonte? basta mirar las dos esquinas de arriba del cuadro
     const conNubes = !!this.ruido && Math.asin(this.alturaBordeSuperior(camara)) - this.horizonte > 0.01;
     this.matCielo.uniforms['uConNubes'].value = conNubes ? 1 : 0;
     if (conNubes) {
-      const giro = !camara.quaternion.equals(this.ultimaRotacion) || Math.abs(this.horizonte - this.horizonteCalculado) > 0.002;
+      const giro = !camara.quaternion.equals(this.ultimaRotacion) || !camara.position.equals(this.ultimaPosicion)
+        || Math.abs(this.horizonte - this.horizonteCalculado) > 0.002;
       if (giro || segundos - this.ultimoCalculo > 1 / 12) {
         this.ultimaRotacion.copy(camara.quaternion);
+        this.ultimaPosicion.copy(camara.position);
         this.horizonteCalculado = this.horizonte;
         this.ultimoCalculo = segundos;
         const alfa = this.renderer.getClearAlpha();
@@ -369,6 +391,7 @@ export class CieloVolumetrico {
       this.ruido = tex;
       this.matNubes.uniforms['uRuido'].value = tex;
       this.ultimoCalculo = -1e9;
+      this.alListo?.(tex);
     };
     const programar = () => 'requestIdleCallback' in window
       ? requestIdleCallback(tanda, { timeout: 200 })

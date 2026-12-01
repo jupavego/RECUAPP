@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CieloVolumetrico } from '../../utils/cielo-volumetrico';
+import { CumulosValle } from '../../utils/cumulos-valle';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MapaService, Municipio, Punto, Zona } from '../../../mapa/services/mapa.service';
 import { CATEGORIA, CATEGORIAS } from '../../../mapa/utils/puntos';
@@ -39,30 +40,34 @@ const CONTORNO_ZONA_GROSOR = 4.8;
 const CONTORNO_ZONA_OPACIDAD = 0.85;
 /** Dirección del sol respecto del punto de mira (metros). */
 const SOL_DIRECCION = new THREE.Vector3(-9000, 11000, 7000);
-/** Nubes: cúmulos de bocanadas translúcidas que el viento arrastra; cada una proyecta su sombra sobre el terreno. */
-const NUBES = 3;
-/** Cada cúmulo vive con su propio nivel de viento: uno en calma, uno moderado y uno ventoso (0–1), y su sitio de partida. */
+/** Nubes: cúmulos volumétricos que el viento arrastra (utils/cumulos-valle); cada uno proyecta su sombra sobre el terreno. */
+const NUBES = 8;
+/** Cada cúmulo vive con su propio nivel de viento (0 calma … 1 ventoso) y su sitio de partida (fracción del mapa). */
 const CUMULOS: { nivel: number; x: number; z: number }[] = [
   { nivel: 0.15, x: -0.5, z: -0.35 },
   { nivel: 0.5, x: 0.15, z: 0.4 },
   { nivel: 0.95, x: 0.55, z: -0.15 },
+  { nivel: 0.25, x: -0.15, z: 0.85 },
+  { nivel: 0.35, x: 0.8, z: 0.6 },
+  { nivel: 0.1, x: -0.85, z: 0.25 },
+  { nivel: 0.6, x: 0.3, z: -0.8 },
+  { nivel: 0.2, x: -0.35, z: -0.95 },
 ];
-/** Fracción del mapa que cubren las nubes en reposo (con ráfaga se abren hasta ~7 %, el tope). */
-const COBERTURA_NUBES = 0.055;
-const BOCANADAS = 42;
+/** Fracción del mapa que cubren las nubes en reposo (con ráfaga se abren y aclaran). */
+const COBERTURA_NUBES = 0.15;
 /** Niebla de valle: cuántos hundimientos del relieve se llenan, y su opacidad máxima (muy sutil). */
 const NIEBLA_PUNTOS = 18;
 const NIEBLA_OPACIDAD = 0.204;
 /** Deriva de la niebla con el viento (m/s del modelo): mucho más lenta que las nubes. */
 const VELOCIDAD_NIEBLA = 12;
-/** Viento: dirección en planta y velocidad (metros del modelo por segundo, lenta a propósito). */
+/** Viento: dirección en planta y velocidad (metros del modelo por segundo; lo bastante rápida para que se note que avanzan). */
 const VIENTO = new THREE.Vector2(0.94, 0.34);
-const VELOCIDAD_VIENTO = 55;
+const VELOCIDAD_VIENTO = 120;
 /** Las nubes salen y entran por fuera del mapa: margen, y distancia en que se funden al cruzar el borde. */
 const MARGEN_NUBES = 7000;
 const FUNDIDO_BORDE = 5000;
-/** Altura de la base de las nubes sobre la cima del relieve. */
-const ALTURA_NUBES = [2300, 3600];
+/** Altura de la base de las nubes sobre la cima del relieve: bajas, para que se vean flotar sobre las montañas. */
+const ALTURA_NUBES = [700, 1500];
 /** Cuánto se oscurece el terreno bajo el centro de una nube. */
 const SOMBRA_NUBE = 0.38;
 /** Distancia mínima (metros del modelo) entre la cámara y el relieve que tiene debajo. */
@@ -2030,6 +2035,8 @@ export class Mapa3dComponent implements AfterViewInit {
   private pasoNubes!: { escena: THREE.Scene; camara: THREE.OrthographicCamera };
   /** cielo de fondo: degradado, sol y cúmulos volumétricos; se dibuja antes que el mapa (utils/cielo-volumetrico) */
   private cielo?: CieloVolumetrico;
+  /** cúmulos volumétricos sobre el valle; se crean cuando ya existe el relieve grueso (su profundidad los tapa) */
+  private cumulos?: CumulosValle;
   private limitesMaqueta?: THREE.Box3;
   private readonly dirHorizonte = new THREE.Vector3();
   private cuadroNubes = 0;
@@ -2700,6 +2707,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (!el.clientWidth || !el.clientHeight) return;
       this.renderer.setSize(el.clientWidth, el.clientHeight);
       this.cielo?.redimensionar(el.clientWidth * this.renderer.getPixelRatio(), el.clientHeight * this.renderer.getPixelRatio());
+      this.cumulos?.redimensionar(el.clientWidth * this.renderer.getPixelRatio(), el.clientHeight * this.renderer.getPixelRatio());
       this.camara.aspect = el.clientWidth / el.clientHeight;
       this.camara.updateProjectionMatrix();
     };
@@ -4978,29 +4986,7 @@ export class Mapa3dComponent implements AfterViewInit {
         y: techo + ALTURA_NUBES[0] + rnd() * (ALTURA_NUBES[1] - ALTURA_NUBES[0]),
         radio, nivel: CUMULOS[i].nivel, dispersion: CUMULOS[i].nivel ** 2, bocanadas: [],
       };
-      for (let k = 0; k < BOCANADAS; k++) {
-        const ang = rnd() * Math.PI * 2, r = Math.sqrt(rnd());
-        const ox = Math.cos(ang) * r * radio * 1.35, oz = Math.sin(ang) * r * radio * 0.8;
-        // abultada al centro y plana por debajo, como un cúmulo
-        const alto = (1 - r * r) * radio * 0.34 * (0.35 + rnd() * 0.9);
-        const oy = alto - radio * 0.08;
-        const h = Math.min(1, Math.max(0, alto / (radio * 0.34)));
-        const lado = Math.max(-1, Math.min(1, ((ox * sol.x + oz * sol.y) / (radio * 1.35))));
-        const claridad = Math.min(1, Math.max(0, 0.62 + 0.3 * h + 0.15 * lado));
-        const color = new THREE.Color('#c4dcf5').lerp(new THREE.Color('#fffdf9'), claridad);
-        const material = new THREE.SpriteMaterial({
-          map: this.texturasNubes[Math.floor(rnd() * this.texturasNubes.length)],
-          color, transparent: true, depthWrite: false,
-        });
-        const sprite = new THREE.Sprite(material);
-        sprite.renderOrder = 10;
-        this.escena.add(sprite);
-        nube.bocanadas.push({
-          sprite, ox, oy, oz, rot0: (rnd() - 0.5) * Math.PI * 2,
-          tamano: radio * (0.75 + rnd() * 0.7) * (1.15 - r * 0.45),
-          opacidad: 0.38 + rnd() * 0.27, fase: rnd() * Math.PI * 2, giro: (rnd() - 0.5) * 0.05,
-        });
-      }
+      // ya no hay bocanadas: la nube se dibuja como volumen (utils/cumulos-valle) con la forma que da animarNubes
       this.nubes.push(nube);
     }
 
@@ -8103,6 +8089,13 @@ export class Mapa3dComponent implements AfterViewInit {
    * difuminan y aclaran (cada nube según la ráfaga que la alcanza); en calma se recogen y se atraen entre sí.
    */
   private animarNubes(dt: number): void {
+    if (!this.cumulos && this.sombraTerreno && this.renderer && this.cielo) {
+      this.sombraTerreno.updateMatrixWorld();
+      this.cumulos = new CumulosValle(this.renderer, SOL_DIRECCION, this.sombraTerreno, NUBES);
+      this.cumulos.redimensionar(this.renderer.domElement.width, this.renderer.domElement.height);
+      this.cielo.alListo = r => this.cumulos?.ponerRuido(r);
+      if (this.cielo.ruido) this.cumulos.ponerRuido(this.cielo.ruido);
+    }
     const t = performance.now() / 1000;
     const { rumbo, fuerza } = this.vientoEn(t);
     const dx = Math.cos(rumbo), dz = Math.sin(rumbo);
@@ -8150,23 +8143,14 @@ export class Mapa3dComponent implements AfterViewInit {
       const ancho = 1 - 0.4 * d;                  // y más angosto de lado
       const altura = 1.2 - 1.0 * d;               // la calma lo infla hacia arriba; el temporal lo aplasta
       const inclina = 0.15 + 1.9 * d;             // cuánto se tumba la cima en la dirección del viento
-      const alinea = Math.min(1, d * 1.6);        // cuánto se alinean las bocanadas con el viento
-      for (const b of n.bocanadas) {
-        const along = b.ox * dx + b.oz * dz;
-        const px = b.ox - along * dx, pz = b.oz - along * dz;
-        const cizalla = b.oy * inclina;
-        const x = n.x + px * ancho + dx * (along * largo + cizalla) + Math.sin(t * 0.07 + b.fase) * n.radio * 0.06;
-        const z = n.z + pz * ancho + dz * (along * largo + cizalla) + Math.cos(t * 0.06 + b.fase * 1.7) * n.radio * 0.05;
-        b.sprite.position.set(x, n.y + b.oy * altura, z);
-        const respira = 1 + 0.06 * Math.sin(t * 0.11 + b.fase * 2.3);
-        const tam = b.tamano * (1 - 0.3 * d) * respira;
-        b.sprite.scale.set(tam * 1.25 * (1 + 1.8 * d), tam * 0.85 * (1 - 0.25 * d), 1);
-        const m = b.sprite.material as THREE.SpriteMaterial;
-        m.rotation = angulo + b.rot0 * (1 - alinea) + b.giro * Math.sin(t * 0.1 + b.fase);
-        // al acercarse la cámara se funde, para no atravesar un muro blanco
-        const cerca = cam ? Math.min(1, Math.max(0, (cam.distanceTo(b.sprite.position) - 1200) / 3000)) : 1;
-        m.opacity = b.opacidad * (1 - 0.5 * d) * borde * cerca;
-      }
+      // al acercarse la cámara se funde, para no atravesar un muro blanco
+      const cerca = cam ? Math.min(1, Math.max(0, (Math.hypot(cam.x - n.x, cam.y - n.y, cam.z - n.z) - n.radio * 1.6 - 600) / 2500)) : 1;
+      const alto = n.radio * 0.8 * Math.max(0.25, altura);
+      this.cumulos?.forma(i, {
+        x: n.x + dx * alto * inclina * 0.3, y: n.y + alto * 0.35, z: n.z + dz * alto * inclina * 0.3,
+        largo: n.radio * 1.25 * largo, ancho: n.radio * 1.0 * ancho, alto,
+        rumbo, opacidad: borde * cerca * (1 - 0.3 * d), dispersion: d,
+      });
       // la sombra cae sobre el terreno siguiendo la dirección de los rayos del sol
       const h = n.y - 800;
       this.sombrasNubes[i].set(
@@ -8362,7 +8346,10 @@ export class Mapa3dComponent implements AfterViewInit {
       this.cielo.dibujar(this.camara, performance.now() / 1000, this.horizonteMaqueta());
       this.renderer.autoClear = false;
     }
+    this.cumulos?.calcular(this.camara, this.escena.fog as THREE.Fog, performance.now() / 1000);
+    if (this.cielo) this.renderer.autoClear = false;
     this.renderer.render(this.escena, this.camara);
+    this.cumulos?.dibujar();
     this.renderer.autoClear = true;
     if (this.sombraTerreno) this.sombraTerreno.visible = false;
     if (repintar && this.perf) this.perf.sombras++;
@@ -9349,6 +9336,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.matTejado?.map?.dispose(); this.matTejado?.dispose();
     this.rtNubes?.dispose();
     this.cielo?.liberar();
+    this.cumulos?.liberar();
     this.texturasNubes.forEach(t => t.dispose());
     for (const n of this.nubes) for (const b of n.bocanadas) b.sprite.material.dispose();
     this.disco?.material.dispose();
