@@ -37,6 +37,8 @@ export interface Dependencia {
   /** false cuando el padre se supone por el nombre y falta confirmarlo */
   padre_confirmado: boolean | null;
   nota: string | null;
+  /** qué hace en el plan, resumido por RECUAPP a partir de sus productos (el sitio de la alcaldía no publica funciones) */
+  resumen?: string | null;
   /** nombre del archivo en /img/iconos, sin extensión; null si no hay icono para esta dependencia */
   icono: string | null;
   /** productos por confianza de la asignación: alta = lo dice el PDF; media y baja = pista por sector */

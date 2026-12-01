@@ -23,7 +23,8 @@ SALIDA = RAIZ / "public/data/plan"
 DEPENDENCIAS = [
     ("planeacion", "pla"), ("servicios administrativos", "adm"), ("hacienda", "hac"), ("proteccion social", "sub_prot"),
     ("comunicaciones", "com"), ("gobierno", "gob"), ("educacion", "edu"), ("salud", "sal"), ("inder", "inder"),
-    ("cultura", "sub_cul"), ("agricultura", "agri"), ("infraestructura", "inf"), ("transporte", "tra"),
+    ("agricultura", "agri"), ("cultura", "sub_cul"),  # agricultura primero: contiene "cultura"
+    ("infraestructura", "inf"), ("transporte", "tra"),
     ("medio ambiente", "amb"), ("ambiente", "amb"), ("disciplinario", "cid"), ("control interno", "cia"),
     ("participacion ciudadana", "sub_part"), ("desarrollo economico", "sub_dec"),
 ]

@@ -17,7 +17,8 @@
    "icono": "07-agricultura",
    "directorio": [
     "dependencia:agricultura"
-   ]
+   ],
+   "resumen": "Acompaña a los pequeños productores rurales, controla la movilización de animales y atiende la fauna y el bienestar animal."
   },
   {
    "id": "amb",
@@ -33,7 +34,8 @@
    "icono": "05-ambiente",
    "directorio": [
     "dependencia:ambiente"
-   ]
+   ],
+   "resumen": "Protege ecosistemas, agua y aire, cuida el arbolado y las zonas verdes, maneja los residuos y educa frente al cambio climático."
   },
   {
    "id": "gob",
@@ -49,7 +51,8 @@
    "icono": "04-gobierno",
    "directorio": [
     "dependencia:gobierno"
-   ]
+   ],
+   "resumen": "Atiende a las víctimas y promueve los derechos humanos; con sus dependencias lleva seguridad, convivencia, comisarías e inspección."
   },
   {
    "id": "hac",
@@ -64,7 +67,8 @@
    "icono": "10-hacienda",
    "directorio": [
     "dependencia:hacienda"
-   ]
+   ],
+   "resumen": "Lleva la política fiscal y el catastro; con Desarrollo Económico impulsa el empleo, las empresas, el turismo y la formación para el trabajo."
   },
   {
    "id": "inf",
@@ -79,7 +83,8 @@
    "icono": "06-infraestructura",
    "directorio": [
     "dependencia:infraestructura"
-   ]
+   ],
+   "resumen": "Construye y mantiene vías, andenes, espacio público, acueductos, alumbrado y sedes; apoya la vivienda y atiende el riesgo de desastres."
   },
   {
    "id": "pla",
@@ -95,7 +100,8 @@
    "icono": "11-planeacion",
    "directorio": [
     "dependencia:planeacion"
-   ]
+   ],
+   "resumen": "Hace los estudios y documentos de planeación, el SISBEN y los sistemas de gestión; con su subsecretaría promueve la participación ciudadana."
   },
   {
    "id": "sal",
@@ -111,7 +117,8 @@
    "icono": "02-salud",
    "directorio": [
     "dependencia:salud"
-   ]
+   ],
+   "resumen": "Vigila la salud pública, afilia al régimen subsidiado y fortalece el hospital; con Protección Social atiende infancia, discapacidad y adulto mayor."
   },
   {
    "id": "adm",
@@ -128,7 +135,8 @@
    "icono": "21-servicios-administrativos",
    "directorio": [
     "dependencia:servicios administrativos"
-   ]
+   ],
+   "resumen": "Responde por la gestión documental, los servicios tecnológicos, los desarrollos digitales y el plan de tecnología (PETI) de la alcaldía."
   },
   {
    "id": "tra",
@@ -144,7 +152,8 @@
    "icono": "17-movilidad",
    "directorio": [
     "dependencia:transito"
-   ]
+   ],
+   "resumen": "Cuida la seguridad vial con obras, auditorías, información y educación, y controla la operación del transporte público."
   },
   {
    "id": "edu",
@@ -160,7 +169,8 @@
    "icono": "01-educacion",
    "directorio": [
     "dependencia:educacion"
-   ]
+   ],
+   "resumen": "Mejora la calidad y la permanencia escolar con alimentación y transporte, bilingüismo y educación superior; con Cultura, arte, bibliotecas y patrimonio."
   },
   {
    "id": "com",
@@ -175,7 +185,8 @@
    "icono": "22-comunicaciones",
    "directorio": [
     "cargo:comunicaciones"
-   ]
+   ],
+   "resumen": "Tiene un solo producto en el plan: un documento de lineamientos técnicos, asignado a partir de un texto del PDF que está mal leído."
   },
   {
    "id": "jur",
@@ -191,7 +202,8 @@
    "directorio": [
     "cargo:juridic",
     "correo:juridic"
-   ]
+   ],
+   "resumen": "El plan de desarrollo no le asigna productos propios."
   },
   {
    "id": "cid",
@@ -207,7 +219,8 @@
    "directorio": [
     "correo:controlinterno.disciplinario",
     "cargo:disciplinario"
-   ]
+   ],
+   "resumen": "Adelanta las investigaciones disciplinarias a los funcionarios y educa en transparencia y acceso a la información pública."
   },
   {
    "id": "cia",
@@ -222,7 +235,8 @@
    "icono": "24-control-interno",
    "directorio": [
     "dependencia:control interno"
-   ]
+   ],
+   "resumen": "Fija lineamientos para vigilar la gestión fiscal y proteger el patrimonio público, y mantiene un servicio de información actualizado."
   },
   {
    "id": "des",
@@ -236,7 +250,8 @@
    "padre": null,
    "padre_confirmado": null,
    "icono": "30-despacho-alcalde",
-   "nota": "Preparado como dependencia propia; el sitio de la alcaldía presenta al alcalde en su página."
+   "nota": "Preparado como dependencia propia; el sitio de la alcaldía presenta al alcalde en su página.",
+   "resumen": "Responde por el plan de comunicaciones y los documentos metodológicos que el PDF le asigna a la «Alcaldía»."
   },
   {
    "id": "sub_prot",

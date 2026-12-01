@@ -60,12 +60,16 @@ def _responsables(texto, deps, otras):
     """
     t = " " + _n(texto) + " "
     ids = []
+
+    def nombra(c):  # la clave abre una palabra: "cultura" no debe hallarse dentro de "agricultura"
+        return " " + c in t
+
     for d in deps:
-        if d.get("padre") and any(c in t for c in d["claves"]):
+        if d.get("padre") and any(nombra(c) for c in d["claves"]):
             ids.append(d["id"])
             for c in d["claves"]:
-                t = t.replace(c, " ")
-    ids += [d["id"] for d in deps if not d.get("padre") and any(c in t for c in d["claves"])]
+                t = t.replace(" " + c, "  ")
+    ids += [d["id"] for d in deps if not d.get("padre") and any(nombra(c) for c in d["claves"])]
     if "disciplinario" in t and "cia" in ids:
         ids.remove("cia")
     if "control interno" in t and "disciplinario" not in t and "cid" in ids:
@@ -280,7 +284,7 @@ def construye(raiz, dane):
     return {
         "dane": dane, "municipio": base["municipio"], "plan": base["plan"],
         "fuente": {"nombre": "DNP, SisPT (plan indicativo) y PDF del plan", "fecha": "2026-10-30"},
-        "dependencias": [{k: d.get(k) for k in ("id", "nombre", "tipo", "url", "padre", "padre_confirmado", "nota", "icono", "vinculo")} | {"productos": por_dep[d["id"]], "responsable": personas.get(d["id"]), "equipo": equipos[d["id"]]} for d in deps],
+        "dependencias": [{k: d.get(k) for k in ("id", "nombre", "tipo", "url", "padre", "padre_confirmado", "nota", "resumen", "icono", "vinculo")} | {"productos": por_dep[d["id"]], "responsable": personas.get(d["id"]), "equipo": equipos[d["id"]]} for d in deps],
         "alcalde": alcalde, "responsables_fecha": fecha_web,
         "otras_entidades": [{"nombre": o["nombre"], "icono": o.get("icono")} for o in otras],
         "lineas": list(lineas.values()),

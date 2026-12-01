@@ -1029,6 +1029,10 @@ html { scroll-behavior: smooth; }
   i { background: linear-gradient(90deg, var(--acento), color-mix(in srgb, var(--acento) 45%, var(--lima))); }
   b { background: color-mix(in srgb, var(--acento) 38%, transparent); opacity: 1; } }
 
+// qué hace la dependencia en el plan
+#responsables .cf__resumen { flex: none; margin: 2px 2px 4px; font-size: .8rem; line-height: 1.45; color: var(--neutral-600, #52525b); text-wrap: pretty; }
+:host(.tema-oscuro) #responsables .cf__resumen { color: color-mix(in srgb, var(--color-text-primary, #E8EFE4) 78%, transparent); }
+
 // sello con el número de la dependencia
 #responsables .cf__n { position: absolute; top: 4px; left: 14px; z-index: 6; padding: 3px 9px 4px; border-radius: 0 0 9px 9px; pointer-events: none;
   font-size: .68rem; font-weight: 800; letter-spacing: .06em; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, var(--lima), var(--acento)); color: #0b150d; }

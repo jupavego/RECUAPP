@@ -222,6 +222,7 @@
                 </svg>
                 <span class="dep__barra" aria-hidden="true"><i [style.width.%]="intensidad(d.id) * 100"></i></span>
               </button>
+              @if (d.resumen) { <p class="cf__resumen" title="Resumen de RECUAPP a partir de sus productos en el plan">{{ d.resumen }}</p> }
               @for (h of hijos(d.id); track h.id) {
                 <button type="button" class="sub" (click)="irFicha(h.id)" [title]="'Ver la ficha · ' + h.nombre + (h.padre_confirmado ? '' : ' · Adscripción a esta secretaría por confirmar') + (h.nota ? ' · ' + h.nota : '')">
                   @if (trazoSub(h.id); as t) { <span class="ico-trazo" [style.--trazo]="'url(/img/trazo/' + t + '.svg)'" aria-hidden="true"></span> } @else { @if (urlIcono(h.id); as u) { <img class="ico-sub" [src]="u" alt="" width="26" height="26" /> } }
