@@ -9753,10 +9753,11 @@ export class Mapa3dComponent implements AfterViewInit {
       if (ev.buttons) this.conduccion?.mirar(ev.movementX, ev.movementY);
       return;
     }
-    if (ev.buttons & 4) {                      // rueda presionada: gira el mapa en horizontal (los giros se suman, no se descartan)
+    if (ev.buttons & 4) {                      // rueda presionada: gira e inclina el mapa (los giros se suman, no se descartan)
       this.vuelo = null;
-      this.giroPendiente -= ev.movementX * 0.006;
-      this.inclinacionPendiente += ev.movementY * 0.006;
+      // sentido invertido a pedido del usuario (2026-12-01): el mapa sigue al ratón en vez de oponerse
+      this.giroPendiente += ev.movementX * 0.006;
+      this.inclinacionPendiente -= ev.movementY * 0.006;
       return;
     }
     if (ev.buttons) return;
