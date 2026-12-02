@@ -129,6 +129,7 @@ export function crearAuras(items: ItemAura[]): Aura {
   });
   const mat = (map: THREE.Texture) => new THREE.MeshBasicMaterial({
     map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    toneMapped: false,   // los halos conservan su color exacto aunque el mapa use tone mapping
   });
   const matAro = mat(texAro), matCortina = mat(texCortina);
   const geoAro = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), geoCortina = faldon(1, 1);
@@ -203,7 +204,7 @@ function colocar(sprite: THREE.Sprite, x: number, cima: number, z: number, tam: 
 /** Icono flotante sobre un edificio: sprite con el medallón de su tipo. */
 export function crearIcono(cat: CategoriaIcono, color: string, x: number, cima: number, z: number): Icono {
   const tex = texturaIcono(cat, color);
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false }));
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
   sprite.renderOrder = 12;
   return {
     sprite, cat, color, x, cima, z,
@@ -234,7 +235,7 @@ export function crearAgrupador(iconos: Icono[], escena: THREE.Object3D, visible:
   };
   const sprite = (i: number) => {
     if (!grupos[i]) {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false }));
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
       s.renderOrder = 12;
       escena.add(s);
       grupos[i] = s;

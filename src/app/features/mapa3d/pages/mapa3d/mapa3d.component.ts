@@ -13,6 +13,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CieloVolumetrico } from '../../utils/cielo-volumetrico';
 import { CumulosValle } from '../../utils/cumulos-valle';
+import { AMBIENTES, Ambiente, MOMENTOS, MomentoDia, NOMBRE_MOMENTO, clonarAmbiente, mezclarAmbiente } from '../../utils/ambiente';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MapaService, Municipio, Punto, Zona } from '../../../mapa/services/mapa.service';
 import { CATEGORIA, CATEGORIAS } from '../../../mapa/utils/puntos';
@@ -70,6 +71,8 @@ const FUNDIDO_BORDE = 5000;
 const ALTURA_NUBES = [700, 1500];
 /** Cuánto se oscurece el terreno bajo el centro de una nube. */
 const SOMBRA_NUBE = 0.38;
+/** Oclusión ambiental horneada al pie de los muros (factor de color a ras del suelo; 1 = sin oscurecer); en los edificios altos, menor. */
+const AO_PIE = 0.66, AO_PIE_ALTO = 0.78;
 /** Distancia mínima (metros del modelo) entre la cámara y el relieve que tiene debajo. */
 const MARGEN_CAMARA_RELIEVE = 320;
 /** Por debajo de esta distancia de cámara, árboles y edificios proyectan sombra. */
@@ -230,7 +233,7 @@ const CERCA_COLORES = ['#ffffff', '#f6e3b0', '#bcd7e6', '#cfe3c0', '#f0c9b8', '#
 const ESCALA_TEJA = 3;
 interface TeselaTeja { pos: number[]; uv: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[] }
 interface PendienteFachada { lado: LadoFachada; a: [number, number]; c: [number, number]; b: { n: number; hash: number; pisos: number; uso: number; pal: number; vari: number; garaje: number; puerta: number; suelo: number; techo: number; id: number; peso: number } }
-interface TeselaFachada { pos: number[]; uv: number[]; nor: number[]; idx: number[]; ids: number[]; pesos: number[]; sx: number; sz: number; k: number }
+interface TeselaFachada { pos: number[]; uv: number[]; nor: number[]; col: number[]; luz: number[]; idx: number[]; ids: number[]; pesos: number[]; sx: number; sz: number; k: number }
 /** Ancho dibujado de las vías por clase (principal, local, sendero), en metros del modelo. */
 const ANCHO_VIA = [34, 13, 3];
 /** Arbolado de calle: separación media entre árboles (m) a cada lado y fracción de sitios que se siembran. */
@@ -875,6 +878,24 @@ const TIPOS_ZONA: Record<string, string> = {
   VE: 'Vereda', CM: 'Cabecera municipal', CO: 'Centro poblado', CA: 'Caserío', IN: 'Inspección',
 };
 
+/**
+ * Oclusión ambiental horneada en el color por vértice de un árbol: abajo (el tronco, el vientre de la copa) llega menos
+ * cielo y queda más oscuro; arriba, el color de siempre. Se hace una vez al armar la geometría: no cuesta nada al dibujar.
+ * `y0`–`y1`: alturas entre las que se aclara (por defecto, la caja del modelo).
+ */
+function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, minimo = 0.58): THREE.BufferGeometry {
+  const pos = g.getAttribute('position'), col = g.getAttribute('color');
+  if (!col) return g;
+  if (y0 === undefined || y1 === undefined) { g.computeBoundingBox(); y0 ??= g.boundingBox!.min.y; y1 ??= g.boundingBox!.max.y; }
+  for (let i = 0; i < pos.count; i++) {
+    const t = THREE.MathUtils.clamp((pos.getY(i) - y0) / (y1 - y0 || 1), 0, 1);
+    const k = minimo + (1 - minimo) * Math.sqrt(t);
+    col.setXYZ(i, col.getX(i) * k, col.getY(i) * k, col.getZ(i) * k);
+  }
+  col.needsUpdate = true;
+  return g;
+}
+
 @Component({
   selector: 'app-mapa3d',
   standalone: true,
@@ -1285,6 +1306,28 @@ const TIPOS_ZONA: Record<string, string> = {
       </svg>
     </button>
 
+    <button type="button" class="momento" (click)="cambiarMomento()"
+            [attr.title]="'Luz: ' + nombreMomento[momento()] + ' (cambiar el momento del día)'"
+            [attr.aria-label]="'Momento del día: ' + nombreMomento[momento()] + '. Cambiar'">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        @switch (momento()) {
+          @case ('dia') {
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>
+          }
+          @case ('atardecer') {
+            <path d="M7 16a5 5 0 0 1 10 0"/><path d="M3 16h18M6 19.5h12M12 4v4M9.5 8L12 10.5 14.5 8M4.6 9.6l1.4 1.4M19.4 9.6L18 11"/>
+          }
+          @case ('noche') {
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>
+          }
+          @default {
+            <path d="M7 16a5 5 0 0 1 10 0"/><path d="M3 16h18M6 19.5h12M12 10.5V4.5M9.5 7L12 4.5 14.5 7M4.6 9.6l1.4 1.4M19.4 9.6L18 11"/>
+          }
+        }
+      </svg>
+    </button>
+
     <button type="button" class="conducir volar" [class.activa]="(conduciendo() || eligiendoSalida()) && vehiculo() === 'avion'" (click)="alternarConduccion('avion')"
             [attr.aria-pressed]="(conduciendo() || eligiendoSalida()) && vehiculo() === 'avion'"
             [attr.title]="conduciendo() && vehiculo() === 'avion' ? 'Salir del vuelo (Esc)' : eligiendoSalida() && vehiculo() === 'avion' ? 'Cancelar (Esc)' : 'Volar: elige en el mapa dónde empezar'"
@@ -1407,7 +1450,8 @@ const TIPOS_ZONA: Record<string, string> = {
     /* viñeta: oscurece apenas los bordes para llevar la mirada al centro; es CSS sobre el lienzo, no una pasada
        de render, así que no le cuesta nada a la GPU de la escena */
     .vineta { position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(ellipse 78% 72% at 50% 46%, transparent 46%, rgba(14, 30, 46, .12) 72%, rgba(14, 30, 46, .38) 100%); }
+      background: radial-gradient(ellipse 78% 72% at 50% 46%, transparent 46%,
+        rgba(var(--vin, 14, 30, 46), calc(.12 * var(--vin-k, 1))) 72%, rgba(var(--vin, 14, 30, 46), calc(.38 * var(--vin-k, 1))) 100%); }
     .estado { position: absolute; inset: 0; display: grid; place-items: center; font: 600 1.1rem system-ui;
       color: #36556b; pointer-events: none; }
     .estado.error { color: #b91c1c; }
@@ -1466,6 +1510,9 @@ const TIPOS_ZONA: Record<string, string> = {
     .foto { position: absolute; z-index: 10; right: 148px; bottom: 16px; width: 38px; height: 38px; padding: 0; display: grid; place-items: center;
       border-radius: 12px; background: rgba(255,255,255,.85); color: #26425a; box-shadow: 0 2px 8px rgba(30,60,90,.25); backdrop-filter: blur(6px); }
     .foto:hover { background: #fff; }
+    .momento { position: absolute; z-index: 10; right: 192px; bottom: 16px; width: 38px; height: 38px; padding: 0; display: grid; place-items: center;
+      border-radius: 12px; background: rgba(255,255,255,.85); color: #26425a; box-shadow: 0 2px 8px rgba(30,60,90,.25); backdrop-filter: blur(6px); }
+    .momento:hover { background: #fff; }
     .conducir { position: absolute; z-index: 10; right: 60px; bottom: 16px; width: 38px; height: 38px; padding: 0; display: grid; place-items: center;
       border-radius: 12px; background: rgba(255,255,255,.85); color: #26425a; box-shadow: 0 2px 8px rgba(30,60,90,.25); backdrop-filter: blur(6px); }
     .conducir.volar { right: 104px; }
@@ -1481,7 +1528,7 @@ const TIPOS_ZONA: Record<string, string> = {
       padding: 16px 26px; border-radius: 16px; background: rgba(20,30,40,.8); color: #fff; font: 1.1rem system-ui; }
     .caida button { padding: 8px 18px; border-radius: 10px; background: #fff; color: #26425a; font-weight: 700; }
     /* conduciendo o volando solo quedan el vehículo, el HUD, el mando y la salida: lo demás del mapa se oculta */
-    :host(.conduce) .barra-ley, :host(.conduce) .ley-flot, :host(.conduce) .ayuda-btn, :host(.conduce) .foto, :host(.conduce) .conducir,
+    :host(.conduce) .barra-ley, :host(.conduce) .ley-flot, :host(.conduce) .ayuda-btn, :host(.conduce) .foto, :host(.conduce) .momento, :host(.conduce) .conducir,
     :host(.conduce) .zoom, :host(.conduce) .ctl-toggle, :host(.conduce) .capa-info, :host(.conduce) .sel-chip,
     :host(.conduce) .pin-panel, :host(.conduce) .tip-rio, :host(.conduce) .creditos { display: none !important; }
     .salir-conduccion { position: absolute; z-index: 12; top: 12px; right: 16px; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px 0 12px;
@@ -1773,7 +1820,7 @@ const TIPOS_ZONA: Record<string, string> = {
     .lugar-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); grid-auto-flow: row; }
     .lugar-panel .col-datos dl { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 18px; }
     /* Con el detalle abierto, los controles suben por encima de la franja y el panel lateral se acorta. */
-    :host:has(.pin-panel) .zoom, :host:has(.pin-panel) .foto, :host:has(.pin-panel) .conducir { bottom: calc(var(--alto-det) + 28px); }
+    :host:has(.pin-panel) .zoom, :host:has(.pin-panel) .foto, :host:has(.pin-panel) .momento, :host:has(.pin-panel) .conducir { bottom: calc(var(--alto-det) + 28px); }
     :host:has(.pin-panel) .creditos { display: none; }
     .pin-panel .cerrar { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border-radius: 50%;
       background: rgba(38,66,90,.1); color: #26425a; font-size: 1.2rem; line-height: 1; }
@@ -1868,7 +1915,7 @@ const TIPOS_ZONA: Record<string, string> = {
         box-shadow: 0 3px 12px rgba(30,60,90,.25); backdrop-filter: blur(6px); }
       .ctl-toggle:hover { background: #fff; }
       .ctl-toggle.abierto { background: #26425a; color: #fff; }
-      :host(.ctl-plegado) .zoom, :host(.ctl-plegado) .foto, :host(.ctl-plegado) .conducir { display: none; }
+      :host(.ctl-plegado) .zoom, :host(.ctl-plegado) .foto, :host(.ctl-plegado) .momento, :host(.ctl-plegado) .conducir { display: none; }
       :host .zoom, :host:has(.pin-panel) .zoom { right: 10px; bottom: var(--pila); }
       :host .foto, :host:has(.pin-panel) .foto,
       :host .conducir, :host:has(.pin-panel) .conducir,
@@ -1876,8 +1923,9 @@ const TIPOS_ZONA: Record<string, string> = {
       :host .conducir, :host:has(.pin-panel) .conducir { bottom: calc(var(--pila) + 142px); }
       :host .conducir.volar, :host:has(.pin-panel) .conducir.volar { bottom: calc(var(--pila) + 186px); }
       :host .foto, :host:has(.pin-panel) .foto { bottom: calc(var(--pila) + 230px); }
+      :host .momento, :host:has(.pin-panel) .momento { right: 10px; bottom: calc(var(--pila) + 274px); }
       /* con la ficha abierta no cabe la columna completa: se quedan solo los controles de zoom */
-      :host:has(.pin-panel) .foto, :host:has(.pin-panel) .conducir { display: none; }
+      :host:has(.pin-panel) .foto, :host:has(.pin-panel) .momento, :host:has(.pin-panel) .conducir { display: none; }
 
       .pin-panel { left: 8px; right: 8px; bottom: 8px; padding: 12px 40px 10px 4px; }
       .pin-panel:not(.zona-panel) { grid-auto-flow: row; grid-auto-columns: minmax(0, 1fr); align-content: start; overflow-y: auto; }
@@ -2031,6 +2079,25 @@ export class Mapa3dComponent implements AfterViewInit {
   private elegida = -1;
   private pulsado: { x: number; y: number } | null = null;
   private sol!: THREE.DirectionalLight;
+  private hemi!: THREE.HemisphereLight;
+  /** momento del día elegido y ambiente que se ve ahora (se mezcla hacia el elegido en ~2,5 s; utils/ambiente) */
+  readonly momento = signal<MomentoDia>('dia');
+  readonly nombreMomento = NOMBRE_MOMENTO;
+  private readonly ambiente: Ambiente = clonarAmbiente(AMBIENTES.dia);
+  private ambienteDesde: Ambiente = clonarAmbiente(AMBIENTES.dia);
+  private transicionAmbiente = 1;
+  /** brillo de ventanas (fachadas) y luces del pueblo, compartido por sus materiales */
+  private readonly uVentanas = { value: 0 };
+  /** cuánto oscurecen las nubes el terreno según el momento del día */
+  private readonly uSombraNubes = { value: 1 };
+  private lucesPueblo?: THREE.Points;
+  private atlasNoche?: THREE.CanvasTexture;
+  private readonly uAtlasNoche: { value: THREE.Texture | null } = { value: null };
+  private readonly dirCamara = new THREE.Vector3();
+  private readonly tamLuces = new THREE.Vector2();
+  /** Lo que se dibuja sin iluminación (vías, agua, bruma, base de la maqueta): se atenúa a mano con la luz del momento. */
+  private readonly sinLuz = new Set<THREE.Material>();
+  private readonly uSinLuz = { value: 1 };
   // sombras bajo demanda: el mapa solo se repinta cuando algo que proyecta sombra cambió
   private sombraTerreno?: THREE.Mesh;
   // sombra de las nubes en una textura sobre todo el terreno, repintada cada dos cuadros
@@ -2650,6 +2717,11 @@ export class Mapa3dComponent implements AfterViewInit {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
+    // tone mapping: las luces fuertes (tejados al sol, fachadas blancas) se comprimen como en una foto en vez de quemarse
+    // en blanco; es una operación más por píxel al final del mismo shader, sin pasadas. Neutral deja los colores medios
+    // (la foto satelital del terreno) casi como estaban.
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1;
     el.appendChild(this.renderer.domElement);
     if (new URLSearchParams(location.search).has('perf')) this.crearPanelPerf(el);
 
@@ -3053,6 +3125,7 @@ export class Mapa3dComponent implements AfterViewInit {
     };
 
     const fino = malla(1);
+    fino.g.setAttribute('aCavidad', new THREE.BufferAttribute(this.cavidades(fino.pos, fino.cx + 1, fino.cy + 1), 1));
     this.prepararVertices(fino.g, fino.pos);
     this.capaTerreno = this.capas[this.capas.length - 1];
     this.filasTerreno = fino.cx + 1;
@@ -3064,14 +3137,17 @@ export class Mapa3dComponent implements AfterViewInit {
       shader.uniforms['uNubesTex'] = { value: this.rtNubes.texture };
       shader.uniforms['uCaja'] = { value: new THREE.Vector4(-this.ancho / 2, -this.alto / 2, this.ancho, this.alto) };
       shader.uniforms['uResalte'] = { value: this.texturaResalte };
+      shader.uniforms['uSombraNubes'] = this.uSombraNubes;
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vPos;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPos = position;');
+        .replace('#include <common>', '#include <common>\nvarying vec3 vPos;\nattribute float aCavidad;\nvarying float vCavidad;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPos = position;\nvCavidad = aCavidad;');
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>
           varying vec3 vPos;
+          varying float vCavidad;
           uniform sampler2D uResalte;
           uniform sampler2D uNubesTex;
+          uniform float uSombraNubes;
           uniform vec4 uCaja;`)
         .replace('#include <map_fragment>', `#include <map_fragment>
           float inclinacion = abs(normalize(cross(dFdx(vPos), dFdy(vPos))).y);
@@ -3079,9 +3155,12 @@ export class Mapa3dComponent implements AfterViewInit {
           float estrato = 0.5 + 0.5 * sin(vPos.y * 0.11);
           vec3 tierra = mix(vec3(0.40, 0.28, 0.18), vec3(0.60, 0.46, 0.30), estrato);
           diffuseColor.rgb = mix(diffuseColor.rgb, tierra, roca);
+          // oclusión de cañadas y quebradas, calculada una vez al cargar (ver cavidades)
+          diffuseColor.rgb *= vCavidad;
           // sombra de las nubes: se calcula aparte en una textura que cubre todo el terreno (ver pintarNubes)
           float despejado = texture2D(uNubesTex, (vPos.xz - uCaja.xy) / uCaja.zw).r;
-          diffuseColor.rgb *= mix(vec3(${(1 - SOMBRA_NUBE).toFixed(2)}, ${(1 - SOMBRA_NUBE * 0.8).toFixed(2)}, ${(1 - SOMBRA_NUBE * 0.55).toFixed(2)}), vec3(1.0), despejado);`)
+          vec3 sombraNube = vec3(1.0) - vec3(${SOMBRA_NUBE.toFixed(2)}, ${(SOMBRA_NUBE * 0.8).toFixed(2)}, ${(SOMBRA_NUBE * 0.55).toFixed(2)}) * uSombraNubes;
+          diffuseColor.rgb *= mix(sombraNube, vec3(1.0), despejado);`)
         // resalte de la vereda: se mezcla sin iluminar, ya codificado, y no se pinta sobre las paredes verticales
         // (ahí se vería la textura estirada); antes era una segunda pasada transparente sobre todo el terreno
         .replace('#include <colorspace_fragment>', `#include <colorspace_fragment>
@@ -3112,6 +3191,7 @@ export class Mapa3dComponent implements AfterViewInit {
         g.setAttribute('position', posicion);
         g.setAttribute('normal', normal);
         g.setAttribute('uv', uv);
+        g.setAttribute('aCavidad', fino.g.getAttribute('aCavidad'));
         g.setIndex(new THREE.BufferAttribute(idx, 1));
         // esfera de recorte a partir de la caja de la tesela, con holgura por si una vereda se levanta
         const caja = new THREE.Box3();
@@ -3423,6 +3503,7 @@ export class Mapa3dComponent implements AfterViewInit {
     m.renderOrder = orden;
     this.escena.add(m);
     this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, g.ids, g.pesos);
+    this.registrarSinLuz(m.material);
     return m;
   }
 
@@ -3673,6 +3754,7 @@ export class Mapa3dComponent implements AfterViewInit {
       m.renderOrder = 2;
       this.escena.add(m);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
+      this.registrarSinLuz(m.material);
       // marco ámbar de la capa «Ríos y quebradas»: el mismo contorno, agrandado desde su centro, asoma bajo el agua
       const cx = xs.reduce((a, b) => a + b, 0) / xs.length, cz = zs.reduce((a, b) => a + b, 0) / zs.length;
       const radio = Math.max(10, Math.sqrt(xs.reduce((a, x, i) => a + (x - cx) ** 2 + (zs[i] - cz) ** 2, 0) / xs.length));
@@ -3985,6 +4067,7 @@ export class Mapa3dComponent implements AfterViewInit {
       m.renderOrder = orden;
       m.frustumCulled = false;
       this.escena.add(m);
+      this.registrarSinLuz(m.material);
       return m;
     };
     this.haloHover = hacer('#fff2a6', 0.85, 1);
@@ -4337,9 +4420,9 @@ export class Mapa3dComponent implements AfterViewInit {
         x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), top: techo, id, poli: xs.flatMap((x, i) => [x, zs[i]]),
       });
       const { pos, col, idx, ids, pesos } = t;
-      const poner = (x: number, y: number, z: number, c: THREE.Color) => {
+      const poner = (x: number, y: number, z: number, c: THREE.Color, k = 1) => {
         pos.push(x, y, z);
-        col.push(c.r, c.g, c.b);
+        col.push(c.r * k, c.g * k, c.b * k);
         ids.push(id);
         pesos.push(peso);
         return pos.length / 3 - 1;
@@ -4360,14 +4443,20 @@ export class Mapa3dComponent implements AfterViewInit {
       // en ladera, de suelo al piso va el zócalo (muro de contención oscuro) y del piso al techo la pared de la casa
       const conZocalo = piso - bajo > ZOCALO_MIN;
       const zocalo = conZocalo ? pared.clone().lerp(ZOCALO, 0.75) : pared, corte = conZocalo ? piso : suelo;
+      // oclusión ambiental horneada en el color: el pie del muro, donde llega menos cielo, queda más oscuro y la casa se
+      // asienta en el suelo en vez de flotar. El muro baja hasta 4 m bajo tierra, así que el color del vértice de abajo se
+      // calcula para que a ras del suelo quede en AO_PIE y suba en línea hasta el techo (en los altos, la penumbra es menor).
+      const aoPie = h > 12 ? AO_PIE_ALTO : AO_PIE;
+      const enterrado = conZocalo ? 0 : Math.min(bajo, piso) - suelo, alto = techo - corte;
+      const aoBase = conZocalo ? AO_PIE : Math.max(0, (aoPie - enterrado / alto) / (1 - enterrado / alto));
       for (let i = 0; i < ring.length; i++) {
         const j = (i + 1) % ring.length;
         if (conZocalo) {
-          const za = poner(xs[i], suelo, zs[i], zocalo), zb = poner(xs[j], suelo, zs[j], zocalo);
-          const zc = poner(xs[j], corte, zs[j], zocalo), zd = poner(xs[i], corte, zs[i], zocalo);
+          const za = poner(xs[i], suelo, zs[i], zocalo, AO_PIE * 0.8), zb = poner(xs[j], suelo, zs[j], zocalo, AO_PIE * 0.8);
+          const zc = poner(xs[j], corte, zs[j], zocalo, AO_PIE), zd = poner(xs[i], corte, zs[i], zocalo, AO_PIE);
           idx.push(za, zb, zc, za, zc, zd);
         }
-        const a = poner(xs[i], corte, zs[i], pared), b = poner(xs[j], corte, zs[j], pared);
+        const a = poner(xs[i], corte, zs[i], pared, aoBase), b = poner(xs[j], corte, zs[j], pared, aoBase);
         const c = poner(xs[j], techo, zs[j], pared), dd = poner(xs[i], techo, zs[i], pared);
         idx.push(a, b, c, a, c, dd);
       }
@@ -4551,7 +4640,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const cx = l.x0 + l.dx * l.largo / 2, cz = l.z0 + l.dz * l.largo / 2;
     const clave = Math.floor((cx + this.ancho / 2) / TESELA_FACHADA) + Math.floor((cz + this.alto / 2) / TESELA_FACHADA) * 1000;
     let t = mapa.get(clave);
-    if (!t) mapa.set(clave, t = { pos: [], uv: [], nor: [], idx: [], ids: [], pesos: [], sx: 0, sz: 0, k: 0 });
+    if (!t) mapa.set(clave, t = { pos: [], uv: [], nor: [], col: [], luz: [], idx: [], ids: [], pesos: [], sx: 0, sz: 0, k: 0 });
     t.sx += cx; t.sz += cz; t.k++;
     const pisos = Math.max(1, b.pisos), alto = (b.techo - b.suelo) / pisos, eps = 0.4;
     const nb = Math.max(1, Math.round(l.largo / ANCHO_BAHIA)), w = l.largo / nb;
@@ -4567,11 +4656,21 @@ export class Mapa3dComponent implements AfterViewInit {
     const kPuerta = b.puerta === -1 ? -1 : !Number.isNaN(b.puerta) ? Math.min(nb - 1, Math.floor(b.puerta * nb))
       : nb === 1 ? 0 : vp < 0.5 ? Math.floor(nb / 2) : vp < 0.75 ? 0 : nb - 1;
     const kGaraje = kPuerta < 0 || nb < 2 || b.vari * 13 % 1 >= b.garaje ? -1 : kPuerta < nb / 2 ? nb - 1 : 0;
+    // oclusión al pie de la fachada (como en los muros) y, de noche, si la ventana de este cuadro está encendida
+    const ao = (y: number) => 1 - (1 - AO_PIE) * (1 - THREE.MathUtils.smoothstep(y - b.suelo, 0, 3.2));
+    let semillaLuz = b.n * 7.13 + b.hash * 31;
     const cuadro = (u: [number, number, number, number], a: number, c: number, y0: number, y1: number) => {
       const ax = l.x0 + l.dx * a + l.nx * eps, az = l.z0 + l.dz * a + l.nz * eps, bx = l.x0 + l.dx * c + l.nx * eps, bz = l.z0 + l.dz * c + l.nz * eps;
       const v = t!.pos.length / 3;
       t!.pos.push(ax, y0, az, bx, y0, bz, bx, y1, bz, ax, y1, az);
       t!.uv.push(u[0], u[1], u[2], u[1], u[2], u[3], u[0], u[3]);
+      const k0 = ao(y0), k1 = ao(y1);
+      t!.col.push(k0, k0, k0, k0, k0, k0, k1, k1, k1, k1, k1, k1);
+      // locales casi siempre encendidos; en las viviendas, algo más de la mitad de las ventanas, con brillo desigual
+      semillaLuz = (semillaLuz * 9301 + 49297) % 233280;
+      const azar = semillaLuz / 233280, encendida = local && y0 <= b.suelo + 0.1 ? azar < 0.9 : azar < 0.55;
+      const luz = encendida ? 0.55 + 0.45 * ((azar * 7.7) % 1) : 0;
+      t!.luz.push(luz, luz, luz, luz);
       for (let q = 0; q < 4; q++) { t!.nor.push(l.nx, 0, l.nz); t!.ids.push(b.id); t!.pesos.push(b.peso); }
       t!.idx.push(v, v + 2, v + 1, v, v + 3, v + 2);
     };
@@ -4602,12 +4701,27 @@ export class Mapa3dComponent implements AfterViewInit {
     this.mallasFachadas = [];
     if (!mapa.size) return;
     this.atlasFachadas ??= crearAtlasFachadas();
-    this.matFachadas ??= new THREE.MeshStandardMaterial({ map: this.atlasFachadas, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    if (!this.matFachadas) {
+      this.matFachadas = new THREE.MeshStandardMaterial({ map: this.atlasFachadas, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+      // de noche los vidrios del atlas brillan (máscara uAtlasNoche) en las ventanas encendidas; de día uVentanas es 0
+      this.matFachadas.onBeforeCompile = sh => {
+        sh.uniforms['uVentanas'] = this.uVentanas;
+        sh.uniforms['uAtlasNoche'] = this.uAtlasNoche;
+        sh.vertexShader = sh.vertexShader
+          .replace('#include <common>', '#include <common>\nattribute float aLuz;\nvarying float vLuz;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLuz = aLuz;');
+        sh.fragmentShader = sh.fragmentShader
+          .replace('#include <common>', '#include <common>\nvarying float vLuz;\nuniform float uVentanas;\nuniform sampler2D uAtlasNoche;')
+          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif (uVentanas > 0.0) totalEmissiveRadiance += texture2D(uAtlasNoche, vMapUv).rgb * vLuz * uVentanas * 1.6;');
+      };
+    }
     for (const t of mapa.values()) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
       geo.setAttribute('uv', new THREE.Float32BufferAttribute(t.uv, 2));
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(t.nor, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(t.col, 3));
+      geo.setAttribute('aLuz', new THREE.Float32BufferAttribute(t.luz, 1));
       geo.setIndex(t.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(t.idx, 1) : new THREE.Uint16BufferAttribute(t.idx, 1));
       this.acolchar(geo);
       const malla = new THREE.Mesh(geo, this.matFachadas);
@@ -4624,6 +4738,8 @@ export class Mapa3dComponent implements AfterViewInit {
       capa.atributo.needsUpdate = true;
       this.mallasFachadas.push({ malla, centro: new THREE.Vector3(t.sx / t.k, this.pisoDe(geo), t.sz / t.k) });
     }
+    // si ya es de noche (?hora=noche), las luces se arman ahora que existen las construcciones y el atlas
+    if (this.ambiente.ventanas > 0) this.prepararLucesNoche();
   }
 
   /**
@@ -4906,6 +5022,38 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Esfera de recorte con holgura: al levantar una vereda los vértices suben hasta ALZA_ELEGIDA metros. */
+  /**
+   * Oclusión ambiental del relieve, horneada por vértice una sola vez: cuánto está cada punto por debajo del promedio de
+   * su entorno (~70 m). Las cañadas, quebradas y cortes quedan algo más oscuros, como en la luz real donde llega menos
+   * cielo; las lomas no cambian. Promedio por tabla de sumas acumuladas: lineal en el número de vértices.
+   */
+  private cavidades(pos: Float32Array, filas: number, cols: number): Float32Array {
+    const n = filas * cols, out = new Float32Array(n);
+    const celda = Math.max(1, Math.hypot(pos[3] - pos[0], pos[5] - pos[2]));
+    const r = Math.max(1, Math.round(70 / celda));
+    const suma = new Float64Array((filas + 1) * (cols + 1));
+    for (let j = 0; j < cols; j++) {
+      let fila = 0;
+      for (let i = 0; i < filas; i++) {
+        fila += pos[(j * filas + i) * 3 + 1];
+        suma[(j + 1) * (filas + 1) + i + 1] = suma[j * (filas + 1) + i + 1] + fila;
+      }
+    }
+    // hondura (m del modelo) a la que la oclusión es plena y cuánto oscurece como máximo
+    const plena = 14 * EXAGERACION, maximo = 0.3;
+    for (let j = 0; j < cols; j++) {
+      const j0 = Math.max(0, j - r), j1 = Math.min(cols - 1, j + r);
+      for (let i = 0; i < filas; i++) {
+        const i0 = Math.max(0, i - r), i1 = Math.min(filas - 1, i + r);
+        const total = suma[(j1 + 1) * (filas + 1) + i1 + 1] - suma[j0 * (filas + 1) + i1 + 1] - suma[(j1 + 1) * (filas + 1) + i0] + suma[j0 * (filas + 1) + i0];
+        const media = total / ((i1 - i0 + 1) * (j1 - j0 + 1));
+        const hondo = Math.min(1, Math.max(0, media - pos[(j * filas + i) * 3 + 1]) / plena);
+        out[j * filas + i] = 1 - maximo * hondo * (2 - hondo);
+      }
+    }
+    return out;
+  }
+
   private acolchar(geo: THREE.BufferGeometry): void {
     geo.computeBoundingSphere();
     geo.boundingSphere!.radius += ALZA_ELEGIDA + 30;
@@ -4937,6 +5085,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const tapa = new THREE.Mesh(new THREE.PlaneGeometry(this.ancho, this.alto),
       new THREE.MeshBasicMaterial({ color: '#8a6f4c', side: THREE.DoubleSide }));
     tapa.rotation.x = Math.PI / 2;
+    this.registrarSinLuz(tapa.material);
     tapa.position.y = base;
     this.escena.add(tapa);
   }
@@ -4961,18 +5110,19 @@ export class Mapa3dComponent implements AfterViewInit {
     g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
     const muro = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
       color: new THREE.Color().setHSL((((tono % 360) + 360) % 360) / 360, 0.65, 0.5),
-      transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false,
+      transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false, toneMapped: false,
     }));
     this.escena.add(muro);
     const lg = new THREE.BufferGeometry();
     lg.setAttribute('position', new THREE.Float32BufferAttribute(linea, 3));
-    const lineaBorde = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: '#ffffff' }));
+    const lineaBorde = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: '#ffffff', toneMapped: false }));
     this.escena.add(lineaBorde);
     this.bordeMunicipio = [muro, lineaBorde];
   }
 
   private construirLuces(): void {
-    this.escena.add(new THREE.HemisphereLight('#ffffff', '#a8b090', 1.9));
+    this.hemi = new THREE.HemisphereLight('#ffffff', '#a8b090', 1.9);
+    this.escena.add(this.hemi);
     const sol = new THREE.DirectionalLight('#fff6e8', 1.9);
     sol.castShadow = true;
     sol.shadow.mapSize.set(4096, 4096);
@@ -4981,7 +5131,180 @@ export class Mapa3dComponent implements AfterViewInit {
     sol.shadow.bias = -0.0004;
     this.sol = sol;
     this.escena.add(sol, sol.target);
+    // momento del día: el de la dirección (?hora=atardecer) o el de siempre; sin transición al arrancar
+    const pedido = new URLSearchParams(location.search).get('hora') as MomentoDia | null;
+    this.momento.set(pedido && MOMENTOS.includes(pedido) ? pedido : 'dia');
+    mezclarAmbiente(AMBIENTES[this.momento()], AMBIENTES[this.momento()], 1, this.ambiente);
+    this.transicionAmbiente = 1;
+    this.aplicarAmbiente();
     this.actualizarSombras();
+  }
+
+  /** Anota un material sin iluminación que es parte del paisaje (no las capas ni las marcaciones) para atenuarlo de noche. */
+  private registrarSinLuz(m: THREE.Material | THREE.Material[]): void {
+    for (const x of Array.isArray(m) ? m : [m]) {
+      this.sinLuz.add(x);
+      this.atenuarSinLuz(x, this.uSinLuz.value);
+    }
+  }
+
+  /** Color de día por el factor de luz; en los que tienen brillo propio (los pájaros), el brillo en vez del color. */
+  private atenuarSinLuz(m: THREE.Material, k: number): void {
+    const brillo = (m as THREE.MeshLambertMaterial).emissive, c = (m as THREE.MeshBasicMaterial).color;
+    const objetivo = brillo ?? c;
+    if (!objetivo) return;
+    m.userData['colorDeDia'] ??= objetivo.clone();
+    objetivo.copy(m.userData['colorDeDia']).multiplyScalar(k);
+  }
+
+  /** Pasa al siguiente momento del día (día → atardecer → noche → amanecer). */
+  cambiarMomento(): void {
+    const i = MOMENTOS.indexOf(this.momento());
+    this.irAMomento(MOMENTOS[(i + 1) % MOMENTOS.length]);
+  }
+
+  private irAMomento(m: MomentoDia): void {
+    this.momento.set(m);
+    this.ambienteDesde = clonarAmbiente(this.ambiente);
+    this.transicionAmbiente = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.999 : 0;
+    if (AMBIENTES[m].ventanas > 0) this.prepararLucesNoche();
+    this.ultimaActividad = performance.now();
+  }
+
+  /**
+   * Luces de la noche, armadas la primera vez que hacen falta: la máscara de vidrios del atlas de fachadas (las ventanas
+   * que brillan de cerca) y un punto de luz por construcción para verlas de lejos. Los puntos son una sola llamada de
+   * dibujo con un shader mínimo; de cerca se desvanecen y quedan las ventanas de las fachadas.
+   */
+  private prepararLucesNoche(): void {
+    if (!this.atlasNoche && this.atlasFachadas) {
+      this.atlasNoche = this.crearAtlasNoche(this.atlasFachadas.image as HTMLCanvasElement);
+      this.uAtlasNoche.value = this.atlasNoche;
+    }
+    if (this.lucesPueblo || !this.cajasViv.size) return;
+    const pos: number[] = [], col: number[] = [], zona: number[] = [];
+    let semilla = 12345;
+    for (const lista of this.cajasViv.values()) {
+      for (const c of lista) {
+        semilla = (semilla * 16807) % 2147483647;
+        const r = semilla / 2147483647;
+        if (r < 0.2) continue;                         // no todas las casas tienen la luz prendida
+        pos.push((c.x0 + c.x1) / 2, c.top + 1.2, (c.z0 + c.z1) / 2);
+        // casi todas cálidas (bombillo, sodio); unas pocas frías (LED, televisor)
+        const k = 0.55 + 0.45 * ((r * 13.7) % 1), fria = (r * 31.3) % 1 < 0.15;
+        if (fria) col.push(0.75 * k, 0.85 * k, 1.0 * k); else col.push(1.0 * k, 0.74 * k, 0.42 * k);
+        zona.push(c.id >= 0 ? c.id : 31);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('aColor', new THREE.Float32BufferAttribute(col, 3));
+    geo.setAttribute('aZona', new THREE.Float32BufferAttribute(zona, 1));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uVentanas: this.uVentanas, uAlza: { value: this.alzadoGpu }, uEscala: { value: 1 } },
+      vertexShader: /* glsl */`
+        attribute vec3 aColor;
+        attribute float aZona;
+        uniform float uVentanas, uEscala, uAlza[32];
+        varying vec3 vColor;
+        varying float vFuerza;
+        void main(){
+          vec3 p = position;
+          p.y += uAlza[int(aZona + 0.5)];
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          float d = -mv.z;
+          gl_PointSize = clamp(uEscala * 7.0 / d, 1.5, 6.0);
+          // de cerca la luz la dan las ventanas de las fachadas; de lejos, este punto
+          vFuerza = uVentanas * smoothstep(220.0, 800.0, d);
+          vColor = aColor;
+        }`,
+      fragmentShader: /* glsl */`
+        varying vec3 vColor;
+        varying float vFuerza;
+        void main(){
+          vec2 q = gl_PointCoord * 2.0 - 1.0;
+          float r = dot(q, q);
+          if (r > 1.0 || vFuerza < 0.01) discard;
+          float a = (1.0 - r) * (1.0 - r);
+          gl_FragColor = vec4(vColor * a * vFuerza * 1.6, 1.0);
+        }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    });
+    this.lucesPueblo = new THREE.Points(geo, mat);
+    this.lucesPueblo.frustumCulled = false;
+    this.lucesPueblo.renderOrder = 5;
+    this.lucesPueblo.visible = this.ambiente.ventanas > 0.02;
+    this.lucesPueblo.onBeforeRender = (r, _e, cam) => {
+      const h = r.getDrawingBufferSize(this.tamLuces).y;
+      mat.uniforms['uEscala'].value = h / (2 * Math.tan(THREE.MathUtils.degToRad((cam as THREE.PerspectiveCamera).fov) / 2));
+    };
+    this.escena.add(this.lucesPueblo);
+  }
+
+  /** Máscara de noche del atlas de fachadas: los vidrios (y letreros azulados) en luz cálida, el resto en negro. A media resolución. */
+  private crearAtlasNoche(img: HTMLCanvasElement): THREE.CanvasTexture {
+    const W = Math.max(8, Math.round(img.width / 2)), H = Math.max(8, Math.round(img.height / 2));
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true })!;
+    x.drawImage(img, 0, 0, W, H);
+    const datos = x.getImageData(0, 0, W, H), p = datos.data;
+    for (let i = 0; i < p.length; i += 4) {
+      const r = p[i], g = p[i + 1], b = p[i + 2];
+      // vidrio: azulado (más azul que rojo y verde por encima del rojo) y no muy oscuro
+      if (b - r > 26 && g > r && b > 80) {
+        const k = 0.7 + 0.3 * (b / 255);
+        p[i] = 255 * k; p[i + 1] = 190 * k; p[i + 2] = 112 * k;
+      } else p[i] = p[i + 1] = p[i + 2] = 0;
+      p[i + 3] = 255;
+    }
+    x.putImageData(datos, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }
+
+  /** Avanza la mezcla entre el ambiente anterior y el elegido (~2,5 s, con aceleración suave). */
+  private animarAmbiente(dt: number): void {
+    if (this.transicionAmbiente >= 1) return;
+    this.transicionAmbiente = Math.min(1, this.transicionAmbiente + dt / 2.5);
+    const t = this.transicionAmbiente, k = t * t * (3 - 2 * t);
+    mezclarAmbiente(this.ambienteDesde, AMBIENTES[this.momento()], k, this.ambiente);
+    this.aplicarAmbiente();
+    this.ultimaActividad = performance.now();
+  }
+
+  /** Lleva el ambiente actual a las luces, el cielo, las nubes, la niebla, la exposición y la viñeta. Solo cambia números. */
+  private aplicarAmbiente(): void {
+    const a = this.ambiente;
+    SOL_DIRECCION.copy(a.sol);
+    this.sol.color.copy(a.colorSol);
+    this.sol.intensity = a.intensidadSol;
+    this.hemi.color.copy(a.hemiCielo);
+    this.hemi.groundColor.copy(a.hemiSuelo);
+    this.hemi.intensity = a.intensidadHemi;
+    this.renderer.toneMappingExposure = a.exposicion;
+    this.cielo?.ponerAmbiente(a);
+    this.cumulos?.ponerAmbiente(a);
+    this.uVentanas.value = a.ventanas;
+    this.uSombraNubes.value = a.sombraNubes;
+    // lo que no recibe luz se apaga a mano con la luz que hay: casi nada a mediodía, mucho de noche
+    if (Math.abs(this.uSinLuz.value - a.sinLuz) > 1e-4) {
+      this.uSinLuz.value = a.sinLuz;
+      for (const m of this.sinLuz) this.atenuarSinLuz(m, a.sinLuz);
+    }
+    // el disco del sol se va con el sol (de noche alumbra la luna, sin disco)
+    if (this.disco) this.disco.material.opacity = THREE.MathUtils.smoothstep(a.intensidadSol, 0.6, 1.6);
+    if (this.lucesPueblo) this.lucesPueblo.visible = a.ventanas > 0.02;
+    (this.escena.fog as THREE.Fog).color.copy(a.niebla);
+    const h = this.host.nativeElement.style;
+    h.setProperty('--vin', a.vineta.map(Math.round).join(', '));
+    h.setProperty('--vin-k', a.vinetaFuerza.toFixed(3));
+    // la luz cambió de lugar: el mapa de sombras se vuelve a pintar
+    this.claveSombra = '';
+    if (this.controles) this.actualizarSombras();
   }
 
   /**
@@ -5126,6 +5449,7 @@ export class Mapa3dComponent implements AfterViewInit {
         });
         const sprite = new THREE.Sprite(material);
         sprite.renderOrder = 9;
+        this.registrarSinLuz(material);
         this.escena.add(sprite);
         const x = c.x + (rnd() - 0.5) * 1400, z = c.z + (rnd() - 0.5) * 1400;
         const dy = 70 + rnd() * 110;
@@ -7770,7 +8094,7 @@ export class Mapa3dComponent implements AfterViewInit {
     ['iPos', 'iEsc', 'iRot', 'iCol', 'iOp'].forEach((nombre, i) => geo.setAttribute(nombre, atributos[i]));
     geo.setAttribute('iTex', new THREE.InstancedBufferAttribute(tex, 1));
     const material = new THREE.ShaderMaterial({
-      uniforms: Object.fromEntries([0, 1, 2, 3].map(i => [`t${i}`, { value: this.texturasNubes[i] }])),
+      uniforms: { ...Object.fromEntries([0, 1, 2, 3].map(i => [`t${i}`, { value: this.texturasNubes[i] }])), uSinLuz: this.uSinLuz },
       vertexShader: `
         attribute vec3 iPos; attribute vec2 iEsc; attribute float iRot; attribute vec3 iCol; attribute float iOp; attribute float iTex;
         varying vec2 vUv; varying vec3 vCol; varying float vOp; varying float vTex;
@@ -7784,12 +8108,13 @@ export class Mapa3dComponent implements AfterViewInit {
         }`,
       fragmentShader: `
         uniform sampler2D t0, t1, t2, t3;
+        uniform float uSinLuz;   // el humo se apaga con la luz del momento del día
         varying vec2 vUv; varying vec3 vCol; varying float vOp; varying float vTex;
         void main() {
           // se leen las 4 y se elige una: leer dentro de una rama daría derivadas indefinidas (bordes mal filtrados)
           vec4 a = texture2D(t0, vUv), b = texture2D(t1, vUv), c = texture2D(t2, vUv), d = texture2D(t3, vUv);
           vec4 tx = a * step(vTex, 0.5) + b * step(0.5, vTex) * step(vTex, 1.5) + c * step(1.5, vTex) * step(vTex, 2.5) + d * step(2.5, vTex);
-          gl_FragColor = vec4(vCol * tx.rgb, tx.a * vOp);
+          gl_FragColor = vec4(vCol * tx.rgb * pow(uSinLuz, 1.6), tx.a * vOp);
           #include <colorspace_fragment>
         }`,
       transparent: true, depthWrite: false,
@@ -7840,6 +8165,8 @@ export class Mapa3dComponent implements AfterViewInit {
     const blanco = new THREE.MeshLambertMaterial({ color: '#f6f8fa', emissive: '#7a8490', side: THREE.DoubleSide });
     const plumas = new THREE.MeshLambertMaterial({ color: '#e7ecf1', emissive: '#6b7480', side: THREE.DoubleSide });
     const amarillo = new THREE.MeshLambertMaterial({ color: '#f2a73b', emissive: '#6b4a14' });
+    // su brillo propio (que los deja blancos aun en sombra) se apaga de noche
+    this.registrarSinLuz([blanco, plumas, amarillo]);
     this.materialesPajaros.push(blanco, plumas, amarillo);
     const alaGeos = [-1, 1].map(lado => ({ brazo: plano(brazo, lado), mano: plano(mano, lado) }));
     const rnd = mulberry32(5150);
@@ -7966,7 +8293,7 @@ export class Mapa3dComponent implements AfterViewInit {
     geo.setAttribute('aOpGiroTex', this.estelaOpGiroTex);
     const tx = (i: number) => this.texturasNubes[i % this.texturasNubes.length];
     const material = new THREE.ShaderMaterial({
-      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), t0: { value: tx(0) }, t1: { value: tx(1) }, t2: { value: tx(2) }, t3: { value: tx(3) } },
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), t0: { value: tx(0) }, t1: { value: tx(1) }, t2: { value: tx(2) }, t3: { value: tx(3) }, uSinLuz: this.uSinLuz },
       vertexShader: `
         attribute vec4 aPosTam;
         attribute vec3 aOpGiroTex;
@@ -7984,12 +8311,13 @@ export class Mapa3dComponent implements AfterViewInit {
         }`,
       fragmentShader: `
         uniform sampler2D t0, t1, t2, t3;
+        uniform float uSinLuz;   // la estela se apaga con la luz del momento del día
         varying vec2 vUv;
         varying float vOp, vTex;
         #include <fog_pars_fragment>
         void main() {
           vec4 m = vTex < 0.5 ? texture2D(t0, vUv) : vTex < 1.5 ? texture2D(t1, vUv) : vTex < 2.5 ? texture2D(t2, vUv) : texture2D(t3, vUv);
-          gl_FragColor = vec4(m.rgb, m.a * vOp);
+          gl_FragColor = vec4(m.rgb * pow(uSinLuz, 1.6), m.a * vOp);
           #include <colorspace_fragment>
           #include <fog_fragment>
         }`,
@@ -8020,6 +8348,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const t = NUBE_AVION_RADIO * (0.9 + rnd() * 0.7);
       sprite.scale.set(t, t * 0.75, 1);
       sprite.renderOrder = 9;
+      this.registrarSinLuz(sprite.material);
       this.escena.add(sprite);
       sprites.push(sprite);
     }
@@ -8155,6 +8484,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (!this.cumulos && this.sombraTerreno && this.renderer && this.cielo) {
       this.sombraTerreno.updateMatrixWorld();
       this.cumulos = new CumulosValle(this.renderer, SOL_DIRECCION, this.sombraTerreno, NUBES);
+      this.cumulos.ponerAmbiente(this.ambiente);
       this.cielo.usarRelieve(this.sombraTerreno);
       this.cumulos.redimensionar(this.renderer.domElement.width, this.renderer.domElement.height);
       this.cielo.alListo = r => this.cumulos?.ponerRuido(r);
@@ -8565,6 +8895,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.mantenerSobreElRelieve();
         }
         this.ajustarPlanoCercano();
+        this.animarAmbiente(dt);
         this.ajustarAtmosfera();
         this.ajustarTiltShift(dt);
         this.animarAlzado();
@@ -8695,6 +9026,14 @@ export class Mapa3dComponent implements AfterViewInit {
    */
   private ajustarAtmosfera(): void {
     const niebla = this.escena.fog as THREE.Fog;
+    // la bruma toma el color del sol cuando se mira hacia él y queda fría de espaldas (como el aire de verdad al
+    // trasluz). Es solo el color de la niebla que ya existe, según el rumbo de la cámara: no cuesta nada a la GPU.
+    this.camara.getWorldDirection(this.dirCamara);
+    const sol = SOL_DIRECCION, hs = Math.hypot(sol.x, sol.z), hc = Math.hypot(this.dirCamara.x, this.dirCamara.z);
+    const frente = hs > 1 && hc > 1e-3 ? Math.max(0, (this.dirCamara.x * sol.x + this.dirCamara.z * sol.z) / (hs * hc)) : 0;
+    // con el sol alto apenas se nota; rasante, mucho
+    const rasante = 1 - THREE.MathUtils.smoothstep(sol.y / sol.length(), 0.15, 0.85);
+    niebla.color.copy(this.ambiente.niebla).lerp(this.ambiente.nieblaSol, frente * frente * (0.35 + 0.65 * rasante));
     const d = this.camara.position.distanceTo(this.controles.target);
     if (!this.atmosfera) { niebla.near = 26000; niebla.far = 56000; return; }
     const s = THREE.MathUtils.smoothstep(d, 400, 12000);
@@ -8923,6 +9262,7 @@ export class Mapa3dComponent implements AfterViewInit {
         map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 - alto, polygonOffsetUnits: -6 - alto,
       });
       this.materialesConfluencia.push(m);
+      this.registrarSinLuz(m);
       return m;
     };
     const matMezcla = matriz(texMezcla, 0), matEspuma = matriz(texEspuma, 1);
@@ -9016,6 +9356,7 @@ export class Mapa3dComponent implements AfterViewInit {
     malla.geometry.setAttribute('mancha', new THREE.BufferAttribute(mancha, 3));
     (malla.material as THREE.MeshBasicMaterial).onBeforeCompile = shader => {
       Object.assign(shader.uniforms, this.uniformsRio);
+      shader.uniforms['uSinLuz'] = this.uSinLuz;
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>
           attribute float tinte;
@@ -9030,7 +9371,7 @@ export class Mapa3dComponent implements AfterViewInit {
           varying float vTinte;
           varying vec3 vMancha;
           uniform vec3 uRio, uAnil, uCarmin;
-          uniform float uT;`)
+          uniform float uT, uSinLuz;`)
         .replace('#include <map_fragment>', `#include <map_fragment>
           // las hebras de la corriente son lo claro de la textura (mucho rojo); ahí el río va azul y en el resto, su color
           float onda = smoothstep(0.25, 0.7, diffuseColor.r);
@@ -9038,7 +9379,8 @@ export class Mapa3dComponent implements AfterViewInit {
           float activa = smoothstep(-0.15, 0.6, sin(uT * 0.05 + vMancha.z));
           vec3 tinta = mix(uAnil, uCarmin, vMancha.y) * (0.85 + 0.3 * onda);
           medellin = mix(medellin, tinta, clamp(vMancha.x * 1.4, 0.0, 1.0) * activa * 0.92);
-          diffuseColor.rgb = mix(diffuseColor.rgb, medellin, vTinte * ${TINTE_MEDELLIN.toFixed(2)});`);
+          // el color propio se atenúa con la luz del momento del día (el resto ya viene atenuado en el color del material)
+          diffuseColor.rgb = mix(diffuseColor.rgb, medellin * pow(uSinLuz, 1.6), vTinte * ${TINTE_MEDELLIN.toFixed(2)});`);
     };
     (malla.material as THREE.MeshBasicMaterial).needsUpdate = true;
   }
@@ -9247,13 +9589,13 @@ export class Mapa3dComponent implements AfterViewInit {
       g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n2 }, () => [c.r, c.g, c.b]).flat(), 3));
       return g;
     };
-    const arbol = mergeGeometries([
+    const arbol = ocluirPorAltura(mergeGeometries([
       parte(new THREE.CylinderGeometry(0.1, 0.14, 0.5, 5), 0.25, '#6d4c33'),
       parte(new THREE.ConeGeometry(0.95, 1.15, 6), 0.35 + 0.575, '#4f9a45'),
       parte(new THREE.ConeGeometry(0.68, 0.95, 6), 0.98 + 0.475, '#5cae4d'),
-    ])!;
+    ])!);
     // versión simple para cuando se ve de lejos: un solo cono (de unos 3 píxeles no se distingue del dibujo completo)
-    const simple = parte(new THREE.ConeGeometry(0.85, 1.6, 5, 1, true), 0.35 + 0.8, '#57a249');
+    const simple = ocluirPorAltura(parte(new THREE.ConeGeometry(0.85, 1.6, 5, 1, true), 0.35 + 0.8, '#57a249'), 0, 1.95);
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 });
     // al levantar una vereda los árboles suben con ella: el desplazamiento se aplica en la GPU
     material.onBeforeCompile = shader => {
@@ -9297,12 +9639,14 @@ export class Mapa3dComponent implements AfterViewInit {
       completo.computeBoundingBox();
       const caja = completo.boundingBox!, escala = e.alto / caja.max.y;
       completo.scale(escala, escala, escala);
+      ocluirPorAltura(completo);
       // versión lejana: una elipsoide baja con el color de la copa, sobre la parte alta del árbol
       const al = e.alto, ancho = (caja.max.x - caja.min.x) * escala;
       const copa = new THREE.SphereGeometry(0.5, 6, 4).scale(ancho * 0.9, al * 0.5, ancho * 0.9).translate(0, al * 0.65, 0).toNonIndexed();
       copa.deleteAttribute('uv');
       const cc = new THREE.Color(e.copa), n3 = copa.getAttribute('position').count;
       copa.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n3 }, () => [cc.r, cc.g, cc.b]).flat(), 3));
+      ocluirPorAltura(copa, 0, al);
       especies.push({ cerca: completo, lejos: copa, material: materialBajas, velado: veladoBajas, matLejos: material, veladoLejos: veladoUnaCara });
     }
 
@@ -9401,7 +9745,8 @@ export class Mapa3dComponent implements AfterViewInit {
     for (const f of this.mallasCercas) f.malla.geometry.dispose();
     for (const f of this.mallasFachadas) f.malla.geometry.dispose();
     this.matCercas?.dispose(); this.texCercas?.dispose();
-    this.matFachadas?.dispose(); this.atlasFachadas?.dispose();
+    this.matFachadas?.dispose(); this.atlasFachadas?.dispose(); this.atlasNoche?.dispose();
+    this.lucesPueblo?.geometry.dispose(); (this.lucesPueblo?.material as THREE.Material | undefined)?.dispose();
     this.matTejado?.map?.dispose(); this.matTejado?.dispose();
     this.rtNubes?.dispose();
     this.cielo?.liberar();

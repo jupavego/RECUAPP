@@ -46,7 +46,7 @@ const FRAGMENTO = /* glsl */`
   precision highp float;
   precision highp sampler3D;
   uniform mat4 uInv;              // del mundo a la caja ([-1,1]³)
-  uniform vec3 uCentro, uSol, uColorNiebla;
+  uniform vec3 uCentro, uSol, uColorNiebla, uNubeSol, uNubeBaja, uNubeAlta;
   uniform float uOpacidad, uDispersion, uTiempo, uSemilla, uEscala, uNieblaCerca, uNieblaLejos, uPasos;
   uniform sampler3D uRuido;
   varying vec3 vW;
@@ -92,7 +92,7 @@ const FRAGMENTO = /* glsl */`
     float t = tIn + ruido * paso;
     float mu = dot(rd, uSol);
     float fase = 0.85 + hg(0.6, mu) * 4.0;
-    vec3 colorSol = vec3(1.0, 0.975, 0.94) * 1.25;
+    vec3 colorSol = uNubeSol;
     vec3 col = vec3(0.0);
     float trans = 1.0, tPrimera = -1.0;
     for (int i = 0; i < 64; i++){
@@ -102,7 +102,7 @@ const FRAGMENTO = /* glsl */`
       if (dn > 0.002){
         if (tPrimera < 0.0) tPrimera = t;
         float h = clamp(((uInv * vec4(p, 1.0)).y + 0.62) / 1.62, 0.0, 1.0);
-        vec3 amb = mix(vec3(0.50, 0.60, 0.76), vec3(0.80, 0.88, 1.0), smoothstep(0.0, 0.7, h));
+        vec3 amb = mix(uNubeBaja, uNubeAlta, smoothstep(0.0, 0.7, h));
         vec3 luz = colorSol * luzSol(p) * fase + amb * 0.6;
         float a = 1.0 - exp(-dn * SIGMA * paso);
         col += trans * a * luz;
@@ -135,6 +135,11 @@ export class CumulosValle {
   private cuadro = 0;
   private readonly ultimaRotacion = new THREE.Quaternion();
   private readonly ultimaPosicion = new THREE.Vector3();
+  /** sol y colores del momento del día: los mismos objetos en todas las nubes */
+  private readonly luz = {
+    uSol: { value: new THREE.Vector3(0, 1, 0) }, uNubeSol: { value: new THREE.Color(1.25, 1.22, 1.17) },
+    uNubeBaja: { value: new THREE.Color(0.50, 0.60, 0.76) }, uNubeAlta: { value: new THREE.Color(0.80, 0.88, 1.0) },
+  };
 
   constructor(private readonly renderer: THREE.WebGLRenderer, sol: THREE.Vector3, relieveGrueso: THREE.Mesh, n: number) {
     this.escala = matchMedia('(pointer: coarse)').matches ? 1 / 3 : 1 / 2;
@@ -149,11 +154,12 @@ export class CumulosValle {
     this.relieve.renderOrder = -1;
     this.escena.add(this.relieve);
 
-    const dirSol = sol.clone().normalize();
+    this.luz.uSol.value.copy(sol).normalize();
     for (let i = 0; i < n; i++) {
       const m = new THREE.ShaderMaterial({
         uniforms: {
-          uInv: { value: new THREE.Matrix4() }, uCentro: { value: new THREE.Vector3() }, uSol: { value: dirSol },
+          ...this.luz,
+          uInv: { value: new THREE.Matrix4() }, uCentro: { value: new THREE.Vector3() },
           uColorNiebla: { value: new THREE.Color('#dbeaf5') }, uOpacidad: { value: 0 }, uDispersion: { value: 0 },
           uTiempo: { value: 0 }, uSemilla: { value: i * 0.37 }, uEscala: { value: 1000 },
           uNieblaCerca: { value: 26000 }, uNieblaLejos: { value: 56000 }, uRuido: { value: null }, uPasos: { value: 44 },
@@ -259,6 +265,15 @@ export class CumulosValle {
     this.renderer.autoClear = false;
     this.renderer.render(this.escenaComponer, this.camOrto);
     this.renderer.autoClear = auto;
+  }
+
+  /** Momento del día: dirección del sol y colores con que se iluminan las nubes. */
+  ponerAmbiente(a: { sol: THREE.Vector3; nubeSol: THREE.Color; nubeBaja: THREE.Color; nubeAlta: THREE.Color }): void {
+    this.luz.uSol.value.copy(a.sol).normalize();
+    this.luz.uNubeSol.value.copy(a.nubeSol);
+    this.luz.uNubeBaja.value.copy(a.nubeBaja);
+    this.luz.uNubeAlta.value.copy(a.nubeAlta);
+    this.cuadro = 0;
   }
 
   liberar(): void {

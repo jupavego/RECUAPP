@@ -100,6 +100,8 @@ export class CieloVolumetrico {
   /** profundidad del relieve grueso, pintada antes de las nubes: donde el mapa tapa el cielo no se calcula nada */
   private readonly escenaRelieve = new THREE.Scene();
   private relieve?: THREE.Mesh;
+  /** uniformes que comparten el cielo y las nubes (sol y colores del momento del día) */
+  private readonly comunes: Record<string, THREE.IUniform>;
 
   constructor(private readonly renderer: THREE.WebGLRenderer, sol: THREE.Vector3, private readonly quieto = false) {
     this.escala = matchMedia('(pointer: coarse)').matches ? 1 / 3 : 1 / 2;
@@ -108,8 +110,14 @@ export class CieloVolumetrico {
     const dirSol = sol.clone().normalize();
     const comunes = {
       uProjInv: { value: new THREE.Matrix4() }, uViewInv: { value: new THREE.Matrix4() },
-      uSol: { value: dirSol }, uHorizonte: { value: HORIZONTE }, uTiempo: { value: 0 }, uHorizonteAng: { value: 0 },
+      uSol: { value: dirSol }, uHorizonte: { value: HORIZONTE.clone() }, uTiempo: { value: 0 }, uHorizonteAng: { value: 0 },
+      // colores del momento del día (ver ponerAmbiente); arrancan con los de siempre
+      uMedio: { value: new THREE.Color(0.16, 0.55, 1.0) }, uCenit: { value: new THREE.Color(0.03, 0.30, 0.82) },
+      uBajo: { value: new THREE.Color(0.62, 0.74, 0.88) }, uHalo: { value: new THREE.Color(1.0, 0.95, 0.84) },
+      uCirros: { value: new THREE.Color(1, 1, 1) }, uNubeSol: { value: new THREE.Color(1.25, 1.22, 1.17) },
+      uNubeBaja: { value: new THREE.Color(0.50, 0.60, 0.76) }, uNubeAlta: { value: new THREE.Color(0.80, 0.88, 1.0) },
     };
+    this.comunes = comunes;
 
     this.matNubes = new THREE.ShaderMaterial({
       defines: { NC },
@@ -124,7 +132,7 @@ export class CieloVolumetrico {
         precision highp float;
         precision highp sampler3D;
         uniform mat4 uProjInv, uViewInv;
-        uniform vec3 uSol, uHorizonte;
+        uniform vec3 uSol, uHorizonte, uNubeSol, uNubeBaja, uNubeAlta;
         uniform float uTiempo;
         uniform sampler3D uRuido;
         uniform vec3 uCentro[NC], uRadio[NC];
@@ -190,7 +198,7 @@ export class CieloVolumetrico {
 
           float mu = dot(dir, uSol);
           float fase = 0.85 + hg(0.6, mu) * 4.0;   // parte pareja + lóbulo hacia adelante (ribete plateado al trasluz)
-          vec3 colorSol = vec3(1.0, 0.975, 0.94) * 1.25;
+          vec3 colorSol = uNubeSol;
 
           float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
           float t = tIn + ruido * 60.0;
@@ -206,7 +214,7 @@ export class CieloVolumetrico {
             if (d > 0.002){
               if (tPrimera < 0.0) tPrimera = t;
               float h = clamp((p.y - BASE) / (TOPE - BASE), 0.0, 1.0);
-              vec3 amb = mix(vec3(0.50, 0.60, 0.76), vec3(0.80, 0.88, 1.0), smoothstep(0.0, 0.6, h));
+              vec3 amb = mix(uNubeBaja, uNubeAlta, smoothstep(0.0, 0.6, h));
               vec3 luz = colorSol * luzSol(uOrigen + dir * t) * fase + amb * 0.6;
               float a = 1.0 - exp(-d * SIGMA * paso);
               col += trans * a * luz;
@@ -226,7 +234,7 @@ export class CieloVolumetrico {
       vertexShader: VERTICE_PANTALLA,
       fragmentShader: /* glsl */`
         uniform mat4 uProjInv, uViewInv;
-        uniform vec3 uSol, uHorizonte;
+        uniform vec3 uSol, uHorizonte, uMedio, uCenit, uBajo, uHalo, uCirros;
         uniform float uTiempo, uConNubes;
         uniform sampler2D uNubes;
         varying vec2 vUv;
@@ -241,16 +249,16 @@ export class CieloVolumetrico {
           vec3 d = rayo(vUv);
           float y = d.y;
           // azul radiante que se aclara hacia el horizonte; bajo el horizonte, bruma (lo tapa casi siempre el mapa)
-          vec3 c = mix(uHorizonte, vec3(0.16, 0.55, 1.0), smoothstep(0.0, 0.22, y));
-          c = mix(c, vec3(0.03, 0.30, 0.82), smoothstep(0.2, 0.95, y));
-          c = mix(c, vec3(0.62, 0.74, 0.88), smoothstep(0.0, -0.35, y));
+          vec3 c = mix(uHorizonte, uMedio, smoothstep(0.0, 0.22, y));
+          c = mix(c, uCenit, smoothstep(0.2, 0.95, y));
+          c = mix(c, uBajo, smoothstep(0.0, -0.35, y));
           float s = max(dot(d, uSol), 0.0);
-          c += vec3(1.0, 0.95, 0.84) * (pow(s, 6.0) * 0.22 + pow(s, 80.0) * 0.6);   // halo del sol
-          c += smoothstep(0.9994, 0.9997, s) * 0.8;                                 // disco
+          c += uHalo * (pow(s, 6.0) * 0.22 + pow(s, 80.0) * 0.6);   // halo del sol
+          c += uHalo * smoothstep(0.9994, 0.9997, s) * 0.8;         // disco
           if (y > 0.0) {   // cirros: vetas largas y tenues muy arriba
             vec2 uv = d.xz / (y + 0.12);
             float n = fbm2(vec2(uv.x * 0.9 + uv.y * 0.5, uv.y * 4.0 - uv.x) + uTiempo * 0.004);
-            c = mix(c, vec3(1.0), smoothstep(0.6, 0.92, n) * 0.35 * smoothstep(0.1, 0.45, y));
+            c = mix(c, uCirros, smoothstep(0.6, 0.92, n) * 0.35 * smoothstep(0.1, 0.45, y));
           }
           if (uConNubes > 0.5) { vec4 n = texture2D(uNubes, vUv); c = c * (1.0 - n.a) + n.rgb; }
           gl_FragColor = vec4(c, 1.0);
@@ -347,6 +355,23 @@ export class CieloVolumetrico {
     }
     this.renderer.clear();
     this.renderer.render(this.escenaCielo, this.camOrto);
+  }
+
+  /** Momento del día: dirección del sol y colores del cielo y de las nubes. Solo cambia uniformes. */
+  ponerAmbiente(a: { sol: THREE.Vector3; horizonte: THREE.Color; medio: THREE.Color; cenit: THREE.Color; bajo: THREE.Color; halo: THREE.Color;
+    cirros: THREE.Color; nubeSol: THREE.Color; nubeBaja: THREE.Color; nubeAlta: THREE.Color }): void {
+    const u = this.comunes;
+    (u['uSol'].value as THREE.Vector3).copy(a.sol).normalize();
+    (u['uHorizonte'].value as THREE.Color).copy(a.horizonte);
+    (u['uMedio'].value as THREE.Color).copy(a.medio);
+    (u['uCenit'].value as THREE.Color).copy(a.cenit);
+    (u['uBajo'].value as THREE.Color).copy(a.bajo);
+    (u['uHalo'].value as THREE.Color).copy(a.halo);
+    (u['uCirros'].value as THREE.Color).copy(a.cirros);
+    (u['uNubeSol'].value as THREE.Color).copy(a.nubeSol);
+    (u['uNubeBaja'].value as THREE.Color).copy(a.nubeBaja);
+    (u['uNubeAlta'].value as THREE.Color).copy(a.nubeAlta);
+    this.ultimoCalculo = -1e9;   // las nubes se recalculan en el próximo cuadro
   }
 
   liberar(): void {
