@@ -129,7 +129,7 @@ const CADA_FRASE_MS = 2600;
     :host { display: grid; place-items: center; min-height: inherit; width: 100%; }
     .cargador { display: grid; justify-items: center; gap: 10px; padding: 24px; color: var(--c); }
     .dibujo svg { width: 150px; height: 112px; overflow: visible; }
-    p { margin: 0; font: 600 14px/1.4 var(--font-body, Inter, system-ui, sans-serif); color: color-mix(in srgb, var(--c) 70%, #2a3a2e); letter-spacing: .01em; }
+    p { margin: 0; font: 600 14px/1.4 var(--font-body, Inter, system-ui, sans-serif); color: color-mix(in srgb, var(--c) 55%, #1f2c22); letter-spacing: .01em; }
     :host-context(html.tema-oscuro) p { color: color-mix(in srgb, var(--c) 65%, #fff); }
     .avance { width: 150px; height: 5px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, transparent); }
     .avance i { display: block; height: 100%; border-radius: 3px; background: var(--c); transition: width .35s ease-out; }

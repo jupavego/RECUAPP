@@ -3,7 +3,7 @@
     <header class="org__cab">
       <div>
         @if (!incrustado()) { <h1>Estructura organizacional · {{ p.municipio }}</h1> }
-        <p>Organigrama de la alcaldía: arriba el despacho del alcalde, luego las oficinas asesoras y las secretarías, y bajo cada una sus subsecretarías y unidades. El tamaño del nodo sigue los productos del plan. Pasa el cursor para ver el detalle y haz clic en un nodo para abrir la vista de esa dependencia.</p>
+        <p>Organigrama de la alcaldía: arriba el despacho del alcalde, luego las oficinas asesoras y las secretarías, y bajo cada una sus subsecretarías y unidades. El tamaño del nodo sigue los productos del plan. {{ tactil ? 'Toca un nodo para abrir la vista de esa dependencia.' : 'Pasa el cursor para ver el detalle y haz clic en un nodo para abrir la vista de esa dependencia.' }}</p>
       </div>
       <div class="org__acciones">
         <div class="org__vista" role="group" aria-label="Vista del organigrama">
@@ -14,7 +14,7 @@
       </div>
     </header>
 
-    <div class="org__lienzo" (mousemove)="mover($event)">
+    <div class="org__lienzo" #lienzoOrg (mousemove)="mover($event)">
       @if (vista() === 'loto') {
       <svg class="loto" [attr.viewBox]="'-60 0 ' + (lotoW + 120) + ' ' + lotoH" role="img" [attr.aria-label]="'Organigrama en loto de la alcaldía de ' + p.municipio" (click)="fijo.set(null)">
         @for (i of [2, 1, 0]; track i) {

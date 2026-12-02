@@ -183,7 +183,7 @@ export class InicioComponent implements OnInit, AfterViewInit {
       if (this.puesta !== null && rutaDe(url) === this.puesta && !url.includes('#')) { this.puesta = null; return; }
       this.irA(url);
     });
-    this.destroy.onDestroy(() => { obs.disconnect(); sub.unsubscribe(); });
+    this.destroy.onDestroy(() => { obs.disconnect(); sub.unsubscribe(); this.cancelarAjuste?.(); });
   }
 
   private visible(id: string): void {
@@ -217,23 +217,30 @@ export class InicioComponent implements OnInit, AfterViewInit {
   }
 
   /**
-   * Salta y vuelve a alinear un par de veces: las vistas que terminan de cargarse justo después del salto cambian de alto
-   * y mueven el destino. Si la persona empieza a desplazarse por su cuenta, se le deja de corregir.
+   * Salta y mantiene el destino en su sitio mientras las vistas de arriba terminan de cargarse y cambian de alto
+   * (en un teléfono eso puede tardar varios segundos). Si la persona empieza a desplazarse por su cuenta, se le deja de corregir.
    */
   private saltando(alinear: () => void): void {
     this.cancelarAjuste?.();
     let vivo = true;
-    const soltar = () => { vivo = false; this.saltandoHasta = 0; };
     const eventos = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
+    const obs = new ResizeObserver(() => { if (vivo) alinear(); });
+    const soltar = () => this.cancelarAjuste?.();
     eventos.forEach(ev => window.addEventListener(ev, soltar, { once: true, passive: true }));
-    this.cancelarAjuste = () => { vivo = false; eventos.forEach(ev => window.removeEventListener(ev, soltar)); };
-    this.saltandoHasta = Date.now() + 1500;
+    SECCIONES_RECORRIDO.forEach(s => { const el = document.getElementById(s.id); if (el) obs.observe(el); });
+    const tope = setTimeout(soltar, 12000);
+    this.cancelarAjuste = () => {
+      vivo = false; this.saltandoHasta = 0; obs.disconnect(); clearTimeout(tope);
+      eventos.forEach(ev => window.removeEventListener(ev, soltar));
+      this.cancelarAjuste = null;
+    };
+    this.saltandoHasta = Date.now() + 12000;
     alinear();
-    [150, 450, 900, 1400].forEach(ms => this.relojes.push(setTimeout(() => { if (vivo) alinear(); }, ms)));
-    this.relojes.push(setTimeout(() => this.cancelarAjuste?.(), 1500));
   }
   private cancelarAjuste: (() => void) | null = null;
 
+  /** pantalla táctil sin cursor: los avisos dicen «Toca» en vez de «Haz clic» */
+  readonly tactil = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
   readonly secciones = SECCIONES;
   readonly verbos = VERBOS;
   private readonly poco = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;

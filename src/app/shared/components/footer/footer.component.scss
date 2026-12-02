@@ -196,3 +196,10 @@
   .footer__links--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
 }
+
+/* ── Pantallas táctiles: cada enlace con al menos 44 px de alto para el dedo ── */
+@media (pointer: coarse) {
+  .footer__eyebrow { font-size: .75rem; }
+  .footer__links a, .footer__legal a { min-height: 44px; }
+  .footer__dev { display: inline-flex; align-items: center; min-height: 44px; }
+}

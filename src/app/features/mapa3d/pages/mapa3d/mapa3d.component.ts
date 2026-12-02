@@ -2355,7 +2355,19 @@ export class Mapa3dComponent implements AfterViewInit {
     // la primera visita abre el tutorial (mientras el territorio termina de cargar); después queda en el ícono de ayuda
     let visto = false;
     try { visto = localStorage.getItem('mapa3d-tutorial-visto') === '1'; } catch { /* sin almacenamiento */ }
-    if (!visto) { this.tutorialVisto.set(false); setTimeout(() => this.abrirTutorial(), 600); }
+    // solo cuando el mapa está a la vista: en la portada larga vive entre otras secciones, y abrirlo fuera de
+    // pantalla arrastraba la página hasta aquí (quien llegaba por /plan terminaba en el mapa)
+    if (!visto) {
+      this.tutorialVisto.set(false);
+      let reloj: ReturnType<typeof setTimeout> | null = null;
+      const obsTuto = new IntersectionObserver(([e]) => {
+        if (reloj) { clearTimeout(reloj); reloj = null; }
+        if (!e.isIntersecting) return;
+        reloj = setTimeout(() => { obsTuto.disconnect(); if (!this.tutorialVisto()) this.abrirTutorial(); }, 600);
+      }, { threshold: 0.6 });
+      obsTuto.observe(this.host.nativeElement);
+      this.destroyRef.onDestroy(() => { obsTuto.disconnect(); if (reloj) clearTimeout(reloj); });
+    }
 
     // La leyenda superior puede ocupar una o varias filas: los paneles se ubican debajo de su altura real.
     const obsLey = new ResizeObserver(() =>
@@ -2566,7 +2578,7 @@ export class Mapa3dComponent implements AfterViewInit {
   abrirTutorial(): void {
     this.pasoTutorial.set(0);
     this.tutorialAbierto.set(true);
-    setTimeout(() => this.cartaTuto?.nativeElement.focus());
+    setTimeout(() => this.cartaTuto?.nativeElement.focus({ preventScroll: true }));
   }
   cerrarTutorial(): void {
     this.tutorialAbierto.set(false);

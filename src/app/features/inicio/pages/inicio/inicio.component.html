@@ -88,7 +88,7 @@
   @loading (minimum 600ms) { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa3d" /> }
   @if (activa() !== 'm3d') {
     <button type="button" class="cerrojo" (click)="activar('m3d', 'sec-mapa3d')">
-      <span><svg class="ico" aria-hidden="true"><use href="#in-cube"/></svg>Haz clic para explorar el mapa 3D</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#in-cube"/></svg>{{ tactil ? 'Toca' : 'Haz clic' }} para explorar el mapa 3D</span>
     </button>
   }
 </section>
@@ -105,7 +105,7 @@
   @loading (minimum 600ms) { <app-cargador class="sec__espera sec__espera--pantalla" tipo="resp" /> }
   @if (activa() !== 'resp') {
     <button type="button" class="cerrojo" (click)="activar('resp', 'sec-responsables')">
-      <span><svg class="ico" aria-hidden="true"><use href="#in-users"/></svg>Haz clic para recorrer el pueblo</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#in-users"/></svg>{{ tactil ? 'Toca' : 'Haz clic' }} para recorrer el pueblo</span>
     </button>
   }
 </section>
@@ -116,7 +116,7 @@
   @loading (minimum 600ms) { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
   @if (activa() !== 'mapa') {
     <button type="button" class="cerrojo" (click)="activar('mapa', 'sec-mapa')">
-      <span><svg class="ico" aria-hidden="true"><use href="#in-pin"/></svg>Haz clic para explorar el mapa territorial</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#in-pin"/></svg>{{ tactil ? 'Toca' : 'Haz clic' }} para explorar el mapa territorial</span>
     </button>
   }
 </section>

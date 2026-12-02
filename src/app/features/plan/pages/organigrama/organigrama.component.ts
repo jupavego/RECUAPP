@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of, switchMap } from 'rxjs';
@@ -88,6 +88,16 @@ export class OrganigramaComponent {
   private readonly servicio = inject(PlanService);
   private readonly ruta = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly lienzoOrg = viewChild<ElementRef<HTMLElement>>('lienzoOrg');
+
+  constructor() {
+    // en el teléfono el organigrama es más ancho que la pantalla y se desplaza de lado: abre centrado en el despacho
+    effect(() => {
+      this.vista();
+      const el = this.lienzoOrg()?.nativeElement;
+      if (el) requestAnimationFrame(() => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; });
+    });
+  }
   /** dentro de otra vista (Responsables): el título lo pone la sección que lo contiene */
   readonly incrustado = input(false);
 
@@ -149,6 +159,8 @@ export class OrganigramaComponent {
     return out;
   });
 
+  /** pantalla táctil sin cursor: el texto de ayuda no habla de pasar el cursor */
+  readonly tactil = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
   readonly vista = signal<'loto' | 'arbol'>('loto');
   readonly lotoW = LOTO.w;
   readonly lotoH = LOTO.h;

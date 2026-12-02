@@ -440,6 +440,22 @@
   .mapa__mapa { height: 70dvh; }
 }
 
+// En el teléfono el mapa va primero y ocupa la pantalla; filtros y leyenda quedan debajo. Así el cerrojo de la
+// portada (que cubre la primera pantalla de la sección) tapa el mapa y no los filtros.
+@media (max-width: 640px) {
+  .mapa { display: flex; flex-direction: column; min-height: 0; }
+  .mapa__cuerpo { display: contents; }
+  .mapa__mapa { order: -1; height: calc(100dvh - var(--alto-barra, 0px)); min-height: 420px; border-radius: 0; }
+  .mapa__controles { margin: 0 12px 12px; }
+  // 16 px evita que iOS acerque la pantalla al tocar un selector
+  .campo select { font-size: 16px; min-height: 44px; }
+  .mapa__limpiar, .mapa__ley { min-height: 44px; }
+  .mapa__tipos button { padding: 11px 0; font-size: .85rem; }
+  .ley__fila { padding: 10px 8px; }
+  .ley h2, .mapa__deslizador h2 { font-size: .75rem; }
+  .mapa__centrar { padding: 12px 0; font-size: .875rem; }
+}
+
 a.mapa__volver {
   display: inline-block;
   margin-top: 12px;

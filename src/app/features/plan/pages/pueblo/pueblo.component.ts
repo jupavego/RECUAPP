@@ -277,7 +277,7 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
           <button type="button" (click)="alternarCiclo()" [attr.aria-label]="enPausa ? 'Reanudar el ciclo del día' : 'Pausar el ciclo del día'">{{ enPausa ? '▶' : '⏸' }}</button>
           </span>
         </div>
-        <p class="ayuda">Arrastra para desplazar · clic derecho para girar · rueda para acercar</p>
+        <p class="ayuda">{{ tactil ? 'Arrastra con un dedo para desplazar · dos dedos para girar y acercar' : 'Arrastra para desplazar · clic derecho para girar · rueda para acercar' }}</p>
       </div>
     </div>
     </div>
@@ -427,6 +427,9 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
     :host(.tema-oscuro) .leyenda button.on { background: hsl(var(--h) 28% 26%); box-shadow: inset 3px 0 0 hsl(var(--h) 50% 60%); }
     :host(.tema-oscuro) .mapa { border-color: #2f4a35; }
     @media (max-width: 860px) {
+      .reloj__h { min-height: 40px; padding: 8px 14px; font-size: .8rem; }
+      .reloj__mando button { width: 34px; height: 34px; }
+      .ayuda { font-size: .75rem; }
       .vista { height: auto; min-height: calc(100dvh - var(--alto-barra)); overflow: visible; }
       .org-sec__rama { display: none; }
       .titulo { flex-direction: column; align-items: flex-start; padding: 10px 14px 2px; }
@@ -471,6 +474,8 @@ export class PuebloComponent implements AfterViewInit {
   readonly sobre = signal(false);
   readonly hora = signal('☀ 10:00');
   readonly relojAbierto = signal(false);
+  /** pantalla táctil sin cursor: la ayuda describe gestos con los dedos */
+  readonly tactil = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
   /** el tooltip como lista de uno: así cada pin nuevo vuelve a estrenar la animación de entrada */
   readonly tipLista = computed(() => { const t = this.tip(); return t ? [t] : []; });
   readonly leyenda = signal(false);

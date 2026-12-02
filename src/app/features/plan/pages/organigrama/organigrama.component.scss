@@ -83,7 +83,16 @@ svg { display: block; width: 100%; height: calc(100dvh - 210px); min-height: 520
   &__entidad::before { border-color: $c-entidad; border-style: dashed; }
 }
 
-@media (max-width: 640px) { .ficha { position: static; width: auto; margin-top: 8px; } }
+@media (max-width: 640px) {
+  .ficha { position: static; width: auto; margin-top: 8px; }
+  .org__vista button { min-height: 40px; }
+  .org__volver { display: inline-flex; align-items: center; min-height: 40px; }
+  // a 375 px los nodos quedaban de 13 a 25 px: el dibujo toma 960 px y se recorre de lado con el dedo
+  .org__lienzo { overflow-x: auto; overscroll-behavior-x: contain; margin-left: -16px; margin-right: -16px; padding: 0 16px; scrollbar-width: thin; }
+  svg { width: 960px; max-width: none; height: auto; min-height: 0; aspect-ratio: 1800 / 1000; }
+  svg.loto { aspect-ratio: 1520 / 870; }
+  .ficha { position: sticky; left: 0 !important; top: auto !important; width: calc(100vw - 32px); }
+}
 
 .anillo {
   &--0 { fill: $c-oficina; fill-opacity: .1; }

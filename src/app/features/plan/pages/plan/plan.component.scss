@@ -259,6 +259,8 @@
   &:hover { text-decoration: underline; }
   &:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
 }
+// en pantallas táctiles el «ver más» crece hasta 44 px de alto sin cambiar cómo se ve
+@media (pointer: coarse) { .mas { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; } }
 
 // Productos
 .productos {
@@ -924,3 +926,6 @@ html { scroll-behavior: smooth; }
   #responsables .cf__carta--centro.subcapsula::after { transition: none; }
 }
 
+
+// 16 px evita que iOS acerque la pantalla al tocar el buscador
+@media (max-width: 640px) { .buscar { font-size: 16px; } }

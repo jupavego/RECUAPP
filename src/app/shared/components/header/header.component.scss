@@ -247,7 +247,7 @@
     &::after { display: none; }
 
     &__cab { padding: 0; flex: none; }
-    &__marca { padding: 0; span { display: none; } }
+    &__marca { padding: 0; min-width: 44px; min-height: 44px; justify-content: center; span { display: none; } }
     &__plegar, &__solo-escritorio { display: none; }
     &__solo-movil { display: contents; }
 

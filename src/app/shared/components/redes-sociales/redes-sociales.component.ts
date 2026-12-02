@@ -48,6 +48,7 @@ import { SITE } from '../../../data/site.data';
       background: color-mix(in srgb, var(--rs-accent, #3d6b24) 12%, transparent);
     }
     .rs__link:focus-visible { outline: 2px solid var(--rs-accent, #3d6b24); outline-offset: 2px; }
+    @media (pointer: coarse) { .rs__link { width: 44px; height: 44px; } }
 
     /* ── Destacado: discos de vidrio con el color de cada red ── */
     :host(.rs--destacado) { flex-direction: column; gap: 1.1rem; }

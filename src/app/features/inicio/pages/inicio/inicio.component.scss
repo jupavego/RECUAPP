@@ -215,7 +215,7 @@ h1, .sub { position: relative; left: calc(-0.05 * (clamp(20px, 3.8vw, 56px) + cl
   .sub { width: auto; min-height: 0; max-width: 34ch; }
   h1 { font-size: clamp(30px, 9vw, 40px); }
   .capas { align-self: start; justify-self: start; }
-  .capas button { white-space: nowrap; padding: 8px 14px; }
+  .capas button { white-space: nowrap; padding: 8px 14px; min-height: 42px; }
   .leyenda { align-self: stretch; max-width: none; }
   .cristal { grid-template-columns: 1fr; gap: 0; }
   .puertas a { padding: 14px 16px; }
@@ -241,6 +241,8 @@ h1, .sub { position: relative; left: calc(-0.05 * (clamp(20px, 3.8vw, 56px) + cl
 .baja span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .baja .ico { width: 15px; height: 15px; animation: baja 1.8s ease-in-out 1.5s 3; }
 .baja:hover, .baja:focus-visible { opacity: 1; color: var(--brand); border-color: color-mix(in srgb, var(--text) 22%, transparent); }
+// el círculo se ve de 30 px, pero el área que responde al dedo llega a 46 px
+.baja::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .baja .ico { animation: none; } }
 @keyframes baja { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
 
