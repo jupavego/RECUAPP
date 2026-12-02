@@ -158,6 +158,10 @@ const ZOCALO_MIN = 0.4;
 const SOTANO_MIN = 2.4;
 /** equipamientos sobre la calzada: holgura mínima (m) al borde, corrida máxima (m) y cuánto se pueden achicar (sitios fijos menos) */
 const DESPEJE = 0.3, DESPEJE_CORRIDA = 20, DESPEJE_MIN = 0.6, DESPEJE_MIN_FIJO = 0.8;
+/** Cuánto puede quedar el piso de una casa sobre el punto más alto de su huella (m en pantalla; una acera con bordillo da ~0,4). */
+const TOPE_PISO_SOBRE_TERRENO = 1.5;
+/** Una piscina no se levanta más de esto sobre el punto más bajo de su contorno: antes iba al nivel del más alto y dejaba muros de 3 m de mediana. */
+const TOPE_PISCINA = 1.2;
 const ALTO_PISO = 3;
 /** lado (m) de las teselas en que se parten edificios, árboles y terreno para descartar lo que no se ve */
 const TESELA = 1500;
@@ -4489,7 +4493,8 @@ export class Mapa3dComponent implements AfterViewInit {
       // sin él, el terreno en el punto de la puerta (scripts/ordenar_viviendas.py): antes era el punto más bajo de la huella y, en
       // ladera, la casa quedaba hundida y la puerta por debajo de la vía. Sin acera ni puerta, el punto más bajo. Las paredes bajan
       // siempre hasta 4 m bajo el terreno más bajo (zócalo en ladera).
-      const bajo = Math.min(...ring.map(q => this.alturaEn(q[0], q[1])));
+      const hsHuella = ring.map(q => this.alturaEn(q[0], q[1]));
+      const bajo = Math.min(...hsHuella), cima = Math.max(...hsHuella);
       const acc = d.a?.[n] ?? -1, mascara = d.f?.[n];
       const nivel = d.n?.[n];
       let piso = bajo, pisoFijo = nivel != null;
@@ -4826,6 +4831,9 @@ export class Mapa3dComponent implements AfterViewInit {
         geo.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(t.uv, 2));
         geo.setAttribute('color', new THREE.Float32BufferAttribute(t.col, 3));
+      // la acera más cercana puede quedar muy por encima de la casa (la vía va por la cresta y la casa en la pendiente de abajo): sin tope, la casa
+      // flotaba sobre un muro de hasta decenas de metros. El piso nunca pasa de TOPE_PISO_SOBRE_TERRENO sobre el punto más alto de su huella.
+      if (piso > cima + TOPE_PISO_SOBRE_TERRENO) piso = cima + 0.3;
         geo.setIndex(t.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(t.idx, 1) : new THREE.Uint16BufferAttribute(t.idx, 1));
         this.acolchar(geo);
         const malla = new THREE.Mesh(geo, this.matTejado);
@@ -6945,7 +6953,8 @@ export class Mapa3dComponent implements AfterViewInit {
       const xs = ring.map(q => this.aX(q[0])), zs = ring.map(q => this.aZ(q[1]));
       if (this.bajoEquipamiento(xs.reduce((a, v) => a + v, 0) / xs.length, zs.reduce((a, v) => a + v, 0) / zs.length)) continue;   // la piscina del INDER, por ejemplo
       const hs = ring.map(q => this.alturaEn(q[0], q[1]));
-      const nivel = Math.max(...hs) + 0.25, fondo = Math.min(...hs) - 1, tope = nivel + 0.15;
+      const ordenadas = [...hs].sort((u, v) => u - v);
+      const nivel = Math.min(ordenadas[Math.floor(ordenadas.length / 2)] + 0.25, ordenadas[0] + TOPE_PISCINA), fondo = ordenadas[0] - 1, tope = nivel + 0.15;
       const cLon = ring.reduce((a, q) => a + q[0], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[1], 0) / ring.length;
       const id = this.idEn(cLon, cLat), peso = id >= 0 ? this.pesoBorde(cLon, cLat, id) : 0;
       // lámina de agua
