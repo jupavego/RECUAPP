@@ -22,6 +22,7 @@ import { Conduccion } from '../../utils/conduccion';
 import { Avioneta } from '../../utils/avioneta';
 import { ESCALA_ACTIVOS } from '../../utils/escala';
 import { DatosRasante, Rasante, TramoRasante } from '../../utils/rasante';
+import { Cantera, DatosCantera } from '../../utils/cantera';
 import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, modelarEquipamiento, unidadParque } from '../../utils/equipamientos';
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
@@ -85,6 +86,19 @@ const OPACIDAD_ARBOLES = 0.72;
 const ALTO_ANTEPECHO = 0.8;
 const MEMBRANAS = ['#7d8388', '#5f6469', '#8e8a84', '#6b6560', '#9aa0a5'].map(c => new THREE.Color(c));
 const REMATE = new THREE.Color('#d9d5cc');
+/** Detalle de la cubierta de las naves industriales: claraboyas, cumbreras de lámina y equipos. */
+const CLARABOYA = new THREE.Color('#e4f1f7');
+const CUMBRERA = new THREE.Color('#6d767e');
+const EQUIPO_TECHO = new THREE.Color('#c3cacf');
+const EQUIPO_LADO = new THREE.Color('#9aa2a9');
+const PORTON = new THREE.Color('#4f5862');
+const MARCO_PORTON = new THREE.Color('#2f353b');
+const CONCRETO_PATIO = ['#9a9d9f', '#8f9396', '#a3a5a4'].map(c => new THREE.Color(c));
+const RAYA_MUELLE = new THREE.Color('#e9e7df');
+const CAJA_CAMION = new THREE.Color('#e8eaec');
+const CHASIS = new THREE.Color('#2b2f33');
+const CABINAS = ['#c0392b', '#2e6fb5', '#f0f0ee', '#2f8f5b', '#e0a31f'].map(c => new THREE.Color(c));
+const CONTENEDORES = ['#a8442f', '#2f5f8f', '#3f7d5a', '#c98a2b', '#8a8f94'].map(c => new THREE.Color(c));
 const TINACO_NEGRO = new THREE.Color('#1d1f22'), TINACO_AZUL = new THREE.Color('#2f6f9f');
 
 /** ¿El punto cae dentro del polígono (xs, zs)? Trazado de rayo. */
@@ -2100,6 +2114,9 @@ export class Mapa3dComponent implements AfterViewInit {
   private readonly uSinLuz = { value: 1 };
   // sombras bajo demanda: el mapa solo se repinta cuando algo que proyecta sombra cambió
   private sombraTerreno?: THREE.Mesh;
+  /** Cantera con bancos escalonados: parche fino que reemplaza al terreno en su rectángulo (ver utils/cantera.ts). */
+  private cantera: Cantera | null = null;
+  private sombraCantera?: THREE.Mesh;
   // sombra de las nubes en una textura sobre todo el terreno, repintada cada dos cuadros
   private rtNubes!: THREE.WebGLRenderTarget;
   private pasoNubes!: { escena: THREE.Scene; camara: THREE.OrthographicCamera };
@@ -2472,6 +2489,7 @@ export class Mapa3dComponent implements AfterViewInit {
       zonasPlan: this.datos.obtener<ZonasPlan>(`data/plan/${CODIGO_DANE}-zonas.json`).pipe(catchError(() => of(null))),
       jardines: this.http.get<Jardines>(`data/mapa3d/jardines-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       cercas: this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      cantera: this.http.get<DatosCantera>(`data/mapa3d/cantera-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       piscinas: this.http.get<Piscinas>(`data/mapa3d/piscinas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       canchas: this.http.get<Piscinas>(`data/mapa3d/canchas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       industriasCat: this.http.get<Record<string, AjusteIndustria>>(`data/mapa3d/industrias-catastro-${ID_MUNICIPIO}.json`).pipe(catchError(() => of({} as Record<string, AjusteIndustria>))),
@@ -2486,10 +2504,11 @@ export class Mapa3dComponent implements AfterViewInit {
     const contadas = Object.fromEntries(Object.entries(fuentes).map(([k, o]) =>
       [k, (o as Observable<unknown>).pipe(tap({ complete: () => this.avanzar(++descargadas / total * 30) }))])) as unknown as typeof fuentes;
     forkJoin(contadas).subscribe({
-      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, piscinas, canchas, ajustes, industriasCat, tanques, infra, instalaciones }) => {
+      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, piscinas, canchas, ajustes, industriasCat, tanques, infra, instalaciones }) => {
         try {
           this.foto = foto;
           this.zonasPlan = zonasPlan;
+          this.cantera = cantera ? new Cantera(cantera) : null;   // antes de construir(): alturaEn() ya cuenta el foso
           this.avanzar(32);
           this.construir(relieve, muni.municipios, terr.v);
           this.avanzar(42);
@@ -2826,7 +2845,8 @@ export class Mapa3dComponent implements AfterViewInit {
     const h = (x: number, y: number) => this.alturas[y * nx + x] / 10;
     const v = h(x0, y0) * (1 - tx) * (1 - ty) + h(x1, y0) * tx * (1 - ty)
       + h(x0, y1) * (1 - tx) * ty + h(x1, y1) * tx * ty;
-    return (v - min) * EXAGERACION;
+    // dentro del rectángulo de la cantera se suma el desnivel de sus bancos (0 en el borde)
+    return (v - min + (this.cantera ? this.cantera.desnivel(lon, lat) : 0)) * EXAGERACION;
   }
 
   /**
@@ -2834,6 +2854,7 @@ export class Mapa3dComponent implements AfterViewInit {
    * (diagonal de b a c, como en construirTerreno). Lo que se pega al suelo con ella no queda ni flotando ni enterrado.
    */
   private alturaSuelo(lon: number, lat: number): number {
+    if (this.cantera?.contiene(lon, lat)) return this.alturaEn(lon, lat);   // el parche se dibuja con alturaEn, sin diagonales
     const { bbox: [o, s, e, n], nx, ny, min } = this.relieve;
     const fx = Math.min(Math.max((lon - o) / (e - o), 0), 1) * (nx - 1);
     const fy = Math.min(Math.max((n - lat) / (n - s), 0), 1) * (ny - 1);
@@ -3094,7 +3115,7 @@ export class Mapa3dComponent implements AfterViewInit {
 
   private construirTerreno(): void {
     const { nx, ny, bbox: [o, s, e, n] } = this.relieve;
-    const malla = (paso: number) => {
+    const malla = (paso: number, conHueco = false) => {
       const cx = Math.floor((nx - 1) / paso), cy = Math.floor((ny - 1) / paso);
       const pos = new Float32Array((cx + 1) * (cy + 1) * 3);
       const uv = new Float32Array((cx + 1) * (cy + 1) * 2);
@@ -3111,6 +3132,8 @@ export class Mapa3dComponent implements AfterViewInit {
       let t = 0;
       for (let j = 0; j < cy; j++) {
         for (let i = 0; i < cx; i++) {
+          // el hueco de la cantera lo llena su parche fino; el terreno de ahí no debe tapar el foso ni sombrearlo
+          if (conHueco && this.cantera?.hueco(i * paso, j * paso, paso)) continue;
           const a = j * (cx + 1) + i, b = a + 1, c = a + cx + 1, d = c + 1;
           idx.set([a, c, b, b, c, d], t);
           t += 6;
@@ -3119,7 +3142,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-      g.setIndex(new THREE.BufferAttribute(idx, 1));
+      g.setIndex(new THREE.BufferAttribute(conHueco ? idx.slice(0, t) : idx, 1));
       g.computeVertexNormals();
       return { g, cx, cy, pos };
     };
@@ -3182,17 +3205,19 @@ export class Mapa3dComponent implements AfterViewInit {
         let t = 0;
         for (let j = j0; j < j1; j++) {
           for (let i = i0; i < i1; i++) {
+            if (this.cantera?.hueco(i, j)) continue;       // lo cubre el parche de la cantera
             const a = j * filas + i, b = a + 1, c = a + filas, d = c + 1;
             idx.set([a, c, b, b, c, d], t);
             t += 6;
           }
         }
+        if (!t) continue;
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', posicion);
         g.setAttribute('normal', normal);
         g.setAttribute('uv', uv);
         g.setAttribute('aCavidad', fino.g.getAttribute('aCavidad'));
-        g.setIndex(new THREE.BufferAttribute(idx, 1));
+        g.setIndex(new THREE.BufferAttribute(idx.slice(0, t), 1));
         // esfera de recorte a partir de la caja de la tesela, con holgura por si una vereda se levanta
         const caja = new THREE.Box3();
         for (let j = j0; j <= j1; j++) {
@@ -3209,7 +3234,7 @@ export class Mapa3dComponent implements AfterViewInit {
 
     // La sombra del relieve la proyecta una malla a la mitad de resolución (4 veces menos triángulos), un poco
     // más baja para que no sombree la superficie fina. Solo está visible mientras se repinta el mapa de sombras.
-    this.sombraTerreno = new THREE.Mesh(malla(2).g, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    this.sombraTerreno = new THREE.Mesh(malla(2, true).g, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     this.sombraTerreno.position.y = -2;
     this.sombraTerreno.castShadow = true;
     this.sombraTerreno.frustumCulled = false;
@@ -3219,7 +3244,107 @@ export class Mapa3dComponent implements AfterViewInit {
     // malla gruesa fuera de la escena: sirve para elegir con el cursor sin recorrer 600 mil triángulos
     this.proxy = new THREE.Mesh(malla(8).g);
 
+    this.construirCantera(material);
     this.construirFaldon(fino.pos, fino.cx, fino.cy);
+  }
+
+  /**
+   * Cantera: un parche de terreno de 2,5 m con bancos escalonados que ocupa el hueco que se dejó en la malla de 25 m. Usa la misma
+   * foto y el mismo sombreado del terreno (nubes, oclusión), pero las paredes casi verticales (los taludes de cada banco) se
+   * pintan de roca caliza con vetas por altura, y el fondo se oscurece con la profundidad. El lago es una lámina de agua más baja
+   * que el fondo del foso.
+   */
+  private construirCantera(terreno: THREE.MeshStandardMaterial): void {
+    const c = this.cantera;
+    if (!c) return;
+    const { nx, ny } = c, [o, s, e, n] = c.bbox, [ro, rs, re, rn] = this.relieve.bbox;
+    const pos = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2);
+    for (let j = 0; j < ny; j++) {
+      for (let i = 0; i < nx; i++) {
+        const lon = o + i / (nx - 1) * (e - o), lat = n - j / (ny - 1) * (n - s), k = j * nx + i;
+        pos.set([this.aX(lon), this.alturaEn(lon, lat), this.aZ(lat)], k * 3);
+        uv.set([(lon - ro) / (re - ro), 1 - (rn - lat) / (rn - rs)], k * 2);
+      }
+    }
+    const idx = new Uint32Array((nx - 1) * (ny - 1) * 6);
+    let t = 0;
+    for (let j = 0; j < ny - 1; j++) {
+      for (let i = 0; i < nx - 1; i++) {
+        const a = j * nx + i, b = a + 1, d = a + nx, f = d + 1;
+        idx.set([a, d, b, b, d, f], t);
+        t += 6;
+      }
+    }
+    // pendiente de cada nodo (gradiente por diferencias centrales, en m/m) → cuánto es pared de roca; y oclusión por profundidad
+    const paso = (e - o) / (nx - 1) * this.mLon;
+    const roca = new Float32Array(nx * ny), cavidad = new Float32Array(nx * ny), grava = new Float32Array(nx * ny);
+    const suave = (a: number, b: number, v: number) => { const q = Math.min(1, Math.max(0, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
+    for (let j = 0; j < ny; j++) {
+      for (let i = 0; i < nx; i++) {
+        const k = j * nx + i;
+        const gx = (pos[(j * nx + Math.min(i + 1, nx - 1)) * 3 + 1] - pos[(j * nx + Math.max(i - 1, 0)) * 3 + 1]) / (2 * paso);
+        const gz = (pos[(Math.min(j + 1, ny - 1) * nx + i) * 3 + 1] - pos[(Math.max(j - 1, 0) * nx + i) * 3 + 1]) / (2 * paso);
+        roca[k] = suave(0.75, 1.9, Math.hypot(gx, gz));
+        cavidad[k] = 1 - 0.4 * Math.min(1, Math.max(0, -c.desn[k] / 24));
+        grava[k] = suave(1.5, 7, -c.desn[k]);          // dentro del foso la foto (verde de rastrojo) se vuelve grava gris, como en la captura
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute('aCavidad', new THREE.BufferAttribute(cavidad, 1));
+    g.setAttribute('aRoca', new THREE.BufferAttribute(roca, 1));
+    g.setAttribute('aGrava', new THREE.BufferAttribute(grava, 1));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.computeVertexNormals();
+
+    const material = new THREE.MeshStandardMaterial({ map: this.texturaColor, roughness: 1, metalness: 0 });
+    material.onBeforeCompile = (shader, renderer) => {
+      terreno.onBeforeCompile(shader, renderer);
+      shader.vertexShader = shader.vertexShader
+        .replace('varying float vCavidad;', 'varying float vCavidad;\nattribute float aRoca;\nattribute float aGrava;\nvarying float vRoca;\nvarying float vGrava;')
+        .replace('vCavidad = aCavidad;', 'vCavidad = aCavidad;\nvRoca = aRoca;\nvGrava = aGrava;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('varying float vCavidad;', 'varying float vCavidad;\nvarying float vRoca;\nvarying float vGrava;')
+        .replace('diffuseColor.rgb = mix(diffuseColor.rgb, tierra, roca);', `
+          float luzFoto = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
+          vec3 gravaGris = mix(vec3(0.52, 0.50, 0.46), vec3(0.74, 0.72, 0.66), smoothstep(0.08, 0.45, luzFoto));
+          diffuseColor.rgb = mix(diffuseColor.rgb, gravaGris, vGrava * 0.75);
+          float paredC = max(roca, vRoca);
+          float banda = 0.5 + 0.5 * sin(vPos.y * 0.85);
+          float veta = 0.5 + 0.5 * sin(vPos.y * 0.31 + 1.7);
+          vec3 piedra = mix(vec3(0.70, 0.67, 0.60), vec3(0.50, 0.47, 0.41), banda * 0.55);
+          piedra = mix(piedra, vec3(0.66, 0.52, 0.36), smoothstep(0.6, 0.95, veta) * 0.55);
+          diffuseColor.rgb = mix(diffuseColor.rgb, piedra, paredC);`);
+    };
+    material.customProgramCacheKey = () => 'cantera';
+    const malla = new THREE.Mesh(g, material);
+    malla.receiveShadow = true;
+    this.escena.add(malla);
+    // al levantar una vereda el parche sube con ella, como el terreno de al lado
+    this.prepararVertices(g, pos);
+    g.computeBoundingSphere();
+    g.boundingSphere!.radius += ALZA_ELEGIDA + 30;
+
+    // el relieve del foso proyecta su sombra sobre sí mismo (el terreno de la malla, hundido aparte, no lo hace)
+    this.sombraCantera = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    this.sombraCantera.position.y = -1.2;
+    this.sombraCantera.castShadow = true;
+    this.sombraCantera.frustumCulled = false;
+    this.sombraCantera.visible = false;
+    this.escena.add(this.sombraCantera);
+
+    // lago de la cantera: lámina de agua turquesa por debajo del fondo del foso
+    const poli = c.datos.agua.poligono.map(([lo, la]) => new THREE.Vector2(this.aX(lo), this.aZ(la)));
+    const tris = THREE.ShapeUtils.triangulateShape(poli, []);
+    const y = (c.datos.agua.nivel - this.relieve.min) * EXAGERACION;
+    const gp = new THREE.BufferGeometry();
+    gp.setAttribute('position', new THREE.Float32BufferAttribute(poli.flatMap(p => [p.x, y, p.y]), 3));
+    gp.setIndex(tris.flat());
+    gp.computeVertexNormals();
+    const agua = new THREE.Mesh(gp, new THREE.MeshStandardMaterial({ color: '#3d9c8c', roughness: 0.25, metalness: 0, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+    agua.receiveShadow = true;
+    this.escena.add(agua);
   }
 
   /** Registra el croquis de identificadores y agrupa los vértices del terreno por vereda. */
@@ -4500,6 +4625,148 @@ export class Mapa3dComponent implements AfterViewInit {
       const membrana = !industria && tejado === LOSA ? MEMBRANAS[n % MEMBRANAS.length] : tejado;       // la placa no es toda del mismo gris: manto asfáltico, concreto, pintura
       ring.forEach((_, i) => poner(xs[i], techo, zs[i], membrana));
       for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contorno, [])) idx.push(base + a, base + b, base + c);
+      // naves y bodegas de los parques industriales: la cubierta no es un gris liso. Hileras de claraboyas a lo largo de la nave,
+      // cumbreras de lámina y unidades de aire acondicionado, como en las fotos satelitales (techos blancos con franjas claras).
+      // portones de carga y patio de maniobras: en los dos muros más largos, portones enrollables con su tope, y delante un patio de
+      // concreto pegado al relieve (celdas de 5 m, sin pisar las vías) con rayas blancas de cada muelle
+      if ((industria || area > 2500) && area > 500 && ring.length >= 4 && ring.length <= 8) {
+        const cierra = xs.length > 1 && xs[0] === xs[xs.length - 1] && zs[0] === zs[zs.length - 1] ? 1 : 0;
+        const nv = ring.length - cierra;
+        let signo = 0;
+        for (let i = 0; i < nv; i++) { const j = (i + 1) % nv; signo += xs[i] * zs[j] - xs[j] * zs[i]; }
+        const lados: { i: number; l: number }[] = [];
+        for (let i = 0; i < nv; i++) { const j = (i + 1) % nv; lados.push({ i, l: Math.hypot(xs[j] - xs[i], zs[j] - zs[i]) }); }
+        lados.sort((p, q) => q.l - p.l);
+        const dobles = (a: number[]) => idx.push(a[0], a[1], a[2], a[0], a[2], a[3], a[0], a[2], a[1], a[0], a[3], a[2]);
+        const sobre = (x: number, z: number, d: number) => this.alturaSuelo(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat) + d;
+        for (const { i, l } of lados.slice(0, 2)) {
+          if (l < 24) continue;
+          const j = (i + 1) % nv, ex = (xs[j] - xs[i]) / l, ez = (zs[j] - zs[i]) / l;
+          const nx = signo > 0 ? ez : -ez, nz = signo > 0 ? -ex : ex;           // normal hacia afuera
+          const puntoE = (t: number, d: number): [number, number] => [xs[i] + ex * t + nx * d, zs[i] + ez * t + nz * d];
+          const nPor = Math.min(8, Math.floor((l - 6) / 12));
+          // portones
+          for (let k = 0; k < nPor; k++) {
+            const t = 3 + (l - 6) * (k + 0.5) / nPor, ancho = 4.2;
+            // el portón arranca en el terreno de afuera (en ladera el piso de la nave queda más arriba) y sube hasta 4,8 m sin pasar del alero
+            const [fx, fz] = puntoE(t, 2.5);
+            const sueloP = Math.max(sobre(fx, fz, 0.05), piso - 8);
+            const altoP = Math.max(2.5, Math.min(4.8, techo - sueloP - 1.2));
+            const q = (a: number, d: number, y: number, c: THREE.Color) => { const [px, pz] = puntoE(t + a, d); return poner(px, y, pz, c); };
+            dobles([q(-ancho / 2, 0.14, sueloP, PORTON), q(ancho / 2, 0.14, sueloP, PORTON), q(ancho / 2, 0.14, sueloP + altoP, PORTON), q(-ancho / 2, 0.14, sueloP + altoP, PORTON)]);
+            dobles([q(-ancho / 2 - 0.3, 0.1, sueloP + altoP, MARCO_PORTON), q(ancho / 2 + 0.3, 0.1, sueloP + altoP, MARCO_PORTON), q(ancho / 2 + 0.3, 0.1, sueloP + altoP + 0.5, MARCO_PORTON), q(-ancho / 2 - 0.3, 0.1, sueloP + altoP + 0.5, MARCO_PORTON)]);
+          }
+          // patio: 10 m hacia afuera
+          const celdas = Math.ceil(l / 5), fondoPatio = 10;
+          for (let a = 0; a < celdas; a++) {
+            for (let b = 0; b < fondoPatio / 5; b++) {
+              const t0 = a * l / celdas, t1 = (a + 1) * l / celdas, d0 = 0.3 + b * 5, d1 = 0.3 + (b + 1) * 5;
+              const [cx2, cz2] = puntoE((t0 + t1) / 2, (d0 + d1) / 2);
+              const via = this.rasante?.consultar(cx2, cz2);
+              if (via && via.d < 9) continue;
+              const c = CONCRETO_PATIO[(a + b + n) % CONCRETO_PATIO.length];
+              const ps = [puntoE(t0, d0), puntoE(t1, d0), puntoE(t1, d1), puntoE(t0, d1)].map(([px, pz]) => poner(px, sobre(px, pz, 0.3), pz, c));
+              dobles(ps);
+            }
+          }
+          // caja orientada al muro: centro (t a lo largo, d hacia afuera), medidas (ancho a lo largo, largo hacia afuera), de y0 a y1 sobre el piso del patio
+          const cajaP = (t: number, d: number, ancho: number, largo: number, y0: number, y1: number, c: THREE.Color, lado?: THREE.Color): void => {
+            const [cx2, cz2] = puntoE(t, d), base = sobre(cx2, cz2, 0.3);
+            const E = (a: number, b: number, y: number, col: THREE.Color) => { const [px, pz] = puntoE(t + a, d + b); return poner(px, base + y, pz, col); };
+            const hx = ancho / 2, hd = largo / 2, sc = lado ?? c;
+            dobles([E(-hx, -hd, y1, c), E(hx, -hd, y1, c), E(hx, hd, y1, c), E(-hx, hd, y1, c)]);
+            const esq: [number, number][] = [[-hx, -hd], [hx, -hd], [hx, hd], [-hx, hd]];
+            for (let s = 0; s < 4; s++) {
+              const [pa, pb] = esq[s], [qa, qb] = esq[(s + 1) % 4];
+              dobles([E(pa, pb, y0, sc), E(qa, qb, y0, sc), E(qa, qb, y1, sc), E(pa, pb, y1, sc)]);
+            }
+          };
+          const libreDeVia = (t: number, d: number): boolean => { const [px, pz] = puntoE(t, d); const v = this.rasante?.consultar(px, pz); return !v || v.d >= 9; };
+          // camiones con la caja pegada al portón (algunos muelles) y contenedores apilados hacia las esquinas del patio
+          for (let k = 0; k < nPor; k++) {
+            if (aleatorio(n, 70 + k + i * 9) > 0.4) continue;
+            const t = 3 + (l - 6) * (k + 0.5) / nPor;
+            if (!libreDeVia(t, 14)) continue;
+            const cab = CABINAS[Math.floor(aleatorio(n, 90 + k) * CABINAS.length)];
+            cajaP(t, 7.2, 2.6, 11, 0.9, 3.7, CAJA_CAMION, CAJA_CAMION);
+            cajaP(t, 7.2, 2.4, 11, 0.45, 0.9, CHASIS);
+            cajaP(t, 13.6, 2.4, 2.2, 0.55, 3.0, cab);
+          }
+          const nCont = 1 + Math.floor(aleatorio(n, 120 + i) * 3);
+          for (let k = 0; k < nCont; k++) {
+            const t = 5 + k * 7.5 + aleatorio(n, 130 + k) * 3, d = 8.5;
+            if (t > l - 5 || !libreDeVia(t, d)) continue;
+            const col = CONTENEDORES[Math.floor(aleatorio(n, 140 + k + i) * CONTENEDORES.length)];
+            cajaP(t, d, 6.1, 2.5, 0, 2.6, col);
+            if (aleatorio(n, 150 + k) > 0.5) cajaP(t, d, 6.1, 2.5, 2.6, 5.2, CONTENEDORES[(Math.floor(aleatorio(n, 160 + k) * CONTENEDORES.length) + 1) % CONTENEDORES.length]);
+          }
+          for (let k = 0; k < nPor; k++) {      // rayas de muelle a cada lado del portón
+            const t = 3 + (l - 6) * (k + 0.5) / nPor;
+            for (const lado of [-3.4, 3.4]) {
+              const [cx2, cz2] = puntoE(t + lado, 4);
+              const via = this.rasante?.consultar(cx2, cz2);
+              if (via && via.d < 9) continue;
+              const ps = [puntoE(t + lado - 0.12, 0.5), puntoE(t + lado + 0.12, 0.5), puntoE(t + lado + 0.12, 8), puntoE(t + lado - 0.12, 8)].map(([px, pz]) => poner(px, sobre(px, pz, 0.38), pz, RAYA_MUELLE));
+              dobles(ps);
+            }
+          }
+        }
+      }
+      if ((industria || area > 2500) && area > 500 && ring.length >= 4 && ring.length <= 8) {
+        let li = 0, lmax = 0;
+        for (let i = 0; i < ring.length; i++) {
+          const j = (i + 1) % ring.length, l = Math.hypot(xs[j] - xs[i], zs[j] - zs[i]);
+          if (l > lmax) { lmax = l; li = i; }
+        }
+        const lj = (li + 1) % ring.length, ux = (xs[lj] - xs[li]) / (lmax || 1), uz = (zs[lj] - zs[li]) / (lmax || 1), vx = -uz, vz = ux;
+        let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+        for (let i = 0; i < ring.length; i++) {
+          const u = xs[i] * ux + zs[i] * uz, v = xs[i] * vx + zs[i] * vz;
+          u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+        }
+        const yy = techo + 0.3;
+        const dentroUV = (u: number, v: number, m: number) => [[m, 0], [-m, 0], [0, m], [0, -m]].every(([du, dv]) =>
+          puntoEnPoligono((u + du) * ux + (v + dv) * vx, (u + du) * uz + (v + dv) * vz, xs, zs));
+        // franja (u de ua a ub, v a ±semi) elevada a yy, por las dos caras
+        const franja = (ua: number, ub: number, v: number, semi: number, c: THREE.Color): void => {
+          const q = [[ua, v - semi], [ub, v - semi], [ub, v + semi], [ua, v + semi]].map(([u, w]) => poner(u * ux + w * vx, yy, u * uz + w * vz, c));
+          idx.push(q[0], q[1], q[2], q[0], q[2], q[3], q[0], q[2], q[1], q[0], q[3], q[2]);
+        };
+        const paso = Math.max(7, Math.min(11, (v1 - v0) / 5));
+        for (let v = v0 + paso * 0.6, k = 0; v < v1 - 2; v += paso, k++) {
+          // tramos de la franja que caen dentro de la huella (con 2 m de margen)
+          let ini = NaN;
+          for (let u = u0; u <= u1 + 2; u += 2) {
+            const ok = u <= u1 && dentroUV(u, v, 2.5);
+            if (ok && Number.isNaN(ini)) ini = u;
+            if (!ok && !Number.isNaN(ini)) { if (u - ini > 8) franja(ini + 1, u - 3, v, 0.8, CLARABOYA); ini = NaN; }
+          }
+          if (k % 2 === 0) {
+            let ini2 = NaN;
+            for (let u = u0; u <= u1 + 2; u += 2) {
+              const ok = u <= u1 && dentroUV(u, v + paso * 0.5, 1.6);
+              if (ok && Number.isNaN(ini2)) ini2 = u;
+              if (!ok && !Number.isNaN(ini2)) { if (u - ini2 > 8) franja(ini2 + 0.5, u - 2.5, v + paso * 0.5, 0.25, CUMBRERA); ini2 = NaN; }
+            }
+          }
+        }
+        // unidades de aire acondicionado y ventilación: una por cada ~900 m², en sitios repartidos por el techo
+        const cajas = Math.min(5, Math.floor(area / 900));
+        for (let k = 0; k < cajas; k++) {
+          const u = u0 + (u1 - u0) * (0.18 + 0.64 * aleatorio(n, 11 + k)), v = v0 + (v1 - v0) * (0.2 + 0.6 * aleatorio(n, 31 + k));
+          if (!dentroUV(u, v, 4)) continue;
+          const a = 1.7, b = 1.2, alt = 1.6 + aleatorio(n, 51 + k);
+          const P = (du: number, dv: number, y: number, c: THREE.Color) => poner((u + du) * ux + (v + dv) * vx, y, (u + du) * uz + (v + dv) * vz, c);
+          const t0 = P(-a, -b, yy + alt, EQUIPO_TECHO), t1 = P(a, -b, yy + alt, EQUIPO_TECHO), t2 = P(a, b, yy + alt, EQUIPO_TECHO), t3 = P(-a, b, yy + alt, EQUIPO_TECHO);
+          idx.push(t0, t1, t2, t0, t2, t3, t0, t2, t1, t0, t3, t2);
+          const bordes: [number, number][] = [[-a, -b], [a, -b], [a, b], [-a, b]];
+          for (let s = 0; s < 4; s++) {
+            const [pa, pb] = bordes[s], [qa, qb] = bordes[(s + 1) % 4];
+            const w0 = P(pa, pb, yy, EQUIPO_LADO), w1 = P(qa, qb, yy, EQUIPO_LADO), w2 = P(qa, qb, yy + alt, EQUIPO_LADO), w3 = P(pa, pb, yy + alt, EQUIPO_LADO);
+            idx.push(w0, w1, w2, w0, w2, w3, w0, w2, w1, w0, w3, w2);
+          }
+        }
+      }
       // placa de concreto: antepecho de mampostería con remate claro y, en algunas, el tinaco sobre la losa (la caja de cartón no existe en la vida real)
       if (!industria && area > 30 && area < 4000) {
         for (let i = 0; i < ring.length; i++) {
@@ -8734,6 +9001,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.sombraSucia = false;
     this.renderer.shadowMap.needsUpdate = repintar;
     if (this.sombraTerreno) this.sombraTerreno.visible = repintar;
+    if (this.sombraCantera) this.sombraCantera.visible = repintar;
     if (this.cielo) {
       // primero el cielo (limpia el lienzo), luego el mapa encima sin volver a limpiar
       this.camara.updateMatrixWorld();
@@ -8746,6 +9014,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.cumulos?.dibujar();
     this.renderer.autoClear = true;
     if (this.sombraTerreno) this.sombraTerreno.visible = false;
+    if (this.sombraCantera) this.sombraCantera.visible = false;
     if (repintar && this.perf) this.perf.sombras++;
   }
 
@@ -9481,6 +9750,14 @@ export class Mapa3dComponent implements AfterViewInit {
       xm.beginPath();
       xm.arc(px, py, (q.r + 3) / (this.ancho / W), 0, Math.PI * 2);
       xm.fill();
+    }
+    for (const poli of this.cantera?.datos.alterada ?? []) {  // ni árboles dentro de la cantera (foso, corte y plataforma) ni a ~12 m de su borde
+      xm.lineWidth = 12 / (this.ancho / W) + 1;
+      xm.beginPath();
+      poli.forEach(([lo, la], i) => { const [px, py] = aPx(lo, la); if (i) xm.lineTo(px, py); else xm.moveTo(px, py); });
+      xm.closePath();
+      xm.fill();
+      xm.stroke();
     }
     for (const h of this.huellasSub) {                        // ni árboles dentro del patio de una subestación (más un margen)
       xm.lineWidth = 8;
