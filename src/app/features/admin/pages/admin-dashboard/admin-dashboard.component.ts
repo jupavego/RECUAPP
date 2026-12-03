@@ -1,9 +1,11 @@
-import { Component, OnInit, ViewEncapsulation, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, ViewEncapsulation, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { skip } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { AdminService, AdminStats } from '../../services/admin.service';
 import { ContadorVisitasService, ResumenVisitas } from '../../../../core/services/contador-visitas.service';
-import { EstadoMensaje, MOTIVOS, Mensaje, MensajesService } from '../../../../core/services/mensajes.service';
+import { EstadoMensaje, MOTIVOS, Mensaje, MensajesService, ResumenSecretaria } from '../../../../core/services/mensajes.service';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -19,9 +21,30 @@ export class AdminDashboardComponent implements OnInit {
   private contador = inject(ContadorVisitasService);
   private mensajesSrv = inject(MensajesService);
 
-  /** mensajes de la ciudadanía a las secretarías; null si no se pudieron leer */
+  private route = inject(ActivatedRoute);
+  private destroyRef = inject(DestroyRef);
+
+  /** mensajes de la ciudadanía a las secretarías (la página cargada); null si no se pudieron leer */
   mensajes = signal<Mensaje[] | null>(null);
-  nuevos = computed(() => (this.mensajes() ?? []).filter(m => m.estado === 'nuevo').length);
+  /** cuántos hay con el filtro actual, aunque no estén todos cargados */
+  totalFiltrados = signal(0);
+  cargandoMensajes = signal(false);
+  private turnoMensajes = 0;
+  /** por secretaría: total y nuevos; null si el servidor aún no tiene resumen_mensajes (021) */
+  resumenSec = signal<ResumenSecretaria[] | null>(null);
+  filtroDep = signal<string | null>(null);
+  filtroEstado = signal<EstadoMensaje | null>(null);
+
+  readonly estados: { k: EstadoMensaje | null; n: string }[] = [
+    { k: null, n: 'Todos' }, { k: 'nuevo', n: 'Nuevos' }, { k: 'leido', n: 'Leídos' }, { k: 'respondido', n: 'Respondidos' },
+  ];
+
+  /** nuevos en todas las secretarías (del resumen; si no hay resumen, los de la página cargada) */
+  nuevos = computed(() => {
+    const r = this.resumenSec();
+    return r ? r.reduce((s, x) => s + x.nuevos, 0) : (this.mensajes() ?? []).filter(m => m.estado === 'nuevo').length;
+  });
+  quedan = computed(() => this.totalFiltrados() - (this.mensajes()?.length ?? 0));
   private nombresMotivo = new Map(MOTIVOS.map(m => [m.k, m.n]));
 
   stats   = signal<AdminStats | null>(null);
@@ -49,13 +72,63 @@ export class AdminDashboardComponent implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    const [stats, visitas, mensajes] = await Promise.all([this.adminService.getStats(), this.contador.resumen(), this.mensajesSrv.listar()]);
+    // el aviso de la campana llega con ?mensajes=nuevo: abre ya filtrado en los nuevos
+    const q = this.route.snapshot.queryParamMap.get('mensajes');
+    if (q === 'nuevo' || q === 'leido' || q === 'respondido') this.filtroEstado.set(q);
+
+    const [stats, visitas] = await Promise.all([
+      this.adminService.getStats(), this.contador.resumen(), this.cargarMensajes(), this.cargarResumen(),
+    ]);
     this.stats.set(stats);
     this.visitas.set(visitas);
-    this.mensajes.set(mensajes);
     this.excluido.set(this.contador.excluido);
     this.loading.set(false);
+    if (q) this.irAMensajes();
+
+    // si ya estaba en el panel y toca el aviso otra vez, el componente no se recrea: se atiende aquí
+    this.route.queryParamMap.pipe(skip(1), takeUntilDestroyed(this.destroyRef)).subscribe(p => {
+      const e = p.get('mensajes');
+      if (e !== 'nuevo' && e !== 'leido' && e !== 'respondido') return;
+      this.filtroEstado.set(e);
+      this.cargarMensajes();
+      this.cargarResumen();
+      this.irAMensajes();
+    });
   }
+
+  private irAMensajes(): void {
+    setTimeout(() => document.getElementById('mensajes')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+
+  /** primera página con el filtro actual (o la siguiente, con `mas`) */
+  async cargarMensajes(mas = false): Promise<void> {
+    const turno = ++this.turnoMensajes;
+    this.cargandoMensajes.set(true);
+    const desde = mas ? (this.mensajes()?.length ?? 0) : 0;
+    const r = await this.mensajesSrv.listar({ dependencia: this.filtroDep(), estado: this.filtroEstado() }, desde, 50);
+    if (turno !== this.turnoMensajes) return; // llegó tarde: ya se pidió otro filtro
+    this.cargandoMensajes.set(false);
+    if (!r) { if (!mas) this.mensajes.set(null); return; }
+    this.mensajes.update(l => mas ? [...(l ?? []), ...r.lista] : r.lista);
+    this.totalFiltrados.set(r.total);
+  }
+
+  private async cargarResumen(): Promise<void> {
+    this.resumenSec.set(await this.mensajesSrv.resumen());
+  }
+
+  elegirDep(e: Event): void {
+    this.filtroDep.set((e.target as HTMLSelectElement).value || null);
+    this.cargarMensajes();
+  }
+
+  elegirEstado(k: EstadoMensaje | null): void {
+    if (this.filtroEstado() === k) return;
+    this.filtroEstado.set(k);
+    this.cargarMensajes();
+  }
+
+  nombreDep(r: ResumenSecretaria): string { return r.dependencia_nombre ?? r.dependencia; }
 
   motivo(k: string): string { return this.nombresMotivo.get(k as never) ?? k; }
 
@@ -65,7 +138,10 @@ export class AdminDashboardComponent implements OnInit {
 
   async marcar(m: Mensaje, estado: EstadoMensaje): Promise<void> {
     if (await this.mensajesSrv.marcar(m.id, estado)) {
+      // queda en la lista aunque ya no cumpla el filtro, para no hacerlo desaparecer bajo el cursor
       this.mensajes.update(l => (l ?? []).map(x => x.id === m.id ? { ...x, estado } : x));
+      const antes = m.estado === 'nuevo' ? -1 : 0, despues = estado === 'nuevo' ? 1 : 0;
+      this.resumenSec.update(r => r?.map(x => x.dependencia === m.dependencia ? { ...x, nuevos: x.nuevos + antes + despues } : x) ?? null);
     }
   }
 }

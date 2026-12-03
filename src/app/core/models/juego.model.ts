@@ -75,7 +75,7 @@ export interface LogroNuevo {
   icono: string | null;
 }
 
-export type TipoReferencia = 'dependencia' | 'linea' | 'sector' | 'programa' | 'zona';
+export type TipoReferencia = 'dependencia' | 'linea' | 'sector' | 'programa' | 'zona' | 'seccion';
 
 export interface Referencia {
   tipo: TipoReferencia;

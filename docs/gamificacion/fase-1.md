@@ -143,7 +143,8 @@ Datos del catálogo; se pueden ajustar después sin tocar código.
 | `PERFIL_POBLACION` | Todas las voces | bloque población | 1 → 15 |
 | `PERFIL_COMPLETO` | Perfil en flor | `compuesto` de los seis anteriores | 6 → 50 |
 | `RACHA` (15) | Constancia | `racha` `visita_dia` | 3 → 10 · 7 → 30 · 30 → 100 |
-| `SECRETARIAS` (9) | Conoce tu alcaldía | `distintos` `vio_secretaria` | 3 → 10 · 10 → 30 · todas → 80 |
+| `SECRETARIAS` (9) | Conoce tu alcaldía | `distintos` `vio_secretaria`, `puntos_objeto` 5 (021) | 5 por cada secretaría · 3 → 10 · 10 → 30 · todas → 80 |
+| `SECCIONES` | Recorre RECUAPP | `distintos` `vio_seccion`, `puntos_objeto` 5 (021) | 5 por cada sección del sitio (lista en `core/juego-secciones.ts`; la biblioteca cuenta al 25 % por lo larga) · 4 → 10 · 8 → 25 · todas → 50 |
 | `APORTE_PRIMERO` | Primera semilla | `primera_vez` `aporte_enviado` | 1 → 10 |
 | `APORTES_UTILES` | Tu idea cuenta | `contador` `aporte_util` | 1 → 25 · 5 → 75 · 20 → 200 |
 
@@ -162,7 +163,7 @@ Los aportes no dan puntos por enviarse, salvo el primero. Los puntos llegan cuan
 | Perfil | `/profile`, con pestañas | **Mis puntos** (nivel y barra al siguiente) · **Insignias** (obtenidas, por obtener y progreso) · **Completa tu perfil** (los bloques, cada uno con sus puntos a la vista) · **Mis aportes** |
 | Avatar | Pestaña de perfil | Subir una foto (storage de la 004) o elegir uno de 12 avatares ilustrados |
 | Formulario de aportes | Modal reutilizable | Tipo, texto, línea → sector → programa en cascada y zona. Se abre desde el perfil y desde la vista del plan (con la línea ya elegida). |
-| Eventos de cliente | `app.component` y `responsables` | `visita_dia` al abrir la app con sesión; `vio_secretaria` al abrir una dependencia |
+| Eventos de cliente | `app.component` y `responsables` | `visita_dia` al abrir la app con sesión; `vio_secretaria` al bajar más allá de la mitad de la ficha de una dependencia; `vio_seccion` al bajar más allá de la mitad de cualquier sección del sitio (`juego.service`, 021) |
 | `/admin/logros` | Admin | Catálogo: activar o desactivar y ajustar puntos y niveles |
 | `/admin/aportes` | Admin | Bandeja con filtros por línea, sector, zona y estado; marcar útil o descartado y responder |
 | `/admin/usuarios` | Admin (existente) | Ver puntos, otorgar puntos o logros manuales, cambiar audiencia y dependencia |

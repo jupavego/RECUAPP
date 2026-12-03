@@ -79,8 +79,33 @@
         </p>
       </section>
 
-      <section class="mensajes">
+      <section class="mensajes" id="mensajes">
         <h2 class="visitas__titulo">Mensajes a las secretarías @if (nuevos()) { <span class="mensajes__nuevos">{{ nuevos() }} nuevos</span> }</h2>
+
+        <div class="mensajes__filtros">
+          <div class="mensajes__estados" role="group" aria-label="Filtrar por estado">
+            @for (e of estados; track e.n) {
+              <button type="button" [class.activo]="filtroEstado() === e.k" [attr.aria-pressed]="filtroEstado() === e.k" (click)="elegirEstado(e.k)">{{ e.n }}</button>
+            }
+          </div>
+          @if (resumenSec(); as res) {
+            @if (res.length) {
+              <label class="mensajes__dep">
+                <span>Secretaría</span>
+                <select (change)="elegirDep($event)">
+                  <option value="" [selected]="!filtroDep()">Todas</option>
+                  @for (r of res; track r.dependencia) {
+                    <option [value]="r.dependencia" [selected]="filtroDep() === r.dependencia">{{ nombreDep(r) }} ({{ r.nuevos ? r.nuevos + ' nuevos de ' + r.total : r.total }})</option>
+                  }
+                </select>
+              </label>
+            }
+          }
+          @if (mensajes()) {
+            <span class="mensajes__cuenta" aria-live="polite">{{ totalFiltrados() }} {{ totalFiltrados() === 1 ? 'mensaje' : 'mensajes' }}</span>
+          }
+        </div>
+
         @if (mensajes(); as lista) {
           @if (lista.length) {
             <ul class="mensajes__lista">
@@ -108,6 +133,13 @@
                 </li>
               }
             </ul>
+            @if (quedan() > 0) {
+              <button type="button" class="mensajes__mas" [disabled]="cargandoMensajes()" (click)="cargarMensajes(true)">
+                {{ cargandoMensajes() ? 'Cargando…' : 'Cargar ' + (quedan() > 50 ? 50 : quedan()) + ' más (quedan ' + quedan() + ')' }}
+              </button>
+            }
+          } @else if (filtroDep() || filtroEstado()) {
+            <p class="visitas__nota">No hay mensajes con este filtro.</p>
           } @else {
             <p class="visitas__nota">Aún no llegan mensajes. Aparecen aquí cuando alguien escribe desde la ficha de una secretaría.</p>
           }

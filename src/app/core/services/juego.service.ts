@@ -5,6 +5,7 @@ import {
   FinalidadConsentimiento, Logro, LogroUsuario, MovimientoPuntos, NivelLogro, Puntaje, Referencia,
   TipoReferencia, VERSION_AUTORIZACION,
 } from '../models/juego.model';
+import { SECCIONES_JUEGO, pasoLaMitad } from '../juego-secciones';
 
 /** Aviso flotante de «logro desbloqueado» (o puntos manuales). */
 export interface AvisoJuego {
@@ -43,7 +44,7 @@ const hoyColombia = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Am
  * Puntos, logros y niveles del usuario con sesión (supabase/migrations/013–017).
  *
  * El servidor decide todo: aquí solo se reportan los eventos que conoce el navegador
- * (visita_dia, vio_secretaria), se leen los puntos y se avisa de lo nuevo. Los logros que disparan
+ * (visita_dia, vio_secretaria, vio_seccion), se leen los puntos y se avisa de lo nuevo. Los logros que disparan
  * triggers (perfil, avatar, aportes) se descubren con `sincronizar()`: compara el libro mayor con el
  * último movimiento ya visto y muestra un aviso por cada movimiento nuevo.
  */
@@ -69,6 +70,51 @@ export class JuegoService {
       if (uid === undefined) return;
       untracked(() => void this.alCambiarUsuario(uid));
     });
+    this.vigilarSecciones();
+  }
+
+  /**
+   * Secciones y secretarías («vio_seccion:biblioteca», «vio_secretaria:sal») que ya le contaron al
+   * usuario actual. Sus puntos se ganan una sola vez, así que se guardan en este navegador y no se
+   * vuelven a reportar. Solo se marcan cuando la base aceptó el evento.
+   */
+  private contadas = new Set<string>();
+  private claveContadas(uid: string): string { return `juego-contadas-${uid}`; }
+
+  /** ¿Esta sección o secretaría ya le contó al usuario? (true también mientras se reporta) */
+  yaContada(tipo: 'vio_secretaria' | 'vio_seccion', objeto: string): boolean {
+    return this.contadas.has(`${tipo}:${objeto}`);
+  }
+
+  /** Reporta una sección o secretaría recorrida, una sola vez por usuario. */
+  async contar(tipo: 'vio_secretaria' | 'vio_seccion', objeto: string): Promise<void> {
+    const uid = this.usuario;
+    const k = `${tipo}:${objeto}`;
+    if (!uid || this.contadas.has(k)) return;
+    this.contadas.add(k);
+    if (!(await this.registrar(tipo, objeto))) { this.contadas.delete(k); return; }
+    if (this.usuario !== uid) return;
+    try { localStorage.setItem(this.claveContadas(uid), JSON.stringify([...this.contadas])); } catch { /* sin almacenamiento */ }
+  }
+
+  /**
+   * «Recorre RECUAPP»: al desplazarse (en cualquier página o panel), cada sección de SECCIONES_JUEGO
+   * cuya mitad ya quedó por encima del borde inferior de la pantalla se reporta como vio_seccion.
+   */
+  private vigilarSecciones(): void {
+    if (typeof document === 'undefined') return;
+    let marco = 0;
+    const medir = () => {
+      marco = 0;
+      if (!this.usuario) return;
+      for (const s of SECCIONES_JUEGO) {
+        if (this.yaContada('vio_seccion', s.codigo)) continue;
+        const el = document.querySelector(s.selector);
+        if (el && pasoLaMitad(el, s.umbral)) void this.contar('vio_seccion', s.codigo);
+      }
+    };
+    const alMover = () => { if (!marco) marco = requestAnimationFrame(medir); };
+    document.addEventListener('scroll', alMover, { capture: true, passive: true });
   }
 
   private async alCambiarUsuario(uid: string | null): Promise<void> {
@@ -77,7 +123,9 @@ export class JuegoService {
     this.ultimoMovimiento = null;
     this.puntaje.set(null);
     this.avisos.set([]);
+    this.contadas = new Set();
     if (!uid) return;
+    try { this.contadas = new Set(JSON.parse(localStorage.getItem(this.claveContadas(uid)) ?? '[]')); } catch { /* sin almacenamiento */ }
 
     await this.sincronizar(false);   // referencia: lo ganado antes de esta visita no se anuncia
     await this.registrarVisitaDelDia(uid);
@@ -92,12 +140,16 @@ export class JuegoService {
     try { localStorage.setItem(clave, hoy); } catch { /* sin almacenamiento */ }
   }
 
-  /** Reporta un evento del navegador. Silencioso ante errores: el juego nunca debe romper la vista. */
-  async registrar(tipo: 'visita_dia' | 'vio_secretaria', objeto = ''): Promise<void> {
-    if (!this.session.isLoggedIn()) return;
+  /**
+   * Reporta un evento del navegador; true si la base lo aceptó.
+   * Silencioso ante errores: el juego nunca debe romper la vista.
+   */
+  async registrar(tipo: 'visita_dia' | 'vio_secretaria' | 'vio_seccion', objeto = ''): Promise<boolean> {
+    if (!this.session.isLoggedIn()) return false;
     const { data, error } = await this.supabase.rpc('registrar_evento', { p_tipo: tipo, p_objeto: objeto });
-    if (error) { console.debug('[juego] registrar_evento', tipo, error.message); return; }
+    if (error) { console.debug('[juego] registrar_evento', tipo, error.message); return false; }
     if (Array.isArray(data) && data.length) await this.sincronizar();
+    return true;
   }
 
   /**

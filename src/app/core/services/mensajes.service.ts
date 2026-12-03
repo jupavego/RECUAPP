@@ -35,6 +35,16 @@ export interface Mensaje {
   creado: string;
 }
 
+export interface FiltroMensajes { dependencia?: string | null; estado?: EstadoMensaje | null; }
+
+export interface ResumenSecretaria {
+  dependencia: string;
+  dependencia_nombre: string | null;
+  total: number;
+  nuevos: number;
+  ultimo: string;
+}
+
 export const MOTIVOS: { k: MotivoMensaje; n: string }[] = [
   { k: 'pregunta', n: 'Pregunta' },
   { k: 'propuesta', n: 'Propuesta' },
@@ -68,11 +78,24 @@ export class MensajesService {
     return 'No pudimos enviar tu mensaje. Revisa tu conexión e intenta de nuevo; lo que escribiste sigue aquí.';
   }
 
-  /** Solo admin (RLS): los más recientes primero. */
-  async listar(limite = 100): Promise<Mensaje[] | null> {
-    const { data, error } = await this.supabase.from('mensajes').select('*').order('creado', { ascending: false }).limit(limite);
+  /**
+   * Solo admin (RLS): una página de mensajes, los más recientes primero, filtrada por secretaría y estado.
+   * Devuelve también cuántos hay en total con ese filtro, para saber si quedan más por cargar.
+   */
+  async listar(f: FiltroMensajes = {}, desde = 0, cuantos = 50): Promise<{ lista: Mensaje[]; total: number } | null> {
+    let q = this.supabase.from('mensajes').select('*', { count: 'exact' });
+    if (f.dependencia) q = q.eq('dependencia', f.dependencia);
+    if (f.estado) q = q.eq('estado', f.estado);
+    const { data, error, count } = await q.order('creado', { ascending: false }).range(desde, desde + cuantos - 1);
     if (error) { console.error('Error al leer los mensajes:', error.message); return null; }
-    return data as Mensaje[];
+    return { lista: data as Mensaje[], total: count ?? data.length };
+  }
+
+  /** Solo admin: por secretaría, cuántos mensajes hay y cuántos siguen nuevos (021_avisos_mensajes.sql). */
+  async resumen(): Promise<ResumenSecretaria[] | null> {
+    const { data, error } = await this.supabase.rpc('resumen_mensajes');
+    if (error) { console.error('Error al resumir los mensajes:', error.message); return null; }
+    return data as ResumenSecretaria[];
   }
 
   async marcar(id: string, estado: EstadoMensaje): Promise<boolean> {
