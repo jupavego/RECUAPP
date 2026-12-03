@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { ActividadBoletaComponent } from './actividad-boleta.component';
 import {
-  Actividad, ActividadesService, DatosActividad, EspacioPublico, LISTA_TIPOS, Modalidad, TIPOS, TipoActividad, Zona, planADatos,
+  Actividad, ActividadesService, DatosActividad, EspacioPublico, LISTA_TIPOS, Modalidad, Propuesta, TIPOS, TipoActividad, Zona, planADatos,
 } from '../services/actividades.service';
 import { CAMPOS_PLAN, CampoPlan, NOMBRE_CAMPO, PlanCatalogoService, SIN_PLAN, SeleccionPlan } from '../services/plan-catalogo.service';
 
@@ -222,6 +222,7 @@ const esHttps = (u: string) => /^https:\/\/\S+\.\S+/.test(u);
       <app-actividad-boleta [actividad]="previa()" [enlace]="false" />
       <p class="nota">
         @if (editando()) { Si cambias la fecha o el lugar, avisamos a quienes marcaron «Me interesa». }
+        @else if (propuesta()) { Al aprobarla se publica, se avisa a todas las personas con cuenta y {{ propuesta()!.autor_nombre }} recibe un aviso propio. }
         @else { Al publicarla, la verán en Interactuemos y les llegará un aviso a todas las personas con cuenta. }
       </p>
     </aside>
@@ -231,7 +232,7 @@ const esHttps = (u: string) => /^https:\/\/\S+\.\S+/.test(u);
   <div class="acciones">
     <button type="button" class="btn btn--quieto" (click)="cancelar.emit()">Cancelar</button>
     <button type="submit" class="btn btn--pri" [disabled]="enviando()">
-      {{ enviando() ? 'Guardando…' : (editando() ? 'Guardar cambios' : 'Publicar y avisar') }}
+      {{ enviando() ? 'Guardando…' : (editando() ? 'Guardar cambios' : (propuesta() ? 'Aprobar, publicar y avisar' : 'Publicar y avisar')) }}
     </button>
   </div>
 </form>
@@ -293,6 +294,8 @@ export class ActividadFormComponent {
   readonly dependencia = input.required<{ id: string; nombre: string }>();
   /** si viene, se edita esa actividad */
   readonly actividad = input<Actividad | null>(null);
+  /** si viene, se programa y publica esa propuesta ciudadana (aprobar_propuesta, 023) */
+  readonly propuesta = input<Propuesta | null>(null);
   readonly guardada = output<string>();
   readonly cancelar = output<void>();
 
@@ -378,6 +381,7 @@ export class ActividadFormComponent {
     this.srv.zonas().then(z => this.zonas.set(z));
     // al editar, el formulario arranca con lo guardado
     effect(() => { const a = this.actividad(); if (a) untracked(() => this.llenar(a)); });
+    effect(() => { const p = this.propuesta(); if (p) untracked(() => this.desdePropuesta(p)); });
   }
 
   private llenar(a: Actividad): void {
@@ -394,6 +398,16 @@ export class ActividadFormComponent {
     this.gratis.set(!a.costo); this.costo.set(a.costo ?? ''); this.contacto.set(a.contacto ?? '');
     this.inscripcion.set(a.inscripcion ?? ''); this.inscripcionUrl.set(a.inscripcion_url ?? ''); this.requisitos.set(a.requisitos ?? '');
     this.plan.set({ sector: a.plan_sector ?? '', linea: a.plan_linea ?? '', programa: a.plan_programa ?? '', producto: a.plan_producto ?? '' });
+  }
+
+  /** arranca con lo que propuso la ciudadanía; fecha y hora quedan para que la secretaría las fije */
+  private desdePropuesta(p: Propuesta): void {
+    this.tipo.set(p.tipo); this.titulo.set(p.titulo); this.descripcion.set(p.descripcion);
+    if (p.fecha_sugerida && p.fecha_sugerida >= this.hoy) this.fecha.set(p.fecha_sugerida);
+    const hora: Record<string, string> = { manana: '09:00', tarde: '15:00', noche: '18:30' };
+    if (p.franja_sugerida && hora[p.franja_sugerida]) this.horaIni.set(hora[p.franja_sugerida]);
+    this.lugar.set(p.lugar_sugerido ?? ''); this.zona.set(p.zona ?? ''); this.publico.set(p.publico ?? '');
+    this.plan.set({ sector: p.plan_sector ?? '', linea: p.plan_linea ?? '', programa: p.plan_programa ?? '', producto: p.plan_producto ?? '' });
   }
 
   val(e: Event): string { return (e.target as HTMLInputElement).value; }
@@ -450,7 +464,8 @@ export class ActividadFormComponent {
     this.intento.set(true);
     if (!this.valido() || this.enviando()) return;
     this.enviando.set(true); this.errEnvio.set(null);
-    const r = await this.srv.guardar(this.actividad()?.id ?? null, this.datos());
+    const prop = this.propuesta();
+    const r = prop ? await this.srv.aprobar(prop.id, this.datos()) : await this.srv.guardar(this.actividad()?.id ?? null, this.datos());
     this.enviando.set(false);
     if (r.error || !r.id) { this.errEnvio.set(r.error ?? 'No pudimos guardar.'); return; }
     this.guardada.emit(r.id);

@@ -145,6 +145,13 @@ import {
             }
           </aside>
         </div>
+        @if (a.propuesta_por) {
+          <p class="propuesta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>
+            <span>Esta actividad la propuso <b>{{ a.propuesta_por }}</b> y {{ a.dependencia_nombre }} la hizo realidad.
+              <a routerLink="/interactuemos/actividades/proponer">Propón la tuya</a></span>
+          </p>
+        }
         <p class="nota ficha__pie">Publicada por {{ a.autor_nombre }} · {{ a.dependencia_nombre }}</p>
       </article>
     } @else {
@@ -194,6 +201,11 @@ import {
     .ir { color: var(--c); font-weight: 700; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
     .ir:hover { text-decoration: underline; }
     .ficha__pie { padding: 0 1.8rem 1.4rem; margin: 0; }
+    .propuesta { display: flex; gap: .7rem; align-items: flex-start; margin: 0 1.8rem 1rem; padding: .85rem 1rem; border-radius: 12px;
+      background: color-mix(in srgb, #D99A14 12%, transparent); line-height: 1.45; }
+    .propuesta svg { flex: none; width: 22px; height: 22px; fill: none; stroke: #A87400; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .propuesta a { color: #A87400; font-weight: 700; }
+    @media (max-width: 799.98px) { .propuesta { margin: 0 1.3rem 1rem; } }
   `],
 })
 export class ActividadComponent {

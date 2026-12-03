@@ -58,6 +58,7 @@ import { Actividad, TIPOS, cuentaRegresiva, franja, hojaCalendario, yaPaso } fro
           </span>
         }
         @if (!a.costo) { <span class="gratis">Gratis</span> }
+        @if (a.propuesta_por) { <span class="idea" [title]="'Propuesta por ' + a.propuesta_por">Idea ciudadana</span> }
       </span>
     }
   </span>
@@ -125,6 +126,7 @@ import { Actividad, TIPOS, cuentaRegresiva, franja, hojaCalendario, yaPaso } fro
     .interes { display: inline-flex; gap: .25rem; align-items: center; color: #CF4F7A; font-weight: 700; }
     .interes svg { margin-top: 0; }
     .gratis { font-weight: 700; color: #3B7D22; }
+    .idea { font-weight: 700; color: #A87400; }
 
     .is-compacta { min-height: 104px; grid-template-columns: 76px 1fr; }
     .is-compacta::before, .is-compacta::after { left: 67px; }

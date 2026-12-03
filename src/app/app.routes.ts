@@ -51,6 +51,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/interactuemos/pages/actividades/actividades.component').then(m => m.ActividadesComponent),
   },
+  // la ciudadanía propone; la secretaría valida desde su ficha (va antes de :id)
+  {
+    path: 'interactuemos/actividades/proponer',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/proponer/proponer.component').then(m => m.ProponerComponent),
+  },
   {
     path: 'interactuemos/actividades/:id',
     loadComponent: () =>

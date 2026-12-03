@@ -62,6 +62,9 @@ export interface Actividad {
   interesados: number;
   creado: string;
   actualizado: string;
+  /** si salió de una propuesta ciudadana (023) */
+  propuesta?: string | null;
+  propuesta_por?: string | null;
 }
 
 /** lo que manda el formulario a guardar_actividad */
@@ -93,6 +96,44 @@ export interface DatosActividad {
   plan_producto: string | null;
 }
 
+export type FranjaSugerida = 'manana' | 'tarde' | 'noche' | 'fin_de_semana';
+export const FRANJAS: Record<FranjaSugerida, string> = {
+  manana: 'En la mañana', tarde: 'En la tarde', noche: 'En la noche', fin_de_semana: 'Fin de semana',
+};
+export type EstadoPropuesta = 'pendiente' | 'aprobada' | 'rechazada';
+
+/** lo que manda una persona al proponer (proponer_actividad, 023) */
+export interface DatosPropuesta {
+  dane: string;
+  dependencia: string;
+  titulo: string;
+  descripcion: string;
+  tipo: TipoActividad;
+  fecha_sugerida: string | null;
+  franja_sugerida: FranjaSugerida | null;
+  lugar_sugerido: string | null;
+  zona: string | null;
+  publico: string | null;
+  interesados_aprox: number | null;
+  plan_sector: string | null;
+  plan_linea: string | null;
+  plan_programa: string | null;
+  plan_producto: string | null;
+}
+
+export interface Propuesta extends DatosPropuesta {
+  id: string;
+  dependencia_nombre: string;
+  autor_nombre: string;
+  estado: EstadoPropuesta;
+  respuesta: string | null;
+  actividad: string | null;
+  resuelta: string | null;
+  creado: string;
+}
+
+const COLS_PROP = 'id, dane, dependencia, dependencia_nombre, autor_nombre, titulo, descripcion, tipo, fecha_sugerida, franja_sugerida, lugar_sugerido, zona, publico, interesados_aprox, plan_sector, plan_linea, plan_programa, plan_producto, estado, respuesta, actividad, resuelta, creado';
+
 /** un lugar público del catálogo del mapa territorial, para elegirlo como sitio de la actividad */
 export interface EspacioPublico {
   nombre: string;
@@ -105,7 +146,7 @@ export interface EspacioPublico {
 
 export interface Zona { codigo: string; nombre: string; clase: 'barrio' | 'vereda' | string; }
 
-const COLS = 'id, dane, dependencia, dependencia_nombre, autor_nombre, titulo, descripcion, tipo, inicio, fin, modalidad, lugar, direccion, zona, lat, lng, enlace_virtual, publico, cupos, costo, inscripcion, inscripcion_url, contacto, requisitos, plan_sector, plan_linea, plan_programa, plan_producto, estado, interesados, creado, actualizado';
+const COLS = 'id, dane, dependencia, dependencia_nombre, autor_nombre, titulo, descripcion, tipo, inicio, fin, modalidad, lugar, direccion, zona, lat, lng, enlace_virtual, publico, cupos, costo, inscripcion, inscripcion_url, contacto, requisitos, plan_sector, plan_linea, plan_programa, plan_producto, estado, interesados, creado, actualizado, propuesta, propuesta_por';
 
 /** id del municipio piloto en los datos del mapa territorial (public/data/mapa/puntos/49.json) */
 const ID_MAPA_PILOTO = 49;
@@ -121,6 +162,9 @@ function textoError(msg: string | undefined): string {
   if (m.includes('dependencia_inexistente')) return 'Esa dependencia no existe.';
   if (m.includes('actividad_inexistente'))   return 'Esta actividad ya no está disponible.';
   if (m.includes('sin_sesion'))              return 'Tu sesión terminó. Ingresa de nuevo.';
+  if (m.includes('propuesta_resuelta'))      return 'Otra persona ya resolvió esta propuesta. Recarga la página.';
+  if (m.includes('propuesta_inexistente'))   return 'Esta propuesta ya no está disponible.';
+  if (m.includes('falta_respuesta'))         return 'Cuéntale a quien propuso por qué (al menos 10 caracteres).';
   if (m.includes('check constraint'))        return 'Revisa los campos: algún texto es muy corto o muy largo, o falta el lugar o el enlace.';
   return 'No pudimos guardar la actividad. Revisa tu conexión y vuelve a intentarlo.';
 }
@@ -203,6 +247,58 @@ export class ActividadesService {
   async misIntereses(usuario: string): Promise<Set<string>> {
     const { data } = await this.supabase.from('actividad_intereses').select('actividad').eq('usuario', usuario);
     return new Set((data ?? []).map(r => r.actividad as string));
+  }
+
+  // ── propuestas de la ciudadanía (023) ──
+
+  async proponer(datos: DatosPropuesta): Promise<{ id?: string; error?: string }> {
+    const { data, error } = await this.supabase.rpc('proponer_actividad', { p_datos: datos });
+    if (error) {
+      const m = error.message ?? '';
+      if (m.includes('limite_diario')) return { error: 'Ya enviaste varias propuestas hoy. Vuelve mañana.' };
+      if (m.includes('check constraint')) return { error: 'Revisa los campos: el nombre o la descripción son muy cortos o muy largos.' };
+      return { error: textoError(m) };
+    }
+    return { id: data as string };
+  }
+
+  /** las propuestas de quien tiene la sesión */
+  async misPropuestas(usuario: string): Promise<Propuesta[]> {
+    const { data, error } = await this.supabase.from('actividad_propuestas').select(COLS_PROP)
+      .eq('autor', usuario).order('creado', { ascending: false }).limit(50);
+    if (error) throw error;
+    return (data ?? []) as Propuesta[];
+  }
+
+  /** las que le llegan a una secretaría (la RLS solo las muestra a sus funcionarios y a los admins) */
+  async propuestasDe(dep: string): Promise<Propuesta[]> {
+    const { data, error } = await this.supabase.from('actividad_propuestas').select(COLS_PROP)
+      .eq('dane', this.dane).eq('dependencia', dep)
+      .order('creado', { ascending: false }).limit(100);
+    if (error) throw error;
+    return (data ?? []) as Propuesta[];
+  }
+
+  /** publica la actividad a partir de la propuesta (queda enlazada y se avisa a quien la propuso) */
+  async aprobar(propuesta: string, datos: DatosActividad): Promise<{ id?: string; error?: string }> {
+    const { data, error } = await this.supabase.rpc('aprobar_propuesta', { p_id: propuesta, p_datos: datos });
+    return error ? { error: textoError(error.message) } : { id: data as string };
+  }
+
+  async rechazar(propuesta: string, respuesta: string): Promise<string | null> {
+    const { error } = await this.supabase.rpc('rechazar_propuesta', { p_id: propuesta, p_respuesta: respuesta });
+    return error ? textoError(error.message) : null;
+  }
+
+  async reasignar(propuesta: string, dependencia: string): Promise<string | null> {
+    const { error } = await this.supabase.rpc('reasignar_propuesta', { p_id: propuesta, p_dependencia: dependencia });
+    return error ? textoError(error.message) : null;
+  }
+
+  /** secretarías y dependencias a las que se puede proponer (referencias, 016) */
+  async dependencias(): Promise<{ id: string; nombre: string }[]> {
+    const r = await this.juego.referencias('dependencia', this.dane).catch(() => []);
+    return r.map(d => ({ id: d.codigo, nombre: d.nombre })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   }
 
   /** barrios y veredas del municipio (referencias, 016) */

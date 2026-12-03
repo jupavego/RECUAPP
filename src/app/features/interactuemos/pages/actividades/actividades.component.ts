@@ -61,6 +61,15 @@ import {
         </a>
       }
 
+      <!-- la ciudadanía también propone -->
+      <a class="idea" routerLink="/interactuemos/actividades/proponer">
+        <span class="idea__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        </span>
+        <span class="idea__txt"><b>¿Hace falta una capacitación o un taller?</b> Propónselo a la secretaría que corresponde: su equipo lo revisa y te responde.</span>
+        <span class="idea__ir" aria-hidden="true">Proponer →</span>
+      </a>
+
       <!-- filtros -->
       <div class="filtros">
         <div class="segmentos" role="tablist" aria-label="Cuándo">
@@ -141,6 +150,16 @@ import {
     .cartel__ir { align-self: end; font-weight: 800; white-space: nowrap; }
     @media (max-width: 699.98px) { .cartel { grid-template-columns: 1fr; padding: 1.3rem; gap: 1rem; } .cartel__fecha { justify-self: start; } .cartel__ir { justify-self: start; } }
 
+    .idea { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; margin-bottom: 1.6rem; border-radius: 16px; text-decoration: none;
+      color: inherit; background: var(--sup); border: 1.5px dashed color-mix(in srgb, #D99A14 60%, transparent); }
+    .idea:hover, .idea:focus-visible { border-style: solid; border-color: #D99A14; }
+    .idea__ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px 50% 50% 50%;
+      background: color-mix(in srgb, #D99A14 16%, transparent); color: #A87400; }
+    .idea__ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .idea__txt { flex: 1; color: var(--txt2); line-height: 1.45; }
+    .idea__txt b { color: var(--txt); }
+    .idea__ir { flex: none; font-weight: 800; color: #A87400; }
+    @media (max-width: 599.98px) { .idea { flex-wrap: wrap; } .idea__ir { width: 100%; padding-left: 60px; } }
     .filtros { display: grid; gap: .7rem; margin-bottom: 1.6rem; }
     .segmentos { justify-self: start; display: inline-flex; padding: 3px; border-radius: 12px; background: var(--sup); border: 1px solid var(--borde); }
     .segmentos button { min-height: 40px; padding: .3rem 1rem; border: 0; border-radius: 9px; background: transparent; font: inherit; font-weight: 700;
