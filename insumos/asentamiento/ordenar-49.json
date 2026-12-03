@@ -3,566 +3,489 @@
  "quitadas": {
   "complemento que repite el catastro": 116,
   "complemento repetido": 2,
-  "complemento sobre la calzada": 503
+  "complemento sobre la calzada": 102
  },
- "quedan": 44781,
- "con_puerta": 44398,
- "con_garaje": 7590,
- "muros_fachada": 176016,
- "medianeras": 35606,
+ "quedan": 45301,
+ "con_puerta": 44898,
+ "con_garaje": 8061,
+ "muros_fachada": 177461,
+ "medianeras": 36167,
  "catastro_quitado_por_via": [
   {
    "indice": 5617,
    "origen": 0,
    "lon": -75.437738,
    "lat": 6.383138,
-   "fraccion": 0.2
+   "fraccion": 0.25
   },
   {
    "indice": 5615,
    "origen": 0,
    "lon": -75.437433,
    "lat": 6.383105,
-   "fraccion": 1.84
+   "fraccion": 2.1
   },
   {
    "indice": 5614,
    "origen": 0,
    "lon": -75.437793,
    "lat": 6.382894,
-   "fraccion": 1.89
+   "fraccion": 2.13
   },
   {
    "indice": 5613,
    "origen": 0,
    "lon": -75.438049,
    "lat": 6.38257,
-   "fraccion": 1.36
-  },
-  {
-   "indice": 9775,
-   "origen": 1,
-   "lon": -75.42364,
-   "lat": 6.395779,
-   "fraccion": 4.74
+   "fraccion": 1.62
   },
   {
    "indice": 16442,
    "origen": 1,
    "lon": -75.433003,
    "lat": 6.399617,
-   "fraccion": 1.44
-  },
-  {
-   "indice": 17206,
-   "origen": 1,
-   "lon": -75.418947,
-   "lat": 6.369679,
-   "fraccion": 3.22
-  },
-  {
-   "indice": 14173,
-   "origen": 1,
-   "lon": -75.417922,
-   "lat": 6.374426,
-   "fraccion": 1.81
-  },
-  {
-   "indice": 13415,
-   "origen": 1,
-   "lon": -75.479014,
-   "lat": 6.388409,
-   "fraccion": 1.75
+   "fraccion": 1.73
   },
   {
    "indice": 7793,
    "origen": 0,
    "lon": -75.455402,
    "lat": 6.368472,
-   "fraccion": 2.01
-  },
-  {
-   "indice": 12020,
-   "origen": 1,
-   "lon": -75.455663,
-   "lat": 6.359895,
-   "fraccion": 1.54
+   "fraccion": 2.49
   },
   {
    "indice": 16583,
    "origen": 1,
    "lon": -75.445708,
    "lat": 6.395465,
-   "fraccion": 1.87
+   "fraccion": 2.17
   },
   {
-   "indice": 12575,
+   "indice": 8483,
    "origen": 1,
-   "lon": -75.462394,
-   "lat": 6.383752,
-   "fraccion": 0.96
-  },
-  {
-   "indice": 13221,
-   "origen": 1,
-   "lon": -75.455465,
-   "lat": 6.371132,
-   "fraccion": 1.81
-  },
-  {
-   "indice": 12021,
-   "origen": 1,
-   "lon": -75.455665,
-   "lat": 6.359724,
-   "fraccion": 2.07
-  },
-  {
-   "indice": 17747,
-   "origen": 1,
-   "lon": -75.429702,
-   "lat": 6.41051,
-   "fraccion": 1.54
-  },
-  {
-   "indice": 7590,
-   "origen": 0,
-   "lon": -75.433356,
-   "lat": 6.403788,
-   "fraccion": 1.73
-  },
-  {
-   "indice": 19145,
-   "origen": 1,
-   "lon": -75.440888,
-   "lat": 6.40007,
-   "fraccion": 1.68
+   "lon": -75.466386,
+   "lat": 6.360747,
+   "fraccion": 2.08
   },
   {
    "indice": 5616,
    "origen": 0,
    "lon": -75.438027,
    "lat": 6.383722,
-   "fraccion": 2.13
+   "fraccion": 2.58
   },
   {
-   "indice": 8115,
-   "origen": 1,
-   "lon": -75.405418,
-   "lat": 6.362618,
-   "fraccion": 2.19
-  },
-  {
-   "indice": 8400,
-   "origen": 1,
-   "lon": -75.472679,
-   "lat": 6.404866,
-   "fraccion": 1.28
-  },
-  {
-   "indice": 6602,
+   "indice": 7590,
    "origen": 0,
-   "lon": -75.435454,
-   "lat": 6.367046,
-   "fraccion": 1.45
+   "lon": -75.433356,
+   "lat": 6.403788,
+   "fraccion": 1.89
   },
   {
-   "indice": 14551,
+   "indice": 12021,
    "origen": 1,
-   "lon": -75.460079,
-   "lat": 6.375929,
-   "fraccion": 1.77
+   "lon": -75.455665,
+   "lat": 6.359724,
+   "fraccion": 2.09
   },
   {
-   "indice": 20762,
+   "indice": 19145,
    "origen": 1,
-   "lon": -75.421876,
-   "lat": 6.380518,
-   "fraccion": 0.65
+   "lon": -75.440888,
+   "lat": 6.40007,
+   "fraccion": 1.9
   },
   {
-   "indice": 19810,
+   "indice": 12020,
    "origen": 1,
-   "lon": -75.420209,
-   "lat": 6.390253,
-   "fraccion": 1.4
+   "lon": -75.455663,
+   "lat": 6.359895,
+   "fraccion": 1.43
+  },
+  {
+   "indice": 12575,
+   "origen": 1,
+   "lon": -75.462394,
+   "lat": 6.383752,
+   "fraccion": 0.83
   },
   {
    "indice": 18910,
    "origen": 1,
    "lon": -75.440457,
    "lat": 6.402117,
-   "fraccion": 1.54
-  },
-  {
-   "indice": 2175,
-   "origen": 0,
-   "lon": -75.447986,
-   "lat": 6.376333,
-   "fraccion": 1.18
-  },
-  {
-   "indice": 5643,
-   "origen": 0,
-   "lon": -75.437679,
-   "lat": 6.382148,
-   "fraccion": 1.7
-  },
-  {
-   "indice": 17846,
-   "origen": 1,
-   "lon": -75.420318,
-   "lat": 6.376148,
-   "fraccion": 1.39
-  },
-  {
-   "indice": 18079,
-   "origen": 1,
-   "lon": -75.464329,
-   "lat": 6.372762,
-   "fraccion": 1.48
-  },
-  {
-   "indice": 18799,
-   "origen": 1,
-   "lon": -75.4534,
-   "lat": 6.352667,
-   "fraccion": 1.66
+   "fraccion": 1.8
   },
   {
    "indice": 13008,
    "origen": 1,
    "lon": -75.465544,
    "lat": 6.397651,
-   "fraccion": 1.9
+   "fraccion": 2.28
   },
   {
-   "indice": 12000,
+   "indice": 18079,
    "origen": 1,
-   "lon": -75.452249,
-   "lat": 6.357135,
-   "fraccion": 1.74
+   "lon": -75.464329,
+   "lat": 6.372762,
+   "fraccion": 1.7
   },
   {
-   "indice": 8019,
-   "origen": 1,
-   "lon": -75.429519,
-   "lat": 6.329979,
-   "fraccion": 1.92
-  },
-  {
-   "indice": 5584,
+   "indice": 6602,
    "origen": 0,
-   "lon": -75.425021,
-   "lat": 6.388904,
-   "fraccion": 2.57
+   "lon": -75.435454,
+   "lat": 6.367046,
+   "fraccion": 1.44
   },
   {
-   "indice": 5395,
-   "origen": 0,
-   "lon": -75.428285,
-   "lat": 6.387849,
-   "fraccion": 1.85
-  },
-  {
-   "indice": 12877,
+   "indice": 8400,
    "origen": 1,
-   "lon": -75.449869,
-   "lat": 6.355779,
-   "fraccion": 1.32
+   "lon": -75.472679,
+   "lat": 6.404866,
+   "fraccion": 1.24
   },
   {
-   "indice": 6786,
-   "origen": 0,
-   "lon": -75.436174,
-   "lat": 6.400569,
-   "fraccion": 1.92
-  },
-  {
-   "indice": 17496,
+   "indice": 13221,
    "origen": 1,
-   "lon": -75.428785,
-   "lat": 6.408458,
-   "fraccion": 1.5
-  },
-  {
-   "indice": 6434,
-   "origen": 0,
-   "lon": -75.433143,
-   "lat": 6.404275,
-   "fraccion": 1.63
-  },
-  {
-   "indice": 13688,
-   "origen": 1,
-   "lon": -75.464129,
-   "lat": 6.399647,
-   "fraccion": 1.94
+   "lon": -75.455465,
+   "lat": 6.371132,
+   "fraccion": 1.41
   },
   {
    "indice": 6779,
    "origen": 0,
    "lon": -75.435362,
    "lat": 6.400741,
-   "fraccion": 1.5
+   "fraccion": 1.9
+  },
+  {
+   "indice": 6786,
+   "origen": 0,
+   "lon": -75.436174,
+   "lat": 6.400569,
+   "fraccion": 2.2
   },
   {
    "indice": 6436,
    "origen": 0,
    "lon": -75.433957,
    "lat": 6.402805,
-   "fraccion": 1.92
+   "fraccion": 2.29
   },
   {
-   "indice": 19472,
+   "indice": 13688,
    "origen": 1,
-   "lon": -75.417082,
-   "lat": 6.385405,
-   "fraccion": 3.03
+   "lon": -75.464129,
+   "lat": 6.399647,
+   "fraccion": 2.18
   },
   {
-   "indice": 17049,
+   "indice": 15947,
    "origen": 1,
-   "lon": -75.429817,
-   "lat": 6.409969,
-   "fraccion": 4.45
-  },
-  {
-   "indice": 14631,
-   "origen": 1,
-   "lon": -75.459865,
-   "lat": 6.373946,
-   "fraccion": 1.71
-  },
-  {
-   "indice": 19754,
-   "origen": 1,
-   "lon": -75.410232,
-   "lat": 6.391568,
-   "fraccion": 5.31
-  },
-  {
-   "indice": 17707,
-   "origen": 1,
-   "lon": -75.433278,
-   "lat": 6.356405,
-   "fraccion": 1.78
-  },
-  {
-   "indice": 16553,
-   "origen": 1,
-   "lon": -75.439689,
-   "lat": 6.356791,
-   "fraccion": 1.26
-  },
-  {
-   "indice": 6452,
-   "origen": 0,
-   "lon": -75.43508,
-   "lat": 6.367018,
-   "fraccion": 1.78
+   "lon": -75.42881,
+   "lat": 6.408338,
+   "fraccion": 1.7
   },
   {
    "indice": 6775,
    "origen": 0,
    "lon": -75.434941,
    "lat": 6.401985,
-   "fraccion": 2.09
+   "fraccion": 2.6
   },
   {
-   "indice": 6951,
-   "origen": 0,
-   "lon": -75.4486,
-   "lat": 6.380845,
-   "fraccion": 1.74
-  },
-  {
-   "indice": 74,
-   "origen": 0,
-   "lon": -75.438509,
-   "lat": 6.372832,
-   "fraccion": 1.43
-  },
-  {
-   "indice": 20179,
+   "indice": 17254,
    "origen": 1,
-   "lon": -75.479601,
-   "lat": 6.379854,
-   "fraccion": 2.01
+   "lon": -75.434574,
+   "lat": 6.410154,
+   "fraccion": 1.79
   },
   {
-   "indice": 1133,
-   "origen": 0,
-   "lon": -75.443591,
-   "lat": 6.376906,
-   "fraccion": 0.63
-  },
-  {
-   "indice": 19251,
+   "indice": 16553,
    "origen": 1,
-   "lon": -75.446551,
-   "lat": 6.401766,
-   "fraccion": 3.46
+   "lon": -75.439689,
+   "lat": 6.356791,
+   "fraccion": 1.49
   },
   {
-   "indice": 5429,
+   "indice": 5584,
    "origen": 0,
-   "lon": -75.426293,
-   "lat": 6.389122,
-   "fraccion": 1.35
+   "lon": -75.425021,
+   "lat": 6.388904,
+   "fraccion": 2.56
   },
   {
-   "indice": 11791,
+   "indice": 13415,
    "origen": 1,
-   "lon": -75.449289,
-   "lat": 6.418824,
-   "fraccion": 2.24
+   "lon": -75.479014,
+   "lat": 6.388409,
+   "fraccion": 1.01
+  },
+  {
+   "indice": 6452,
+   "origen": 0,
+   "lon": -75.43508,
+   "lat": 6.367018,
+   "fraccion": 2.07
   },
   {
    "indice": 9812,
    "origen": 1,
    "lon": -75.464138,
    "lat": 6.356271,
-   "fraccion": 1.52
+   "fraccion": 2.07
   },
   {
-   "indice": 4839,
+   "indice": 6785,
    "origen": 0,
-   "lon": -75.44085,
-   "lat": 6.374115,
-   "fraccion": 1.61
+   "lon": -75.436105,
+   "lat": 6.400662,
+   "fraccion": 1.49
   },
   {
-   "indice": 10884,
+   "indice": 6455,
+   "origen": 0,
+   "lon": -75.435591,
+   "lat": 6.366847,
+   "fraccion": 1.5
+  },
+  {
+   "indice": 6951,
+   "origen": 0,
+   "lon": -75.4486,
+   "lat": 6.380845,
+   "fraccion": 2.02
+  },
+  {
+   "indice": 1133,
+   "origen": 0,
+   "lon": -75.443591,
+   "lat": 6.376906,
+   "fraccion": 0.78
+  },
+  {
+   "indice": 6434,
+   "origen": 0,
+   "lon": -75.433143,
+   "lat": 6.404275,
+   "fraccion": 1.55
+  },
+  {
+   "indice": 11791,
    "origen": 1,
-   "lon": -75.416078,
-   "lat": 6.357278,
-   "fraccion": 1.28
+   "lon": -75.449289,
+   "lat": 6.418824,
+   "fraccion": 2.78
+  },
+  {
+   "indice": 21121,
+   "origen": 1,
+   "lon": -75.422347,
+   "lat": 6.395991,
+   "fraccion": 2.79
+  },
+  {
+   "indice": 18799,
+   "origen": 1,
+   "lon": -75.4534,
+   "lat": 6.352667,
+   "fraccion": 1.35
   },
   {
    "indice": 19843,
    "origen": 1,
    "lon": -75.433785,
    "lat": 6.383216,
-   "fraccion": 1.34
+   "fraccion": 1.59
   },
   {
-   "indice": 14927,
-   "origen": 1,
-   "lon": -75.412047,
-   "lat": 6.386769,
-   "fraccion": 1.08
-  },
-  {
-   "indice": 15584,
-   "origen": 1,
-   "lon": -75.412014,
-   "lat": 6.387376,
-   "fraccion": 1.44
-  },
-  {
-   "indice": 3321,
+   "indice": 4839,
    "origen": 0,
-   "lon": -75.450356,
-   "lat": 6.37746,
-   "fraccion": 1.49
+   "lon": -75.44085,
+   "lat": 6.374115,
+   "fraccion": 1.83
   },
   {
-   "indice": 7279,
+   "indice": 5429,
    "origen": 0,
-   "lon": -75.431618,
-   "lat": 6.405994,
-   "fraccion": 1.66
+   "lon": -75.426293,
+   "lat": 6.389122,
+   "fraccion": 1.46
   },
   {
-   "indice": 10058,
+   "indice": 5395,
+   "origen": 0,
+   "lon": -75.428285,
+   "lat": 6.387849,
+   "fraccion": 1.47
+  },
+  {
+   "indice": 12000,
    "origen": 1,
-   "lon": -75.460906,
-   "lat": 6.354228,
-   "fraccion": 1.29
+   "lon": -75.452249,
+   "lat": 6.357135,
+   "fraccion": 1.31
   },
   {
    "indice": 4625,
    "origen": 0,
    "lon": -75.441042,
    "lat": 6.373905,
-   "fraccion": 1.88
+   "fraccion": 2.22
   },
   {
-   "indice": 6520,
-   "origen": 0,
-   "lon": -75.433537,
-   "lat": 6.403451,
-   "fraccion": 1.81
-  },
-  {
-   "indice": 3866,
-   "origen": 0,
-   "lon": -75.449426,
-   "lat": 6.378489,
-   "fraccion": 1.28
-  },
-  {
-   "indice": 19256,
+   "indice": 8019,
    "origen": 1,
-   "lon": -75.434652,
-   "lat": 6.372712,
-   "fraccion": 1.58
+   "lon": -75.429519,
+   "lat": 6.329979,
+   "fraccion": 1.42
   },
   {
-   "indice": 4554,
-   "origen": 0,
-   "lon": -75.447051,
-   "lat": 6.373829,
-   "fraccion": 1.71
-  },
-  {
-   "indice": 12434,
+   "indice": 17496,
    "origen": 1,
-   "lon": -75.453135,
-   "lat": 6.368422,
-   "fraccion": 2.01
-  },
-  {
-   "indice": 9286,
-   "origen": 1,
-   "lon": -75.450412,
-   "lat": 6.356801,
-   "fraccion": 5.69
+   "lon": -75.428785,
+   "lat": 6.408458,
+   "fraccion": 1.19
   },
   {
    "indice": 20761,
    "origen": 1,
    "lon": -75.422051,
    "lat": 6.37963,
-   "fraccion": 1.29
+   "fraccion": 1.58
   },
   {
-   "indice": 17828,
+   "indice": 12434,
    "origen": 1,
-   "lon": -75.420713,
-   "lat": 6.370019,
-   "fraccion": 1.99
+   "lon": -75.453135,
+   "lat": 6.368422,
+   "fraccion": 2.38
+  },
+  {
+   "indice": 6520,
+   "origen": 0,
+   "lon": -75.433537,
+   "lat": 6.403451,
+   "fraccion": 2.01
+  },
+  {
+   "indice": 3544,
+   "origen": 0,
+   "lon": -75.441141,
+   "lat": 6.373816,
+   "fraccion": 1.46
+  },
+  {
+   "indice": 19256,
+   "origen": 1,
+   "lon": -75.434652,
+   "lat": 6.372712,
+   "fraccion": 1.82
+  },
+  {
+   "indice": 20179,
+   "origen": 1,
+   "lon": -75.479601,
+   "lat": 6.379854,
+   "fraccion": 1.81
+  },
+  {
+   "indice": 6810,
+   "origen": 0,
+   "lon": -75.434927,
+   "lat": 6.401903,
+   "fraccion": 2.39
+  },
+  {
+   "indice": 9205,
+   "origen": 1,
+   "lon": -75.428132,
+   "lat": 6.407855,
+   "fraccion": 2.13
+  },
+  {
+   "indice": 6758,
+   "origen": 0,
+   "lon": -75.434536,
+   "lat": 6.401206,
+   "fraccion": 2.09
+  },
+  {
+   "indice": 13091,
+   "origen": 1,
+   "lon": -75.47476,
+   "lat": 6.400807,
+   "fraccion": 1.75
+  },
+  {
+   "indice": 10058,
+   "origen": 1,
+   "lon": -75.460906,
+   "lat": 6.354228,
+   "fraccion": 1.3
+  },
+  {
+   "indice": 9579,
+   "origen": 1,
+   "lon": -75.453874,
+   "lat": 6.355599,
+   "fraccion": 1.45
+  },
+  {
+   "indice": 7003,
+   "origen": 0,
+   "lon": -75.434476,
+   "lat": 6.367706,
+   "fraccion": 2.45
+  },
+  {
+   "indice": 7279,
+   "origen": 0,
+   "lon": -75.431618,
+   "lat": 6.405994,
+   "fraccion": 1.6
+  },
+  {
+   "indice": 5157,
+   "origen": 0,
+   "lon": -75.435666,
+   "lat": 6.367281,
+   "fraccion": 2.44
   },
   {
    "indice": 6522,
    "origen": 0,
    "lon": -75.433931,
    "lat": 6.402863,
-   "fraccion": 2.03
+   "fraccion": 2.17
   },
   {
-   "indice": 19377,
-   "origen": 1,
-   "lon": -75.421957,
-   "lat": 6.384895,
-   "fraccion": 2.03
+   "indice": 2578,
+   "origen": 0,
+   "lon": -75.437969,
+   "lat": 6.374305,
+   "fraccion": 1.58
   },
   {
-   "indice": 17903,
-   "origen": 1,
-   "lon": -75.439708,
-   "lat": 6.397798,
-   "fraccion": 1.26
+   "indice": 7407,
+   "origen": 0,
+   "lon": -75.437296,
+   "lat": 6.368501,
+   "fraccion": 2.31
+  },
+  {
+   "indice": 6755,
+   "origen": 0,
+   "lon": -75.434486,
+   "lat": 6.401235,
+   "fraccion": 2.58
+  },
+  {
+   "indice": 5339,
+   "origen": 0,
+   "lon": -75.433875,
+   "lat": 6.368206,
+   "fraccion": 2.4
   },
   {
    "indice": 19795,
@@ -572,123 +495,25 @@
    "fraccion": 0.46
   },
   {
-   "indice": 9205,
-   "origen": 1,
-   "lon": -75.428132,
-   "lat": 6.407855,
-   "fraccion": 1.78
-  },
-  {
-   "indice": 7048,
+   "indice": 4554,
    "origen": 0,
-   "lon": -75.437324,
-   "lat": 6.367425,
-   "fraccion": 1.86
-  },
-  {
-   "indice": 13091,
-   "origen": 1,
-   "lon": -75.47476,
-   "lat": 6.400807,
-   "fraccion": 1.48
-  },
-  {
-   "indice": 8401,
-   "origen": 1,
-   "lon": -75.472698,
-   "lat": 6.404841,
+   "lon": -75.447051,
+   "lat": 6.373829,
    "fraccion": 1.55
   },
   {
-   "indice": 6755,
-   "origen": 0,
-   "lon": -75.434486,
-   "lat": 6.401235,
-   "fraccion": 2.33
-  },
-  {
-   "indice": 7003,
-   "origen": 0,
-   "lon": -75.434476,
-   "lat": 6.367706,
-   "fraccion": 2.03
-  },
-  {
-   "indice": 17974,
+   "indice": 17931,
    "origen": 1,
-   "lon": -75.442643,
-   "lat": 6.399743,
-   "fraccion": 1.9
+   "lon": -75.44313,
+   "lat": 6.400665,
+   "fraccion": 2.18
   },
   {
-   "indice": 21121,
+   "indice": 20951,
    "origen": 1,
-   "lon": -75.422347,
-   "lat": 6.395991,
-   "fraccion": 1.75
-  },
-  {
-   "indice": 13565,
-   "origen": 1,
-   "lon": -75.466916,
-   "lat": 6.394028,
-   "fraccion": 1.3
-  },
-  {
-   "indice": 18670,
-   "origen": 1,
-   "lon": -75.452676,
-   "lat": 6.380512,
-   "fraccion": 5.51
-  },
-  {
-   "indice": 7280,
-   "origen": 0,
-   "lon": -75.431673,
-   "lat": 6.405978,
-   "fraccion": 1.45
-  },
-  {
-   "indice": 18548,
-   "origen": 1,
-   "lon": -75.432604,
-   "lat": 6.369558,
-   "fraccion": 1.52
-  },
-  {
-   "indice": 13509,
-   "origen": 1,
-   "lon": -75.459304,
-   "lat": 6.376291,
-   "fraccion": 1.42
-  },
-  {
-   "indice": 19969,
-   "origen": 1,
-   "lon": -75.443113,
-   "lat": 6.4022,
-   "fraccion": 3.04
-  },
-  {
-   "indice": 19221,
-   "origen": 1,
-   "lon": -75.413617,
-   "lat": 6.381508,
-   "fraccion": 2.4
-  },
-  {
-   "indice": 5157,
-   "origen": 0,
-   "lon": -75.435666,
-   "lat": 6.367281,
-   "fraccion": 2.0
-  },
-  {
-   "indice": 6810,
-   "origen": 0,
-   "lon": -75.434927,
-   "lat": 6.401903,
-   "fraccion": 1.83
+   "lon": -75.417527,
+   "lat": 6.386765,
+   "fraccion": 2.43
   },
   {
    "indice": 3672,
@@ -698,39 +523,11 @@
    "fraccion": 0.63
   },
   {
-   "indice": 3695,
-   "origen": 0,
-   "lon": -75.440723,
-   "lat": 6.374238,
-   "fraccion": 2.18
-  },
-  {
-   "indice": 2913,
-   "origen": 0,
-   "lon": -75.438018,
-   "lat": 6.372869,
-   "fraccion": 1.31
-  },
-  {
-   "indice": 7407,
-   "origen": 0,
-   "lon": -75.437296,
-   "lat": 6.368501,
-   "fraccion": 1.9
-  },
-  {
-   "indice": 14415,
+   "indice": 8993,
    "origen": 1,
-   "lon": -75.451735,
-   "lat": 6.35536,
-   "fraccion": 3.06
-  },
-  {
-   "indice": 6778,
-   "origen": 0,
-   "lon": -75.435286,
-   "lat": 6.400846,
-   "fraccion": 1.52
+   "lon": -75.466071,
+   "lat": 6.399933,
+   "fraccion": 1.51
   },
   {
    "indice": 2059,
@@ -740,11 +537,11 @@
    "fraccion": 0.63
   },
   {
-   "indice": 10022,
-   "origen": 1,
-   "lon": -75.463576,
-   "lat": 6.416665,
-   "fraccion": 2.11
+   "indice": 782,
+   "origen": 0,
+   "lon": -75.447012,
+   "lat": 6.373673,
+   "fraccion": 2.22
   },
   {
    "indice": 3078,
@@ -754,25 +551,25 @@
    "fraccion": 0.63
   },
   {
-   "indice": 4445,
+   "indice": 7048,
    "origen": 0,
-   "lon": -75.446167,
-   "lat": 6.378017,
-   "fraccion": 2.27
+   "lon": -75.437324,
+   "lat": 6.367425,
+   "fraccion": 1.62
   },
   {
-   "indice": 13212,
+   "indice": 19221,
    "origen": 1,
-   "lon": -75.460439,
-   "lat": 6.403982,
-   "fraccion": 1.6
+   "lon": -75.413617,
+   "lat": 6.381508,
+   "fraccion": 2.25
   },
   {
-   "indice": 17931,
+   "indice": 16222,
    "origen": 1,
-   "lon": -75.44313,
-   "lat": 6.400665,
-   "fraccion": 1.99
+   "lon": -75.480909,
+   "lat": 6.392271,
+   "fraccion": 2.25
   },
   {
    "indice": 3303,
@@ -782,60 +579,60 @@
    "fraccion": 0.62
   },
   {
-   "indice": 9863,
-   "origen": 1,
-   "lon": -75.476383,
-   "lat": 6.400631,
-   "fraccion": 1.55
-  },
-  {
-   "indice": 17142,
-   "origen": 1,
-   "lon": -75.409856,
-   "lat": 6.365239,
-   "fraccion": 3.66
-  },
-  {
-   "indice": 5339,
+   "indice": 2361,
    "origen": 0,
-   "lon": -75.433875,
-   "lat": 6.368206,
+   "lon": -75.438095,
+   "lat": 6.373468,
    "fraccion": 1.97
   },
   {
-   "indice": 782,
+   "indice": 7280,
    "origen": 0,
-   "lon": -75.447012,
-   "lat": 6.373673,
-   "fraccion": 2.02
+   "lon": -75.431673,
+   "lat": 6.405978,
+   "fraccion": 1.28
   },
   {
-   "indice": 4390,
-   "origen": 0,
-   "lon": -75.449648,
-   "lat": 6.376317,
-   "fraccion": 2.05
-  },
-  {
-   "indice": 6758,
-   "origen": 0,
-   "lon": -75.434536,
-   "lat": 6.401206,
-   "fraccion": 1.41
-  },
-  {
-   "indice": 11227,
+   "indice": 7907,
    "origen": 1,
-   "lon": -75.456961,
-   "lat": 6.353081,
-   "fraccion": 1.26
+   "lon": -75.433736,
+   "lat": 6.403671,
+   "fraccion": 1.13
   },
   {
-   "indice": 8841,
+   "indice": 11116,
    "origen": 1,
-   "lon": -75.46672,
-   "lat": 6.394108,
-   "fraccion": 1.36
+   "lon": -75.4459,
+   "lat": 6.417212,
+   "fraccion": 2.32
+  },
+  {
+   "indice": 3695,
+   "origen": 0,
+   "lon": -75.440723,
+   "lat": 6.374238,
+   "fraccion": 1.85
+  },
+  {
+   "indice": 17267,
+   "origen": 1,
+   "lon": -75.440583,
+   "lat": 6.403355,
+   "fraccion": 1.61
+  },
+  {
+   "indice": 7065,
+   "origen": 0,
+   "lon": -75.435645,
+   "lat": 6.362981,
+   "fraccion": 1.43
+  },
+  {
+   "indice": 6778,
+   "origen": 0,
+   "lon": -75.435286,
+   "lat": 6.400846,
+   "fraccion": 1.29
   },
   {
    "indice": 4869,
@@ -845,375 +642,165 @@
    "fraccion": 0.65
   },
   {
-   "indice": 2184,
-   "origen": 0,
-   "lon": -75.447579,
-   "lat": 6.37584,
-   "fraccion": 1.11
-  },
-  {
-   "indice": 16222,
+   "indice": 18892,
    "origen": 1,
-   "lon": -75.480909,
-   "lat": 6.392271,
-   "fraccion": 1.97
-  },
-  {
-   "indice": 20951,
-   "origen": 1,
-   "lon": -75.417527,
-   "lat": 6.386765,
-   "fraccion": 1.96
-  },
-  {
-   "indice": 12944,
-   "origen": 1,
-   "lon": -75.447062,
-   "lat": 6.35602,
-   "fraccion": 1.31
-  },
-  {
-   "indice": 2361,
-   "origen": 0,
-   "lon": -75.438095,
-   "lat": 6.373468,
-   "fraccion": 1.65
-  },
-  {
-   "indice": 12747,
-   "origen": 1,
-   "lon": -75.461896,
-   "lat": 6.39493,
-   "fraccion": 0.98
-  },
-  {
-   "indice": 12033,
-   "origen": 1,
-   "lon": -75.461905,
-   "lat": 6.394895,
-   "fraccion": 3.0
-  },
-  {
-   "indice": 923,
-   "origen": 0,
-   "lon": -75.432827,
-   "lat": 6.386725,
-   "fraccion": 1.96
-  },
-  {
-   "indice": 12240,
-   "origen": 1,
-   "lon": -75.465111,
-   "lat": 6.421179,
-   "fraccion": 0.93
-  },
-  {
-   "indice": 6408,
-   "origen": 0,
-   "lon": -75.446566,
-   "lat": 6.377397,
-   "fraccion": 1.67
-  },
-  {
-   "indice": 14374,
-   "origen": 1,
-   "lon": -75.451832,
-   "lat": 6.366786,
-   "fraccion": 1.85
-  },
-  {
-   "indice": 13586,
-   "origen": 1,
-   "lon": -75.452247,
-   "lat": 6.357136,
-   "fraccion": 1.75
-  },
-  {
-   "indice": 10817,
-   "origen": 1,
-   "lon": -75.46106,
-   "lat": 6.352377,
-   "fraccion": 2.54
-  },
-  {
-   "indice": 7275,
-   "origen": 0,
-   "lon": -75.431547,
-   "lat": 6.406039,
-   "fraccion": 2.03
-  },
-  {
-   "indice": 17267,
-   "origen": 1,
-   "lon": -75.440583,
-   "lat": 6.403355,
-   "fraccion": 1.34
-  },
-  {
-   "indice": 11982,
-   "origen": 1,
-   "lon": -75.453462,
-   "lat": 6.408692,
-   "fraccion": 1.4
-  },
-  {
-   "indice": 19855,
-   "origen": 1,
-   "lon": -75.449656,
-   "lat": 6.404297,
-   "fraccion": 1.84
-  },
-  {
-   "indice": 6865,
-   "origen": 0,
-   "lon": -75.44341,
-   "lat": 6.376328,
-   "fraccion": 1.55
-  },
-  {
-   "indice": 1995,
-   "origen": 0,
-   "lon": -75.44813,
-   "lat": 6.374629,
-   "fraccion": 1.07
-  },
-  {
-   "indice": 18265,
-   "origen": 1,
-   "lon": -75.444599,
-   "lat": 6.398697,
-   "fraccion": 1.85
-  },
-  {
-   "indice": 7470,
-   "origen": 0,
-   "lon": -75.442535,
-   "lat": 6.379326,
-   "fraccion": 1.52
+   "lon": -75.4738,
+   "lat": 6.368493,
+   "fraccion": 1.35
   },
   {
    "indice": 2940,
    "origen": 0,
    "lon": -75.449111,
    "lat": 6.376743,
-   "fraccion": 1.52
+   "fraccion": 1.82
   },
   {
-   "indice": 2971,
-   "origen": 0,
-   "lon": -75.44698,
-   "lat": 6.380005,
-   "fraccion": 1.95
+   "indice": 18265,
+   "origen": 1,
+   "lon": -75.444599,
+   "lat": 6.398697,
+   "fraccion": 2.11
   },
   {
-   "indice": 7362,
+   "indice": 19969,
+   "origen": 1,
+   "lon": -75.443113,
+   "lat": 6.4022,
+   "fraccion": 2.26
+  },
+  {
+   "indice": 7275,
    "origen": 0,
-   "lon": -75.448856,
-   "lat": 6.37798,
-   "fraccion": 2.06
+   "lon": -75.431547,
+   "lat": 6.406039,
+   "fraccion": 2.1
   },
   {
    "indice": 7004,
    "origen": 0,
    "lon": -75.434433,
    "lat": 6.367712,
-   "fraccion": 2.0
-  },
-  {
-   "indice": 11175,
-   "origen": 1,
-   "lon": -75.440525,
-   "lat": 6.359139,
-   "fraccion": 1.36
-  },
-  {
-   "indice": 6873,
-   "origen": 0,
-   "lon": -75.434491,
-   "lat": 6.367717,
-   "fraccion": 1.81
-  },
-  {
-   "indice": 14417,
-   "origen": 1,
-   "lon": -75.462129,
-   "lat": 6.394861,
-   "fraccion": 2.05
-  },
-  {
-   "indice": 5600,
-   "origen": 0,
-   "lon": -75.437401,
-   "lat": 6.381035,
-   "fraccion": 2.3
-  },
-  {
-   "indice": 2473,
-   "origen": 0,
-   "lon": -75.449784,
-   "lat": 6.380133,
-   "fraccion": 1.52
-  },
-  {
-   "indice": 2659,
-   "origen": 0,
-   "lon": -75.469135,
-   "lat": 6.392537,
-   "fraccion": 2.07
-  },
-  {
-   "indice": 5096,
-   "origen": 0,
-   "lon": -75.450035,
-   "lat": 6.377005,
-   "fraccion": 0.96
-  },
-  {
-   "indice": 7049,
-   "origen": 0,
-   "lon": -75.437289,
-   "lat": 6.367447,
-   "fraccion": 1.97
+   "fraccion": 2.12
   },
   {
    "indice": 16223,
    "origen": 1,
    "lon": -75.480917,
    "lat": 6.392323,
-   "fraccion": 2.02
+   "fraccion": 2.25
   },
   {
-   "indice": 5126,
-   "origen": 0,
-   "lon": -75.440977,
-   "lat": 6.373968,
-   "fraccion": 2.1
-  },
-  {
-   "indice": 20269,
+   "indice": 10544,
    "origen": 1,
-   "lon": -75.428534,
-   "lat": 6.409594,
-   "fraccion": 1.77
+   "lon": -75.440436,
+   "lat": 6.419663,
+   "fraccion": 1.28
   },
   {
-   "indice": 1118,
-   "origen": 0,
-   "lon": -75.442257,
-   "lat": 6.377625,
-   "fraccion": 2.13
-  },
-  {
-   "indice": 5513,
-   "origen": 0,
-   "lon": -75.442712,
-   "lat": 6.377957,
-   "fraccion": 1.27
-  },
-  {
-   "indice": 13119,
+   "indice": 9286,
    "origen": 1,
-   "lon": -75.471688,
-   "lat": 6.370046,
-   "fraccion": 1.86
+   "lon": -75.450412,
+   "lat": 6.356801,
+   "fraccion": 3.13
+  },
+  {
+   "indice": 2473,
+   "origen": 0,
+   "lon": -75.449784,
+   "lat": 6.380133,
+   "fraccion": 1.51
   },
   {
    "indice": 14986,
    "origen": 1,
    "lon": -75.473795,
    "lat": 6.368424,
-   "fraccion": 1.63
+   "fraccion": 1.77
   },
   {
-   "indice": 7451,
+   "indice": 5096,
    "origen": 0,
-   "lon": -75.436729,
-   "lat": 6.366375,
-   "fraccion": 1.44
+   "lon": -75.450035,
+   "lat": 6.377005,
+   "fraccion": 0.95
   },
   {
-   "indice": 3559,
+   "indice": 6873,
    "origen": 0,
-   "lon": -75.442691,
-   "lat": 6.375518,
-   "fraccion": 1.41
+   "lon": -75.434491,
+   "lat": 6.367717,
+   "fraccion": 1.71
   },
   {
-   "indice": 4426,
+   "indice": 5126,
    "origen": 0,
-   "lon": -75.451671,
-   "lat": 6.377611,
-   "fraccion": 1.38
-  },
-  {
-   "indice": 7491,
-   "origen": 0,
-   "lon": -75.447999,
-   "lat": 6.376376,
-   "fraccion": 1.9
-  },
-  {
-   "indice": 7645,
-   "origen": 0,
-   "lon": -75.446338,
-   "lat": 6.377112,
-   "fraccion": 1.35
-  },
-  {
-   "indice": 18375,
-   "origen": 1,
-   "lon": -75.417441,
-   "lat": 6.376798,
-   "fraccion": 2.79
-  },
-  {
-   "indice": 6437,
-   "origen": 0,
-   "lon": -75.434015,
-   "lat": 6.402754,
-   "fraccion": 2.39
-  },
-  {
-   "indice": 11539,
-   "origen": 1,
-   "lon": -75.433662,
-   "lat": 6.35664,
-   "fraccion": 1.57
-  },
-  {
-   "indice": 12597,
-   "origen": 1,
-   "lon": -75.439398,
-   "lat": 6.354172,
-   "fraccion": 2.15
-  },
-  {
-   "indice": 6521,
-   "origen": 0,
-   "lon": -75.433909,
-   "lat": 6.402896,
-   "fraccion": 2.01
-  },
-  {
-   "indice": 1163,
-   "origen": 0,
-   "lon": -75.447346,
-   "lat": 6.374279,
-   "fraccion": 1.12
+   "lon": -75.440977,
+   "lat": 6.373968,
+   "fraccion": 2.07
   },
   {
    "indice": 16221,
    "origen": 1,
    "lon": -75.480853,
    "lat": 6.392158,
-   "fraccion": 0.82
+   "fraccion": 0.95
   },
   {
-   "indice": 2524,
+   "indice": 6521,
    "origen": 0,
-   "lon": -75.446838,
-   "lat": 6.380073,
-   "fraccion": 1.49
+   "lon": -75.433909,
+   "lat": 6.402896,
+   "fraccion": 2.28
+  },
+  {
+   "indice": 6437,
+   "origen": 0,
+   "lon": -75.434015,
+   "lat": 6.402754,
+   "fraccion": 2.62
+  },
+  {
+   "indice": 11539,
+   "origen": 1,
+   "lon": -75.433662,
+   "lat": 6.35664,
+   "fraccion": 1.72
+  },
+  {
+   "indice": 10022,
+   "origen": 1,
+   "lon": -75.463576,
+   "lat": 6.416665,
+   "fraccion": 1.18
+  },
+  {
+   "indice": 2941,
+   "origen": 0,
+   "lon": -75.44917,
+   "lat": 6.376692,
+   "fraccion": 2.15
+  },
+  {
+   "indice": 13233,
+   "origen": 1,
+   "lon": -75.474759,
+   "lat": 6.400822,
+   "fraccion": 1.53
+  },
+  {
+   "indice": 13170,
+   "origen": 1,
+   "lon": -75.453482,
+   "lat": 6.348798,
+   "fraccion": 1.72
+  },
+  {
+   "indice": 14415,
+   "origen": 1,
+   "lon": -75.451735,
+   "lat": 6.35536,
+   "fraccion": 1.59
   },
   {
    "indice": 8979,
@@ -1223,67 +810,46 @@
    "fraccion": 0.6
   },
   {
-   "indice": 3899,
-   "origen": 0,
-   "lon": -75.447201,
-   "lat": 6.373812,
-   "fraccion": 1.22
-  },
-  {
-   "indice": 10183,
+   "indice": 17707,
    "origen": 1,
-   "lon": -75.460152,
-   "lat": 6.355809,
-   "fraccion": 1.82
+   "lon": -75.433278,
+   "lat": 6.356405,
+   "fraccion": 0.54
   },
   {
-   "indice": 10502,
-   "origen": 1,
-   "lon": -75.417301,
-   "lat": 6.376831,
-   "fraccion": 1.54
-  },
-  {
-   "indice": 6583,
+   "indice": 5600,
    "origen": 0,
-   "lon": -75.441312,
-   "lat": 6.374456,
+   "lon": -75.437401,
+   "lat": 6.381035,
    "fraccion": 1.86
   },
   {
-   "indice": 7537,
-   "origen": 0,
-   "lon": -75.447005,
-   "lat": 6.379677,
-   "fraccion": 0.93
-  },
-  {
-   "indice": 6616,
-   "origen": 0,
-   "lon": -75.446553,
-   "lat": 6.377403,
-   "fraccion": 2.09
-  },
-  {
-   "indice": 7208,
-   "origen": 0,
-   "lon": -75.448273,
-   "lat": 6.378401,
-   "fraccion": 1.92
-  },
-  {
-   "indice": 2941,
-   "origen": 0,
-   "lon": -75.44917,
-   "lat": 6.376692,
-   "fraccion": 1.78
-  },
-  {
-   "indice": 19319,
+   "indice": 10817,
    "origen": 1,
-   "lon": -75.423081,
-   "lat": 6.393166,
+   "lon": -75.46106,
+   "lat": 6.352377,
+   "fraccion": 1.74
+  },
+  {
+   "indice": 784,
+   "origen": 0,
+   "lon": -75.447021,
+   "lat": 6.373636,
+   "fraccion": 1.61
+  },
+  {
+   "indice": 14417,
+   "origen": 1,
+   "lon": -75.462129,
+   "lat": 6.394861,
    "fraccion": 1.59
+  },
+  {
+   "indice": 18375,
+   "origen": 1,
+   "lon": -75.417441,
+   "lat": 6.376798,
+   "fraccion": 2.33
   },
   {
    "indice": 10489,
@@ -1293,60 +859,18 @@
    "fraccion": 0.84
   },
   {
-   "indice": 9372,
-   "origen": 1,
-   "lon": -75.450454,
-   "lat": 6.357184,
-   "fraccion": 1.87
-  },
-  {
-   "indice": 3410,
+   "indice": 7491,
    "origen": 0,
-   "lon": -75.441337,
-   "lat": 6.376802,
-   "fraccion": 1.9
+   "lon": -75.447999,
+   "lat": 6.376376,
+   "fraccion": 1.53
   },
   {
-   "indice": 5338,
+   "indice": 7049,
    "origen": 0,
-   "lon": -75.437261,
-   "lat": 6.36747,
-   "fraccion": 1.75
-  },
-  {
-   "indice": 7531,
-   "origen": 0,
-   "lon": -75.447531,
-   "lat": 6.380444,
-   "fraccion": 1.28
-  },
-  {
-   "indice": 7174,
-   "origen": 0,
-   "lon": -75.448441,
-   "lat": 6.378283,
-   "fraccion": 1.08
-  },
-  {
-   "indice": 7377,
-   "origen": 0,
-   "lon": -75.446385,
-   "lat": 6.378432,
-   "fraccion": 1.8
-  },
-  {
-   "indice": 4641,
-   "origen": 0,
-   "lon": -75.445499,
-   "lat": 6.377316,
-   "fraccion": 1.7
-  },
-  {
-   "indice": 13455,
-   "origen": 1,
-   "lon": -75.455624,
-   "lat": 6.359435,
-   "fraccion": 0.59
+   "lon": -75.437289,
+   "lat": 6.367447,
+   "fraccion": 1.41
   },
   {
    "indice": 5204,
@@ -1356,27 +880,6 @@
    "fraccion": 0.72
   },
   {
-   "indice": 784,
-   "origen": 0,
-   "lon": -75.447021,
-   "lat": 6.373636,
-   "fraccion": 1.33
-  },
-  {
-   "indice": 746,
-   "origen": 0,
-   "lon": -75.450594,
-   "lat": 6.381033,
-   "fraccion": 0.92
-  },
-  {
-   "indice": 2021,
-   "origen": 0,
-   "lon": -75.447843,
-   "lat": 6.374881,
-   "fraccion": 1.0
-  },
-  {
    "indice": 2689,
    "origen": 0,
    "lon": -75.443234,
@@ -1384,32 +887,11 @@
    "fraccion": 0.75
   },
   {
-   "indice": 4120,
+   "indice": 3229,
    "origen": 0,
-   "lon": -75.443654,
-   "lat": 6.380213,
-   "fraccion": 1.46
-  },
-  {
-   "indice": 4714,
-   "origen": 0,
-   "lon": -75.445828,
-   "lat": 6.378298,
-   "fraccion": 1.83
-  },
-  {
-   "indice": 7334,
-   "origen": 0,
-   "lon": -75.450259,
-   "lat": 6.377569,
-   "fraccion": 0.99
-  },
-  {
-   "indice": 7332,
-   "origen": 0,
-   "lon": -75.441919,
-   "lat": 6.378536,
-   "fraccion": 1.18
+   "lon": -75.43864,
+   "lat": 6.372567,
+   "fraccion": 1.92
   },
   {
    "indice": 6223,
@@ -1419,39 +901,11 @@
    "fraccion": 0.73
   },
   {
-   "indice": 2294,
-   "origen": 0,
-   "lon": -75.444014,
-   "lat": 6.37665,
-   "fraccion": 1.02
-  },
-  {
-   "indice": 2414,
-   "origen": 0,
-   "lon": -75.437987,
-   "lat": 6.373382,
-   "fraccion": 1.44
-  },
-  {
-   "indice": 17722,
+   "indice": 16658,
    "origen": 1,
-   "lon": -75.435777,
-   "lat": 6.358345,
-   "fraccion": 2.02
-  },
-  {
-   "indice": 7453,
-   "origen": 0,
-   "lon": -75.446525,
-   "lat": 6.377731,
-   "fraccion": 1.64
-  },
-  {
-   "indice": 2346,
-   "origen": 0,
-   "lon": -75.447749,
-   "lat": 6.380901,
-   "fraccion": 1.64
+   "lon": -75.444108,
+   "lat": 6.359168,
+   "fraccion": 1.32
   },
   {
    "indice": 6219,
@@ -1468,39 +922,18 @@
    "fraccion": 0.65
   },
   {
-   "indice": 7440,
+   "indice": 923,
    "origen": 0,
-   "lon": -75.445678,
-   "lat": 6.378418,
-   "fraccion": 1.8
-  },
-  {
-   "indice": 1201,
-   "origen": 0,
-   "lon": -75.439226,
-   "lat": 6.372361,
-   "fraccion": 1.78
-  },
-  {
-   "indice": 2669,
-   "origen": 0,
-   "lon": -75.469753,
-   "lat": 6.390144,
+   "lon": -75.432827,
+   "lat": 6.386725,
    "fraccion": 0.93
   },
   {
-   "indice": 2653,
-   "origen": 0,
-   "lon": -75.447356,
-   "lat": 6.379606,
-   "fraccion": 0.94
-  },
-  {
-   "indice": 4910,
-   "origen": 0,
-   "lon": -75.446275,
-   "lat": 6.377933,
-   "fraccion": 1.81
+   "indice": 9208,
+   "origen": 1,
+   "lon": -75.428172,
+   "lat": 6.407852,
+   "fraccion": 1.72
   },
   {
    "indice": 3784,
@@ -1510,20 +943,6 @@
    "fraccion": 0.9
   },
   {
-   "indice": 1169,
-   "origen": 0,
-   "lon": -75.441162,
-   "lat": 6.374172,
-   "fraccion": 1.29
-  },
-  {
-   "indice": 4126,
-   "origen": 0,
-   "lon": -75.449743,
-   "lat": 6.377232,
-   "fraccion": 1.65
-  },
-  {
    "indice": 4842,
    "origen": 0,
    "lon": -75.450964,
@@ -1531,53 +950,32 @@
    "fraccion": 0.77
   },
   {
-   "indice": 12412,
+   "indice": 17722,
    "origen": 1,
-   "lon": -75.461279,
-   "lat": 6.36738,
-   "fraccion": 1.44
+   "lon": -75.435777,
+   "lat": 6.358345,
+   "fraccion": 1.81
   },
   {
-   "indice": 2259,
-   "origen": 0,
-   "lon": -75.442385,
-   "lat": 6.379047,
-   "fraccion": 1.68
+   "indice": 12033,
+   "origen": 1,
+   "lon": -75.461905,
+   "lat": 6.394895,
+   "fraccion": 1.27
   },
   {
-   "indice": 7340,
+   "indice": 7470,
    "origen": 0,
-   "lon": -75.442375,
-   "lat": 6.377903,
-   "fraccion": 1.14
+   "lon": -75.442535,
+   "lat": 6.379326,
+   "fraccion": 0.75
   },
   {
-   "indice": 3320,
+   "indice": 2659,
    "origen": 0,
-   "lon": -75.450261,
-   "lat": 6.377563,
-   "fraccion": 1.09
-  },
-  {
-   "indice": 1141,
-   "origen": 0,
-   "lon": -75.443283,
-   "lat": 6.376754,
-   "fraccion": 1.43
-  },
-  {
-   "indice": 2652,
-   "origen": 0,
-   "lon": -75.447381,
-   "lat": 6.379636,
-   "fraccion": 0.9
-  },
-  {
-   "indice": 6863,
-   "origen": 0,
-   "lon": -75.443183,
-   "lat": 6.377688,
-   "fraccion": 1.02
+   "lon": -75.469135,
+   "lat": 6.392537,
+   "fraccion": 1.06
   },
   {
    "indice": 3614,
@@ -1587,60 +985,32 @@
    "fraccion": 0.68
   },
   {
-   "indice": 5749,
+   "indice": 6806,
    "origen": 0,
-   "lon": -75.450125,
-   "lat": 6.380562,
-   "fraccion": 1.31
+   "lon": -75.434576,
+   "lat": 6.40121,
+   "fraccion": 0.95
   },
   {
-   "indice": 7381,
+   "indice": 6616,
    "origen": 0,
-   "lon": -75.442004,
-   "lat": 6.378372,
-   "fraccion": 1.5
+   "lon": -75.446553,
+   "lat": 6.377403,
+   "fraccion": 1.35
   },
   {
-   "indice": 16165,
-   "origen": 1,
-   "lon": -75.460596,
-   "lat": 6.399737,
-   "fraccion": 0.99
-  },
-  {
-   "indice": 3578,
+   "indice": 2971,
    "origen": 0,
-   "lon": -75.446936,
-   "lat": 6.379088,
-   "fraccion": 0.88
+   "lon": -75.44698,
+   "lat": 6.380005,
+   "fraccion": 0.89
   },
   {
-   "indice": 9543,
-   "origen": 1,
-   "lon": -75.456749,
-   "lat": 6.354709,
-   "fraccion": 0.81
-  },
-  {
-   "indice": 5319,
+   "indice": 4126,
    "origen": 0,
-   "lon": -75.428416,
-   "lat": 6.388049,
-   "fraccion": 1.07
-  },
-  {
-   "indice": 5704,
-   "origen": 0,
-   "lon": -75.450974,
-   "lat": 6.37614,
-   "fraccion": 1.06
-  },
-  {
-   "indice": 1668,
-   "origen": 0,
-   "lon": -75.442431,
-   "lat": 6.377533,
-   "fraccion": 0.88
+   "lon": -75.449743,
+   "lat": 6.377232,
+   "fraccion": 1.34
   },
   {
    "indice": 10488,
@@ -1650,13 +1020,6 @@
    "fraccion": 0.61
   },
   {
-   "indice": 602,
-   "origen": 0,
-   "lon": -75.437732,
-   "lat": 6.374172,
-   "fraccion": 1.25
-  },
-  {
    "indice": 15468,
    "origen": 1,
    "lon": -75.474926,
@@ -1664,18 +1027,18 @@
    "fraccion": 0.91
   },
   {
-   "indice": 2313,
+   "indice": 5704,
    "origen": 0,
-   "lon": -75.44733,
-   "lat": 6.375545,
-   "fraccion": 1.36
+   "lon": -75.450974,
+   "lat": 6.37614,
+   "fraccion": 1.0
   },
   {
-   "indice": 3229,
+   "indice": 2414,
    "origen": 0,
-   "lon": -75.43864,
-   "lat": 6.372567,
-   "fraccion": 1.3
+   "lon": -75.437987,
+   "lat": 6.373382,
+   "fraccion": 1.03
   },
   {
    "indice": 9727,
@@ -1685,48 +1048,6 @@
    "fraccion": 0.95
   },
   {
-   "indice": 16658,
-   "origen": 1,
-   "lon": -75.444108,
-   "lat": 6.359168,
-   "fraccion": 0.92
-  },
-  {
-   "indice": 2562,
-   "origen": 0,
-   "lon": -75.437848,
-   "lat": 6.374322,
-   "fraccion": 1.33
-  },
-  {
-   "indice": 12682,
-   "origen": 1,
-   "lon": -75.449229,
-   "lat": 6.357171,
-   "fraccion": 0.83
-  },
-  {
-   "indice": 6806,
-   "origen": 0,
-   "lon": -75.434576,
-   "lat": 6.40121,
-   "fraccion": 0.78
-  },
-  {
-   "indice": 14925,
-   "origen": 1,
-   "lon": -75.412064,
-   "lat": 6.386798,
-   "fraccion": 1.02
-  },
-  {
-   "indice": 7328,
-   "origen": 0,
-   "lon": -75.447527,
-   "lat": 6.375764,
-   "fraccion": 1.06
-  },
-  {
    "indice": 1560,
    "origen": 0,
    "lon": -75.451301,
@@ -1734,25 +1055,18 @@
    "fraccion": 0.81
   },
   {
-   "indice": 17140,
+   "indice": 5319,
+   "origen": 0,
+   "lon": -75.428416,
+   "lat": 6.388049,
+   "fraccion": 0.87
+  },
+  {
+   "indice": 12783,
    "origen": 1,
-   "lon": -75.417158,
-   "lat": 6.372495,
-   "fraccion": 0.81
-  },
-  {
-   "indice": 4133,
-   "origen": 0,
-   "lon": -75.441722,
-   "lat": 6.378883,
-   "fraccion": 0.8
-  },
-  {
-   "indice": 5560,
-   "origen": 0,
-   "lon": -75.450855,
-   "lat": 6.37774,
-   "fraccion": 1.06
+   "lon": -75.4479,
+   "lat": 6.356545,
+   "fraccion": 0.93
   },
   {
    "indice": 6340,
@@ -1776,11 +1090,11 @@
    "fraccion": 0.59
   },
   {
-   "indice": 5591,
-   "origen": 0,
-   "lon": -75.44259,
-   "lat": 6.378921,
-   "fraccion": 0.93
+   "indice": 19319,
+   "origen": 1,
+   "lon": -75.423081,
+   "lat": 6.393166,
+   "fraccion": 0.76
   },
   {
    "indice": 1178,
@@ -1790,25 +1104,11 @@
    "fraccion": 1.0
   },
   {
-   "indice": 1928,
+   "indice": 1118,
    "origen": 0,
-   "lon": -75.443571,
-   "lat": 6.374032,
-   "fraccion": 0.88
-  },
-  {
-   "indice": 2667,
-   "origen": 0,
-   "lon": -75.469753,
-   "lat": 6.390172,
-   "fraccion": 0.74
-  },
-  {
-   "indice": 6958,
-   "origen": 0,
-   "lon": -75.448894,
-   "lat": 6.380431,
-   "fraccion": 0.87
+   "lon": -75.442257,
+   "lat": 6.377625,
+   "fraccion": 0.78
   },
   {
    "indice": 2291,
@@ -1816,13 +1116,6 @@
    "lon": -75.446873,
    "lat": 6.380787,
    "fraccion": 0.53
-  },
-  {
-   "indice": 1574,
-   "origen": 0,
-   "lon": -75.443763,
-   "lat": 6.374634,
-   "fraccion": 0.86
   },
   {
    "indice": 273,
@@ -1853,18 +1146,11 @@
    "fraccion": 0.8
   },
   {
-   "indice": 7411,
-   "origen": 0,
-   "lon": -75.449457,
-   "lat": 6.379663,
-   "fraccion": 0.92
-  },
-  {
-   "indice": 549,
-   "origen": 0,
-   "lon": -75.44876,
-   "lat": 6.378029,
-   "fraccion": 0.85
+   "indice": 13119,
+   "origen": 1,
+   "lon": -75.471688,
+   "lat": 6.370046,
+   "fraccion": 0.63
   },
   {
    "indice": 7490,
@@ -1881,60 +1167,25 @@
    "fraccion": 0.54
   },
   {
-   "indice": 12783,
-   "origen": 1,
-   "lon": -75.4479,
-   "lat": 6.356545,
-   "fraccion": 0.76
+   "indice": 5560,
+   "origen": 0,
+   "lon": -75.450855,
+   "lat": 6.37774,
+   "fraccion": 0.84
   },
   {
-   "indice": 1267,
+   "indice": 5338,
    "origen": 0,
-   "lon": -75.443849,
-   "lat": 6.376757,
-   "fraccion": 0.68
+   "lon": -75.437261,
+   "lat": 6.36747,
+   "fraccion": 0.71
   },
   {
-   "indice": 5512,
+   "indice": 3007,
    "origen": 0,
-   "lon": -75.442796,
-   "lat": 6.378091,
-   "fraccion": 0.79
-  },
-  {
-   "indice": 1052,
-   "origen": 0,
-   "lon": -75.449378,
-   "lat": 6.380626,
-   "fraccion": 0.66
-  },
-  {
-   "indice": 4055,
-   "origen": 0,
-   "lon": -75.443362,
-   "lat": 6.377965,
-   "fraccion": 0.77
-  },
-  {
-   "indice": 3838,
-   "origen": 0,
-   "lon": -75.443054,
-   "lat": 6.375138,
-   "fraccion": 0.73
-  },
-  {
-   "indice": 6237,
-   "origen": 0,
-   "lon": -75.44149,
-   "lat": 6.375014,
-   "fraccion": 0.88
-  },
-  {
-   "indice": 7276,
-   "origen": 0,
-   "lon": -75.431742,
-   "lat": 6.405956,
-   "fraccion": 0.63
+   "lon": -75.450652,
+   "lat": 6.375576,
+   "fraccion": 0.8
   },
   {
    "indice": 8905,
@@ -1944,39 +1195,11 @@
    "fraccion": 0.54
   },
   {
-   "indice": 5403,
+   "indice": 6863,
    "origen": 0,
-   "lon": -75.443834,
-   "lat": 6.377547,
-   "fraccion": 0.55
-  },
-  {
-   "indice": 6710,
-   "origen": 0,
-   "lon": -75.448917,
-   "lat": 6.375322,
-   "fraccion": 0.82
-  },
-  {
-   "indice": 3007,
-   "origen": 0,
-   "lon": -75.450652,
-   "lat": 6.375576,
-   "fraccion": 0.76
-  },
-  {
-   "indice": 4267,
-   "origen": 0,
-   "lon": -75.444822,
-   "lat": 6.378097,
-   "fraccion": 0.77
-  },
-  {
-   "indice": 8056,
-   "origen": 1,
-   "lon": -75.455977,
-   "lat": 6.360963,
-   "fraccion": 0.44
+   "lon": -75.443183,
+   "lat": 6.377688,
+   "fraccion": 0.52
   },
   {
    "indice": 7433,
@@ -1993,13 +1216,6 @@
    "fraccion": 0.79
   },
   {
-   "indice": 7522,
-   "origen": 0,
-   "lon": -75.446103,
-   "lat": 6.376801,
-   "fraccion": 0.71
-  },
-  {
    "indice": 4855,
    "origen": 0,
    "lon": -75.452057,
@@ -2014,32 +1230,11 @@
    "fraccion": 0.79
   },
   {
-   "indice": 7492,
+   "indice": 3410,
    "origen": 0,
-   "lon": -75.443061,
-   "lat": 6.376422,
-   "fraccion": 0.68
-  },
-  {
-   "indice": 19244,
-   "origen": 1,
-   "lon": -75.447832,
-   "lat": 6.401301,
-   "fraccion": 0.64
-  },
-  {
-   "indice": 18284,
-   "origen": 1,
-   "lon": -75.434044,
-   "lat": 6.357781,
+   "lon": -75.441337,
+   "lat": 6.376802,
    "fraccion": 0.66
-  },
-  {
-   "indice": 685,
-   "origen": 0,
-   "lon": -75.442874,
-   "lat": 6.376682,
-   "fraccion": 0.61
   },
   {
    "indice": 629,
@@ -2056,17 +1251,17 @@
    "fraccion": 0.73
   },
   {
-   "indice": 3918,
+   "indice": 2524,
    "origen": 0,
-   "lon": -75.446235,
-   "lat": 6.372434,
-   "fraccion": 0.49
+   "lon": -75.446838,
+   "lat": 6.380073,
+   "fraccion": 0.41
   },
   {
-   "indice": 753,
-   "origen": 0,
-   "lon": -75.443969,
-   "lat": 6.374839,
+   "indice": 9372,
+   "origen": 1,
+   "lon": -75.450454,
+   "lat": 6.357184,
    "fraccion": 0.58
   },
   {
@@ -2075,13 +1270,6 @@
    "lon": -75.451063,
    "lat": 6.377105,
    "fraccion": 0.62
-  },
-  {
-   "indice": 7393,
-   "origen": 0,
-   "lon": -75.449276,
-   "lat": 6.378645,
-   "fraccion": 0.54
   },
   {
    "indice": 7351,
@@ -2098,32 +1286,11 @@
    "fraccion": 0.52
   },
   {
-   "indice": 7454,
-   "origen": 0,
-   "lon": -75.446647,
-   "lat": 6.377652,
-   "fraccion": 0.6
-  },
-  {
    "indice": 313,
    "origen": 0,
    "lon": -75.450313,
    "lat": 6.376565,
    "fraccion": 0.48
-  },
-  {
-   "indice": 557,
-   "origen": 0,
-   "lon": -75.442281,
-   "lat": 6.379138,
-   "fraccion": 0.43
-  },
-  {
-   "indice": 9526,
-   "origen": 1,
-   "lon": -75.455475,
-   "lat": 6.359606,
-   "fraccion": 0.47
   },
   {
    "indice": 3180,
@@ -2133,39 +1300,18 @@
    "fraccion": 0.43
   },
   {
-   "indice": 353,
-   "origen": 0,
-   "lon": -75.442407,
-   "lat": 6.379096,
-   "fraccion": 0.51
-  },
-  {
-   "indice": 2149,
-   "origen": 0,
-   "lon": -75.438198,
-   "lat": 6.372197,
-   "fraccion": 0.44
-  },
-  {
-   "indice": 17026,
+   "indice": 10183,
    "origen": 1,
-   "lon": -75.445715,
-   "lat": 6.393045,
-   "fraccion": 0.53
+   "lon": -75.460152,
+   "lat": 6.355809,
+   "fraccion": 0.4
   },
   {
-   "indice": 3894,
+   "indice": 7381,
    "origen": 0,
-   "lon": -75.447581,
-   "lat": 6.378875,
-   "fraccion": 0.39
-  },
-  {
-   "indice": 9800,
-   "origen": 1,
-   "lon": -75.463941,
-   "lat": 6.357068,
-   "fraccion": 0.45
+   "lon": -75.442004,
+   "lat": 6.378372,
+   "fraccion": 0.49
   },
   {
    "indice": 2956,
@@ -2175,11 +1321,11 @@
    "fraccion": 0.46
   },
   {
-   "indice": 5784,
+   "indice": 4641,
    "origen": 0,
-   "lon": -75.441782,
-   "lat": 6.37876,
-   "fraccion": 0.4
+   "lon": -75.445499,
+   "lat": 6.377316,
+   "fraccion": 0.39
   },
   {
    "indice": 2700,
@@ -2193,7 +1339,14 @@
    "origen": 0,
    "lon": -75.451002,
    "lat": 6.377931,
-   "fraccion": 0.45
+   "fraccion": 0.47
+  },
+  {
+   "indice": 6583,
+   "origen": 0,
+   "lon": -75.441312,
+   "lat": 6.374456,
+   "fraccion": 0.34
   },
   {
    "indice": 6941,
@@ -2203,6 +1356,13 @@
    "fraccion": 0.39
   },
   {
+   "indice": 2562,
+   "origen": 0,
+   "lon": -75.437848,
+   "lat": 6.374322,
+   "fraccion": 0.42
+  },
+  {
    "indice": 5208,
    "origen": 0,
    "lon": -75.443601,
@@ -2210,11 +1370,11 @@
    "fraccion": 0.32
   },
   {
-   "indice": 1676,
+   "indice": 7328,
    "origen": 0,
-   "lon": -75.439243,
-   "lat": 6.372038,
-   "fraccion": 0.37
+   "lon": -75.447527,
+   "lat": 6.375764,
+   "fraccion": 0.33
   },
   {
    "indice": 7403,
@@ -2224,11 +1384,25 @@
    "fraccion": 0.38
   },
   {
+   "indice": 6958,
+   "origen": 0,
+   "lon": -75.448894,
+   "lat": 6.380431,
+   "fraccion": 0.28
+  },
+  {
    "indice": 7383,
    "origen": 0,
    "lon": -75.443993,
    "lat": 6.379318,
    "fraccion": 0.18
+  },
+  {
+   "indice": 5749,
+   "origen": 0,
+   "lon": -75.450125,
+   "lat": 6.380562,
+   "fraccion": 0.27
   },
   {
    "indice": 3026,
@@ -2238,18 +1412,11 @@
    "fraccion": 0.25
   },
   {
-   "indice": 3873,
+   "indice": 4055,
    "origen": 0,
-   "lon": -75.449571,
-   "lat": 6.378085,
-   "fraccion": 0.27
-  },
-  {
-   "indice": 13444,
-   "origen": 1,
-   "lon": -75.456879,
-   "lat": 6.359784,
-   "fraccion": 0.27
+   "lon": -75.443362,
+   "lat": 6.377965,
+   "fraccion": 0.24
   },
   {
    "indice": 1121,
@@ -2266,13 +1433,6 @@
    "fraccion": 0.19
   },
   {
-   "indice": 1944,
-   "origen": 0,
-   "lon": -75.44604,
-   "lat": 6.378161,
-   "fraccion": 0.23
-  },
-  {
    "indice": 1670,
    "origen": 0,
    "lon": -75.451416,
@@ -2280,11 +1440,11 @@
    "fraccion": 0.14
   },
   {
-   "indice": 7040,
+   "indice": 1201,
    "origen": 0,
-   "lon": -75.44362,
-   "lat": 6.379019,
-   "fraccion": 0.13
+   "lon": -75.439226,
+   "lat": 6.372361,
+   "fraccion": 0.12
   },
   {
    "indice": 469,
@@ -2292,6 +1452,13 @@
    "lon": -75.451337,
    "lat": 6.375627,
    "fraccion": 0.09
+  },
+  {
+   "indice": 2259,
+   "origen": 0,
+   "lon": -75.442385,
+   "lat": 6.379047,
+   "fraccion": 0.05
   }
  ]
 }

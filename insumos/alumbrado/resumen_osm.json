@@ -1,0 +1,33 @@
+{
+  "antioquia": {
+    "postes_street_lamp": 624,
+    "vias_con_lit": {
+      "yes": 769,
+      "no": 121,
+      "automatic": 19,
+      "limited": 16
+    },
+    "etiquetas_en_postes": {
+      "power": 327,
+      "material": 276,
+      "lamp_mount": 273,
+      "operator": 265,
+      "light:shape": 257,
+      "light:count": 252,
+      "lamp_type": 31,
+      "support": 14,
+      "man_made": 13,
+      "amenity": 13,
+      "utility": 3,
+      "height": 2,
+      "light:colour": 2,
+      "light_source": 2,
+      "note": 1
+    }
+  },
+  "girardota": {
+    "postes_street_lamp": 0,
+    "vias_con_lit": {},
+    "etiquetas_en_postes": {}
+  }
+}

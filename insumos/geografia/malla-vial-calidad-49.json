@@ -1,0 +1,69 @@
+{
+ "por_clase": {
+  "principales": {
+   "km": 117.4,
+   "n": 211,
+   "carriles": 75.4,
+   "sentido": 55.2,
+   "superficie": 114.4,
+   "puente": 2.9,
+   "nombre": 102.1,
+   "vmax": 33.9,
+   "anden": 0.0
+  },
+  "locales": {
+   "km": 714.9,
+   "n": 2461,
+   "carriles": 11.7,
+   "sentido": 11.7,
+   "superficie": 150.5,
+   "puente": 1.0,
+   "nombre": 45.6,
+   "vmax": 4.3,
+   "anden": 0.0
+  },
+  "senderos": {
+   "km": 159.1,
+   "n": 524,
+   "carriles": 14.5,
+   "sentido": 0.0,
+   "superficie": 23.3,
+   "puente": 1.5,
+   "nombre": 19.4,
+   "vmax": 0.0,
+   "anden": 4.2
+  }
+ },
+ "tipos_km": {
+  "unclassified": 376.8,
+  "residential": 185.6,
+  "service": 152.5,
+  "track": 70.3,
+  "tertiary": 60.8,
+  "path": 56.2,
+  "trunk": 49.8,
+  "cycleway": 14.5,
+  "footway": 9.3,
+  "bridleway": 6.1,
+  "trunk_link": 3.8,
+  "primary": 2.9,
+  "steps": 1.8,
+  "pedestrian": 0.9,
+  "secondary": 0.1,
+  "primary_link": 0.0
+ },
+ "senales": {
+  "cruces peatonales|OSM": 8,
+  "cruces peatonales|supuesto": 191,
+  "semáforos|OSM": 1,
+  "ceda el paso|OSM": 14,
+  "pare|OSM": 2,
+  "paraderos|OSM": 2
+ },
+ "puentes_y_viaductos": 115,
+ "vias_levantadas_por_paso_a_desnivel": 38,
+ "km_estado_dibujado": {
+  "afirmada": 67.5,
+  "tierra": 71.7
+ }
+}
