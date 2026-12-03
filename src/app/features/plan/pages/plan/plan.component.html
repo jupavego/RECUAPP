@@ -16,9 +16,9 @@
           <a href="#lineas">Líneas</a>
           <a href="#sectores">Sectores</a>
           <a href="#programas">Programas</a>
-          <a href="#responsables">Responsables</a>
           <a href="#ods">ODS</a>
           <a href="#inversion">Inversión</a>
+          <a href="#responsables">Responsables</a>
         </nav>
       </div>
 
@@ -167,6 +167,90 @@
         </ul>
       </article>
 
+      <!-- ODS -->
+      <article data-ico="ods" id="ods" class="tarjeta tarjeta--doble" [class.tarjeta--abierta]="abierta() === 'ods'">
+        <h2>Objetivos de Desarrollo Sostenible <span class="cuenta">{{ p.ods.length }}</span></h2>
+        <p class="nota">Productos del plan según su ODS.</p>
+        <ul class="lista lista--ods">
+          @for (o of (abierta() === 'ods' ? p.ods : p.ods.slice(0, 6)); track o.nombre) {
+            <li class="clicable" role="button" tabindex="0" (click)="verGrupo('ods', o.nombre, o.nombre)" (keydown.enter)="verGrupo('ods', o.nombre, o.nombre)">
+              <span class="ods">
+                @if (urlOds(o.nombre); as u) { <img [src]="u" alt="" width="34" height="34" /> }
+                <span class="ods__nombre">{{ o.nombre }}</span>
+              </span>
+              <b>{{ o.productos }} productos</b>
+            </li>
+          }
+        </ul>
+        @if (p.ods.length > 6) {
+          <button type="button" class="mas" (click)="alternar('ods')">
+            {{ abierta() === 'ods' ? 'Ver menos' : 'Ver los ' + p.ods.length }}
+          </button>
+        }
+      </article>
+
+      <!-- Inversión -->
+      <article data-ico="inversion" id="inversion" class="tarjeta tarjeta--ancha" [class.tarjeta--abierta]="abierta() === 'financiacion'">
+        <h2>Inversión programada</h2>
+        @if (p.financiacion; as f) {
+          <p class="nota">{{ f.fuente }}. Total del cuatrienio: <b>{{ mm(sumaAnios(f.total)) }}</b>.</p>
+          <ul class="lista">
+            @for (a of f.anios; track a; let i = $index) {
+              <li><span>{{ a }}</span><b>{{ mm(f.total[i]) }}</b></li>
+            }
+          </ul>
+          <h3>Por línea estratégica</h3>
+          <ul class="lista">
+            @for (l of f.lineas; track l.id) {
+              <li><span>{{ l.id }}</span><b>{{ pct(sumaAnios(l.anios), sumaAnios(f.total)) }} %</b></li>
+            }
+          </ul>
+          <h3>Por sector</h3>
+          <ul class="lista">
+            @for (s of (abierta() === 'financiacion' ? f.sectores : f.sectores.slice(0, 5)); track s.nombre) {
+              <li>
+                <span>{{ s.nombre }}@if (s.cuadra === false) { <em class="marca" title="El resumen del sector no coincide con la suma de sus programas en el PDF">revisar</em> }</span>
+                <b>{{ mm(sumaAnios(s.anios)) }}</b>
+              </li>
+            }
+          </ul>
+          <button type="button" class="mas" (click)="alternar('financiacion')">
+            {{ abierta() === 'financiacion' ? 'Ver menos' : 'Ver los ' + f.sectores.length + ' sectores' }}
+          </button>
+        } @else {
+          <p class="nota">Todavía no se ha leído el plan de inversiones de esta entidad.</p>
+        }
+      </article>
+
+      <!-- Calidad -->
+      <article data-ico="calidad" class="tarjeta">
+        <h2>Calidad de los datos</h2>
+        <ul class="lista">
+          <li><span>Productos con dato del PDF</span><b>{{ pct(p.calidad.con_pdf, p.calidad.productos) }} %</b></li>
+          <li><span>Responsable según el PDF</span><b>{{ pct(p.calidad.resp_pdf, p.calidad.productos) }} %</b></li>
+          <li><span>Responsable sugerido por sector</span><b>{{ pct(p.calidad.resp_pista, p.calidad.productos) }} %</b></li>
+          <li><span>Responsable fuera de la lista</span><b>{{ p.calidad.resp_otra_entidad }}</b></li>
+          <li><span>Sin responsable</span><b>{{ p.calidad.sin_resp }}</b></li>
+          <li><span>Montos de SisPT descartados</span><b>{{ p.calidad.atipico }}</b></li>
+        </ul>
+      </article>
+
+      <!-- Solo en el PDF -->
+      <article data-ico="solopdf" class="tarjeta" [class.tarjeta--abierta]="abierta() === 'solopdf'">
+        <h2>Solo en el PDF <span class="cuenta">{{ p.solo_pdf.length }}</span></h2>
+        <p class="nota">Indicadores que trae el PDF y no se encontraron en SisPT.</p>
+        <ul class="lista">
+          @for (x of (abierta() === 'solopdf' ? p.solo_pdf : p.solo_pdf.slice(0, 4)); track $index) {
+            <li><span>{{ x.nombre }}</span><b>p. {{ x.pagina }}</b></li>
+          }
+        </ul>
+        @if (p.solo_pdf.length > 4) {
+          <button type="button" class="mas" (click)="alternar('solopdf')">
+            {{ abierta() === 'solopdf' ? 'Ver menos' : 'Ver los ' + p.solo_pdf.length }}
+          </button>
+        }
+      </article>
+
       <!-- Responsables -->
       <article data-ico="responsables" id="responsables" class="tarjeta tarjeta--ancha" [class.tarjeta--abierta]="abierta() === 'responsables'">
         <h2>Responsables <span class="cuenta">{{ raices().length }} dependencias</span>
@@ -291,90 +375,6 @@
         </div>
         @if (p.otras_entidades.length) {
           <p class="nota">También aparecen fuera de la lista de dependencias: {{ nombresOtras() }}.</p>
-        }
-      </article>
-
-      <!-- ODS -->
-      <article data-ico="ods" id="ods" class="tarjeta tarjeta--doble" [class.tarjeta--abierta]="abierta() === 'ods'">
-        <h2>Objetivos de Desarrollo Sostenible <span class="cuenta">{{ p.ods.length }}</span></h2>
-        <p class="nota">Productos del plan según su ODS.</p>
-        <ul class="lista lista--ods">
-          @for (o of (abierta() === 'ods' ? p.ods : p.ods.slice(0, 6)); track o.nombre) {
-            <li class="clicable" role="button" tabindex="0" (click)="verGrupo('ods', o.nombre, o.nombre)" (keydown.enter)="verGrupo('ods', o.nombre, o.nombre)">
-              <span class="ods">
-                @if (urlOds(o.nombre); as u) { <img [src]="u" alt="" width="34" height="34" /> }
-                <span class="ods__nombre">{{ o.nombre }}</span>
-              </span>
-              <b>{{ o.productos }} productos</b>
-            </li>
-          }
-        </ul>
-        @if (p.ods.length > 6) {
-          <button type="button" class="mas" (click)="alternar('ods')">
-            {{ abierta() === 'ods' ? 'Ver menos' : 'Ver los ' + p.ods.length }}
-          </button>
-        }
-      </article>
-
-      <!-- Inversión -->
-      <article data-ico="inversion" id="inversion" class="tarjeta tarjeta--ancha" [class.tarjeta--abierta]="abierta() === 'financiacion'">
-        <h2>Inversión programada</h2>
-        @if (p.financiacion; as f) {
-          <p class="nota">{{ f.fuente }}. Total del cuatrienio: <b>{{ mm(sumaAnios(f.total)) }}</b>.</p>
-          <ul class="lista">
-            @for (a of f.anios; track a; let i = $index) {
-              <li><span>{{ a }}</span><b>{{ mm(f.total[i]) }}</b></li>
-            }
-          </ul>
-          <h3>Por línea estratégica</h3>
-          <ul class="lista">
-            @for (l of f.lineas; track l.id) {
-              <li><span>{{ l.id }}</span><b>{{ pct(sumaAnios(l.anios), sumaAnios(f.total)) }} %</b></li>
-            }
-          </ul>
-          <h3>Por sector</h3>
-          <ul class="lista">
-            @for (s of (abierta() === 'financiacion' ? f.sectores : f.sectores.slice(0, 5)); track s.nombre) {
-              <li>
-                <span>{{ s.nombre }}@if (s.cuadra === false) { <em class="marca" title="El resumen del sector no coincide con la suma de sus programas en el PDF">revisar</em> }</span>
-                <b>{{ mm(sumaAnios(s.anios)) }}</b>
-              </li>
-            }
-          </ul>
-          <button type="button" class="mas" (click)="alternar('financiacion')">
-            {{ abierta() === 'financiacion' ? 'Ver menos' : 'Ver los ' + f.sectores.length + ' sectores' }}
-          </button>
-        } @else {
-          <p class="nota">Todavía no se ha leído el plan de inversiones de esta entidad.</p>
-        }
-      </article>
-
-      <!-- Calidad -->
-      <article data-ico="calidad" class="tarjeta">
-        <h2>Calidad de los datos</h2>
-        <ul class="lista">
-          <li><span>Productos con dato del PDF</span><b>{{ pct(p.calidad.con_pdf, p.calidad.productos) }} %</b></li>
-          <li><span>Responsable según el PDF</span><b>{{ pct(p.calidad.resp_pdf, p.calidad.productos) }} %</b></li>
-          <li><span>Responsable sugerido por sector</span><b>{{ pct(p.calidad.resp_pista, p.calidad.productos) }} %</b></li>
-          <li><span>Responsable fuera de la lista</span><b>{{ p.calidad.resp_otra_entidad }}</b></li>
-          <li><span>Sin responsable</span><b>{{ p.calidad.sin_resp }}</b></li>
-          <li><span>Montos de SisPT descartados</span><b>{{ p.calidad.atipico }}</b></li>
-        </ul>
-      </article>
-
-      <!-- Solo en el PDF -->
-      <article data-ico="solopdf" class="tarjeta" [class.tarjeta--abierta]="abierta() === 'solopdf'">
-        <h2>Solo en el PDF <span class="cuenta">{{ p.solo_pdf.length }}</span></h2>
-        <p class="nota">Indicadores que trae el PDF y no se encontraron en SisPT.</p>
-        <ul class="lista">
-          @for (x of (abierta() === 'solopdf' ? p.solo_pdf : p.solo_pdf.slice(0, 4)); track $index) {
-            <li><span>{{ x.nombre }}</span><b>p. {{ x.pagina }}</b></li>
-          }
-        </ul>
-        @if (p.solo_pdf.length > 4) {
-          <button type="button" class="mas" (click)="alternar('solopdf')">
-            {{ abierta() === 'solopdf' ? 'Ver menos' : 'Ver los ' + p.solo_pdf.length }}
-          </button>
         }
       </article>
     </section>
