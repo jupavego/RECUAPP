@@ -8,12 +8,13 @@ import { Dependencia, ENTIDAD_PILOTO, Funcionario, PlanAccion, PlanAccionDepende
 import { FilaProducto, Resumen, atmosferaDe, construirResumen, construirResumenes, matizDe } from './responsables.datos';
 import { icono3d } from '../../services/iconos-3d';
 import { ContactoSecretariaComponent, OpcionPlan } from './contacto-secretaria.component';
+import { ActividadesDependenciaComponent } from '../../../interactuemos/components/actividades-dependencia.component';
 
 const ANIOS = ['2024', '2025', '2026', '2027'];
 /** año de los planes de acción publicados que se muestran en la ficha */
 const ANIO_PLAN_ACCION = 2026;
 
-export type Pestana = 'panorama' | 'plan' | 'productos' | 'equipo';
+export type Pestana = 'panorama' | 'plan' | 'productos' | 'equipo' | 'actividades';
 /** estado de un producto en el informe: cumplido, en curso, con menos de 50 % o sin informe */
 export type EstadoProducto = 'ok' | 'medio' | 'bajo' | 'nd';
 
@@ -22,6 +23,8 @@ const SECCIONES: { p: Pestana; pestana: string; color: string; d: string }[] = [
   { p: 'panorama', pestana: 'Panorama', color: 'v-vigilar', d: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z' },
   { p: 'productos', pestana: 'Productos', color: 'v-entender', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
   { p: 'plan', pestana: 'Plan ' + ANIO_PLAN_ACCION, color: 'v-seguir', d: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M8 17h6' },
+  // lo que la secretaría convoca: talleres, jornadas, encuentros (se publican también en Interactuemos)
+  { p: 'actividades', pestana: 'Actividades', color: 'v-convocar', d: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9.5 15l1.8 1.8 3.7-3.6' },
   { p: 'equipo', pestana: 'Equipo', color: 'v-conocer',
     d: 'M9 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4M17 11.4a2.4 2.4 0 1 0 0-4.8M16 14.6c2.6.1 4.4 1.9 5 4.4' },
 ];
@@ -52,7 +55,7 @@ const ANILLO = 2 * Math.PI * 52;
   selector: 'app-responsables',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterLink, ContactoSecretariaComponent],
+  imports: [RouterLink, ContactoSecretariaComponent, ActividadesDependenciaComponent],
   templateUrl: './responsables.component.html',
   styleUrl: './responsables.component.scss',
 })
@@ -120,7 +123,11 @@ export class ResponsablesComponent {
   readonly secciones = SECCIONES;
   constructor() {
     // al cambiar de dependencia se vuelve al panorama y los filtros arrancan limpios
-    effect(() => { this.depId(); untracked(() => { this.pestana.set('panorama'); this.limpiarFiltros(); }); });
+    // (?pestana=actividades abre directo esa pestaña: así enlaza el muro de Interactuemos)
+    effect(() => { this.depId(); untracked(() => {
+      const q = this.ruta.snapshot.queryParamMap.get('pestana') as Pestana | null;
+      this.pestana.set(q && SECCIONES.some(s => s.p === q) ? q : 'panorama'); this.limpiarFiltros();
+    }); });
     // gamificación: la ficha de una dependencia cuenta para «Conoce tu alcaldía» cuando se baja más allá
     // de su mitad (la base valida el id y paga puntos por cada secretaría distinta)
     effect(onCleanup => {

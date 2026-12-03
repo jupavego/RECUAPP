@@ -9,7 +9,7 @@ import { UserWidgetComponent } from '../user-widget/user-widget.component';
 import { CampanaComponent } from '../campana/campana.component';
 import { SITE } from '../../../data/site.data';
 
-type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros' | 'charla';
+type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros' | 'charla' | 'foro' | 'agenda';
 
 interface ItemNav {
   t: string;
@@ -69,9 +69,13 @@ export class HeaderComponent {
         { t: 'Responsables', r: '/responsables', c: '#D99A14', g: 'users', activo: u => u.startsWith('/responsables') },
       ] },
     ] },
-    // foros abiertos: opinar, proponer y conversar (color rosa de jardín)
+    // Interactuemos es la portada de los módulos para participar; al entrar se despliegan Foros y Actividades
     { nombre: 'Comunidad', items: [
-      { t: 'Interactuemos', r: '/interactuemos', c: '#CF4F7A', g: 'charla', activo: u => u.startsWith('/interactuemos') },
+      { t: 'Interactuemos', r: '/interactuemos', c: '#CF4F7A', g: 'charla', activo: u => u === '/interactuemos', hijos: [
+        { t: 'Foros', r: '/interactuemos/foros', c: '#CF4F7A', g: 'foro',
+          activo: u => u.startsWith('/interactuemos/') && !u.startsWith('/interactuemos/actividades') },
+        { t: 'Actividades', r: '/interactuemos/actividades', c: '#D35400', g: 'agenda', activo: u => u.startsWith('/interactuemos/actividades') },
+      ] },
     ] },
     // la presentacion de RECUAPP, con los documentos y la biblioteca
     { nombre: 'Nosotros', items: [

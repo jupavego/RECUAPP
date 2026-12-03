@@ -20,6 +20,7 @@ const MIN_RESP = 2, MAX_RESP = 3000;
   <div class="ix__marco">
     <nav class="migas" aria-label="Ruta">
       <a routerLink="/interactuemos">Interactuemos</a><span aria-hidden="true">›</span>
+      <a routerLink="/interactuemos/foros">Foros</a><span aria-hidden="true">›</span>
       <a [routerLink]="['/interactuemos', foroId()]">{{ foro()?.nombre ?? '…' }}</a>
     </nav>
 

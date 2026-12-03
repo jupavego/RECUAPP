@@ -33,11 +33,28 @@ export const routes: Routes = [
       import('./features/plan/pages/plan/plan.component').then(m => m.PlanComponent),
   },
 
-  // ── Interactuemos: foros abiertos (público para leer; escribir pide sesión) ──
+  // ── Interactuemos: la portada de los módulos para participar (público para leer; escribir pide sesión) ──
+  // Las rutas fijas (foros, actividades) van antes de /interactuemos/:foro para que no se lean como un foro.
   {
     path: 'interactuemos',
     loadComponent: () =>
       import('./features/interactuemos/pages/interactuemos/interactuemos.component').then(m => m.InteractuemosComponent),
+  },
+  {
+    path: 'interactuemos/foros',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/foros/foros.component').then(m => m.ForosComponent),
+  },
+  // actividades que publica cada secretaría (se crean desde su ficha en /responsables/:dep)
+  {
+    path: 'interactuemos/actividades',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/actividades/actividades.component').then(m => m.ActividadesComponent),
+  },
+  {
+    path: 'interactuemos/actividades/:id',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/actividad/actividad.component').then(m => m.ActividadComponent),
   },
   {
     path: 'interactuemos/:foro',

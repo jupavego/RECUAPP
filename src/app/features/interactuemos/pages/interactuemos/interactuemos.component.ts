@@ -1,108 +1,170 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ForoResumen, ForosService, Hilo, haceCuanto } from '../../services/foros.service';
+import { Actividad, ActividadesService } from '../../services/actividades.service';
+import { ActividadBoletaComponent } from '../../components/actividad-boleta.component';
 
 /**
- * Portada de «Interactuemos»: los foros abiertos de RECUAPP, cada uno con su conversación de
- * arranque, y las conversaciones con actividad más reciente.
+ * Portada de «Interactuemos»: la casa de los módulos para participar. Cada módulo es una puerta con su
+ * color y una muestra en vivo de lo que tiene adentro (Foros: lo último que se conversó; Actividades:
+ * lo próximo que convocan las secretarías). Los módulos nuevos se suman aquí y al menú desplegable.
  */
 @Component({
   selector: 'app-interactuemos',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, ActividadBoletaComponent],
   styleUrls: ['../../interactuemos.styles.scss'],
   template: `
 <main class="ix">
-  <div class="ix__marco">
+  <div class="ix__marco ix__marco--ancho">
     <header class="cab">
       <span class="hoja" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
       </span>
       <div>
         <h1>Interactuemos</h1>
-        <p>Un lugar para opinar, proponer y conversar sobre Girardota. Leer es libre; para escribir solo necesitas una cuenta.</p>
+        <p>Aquí Girardota conversa y se encuentra: opina en los foros y entérate de lo que convocan las secretarías. Leer es libre; para participar solo necesitas una cuenta.</p>
       </div>
     </header>
 
-    @if (error()) {
-      <p class="aviso-err" role="alert">No pudimos cargar los foros. Revisa tu conexión y recarga la página.</p>
-    } @else if (cargando()) {
-      <p class="cargando" aria-live="polite">Cargando los foros…</p>
-    } @else {
-      <section aria-label="Foros">
-        <div class="foros">
-          @for (f of foros(); track f.id) {
-            <a class="foro" [routerLink]="['/interactuemos', f.id]" [style.--c]="f.color">
-              <h2>{{ f.nombre }}</h2>
-              <p>{{ f.descripcion }}</p>
-              @if (tema(f.id); as t) { <p class="foro__tema">«{{ t }}»</p> }
-              <div class="foro__cifras">
-                <span>{{ f.conversaciones }} {{ f.conversaciones === 1 ? 'conversación' : 'conversaciones' }}</span>
-                <span>{{ f.respuestas }} {{ f.respuestas === 1 ? 'respuesta' : 'respuestas' }}</span>
-              </div>
-              <span class="foro__ir">Entrar y opinar →</span>
-            </a>
-          }
-        </div>
-      </section>
+    <!-- las puertas de cada módulo -->
+    <div class="puertas">
+      <a class="puerta" routerLink="/interactuemos/foros" style="--c:#CF4F7A">
+        <span class="puerta__cab">
+          <span class="hoja" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+          </span>
+          <span>
+            <span class="puerta__t">Foros</span>
+            <span class="puerta__d">Opina, propone y conversa con tus vecinos y con la alcaldía.</span>
+          </span>
+        </span>
+        <span class="puerta__cifras">
+          <span><b>{{ foros().length }}</b> foros</span>
+          <span><b>{{ conversaciones() }}</b> conversaciones</span>
+          <span><b>{{ respuestas() }}</b> respuestas</span>
+        </span>
+        <span class="puerta__ir">Entrar a los foros →</span>
+      </a>
 
-      @if (recientes().length) {
-        <section aria-labelledby="recientes-t">
-          <h2 class="seccion-t" id="recientes-t">Lo más reciente</h2>
-          <ul class="hilos">
-            @for (h of recientes(); track h.id) {
-              <li>
-                <a class="hilo-fila" [routerLink]="['/interactuemos', h.foro, h.id]" [style.--c]="color(h.foro)">
-                  <span class="hoja hoja--suave hoja--peq" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>
-                  </span>
-                  <div class="hilo-fila__cuerpo">
-                    <p class="hilo-fila__t">{{ h.titulo }}</p>
-                    <div class="hilo-fila__meta">
-                      <span class="chip">{{ nombreForo(h.foro) }}</span>
-                      <span>{{ h.respuestas }} {{ h.respuestas === 1 ? 'respuesta' : 'respuestas' }}</span>
-                      <span>{{ hace(h.ultima_actividad) }}</span>
-                    </div>
-                  </div>
-                </a>
-              </li>
-            }
-          </ul>
+      <a class="puerta" routerLink="/interactuemos/actividades" style="--c:#D35400">
+        <span class="puerta__cab">
+          <span class="hoja" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9.5 15l1.8 1.8 3.7-3.6"/></svg>
+          </span>
+          <span>
+            <span class="puerta__t">Actividades</span>
+            <span class="puerta__d">Talleres, jornadas y encuentros que abren las secretarías. Marca «Me interesa» y no te los pierdas.</span>
+          </span>
+        </span>
+        <span class="puerta__cifras">
+          <span><b>{{ proximas().length }}</b> {{ proximas().length === 1 ? 'próxima' : 'próximas' }}</span>
+          <span><b>{{ secretarias() }}</b> {{ secretarias() === 1 ? 'secretaría convoca' : 'secretarías convocan' }}</span>
+        </span>
+        <span class="puerta__ir">Ver la cartelera →</span>
+      </a>
+    </div>
+
+    @if (cargando()) {
+      <p class="cargando" aria-live="polite">Cargando lo más reciente…</p>
+    } @else {
+      <div class="vivo">
+        <section aria-labelledby="prox-t">
+          <h2 class="seccion-t" id="prox-t">Lo próximo <a routerLink="/interactuemos/actividades">Ver todas</a></h2>
+          @if (proximas().length) {
+            <ul class="lista">
+              @for (a of proximas().slice(0, 3); track a.id) { <li><app-actividad-boleta [actividad]="a" [compacta]="true" /></li> }
+            </ul>
+          } @else {
+            <p class="vacio">Aún no hay actividades programadas. Cuando una secretaría publique una, te llegará un aviso.</p>
+          }
         </section>
-      }
+
+        <section aria-labelledby="rec-t">
+          <h2 class="seccion-t" id="rec-t">Se está conversando <a routerLink="/interactuemos/foros">Ver foros</a></h2>
+          @if (recientes().length) {
+            <ul class="hilos">
+              @for (h of recientes(); track h.id) {
+                <li>
+                  <a class="hilo-fila" [routerLink]="['/interactuemos', h.foro, h.id]" [style.--c]="color(h.foro)">
+                    <span class="hoja hoja--suave hoja--peq" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>
+                    </span>
+                    <div class="hilo-fila__cuerpo">
+                      <p class="hilo-fila__t">{{ h.titulo }}</p>
+                      <div class="hilo-fila__meta">
+                        <span class="chip">{{ nombreForo(h.foro) }}</span>
+                        <span>{{ h.respuestas }} {{ h.respuestas === 1 ? 'respuesta' : 'respuestas' }}</span>
+                        <span>{{ hace(h.ultima_actividad) }}</span>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="vacio">Todavía no hay conversaciones. <a routerLink="/interactuemos/foros">Abre la primera</a></p>
+          }
+        </section>
+      </div>
     }
   </div>
 </main>
 `,
+  styles: [`
+    .ix__marco--ancho { max-width: 1120px; }
+    .puertas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; margin-bottom: 2.5rem; }
+    .puerta { position: relative; overflow: hidden; display: grid; gap: 1.1rem; padding: 1.4rem 1.5rem; border-radius: 20px;
+      text-decoration: none; color: inherit; background: var(--sup); border: 1px solid var(--borde);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    /* una hoja grande del color del módulo asoma por la esquina */
+    .puerta::after { content: ''; position: absolute; right: -60px; bottom: -60px; width: 180px; height: 180px; border-radius: 8px 50% 50% 50%;
+      background: color-mix(in srgb, var(--c) 12%, transparent); transition: transform .3s ease; }
+    .puerta:hover, .puerta:focus-visible { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 12px 30px color-mix(in srgb, var(--c) 18%, transparent); }
+    .puerta:hover::after { transform: scale(1.15) rotate(8deg); }
+    .puerta__cab { display: flex; gap: 1rem; align-items: flex-start; }
+    .puerta__t { display: block; font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; margin-bottom: .25rem; }
+    .puerta__d { display: block; color: var(--txt2); line-height: 1.5; }
+    .puerta__cifras { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .86rem; color: var(--txt3); position: relative; z-index: 1; }
+    .puerta__cifras b { font-size: 1.15rem; color: var(--c); margin-right: .15rem; }
+    .puerta__ir { color: var(--c); font-weight: 800; position: relative; z-index: 1; }
+
+    .vivo { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 859.98px) { .vivo { grid-template-columns: 1fr; } }
+    .seccion-t a { font-family: var(--font-body, inherit); font-size: .88rem; font-weight: 700; color: var(--c); text-decoration: none; }
+    .seccion-t a:hover { text-decoration: underline; }
+    .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+    @media (prefers-reduced-motion: reduce) { .puerta, .puerta::after { transition: none; } .puerta:hover { transform: none; } }
+  `],
 })
 export class InteractuemosComponent {
-  private srv = inject(ForosService);
+  private foroSrv = inject(ForosService);
+  private actSrv = inject(ActividadesService);
 
   readonly foros = signal<ForoResumen[]>([]);
   readonly recientes = signal<Hilo[]>([]);
-  readonly temas = signal<Record<string, string>>({});
+  readonly proximas = signal<Actividad[]>([]);
   readonly cargando = signal(true);
-  readonly error = signal(false);
+
+  readonly conversaciones = computed(() => this.foros().reduce((s, f) => s + f.conversaciones, 0));
+  readonly respuestas = computed(() => this.foros().reduce((s, f) => s + f.respuestas, 0));
+  readonly secretarias = computed(() => new Set(this.proximas().map(a => a.dependencia)).size);
 
   readonly hace = haceCuanto;
 
   constructor() { this.cargar(); }
 
   private async cargar(): Promise<void> {
-    try {
-      const [foros, recientes, temas] = await Promise.all([this.srv.foros(), this.srv.recientes(6), this.srv.temas()]);
-      this.foros.set(foros);
-      this.recientes.set(recientes);
-      this.temas.set(temas);
-    } catch {
-      this.error.set(true);
-    } finally {
-      this.cargando.set(false);
-    }
+    // cada módulo carga por su lado: si uno falla, el otro se muestra igual
+    await Promise.all([
+      this.foroSrv.foros().then(f => this.foros.set(f)).catch(() => {}),
+      this.foroSrv.recientes(5).then(r => this.recientes.set(r)).catch(() => {}),
+      this.actSrv.proximas({ limite: 30 }).then(a => this.proximas.set(a.filter(x => x.estado === 'publicada'))).catch(() => {}),
+    ]);
+    this.cargando.set(false);
   }
 
-  tema(id: string): string { return this.temas()[id] ?? ''; }
   color(id: string): string { return this.foros().find(f => f.id === id)?.color ?? '#CF4F7A'; }
   nombreForo(id: string): string { return this.foros().find(f => f.id === id)?.nombre ?? ''; }
 }

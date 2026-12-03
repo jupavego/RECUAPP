@@ -507,6 +507,10 @@
           }
         }
         }
+        @if (pestana() === 'actividades') {
+          <app-actividades-dependencia [depId]="r.dep.id" [nombre]="r.dep.nombre" />
+        }
+
         @if (pestana() === 'equipo') {
         <div class="personas">
           @for (d of r.grupo; track d.id) {

@@ -328,8 +328,9 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
 .v-vigilar { --c: #EDB323; --sobre: #2E2608; .pest__n { color: #6B4E00; } }
 .v-entender { --c: #7066A6; }
 .v-seguir { --c: #3D78A3; }
+.v-convocar { --c: #CF4F7A; }
 :host(.tema-oscuro) {
-  .v-conocer { --c: #9CCB82; } .v-vigilar { --c: #E2C072; } .v-entender { --c: #B5ADE6; } .v-seguir { --c: #8DC0E6; }
+  .v-conocer { --c: #9CCB82; } .v-vigilar { --c: #E2C072; } .v-entender { --c: #B5ADE6; } .v-seguir { --c: #8DC0E6; } .v-convocar { --c: #EE9AB6; }
 }
 
 .portada {

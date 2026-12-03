@@ -19,11 +19,11 @@ const MIN_TITULO = 5, MAX_TITULO = 140, MIN_CUERPO = 10, MAX_CUERPO = 5000;
 <main class="ix" [style.--c]="foro()?.color">
   <div class="ix__marco">
     <nav class="migas" aria-label="Ruta">
-      <a routerLink="/interactuemos">Interactuemos</a><span aria-hidden="true">›</span><span>{{ foro()?.nombre ?? '…' }}</span>
+      <a routerLink="/interactuemos">Interactuemos</a><span aria-hidden="true">›</span><a routerLink="/interactuemos/foros">Foros</a><span aria-hidden="true">›</span><span>{{ foro()?.nombre ?? '…' }}</span>
     </nav>
 
     @if (noExiste()) {
-      <p class="vacio">Este foro no existe o ya no está abierto. <a routerLink="/interactuemos">Ver todos los foros</a></p>
+      <p class="vacio">Este foro no existe o ya no está abierto. <a routerLink="/interactuemos/foros">Ver todos los foros</a></p>
     } @else if (error()) {
       <p class="aviso-err" role="alert">No pudimos cargar el foro. Revisa tu conexión y recarga la página.</p>
     } @else if (foro(); as f) {
