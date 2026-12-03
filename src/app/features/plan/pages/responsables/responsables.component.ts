@@ -132,18 +132,17 @@ export class ResponsablesComponent {
     // de su mitad (la base valida el id y paga puntos por cada secretaría distinta)
     effect(onCleanup => {
       const id = this.depId();
-      if (!id || !this.actual() || this.recorridas.has(id)) return;
+      if (!id || !this.actual() || this.juego.yaContada('vio_secretaria', id)) return;
       const host = this.el.nativeElement;
       let marco = 0;
       const medir = () => {
         marco = 0;
-        if (this.recorridas.has(id)) return;
+        if (this.juego.yaContada('vio_secretaria', id)) return;
         const r = host.getBoundingClientRect();
         // el borde inferior de la pantalla ya pasó la mitad de la ficha (cuenta solo al desplazarse)
         if (r.height > 0 && window.innerHeight - r.top >= r.height * 0.5) {
-          this.recorridas.add(id);
           quitar();
-          untracked(() => void this.juego.registrar('vio_secretaria', id));
+          untracked(() => void this.juego.contar('vio_secretaria', id));
         }
       };
       const alMover = () => { if (!marco) marco = requestAnimationFrame(medir); };
@@ -158,8 +157,6 @@ export class ResponsablesComponent {
     });
   }
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
-  /** dependencias que ya se recorrieron hasta la mitad en esta visita (no se reportan dos veces) */
-  private readonly recorridas = new Set<string>();
   private readonly poco = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /** abre una pestaña; desde una tarjeta de la portada además baja hasta las pestañas */
