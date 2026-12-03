@@ -1,0 +1,251 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .cp { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); }
+  .cp-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .cp-head p { margin: var(--cds-gap-sm) 0 0; color: var(--color-fg-muted); max-width: 70ch; line-height: 1.5; }
+  .cp-head .cp-take { color: var(--color-fg); font-size: var(--cds-font-size-heading); }
+  .cp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .cp-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+  .cp-tile .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
+  .cp-tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2.4rem; line-height: 1.1; font-variant-numeric: tabular-nums; min-height: 2.6rem; }
+  .cp-tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cp h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .cp-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
+  .cp-alerts { display: grid; gap: var(--cds-gap-sm); min-height: 4rem; }
+  .cp-alert { display: grid; grid-template-columns: 9rem 1fr; gap: var(--cds-gap-md); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-left: 4px solid var(--k, var(--color-border-line)); border-radius: var(--cds-radius); }
+  .cp-alert b { font-weight: var(--cds-font-weight-medium); }
+  .cp-alert .who { display: grid; gap: 4px; align-content: start; }
+  .cp-alert .what { min-width: 0; display: grid; gap: 4px; line-height: 1.45; }
+  .cp-alert .act { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  @media (max-width: 560px) { .cp-alert { grid-template-columns: 1fr; } }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); white-space: nowrap; border: 1px solid currentColor; width: fit-content; }
+  .chip[data-e="Radicado"] { color: var(--color-ok); }
+  .chip[data-e="Datos enviados"], .chip[data-e="Rebote parcial"] { color: var(--color-warn); }
+  .chip[data-e="Sin propuesta"] { color: var(--color-bad); }
+  .chip[data-e="Enviado"] { color: var(--color-fg); }
+  .chip[data-e="Borrador"] { color: var(--color-fg-muted); border-style: dashed; }
+  .cp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+  .cp-chart { position: relative; min-height: 180px; }
+  .cp-chart svg { display: block; width: 100%; }
+  .cp-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .cp-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+  .cp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .cp-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  .cp-cal { display: grid; gap: 0; min-height: 8rem; }
+  .cp-cal li { list-style: none; display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--cds-gap-md); padding: var(--cds-pad-sm) 0; border-bottom: 1px solid var(--color-border-line); }
+  .cp-cal ol { margin: 0; padding: 0; }
+  .cp-cal .d { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .cp-cal .t { color: var(--color-fg-muted); }
+  .cp-cal .t b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .cp-bar { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; margin-bottom: var(--cds-gap-md); }
+  .cp-wrap { overflow-x: auto; }
+  .cp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+  .cp-table th { text-align: left; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .cp-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .cp-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cp-table td.mail { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); word-break: break-all; min-width: 14rem; }
+  .cp-table td.muni { font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .cp-table .alc { display: block; font-weight: 400; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: normal; }
+  .cp-empty { color: var(--color-fg-muted); }
+</style>
+
+<div class="cp">
+  <header class="cp-head" id="encabezado">
+    <h1>Campaña RECUAPP a alcaldías</h1>
+    <p class="cp-take" data-read lang="es">Van <b data-draw="t-env" data-source="resumen" data-field="enviados" data-row="0">—</b> propuestas enviadas a alcaldías de Antioquia, <b data-draw="t-res" data-source="resumen" data-field="con_novedad" data-row="0">—</b> con respuesta o novedad, y <b data-draw="t-bor" data-source="resumen" data-field="borradores" data-row="0">—</b> del Norte listas para salir mañana.</p>
+    <p data-read lang="es">Cada correo va como derecho de petición (Ley 1755 de 2015) con la propuesta en PDF. Plazo de respuesta: 15 días hábiles. Datos leídos de Enviados y Recibidos de recuaapp@gmail.com el 2 de diciembre de 2026.</p>
+  </header>
+
+  <section class="cp-tiles" id="cifras" aria-label="Cifras de la campaña">
+    <div class="cp-tile" id="tile-enviados"><span class="lbl">Enviadas</span><span class="num" data-draw="n-env" data-source="resumen" data-field="enviados" data-row="0">—</span><span class="sub">Valle de Aburrá y Nordeste</span></div>
+    <div class="cp-tile" id="tile-radicados"><span class="lbl">Con radicado</span><span class="num" data-draw="n-rad" data-source="resumen" data-field="radicados" data-row="0">—</span><span class="sub">número asignado por la alcaldía</span></div>
+    <div class="cp-tile" id="tile-novedades"><span class="lbl">Por atender</span><span class="num" data-draw="n-nov" data-source="resumen" data-field="por_atender" data-row="0">—</span><span class="sub">datos pedidos, rebotes o sin PDF</span></div>
+    <div class="cp-tile" id="tile-borradores"><span class="lbl">Borradores</span><span class="num" data-draw="n-bor" data-source="resumen" data-field="borradores" data-row="0">—</span><span class="sub">Norte, envío previsto el 3 de diciembre</span></div>
+  </section>
+
+  <section id="atencion">
+    <h2>Lo que pide atención</h2>
+    <p class="cp-note">Respuestas, rebotes y municipios que aún no tienen propuesta.</p>
+    <div class="cp-alerts dash-skeleton" data-draw="alertas" data-source="envios"></div>
+  </section>
+
+  <div class="cp-two">
+    <section id="avance">
+      <h2>Estado por subregión</h2>
+      <p class="cp-note">Municipios por estado del correo.</p>
+      <div class="cp-chart dash-skeleton" data-draw="barras" data-source="envios"></div>
+      <div class="cp-legend" data-draw="leyenda"></div>
+    </section>
+    <section id="calendario">
+      <h2>Próximas fechas</h2>
+      <p class="cp-note">Llamar al despacho por el radicado (8 días hábiles) y vencimiento del plazo (15). Descuenta los festivos del 8 y el 25 de diciembre.</p>
+      <div class="cp-cal dash-skeleton" data-draw="hitos" data-source="envios"></div>
+    </section>
+  </div>
+
+  <section id="detalle">
+    <h2>Todos los municipios</h2>
+    <div class="cp-bar">
+      <select class="dash-select" id="filtro-sub" aria-label="Subregión" data-draw="filtro"></select>
+      <span class="cp-note" style="margin:0" data-draw="conteo">—</span>
+    </div>
+    <div class="cp-wrap">
+      <table class="cp-table" data-source="envios" data-row-key="municipio" id="tabla-envios">
+        <thead><tr>
+          <th data-field="municipio">Municipio</th>
+          <th data-field="subregion">Subregión</th>
+          <th data-field="estado">Estado</th>
+          <th data-field="fecha_envio">Enviado</th>
+          <th data-field="radicado">Radicado</th>
+          <th data-field="para">Para y copias</th>
+          <th data-field="llamar">Llamar</th>
+          <th data-field="vence">Vence</th>
+        </tr></thead>
+        <tbody data-draw="filas"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+  dash.calc('resumen', {
+    title: 'Resumen de la campaña',
+    description: 'Cuenta los municipios por estado del correo.',
+    inputs: ['envios'],
+    fn: (envios) => {
+      const n = (f) => envios.filter(f).length;
+      const enviado = (r) => r.fecha_envio !== '' && r.fecha_envio != null;
+      return [{
+        enviados: n(enviado),
+        radicados: n((r) => r.estado === 'Radicado'),
+        con_novedad: n((r) => enviado(r) && r.novedad),
+        por_atender: n((r) => ['Datos enviados', 'Rebote parcial', 'Sin propuesta'].includes(r.estado)),
+        borradores: n((r) => r.estado === 'Borrador'),
+      }];
+    },
+  });
+
+  window.cpEstados = ['Radicado', 'Datos enviados', 'Rebote parcial', 'Enviado', 'Borrador', 'Sin propuesta'];
+  window.cpColor = {
+    'Radicado': 'var(--color-ok)', 'Datos enviados': 'var(--color-warn)', 'Rebote parcial': 'var(--color-warn)',
+    'Enviado': dash.colors[0], 'Borrador': 'var(--cds-chart-muted)', 'Sin propuesta': 'var(--color-bad)',
+  };
+  window.cpFecha = (s) => { if (!s) return ''; const d = d3.utcParse('%Y-%m-%d')(s); return d ? d3.utcFormat('%d %b')(d).replace(/^0/, '') : s; };
+  window.cpMeses = { Jan: 'ene', Feb: 'feb', Mar: 'mar', Apr: 'abr', May: 'may', Jun: 'jun', Jul: 'jul', Aug: 'ago', Sep: 'sep', Oct: 'oct', Nov: 'nov', Dec: 'dic' };
+  window.cpF = (s) => cpFecha(s).replace(/[A-Z][a-z]{2}/, (m) => cpMeses[m] || m);
+
+  const numero = (campo) => (el) => {
+    const r = dash.data('resumen');
+    if (r.status === 'ok' && r.data && r.data[0]) { el.textContent = d3.format(',')(r.data[0][campo]); el.classList.remove('dash-skeleton'); }
+    else { el.textContent = '—'; if (r.status !== 'loading') el.classList.remove('dash-skeleton'); }
+  };
+  [['t-env', 'enviados'], ['t-res', 'con_novedad'], ['t-bor', 'borradores'], ['n-env', 'enviados'], ['n-rad', 'radicados'], ['n-nov', 'por_atender'], ['n-bor', 'borradores']]
+    .forEach(([d, c]) => dash.draw(d, numero(c)));
+</script>
+
+<script>
+  const listo = (el, g) => { if (g.status !== 'loading') el.classList.remove('dash-skeleton'); return g.status === 'ok'; };
+  const falla = (el, g) => { el.replaceChildren(); if (g.status === 'error') { const p = document.createElement('p'); p.className = 'cp-empty'; p.textContent = 'No se pudo cargar el registro de envíos.'; el.append(p); } };
+
+  dash.draw('alertas', (el) => {
+    const g = dash.data('envios');
+    if (!listo(el, g)) return falla(el, g);
+    const rows = g.data.filter((r) => r.novedad || ['Datos enviados', 'Rebote parcial', 'Sin propuesta', 'Radicado'].includes(r.estado));
+    const orden = { 'Datos enviados': 0, 'Rebote parcial': 1, 'Radicado': 2, 'Sin propuesta': 3 };
+    rows.sort((a, b) => (orden[a.estado] ?? 9) - (orden[b.estado] ?? 9));
+    el.replaceChildren(...rows.map((r) => {
+      const card = document.createElement('div'); card.className = 'cp-alert'; card.style.setProperty('--k', cpColor[r.estado]);
+      const who = document.createElement('div'); who.className = 'who';
+      const b = document.createElement('b'); b.textContent = r.municipio;
+      const chip = document.createElement('span'); chip.className = 'chip'; chip.dataset.e = r.estado; chip.textContent = r.estado;
+      const sub = document.createElement('span'); sub.className = 'act'; sub.textContent = r.subregion;
+      who.append(b, chip, sub);
+      const what = document.createElement('div'); what.className = 'what';
+      if (r.novedad) { const p = document.createElement('span'); p.textContent = r.novedad; what.append(p); }
+      if (r.radicado) { const p = document.createElement('span'); p.textContent = 'Radicado: ' + r.radicado; what.append(p); }
+      if (r.accion) { const p = document.createElement('span'); p.className = 'act'; p.textContent = 'Siguiente paso: ' + r.accion; what.append(p); }
+      card.append(who, what); return card;
+    }));
+  });
+
+  dash.draw('leyenda', (el) => {
+    el.replaceChildren(...cpEstados.map((e) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = cpColor[e]; s.append(i, document.createTextNode(e)); return s; }));
+  });
+
+  dash.draw('barras', (el) => {
+    const g = dash.data('envios');
+    if (!listo(el, g)) return falla(el, g);
+    const subs = ['Valle de Aburrá', 'Nordeste', 'Norte'].filter((s) => g.data.some((r) => r.subregion === s));
+    const porSub = subs.map((s) => { const o = { subregion: s }; cpEstados.forEach((e) => { o[e] = g.data.filter((r) => r.subregion === s && r.estado === e).length; }); return o; });
+    const series = d3.stack().keys(cpEstados)(porSub);
+    const W = el.clientWidth || 320, rowH = 34, top = 4, H = top + subs.length * (rowH + 14) + 22;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Municipios por estado del correo en cada subregión: ' + porSub.map((o) => o.subregion + ' ' + cpEstados.filter((e) => o[e]).map((e) => o[e] + ' ' + e.toLowerCase()).join(', ')).join('; '));
+    const tmp = svg.append('g'); const labW = Math.max(...subs.map((s) => tmp.append('text').text(s).node().getComputedTextLength())) + 12; tmp.remove();
+    const max = d3.max(porSub, (o) => d3.sum(cpEstados, (e) => o[e]));
+    const x = d3.scaleLinear().domain([0, max]).range([labW, W - 28]);
+    const y = d3.scaleBand().domain(subs).range([top, H - 22]).padding(0.28);
+    svg.append('g').selectAll('line').data(x.ticks(Math.min(max, 6))).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top).attr('y2', H - 22).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(x.ticks(Math.min(max, 6))).join('text').attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => d);
+    svg.append('g').selectAll('text').data(subs).join('text').attr('x', 0).attr('y', (d) => y(d) + y.bandwidth() / 2).attr('dy', '0.35em').text((d) => d);
+    const tip = d3.select(el).append('div').attr('class', 'cp-tip').style('opacity', 0);
+    svg.append('g').selectAll('g').data(series).join('g').style('fill', (s) => cpColor[s.key])
+      .selectAll('rect').data((s) => s.map((d) => Object.assign(d, { key: s.key }))).join('rect')
+      .attr('x', (d) => x(d[0])).attr('width', (d) => Math.max(0, x(d[1]) - x(d[0]) - 1)).attr('y', (d) => y(d.data.subregion)).attr('height', y.bandwidth()).attr('rx', 2)
+      .on('pointermove', (ev, d) => { const [mx, my] = d3.pointer(ev, el); tip.style('opacity', 1).style('left', Math.min(mx + 10, W - 170) + 'px').style('top', (my - 30) + 'px').text(`${d.data.subregion} · ${d.key}: ${d[1] - d[0]}`); })
+      .on('pointerleave', () => tip.style('opacity', 0));
+    svg.append('g').selectAll('text').data(porSub).join('text').attr('x', (o) => x(d3.sum(cpEstados, (e) => o[e])) + 6).attr('y', (o) => y(o.subregion) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .style('fill', 'var(--color-fg)').text((o) => d3.sum(cpEstados, (e) => o[e]));
+  });
+
+  dash.draw('hitos', (el) => {
+    const g = dash.data('envios');
+    if (!listo(el, g)) return falla(el, g);
+    const ev = new Map();
+    g.data.forEach((r) => {
+      const tag = r.estado === 'Borrador' ? ' (si salen el 3 de diciembre)' : '';
+      if (r.llamar) { const k = r.llamar + '|llamar|' + r.subregion; ev.set(k, { fecha: r.llamar, txt: 'Llamar por el radicado', sub: r.subregion + tag, n: (ev.get(k)?.n || 0) + 1 }); }
+      if (r.vence) { const k = r.vence + '|vence|' + r.subregion; ev.set(k, { fecha: r.vence, txt: 'Vence el plazo', sub: r.subregion + tag, n: (ev.get(k)?.n || 0) + 1 }); }
+    });
+    const lista = [...ev.values()].sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const ol = document.createElement('ol');
+    ol.append(...lista.map((e) => { const li = document.createElement('li'); const d = document.createElement('span'); d.className = 'd'; d.textContent = cpF(e.fecha); const t = document.createElement('span'); t.className = 't'; const b = document.createElement('b'); b.textContent = e.txt; t.append(b, document.createTextNode(` · ${e.sub} · ${e.n} municipios`)); li.append(d, t); return li; }));
+    el.replaceChildren(ol);
+  });
+
+  window.cpSub = window.cpSub || '';
+  dash.draw('filtro', (sel) => {
+    const g = dash.data('envios');
+    const subs = g.status === 'ok' ? [...new Set(g.data.map((r) => r.subregion))] : [];
+    sel.replaceChildren(new Option('Todas las subregiones', ''), ...subs.map((s) => new Option(s, s)));
+    sel.value = window.cpSub;
+    sel.onchange = () => { window.cpSub = sel.value; dash.draw('filas'); dash.draw('conteo'); };
+  });
+
+  dash.draw('conteo', (el) => {
+    const g = dash.data('envios');
+    if (g.status !== 'ok') { el.textContent = '—'; return; }
+    const n = g.data.filter((r) => !window.cpSub || r.subregion === window.cpSub).length;
+    el.textContent = n + (n === 1 ? ' municipio' : ' municipios');
+  });
+
+  dash.draw('filas', (tb) => {
+    const g = dash.data('envios');
+    tb.replaceChildren();
+    if (g.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 8; td.className = 'cp-empty'; td.textContent = g.status === 'error' ? 'No se pudo cargar el registro de envíos.' : 'Cargando…'; return; }
+    g.data.filter((r) => !window.cpSub || r.subregion === window.cpSub).forEach((r) => {
+      const tr = tb.insertRow();
+      const c = (txt, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = txt; return td; };
+      const m = c(r.municipio, 'muni'); const a = document.createElement('span'); a.className = 'alc'; a.textContent = r.alcalde; m.append(a);
+      c(r.subregion);
+      const e = tr.insertCell(); const chip = document.createElement('span'); chip.className = 'chip'; chip.dataset.e = r.estado; chip.textContent = r.estado; e.append(chip);
+      c(r.fecha_envio ? cpF(r.fecha_envio) + ' ' + r.hora : '—', 'num');
+      c(r.radicado || '—');
+      c([r.para, r.cc].filter(Boolean).join(',').split(',').filter(Boolean).join(', ') || '—', 'mail');
+      c(r.llamar ? cpF(r.llamar) : '—', 'num');
+      c(r.vence ? cpF(r.vence) : '—', 'num');
+    });
+  });
+</script>

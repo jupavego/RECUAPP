@@ -1,0 +1,21 @@
+{
+ "Angostura": ["planeacion@angostura-antioquia.gov.co", "gobierno@angostura-antioquia.gov.co", "educacion@angostura-antioquia.gov.co"],
+ "Briceño": ["planeacion@briceno-antioquia.gov.co", "gobierno@briceno-antioquia.gov.co", "educacion@briceno-antioquia.gov.co"],
+ "Campamento": ["planeacion@campamento-antioquia.gov.co", "secretariadegobierno@campamento-antioquia.gov.co", "secretariaeducacion@campamento-antioquia.gov.co"],
+ "Carolina del Príncipe": ["planeacion@carolinadelprincipe-antioquia.gov.co", "gobierno@carolinadelprincipe-antioquia.gov.co", "cultura@carolinadelprincipe-antioquia.gov.co"],
+ "Donmatías": ["planeacion@donmatias-antioquia.gov.co", "secretariageneral@donmatias-antioquia.gov.co", "educacion@donmatias-antioquia.gov.co"],
+ "Entrerríos": ["planeacion@entrerrios-antioquia.gov.co", "gobierno@entrerrios-antioquia.gov.co", "educacion@entrerrios-antioquia.gov.co"],
+ "Gómez Plata": ["planeacion@gomezplata-antioquia.gov.co", "seducultura@gomezplata-antioquia.gov.co"],
+ "Guadalupe": ["planeacion@guadalupe-antioquia.gov.co", "gobierno@guadalupe-antioquia.gov.co", "deporteycultura@guadalupe-antioquia.gov.co"],
+ "San Andrés de Cuerquia": ["planeacion@sanandresdecuerquia.gov.co", "gobierno@sanandresdecuerquia-antioquia.gov.co", "educacion@sanandresdecuerquia-antioquia.gov.co"],
+ "San José de la Montaña": ["planeacion@sanjosedelamontana-antioquia.gov.co", "gobierno@sanjosedelamontana-antioquia.gov.co", "educacion@sanjosedelamontana-antioquia.gov.co"],
+ "San Pedro de los Milagros": ["secplaneacion@sanpedrodelosmilagros-antioquia.gov.co", "secgobierno@sanpedrodelosmilagros-antioquia.gov.co", "seceducacion@sanpedrodelosmilagros-antioquia.gov.co"],
+ "Santa Rosa de Osos": ["planeacion@santarosadeosos.gov.co", "general@santarosadeosos.gov.co", "educacion@santarosadeosos.gov.co"],
+ "Toledo": ["planeacion@toledo-antioquia.gov.co", "secretariadegobierno@toledo-antioquia.gov.co", "educacionculturaydeporte@toledo-antioquia.gov.co"],
+ "Yarumal": ["planeacion@yarumal.gov.co", "gobierno@yarumal.gov.co", "educacion@yarumal.gov.co"],
+ "_pendientes_sin_plan": {
+  "Belmira": ["planeacion@belmira-antioquia.gov.co", "gobierno@belmira-antioquia.gov.co", "educacion@belmira-antioquia.gov.co"],
+  "Ituango": ["planeacion@ituango-antioquia.gov.co", "gobierno@ituango-antioquia.gov.co", "educacion@ituango-antioquia.gov.co"],
+  "Valdivia": ["planeacion@valdivia-antioquia.gov.co", "gobierno@valdivia-antioquia.gov.co", "educacion@valdivia-antioquia.gov.co"]
+ }
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaña RECUAPP a alcaldías</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Tablero de trabajo: resumen arriba, alertas, estado por subregión + fechas, tabla filtrable. */
+  :root {
+    --bg: #F3F6F1; --panel: #FFFFFF; --fg: #1B2A1F; --muted: #5E6E62; --line: #DCE4D8;
+    --verde: #3E8E4E; --lima: #8CC63F; --ok: #2E7D45; --warn: #B7791F; --bad: #C0392B; --borr: #9AA79C;
+    --display: "Nunito", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #111A14; --panel: #18241C; --fg: #E7EFE6; --muted: #9DB0A1; --line: #2A3A2E;
+    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #111A14; --panel: #18241C; --fg: #E7EFE6; --muted: #9DB0A1; --line: #2A3A2E;
+    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .wrap > *, .two > * { min-width: 0; }
+  h1 { font: 900 clamp(1.8rem, 3.4vw, 2.5rem)/1.1 var(--display); margin: 0; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--verde); }
+  h2 { font: 800 1.15rem/1.2 var(--display); margin: 0 0 4px; }
+  .take { font-size: 1.12rem; max-width: 68ch; margin: 10px 0 4px; }
+  .take b { color: var(--verde); }
+  .muted { color: var(--muted); font-size: .86rem; margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 2px; }
+  .tile .lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .tile .num { font: 900 2.5rem/1.05 var(--display); font-variant-numeric: tabular-nums; }
+  .tile .sub { font-size: .8rem; color: var(--muted); }
+  .alerts { display: grid; gap: 10px; margin-top: 12px; }
+  .alert { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 16px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--k); border-radius: 10px; padding: 12px 16px; }
+  .alert .who { display: grid; gap: 4px; align-content: start; }
+  .alert .who b { font-weight: 600; }
+  .alert .what { display: grid; gap: 4px; }
+  .alert .act { color: var(--muted); font-size: .84rem; }
+  @media (max-width: 560px) { .alert { grid-template-columns: 1fr; gap: 8px; } }
+  .chip { display: inline-block; width: fit-content; padding: 0 9px; border-radius: 999px; border: 1px solid currentColor; font-size: .76rem; white-space: nowrap; line-height: 1.6; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
+  .bars { display: grid; gap: 14px; margin-top: 14px; }
+  .bar-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 2rem; gap: 10px; align-items: center; font-size: .88rem; }
+  .bar { display: flex; height: 26px; border-radius: 5px; overflow: hidden; background: var(--line); }
+  .bar span { display: block; height: 100%; border-right: 1px solid var(--panel); }
+  .bar-row .n { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: .8rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .cal { margin: 12px 0 0; padding: 0; list-style: none; }
+  .cal li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .cal .d { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cal .t { color: var(--muted); }
+  .cal .t b { color: var(--fg); font-weight: 600; }
+  .cal li.pasado { opacity: .5; }
+  .cal li.hoy .d { color: var(--verde); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 12px 0; }
+  select, input[type=search] { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  select:focus-visible, input:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
+  .tw { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.muni { font-weight: 600; white-space: nowrap; }
+  td.muni small { display: block; font-weight: 400; color: var(--muted); white-space: normal; }
+  td small.nota { display: block; margin-top: 4px; color: var(--muted); font-size: .76rem; max-width: 22rem; }
+  td.mail { color: var(--muted); font-size: .78rem; word-break: break-all; min-width: 15rem; }
+  footer { color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Campaña RECUAPP <em>a alcaldías</em></h1>
+    <p class="take" id="take"></p>
+    <p class="muted">Cada correo va como derecho de petición (Ley 1755 de 2015) con la propuesta en PDF. Plazo de respuesta: 15 días hábiles. Datos de recuaapp@gmail.com, corte <b id="corte"></b>.</p>
+  </header>
+
+  <section class="tiles" aria-label="Cifras">
+    <div class="tile"><span class="lbl">Enviadas</span><span class="num" id="n-env"></span><span class="sub" id="n-env-sub"></span></div>
+    <div class="tile"><span class="lbl">Reuniones</span><span class="num" id="n-reu"></span><span class="sub" id="n-reu-sub"></span></div>
+    <div class="tile"><span class="lbl">Con radicado</span><span class="num" id="n-rad"></span><span class="sub">número asignado por la alcaldía</span></div>
+    <div class="tile"><span class="lbl">Por atender</span><span class="num" id="n-nov"></span><span class="sub">datos pedidos, rebotes o sin PDF</span></div>
+    <div class="tile"><span class="lbl">Borradores</span><span class="num" id="n-bor"></span><span class="sub">listos en Gmail, sin enviar</span></div>
+  </section>
+
+  <section>
+    <h2>Lo que pide atención</h2>
+    <p class="muted">Respuestas, rebotes y municipios que aún no tienen propuesta.</p>
+    <div class="alerts" id="alertas"></div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Estado por subregión</h2>
+      <p class="muted">Municipios por estado del correo.</p>
+      <div class="bars" id="barras"></div>
+      <div class="legend" id="leyenda"></div>
+    </section>
+    <section>
+      <h2>Próximas fechas</h2>
+      <p class="muted">Llamar al despacho por el radicado (8 días hábiles) y vencimiento del plazo (15), descontando festivos.</p>
+      <ol class="cal" id="hitos"></ol>
+    </section>
+  </div>
+
+  <section>
+    <h2>Todos los municipios</h2>
+    <div class="toolbar">
+      <label for="f-sub" class="muted">Subregión</label>
+      <select id="f-sub"><option value="">Todas</option></select>
+      <label for="f-est" class="muted">Estado</label>
+      <select id="f-est"><option value="">Todos</option></select>
+      <input type="search" id="f-txt" placeholder="Buscar municipio o correo" aria-label="Buscar municipio o correo">
+      <span class="muted" id="conteo"></span>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Municipio</th><th>Subregión</th><th>Estado</th><th>Enviado</th><th>Radicado</th><th>Para y copias</th><th>Llamar</th><th>Vence</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Generado con <code>generar_tablero.py</code> a partir de <code>envios.json</code>. Para actualizar: editar envios.json (o pedirle a Claude que relea Gmail) y volver a correr el script.</footer>
+</div>
+
+<script>
+const DATOS = [{"subregion": "Valle de Aburrá", "municipio": "Girardota", "alcalde": "Kevin René Bernal Morales", "para": "", "cc": "", "estado": "Reunión agendada", "fecha_envio": "2026-11-09", "hora": "", "radicado": "", "novedad": "La alcaldía respondió el 1 de diciembre. Primer municipio con su plan en el mapa.", "accion": "Preparar la demostración para la reunión", "reunion": "2026-12-10 14:00", "nota_envio": "Enviado antes de abrir recuaapp@gmail.com; no aparece en esa cuenta.", "llamar": "", "vence": "", "destinatarios": 0}, {"subregion": "Valle de Aburrá", "municipio": "Barbosa", "alcalde": "Juan David Rojas Agudelo", "para": "alcaldia@barbosa.gov.co", "cc": "ferney.lopez@barbosa.gov.co,viviana.agudelo@barbosa.gov.co,mabel.morales@barbosa.gov.co,dorely.saldarriaga@barbosa.gov.co", "destinatarios": 5, "estado": "Enviado", "fecha_envio": "2026-12-01", "hora": "10:56", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Valle de Aburrá", "municipio": "Bello", "alcalde": "—", "para": "contactenos@bello.gov.co", "cc": "luzl.tangarife@bello.gov.co,sac.edu@bello.gov.co", "destinatarios": 3, "estado": "Radicado", "fecha_envio": "2026-12-01", "hora": "10:56", "radicado": "20261144483 (Alcaldía, 02-dic) · BEL2026ER010213 (SAC Educación)", "novedad": "Educación respondió con traslado por competencia (02-dic); esa respuesta se reenvió a Planeación. La Alcaldía radicó el 02-dic.", "accion": "Esperar respuesta de fondo de Planeación", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Valle de Aburrá", "municipio": "Caldas", "alcalde": "Jorge Mario Rendón Vélez", "para": "contactenos@caldasantioquia.gov.co", "cc": "alcaldia@caldasantioquia.gov.co,planeacion@caldasantioquia.gov.co,servicios.administrativos@caldasantioquia.gov.co,educacion@caldasantioquia.gov.co", "destinatarios": 5, "estado": "Enviado", "fecha_envio": "2026-12-01", "hora": "10:56", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Valle de Aburrá", "municipio": "Copacabana", "alcalde": "Johnnatan Andrés Pineda Agudelo", "para": "contactenos@copacabana.gov.co", "cc": "alcaldia@copacabana.gov.co,planeacion@copacabana.gov.co,serviciosadministrativos@copacabana.gov.co,educacion@copacabana.gov.co", "destinatarios": 5, "estado": "Enviado", "fecha_envio": "2026-12-01", "hora": "10:55", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Valle de Aburrá", "municipio": "Envigado", "alcalde": "—", "para": "ciudadano@envigado.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-01", "hora": "10:55", "radicado": "", "novedad": "Pidieron cédula y nombre del solicitante (02-dic); ya se respondieron el 02-dic a las 12:53.", "accion": "Esperar número de radicado", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Valle de Aburrá", "municipio": "Itagüí", "alcalde": "Diego León Torres Sánchez", "para": "contactenos@itagui.gov.co", "cc": "alcaldia@itagui.gov.co", "destinatarios": 2, "estado": "Enviado", "fecha_envio": "2026-12-01", "hora": "10:55", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Valle de Aburrá", "municipio": "La Estrella", "alcalde": "—", "para": "contactenos@laestrella.gov.co", "cc": "alcalde@laestrella.gov.co,planeacion@laestrella.gov.co,administrativos@laestrella.gov.co,educacion@laestrella.gov.co", "destinatarios": 5, "estado": "Enviado", "fecha_envio": "2026-12-01", "hora": "10:54", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Valle de Aburrá", "municipio": "Sabaneta", "alcalde": "Alder Cruz Ocampo", "para": "contactenos@sabaneta.gov.co", "cc": "alcaldia@sabaneta.gov.co", "destinatarios": 2, "estado": "Enviado", "fecha_envio": "2026-12-01", "hora": "10:54", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-14", "vence": "2026-12-23"}, {"subregion": "Nordeste", "municipio": "Amalfi", "alcalde": "Wilmar Alonso Vélez Londoño", "para": "alcaldia@amalfi-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Anorí", "alcalde": "Gustavo Alfredo Silva Gutiérrez", "para": "alcaldia@anori-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Cisneros", "alcalde": "Lina María Correa Valencia", "para": "alcaldia@cisneros-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Remedios", "alcalde": "Albeiro Arenas Molina", "para": "alcaldia@remedios-antioquia.gov.co,contactenos@remedios-antioquia.gov.co", "cc": "planeacion@remedios-antioquia.gov.co,educacion@remedios-antioquia.gov.co", "destinatarios": 4, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "San Roque", "alcalde": "Luis Alejandro Villegas Cano", "para": "alcaldia@sanroque-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Santo Domingo", "alcalde": "Fabio Ignacio Mira Valencia", "para": "contactenos@santodomingo-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Segovia", "alcalde": "Edwin Alexander Castañeda Vahos", "para": "alcaldia@segovia-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Yalí", "alcalde": "Jhon Jairo Giraldo Posada", "para": "alcaldia@yali-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Yolombó", "alcalde": "Jesús Amador Pérez Palacio", "para": "alcaldia@yolombo-antioquia.gov.co", "cc": "", "destinatarios": 1, "estado": "Enviado", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "", "accion": "", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Nordeste", "municipio": "Vegachí", "alcalde": "José María Ochoa Muñoz", "para": "alcaldia@vegachi-antioquia.gov.co,contactenos@vegachi-antioquia.gov.co", "cc": "", "destinatarios": 2, "estado": "Rebote parcial", "fecha_envio": "2026-12-02", "hora": "12:50", "radicado": "", "novedad": "contactenos@vegachi-antioquia.gov.co no existe (550). alcaldia@ no rebotó.", "accion": "Confirmar otro canal (PQRSD del sitio) si no responden", "llamar": "2026-12-15", "vence": "2026-12-24"}, {"subregion": "Norte", "municipio": "Angostura", "alcalde": "Víctor Ignacio Medina Gómez", "para": "alcaldia@angostura-antioquia.gov.co", "cc": "planeacion@angostura-antioquia.gov.co,gobierno@angostura-antioquia.gov.co,educacion@angostura-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Briceño", "alcalde": "Noé de Jesús Espinosa Vásquez", "para": "alcaldia@briceno-antioquia.gov.co", "cc": "planeacion@briceno-antioquia.gov.co,gobierno@briceno-antioquia.gov.co,educacion@briceno-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Campamento", "alcalde": "Cristián Andrés Agudelo Posada", "para": "alcaldia@campamento-antioquia.gov.co", "cc": "planeacion@campamento-antioquia.gov.co,secretariadegobierno@campamento-antioquia.gov.co,secretariaeducacion@campamento-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Carolina del Príncipe", "alcalde": "Ana Isabel Avendaño Duque", "para": "alcaldia@carolinadelprincipe-antioquia.gov.co,contactenos@carolinadelprincipe-antioquia.gov.co", "cc": "planeacion@carolinadelprincipe-antioquia.gov.co,gobierno@carolinadelprincipe-antioquia.gov.co,cultura@carolinadelprincipe-antioquia.gov.co", "destinatarios": 5, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Donmatías", "alcalde": "Javier Darío López Restrepo", "para": "alcaldia@donmatias-antioquia.gov.co", "cc": "planeacion@donmatias-antioquia.gov.co,secretariageneral@donmatias-antioquia.gov.co,educacion@donmatias-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Entrerríos", "alcalde": "Julio César Lopera Posada", "para": "alcaldia@entrerrios-antioquia.gov.co,contactenos@entrerrios-antioquia.gov.co", "cc": "planeacion@entrerrios-antioquia.gov.co,gobierno@entrerrios-antioquia.gov.co,educacion@entrerrios-antioquia.gov.co", "destinatarios": 5, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Gómez Plata", "alcalde": "Luis Guillermo Pérez Echeverri", "para": "alcaldia@gomezplata-antioquia.gov.co,contactenos@gomezplata-antioquia.gov.co", "cc": "planeacion@gomezplata-antioquia.gov.co,seducultura@gomezplata-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Guadalupe", "alcalde": "José Fernando Salazar Ospina", "para": "alcaldia@guadalupe-antioquia.gov.co", "cc": "planeacion@guadalupe-antioquia.gov.co,gobierno@guadalupe-antioquia.gov.co,deporteycultura@guadalupe-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "San Andrés de Cuerquia", "alcalde": "José Fernando Chavarría Chavarría", "para": "alcaldia@sanandresdecuerquia-antioquia.gov.co", "cc": "planeacion@sanandresdecuerquia.gov.co,gobierno@sanandresdecuerquia-antioquia.gov.co,educacion@sanandresdecuerquia-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "San José de la Montaña", "alcalde": "Julián Andrés González Posada", "para": "alcaldia@sanjosedelamontana-antioquia.gov.co,contactenos@sanjosedelamontana-antioquia.gov.co", "cc": "planeacion@sanjosedelamontana-antioquia.gov.co,gobierno@sanjosedelamontana-antioquia.gov.co,educacion@sanjosedelamontana-antioquia.gov.co", "destinatarios": 5, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "San Pedro de los Milagros", "alcalde": "José Danilo Álvarez Rodríguez", "para": "alcaldia@sanpedrodelosmilagros-antioquia.gov.co", "cc": "secplaneacion@sanpedrodelosmilagros-antioquia.gov.co,secgobierno@sanpedrodelosmilagros-antioquia.gov.co,seceducacion@sanpedrodelosmilagros-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Santa Rosa de Osos", "alcalde": "Luis Bernardo Molina Granda", "para": "alcaldia@santarosadeosos.gov.co", "cc": "planeacion@santarosadeosos.gov.co,general@santarosadeosos.gov.co,educacion@santarosadeosos.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Toledo", "alcalde": "Jhonny Alberto Marín Muñetón", "para": "alcaldia@toledo-antioquia.gov.co", "cc": "planeacion@toledo-antioquia.gov.co,secretariadegobierno@toledo-antioquia.gov.co,educacionculturaydeporte@toledo-antioquia.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Yarumal", "alcalde": "Cristian David Céspedes Correa", "para": "alcaldia@yarumal.gov.co", "cc": "planeacion@yarumal.gov.co,gobierno@yarumal.gov.co,educacion@yarumal.gov.co", "destinatarios": 4, "estado": "Borrador", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Enviar desde Borradores (previsto 03-dic)", "llamar": "2026-12-16", "vence": "2026-12-28", "fecha_prevista": "2026-12-03"}, {"subregion": "Norte", "municipio": "Belmira", "alcalde": "Darcy Esteban Arboleda Rúa", "para": "", "cc": "", "destinatarios": 0, "estado": "Sin propuesta", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Falta el plan de desarrollo para armar el PDF", "llamar": "", "vence": ""}, {"subregion": "Norte", "municipio": "Ituango", "alcalde": "Javier de Jesús Parias Posso", "para": "", "cc": "", "destinatarios": 0, "estado": "Sin propuesta", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Falta el plan de desarrollo para armar el PDF", "llamar": "", "vence": ""}, {"subregion": "Norte", "municipio": "Valdivia", "alcalde": "Carlos Danober Molina Betancur", "para": "", "cc": "", "destinatarios": 0, "estado": "Sin propuesta", "fecha_envio": "", "hora": "", "radicado": "", "novedad": "", "accion": "Falta el plan de desarrollo para armar el PDF", "llamar": "", "vence": ""}];
+const CORTE = "2 de diciembre de 2026";
+const ESTADOS = ['Reunión agendada', 'Radicado', 'Respondido', 'Datos enviados', 'Rebote parcial', 'Enviado', 'Borrador', 'Sin propuesta'];
+const COLOR = { 'Reunión agendada': 'var(--lima)', 'Radicado': 'var(--ok)', 'Respondido': 'var(--ok)', 'Datos enviados': 'var(--warn)', 'Rebote parcial': 'var(--warn)', 'Enviado': 'var(--verde)', 'Borrador': 'var(--borr)', 'Sin propuesta': 'var(--bad)' };
+const ATENDER = ['Datos enviados', 'Rebote parcial', 'Sin propuesta'];
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fecha = (s) => { if (!s) return '—'; const [y, m, d] = s.split('-').map(Number); return d + ' ' + MES[m - 1]; };
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const chip = (estado) => { const c = el('span', 'chip', estado); c.style.color = COLOR[estado] || 'var(--fg)'; if (estado === 'Borrador') c.style.borderStyle = 'dashed'; return c; };
+const enviado = (r) => !!r.fecha_envio;
+const hoy = new Date().toISOString().slice(0, 10);
+
+// Resumen
+const n = (f) => DATOS.filter(f).length;
+const reu = DATOS.filter((r) => r.reunion).sort((a, b) => a.reunion.localeCompare(b.reunion));
+const env = n(enviado), rad = n((r) => r.estado === 'Radicado'), nov = n((r) => enviado(r) && r.novedad), ate = n((r) => ATENDER.includes(r.estado)), bor = n((r) => r.estado === 'Borrador');
+const subsEnv = [...new Set(DATOS.filter(enviado).map((r) => r.subregion))];
+document.getElementById('corte').textContent = CORTE;
+document.getElementById('n-env').textContent = env;
+document.getElementById('n-env-sub').textContent = subsEnv.join(' y ') || 'ninguna todavía';
+document.getElementById('n-rad').textContent = rad;
+const hora = (s) => { const [h, m] = (s || '').split(':').map(Number); if (isNaN(h)) return ''; return ((h % 12) || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' a. m.' : ' p. m.'); };
+const cuando = (s) => { const [d, t] = s.split(' '); return fecha(d) + (t ? ', ' + hora(t) : ''); };
+document.getElementById('n-reu').textContent = reu.length;
+document.getElementById('n-reu-sub').textContent = reu.length ? reu.map((r) => r.municipio + ' · ' + cuando(r.reunion)).join(' · ') : 'ninguna agendada';
+document.getElementById('n-nov').textContent = ate;
+document.getElementById('n-bor').textContent = bor;
+const take = document.getElementById('take');
+take.append('Van ', el('b', null, String(env)), ' propuestas enviadas, ', el('b', null, String(nov)), ' con respuesta o novedad');
+if (bor) take.append(' y ', el('b', null, String(bor)), ' borradores por enviar.'); else take.append('.');
+reu.filter((r) => r.reunion.slice(0, 10) >= hoy).forEach((r) => take.append(' ', el('b', null, r.municipio), ' tiene reunión el ', el('b', null, cuando(r.reunion)), cuando(r.reunion).endsWith('.') ? '' : '.'));
+
+// Alertas
+const orden = { 'Reunión agendada': -1, 'Datos enviados': 0, 'Rebote parcial': 1, 'Respondido': 2, 'Radicado': 3, 'Sin propuesta': 4 };
+const alertas = DATOS.filter((r) => r.estado in orden).sort((a, b) => (orden[a.estado] ?? 9) - (orden[b.estado] ?? 9));
+const boxA = document.getElementById('alertas');
+if (!alertas.length) boxA.append(el('p', 'muted', 'Nada pendiente por ahora.'));
+alertas.forEach((r) => {
+  const a = el('div', 'alert'); a.style.setProperty('--k', COLOR[r.estado] || 'var(--line)');
+  const who = el('div', 'who'); who.append(el('b', null, r.municipio), chip(r.estado), el('span', 'act', r.subregion));
+  const what = el('div', 'what');
+  if (r.reunion) what.append(el('b', null, 'Reunión: ' + cuando(r.reunion)));
+  if (r.novedad) what.append(el('span', null, r.novedad));
+  if (r.radicado) what.append(el('span', null, 'Radicado: ' + r.radicado));
+  if (r.accion) what.append(el('span', 'act', 'Siguiente paso: ' + r.accion));
+  a.append(who, what); boxA.append(a);
+});
+
+// Barras por subregión
+const subs = [...new Set(DATOS.map((r) => r.subregion))];
+const presentes = ESTADOS.filter((e) => DATOS.some((r) => r.estado === e));
+const max = Math.max(...subs.map((s) => n((r) => r.subregion === s)));
+const boxB = document.getElementById('barras');
+subs.forEach((s) => {
+  const total = n((r) => r.subregion === s);
+  const row = el('div', 'bar-row'); const bar = el('div', 'bar'); bar.style.width = (100 * total / max) + '%';
+  bar.setAttribute('role', 'img');
+  const partes = presentes.map((e) => [e, n((r) => r.subregion === s && r.estado === e)]).filter(([, k]) => k);
+  bar.setAttribute('aria-label', s + ': ' + partes.map(([e, k]) => k + ' ' + e.toLowerCase()).join(', '));
+  partes.forEach(([e, k]) => { const p = el('span'); p.style.width = (100 * k / total) + '%'; p.style.background = COLOR[e]; p.title = e + ': ' + k; bar.append(p); });
+  row.append(el('span', null, s), bar, el('span', 'n', String(total)));
+  boxB.append(row);
+});
+const leg = document.getElementById('leyenda');
+presentes.forEach((e) => { const s = el('span'); const i = el('i'); i.style.background = COLOR[e]; s.append(i, e); leg.append(s); });
+
+// Fechas
+const ev = new Map();
+DATOS.forEach((r) => {
+  const extra = enviado(r) ? '' : ' (si salen en la fecha prevista)';
+  [['llamar', 'Llamar por el radicado'], ['vence', 'Vence el plazo']].forEach(([k, txt]) => {
+    if (!r[k]) return; const key = r[k] + k + r.subregion;
+    const o = ev.get(key) || { fecha: r[k], txt, sub: r.subregion + extra, n: 0 }; o.n++; ev.set(key, o);
+  });
+});
+reu.forEach((r) => ev.set('r' + r.municipio, { fecha: r.reunion.slice(0, 10), txt: 'Reunión con ' + r.municipio, sub: hora(r.reunion.split(' ')[1]) || r.subregion, n: 0 }));
+const boxH = document.getElementById('hitos');
+[...ev.values()].sort((a, b) => a.fecha.localeCompare(b.fecha)).forEach((e) => {
+  const li = el('li'); if (e.fecha < hoy) li.className = 'pasado'; if (e.fecha === hoy) li.className = 'hoy';
+  const t = el('span', 't'); t.append(el('b', null, e.txt), ` · ${e.sub}` + (e.n ? ` · ${e.n} ${e.n === 1 ? 'municipio' : 'municipios'}` : ''));
+  li.append(el('span', 'd', fecha(e.fecha)), t); boxH.append(li);
+});
+
+// Tabla
+const fSub = document.getElementById('f-sub'), fEst = document.getElementById('f-est'), fTxt = document.getElementById('f-txt');
+subs.forEach((s) => fSub.append(new Option(s, s)));
+presentes.forEach((e) => fEst.append(new Option(e, e)));
+function tabla() {
+  const q = fTxt.value.trim().toLowerCase();
+  const rows = DATOS.filter((r) => (!fSub.value || r.subregion === fSub.value) && (!fEst.value || r.estado === fEst.value)
+    && (!q || [r.municipio, r.alcalde, r.para, r.cc, r.radicado, r.estado].join(' ').toLowerCase().includes(q)));
+  const tb = document.getElementById('filas'); tb.replaceChildren();
+  rows.forEach((r) => {
+    const tr = el('tr');
+    const m = el('td', 'muni', r.municipio); m.append(el('small', null, r.alcalde)); tr.append(m);
+    tr.append(el('td', null, r.subregion));
+    const e = el('td'); e.append(chip(r.estado)); if (r.reunion) e.append(el('small', 'muted', ' ' + cuando(r.reunion)));
+    if (r.novedad && r.estado === 'Enviado') { const nt = el('small', 'nota', r.novedad); e.append(nt); } tr.append(e);
+    tr.append(el('td', 'num', r.fecha_envio ? fecha(r.fecha_envio) + ' ' + r.hora : '—'));
+    tr.append(el('td', null, r.radicado || '—'));
+    tr.append(el('td', 'mail', [r.para, r.cc].filter(Boolean).join(',').split(',').filter(Boolean).join(', ') || r.nota_envio || '—'));
+    tr.append(el('td', 'num', fecha(r.llamar)));
+    tr.append(el('td', 'num', fecha(r.vence)));
+    tb.append(tr);
+  });
+  document.getElementById('conteo').textContent = rows.length + (rows.length === 1 ? ' municipio' : ' municipios');
+}
+[fSub, fEst].forEach((s) => s.addEventListener('change', tabla)); fTxt.addEventListener('input', tabla);
+tabla();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECUAPP · 10 posts de Instagram desde el mapa 3D</title>
+<style>
+  :root { --bosque:#29422F; --lima:#66AA33; --crema:#F5F0EA; --borde:#C8D9C0; --texto:#1d2a20; --suave:#5d6b60; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--crema); color:var(--texto); font:15px/1.55 Inter, system-ui, sans-serif; }
+  header { max-width:1120px; margin:0 auto; padding:40px 24px 8px; }
+  h1 { font:800 28px/1.2 Nunito, Inter, sans-serif; color:var(--bosque); margin:0 0 8px; }
+  header p { color:var(--suave); margin:0 0 6px; max-width:720px; }
+  .reglas { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none; }
+  .reglas li { background:#fff; border:1px solid var(--borde); border-radius:999px; padding:4px 12px; font-size:13px; }
+  main { max-width:1120px; margin:0 auto; padding:24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px; }
+  article { background:#fff; border:1px solid var(--borde); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  article img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+  .cuerpo { padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .meta { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--suave); }
+  .tipo { font-weight:600; color:var(--bosque); }
+  .tipo.lanz { color:#9a6f00; }
+  .texto { white-space:pre-line; margin:0; }
+  .nota { font-size:13px; color:var(--suave); border-top:1px solid #eef2ea; padding-top:8px; margin:0; }
+  button { align-self:flex-start; font:600 13px Inter, sans-serif; color:var(--bosque); background:#fff; border:1px solid var(--borde);
+           border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:var(--lima); }
+  button:focus-visible { outline:2px solid var(--lima); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Girardota en 3D: 10 posts para Instagram</h1>
+  <p>Nueve teasers, uno por martes, y un post de lanzamiento al final. Cada imagen sale del mapa 3D de RECUAPP en modo fotografía, a 1080 × 1350 (formato 4:5 del feed).</p>
+  <p>Fórmula: una escena y no una función, una pregunta que se pueda responder adivinando y uno o dos emojis. La respuesta va en un comentario fijado unas horas después.</p>
+  <ul class="reglas"><li>Día fijo: martes</li><li>Hashtag fijo: #MartesDeMapa</li><li>Siempre: #GirardotaEn3D</li><li>Enlace al mapa en cada post y en la bio (en el texto no se puede tocar)</li></ul>
+</header>
+<main id="posts"></main>
+<script>
+const POSTS = [
+  { img:'01-parque-catedral', tipo:'Teaser', texto:
+`Tinto en el parque y el reloj de la catedral marcando las 7 ☕
+
+¿Quién ya pasó por aquí hoy?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'Abre la serie con el lugar que todos reconocen. Comentario fijado: «El parque y la catedral están en su sitio real, separados por el tramo peatonal de la carrera 15.»' },
+  { img:'02-mercado-camperos', tipo:'Teaser', texto:
+`Los camperos ya van llenos, los buses esperan turno y todavía faltan los bultos de plátano 😅
+
+¿Para qué vereda sale el primero?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'Plaza de mercado al fondo y los dos parqueaderos de transporte veredal al frente: la central de la calle 5B y el parqueadero grande, donde también parquean buses. Deja que la comunidad responda.' },
+  { img:'03-peaje', tipo:'Teaser', texto:
+`Rojo es donde más carros se juntan 🚗
+
+¿Adivinas cuántos pasan al día por el peaje El Trapiche?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'La etiqueta del peaje ya aparece en la imagen (19.268 veh/día): el juego es que comenten sin mirarla. Comentario fijado: «Es una estimación del modelo calibrada con el conteo del peaje, sin contar motos.»' },
+  { img:'04-inder', tipo:'Teaser', texto:
+`Domingo de torneo en el INDER y el coliseo ya está lleno ⚽
+
+¿Equipo cancha engramada o equipo sintética?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'Pregunta de bando: fácil de responder y da para discusión amistosa en los comentarios.' },
+  { img:'05-comfama', tipo:'Teaser', texto:
+`Tres pisos, tres planes: piscina abajo, médico en la mitad y clase arriba 🏊
+
+¿Cuál de los tres te toca esta semana?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'Sede Comfama: un solo bloque con piscina, salud y colegio, uno por piso.' },
+  { img:'06-colegio-cancha', tipo:'Teaser', texto:
+`Sonó el timbre del recreo y la cancha se llenó en diez segundos 😅
+
+¿Quién se acuerda de su profe de educación física?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'I. E. Colombia y la cancha del Aurelio Mejía. Este post busca recuerdos más que adivinanzas: suele traer etiquetas entre amigos.' },
+  { img:'07-subterraneo', tipo:'Teaser', texto:
+`Debajo del parque hay algo que casi nadie ha visto 👀
+
+Azul, naranja, verde… ¿qué crees que lleva cada tubo?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'Vista subterránea. Comentario fijado con la respuesta: azul = acueducto, naranja = alcantarillado sanitario, verde = aguas lluvias.' },
+  { img:'08-hospital', tipo:'Teaser', texto:
+`Ese techo con la cruz… ¿lo reconoces? 👀
+
+Pista: queda a un par de cuadras del INDER.
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'E.S.E. Hospital San Rafael. No afirmes en el texto que tiene helipuerto sin confirmarlo: la cruz del techo es del modelo.' },
+  { img:'09-valle', tipo:'Teaser', texto:
+`Desde aquí arriba se ve todo el valle y hasta se adivina para dónde va el río 🌄
+
+¿Encuentras tu vereda?
+
+👉 Recórrelo tú: recuapp.vercel.app/mapa3d
+
+#MartesDeMapa #GirardotaEn3D #Girardota`,
+    nota:'Último teaser, el más amplio: prepara el lanzamiento de la semana siguiente.' },
+  { img:'10-portada', tipo:'Lanzamiento', texto:
+`Ponte cómodo y recorre Girardota desde el aire. Esto es lo que encuentras:
+
+🏛️ El parque, la catedral y el mercado en su lugar real
+🚗 Los carros que pasan por cada vía, según el modelo
+💧 Las redes de acueducto y alcantarillado bajo tierra
+🌳 Barrios, veredas, ríos y equipamientos
+
+…y mucho más ⤵️ Link en la bio.
+
+Gracias a quienes respondieron cada martes: este mapa también es de ustedes.
+
+#GirardotaEn3D #Girardota #RECUAPP`,
+    nota:'Cambio de tono: claro y directo. Gancho, lista con emojis, «y mucho más» y enlace. Pon recuapp.vercel.app/mapa3d en la bio antes de publicar.' },
+];
+const cont = document.getElementById('posts');
+POSTS.forEach((p, i) => {
+  const a = document.createElement('article');
+  a.innerHTML = `<img src="capturas/${p.img}.jpg" alt="Escena del mapa 3D de Girardota: ${p.img.slice(3).replace(/-/g, ' ')}" loading="lazy">
+    <div class="cuerpo">
+      <div class="meta"><span class="tipo ${p.tipo === 'Lanzamiento' ? 'lanz' : ''}">${String(i + 1).padStart(2, '0')} · ${p.tipo}</span><span>${p.img}.jpg</span></div>
+      <p class="texto"></p>
+      <p class="nota"></p>
+      <button type="button">Copiar texto</button>
+    </div>`;
+  a.querySelector('.texto').textContent = p.texto;
+  a.querySelector('.nota').textContent = p.nota;
+  const b = a.querySelector('button');
+  b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(p.texto);
+    b.textContent = 'Copiado';
+    setTimeout(() => b.textContent = 'Copiar texto', 1500);
+  });
+  cont.appendChild(a);
+});
+</script>
+</body>
+</html>
