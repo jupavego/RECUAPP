@@ -10,15 +10,15 @@
   /* Tablero de trabajo: resumen arriba, alertas, estado por subregión + fechas, tabla filtrable. */
   :root {
     --bg: #F3F6F1; --panel: #FFFFFF; --fg: #1B2A1F; --muted: #5E6E62; --line: #DCE4D8;
-    --verde: #3E8E4E; --lima: #8CC63F; --ok: #2E7D45; --warn: #B7791F; --bad: #C0392B; --borr: #9AA79C;
+    --verde: #3E8E4E; --lima: #8CC63F; --ok: #2E7D45; --warn: #B7791F; --bad: #C0392B; --borr: #9AA79C; --fuera: #E4EAE1;
     --display: "Nunito", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
     --bg: #111A14; --panel: #18241C; --fg: #E7EFE6; --muted: #9DB0A1; --line: #2A3A2E;
-    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; color-scheme: dark; } }
+    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; --fuera: #223027; color-scheme: dark; } }
   :root[data-theme="dark"] { --bg: #111A14; --panel: #18241C; --fg: #E7EFE6; --muted: #9DB0A1; --line: #2A3A2E;
-    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; color-scheme: dark; }
+    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; --fuera: #223027; color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
   .wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -71,6 +71,30 @@
   td small.nota { display: block; margin-top: 4px; color: var(--muted); font-size: .76rem; max-width: 22rem; }
   td.mail { color: var(--muted); font-size: .78rem; word-break: break-all; min-width: 15rem; }
   footer { color: var(--muted); font-size: .8rem; }
+  .mapa { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: 24px; margin-top: 12px; align-items: start; }
+  @media (max-width: 760px) { .mapa { grid-template-columns: 1fr; } }
+  .mapa-svg { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .mapa svg { display: block; width: 100%; height: auto; max-height: 78vh; }
+  .mapa path { stroke: var(--panel); stroke-width: .8; stroke-linejoin: round; transition: opacity .15s; }
+  .mapa path.fuera { fill: var(--fuera); }
+  .mapa path.en { cursor: pointer; }
+  .mapa path.en:hover, .mapa path.sel { stroke: var(--fg); stroke-width: 2; }
+  .mapa path:focus-visible { outline: none; stroke: var(--fg); stroke-width: 2.5; }
+  .mapa svg.filtro path:not(.vis) { opacity: .25; }
+  .mapa text { font: 800 21px var(--display); fill: var(--muted); text-anchor: middle; letter-spacing: .06em; pointer-events: none; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .mapa text.mun { font: 700 17px var(--body); fill: var(--fg); letter-spacing: 0; stroke-width: 4px; }
+  .ficha { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--k, var(--line)); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; }
+  .ficha h3 { font: 800 1.25rem/1.2 var(--display); margin: 0; }
+  .ficha dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 4px 10px; margin: 6px 0 0; font-size: .86rem; }
+  .ficha dt { color: var(--muted); }
+  .ficha dd { margin: 0; }
+  .ley-mapa { display: grid; gap: 4px; margin-top: 14px; }
+  .ley-mapa button { font: inherit; font-size: .84rem; color: var(--fg); background: none; border: 1px solid transparent; border-radius: 8px; padding: 4px 8px; display: flex; gap: 8px; align-items: center; cursor: pointer; text-align: left; }
+  .ley-mapa button:hover { border-color: var(--line); }
+  .ley-mapa button[aria-pressed="true"] { border-color: var(--fg); }
+  .ley-mapa button:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
+  .ley-mapa i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .ley-mapa .k { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -93,6 +117,18 @@
     <h2>Lo que pide atención</h2>
     <p class="muted">Respuestas, rebotes y municipios que aún no tienen propuesta.</p>
     <div class="alerts" id="alertas"></div>
+  </section>
+
+  <section>
+    <h2>Mapa de la campaña</h2>
+    <p class="muted">Cada municipio con el estado de su solicitud. En gris, los que no están en la campaña todavía. Toque un municipio para ver su solicitud, o un estado para resaltarlo.</p>
+    <div class="mapa">
+      <div class="mapa-svg"><svg id="mapa" role="group" aria-label="Mapa de Antioquia por estado de la solicitud"></svg></div>
+      <div>
+        <div class="ficha" id="ficha"></div>
+        <div class="ley-mapa" id="ley-mapa" aria-label="Filtrar el mapa por estado"></div>
+      </div>
+    </div>
   </section>
 
   <div class="two">
@@ -196,6 +232,94 @@ subs.forEach((s) => {
 });
 const leg = document.getElementById('leyenda');
 presentes.forEach((e) => { const s = el('span'); const i = el('i'); i.style.background = COLOR[e]; s.append(i, e); leg.append(s); });
+
+// Mapa
+const CROQUIS = __CROQUIS__;
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const svg = document.getElementById('mapa'); svg.setAttribute('viewBox', CROQUIS.viewBox);
+const porNombre = new Map(DATOS.map((r) => [r.municipio, r]));
+const ficha = document.getElementById('ficha');
+const nombreBonito = (s) => s.toLowerCase().replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Del|La|Las|Los|El)\b/g, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
+let sel = null, filtroEst = '';
+function verFicha(m) {
+  ficha.replaceChildren();
+  const r = m && m.campana ? porNombre.get(m.campana) : null;
+  if (!m) {
+    ficha.style.setProperty('--k', 'var(--line)');
+    const tot = DATOS.length;
+    ficha.append(el('h3', null, 'Antioquia'), el('span', 'muted', `${tot} municipios en la campaña de ${Object.keys(CROQUIS.municipios).length}. Toque uno en el mapa.`));
+    return;
+  }
+  if (!r) {
+    ficha.style.setProperty('--k', 'var(--fuera)');
+    ficha.append(el('h3', null, nombreBonito(m.nombre)), el('span', 'muted', nombreBonito(m.subregion) + ' · aún no está en la campaña'));
+    return;
+  }
+  ficha.style.setProperty('--k', COLOR[r.estado]);
+  ficha.append(el('h3', null, r.municipio), chip(r.estado));
+  const dl = el('dl');
+  const fila = (k, v) => { if (v) dl.append(el('dt', null, k), el('dd', null, v)); };
+  fila('Subregión', r.subregion); fila('Alcalde', r.alcalde !== '—' ? r.alcalde : '');
+  fila('Enviado', r.fecha_envio ? fecha(r.fecha_envio) + (r.hora ? ' · ' + hora(r.hora) : '') : (r.fecha_prevista ? 'previsto ' + fecha(r.fecha_prevista) : 'sin enviar'));
+  fila('Reunión', r.reunion ? cuando(r.reunion) : ''); fila('Radicado', r.radicado);
+  fila('Llamar', r.llamar ? fecha(r.llamar) : ''); fila('Vence', r.vence ? fecha(r.vence) : '');
+  fila('Novedad', r.novedad); fila('Siguiente', r.accion);
+  ficha.append(dl);
+}
+const capas = { muni: sv('g', {}), sub: sv('g', {}), nom: sv('g', {}) };
+const caminos = [];
+Object.entries(CROQUIS.municipios).forEach(([k, m]) => {
+  const r = m.campana ? porNombre.get(m.campana) : null;
+  const p = sv('path', { d: m.d });
+  const titulo = sv('title', {}); titulo.textContent = (r ? r.municipio + ' · ' + r.estado : nombreBonito(m.nombre) + ' · fuera de la campaña'); p.append(titulo);
+  if (r) {
+    p.classList.add('en'); p.style.fill = COLOR[r.estado]; p.setAttribute('tabindex', '0'); p.dataset.estado = r.estado;
+    if (r.estado === 'Borrador') p.style.fill = 'url(#rayado)';
+  } else { p.classList.add('fuera'); p.dataset.estado = ''; }
+  const elegir = () => { if (sel) sel.classList.remove('sel'); sel = p; p.classList.add('sel'); capas.muni.append(p); verFicha(m); };
+  p.addEventListener('click', elegir);
+  p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } });
+  caminos.push(p); capas.muni.append(p);
+});
+// Nombre de cada subregión en el promedio de sus municipios.
+const cent = {};
+Object.values(CROQUIS.municipios).forEach((m) => { const c = cent[m.subregion] ||= [0, 0, 0]; c[0] += m.x; c[1] += m.y; c[2]++; });
+Object.entries(cent).forEach(([s, [x, y, k]]) => { const t = sv('text', { x: (x / k).toFixed(0), y: (y / k).toFixed(0) }); t.textContent = s; capas.sub.append(t); });
+// Rótulo de los municipios con reunión o respuesta: punto en el municipio y nombre hacia afuera
+// (a la izquierda los de la mitad oeste del grupo, a la derecha los demás) para que no se pisen.
+const rot = DATOS.filter((r) => ['Reunión agendada', 'Respondido', 'Radicado'].includes(r.estado))
+  .map((r) => [r, Object.values(CROQUIS.municipios).find((x) => x.campana === r.municipio)]).filter(([, m]) => m);
+const xMed = rot.reduce((s, [, m]) => s + m.x, 0) / (rot.length || 1);
+rot.forEach(([r, m]) => {
+  const izq = rot.length > 1 && m.x < xMed;
+  const c = sv('circle', { cx: m.x, cy: m.y, r: 3.5 }); c.style.fill = 'var(--fg)';
+  const t = sv('text', { x: m.x + (izq ? -7 : 7), y: m.y + 5, class: 'mun' }); t.style.textAnchor = izq ? 'end' : 'start';
+  t.textContent = r.municipio; capas.nom.append(c, t);
+});
+// Borrador: rayado (preparado, sin enviar) para no confundirlo con el gris de fuera de la campaña.
+const defs = sv('defs', {}), pat = sv('pattern', { id: 'rayado', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+const fondo = sv('rect', { width: 7, height: 7 }); fondo.style.fill = 'var(--fuera)';
+const raya = sv('rect', { width: 3.5, height: 7 }); raya.style.fill = 'var(--borr)';
+pat.append(fondo, raya); defs.append(pat);
+svg.append(defs, capas.muni, capas.sub, capas.nom);
+verFicha(null);
+const leyM = document.getElementById('ley-mapa');
+const cuenta = (e) => e ? n((r) => r.estado === e) : Object.values(CROQUIS.municipios).filter((m) => !m.campana).length;
+[...presentes, ''].forEach((e) => {
+  const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  const i = el('i'); i.style.background = e ? COLOR[e] : 'var(--fuera)';
+  if (e === 'Borrador') i.style.background = 'repeating-linear-gradient(45deg, var(--borr) 0 2px, var(--fuera) 2px 4px)';
+  b.append(i, el('span', null, e || 'Fuera de la campaña'), el('span', 'k', String(cuenta(e))));
+  b.addEventListener('click', () => {
+    filtroEst = filtroEst === e && b.getAttribute('aria-pressed') === 'true' ? null : e;
+    leyM.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b && filtroEst !== null)));
+    svg.classList.toggle('filtro', filtroEst !== null);
+    caminos.forEach((p) => p.classList.toggle('vis', filtroEst !== null && p.dataset.estado === filtroEst));
+  });
+  leyM.append(b);
+});
+filtroEst = null;
 
 // Fechas
 const ev = new Map();

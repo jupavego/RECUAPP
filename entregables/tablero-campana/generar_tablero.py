@@ -8,6 +8,9 @@ Estados: Reunión agendada, Respondido, Radicado, Datos enviados, Rebote parcial
 Borrador, Sin propuesta. Un borrador puede llevar `fecha_prevista` (AAAA-MM-DD) para estimar sus
 plazos; una reunión va en `reunion` como "AAAA-MM-DD HH:MM" y sale en Próximas fechas.
 
+El mapa usa croquis-antioquia.json (siluetas municipales, ver generar_croquis.py); los nombres que
+allí van distinto se cruzan con ALIAS.
+
 Uso:  python -I generar_tablero.py [--corte "3 de diciembre de 2026"]
 """
 import datetime as dt, json, pathlib, sys
@@ -18,6 +21,11 @@ aqui = pathlib.Path(__file__).parent
 FESTIVOS = {dt.date(*f) for f in [
     (2026, 12, 8), (2026, 12, 25), (2027, 1, 1), (2027, 1, 11), (2027, 3, 22),
     (2027, 3, 25), (2027, 3, 26), (2027, 5, 1), (2027, 5, 10), (2027, 5, 31), (2027, 6, 7)]}
+
+
+# Nombres de la campaña que en la capa del croquis van distinto.
+ALIAS = {'Carolina del Príncipe': 'Carolina', 'San Andrés de Cuerquia': 'San Andrés', 'El Peñol': 'Peñol',
+         'San Pedro de los Milagros': 'San Pedro', 'El Retiro': 'Retiro'}
 
 
 # Estados en los que la alcaldía ya respondió: no se cuentan plazos de llamada ni de vencimiento.
@@ -52,9 +60,22 @@ def main():
         hoy = dt.date.today()
         meses = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
         corte = f'{hoy.day} de {meses[hoy.month - 1]} de {hoy.year}'
-    datos = json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
+    # Mapa: cada renglón se cruza con su silueta en croquis-antioquia.json (ver generar_croquis.py).
+    croquis = json.loads((aqui / 'croquis-antioquia.json').read_text(encoding='utf-8'))
+    sys.path.insert(0, str(aqui))
+    from generar_croquis import clave
+    sin_silueta = []
+    for r in rows:
+        k = clave(ALIAS.get(r['municipio'], r['municipio']))
+        if k in croquis['municipios']:
+            croquis['municipios'][k]['campana'] = r['municipio']
+        else:
+            sin_silueta.append(r['municipio'])
+    if sin_silueta:
+        print('sin silueta en el mapa:', ', '.join(sin_silueta))
+    js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = (aqui / 'plantilla.html').read_text(encoding='utf-8')
-    html = html.replace('__DATOS__', datos, 1).replace('__CORTE__', corte, 1)
+    html = html.replace('__DATOS__', js(rows), 1).replace('__CROQUIS__', js(croquis), 1).replace('__CORTE__', corte, 1)
     (aqui / 'tablero.html').write_text(html, encoding='utf-8')
     from collections import Counter
     print('tablero.html:', len(rows), 'municipios ·', dict(Counter(r['estado'] for r in rows)))
