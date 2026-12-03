@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
 import { SessionService } from '../../../../core/services/session.service';
 
@@ -16,6 +16,7 @@ export class LoginComponent {
   private fb      = inject(FormBuilder);
   private auth    = inject(AuthService);
   private session = inject(SessionService);
+  private router  = inject(Router);
 
   loading      = signal(false);
   errorMessage = signal<string | null>(null);
@@ -60,6 +61,11 @@ export class LoginComponent {
       }, 50);
       setTimeout(() => { clearInterval(interval); resolve(); }, 5000);
     });
+
+    // quien vino de una vista pública que pide sesión (p. ej. un foro de Interactuemos) vuelve allí
+    let volver: string | null = null;
+    try { volver = sessionStorage.getItem('recuapp_volver'); sessionStorage.removeItem('recuapp_volver'); } catch { /* sin almacenamiento */ }
+    if (volver?.startsWith('/') && !volver.startsWith('//')) { this.router.navigateByUrl(volver); return; }
 
     this.auth.redirectByRole(this.session.role() ?? '');
   }

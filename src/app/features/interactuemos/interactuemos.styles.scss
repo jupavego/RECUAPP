@@ -1,0 +1,172 @@
+// Estilos comunes de «Interactuemos» (portada, foro y conversación).
+// Lenguaje del panel lateral: cada foro tiene su color de jardín (--c), insignias en forma de hoja
+// con el fondo al 13 % del color, y superficies de la marca Earthy Botanical.
+
+:host { display: block; }
+
+.ix {
+  --c: #CF4F7A;
+  --borde: var(--color-border-tertiary, #C8D9C0);
+  --sup: var(--color-background-primary, #FCF9F6);
+  --txt: var(--color-text-primary, #1A1A1A);
+  --txt2: var(--color-text-secondary, #4A5A4D);
+  --txt3: var(--color-text-tertiary, #6F8470);
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 4rem;
+  background: var(--color-page-bg, #F5F0EA);
+  color: var(--txt);
+
+  @media (max-width: 767.98px) { padding: 1.25rem 1rem 3rem; }
+}
+
+.ix__marco { max-width: 960px; margin: 0 auto; }
+
+// ── migas ──
+.migas {
+  display: flex; flex-wrap: wrap; gap: .35rem; align-items: center;
+  margin: 0 0 1.25rem; font-size: .875rem; color: var(--txt3);
+  a { color: var(--txt2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  a:hover { color: var(--c); text-decoration: underline; }
+}
+
+// ── cabecera ──
+.cab {
+  display: flex; gap: 1.1rem; align-items: flex-start; margin-bottom: 2rem;
+  h1 { font-family: var(--font-heading); font-size: clamp(1.6rem, 3.2vw, 2.25rem); line-height: 1.15; margin: 0 0 .4rem; }
+  p { margin: 0; color: var(--txt2); font-size: 1.02rem; line-height: 1.55; max-width: 62ch; }
+}
+
+// insignia en forma de hoja, como en el menú
+.hoja {
+  flex: none; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 4px 50% 50% 50%;
+  background: var(--c); color: #fff;
+  svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  &--suave { background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); }
+  &--peq { width: 40px; height: 40px; svg { width: 20px; height: 20px; } }
+}
+
+// ── tarjetas de foro ──
+.foros {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-bottom: 2.5rem;
+}
+
+.foro {
+  display: flex; flex-direction: column; gap: .75rem;
+  padding: 1.25rem; border-radius: 16px; text-decoration: none; color: inherit;
+  background: var(--sup); border: 1px solid var(--borde); border-top: 4px solid var(--c);
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  &:hover, &:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(0 0 0 / .08); }
+  h2 { font-family: var(--font-heading); font-size: 1.2rem; margin: 0; }
+  p { margin: 0; color: var(--txt2); line-height: 1.5; font-size: .95rem; flex: 1; }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
+}
+
+.foro__tema {
+  margin: 0; padding: .7rem .85rem; border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 13%, transparent); font-weight: 600; font-size: .92rem; line-height: 1.4;
+}
+
+.foro__cifras { display: flex; gap: 1rem; font-size: .84rem; color: var(--txt3); }
+.foro__ir { color: var(--c); font-weight: 700; font-size: .92rem; }
+
+// ── listas de conversaciones ──
+.seccion-t {
+  font-family: var(--font-heading); font-size: 1.15rem; margin: 0 0 .85rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+
+.hilos { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+
+.hilo-fila {
+  display: flex; gap: .9rem; align-items: flex-start;
+  padding: 1rem 1.1rem; border-radius: 14px; text-decoration: none; color: inherit;
+  background: var(--sup); border: 1px solid var(--borde);
+  &:hover, &:focus-visible { border-color: var(--c); }
+  &.is-oculto { opacity: .55; border-style: dashed; }
+}
+
+.hilo-fila__cuerpo { flex: 1; min-width: 0; }
+.hilo-fila__t { margin: 0 0 .25rem; font-weight: 700; font-size: 1.02rem; line-height: 1.35; }
+.hilo-fila__meta { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .82rem; color: var(--txt3); }
+.hilo-fila__cifra { display: inline-flex; gap: .3rem; align-items: center;
+  svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .1rem .55rem; border-radius: 99px; font-size: .75rem; font-weight: 700;
+  background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c);
+  &--equipo { background: color-mix(in srgb, var(--color-brand-primary, #29422F) 12%, transparent); color: var(--color-brand-primary, #29422F); }
+  &--oculto { background: color-mix(in srgb, #C0392B 12%, transparent); color: #C0392B; }
+  // relación con el plan: verde helecho del módulo «El plan en claro»
+  &--plan { background: color-mix(in srgb, #4FA22E 13%, transparent); color: #3B7D22; font-weight: 600; }
+}
+
+// avatar de iniciales
+.avatar {
+  flex: none; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); font-weight: 800; font-size: .85rem;
+  &--equipo { background: var(--color-brand-primary, #29422F); color: #fff; }
+}
+
+// ── botones ──
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 44px; padding: .55rem 1.1rem; border-radius: 12px; border: 1px solid transparent;
+  font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; text-decoration: none;
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  &:disabled { opacity: .55; cursor: not-allowed; }
+  &--pri { background: var(--c); color: #fff; }
+  &--pri:hover:not(:disabled) { filter: brightness(.93); }
+  &--sec { background: transparent; color: var(--c); border-color: var(--c); }
+  &--sec:hover:not(:disabled) { background: color-mix(in srgb, var(--c) 13%, transparent); }
+  &--quieto { background: transparent; color: var(--txt2); border-color: var(--borde); }
+  &--on { background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); border-color: var(--c); }
+}
+
+// ── formularios ──
+.caja {
+  padding: 1.25rem; border-radius: 16px; background: var(--sup); border: 1px solid var(--borde);
+  margin-bottom: 1.5rem;
+}
+
+.campo {
+  display: grid; gap: .35rem; margin-bottom: 1rem;
+  > span { font-weight: 700; font-size: .9rem; }
+  input, textarea {
+    font: inherit; color: inherit; width: 100%; box-sizing: border-box;
+    padding: .7rem .85rem; border-radius: 10px; border: 1px solid var(--borde);
+    background: var(--color-background-secondary, #F5F0EA);
+    &:focus { outline: 2px solid var(--c); outline-offset: 1px; border-color: transparent; }
+  }
+  textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+}
+
+.campo__pie { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; color: var(--txt3); }
+.err { color: var(--color-text-danger, #C0392B); font-size: .85rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; }
+
+.invita {
+  display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between;
+  p { margin: 0; color: var(--txt2); }
+}
+
+.nota { font-size: .82rem; color: var(--txt3); margin: .25rem 0 0; }
+
+// ── estados ──
+.vacio, .cargando {
+  padding: 2rem 1rem; text-align: center; color: var(--txt3);
+  border: 1px dashed var(--borde); border-radius: 14px;
+}
+
+.aviso-err {
+  padding: 1rem; border-radius: 12px; margin-bottom: 1rem;
+  background: color-mix(in srgb, #C0392B 9%, transparent); color: var(--color-text-danger, #C0392B);
+}
+
+// texto que escribió la gente: respeta los saltos de línea, nunca HTML
+.texto { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.6; margin: 0; }

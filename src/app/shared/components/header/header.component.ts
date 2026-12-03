@@ -8,7 +8,7 @@ import { SessionService } from '../../../core/services/session.service';
 import { UserWidgetComponent } from '../user-widget/user-widget.component';
 import { SITE } from '../../../data/site.data';
 
-type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros';
+type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros' | 'charla';
 
 interface ItemNav {
   t: string;
@@ -63,6 +63,10 @@ export class HeaderComponent {
     ] },
     { nombre: 'Territorio', items: [
       { t: 'Mapa territorial', r: '/mapa', c: '#16A085', g: 'pin', activo: u => u === '/mapa' },
+    ] },
+    // foros abiertos: opinar, proponer y conversar (color rosa de jardín)
+    { nombre: 'Comunidad', items: [
+      { t: 'Interactuemos', r: '/interactuemos', c: '#CF4F7A', g: 'charla', activo: u => u.startsWith('/interactuemos') },
     ] },
     // la presentacion de RECUAPP, con los documentos y la biblioteca
     { nombre: 'Nosotros', items: [

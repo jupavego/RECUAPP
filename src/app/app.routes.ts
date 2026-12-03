@@ -33,6 +33,23 @@ export const routes: Routes = [
       import('./features/plan/pages/plan/plan.component').then(m => m.PlanComponent),
   },
 
+  // ── Interactuemos: foros abiertos (público para leer; escribir pide sesión) ──
+  {
+    path: 'interactuemos',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/interactuemos/interactuemos.component').then(m => m.InteractuemosComponent),
+  },
+  {
+    path: 'interactuemos/:foro',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/foro/foro.component').then(m => m.ForoComponent),
+  },
+  {
+    path: 'interactuemos/:foro/:hilo',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/hilo/hilo.component').then(m => m.HiloComponent),
+  },
+
   // ── Rutas viejas: documentos y biblioteca viven en Quiénes somos ──
   {
     path: 'documentos',
