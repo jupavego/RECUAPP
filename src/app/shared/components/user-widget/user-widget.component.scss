@@ -6,6 +6,18 @@
 :host {
   display: flex;
   align-items: center;
+  // tonos de la cápsula; el modo oscuro los cambia desde el menú lateral
+  --uw-fondo: #FFFFFF;
+  --uw-pista: rgba(41, 66, 47, 0.12);
+  --uw-pastilla: rgba(79, 162, 46, 0.13);
+  --uw-verde: #2F7D45;
+}
+
+:host-context(body.tema-oscuro) {
+  --uw-fondo: #1A241D;
+  --uw-pista: rgba(232, 239, 228, 0.12);
+  --uw-pastilla: rgba(166, 214, 90, 0.14);
+  --uw-verde: #A6D65A;
 }
 
 .user-widget {
@@ -14,8 +26,8 @@
   align-items: center;
   gap: 0.6rem;
   cursor: pointer;
-  padding: 0.3rem 0.5rem;
-  border-radius: 10px;
+  padding: 0.3rem 0.8rem 0.3rem 0.3rem;
+  border-radius: 999px;
   transition: background var(--duration-fast);
   user-select: none;
   z-index: var(--z-dropdown);
@@ -23,34 +35,43 @@
 
 
 
+  // Los colores vienen del menú lateral (--lado-*), así la cápsula sigue el tema claro u oscuro.
   &:hover,
   &--open {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--lado-hover, rgba(255, 255, 255, 0.12));
   }
 
   // ── Avatar ──────────────────────────────────────────────────────────────
   &__avatar {
     position: relative;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
+    border-radius: 50%;
 
     img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.3);
       display: block;
+    }
+
+    // anillo de avance del nivel: verde de la marca sobre una pista tenue
+    &--anillo {
+      padding: 2.5px;
+      background:
+        conic-gradient(from -90deg, #99CC33, #2F9E5A var(--avance, 0%), var(--uw-pista) 0);
+      img, .user-widget__initial { border: 2px solid var(--uw-fondo); }
     }
   }
 
   &__initial {
-    width: 34px;
-    height: 34px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(140deg, #A6D65A, #2F9E5A);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,39 +79,34 @@
     font-weight: 700;
     font-size: 0.9rem;
     color: #ffffff;
-    
-    
   }
 
-  // Bolita verde de online
+  // punto de «en línea»
   &__online {
     position: absolute;
-    bottom: 1px;
-    right: 1px;
-    width: 9px;
-    height: 9px;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background: var(--green-500);
-    border: none;
-    outline: none;
-    box-shadow: none;
+    background: #34C26B;
+    box-shadow: 0 0 0 2px var(--uw-fondo);
   }
 
   // ── Info ────────────────────────────────────────────────────────────────
   &__info {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 3px;
     line-height: 1.2;
-
+    min-width: 0;
   }
 
   &__name {
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 700;
-    color: #ffffff;
-
+    color: var(--lado-texto, #ffffff);
     max-width: 200px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -98,22 +114,33 @@
   }
 
   &__role {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.65);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    color: var(--lado-tenue, rgba(255, 255, 255, 0.65));
+    white-space: nowrap;
   }
 
-  // puntos del juego junto al nivel o el rol
-  &__pts { color: #E0B33A; font-weight: 700; text-transform: none; letter-spacing: 0; }
+  // nivel en pastilla y puntos con la cifra destacada
+  &__nivel {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--uw-pastilla);
+    color: var(--uw-verde);
+    font-weight: 700;
+    font-size: 0.68rem;
+  }
+  &__pts b { color: var(--lado-texto, #fff); font-weight: 700; font-variant-numeric: tabular-nums; }
 
   // ── Chevron ──────────────────────────────────────────────────────────────
   &__chevron {
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--lado-tenue, rgba(255, 255, 255, 0.65));
     transition: transform var(--duration-normal);
     flex-shrink: 0;
+    margin-left: auto;
   }
 
   &--open &__chevron {

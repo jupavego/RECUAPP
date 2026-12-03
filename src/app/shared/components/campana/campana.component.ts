@@ -57,13 +57,20 @@ import { Notificacion, NotificacionesService } from '../../../core/services/noti
 }
 `,
   styles: [`
-    :host { display: block; position: relative; }
+    /* --cam-bg: el fondo de la pestaña. En claro es el crema del panel, que ya se separa de la página;
+       en oscuro el panel y la página casi coinciden, así que la pestaña sube un tono tenue y un borde más visible */
+    :host { display: block; position: relative; --cam-bg: var(--lado-bg, #FBF8F3); --cam-sombra: rgba(15, 25, 18, .08); }
+    :host-context(body.tema-oscuro) {
+      --cam-bg: color-mix(in srgb, var(--lado-texto, #DCE5D8) 7%, var(--lado-bg, #121A15));
+      --cam-sombra: rgba(0, 0, 0, .45);
+      .campana { border-color: rgba(232, 239, 228, .12); }
+    }
 
     .campana {
       position: relative; display: grid; place-items: center; width: 40px; height: 44px; padding: 0;
       border: 1px solid var(--lado-borde, rgba(41,66,47,.09)); border-left: 0; border-radius: 0 14px 14px 0;
-      background: var(--lado-bg, #FBF8F3); color: var(--lado-tenue, #7D8A7F); cursor: pointer;
-      box-shadow: 4px 4px 14px rgba(15, 25, 18, .08);
+      background: var(--cam-bg); color: var(--lado-tenue, #7D8A7F); cursor: pointer;
+      box-shadow: 4px 4px 14px var(--cam-sombra);
       transition: color .15s, background .15s;
       svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
       &:hover, &.abierta { color: var(--lado-texto, #2A3A2D); }
@@ -71,19 +78,21 @@ import { Notificacion, NotificacionesService } from '../../../core/services/noti
       &.hay svg { animation: campana-mece 2.4s ease-in-out 1; transform-origin: 50% 10%; }
       &:focus-visible { outline: 2px solid #E0B33A; outline-offset: 2px; }
     }
+    /* con avisos la pestaña se ensancha y la campana se corre a la izquierda: el número queda a su lado, sin taparla */
+    .campana.hay { width: 54px; justify-items: start; padding-left: 8px; }
     .campana__num {
-      position: absolute; top: 5px; right: 3px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box;
+      position: absolute; top: 50%; right: 5px; transform: translateY(-50%); min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box;
       border-radius: 99px; background: #D93A2B; color: #fff; font: 800 .66rem/17px var(--font-body); text-align: center;
-      box-shadow: 0 0 0 2px var(--lado-bg, #FBF8F3);
+      box-shadow: 0 0 0 2px var(--cam-bg);
     }
     /* sin avisos pendientes (solo escritorio): la pestaña se recoge en una tira junto al borde del panel
        y vuelve a salir al pasar el cursor o al enfocarla con el teclado */
     @media (min-width: 768px) {
       .campana { transition: width .22s ease, color .15s, background .15s, box-shadow .22s; overflow: hidden; }
       .campana svg { transition: opacity .15s; }
-      :host(.retraida) .campana { width: 9px; box-shadow: none; background: color-mix(in srgb, var(--lado-texto, #2A3A2D) 7%, var(--lado-bg, #FBF8F3)); }
+      :host(.retraida) .campana { width: 9px; box-shadow: none; background: color-mix(in srgb, var(--lado-texto, #2A3A2D) 7%, var(--cam-bg)); }
       :host(.retraida) .campana svg { opacity: 0; }
-      :host(.retraida:hover) .campana, :host(.retraida) .campana:focus-visible { width: 40px; box-shadow: 4px 4px 14px rgba(15, 25, 18, .08); background: var(--lado-bg, #FBF8F3); }
+      :host(.retraida:hover) .campana, :host(.retraida) .campana:focus-visible { width: 40px; box-shadow: 4px 4px 14px var(--cam-sombra); background: var(--cam-bg); }
       :host(.retraida:hover) .campana svg, :host(.retraida) .campana:focus-visible svg { opacity: 1; }
     }
     @media (min-width: 768px) and (prefers-reduced-motion: reduce) { .campana, .campana svg { transition: none; } }
@@ -129,8 +138,10 @@ import { Notificacion, NotificacionesService } from '../../../core/services/noti
 
     /* móvil: la campana va en la barra superior y la lista ocupa el ancho */
     @media (max-width: 767.98px) {
-      .campana { width: 42px; height: 42px; border: 0; border-radius: 12px; box-shadow: none; background: var(--lado-hover, rgba(41,66,47,.045)); }
-      .campana__num { top: 3px; right: 2px; }
+      .campana { height: 42px; border: 0; border-radius: 12px; box-shadow: none; background: var(--lado-hover, rgba(41,66,47,.045)); }
+      /* en móvil el botón es cuadrado: el número sale a su esquina, por fuera de la campana */
+      .campana, .campana.hay { width: 42px; justify-items: center; padding-left: 0; overflow: visible; }
+      .campana__num { top: -5px; right: -5px; transform: none; }
       .avisos { position: fixed; top: calc(var(--alto-barra, 60px) + 6px); left: 8px; right: 8px; width: auto; max-height: calc(100dvh - var(--alto-barra, 60px) - 20px); }
     }
   `],

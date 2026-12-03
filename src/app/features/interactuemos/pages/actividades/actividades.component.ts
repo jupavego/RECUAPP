@@ -228,8 +228,8 @@ export class ActividadesComponent {
   readonly grupos = computed(() => {
     const dep = this.fDep(), tipo = this.fTipo();
     const pasadas = this.vista() === 'pasadas';
-    const destacada = !pasadas && !this.hayFiltros() ? this.destacada()?.id : null;
-    const lista = this.base().filter(a => (!dep || a.dependencia === dep) && (!tipo || a.tipo === tipo) && a.id !== destacada);
+    // la destacada también va en la lista: si no, «Próximas N» no cuadra con las tarjetas que se ven
+    const lista = this.base().filter(a => (!dep || a.dependencia === dep) && (!tipo || a.tipo === tipo));
     const g = new Map<string, Actividad[]>();
     for (const a of lista) {
       const k = pasadas ? mesDe(a.inicio) : grupoDeFecha(a.inicio);

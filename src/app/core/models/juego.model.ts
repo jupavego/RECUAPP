@@ -59,6 +59,38 @@ export interface NivelJugador {
   icono: string | null;
 }
 
+/**
+ * Nivel numérico del jugador (1, 2, 3…), calculado de los puntos: subir del nivel n al n+1
+ * cuesta 50·n puntos, así que cada nivel pide más que el anterior y no hay tope.
+ * Llegar al nivel L pide 25·L·(L−1) puntos en total: 2 → 50, 3 → 150, 4 → 300, 5 → 500, 10 → 2250.
+ */
+export const PUNTOS_POR_NIVEL = 50;
+
+export interface NivelNumerico {
+  nivel: number;
+  /** puntos ganados dentro del nivel actual y los que pide el nivel para subir */
+  enNivel: number;
+  costo: number;
+  faltan: number;
+  pct: number;
+}
+
+export function puntosParaNivel(nivel: number): number {
+  return (PUNTOS_POR_NIVEL / 2) * nivel * (nivel - 1);
+}
+
+export function nivelDePuntos(puntos: number): NivelNumerico {
+  const p = Math.max(0, puntos);
+  // L = piso de la raíz positiva de 25·L·(L−1) = p
+  let nivel = Math.max(1, Math.floor((1 + Math.sqrt(1 + (8 * p) / PUNTOS_POR_NIVEL)) / 2));
+  while (puntosParaNivel(nivel + 1) <= p) nivel++;
+  while (nivel > 1 && puntosParaNivel(nivel) > p) nivel--;
+  const desde = puntosParaNivel(nivel);
+  const costo = PUNTOS_POR_NIVEL * nivel;
+  const enNivel = p - desde;
+  return { nivel, enNivel, costo, faltan: costo - enNivel, pct: Math.round((100 * enNivel) / costo) };
+}
+
 export interface Puntaje {
   puntos: number;
   nivel: NivelJugador | null;

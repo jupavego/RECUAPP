@@ -1,0 +1,286 @@
+{
+ "subregion": "Oriente",
+ "municipios": [
+  {
+   "municipio": "Abejorral",
+   "dane": "05002",
+   "paginas": 359,
+   "plan_pdf": "PDM 2024-2027 Abejorral (acuerdo 05).pdf",
+   "alcalde": "Manuel Alberto Guzmán Marín",
+   "fem": false,
+   "para": [
+    "alcalde@abejorral-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Alejandría",
+   "dane": "05021",
+   "paginas": 260,
+   "plan_pdf": "PDM 2024-2027 Alejandria.pdf",
+   "alcalde": "Gloria Cecilia Naranjo Osorio",
+   "fem": true,
+   "para": [
+    "alcaldia@alejandria-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Argelia",
+   "dane": "05055",
+   "paginas": 300,
+   "plan_pdf": "PDM 2024-2027 Argelia.pdf",
+   "alcalde": "Diego Alexander López Giraldo",
+   "fem": false,
+   "para": [
+    "alcaldia@argelia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cocorná",
+   "dane": "05197",
+   "paginas": 4,
+   "plan_pdf": "PDM 2024-2027 Cocorna (acuerdo 01).pdf",
+   "alcalde": "David Alejandro Gómez Hoyos",
+   "fem": false,
+   "para": [
+    "alcaldia@cocorna-antioquia.gov.co"
+   ],
+   "excluir": "el PDF tiene 4 págs.: parece solo el acuerdo"
+  },
+  {
+   "municipio": "Concepción",
+   "dane": "05206",
+   "paginas": 26,
+   "plan_pdf": "PDM 2024-2027 Concepcion (acuerdo 07).pdf",
+   "alcalde": "Adrián Henao Carvajal",
+   "fem": false,
+   "para": [
+    "alcaldia@concepcion-antioquia.gov.co"
+   ],
+   "excluir": "el PDF tiene 26 págs.: parece solo el acuerdo"
+  },
+  {
+   "municipio": "El Carmen de Viboral",
+   "dane": "05148",
+   "paginas": 368,
+   "plan_pdf": "PDM 2024-2027 El Carmen de Viboral.pdf",
+   "alcalde": "Hugo Alfonso Jiménez Cuervo",
+   "fem": false,
+   "para": [
+    "alcaldia@elcarmendeviboral-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Peñol",
+   "dane": "05541",
+   "paginas": 217,
+   "plan_pdf": "PDM 2024-2027 El Penol.pdf",
+   "alcalde": "Sandra Arelis Duque Velásquez",
+   "fem": true,
+   "para": [
+    "alcaldia@elpenol-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Retiro",
+   "dane": "05607",
+   "paginas": 239,
+   "plan_pdf": "PDM 2024-2027 El Retiro.pdf",
+   "alcalde": "Santiago Montoya Giraldo",
+   "fem": false,
+   "para": [
+    "alcaldia@elretiro.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Granada",
+   "dane": "05313",
+   "paginas": 114,
+   "plan_pdf": "PDM 2024-2027 Granada (acuerdo 02).pdf",
+   "alcalde": "Daniel Andrés Hoyos Yepes",
+   "fem": false,
+   "para": [
+    "alcalde@granada-antioquia.gov.co",
+    "info@granada-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guarne",
+   "dane": "05318",
+   "paginas": 299,
+   "plan_pdf": "PDM 2024-2027 Guarne.pdf",
+   "alcalde": "Diego Mauricio Grisales Gallego",
+   "fem": false,
+   "para": [
+    "alcaldia@guarne-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guatapé",
+   "dane": "05321",
+   "paginas": 327,
+   "plan_pdf": "PDM 2024-2027 Guatape.pdf",
+   "alcalde": "David Esteban Franco Vallejo",
+   "fem": false,
+   "para": [
+    "alcaldia@guatape-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Ceja",
+   "dane": "05376",
+   "paginas": 178,
+   "plan_pdf": "PDM 2024-2027 La Ceja (version 2).pdf",
+   "alcalde": "María Ilbed Santa Santa",
+   "fem": true,
+   "para": [
+    "alcaldia@laceja-antioquia.gov.co",
+    "alcaldedelaceja@gmail.com"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Unión",
+   "dane": "05400",
+   "paginas": 288,
+   "plan_pdf": "PDM 2024-2027 La Union.pdf",
+   "alcalde": "Carmen Judith Valencia Moreno",
+   "fem": true,
+   "para": [
+    "alcaldia@launion-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Marinilla",
+   "dane": "05440",
+   "paginas": 211,
+   "plan_pdf": "PDM 2024-2027 Marinilla.pdf",
+   "alcalde": "Julio César Serna Gómez",
+   "fem": false,
+   "para": [
+    "alcaldia@marinilla-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nariño",
+   "dane": "05483",
+   "paginas": 238,
+   "plan_pdf": "PDM 2024-2027 Narino.pdf",
+   "alcalde": "Érika Cardona Pérez",
+   "fem": true,
+   "para": [
+    "alcaldia@narino-antioquia.gov.co",
+    "despachoalcalde@narino-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Rionegro",
+   "dane": "05615",
+   "paginas": 209,
+   "plan_pdf": "PDM 2024-2027 Rionegro.pdf",
+   "alcalde": "Jorge Humberto Rivas Urrea",
+   "fem": false,
+   "para": [
+    "alcaldia@rionegro.gov.co",
+    "comunicaciones@rionegro.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Carlos",
+   "dane": "05649",
+   "paginas": 259,
+   "plan_pdf": "PDM 2024-2027 San Carlos.pdf",
+   "alcalde": "Santiago Daza Espinosa",
+   "fem": false,
+   "para": [
+    "alcaldia@sancarlos-antioquia.gov.co",
+    "contactenos@sancarlos-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Francisco",
+   "dane": "05652",
+   "paginas": 181,
+   "plan_pdf": "PDM 2024-2027 San Francisco.pdf",
+   "alcalde": "Arturo Alexander Arias Duque",
+   "fem": false,
+   "para": [
+    "alcaldia@sanfrancisco-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Luis",
+   "dane": "05660",
+   "paginas": 222,
+   "plan_pdf": "PDM 2024-2027 San Luis.pdf",
+   "alcalde": "César Abad Buitrago Arias",
+   "fem": false,
+   "para": [
+    "contactenos@sanluis-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Rafael",
+   "dane": "05667",
+   "paginas": 170,
+   "plan_pdf": "PDM 2024-2027 San Rafael.pdf",
+   "alcalde": "Eduin Aniceno Giraldo Quintana",
+   "fem": false,
+   "para": [
+    "alcaldia@sanrafael-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Vicente Ferrer",
+   "dane": "05674",
+   "paginas": 273,
+   "plan_pdf": "PDM 2024-2027 San Vicente Ferrer.pdf",
+   "alcalde": "Nelson de Jesús Henao Zapata",
+   "fem": false,
+   "para": [
+    "alcaldia@sanvicente-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sonsón",
+   "dane": "05756",
+   "paginas": 186,
+   "plan_pdf": "PDM 2024-2027 Sonson.pdf",
+   "alcalde": "Juan Diego Zuluaga Pulgarín",
+   "fem": false,
+   "para": [
+    "alcalde@sonson-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Santuario",
+   "dane": "05697",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Martín Alberto Duque Gallo",
+   "fem": false,
+   "para": [
+    "despachoalcaldia@elsantuario-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  }
+ ]
+}

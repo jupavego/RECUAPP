@@ -6,6 +6,7 @@ import { SessionService } from '../../../../core/services/session.service';
 import { icono3d } from '../../../plan/services/iconos-3d';
 import { irAIngresar } from '../../services/foros.service';
 import { PlanCatalogoService } from '../../services/plan-catalogo.service';
+import { EncuentroPanelComponent } from '../../components/encuentro-panel.component';
 import {
   Actividad, ActividadesService, TIPOS, Zona, archivoCalendario, cuentaRegresiva, diaLargo, franja, hojaCalendario, sigueEnCurso, yaPaso,
 } from '../../services/actividades.service';
@@ -15,14 +16,18 @@ import {
   selector: 'app-actividad',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, EncuentroPanelComponent],
   styleUrls: ['../../interactuemos.styles.scss'],
   template: `
 <main class="ix" [style.--c]="tipo()?.c ?? '#D35400'">
   <div class="ix__marco">
     <nav class="migas" aria-label="Ruta">
       <a routerLink="/interactuemos">Interactuemos</a><span aria-hidden="true">›</span>
-      <a routerLink="/interactuemos/actividades">Actividades</a><span aria-hidden="true">›</span>
+      @if (vecinos()) {
+        <a routerLink="/interactuemos/espacios">Interacción territorial</a><span aria-hidden="true">›</span>
+      } @else {
+        <a routerLink="/interactuemos/actividades">Actividades</a><span aria-hidden="true">›</span>
+      }
       <span>{{ act()?.titulo ?? '…' }}</span>
     </nav>
 
@@ -46,21 +51,27 @@ import {
           <div class="ficha__txt">
             <span class="ficha__eti">{{ tipo()!.n }}@if (a.estado === 'publicada' && !pasada()) { · {{ falta() }} }@if (pasada()) { · Ya se hizo }</span>
             <h1>{{ a.titulo }}</h1>
-            <a class="ficha__quien" [routerLink]="['/responsables', a.dependencia]" [queryParams]="{ pestana: 'actividades' }">
-              @if (icono(); as u) { <img [src]="u" alt="" width="28" height="28" /> }
-              <span>Convoca <b>{{ a.dependencia_nombre }}</b></span>
-            </a>
+            @if (vecinos()) {
+              <span class="ficha__quien"><span>Organizado por vecinos · convoca <b>{{ a.autor_nombre }}</b></span></span>
+            } @else {
+              <a class="ficha__quien" [routerLink]="['/responsables', a.dependencia, 'actividades']">
+                @if (icono(); as u) { <img [src]="u" alt="" width="28" height="28" /> }
+                <span>Convoca <b>{{ a.dependencia_nombre }}</b></span>
+              </a>
+            }
           </div>
         </header>
 
         <!-- acciones -->
         <div class="ficha__acciones">
-          @if (a.estado === 'publicada' && !pasada()) {
+          @if (a.estado === 'publicada' && !pasada() && !vecinos()) {
             <button type="button" class="btn" [class.btn--pri]="!interesado()" [class.btn--on]="interesado()" (click)="alternarInteres()" [disabled]="ocupado()"
                     [attr.aria-pressed]="interesado()">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" [attr.fill]="interesado() ? 'currentColor' : 'none'"/></svg>
               {{ interesado() ? 'Te interesa' : 'Me interesa' }}
             </button>
+          }
+          @if (a.estado === 'publicada' && !pasada()) {
             <button type="button" class="btn btn--sec" (click)="calendario(a)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
               Agregar a mi calendario
@@ -74,7 +85,8 @@ import {
             @if (interesados() > 0) { {{ interesados() }} {{ interesados() === 1 ? 'persona marcó' : 'personas marcaron' }} «Me interesa» }
           </span>
         </div>
-        @if (interesado()) { <p class="nota">Te avisaremos si cambia la fecha o el lugar, o si se cancela.</p> }
+        @if (interesado() && !vecinos()) { <p class="nota">Te avisaremos si cambia la fecha o el lugar, o si se cancela.</p> }
+        @if (vecinos()) { <app-encuentro-panel [actividadId]="a.id" [pasado]="pasada()" /> }
 
         <div class="ficha__rejilla">
           <section class="bloque">
@@ -119,7 +131,7 @@ import {
             }
             <div class="dato">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l3-5h12l3 5M12 13v2"/></svg>
-              <div><b>Costo y cupos</b><span>{{ a.costo || 'Gratis' }}</span><span>{{ a.cupos ? a.cupos + ' cupos' : 'Sin límite de cupos' }}</span></div>
+              <div><b>Costo y cupos</b><span>{{ a.costo || 'Gratis' }}</span><span>{{ a.cupos ? a.cupos + ' cupos' + (vecinos() ? ' · inscripción con «Voy»' : '') : 'Sin límite de cupos' }}</span></div>
             </div>
             @if (a.inscripcion || a.inscripcion_url) {
               <div class="dato">
@@ -152,7 +164,7 @@ import {
               <a routerLink="/interactuemos/actividades/proponer">Propón la tuya</a></span>
           </p>
         }
-        <p class="nota ficha__pie">Publicada por {{ a.autor_nombre }} · {{ a.dependencia_nombre }}</p>
+        @if (!vecinos()) { <p class="nota ficha__pie">Publicada por {{ a.autor_nombre }} · {{ a.dependencia_nombre }}</p> }
       </article>
     } @else {
       <p class="cargando" aria-live="polite">Cargando la actividad…</p>
@@ -227,6 +239,8 @@ export class ActividadComponent {
   readonly copiado = signal(false);
   readonly zonas = signal<Zona[]>([]);
 
+  /** organizado por vecinos (025): dependencia 'ciudadania' */
+  readonly vecinos = computed(() => this.act()?.dependencia === 'ciudadania');
   readonly tipo = computed(() => { const a = this.act(); return a ? TIPOS[a.tipo] ?? TIPOS.otra : null; });
   readonly pasada = computed(() => { const a = this.act(); return !!a && yaPaso(a) && !sigueEnCurso(a); });
   readonly falta = computed(() => { const a = this.act(); return a ? cuentaRegresiva(a) : ''; });

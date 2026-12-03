@@ -9,7 +9,7 @@ import { UserWidgetComponent } from '../user-widget/user-widget.component';
 import { CampanaComponent } from '../campana/campana.component';
 import { SITE } from '../../../data/site.data';
 
-type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros' | 'charla' | 'foro' | 'agenda';
+type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros' | 'charla' | 'foro' | 'agenda' | 'espacio';
 
 interface ItemNav {
   t: string;
@@ -73,8 +73,9 @@ export class HeaderComponent {
     { nombre: 'Comunidad', items: [
       { t: 'Interactuemos', r: '/interactuemos', c: '#CF4F7A', g: 'charla', activo: u => u === '/interactuemos', hijos: [
         { t: 'Foros', r: '/interactuemos/foros', c: '#CF4F7A', g: 'foro',
-          activo: u => u.startsWith('/interactuemos/') && !u.startsWith('/interactuemos/actividades') },
+          activo: u => u.startsWith('/interactuemos/') && !u.startsWith('/interactuemos/actividades') && !u.startsWith('/interactuemos/espacios') },
         { t: 'Actividades', r: '/interactuemos/actividades', c: '#D35400', g: 'agenda', activo: u => u.startsWith('/interactuemos/actividades') },
+        { t: 'Interacción territorial', r: '/interactuemos/espacios', c: '#7B5EA7', g: 'espacio', activo: u => u.startsWith('/interactuemos/espacios') },
       ] },
     ] },
     // la presentacion de RECUAPP, con los documentos y la biblioteca

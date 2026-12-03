@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 import { ForoResumen, ForosService, Hilo, haceCuanto } from '../../services/foros.service';
 import { Actividad, ActividadesService } from '../../services/actividades.service';
 import { ActividadBoletaComponent } from '../../components/actividad-boleta.component';
+import { EncuentrosService } from '../../services/encuentros.service';
 
 /**
  * Portada de «Interactuemos»: la casa de los módulos para participar. Cada módulo es una puerta con su
@@ -24,7 +25,7 @@ import { ActividadBoletaComponent } from '../../components/actividad-boleta.comp
       </span>
       <div>
         <h1>Interactuemos</h1>
-        <p>Aquí Girardota conversa y se encuentra: opina en los foros y entérate de lo que convocan las secretarías. Leer es libre; para participar solo necesitas una cuenta.</p>
+        <p>Aquí Girardota conversa y se encuentra: opina en los foros, entérate de lo que convocan las secretarías y organiza encuentros con tus vecinos en los espacios públicos. Leer es libre; para participar solo necesitas una cuenta.</p>
       </div>
     </header>
 
@@ -63,6 +64,22 @@ import { ActividadBoletaComponent } from '../../components/actividad-boleta.comp
           <span><b>{{ secretarias() }}</b> {{ secretarias() === 1 ? 'secretaría convoca' : 'secretarías convocan' }}</span>
         </span>
         <span class="puerta__ir">Ver la cartelera →</span>
+      </a>
+
+      <a class="puerta" routerLink="/interactuemos/espacios" style="--c:#7B5EA7">
+        <span class="puerta__cab">
+          <span class="hoja" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22v-7M7 15h10l-5-12zM3 22h18"/></svg>
+          </span>
+          <span>
+            <span class="puerta__t">Interacción territorial</span>
+            <span class="puerta__d">Encuentros que organizan los vecinos en canchas, parques y casas de cultura. Marca «Voy» u organiza el tuyo.</span>
+          </span>
+        </span>
+        <span class="puerta__cifras">
+          <span><b>{{ encuentros() }}</b> {{ encuentros() === 1 ? 'encuentro próximo' : 'encuentros próximos' }}</span>
+        </span>
+        <span class="puerta__ir">Ver la agenda →</span>
       </a>
     </div>
 
@@ -141,15 +158,17 @@ import { ActividadBoletaComponent } from '../../components/actividad-boleta.comp
 export class InteractuemosComponent {
   private foroSrv = inject(ForosService);
   private actSrv = inject(ActividadesService);
+  private encSrv = inject(EncuentrosService);
 
   readonly foros = signal<ForoResumen[]>([]);
   readonly recientes = signal<Hilo[]>([]);
   readonly proximas = signal<Actividad[]>([]);
+  readonly encuentros = signal(0);
   readonly cargando = signal(true);
 
   readonly conversaciones = computed(() => this.foros().reduce((s, f) => s + f.conversaciones, 0));
   readonly respuestas = computed(() => this.foros().reduce((s, f) => s + f.respuestas, 0));
-  readonly secretarias = computed(() => new Set(this.proximas().map(a => a.dependencia)).size);
+  readonly secretarias = computed(() => new Set(this.proximas().filter(a => a.dependencia !== 'ciudadania').map(a => a.dependencia)).size);
 
   readonly hace = haceCuanto;
 
@@ -160,6 +179,7 @@ export class InteractuemosComponent {
     await Promise.all([
       this.foroSrv.foros().then(f => this.foros.set(f)).catch(() => {}),
       this.foroSrv.recientes(5).then(r => this.recientes.set(r)).catch(() => {}),
+      this.encSrv.agenda().then(e => this.encuentros.set(e.filter(x => x.estado === 'publicada').length)).catch(() => {}),
       this.actSrv.proximas({ limite: 30 }).then(a => this.proximas.set(a.filter(x => x.estado === 'publicada'))).catch(() => {}),
     ]);
     this.cargando.set(false);

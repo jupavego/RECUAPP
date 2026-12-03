@@ -24,6 +24,60 @@
     h2 { margin: 0; font-family: var(--font-heading, inherit); font-size: 1.6rem; color: #2F7D45; }
   }
 
+  &__anillo {
+    position: relative;
+    flex: none;
+    width: 104px;
+    height: 104px;
+
+    svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    circle { fill: none; stroke-width: 9; }
+  }
+  &__anillo-fondo { stroke: color-mix(in srgb, #4FA22E 14%, transparent); }
+  &__anillo-avance {
+    stroke: url(#mp-grad);
+    stroke-linecap: round;
+    transition: stroke-dasharray .6s ease;
+  }
+  &__anillo-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading, inherit);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #2F7D45;
+    font-variant-numeric: tabular-nums;
+    small { font-size: .62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 2px; }
+  }
+
+  &__xp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    .j-barra { flex: 1; }
+  }
+  &__chip {
+    flex: none;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: .78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: #2F7D45;
+    color: #fff;
+    &--sig { background: none; color: #2F7D45; border: 1.5px solid var(--color-brand-border, #C8D9C0); }
+  }
+
   &__cifra { margin: 0; color: var(--color-text-secondary); b { font-size: 1.25rem; color: var(--color-text-primary); } }
   &__falta { margin: 0; font-size: .86rem; color: var(--color-text-secondary); }
 

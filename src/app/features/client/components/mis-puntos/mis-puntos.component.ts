@@ -21,17 +21,6 @@ export class MisPuntosComponent implements OnInit {
   readonly movimientos = signal<MovimientoPuntos[] | null>(null);
   readonly estados     = signal<EstadoLogro[]>([]);
 
-  readonly avance = computed(() => {
-    const p = this.juego.puntaje();
-    if (!p) return null;
-    const desde = p.nivel?.desde_puntos ?? 0;
-    const hasta = p.siguiente?.desde_puntos ?? null;
-    return {
-      pct: hasta === null ? 100 : Math.round(100 * (p.puntos - desde) / Math.max(1, hasta - desde)),
-      faltan: hasta === null ? 0 : hasta - p.puntos,
-    };
-  });
-
   /** los logros por ganar que dan puntos más rápido: los más avanzados primero */
   readonly proximos = computed(() =>
     this.estados()

@@ -73,6 +73,24 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/interactuemos/pages/actividad/actividad.component').then(m => m.ActividadComponent),
   },
+  // encuentros que organiza la ciudadanía en los espacios públicos (024–025); el detalle usa /interactuemos/actividades/:id
+  {
+    path: 'interactuemos/espacios',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/espacios/espacios.component').then(m => m.EspaciosComponent),
+  },
+  {
+    path: 'interactuemos/espacios/nuevo',
+    canActivate: [authGuard, registroCompletoGuard],
+    loadComponent: () =>
+      import('./features/interactuemos/pages/espacios/nuevo-encuentro.component').then(m => m.NuevoEncuentroComponent),
+  },
+  {
+    path: 'interactuemos/espacios/mios',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/interactuemos/pages/espacios/mis-encuentros.component').then(m => m.MisEncuentrosComponent),
+  },
   {
     path: 'interactuemos/:foro',
     loadComponent: () =>
@@ -204,6 +222,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin/pages/admin-juego/admin-juego.component')
             .then(m => m.AdminJuegoComponent),
+      },
+      {
+        path: 'encuentros',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-encuentros/admin-encuentros.component')
+            .then(m => m.AdminEncuentrosComponent),
       },
       {
         path: 'aportes',

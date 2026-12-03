@@ -219,6 +219,12 @@
   background-image:
     radial-gradient(circle, rgba(var(--color-brand-primary-rgb), .07) 1px, transparent 1px);
   background-size: 24px 24px;
+
+  // modo oscuro: el fondo de página del tema con los puntos en lima tenue
+  :host-context(html.tema-oscuro) & {
+    background-color: var(--color-page-bg);
+    background-image: radial-gradient(circle, rgba(153, 204, 51, .08) 1px, transparent 1px);
+  }
 }
 
 // ── Responsive ────────────────────────────────────────────────────────────────

@@ -1,7 +1,9 @@
 <div class="user-widget" [class.user-widget--open]="menuOpen()" (click)="toggleMenu($event)">
 
   <!-- Avatar -->
-  <div class="user-widget__avatar">
+  <!-- el anillo alrededor de la foto es el avance hacia el siguiente nivel -->
+  <div class="user-widget__avatar" [class.user-widget__avatar--anillo]="!!juego.nivel()"
+       [style.--avance.%]="juego.nivel()?.pct ?? 0">
     @if (session.profile()?.avatar_url) {
       <img [src]="session.profile()!.avatar_url!" [alt]="session.profile()?.full_name || ''" />
     } @else {
@@ -18,9 +20,9 @@
     <span class="user-widget__role">
       @if (session.isAdmin()) { Administrador }
       @else if (session.role() === 'funcionario') { Funcionario }
-      @else if (juego.puntaje()) { {{ juego.puntaje()?.nivel?.nombre ?? 'Semilla' }} }
+      @else if (juego.puntaje()) { <span class="user-widget__nivel">Nivel {{ juego.nivel()?.nivel ?? 1 }}</span> }
       @else { Usuario }
-      @if (juego.puntaje(); as p) { <span class="user-widget__pts">· {{ p.puntos }} pts</span> }
+      @if (juego.puntaje(); as p) { <span class="user-widget__pts"><b>{{ p.puntos }}</b> pts</span> }
     </span>
   </div>
 

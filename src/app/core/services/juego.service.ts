@@ -1,9 +1,9 @@
-import { Injectable, effect, inject, signal, untracked } from '@angular/core';
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { SessionService } from './session.service';
 import {
   FinalidadConsentimiento, Logro, LogroUsuario, MovimientoPuntos, NivelLogro, Puntaje, Referencia,
-  TipoReferencia, VERSION_AUTORIZACION,
+  TipoReferencia, VERSION_AUTORIZACION, nivelDePuntos,
 } from '../models/juego.model';
 import { SECCIONES_JUEGO, pasoLaMitad } from '../juego-secciones';
 
@@ -54,6 +54,11 @@ export class JuegoService {
   private readonly session  = inject(SessionService);
 
   readonly puntaje = signal<Puntaje | null>(null);
+  /** nivel numérico (1, 2, 3…) que dan los puntos; ver nivelDePuntos */
+  readonly nivel   = computed(() => {
+    const p = this.puntaje();
+    return p ? nivelDePuntos(p.puntos) : null;
+  });
   readonly avisos  = signal<AvisoJuego[]>([]);
 
   private usuario: string | null = null;

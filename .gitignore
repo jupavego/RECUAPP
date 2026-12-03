@@ -92,3 +92,9 @@ insumos/plan/*.pdf
 /entregables/video-alcaldes/
 /entregables/muestra-municipios/**/*.pdf
 __pycache__/
+
+# Videos y material de render de los entregables: pesan GB (clips de captura, cuadros de
+# compilación) y algunos pasan el límite de 100 MB de GitHub. Se regeneran con sus scripts.
+/entregables/**/*.mp4
+/entregables/**/build/
+/entregables/**/clips/

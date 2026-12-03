@@ -1,4 +1,4 @@
-﻿/* auth.styles.scss*/
+/* auth.styles.scss*/
 /* Estilos exclusivos del feature auth.*/
 /* Los componentes globales (btn-primary--full, field-*, spinner) vienen de styles.scss.*/
 /* Cada componente importa con: @use '../../auth.styles' as *;*/
@@ -7,7 +7,7 @@
 .auth-card {
   width: 100%;
   max-width: 440px;
-  background: #ffffff;
+  background: var(--color-background-primary, #ffffff);
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: var(--radius-xl);
   padding: 2.5rem 2rem;
@@ -244,5 +244,37 @@
   &:focus-visible {
     outline: 2px solid var(--color-brand-light);
     outline-offset: 2px;
+  }
+}
+
+
+/* ── Modo oscuro ───────────────────────────────────────────────────────────────
+   La tarjeta toma el fondo oscuro del tema (los textos ya usaban sus variables), el botón de Google
+   pasa a su versión oscura oficial y el autocompletado del navegador deja de pintar los campos de gris. */
+:host-context(html.tema-oscuro) {
+  .auth-card {
+    background: var(--color-background-primary);
+    border-color: var(--color-border-tertiary);
+    box-shadow: 0 18px 48px -12px rgba(0, 0, 0, .55);
+  }
+
+  .btn-google {
+    background: #131314;
+    border-color: #8E918F;
+    color: #E3E3E3;
+    &:hover { background: #1F1F21; border-color: #A8ABA9; box-shadow: none; }
+  }
+
+  .auth-card .btn-primary {
+    background: linear-gradient(180deg, #5A9A3A 0%, #447A2C 100%);
+    &:hover:not(:disabled) { background: linear-gradient(180deg, #66AA33 0%, #4F8A36 100%); }
+  }
+
+  .field-input:-webkit-autofill,
+  .field-input:-webkit-autofill:hover,
+  .field-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-text-primary);
+    -webkit-box-shadow: 0 0 0 100px var(--color-background-secondary) inset;
+    caret-color: var(--color-text-primary);
   }
 }

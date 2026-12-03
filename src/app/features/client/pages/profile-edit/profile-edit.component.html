@@ -2,7 +2,7 @@
   <div class="panel-header">
     <h1 class="panel-title">Mi perfil</h1>
     @if (juego.puntaje(); as p) {
-      <span class="perfil-pts" [title]="'Nivel ' + (p.nivel?.nombre ?? 'Semilla')">{{ p.nivel?.nombre ?? 'Semilla' }} · <b>{{ p.puntos }}</b> pts</span>
+      <span class="perfil-pts">Nivel {{ juego.nivel()?.nivel ?? 1 }} · <b>{{ p.puntos }}</b> pts</span>
     }
   </div>
 

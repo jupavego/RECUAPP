@@ -1,0 +1,289 @@
+{
+ "subregion": "Suroeste",
+ "municipios": [
+  {
+   "municipio": "Angelópolis",
+   "dane": "05036",
+   "paginas": 163,
+   "plan_pdf": "PDM 2024-2027 Angelopolis.pdf",
+   "alcalde": "José Luis Montoya Quiceno",
+   "fem": false,
+   "para": [
+    "alcaldia@angelopolis-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Betania",
+   "dane": "05091",
+   "paginas": 217,
+   "plan_pdf": "PDM 2024-2027 Betania.pdf",
+   "alcalde": "Diego Arley de Jesús Guerra Gutiérrez",
+   "fem": false,
+   "para": [
+    "alcaldia@betania-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Betulia",
+   "dane": "05093",
+   "paginas": 217,
+   "plan_pdf": "PDM 2024-2027 Betulia.pdf",
+   "alcalde": "Néstor Camilo Serna Hernández",
+   "fem": false,
+   "para": [
+    "alcaldia@betulia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Caramanta",
+   "dane": "05145",
+   "paginas": 166,
+   "plan_pdf": "PDM 2024-2027 Caramanta.pdf",
+   "alcalde": "Juan Esteban Correa Cárdenas",
+   "fem": false,
+   "para": [
+    "alcaldia@caramanta-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ciudad Bolívar",
+   "dane": "05101",
+   "paginas": 250,
+   "plan_pdf": "PDM 2024-2027 Ciudad Bolivar.pdf",
+   "alcalde": "León Darío Acevedo Vargas",
+   "fem": false,
+   "para": [
+    "alcaldia@ciudadbolivar-antioquia.gov.co",
+    "contactenos@ciudadbolivar-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Concordia",
+   "dane": "05209",
+   "paginas": 287,
+   "plan_pdf": "PDM 2024-2027 Concordia.pdf",
+   "alcalde": "Alexandra María Herrera Quijano",
+   "fem": true,
+   "para": [
+    "alcaldia@concordia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Fredonia",
+   "dane": "05282",
+   "paginas": 389,
+   "plan_pdf": "PDM 2024-2027 Fredonia.pdf",
+   "alcalde": "Aldubar de Jesús Vanegas Marín",
+   "fem": false,
+   "para": [
+    "alcaldia@fredonia-antioquia.gov.co",
+    "contactenos@fredonia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jardín",
+   "dane": "05364",
+   "paginas": 250,
+   "plan_pdf": "PDM 2024-2027 Jardin.pdf",
+   "alcalde": "Claudia Yaneth Naranjo Agudelo",
+   "fem": true,
+   "para": [
+    "despachoalcalde@eljardin-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jericó",
+   "dane": "05368",
+   "paginas": 208,
+   "plan_pdf": "PDM 2024-2027 Jerico.pdf",
+   "alcalde": "Sebastián Garcés Piedrahita",
+   "fem": false,
+   "para": [
+    "alcaldia@jerico-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Pintada",
+   "dane": "05390",
+   "paginas": 310,
+   "plan_pdf": "PDM 2024-2027 La Pintada.pdf",
+   "alcalde": "Hermán Antonio Correa Bedoya",
+   "fem": false,
+   "para": [
+    "alcaldia@lapintada-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Montebello",
+   "dane": "05467",
+   "paginas": 291,
+   "plan_pdf": "PDM 2024-2027 Montebello.pdf",
+   "alcalde": "Óscar Ernesto Cuervo Villada",
+   "fem": false,
+   "para": [
+    "alcaldia@montebello-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pueblorrico",
+   "dane": "05576",
+   "paginas": 188,
+   "plan_pdf": "PDM 2024-2027 Pueblorrico.pdf",
+   "alcalde": "Cristian Camilo Zapata Ramírez",
+   "fem": false,
+   "para": [
+    "alcalde@pueblorrico-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Salgar",
+   "dane": "05642",
+   "paginas": 266,
+   "plan_pdf": "PDM 2024-2027 Salgar.pdf",
+   "alcalde": "Víctor Raúl Maya Ceballos",
+   "fem": false,
+   "para": [
+    "alcaldia@salgar-antioquia.gov.co",
+    "contactenos@salgar-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Bárbara",
+   "dane": "05679",
+   "paginas": 248,
+   "plan_pdf": "PDM 2024-2027 Santa Barbara.pdf",
+   "alcalde": "Jorge Mario Quintana Cañaveral",
+   "fem": false,
+   "para": [
+    "alcaldia@santabarbara-antioquia.gov.co",
+    "contactenos@santabarbara-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Támesis",
+   "dane": "05789",
+   "paginas": 157,
+   "plan_pdf": "PDM 2024-2027 Tamesis.pdf",
+   "alcalde": "Juan Pablo Pérez Ramírez",
+   "fem": false,
+   "para": [
+    "alcaldia@tamesis-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tarso",
+   "dane": "05792",
+   "paginas": 224,
+   "plan_pdf": "PDM 2024-2027 Tarso.pdf",
+   "alcalde": "Hugo Alexander Ocampo Ríos",
+   "fem": false,
+   "para": [
+    "alcaldia@tarso-antioquia.gov.co",
+    "contactenos@tarso-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Titiribí",
+   "dane": "05809",
+   "paginas": 14,
+   "plan_pdf": "PDM 2024-2027 Titiribi.pdf",
+   "alcalde": "Alex David Restrepo Salazar",
+   "fem": false,
+   "para": [
+    "alcaldia@titiribi-antioquia.gov.co",
+    "contactenos@titiribi-antioquia.gov.co"
+   ],
+   "excluir": "el PDF tiene 14 págs.: parece solo el acuerdo"
+  },
+  {
+   "municipio": "Urrao",
+   "dane": "05847",
+   "paginas": 150,
+   "plan_pdf": "PDM 2024-2027 Urrao.pdf",
+   "alcalde": "Nelson Javier Barrera Holguín",
+   "fem": false,
+   "para": [
+    "alcaldia@urrao-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Valparaíso",
+   "dane": "05856",
+   "paginas": 300,
+   "plan_pdf": "PDM 2024-2027 Valparaiso (anteproyecto).pdf",
+   "alcalde": "José Mario Hernández Devia",
+   "fem": false,
+   "para": [
+    "alcaldia@valparaiso-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Venecia",
+   "dane": "05861",
+   "paginas": 214,
+   "plan_pdf": "PDM 2024-2027 Venecia.pdf",
+   "alcalde": "Natalia Orozco Loaiza",
+   "fem": true,
+   "para": [
+    "alcaldia@venecia-antioquia.gov.co",
+    "contactenos@venecia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Amagá",
+   "dane": "05030",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Wilser Darío Molina Molina",
+   "fem": false,
+   "para": [
+    "alcaldia@amaga-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  },
+  {
+   "municipio": "Andes",
+   "dane": "05034",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Germán Alexander Vélez Orozco",
+   "fem": false,
+   "para": [
+    "alcaldia@andes-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  },
+  {
+   "municipio": "Hispania",
+   "dane": "05353",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Orlando Arturo Marín Atehortua",
+   "fem": false,
+   "para": [
+    "alcaldia@hispania-antioquia.gov.co",
+    "contactenos@hispania-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  }
+ ]
+}
