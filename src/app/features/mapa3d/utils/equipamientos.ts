@@ -6,7 +6,7 @@ import { ESCALA_ACTIVOS, LARGO_REAL } from './escala';
 /** Un edificio listo para ponerse en el mapa: piezas con su color, en metros y con el origen en el suelo, en el centro. */
 export interface Modelo {
   /** `mov` (solo la gente): [sentido del vaivén (0 = fija), altura de la articulación (m), amplitud (rad)] */
-  piezas: { g: THREE.BufferGeometry; color: string; mov?: [number, number, number]; mapa?: THREE.Texture; calado?: boolean }[];
+  piezas: { g: THREE.BufferGeometry; color: string; mov?: [number, number, number]; mapa?: THREE.Texture; calado?: boolean; ladrillo?: boolean }[];
   /** radio que ocupa en planta (m) */
   radio: number;
   /** losa de cimentación [ancho, fondo] que se asienta en la ladera; sin ella el edificio se apoya en su centro */
@@ -495,39 +495,61 @@ function turismo(e: Ensamble, texto: string, rnd: () => number): Modelo {
 
 /**
  * Catedral Nuestra Señora del Rosario de Girardota, a la medida de su huella en el catastro (24 × 59 m). La fachada, con las gradas del
- * atrio, da hacia −z (el parque principal); la torre del reloj, con su remate verde de cobre, queda en el extremo +x de la fachada.
+ * atrio, da hacia −z (el parque principal). Como en la real, la fachada tiene tres cuerpos: al centro la torre del reloj, con la portada
+ * mayor, dos ventanas altas, el reloj, el campanario y el remate verde de cobre; a cada lado el frente más bajo de una nave lateral, con su
+ * portada en arco, su rosetón y el remate inclinado que sube hacia la torre. Todo el ladrillo lleva el patrón de ladrillo a la vista.
  */
 function catedral(e: Ensamble): Modelo {
   const ladrillo = '#b0654a', claro = '#e3d3b4', oscuro = '#3b2a1f', cobre = '#6aa38f';
   const disco = (r: number, color: string, x: number, y: number, z: number) =>
     e.piezas.push({ g: new THREE.CylinderGeometry(r, r, 0.3, 18).rotateX(Math.PI / 2).translate(x, y, z), color });
+  /** portada en arco de medio punto: marco claro y vano oscuro, con la cara en `z` */
+  const portada = (x: number, ancho: number, alto: number, z: number) => {
+    e.caja(ancho + 1, alto, 0.4, claro, x, 0, z).caja(ancho, alto - 0.4, 0.5, oscuro, x, 0, z - 0.1);
+    disco(ancho / 2 + 0.5, claro, x, alto, z);
+    disco(ancho / 2, oscuro, x, alto, z - 0.1);
+  };
   // nave central con naves laterales más bajas, techos de teja
   e.caja(15, 13, 52, ladrillo, 0, 0, 3.5).dosAguas(16.6, 6.2, 52, TEJA, 0, 13, 3.5);
   for (const s of [-1, 1]) {
     e.caja(4.6, 8, 52, ladrillo, s * 9.9, 0, 3.5).dosAguas(5, 1.8, 52, TEJA, s * 9.9, 8, 3.5);
     for (let k = 0; k < 6; k++) e.caja(0.3, 3.4, 1.4, oscuro, s * 12.25, 2.6, -14 + k * 8);
   }
-  // cuerpo de la fachada con su frontón y cornisa
-  e.caja(24.4, 16, 6, ladrillo, 0, 0, -25.5).dosAguas(24.4, 6, 6, ladrillo, 0, 16, -25.5).caja(25.2, 0.5, 6.8, claro, 0, 15.6, -25.5);
-  disco(1.5, claro, -4.2, 17.6, -28.55);
-  disco(1.1, oscuro, -4.2, 17.6, -28.6);
-  // dos portadas en arco, la de la derecha bajo la torre
-  for (const x of [-4.2, 7.4]) {
-    e.caja(3.8, 5.4, 0.4, claro, x, 0, -28.5).caja(2.8, 5, 0.5, oscuro, x, 0, -28.6);
-    disco(1.9, claro, x, 5.4, -28.5);
-    disco(1.4, oscuro, x, 5.4, -28.6);
+  // frentes de las dos naves laterales (x = ±8,7): cuerpo, remate inclinado que sube hacia la torre, cornisa, portada y rosetón
+  const FZ = -28.5;                                                     // cara de los frentes laterales
+  for (const s of [-1, 1]) {
+    const x = s * 8.7;
+    e.caja(7, 13, 6, ladrillo, x, 0, -25.5).caja(7.6, 0.5, 6.6, claro, x, 12.8, -25.5);
+    // lo alto del remate (4,2 m) queda junto a la torre y lo bajo (0,6 m) hacia afuera
+    const remate = new THREE.Shape([new THREE.Vector2(-3.5, 0), new THREE.Vector2(3.5, 0),
+      new THREE.Vector2(3.5, s > 0 ? 0.6 : 4.2), new THREE.Vector2(-3.5, s > 0 ? 4.2 : 0.6)]);
+    const g = new THREE.ExtrudeGeometry(remate, { depth: 6, bevelEnabled: false }).translate(x, 13.3, -28.5);
+    e.piezas.push({ g, color: ladrillo });
+    e.caja(0.8, 14, 0.8, ladrillo, s * 12, 0, FZ + 0.2).caja(1, 1.8, 1, ladrillo, s * 12, 14, FZ + 0.2)   // contrafuerte de la esquina con pináculo
+      .cuatroAguas(1.2, 1.6, 1.2, ladrillo, s * 12, 15.8, FZ + 0.2);
+    portada(x, 2.6, 5, FZ - 0.1);
+    disco(1.6, claro, x, 9.4, FZ - 0.1);
+    disco(1.15, oscuro, x, 9.4, FZ - 0.2);
   }
-  // torre del reloj: fuste, cornisa, campanario con arcos, pirámide verde y cruz
-  e.caja(9.2, 31, 9.2, ladrillo, 7.4, 0, -25).caja(9.8, 0.6, 9.8, claro, 7.4, 22, -25)
-    .caja(8, 7, 8, ladrillo, 7.4, 31, -25).caja(8.8, 0.5, 8.8, claro, 7.4, 38, -25)
-    .cuatroAguas(9.6, 10, 9.6, cobre, 7.4, 38.5, -25)
-    .cil(0.2, 0.2, 3, '#d4d4d8', 7.4, 48.5, -25, 6).caja(1.6, 0.3, 0.3, '#d4d4d8', 7.4, 50.3, -25);
-  for (const x of [5.7, 9.1]) e.caja(1.5, 4, 0.3, oscuro, x, 31.8, -29.05);
-  e.caja(0.3, 4, 1.5, oscuro, 11.95, 31.8, -25).caja(0.3, 4, 1.5, oscuro, 2.85, 31.8, -25)
-    .caja(1.4, 3.6, 0.3, oscuro, 7.4, 11, -29.65).caja(1.4, 3.6, 0.3, oscuro, 7.4, 16.5, -29.65);
-  disco(1.7, '#f5f5f4', 7.4, 26.5, -29.65);
+  // torre del reloj al centro de la fachada: fuste, gablete sobre la portada mayor, ventanas altas, reloj y cornisa
+  const TZ = -25.6, TF = TZ - 3.5;                                      // centro y cara de la torre
+  e.caja(10.4, 31, 7, ladrillo, 0, 0, TZ).caja(11, 0.6, 7.6, claro, 0, 22, TZ);
+  portada(0, 3.4, 6.4, TF - 0.1);
+  e.dosAguas(6.6, 2.4, 0.8, ladrillo, 0, 8.6, TF - 0.3).caja(6.8, 0.3, 1, claro, 0, 8.4, TF - 0.3);
+  for (const x of [-1.4, 1.4]) e.caja(1.4, 4.6, 0.3, oscuro, x, 12.4, TF - 0.1);
+  for (const x of [-4.9, 4.9]) e.caja(0.6, 31, 0.6, ladrillo, x, 0, TF - 0.2);            // pilastras de las esquinas de la torre
+  disco(1.9, claro, 0, 26.6, TF - 0.1);
+  disco(1.6, '#f5f5f4', 0, 26.6, TF - 0.2);
+  // campanario con dos arcos por cara, pináculos en las esquinas, pirámide verde y cruz
+  e.caja(8.6, 7, 6.2, ladrillo, 0, 31, TZ).caja(9.6, 0.5, 7.2, claro, 0, 38, TZ)
+    .cuatroAguas(8.6, 10, 6.6, cobre, 0, 38.5, TZ)
+    .cil(0.2, 0.2, 3, '#d4d4d8', 0, 48.5, TZ, 6).caja(1.6, 0.3, 0.3, '#d4d4d8', 0, 50.3, TZ);
+  for (const x of [-1.8, 1.8]) for (const z of [TZ - 3.15, TZ + 3.15]) e.caja(1.6, 4, 0.3, oscuro, x, 31.8, z);
+  for (const x of [-4.35, 4.35]) e.caja(0.3, 4, 1.6, oscuro, x, 31.8, TZ);
+  for (const x of [-4.7, 4.7]) for (const z of [TZ - 3.4, TZ + 3.4]) e.caja(1, 2.4, 1, ladrillo, x, 38.5, z).cuatroAguas(1.2, 1.6, 1.2, ladrillo, x, 40.9, z);
   // gradas del atrio, que bajan hasta la plaza
   for (let k = 0; k < 4; k++) e.caja(30, 3 - 0.25 * k - 0.15, 1, '#c8b99c', 0, -3, -30.2 - k);
+  for (const p of e.piezas) if (p.color === ladrillo) p.ladrillo = true;
   return { piezas: e.piezas, radio: 34, losa: [26, 62], huella: [26, 62] };
 }
 

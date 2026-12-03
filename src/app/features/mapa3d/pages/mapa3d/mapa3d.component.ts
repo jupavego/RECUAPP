@@ -23,6 +23,8 @@ import { Avioneta } from '../../utils/avioneta';
 import { ESCALA_ACTIVOS } from '../../utils/escala';
 import { DatosRasante, Rasante, TramoRasante } from '../../utils/rasante';
 import { Cantera, DatosCantera } from '../../utils/cantera';
+import { Brazo, contornoCruce, limpiarBrazos } from '../../utils/interseccion';
+import { COLORES_FOCO, Cruce, Semaforo, Senal, cebras, estadoSemaforo, estructurasElevadas, semaforos, senales as armarSenales, texturaCebra } from '../../utils/senalizacion';
 import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, modelarEquipamiento, unidadParque } from '../../utils/equipamientos';
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
@@ -38,7 +40,7 @@ const ANCHO_RESALTE = 1024;
 /** Separación entre los valores de rojo del mapa de identificadores (tolera el suavizado de bordes). */
 const SALTO_ID = 8;
 /** Contorno de las veredas sobre la textura: grosor en píxeles (antes 2), opacidad y puntos redondos. */
-const CONTORNO_ZONA_GROSOR = 4.8;
+const CONTORNO_ZONA_GROSOR = 3.4;
 const CONTORNO_ZONA_OPACIDAD = 0.85;
 /** Dirección del sol respecto del punto de mira (metros). */
 const SOL_DIRECCION = new THREE.Vector3(-9000, 11000, 7000);
@@ -156,12 +158,12 @@ const ZOCALO = new THREE.Color('#5f5a52');
 const ZOCALO_MIN = 0.4;
 /** desnivel (m en el mapa) bajo el piso que hace falta para que un sótano del catastro se vea como un piso con ventanas */
 const SOTANO_MIN = 2.4;
-/** equipamientos sobre la calzada: holgura mínima (m) al borde, corrida máxima (m) y cuánto se pueden achicar (sitios fijos menos) */
-const DESPEJE = 0.3, DESPEJE_CORRIDA = 20, DESPEJE_MIN = 0.6, DESPEJE_MIN_FIJO = 0.8;
 /** Cuánto puede quedar el piso de una casa sobre el punto más alto de su huella (m en pantalla; una acera con bordillo da ~0,4). */
 const TOPE_PISO_SOBRE_TERRENO = 1.5;
 /** Una piscina no se levanta más de esto sobre el punto más bajo de su contorno: antes iba al nivel del más alto y dejaba muros de 3 m de mediana. */
 const TOPE_PISCINA = 1.2;
+/** equipamientos sobre la calzada: holgura mínima (m) al borde, corrida máxima (m) y cuánto se pueden achicar (sitios fijos menos) */
+const DESPEJE = 0.3, DESPEJE_CORRIDA = 20, DESPEJE_MIN = 0.6, DESPEJE_MIN_FIJO = 0.8;
 const ALTO_PISO = 3;
 /** lado (m) de las teselas en que se parten edificios, árboles y terreno para descartar lo que no se ve */
 const TESELA = 1500;
@@ -231,6 +233,10 @@ function paletaDe(mezcla: [FamiliaFachada, number][], r1: number, r2: number): n
 /** Número al azar estable en [0, 1) a partir de un entero y una sal. */
 const aleatorio = (n: number, sal: number): number => ((((n + 1) * 2654435761) ^ (sal * 40503)) >>> 0) % 10007 / 10007;
 interface LadoFachada { i: number; j: number; x0: number; z0: number; dx: number; dz: number; nx: number; nz: number; largo: number }
+/** scripts/generar_vias_meta.py + generar_senalizacion.py: señales puntuales [tipo, lon·k, lat·k, rumbo°, origen] (tipo 0 cruce peatonal, 1 semáforo, 2 ceda, 3 pare, 4 paradero; origen 0 OSM, 1 supuesto). */
+interface Senales { k: number; s: number[][] }
+/** scripts/generar_vias_meta.py: una fila por vía de vias-<id>.json: [carriles, sentido, superficie, puente, capa, vmax, nombre, andén, tipo]. */
+interface ViasMeta { n: string[]; h: string[]; v: number[][] }
 /** scripts/generar_cercas.py: linderos de los predios urbanos (u) y rurales (r), como líneas abiertas. */
 interface Cercas { k: number; u: number[][]; r: number[][] }
 /**
@@ -252,14 +258,34 @@ const ESCALA_TEJA = 3;
 interface TeselaTeja { pos: number[]; uv: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[] }
 interface PendienteFachada { lado: LadoFachada; a: [number, number]; c: [number, number]; b: { n: number; hash: number; pisos: number; uso: number; pal: number; vari: number; garaje: number; puerta: number; suelo: number; techo: number; id: number; peso: number } }
 interface TeselaFachada { pos: number[]; uv: number[]; nor: number[]; col: number[]; luz: number[]; idx: number[]; ids: number[]; pesos: number[]; sx: number; sz: number; k: number }
-/** Ancho dibujado de las vías por clase (principal, local, sendero), en metros del modelo. */
-const ANCHO_VIA = [34, 13, 3];
+/** Ancho dibujado de las vías por clase (principal, local, sendero), en metros reales (sin dato de carriles; antes 34 y 13, de la escala 1,8). */
+const ANCHO_VIA = [9, 7, 3];
+/** Desfase lateral (m) del carril de cada auto: en una calzada de un solo sentido, uno de dos carriles de 3,5 m. */
+const CARRILES_UNICO = [-1.75, 1.75];
+/** En una vía de doble sentido, el auto va por el centro de su carril derecho. */
+const CARRIL_DERECHO = 1.75;
+/** Senderos de OSM por clase: ancho (m) y color. footway/pedestrian pavimentados = andén peatonal; path = sendero de tierra; track = camino. */
+const SENDAS: Record<string, { ancho: number; color: string }> = {
+  peatonal: { ancho: 2.2, color: '#bdb9ae' }, escalera: { ancho: 2.0, color: '#ffffff' }, ciclorruta: { ancho: 2.4, color: '#b4503e' },
+  sendero: { ancho: 1.5, color: '#a98f66' }, camino: { ancho: 3.0, color: '#9c8560' }, caminoAfirmado: { ancho: 3.0, color: '#6f7276' },
+};
+function tipoSenda(tipo: string, superficie: number): string {
+  if (tipo === 'steps') return 'escalera';
+  if (tipo === 'cycleway') return 'ciclorruta';
+  if (tipo === 'footway' || tipo === 'pedestrian') return superficie === 3 ? 'sendero' : 'peatonal';
+  if (tipo === 'track') return superficie === 1 ? 'caminoAfirmado' : 'camino';
+  return 'sendero';     // path, bridleway
+}
 /** Arbolado de calle: separación media entre árboles (m) a cada lado y fracción de sitios que se siembran. */
 const PASO_ARBOL_CALLE = 20, FRACCION_ARBOL_CALLE = 0.4;
 /** Repinta de grava o tierra las vías que la red oficial (IGAC) dice que no están pavimentadas (vias-estado-<id>.json). */
 const USAR_ESTADO_VIAL = true;
 /** Los cauces se dibujan a su ancho real × este factor (el Río Medellín: 30 m → 66 m), con un mínimo para que se lean. */
 const FACTOR_ANCHO_CAUCE = 2.2;
+/** vértices por corte del agua, la orilla y los halos de los cauces (siguen el terreno de orilla a orilla) */
+const COLUMNAS_CAUCE = 7;
+/** m del modelo que va el agua sobre su terreno */
+const SOBRE_TERRENO_AGUA = 0.8;
 const ANCHO_MIN_CAUCE = 6;
 /** Puentes: solo donde el cauce dibujado mide al menos esto (metros del modelo); tablero, barandas y su amarillo. */
 const ANCHO_MIN_PUENTE = 20;
@@ -379,6 +405,51 @@ function fusionarColoreado(piezas: Modelo['piezas']): THREE.BufferGeometry | nul
   });
   return mergeGeometries(gs, false);
 }
+
+/** Ladrillo a la vista (catedral): tamaño de cada ladrillo con su junta (m, un poco mayor que el real para que se lea a la distancia del mapa). */
+const LADRILLO_TAM = [0.62, 0.24];
+
+/**
+ * Pinta ladrillo a la vista sobre los vértices con `aLadrillo` = 1: hiladas trabadas en coordenadas del mundo (sobre la cara, sin UV),
+ * un tono distinto por ladrillo y la junta de mortero clara. De lejos el patrón se funde en el color liso para que no haga muaré.
+ */
+function materialConLadrillo(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+  m.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>
+        attribute float aLadrillo;
+        varying float vLadrillo;
+        varying vec3 vPosLad;
+        varying vec3 vNorLad;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vLadrillo = aLadrillo;
+        vPosLad = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        vNorLad = mat3(modelMatrix) * objectNormal;`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying float vLadrillo;
+        varying vec3 vPosLad;
+        varying vec3 vNorLad;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        if (vLadrillo > 0.5) {
+          vec3 n = normalize(vNorLad);
+          vec2 uv = abs(n.y) > 0.7 ? vPosLad.xz : vec2(dot(vPosLad.xz, normalize(vec2(-n.z, n.x))), vPosLad.y);
+          vec2 q = uv / vec2(${LADRILLO_TAM[0].toFixed(3)}, ${LADRILLO_TAM[1].toFixed(3)});
+          q.x += mod(floor(q.y), 2.0) * 0.5;                                // hiladas trabadas
+          vec2 celda = floor(q), f = fract(q), w = fwidth(q) + 1e-4;
+          vec2 borde = min(f, 1.0 - f);
+          vec2 junta = vec2(0.045, 0.1);
+          float ladr = smoothstep(junta.x - w.x, junta.x + w.x, borde.x) * smoothstep(junta.y - w.y, junta.y + w.y, borde.y);
+          float h = fract(sin(dot(celda, vec2(12.9898, 78.233))) * 43758.5453);
+          vec3 pieza = diffuseColor.rgb * (0.8 + 0.34 * h);
+          vec3 mortero = mix(diffuseColor.rgb, vec3(0.62, 0.56, 0.48), 0.75);
+          float cerca = 1.0 - smoothstep(0.18, 0.5, max(w.x, w.y));
+          diffuseColor.rgb = mix(diffuseColor.rgb, mix(mortero, pieza, ladr), cerca);
+        }`);
+  };
+  return m;
+}
+
 const VELOCIDAD_PAJAROS = 130;
 const RECORRIDO_PAJAROS = 6800;
 const PAUSA_PAJAROS = 14;
@@ -557,6 +628,12 @@ interface Jardines {
 }
 
 interface GrupoCinta { pos: number[]; idx: number[]; ids: number[]; uv: number[]; pesos: number[]; }
+/**
+ * Superficie de las vías como una sola unión (scripts/generar_calzada.py): polígonos de calzada principal, local y acera
+ * ([anillo exterior, huecos...], cada anillo [lon0, lat0, dlon, dlat, ...] × k) y, por fila de la rasante, los dm que se
+ * recortan a su cinta al principio y al final en un cruce (null: la vía no entra en la unión y se dibuja como antes).
+ */
+interface CalzadaUnion { k: number; principal: number[][][]; local: number[][][]; acera: number[][][]; cortes: ([number, number] | null)[] }
 
 /**
  * scripts/generar_cauces.py: c = cauces de OSM [ancho_m, i_nombre, x0, y0, dx, dy…], i = tramos del IGAC 1:100.000 que
@@ -2157,6 +2234,19 @@ export class Mapa3dComponent implements AfterViewInit {
   private nubes: Nube[] = [];
   private nieblas: Neblina[] = [];
   private calzadas: Calzada[] = [];
+  /** etiquetas de OSM de cada vía (vias-meta) */
+  private viasMeta: ViasMeta | null = null;
+  /** huellas del catastro, para que las esquinas de los cruces no las pisen */
+  private catastroVias: Compacto | null = null;
+  /** superficie de las vías como una sola unión (scripts/generar_calzada.py); null si no hay o no corresponde a la rasante */
+  private calzadaUnion: CalzadaUnion | null = null;
+  /** puntos (x, z) de las vías que OSM marca como puente o viaducto, con su estructura ya dibujada */
+  private puentesOsm: [number, number][] = [];
+  /** cuántos puentes genéricos sobre cauces dibujó construirPuentes (para revisar en lote) */
+  private puentesCauce = 0;
+  /** semáforos: su desfase de ciclo y los materiales de sus tres focos [verde, ámbar, rojo] */
+  private semaforosVivos: { fase: number; mats: THREE.MeshBasicMaterial[] }[] = [];
+  private mallasSenalizacion: THREE.Mesh[] = [];
   private autos: Auto[] = [];
   private fabricas: FabricaMapa[] = [];
   private mallaIndustrias: THREE.Mesh | null = null;
@@ -2485,6 +2575,7 @@ export class Mapa3dComponent implements AfterViewInit {
         catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-asentado-${ID_MUNICIPIO}.json`)),
         catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-${ID_MUNICIPIO}.json`)), catchError(() => of(null))),
       rasante: this.http.get<DatosRasante>(`data/mapa3d/rasante-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      calzada: this.http.get<CalzadaUnion>(`data/mapa3d/calzada-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       cauces: this.http.get<Cauces>(`data/mapa3d/cauces-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       industrias: this.http.get<Industria[]>(`data/mapa3d/industrias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of([] as Industria[]))),
       poblacion: this.http.get<PoblacionVeredas>(`data/mapa/poblacion/veredas-${CODIGO_DANE}.geojson`).pipe(catchError(() => of(null))),
@@ -2494,6 +2585,8 @@ export class Mapa3dComponent implements AfterViewInit {
       jardines: this.http.get<Jardines>(`data/mapa3d/jardines-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       cercas: this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       cantera: this.http.get<DatosCantera>(`data/mapa3d/cantera-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      senales: this.http.get<Senales>(`data/mapa3d/senales-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      viasMeta: this.http.get<ViasMeta>(`data/mapa3d/vias-meta-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       piscinas: this.http.get<Piscinas>(`data/mapa3d/piscinas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       canchas: this.http.get<Piscinas>(`data/mapa3d/canchas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       industriasCat: this.http.get<Record<string, AjusteIndustria>>(`data/mapa3d/industrias-catastro-${ID_MUNICIPIO}.json`).pipe(catchError(() => of({} as Record<string, AjusteIndustria>))),
@@ -2508,7 +2601,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const contadas = Object.fromEntries(Object.entries(fuentes).map(([k, o]) =>
       [k, (o as Observable<unknown>).pipe(tap({ complete: () => this.avanzar(++descargadas / total * 30) }))])) as unknown as typeof fuentes;
     forkJoin(contadas).subscribe({
-      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, piscinas, canchas, ajustes, industriasCat, tanques, infra, instalaciones }) => {
+      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, ajustes, industriasCat, tanques, infra, instalaciones }) => {
         try {
           this.foto = foto;
           this.zonasPlan = zonasPlan;
@@ -2525,6 +2618,9 @@ export class Mapa3dComponent implements AfterViewInit {
           this.nivelarPlazas();
           this.avanzar(48);
           if (await this.ceder()) return;
+          this.viasMeta = viasMeta;
+          this.catastroVias = edificios;
+          this.calzadaUnion = calzada?.cortes?.length === this.rasante?.tramos.length ? calzada : null;
           if (vias?.v) { await this.construirVias(vias); if (this.destruido) return; this.holguraConduccion = this.medirVias(vias); }
           this.avanzar(56);
           if (await this.ceder()) return;
@@ -2532,7 +2628,9 @@ export class Mapa3dComponent implements AfterViewInit {
           if (cauces?.c) this.construirCauces(cauces);
           this.avanzar(62);
           if (await this.ceder()) return;
+          this.construirEstructurasViales();
           if (vias?.v && cauces?.c) this.construirPuentes(vias, cauces);
+          this.construirSenalizacion(senales);
           if (cauces?.c) this.construirPajaros(cauces);
           if (vias?.v) this.construirTrafico(vias);
           this.avanzar(68);
@@ -3611,8 +3709,8 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Altura de la calzada en (x, z) del modelo: la de la rasante si hay una vía ahí, o 3 m sobre el terreno como antes. */
-  private calzadaXZ(x: number, z: number): number {
-    const c = this.rasante?.consultar(x, z);
+  private calzadaXZ(x: number, z: number, capa = 0): number {
+    const c = this.rasante?.consultar(x, z, capa);
     return c && c.d < 3 ? this.rasante!.alturaEje(c) : this.alturaXZ(x, z) + 3;
   }
 
@@ -3636,42 +3734,207 @@ export class Mapa3dComponent implements AfterViewInit {
     return m;
   }
 
+  /** Prueba «este punto cae dentro de una huella del catastro» con una grilla de 40 m; sin catastro, nunca. */
+  private crearTestHuellas(): (x: number, z: number) => boolean {
+    const cat = this.catastroVias;
+    if (!cat?.e) return () => false;
+    const polis: { px: number[]; pz: number[]; x0: number; x1: number; z0: number; z1: number }[] = [];
+    const celdas = new Map<number, number[]>();
+    for (const e of cat.e) {
+      if (e.length < 7) continue;
+      const pts = this.desdeDeltas(e, cat.k, 1);
+      const px = pts.map(q => this.aX(q[0])), pz = pts.map(q => this.aZ(q[1]));
+      const a = { px, pz, x0: Math.min(...px), x1: Math.max(...px), z0: Math.min(...pz), z1: Math.max(...pz) };
+      const k = polis.push(a) - 1;
+      for (let i = Math.floor(a.x0 / 40); i <= Math.floor(a.x1 / 40); i++)
+        for (let j = Math.floor(a.z0 / 40); j <= Math.floor(a.z1 / 40); j++) {
+          const kk = i * 100003 + j;
+          (celdas.get(kk) ?? celdas.set(kk, []).get(kk)!).push(k);
+        }
+    }
+    return (x, z) => (celdas.get(Math.floor(x / 40) * 100003 + Math.floor(z / 40)) ?? []).some(k => {
+      const a = polis[k];
+      return x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1 && puntoEnPoligono(x, z, a.px, a.pz);
+    });
+  }
+
+  /** Contornos (calzada y acera) de un cruce con vías que llegan, y a qué distancia del centro queda la boca de cada una; null si no los lleva. */
+  private contornosNodo(n: { x: number; z: number; cierre: number | null; brazos: number[] }, ras: Rasante, enHuella?: (x: number, z: number) => boolean):
+    { calzada: Brazo[]; cCalzada: [number, number][]; cAcera: [number, number][]; cortes: number[]; brazoPunto: number[]; brazoAcera: number[]; anden: number } | null {
+    const c = ras.consultar(n.x, n.z);
+    if (!c || n.cierre !== null || n.brazos.length < 2) return null;
+    const medidas = n.brazos.map(ang => {
+      const q = ras.consultar(n.x + Math.cos(ang) * 6, n.z + Math.sin(ang) * 6);
+      return q && q.d < 2 ? { ang, w: (q.wa + q.wb) / 2, a: (q.aa + q.ab) / 2 } : { ang, w: c.wa, a: c.aa };
+    });
+    const calzada = limpiarBrazos(medidas.map(m => ({ ang: m.ang, w: m.w } as Brazo)));
+    const aceras = limpiarBrazos(medidas.map(m => ({ ang: m.ang, w: Math.max(m.a, m.w) } as Brazo)));
+    const wMin = Math.min(...calzada.map(b => b.w)), radio = Math.min(7, Math.max(3.5, wMin * 1.3));
+    const dAcera = aceras.reduce((t, b) => t + b.w, 0) / aceras.length - calzada.reduce((t, b) => t + b.w, 0) / calzada.length;
+    // el radio de las esquinas baja (hasta 2 m) mientras alguna esquina del asfalto o de la acera caiga sobre una construcción
+    let r = radio;
+    for (let intento = 0; ; intento++) {
+      // primero cada contorno con sus propias bocas; luego los dos con la boca más lejana de cada vía: si la acera cortara más
+      // afuera que el asfalto, la franja entre ambos saldría en diagonal desde la boca y quedaría como una cuña clara
+      const cC: number[] = [], cA: number[] = [], rA = r + Math.max(0, dAcera);
+      if (!contornoCruce(n.x, n.z, calzada, r, cC) || !contornoCruce(n.x, n.z, aceras, rA, cA) || cC.length !== cA.length) return null;
+      const comun = cC.map((v, i) => Math.max(v, cA[i]));
+      const cortes: number[] = [], brazoPunto: number[] = [], brazoAcera: number[] = [];
+      const cCalzada = contornoCruce(n.x, n.z, calzada, r, cortes, brazoPunto, comun), cAcera = contornoCruce(n.x, n.z, aceras, rA, undefined, brazoAcera, comun);
+      if (!cCalzada || !cAcera) return null;
+      const pisa = enHuella && (cCalzada.some((q, i) => brazoPunto[i] < 0 && enHuella(q[0], q[1])) || cAcera.some((q, i) => brazoAcera[i] < 0 && enHuella(q[0], q[1])));
+      // lo más ancho que puede quedar la acera del cruce: la mayor que traen las vías (sin acera propia, el cruce tampoco la pone)
+      const anden = Math.max(0, ...aceras.map((b, i) => b.w - (calzada[i]?.w ?? b.w)));
+      if (!pisa || r <= 2.05 || intento >= 4) return { calzada, cCalzada, cAcera, cortes, brazoPunto, brazoAcera, anden };
+      r = Math.max(2, r * 0.7);
+    }
+  }
+
+  /** El tramo sin los `ini` m del principio y los `fin` m del final (con puntos interpolados en los nuevos extremos); null si no queda nada. */
+  private recortarTramo(t: TramoRasante, ini: number, fin: number): TramoRasante | null {
+    if (ini <= 0 && fin <= 0) return t;
+    const n = t.x.length, s = [0];
+    for (let i = 1; i < n; i++) s.push(s[i - 1] + Math.hypot(t.x[i] - t.x[i - 1], t.z[i] - t.z[i - 1]));
+    const largo = s[n - 1], a = Math.min(Math.max(ini, 0), largo * 0.45), b = largo - Math.min(Math.max(fin, 0), largo * 0.45);
+    if (b - a < 1) return null;
+    const campos = ['x', 'z', 'lon', 'lat', 'wa', 'wb', 'aa', 'ab', 'ya', 'yb', 'yaa', 'yab'] as const;
+    const salida: Record<string, number[]> = {};
+    for (const c of campos) salida[c] = [];
+    const poner = (d: number, i: number) => {       // punto a distancia d, dentro del segmento i-1..i
+      const f = s[i] === s[i - 1] ? 0 : (d - s[i - 1]) / (s[i] - s[i - 1]);
+      for (const c of campos) salida[c].push(t[c][i - 1] + (t[c][i] - t[c][i - 1]) * f);
+    };
+    let k = 1;
+    while (k < n - 1 && s[k] <= a) k++;
+    poner(a, k);
+    for (let i = 0; i < n; i++) if (s[i] > a + 0.01 && s[i] < b - 0.01) for (const c of campos) salida[c].push(t[c][i]);
+    let m = n - 1;
+    while (m > 1 && s[m - 1] >= b) m--;
+    poner(b, m);
+    return { ...t, ...salida } as TramoRasante;
+  }
+
   /** Vías como cintas pegadas al relieve: principales con borde oscuro, locales claras, senderos finos. */
   private async construirVias(d: Compacto): Promise<void> {
     let t0 = performance.now();   // por tandas de ~25 ms, para no congelar la página
     const grupos = [this.nuevoGrupo(), this.nuevoGrupo(), this.nuevoGrupo()];
     const ras = this.rasante;
     const aceraP = this.nuevoGrupo(), aceraL = this.nuevoGrupo();
-    for (const v of d.v!) {
+    // senderos por tipo de OSM (andén o sendero peatonal, escalera, ciclorruta, sendero de tierra, camino): cada uno con su ancho y su cara
+    const sendas = new Map<string, GrupoCinta>();
+    for (const [idx, v] of d.v!.entries()) {
       if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); }
       // con rasante, las principales y locales salen de ella (ancho entre fachadas y altura asentada); los senderos, de siempre
       if (v[0] > 2 || (ras && v[0] < 2)) continue;
+      if (v[0] === 2) {
+        const m = this.viasMeta?.v[idx], tipo = m ? this.viasMeta!.h[m[8]] : 'path';
+        const clase = tipoSenda(tipo, m?.[2] ?? 0);
+        if (!sendas.has(clase)) sendas.set(clase, this.nuevoGrupo());
+        const ancho = SENDAS[clase].ancho;
+        this.agregarCinta(sendas.get(clase)!, this.desdeDeltas(v, d.k, 1), ancho, clase === 'escalera' ? 1.6 : ancho * 1.8, false, true);
+        continue;
+      }
       this.agregarCinta(grupos[v[0]], this.desdeDeltas(v, d.k, 1), ANCHO_VIA[v[0]], ANCHO_VIA[v[0]] * 1.8, false, v[0] === 2);
     }
-    if (ras) for (const t of ras.tramos) {
+    // cruces con contorno propio: las vías que llegan se recortan en la boca del contorno, que cubre el resto (una vía que remata en
+    // T no debe seguir hasta el eje de la otra: su acera atravesaría el asfalto del cruce)
+    const nodos = this.nodosViales(ras ? ras.datos : d);
+    const enHuella = this.crearTestHuellas();
+    const contornos = new Map<string, { cortes: number[]; angs: number[] }>();
+    const claveNodo = (x: number, z: number) => `${Math.round(x * 2)},${Math.round(z * 2)}`;
+    // superficie por unión (scripts/generar_calzada.py): sus vías ya no llevan acera propia ni cruces con contorno; su cinta solo
+    // pone las rayas (recortada donde empieza el cruce) y la unión pone calzada, esquinas curvas y acera
+    const union = ras ? this.calzadaUnion : null;
+    const nudosUnion = new Set<string>();
+    const sinAcera = this.nuevoGrupo();
+    if (union && ras) ras.tramos.forEach((t, i) => {
+      if (!union.cortes[i]) return;
+      nudosUnion.add(claveNodo(t.x[0], t.z[0]));
+      nudosUnion.add(claveNodo(t.x[t.x.length - 1], t.z[t.z.length - 1]));
+    });
+    if (ras) for (const n of nodos) {
+      if (nudosUnion.has(claveNodo(n.x, n.z))) continue;
+      const c = this.contornosNodo(n, ras, enHuella);
+      if (c) contornos.set(claveNodo(n.x, n.z), { cortes: c.cortes, angs: c.calzada.map(b => b.ang) });
+    }
+    if (ras) for (const [it, t] of ras.tramos.entries()) {
       if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); }
-      this.agregarCintaRasante(grupos[t.clase], t.clase === 0 ? aceraP : aceraL, t);
+      const cu = union?.cortes[it];
+      if (cu) {
+        const tr = t.x.length >= 2 ? this.recortarTramo(t, cu[0] / 10, cu[1] / 10) : t;
+        if (tr) this.agregarCintaRasante(grupos[t.clase], sinAcera, tr);
+        continue;
+      }
+      const corte = (i: number, j: number): number => {
+        const c = contornos.get(claveNodo(t.x[i], t.z[i]));
+        if (!c) return 0;
+        const ang = Math.atan2(t.z[j] - t.z[i], t.x[j] - t.x[i]);
+        let mejor = 0, dm = Infinity;
+        c.angs.forEach((a, k) => { const dd = Math.abs(Math.atan2(Math.sin(a - ang), Math.cos(a - ang))); if (dd < dm) { dm = dd; mejor = k; } });
+        return dm < 0.5 ? c.cortes[mejor] : 0;
+      };
+      const n = t.x.length;
+      const tr = n >= 2 ? this.recortarTramo(t, corte(0, 1), corte(n - 1, n - 2)) : t;
+      if (tr) this.agregarCintaRasante(grupos[t.clase], t.clase === 0 ? aceraP : aceraL, tr);
     }
     const [principal, local, sendero] = grupos;
     // remates: un disco de asfalto en cada cruce (une las cintas que llegan con distinto rumbo) y una media luna que cierra
     // cada vía sin salida; el mismo disco, más ancho y debajo, hace de acera
-    const nodos = this.nodosViales(ras ? ras.datos : d);
     const asfaltoP = this.nuevoGrupo(), asfaltoL = this.nuevoGrupo();
     for (const n of nodos) {
       if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); }
+      if (nudosUnion.has(claveNodo(n.x, n.z))) continue;           // lo cubre la unión
       const [dest, acera] = n.clase === 0 ? [asfaltoP, aceraP] : [asfaltoL, aceraL];
       const a0 = n.cierre === null ? 0 : n.cierre - Math.PI / 2, a1 = n.cierre === null ? Math.PI * 2 : n.cierre + Math.PI / 2;
       const c = ras?.consultar(n.x, n.z);
       if (ras && c) {
         // el cruce toma el ancho de las calles que llegan y se pega a su superficie, no a una cota fija sobre el terreno
         const centro = ras.alturaEje(c), altura = (x: number, z: number) => ras.altura(x, z) ?? centro;
-        this.agregarDisco(dest, n.x, n.z, Math.max(c.wa, c.wb) * 1.02, a0, a1, altura);
+        // intersección con bordillos curvos: el contorno sale de las vías que llegan (su semiancho a 6 m del cruce)
+        const cn = this.contornosNodo(n, ras, enHuella);
+        if (cn) {
+          const { cCalzada, cAcera } = cn;
+          if (cCalzada && cAcera) {
+            // un poco por encima de las cintas que llegan: así tapa sus rayas de carril dentro del cruce (si no, se cruzan y titilan)
+            this.agregarContornoCruce(dest, n.x, n.z, cCalzada, (x, z) => altura(x, z) + 0.06);
+            // andén: una franja entre el contorno del asfalto y el de la acera, solo en las esquinas (no en la boca de cada vía): así no
+            // hay triángulos de acera que crucen el asfalto y asomen como astillas
+            // solo si los dos contornos tienen la misma estructura (mismos puntos de boca y de esquina, en el mismo orden): si no, las
+            // franjas se cruzarían en cuñas; en ese caso el cruce queda sin acera propia (las de las vías llegan hasta su boca)
+            if (cn.anden >= 0.4 && cn.brazoPunto.length === cn.brazoAcera.length && cn.brazoPunto.every((v, i) => v === cn.brazoAcera[i])) {
+              {
+                const px = cCalzada.map(q => q[0]), pz = cCalzada.map(q => q[1]);
+                this.agregarFranjaAcera(acera, cCalzada, cAcera, cn.brazoPunto, Math.min(4.5, cn.anden * 1.5 + 0.5), (x, z) => altura(x, z) + ras.bordillo,
+                  (x, z) => puntoEnPoligono(x, z, px, pz) || (ras.consultar(x, z)?.d ?? 1) < -0.1);
+              }
+            }
+            continue;
+          }
+        }
+        this.agregarDisco(dest, n.x, n.z, Math.max(c.wa, c.wb) * 1.02, a0, a1, (x, z) => altura(x, z) + 0.06);
         this.agregarDisco(acera, n.x, n.z, Math.max(c.aa, c.ab), a0, a1, (x, z) => altura(x, z) - 0.05);
         continue;
       }
       const r = ANCHO_VIA[n.clase] / 2;
       this.agregarDisco(dest, n.x, n.z, r * 1.02, a0, a1);
       this.agregarDisco(acera, n.x, n.z, r * (n.clase === 0 ? 1.3 : 1.35), a0, a1);
+    }
+    if (union && ras) {
+      // la unión va justo debajo de las cintas (que ponen las rayas encima) y pegada a la rasante
+      const uP = this.nuevoGrupo(), uL = this.nuevoGrupo();
+      const calzadaEn = (x: number, z: number) => { const c = ras.consultar(x, z); return c ? ras.alturaCalzada(c) : this.alturaXZ(x, z) + 0.3; };
+      const aceraEn = (x: number, z: number) => {
+        const c = ras.consultar(x, z);
+        if (!c) return this.alturaXZ(x, z) + 0.3;
+        // la acera sube con su terreno hacia la fachada (como la de las cintas), sin bajar del bordillo
+        const base = ras.alturaCalzada(c) + ras.bordillo, propia = ras.alturaEn(c);
+        return propia !== null && c.d > 0 ? Math.max(base, Math.min(propia, base + 0.8)) : base;
+      };
+      for (const p of union.principal) { this.agregarPoligonoUnion(uP, p, union.k, calzadaEn); if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); } }
+      for (const p of union.local) { this.agregarPoligonoUnion(uL, p, union.k, calzadaEn); if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); } }
+      for (const p of union.acera) { this.agregarPoligonoUnion(aceraL, p, union.k, aceraEn); if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); } }
+      this.crearCinta(uP, '#3e4146', 0, 0.6);
+      this.crearCinta(uL, '#55585d', 0, 0.5);
     }
     if (ras) {
       // aceras: franjas propias a cada lado, un bordillo por encima de la calzada
@@ -3687,9 +3950,29 @@ export class Mapa3dComponent implements AfterViewInit {
     // asfalto con sus rayas
     this.crearCinta(principal, '', 0, 1, this.texturaVia('principal'));
     this.crearCinta(local, '', 0, 1, this.texturaVia('local'));
-    this.crearCinta(asfaltoP, '#3e4146', 0, 1.5);
+    // el cruce de una principal queda por encima del de una local: si dos cruces vecinos se traslapan con el mismo desfase de
+    // profundidad, los dos grises se pelean píxel a píxel y salen astillas
+    this.crearCinta(asfaltoP, '#3e4146', 0, 2);
     this.crearCinta(asfaltoL, '#55585d', 0, 1.5);
     this.crearCinta(sendero, '#a98f66', 0, 1);
+    for (const [clase, g] of sendas) this.crearCinta(g, SENDAS[clase].color, 0, 1, clase === 'escalera' ? this.texturaEscalera() : undefined);
+  }
+
+  /** Escalera: peldaños de concreto, dos por ciclo, con la huella clara y la contrahuella sombreada. */
+  private texturaEscalera(): THREE.CanvasTexture {
+    const c = document.createElement('canvas');
+    c.width = 32; c.height = 64;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#b3afa4'; x.fillRect(0, 0, 32, 64);
+    x.fillStyle = '#7c786f';
+    x.fillRect(0, 0, 32, 5); x.fillRect(0, 32, 32, 5);
+    x.fillStyle = '#d0ccc1';
+    x.fillRect(0, 5, 32, 4); x.fillRect(0, 37, 32, 4);
+    x.fillStyle = '#6a665e'; x.fillRect(0, 0, 2, 64); x.fillRect(30, 0, 2, 64);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapT = THREE.RepeatWrapping;
+    return t;
   }
 
   /**
@@ -3698,7 +3981,7 @@ export class Mapa3dComponent implements AfterViewInit {
    * afuera, media luna). Los vértices de una curva, que solo aparecen una vez, no cuentan, ni el punto donde OSM solo corta una vía
    * en dos que siguen derecho (en una caseta de peaje, un puente o un cambio de nombre): ahí no hay cruce y el disco sería una mancha.
    */
-  private nodosViales(d: Compacto): { x: number; z: number; clase: number; cierre: number | null }[] {
+  private nodosViales(d: Compacto): { x: number; z: number; clase: number; cierre: number | null; brazos: number[] }[] {
     const [bo, bs, be, bn] = this.relieve.bbox;
     const acc = new Map<string, { x: number; z: number; clase: number; n: number; cierre: number | null; brazos: number[] }>();
     for (const v of d.v!) {
@@ -3729,6 +4012,149 @@ export class Mapa3dComponent implements AfterViewInit {
     const sigue = (b: number[]) => b.length === 2 && Math.abs(Math.abs(Math.atan2(Math.sin(b[0] - b[1]), Math.cos(b[0] - b[1]))) - Math.PI) < 0.44;
     // un vértice de curva (n = 1 y no es extremo) no es nodo; el extremo suelto sí, como cierre
     return [...acc.values()].filter(a => a.cierre !== null || (a.n > 1 && !sigue(a.brazos)));
+  }
+
+  /**
+   * Superficie del cruce desde su centro hasta su contorno (utils/interseccion.ts), pegada a lo que da `altura`. Va en anillos
+   * concéntricos y no en un solo abanico: con triángulos largos de un vértice central a uno lejano, en una vía que sube o baja
+   * el plano pasa por encima de la calzada y asoma como una cuña.
+   */
+  private agregarContornoCruce(g: GrupoCinta, cx: number, cz: number, contornoBruto: [number, number][], altura: (x: number, z: number) => number): void {
+    // los lados rectos del contorno traen solo dos puntos: se parten cada ~2 m para que la altura (sobre todo el hundido de la
+    // acera bajo el asfalto) cambie en la frontera y no en un triángulo largo que corta en diagonal
+    const contorno: [number, number][] = [];
+    contornoBruto.forEach((a, i) => {
+      const b = contornoBruto[(i + 1) % contornoBruto.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+      for (let j = 0; j < k; j++) contorno.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
+    });
+    const ini = g.pos.length / 3, m = contorno.length, ANILLOS = 6;
+    const punto = (px: number, pz: number) => {
+      const lon = this.lon0 + px / this.mLon, lat = this.lat0 - pz / this.mLat;
+      const id = this.idEn(lon, lat);
+      g.pos.push(px, altura(px, pz), pz);
+      g.ids.push(id);
+      g.pesos.push(id >= 0 ? this.pesoBorde(lon, lat, id) : 0);
+      g.uv.push(0.5, 0.5);
+    };
+    punto(cx, cz);
+    for (let r = 1; r <= ANILLOS; r++) {
+      const f = r / ANILLOS;
+      for (const [x, z] of contorno) punto(cx + (x - cx) * f, cz + (z - cz) * f);
+    }
+    const v = (r: number, i: number) => ini + 1 + (r - 1) * m + (i % m);
+    for (let i = 0; i < m; i++) g.idx.push(ini, v(1, i), v(1, i + 1));
+    for (let r = 1; r < ANILLOS; r++) {
+      for (let i = 0; i < m; i++) g.idx.push(v(r, i), v(r + 1, i), v(r + 1, i + 1), v(r, i), v(r + 1, i + 1), v(r, i + 1));
+    }
+  }
+
+  /**
+   * Franja de acera entre el contorno del asfalto de un cruce y el de su acera (mismos puntos, mismo orden): solo los tramos de las
+   * esquinas; el que une los dos puntos de la boca de una misma vía queda abierto, ahí sigue la calzada.
+   */
+  private agregarFranjaAcera(g: GrupoCinta, interior: [number, number][], exterior: [number, number][], brazo: number[], ancho: number, altura: (x: number, z: number) => number, cubierto: (x: number, z: number) => boolean): void {
+    const m = interior.length;
+    const ini = g.pos.length / 3;
+    const punto = (px: number, pz: number, y: number) => {
+      const lon = this.lon0 + px / this.mLon, lat = this.lat0 - pz / this.mLat;
+      const id = this.idEn(lon, lat);
+      g.pos.push(px, y, pz);
+      g.ids.push(id);
+      g.pesos.push(id >= 0 ? this.pesoBorde(lon, lat, id) : 0);
+      g.uv.push(0.5, 0.5);
+    };
+    // el borde exterior sigue al interior (el bordillo del asfalto) y apenas sube hacia la fachada: si tomara la altura de lo que
+    // tenga debajo (otra calle, el terreno de un corte), la franja quedaría inclinada metros y se vería como una cuña clara
+    for (let i = 0; i < m; i++) {
+      const yi = altura(interior[i][0], interior[i][1]);
+      punto(interior[i][0], interior[i][1], yi);
+      punto(exterior[i][0], exterior[i][1], Math.min(yi + 0.3, Math.max(yi - 0.05, altura(exterior[i][0], exterior[i][1]))));
+    }
+    for (let i = 0; i < m; i++) {
+      const j = (i + 1) % m;
+      if (brazo[i] >= 0 && brazo[i] === brazo[j]) continue;       // la boca de la vía
+      // el lado recto que va de una boca lejana (una Y, una vía que sigue derecho) a su esquina: la vía real se curva en esos
+      // metros y una franja recta se separa de su borde y se mete en el asfalto
+      if ((brazo[i] >= 0 || brazo[j] >= 0) && Math.hypot(interior[i][0] - interior[j][0], interior[i][1] - interior[j][1]) > 6) continue;
+      // la franja no puede ser más ancha que la acera de las vías que llegan (`ancho`): en una esquina muy cerrada los dos
+      // contornos se separan mucho y saldría una cuña que se mete en el asfalto o queda suelta junto a una fachada
+      if (Math.hypot(interior[i][0] - exterior[i][0], interior[i][1] - exterior[i][1]) > ancho
+        || Math.hypot(interior[j][0] - exterior[j][0], interior[j][1] - exterior[j][1]) > ancho) continue;
+      // un trozo con alguna parte sobre asfalto (el del cruce o la calzada de otra vía que pasa cerca, como en una Y cuya boca
+      // queda lejos del centro) no se dibuja: se prueban seis puntos repartidos por dentro, no solo el centro
+      let tapa = false;
+      for (const s of [0.25, 0.5, 0.75]) {
+        for (const t of [0.3, 0.7]) {
+          const x = (1 - t) * ((1 - s) * interior[i][0] + s * interior[j][0]) + t * ((1 - s) * exterior[i][0] + s * exterior[j][0]);
+          const z = (1 - t) * ((1 - s) * interior[i][1] + s * interior[j][1]) + t * ((1 - s) * exterior[i][1] + s * exterior[j][1]);
+          if (cubierto(x, z)) { tapa = true; break; }
+        }
+        if (tapa) break;
+      }
+      if (tapa) continue;
+      g.idx.push(ini + i * 2, ini + i * 2 + 1, ini + j * 2, ini + j * 2, ini + i * 2 + 1, ini + j * 2 + 1);
+    }
+  }
+
+  /**
+   * Un polígono de la superficie por unión ([exterior, huecos...] en lon/lat × k, con diferencias) pegado a `altura`: los bordes
+   * se parten cada ~3 m, se triangula (earcut de three) y todo lado de más de LADO m se parte por la mitad (el punto medio se
+   * comparte entre los dos triángulos del lado, así no quedan grietas) para que la superficie siga la pendiente de la vía.
+   */
+  private agregarPoligonoUnion(g: GrupoCinta, pol: number[][], k: number, altura: (x: number, z: number) => number): void {
+    // en el casco urbano (a menos de 1 km del centro) triángulos de 4 m; en lo rural, donde la rasante trae puntos cada 20 m, de 8
+    const x0 = this.aX(pol[0][0] / k), z0 = this.aZ(pol[0][1] / k);
+    const urbano = Math.hypot(x0 - 170, z0 + 60) < 1000;
+    // los bordes ya traen un punto cada PASO m: solo se parten las diagonales largas que deja la triangulación (partir todo lado
+    // de más de 4 m multiplicaba por diez los triángulos de las tiras largas y finas)
+    const PASO = urbano ? 3 : 6, LADO = PASO * 3;
+    const anillos = pol.map(r => {
+      const pts: THREE.Vector2[] = [];
+      let lon = 0, lat = 0;
+      for (let i = 0; i < r.length; i += 2) {
+        lon += r[i]; lat += r[i + 1];
+        pts.push(new THREE.Vector2(this.aX(lon / k), this.aZ(lat / k)));
+      }
+      // bordes partidos cada PASO m
+      const out: THREE.Vector2[] = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(a.distanceTo(b) / PASO));
+        for (let s = 0; s < n; s++) out.push(new THREE.Vector2(a.x + (b.x - a.x) * s / n, a.y + (b.y - a.y) * s / n));
+      }
+      return out;
+    });
+    if (anillos[0].length < 3) return;
+    const caras = THREE.ShapeUtils.triangulateShape(anillos[0], anillos.slice(1));
+    const vx: number[] = [], vz: number[] = [];
+    for (const r of anillos) for (const p of r) { vx.push(p.x); vz.push(p.y); }
+    const medio = new Map<string, number>();
+    const mitad = (a: number, b: number): number => {
+      const clave = a < b ? `${a},${b}` : `${b},${a}`;
+      let m = medio.get(clave);
+      if (m === undefined) { m = vx.push((vx[a] + vx[b]) / 2) - 1; vz.push((vz[a] + vz[b]) / 2); medio.set(clave, m); }
+      return m;
+    };
+    const tris: number[] = [];
+    const largo = (a: number, b: number) => Math.hypot(vx[a] - vx[b], vz[a] - vz[b]) > LADO;
+    const partir = (a: number, b: number, c: number, prof: number): void => {
+      const ab = largo(a, b), bc = largo(b, c), ca = largo(c, a);
+      if (prof > 8 || (!ab && !bc && !ca)) { tris.push(a, b, c); return; }
+      const mab = ab ? mitad(a, b) : -1, mbc = bc ? mitad(b, c) : -1, mca = ca ? mitad(c, a) : -1;
+      if (ab && bc && ca) { partir(a, mab, mca, prof + 1); partir(mab, b, mbc, prof + 1); partir(mca, mbc, c, prof + 1); partir(mab, mbc, mca, prof + 1); return; }
+      if (ab && bc) { partir(a, mab, c, prof + 1); partir(mab, mbc, c, prof + 1); partir(mab, b, mbc, prof + 1); return; }
+      if (bc && ca) { partir(a, b, mbc, prof + 1); partir(a, mbc, mca, prof + 1); partir(mca, mbc, c, prof + 1); return; }
+      if (ab && ca) { partir(a, mab, mca, prof + 1); partir(mab, b, c, prof + 1); partir(mca, mab, c, prof + 1); return; }
+      if (ab) { partir(a, mab, c, prof + 1); partir(mab, b, c, prof + 1); return; }
+      if (bc) { partir(a, b, mbc, prof + 1); partir(a, mbc, c, prof + 1); return; }
+      partir(a, b, mca, prof + 1); partir(mca, b, c, prof + 1);
+    };
+    for (const [a, b, c] of caras) partir(a, b, c, 0);
+    const ini = g.pos.length / 3;
+    for (let i = 0; i < vx.length; i++) {
+      g.pos.push(vx[i], altura(vx[i], vz[i]), vz[i]);
+      g.ids.push(-1); g.pesos.push(0); g.uv.push(0.5, 0.5);
+    }
+    for (const i of tris) g.idx.push(ini + i);
   }
 
   /** Abanico plano pegado al relieve: sector de círculo de `radio` m entre los ángulos `a0` y `a1` (un círculo si abarcan 2π). */
@@ -3822,8 +4248,23 @@ export class Mapa3dComponent implements AfterViewInit {
       ...d.c.map(c => [c, false] as [number[], boolean]),
       ...(d.i ?? []).map(c => [c, true] as [number[], boolean]),
     ];
+    // el trazado se parte cada PASO_CAUCE m: con vértices a 90 m la cinta iba recta y plana entre ellos y, donde el terreno
+    // baja en medio (el corredor tallado bajo una vía, la cantera), la orilla quedaba flotando como una cuña clara
+    const PASO_CAUCE = 6;
+    const densa = (l: [number, number][]): [number, number][] => {
+      const out: [number, number][] = [];
+      for (let i = 0; i < l.length; i++) {
+        if (i) {
+          const [a0, a1] = l[i - 1], [b0, b1] = l[i];
+          const n = Math.ceil(Math.hypot((b0 - a0) * this.mLon, (b1 - a1) * this.mLat) / PASO_CAUCE);
+          for (let s = 1; s < n; s++) out.push([a0 + (b0 - a0) * s / n, a1 + (b1 - a1) * s / n]);
+        }
+        out.push(l[i]);
+      }
+      return out;
+    };
     for (const [c, igac] of entradas) {
-      const linea = this.desdeDeltas(c, d.k, 2);
+      const linea = densa(this.desdeDeltas(c, d.k, 2));
       const visual = Math.max(ANCHO_MIN_CAUCE, c[0] * FACTOR_ANCHO_CAUCE);
       const par0 = agua.pos.length / 6;
       this.agregarCinta(agua, linea, visual, visual * 1.8);
@@ -3853,16 +4294,49 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     for (const c of d.t ?? []) {
       const visual = Math.max(ANCHO_MIN_CAUCE * 0.7, c[0] * FACTOR_ANCHO_CAUCE * 0.5);
-      this.agregarCinta(soterrado, this.desdeDeltas(c, d.k, 2), visual, visual * 1.8);
+      this.agregarCinta(soterrado, densa(this.desdeDeltas(c, d.k, 2)), visual, visual * 1.8);
     }
-    this.crearCinta({ ...agua, pos: this.ensanchar(agua.pos, 1.35) }, '#d3e2a6', 1, 0);          // orilla clara
+    // el cauce se dibuja más ancho que el real (FACTOR_ANCHO_CAUCE) y plano de orilla a orilla: donde una vía a nivel corre al
+    // lado, el agua y la orilla quedaban como una tabla clara encima de la calzada. Sus bordes se detienen en el borde de la vía
+    agua.pos = this.apartarDeVias(agua.pos);
+    // agua, orilla y halos siguen el terreno de orilla a orilla (COLUMNAS_CAUCE vértices por corte): planos, los cauces
+    // anchos quedaban cortados en línea recta donde la ladera sube por encima de la lámina
+    const aguaD = this.drapearCinta(agua, SOBRE_TERRENO_AGUA);
+    // orilla clara: los mismos puntos del agua 0,3 m más abajo y una columna más a cada lado hasta su borde (1,35 veces más
+    // ancha). Con puntos propios, en las laderas empinadas la orilla iba recta por encima del quiebre del agua y asomaba
+    const bordes = this.drapearCinta({ ...agua, pos: this.apartarDeVias(this.ensanchar(agua.pos, 1.35), true) }, SOBRE_TERRENO_AGUA - 0.65);
+    const K = COLUMNAS_CAUCE, KO = K + 2, filas = agua.pos.length / 6;
+    const orilla: GrupoCinta = { pos: [], idx: [], ids: [], uv: [], pesos: [] };
+    for (let r = 0; r < filas; r++) {
+      const fila: number[] = [];
+      fila.push(...bordes.pos.slice(r * K * 3, r * K * 3 + 3));
+      for (let c = 0; c < K; c++) {
+        const w = (r * K + c) * 3;
+        fila.push(aguaD.pos[w], aguaD.pos[w + 1] - 0.3, aguaD.pos[w + 2]);
+      }
+      fila.push(...bordes.pos.slice((r * K + K - 1) * 3, (r * K + K) * 3));
+      fila[1] = Math.min(fila[1], fila[4]);                    // el borde nunca por encima del agua junto a él
+      fila[KO * 3 - 2] = Math.min(fila[KO * 3 - 2], fila[KO * 3 - 5]);
+      orilla.pos.push(...fila);
+      for (let c = 0; c < KO; c++) { orilla.ids.push(agua.ids[r * 2]); orilla.pesos.push(agua.pesos[r * 2]); orilla.uv.push(c / (KO - 1), agua.uv[r * 4 + 1]); }
+    }
+    for (let k = 0; k + 5 < agua.idx.length; k += 6) {
+      const r1 = agua.idx[k] / 2 + 1;
+      for (let c = 0; c < KO - 1; c++) {
+        const a = (r1 - 1) * KO + c, b = r1 * KO + c;
+        orilla.idx.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+    this.crearCinta(orilla, '#d3e2a6', 0, 0);                                                     // orilla clara
     this.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5);
     this.texturaRio = this.texturaAgua();
-    const malla = this.crearCinta(agua, '', 0, 2, this.texturaRio);
-    this.aguaPos = malla ? malla.geometry.getAttribute('position') as THREE.BufferAttribute : null;
+    const malla = this.crearCinta(aguaD, '', 0, 2, this.texturaRio);
+    // el eje de cada par (selección con el cursor, veredas por donde pasa) se toma de la cinta de dos columnas
+    this.aguaPos = new THREE.BufferAttribute(new Float32Array(agua.pos), 3);
+    this.registrarCapa(this.aguaPos, agua.ids, agua.pesos);              // sube con su vereda, como la malla
     this.crearHalos(agua);
     this.construirConfluencias(lineasMedellin, afluentes);
-    if (malla) this.teñirAgua(malla, medellin);
+    if (malla) this.teñirAgua(malla, medellin.map(([a, b]) => [a / 2 * COLUMNAS_CAUCE, b / 2 * COLUMNAS_CAUCE] as [number, number]));
 
     // lagos: superficie plana al nivel medio de su orilla
     for (const l of d.l ?? []) {
@@ -3968,7 +4442,10 @@ export class Mapa3dComponent implements AfterViewInit {
     // un puente por cruce: se queda el del cauce más ancho y se descartan los vecinos a menos de 40 m
     cruces.sort((a, b) => b.ancho - a.ancho);
     const puentes: Cruce[] = [];
+    // también donde OSM marca un puente: su estructura (construirEstructurasViales) va casi a ras del terreno, porque el relieve de
+    // ~25 m no tiene el cañón del cauce, y sola se leía como una calle más sobre el agua. Este puente queda encima y la tapa
     for (const c of cruces) if (puentes.every(o => Math.hypot(o.x - c.x, o.z - c.z) > 40)) puentes.push(c);
+    this.puentesCauce = puentes.length;
     if (!puentes.length) return;
 
     // extremos de cada vía, para continuar por la vía que empalma cuando una se acaba (el tramo que cruza el río es corto)
@@ -4144,6 +4621,104 @@ export class Mapa3dComponent implements AfterViewInit {
     malla(amarillo, new THREE.MeshStandardMaterial({ color: COLOR_BARANDA, roughness: 0.6, side: doble }));
   }
 
+  /** Registra una geometría suelta en las capas de veredas (sube con su vereda): id y peso de borde de cada vértice. */
+  private registrarLibre(geo: THREE.BufferGeometry): void {
+    const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+    const ids: number[] = [], pesos: number[] = [];
+    for (let k = 0; k < pos.count; k++) {
+      const lon = this.lon0 + pos.getX(k) / this.mLon, lat = this.lat0 - pos.getZ(k) / this.mLat;
+      const id = this.idEn(lon, lat);
+      ids.push(id);
+      pesos.push(id >= 0 ? this.pesoBorde(lon, lat, id) : 0);
+    }
+    this.registrarCapa(pos, ids, pesos);
+  }
+
+  /** Malla suelta de la señalización: se agrega a la escena y a las capas, y se guarda para liberarla. */
+  private agregarMallaVial(geo: THREE.BufferGeometry, material: THREE.Material, sombra = true): THREE.Mesh {
+    const m = new THREE.Mesh(geo, material);
+    m.castShadow = sombra;
+    m.receiveShadow = sombra;
+    this.escena.add(m);
+    this.registrarLibre(geo);
+    this.mallasSenalizacion.push(m);
+    return m;
+  }
+
+  /**
+   * Obras de las vías elevadas que dice OSM (puentes y viaductos) y de los accesos que suben a un paso a desnivel
+   * (scripts/asentar_vias_edificios.py): vigas de borde, fondo de tablero, pilas, muros de contención y barandas de concreto.
+   */
+  private construirEstructurasViales(): void {
+    if (!this.rasante) return;
+    const e = estructurasElevadas(this.rasante, (x, z) => this.alturaSuelo(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat));
+    this.puentesOsm = e.puentes;
+    if (e.concreto) this.agregarMallaVial(e.concreto, new THREE.MeshStandardMaterial({ color: '#c9c7c0', roughness: 0.9, side: THREE.DoubleSide }));
+  }
+
+  /**
+   * Señalización: cebras (cruces peatonales de OSM y los supuestos de generar_senalizacion.py), semáforos con su ciclo y señales de
+   * pare y ceda el paso. Todo apoyado en la rasante, así que solo donde hay calzada dibujada.
+   */
+  private construirSenalizacion(d: Senales | null): void {
+    const ras = this.rasante;
+    if (!ras || !d) return;
+    const aModelo = (s: number[]) => ({ x: this.aX(s[1] / d.k), z: this.aZ(s[2] / d.k) });
+    const rumbo = (s: number[]) => { const a = s[3] * Math.PI / 180; return { tx: Math.cos(a), tz: -Math.sin(a) }; };
+
+    // cebras
+    const cruces: Cruce[] = d.s.filter(s => s[0] === 0).map(s => ({ ...aModelo(s), ...rumbo(s) }));
+    const { geo } = cebras(ras, cruces);
+    if (geo) {
+      const tex = texturaCebra();
+      const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7 });
+      this.agregarMallaVial(geo, mat, false).renderOrder = 3;
+      this.registrarSinLuz(mat);
+    }
+
+    // semáforos
+    const lista: Semaforo[] = d.s.filter(s => s[0] === 1).map((s, i) => ({ ...aModelo(s), ...rumbo(s), fase: i * 11 }));
+    const sem = semaforos(ras, lista);
+    if (sem.estructura) this.agregarMallaVial(sem.estructura, new THREE.MeshStandardMaterial({ color: '#3d4045', roughness: 0.7, side: THREE.DoubleSide }));
+    const porSemaforo = new Map<number, THREE.MeshBasicMaterial[]>();
+    for (const f of sem.focos) {
+      let mats = porSemaforo.get(f.semaforo);
+      if (!mats) { mats = COLORES_FOCO.encendido.map(c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); porSemaforo.set(f.semaforo, mats); }
+      const m = new THREE.Mesh(f.geo, mats[f.color]);
+      this.escena.add(m);
+      this.registrarLibre(f.geo);
+      this.mallasSenalizacion.push(m);
+    }
+    this.semaforosVivos = [...porSemaforo].map(([i, mats]) => ({ fase: lista[i].fase, mats }));
+
+    // pare y ceda el paso: la placa mira al conductor que llega al nodo por el extremo de su calle
+    const marcas: Senal[] = [];
+    for (const s of d.s.filter(q => q[0] === 2 || q[0] === 3)) {
+      const p = aModelo(s), c = ras.consultar(p.x, p.z);
+      if (!c || c.d > 6) continue;
+      const largo = ras.tramos[c.tramo].x.length;
+      // el conductor viene del interior de la vía hacia el nodo: si el nodo cae en la primera mitad del tramo avanza contra su trazado
+      const sentido = c.i < largo / 2 ? -1 : 1;
+      const tx = c.tx * sentido, tz = c.tz * sentido;
+      marcas.push({ x: p.x - tx * 3.5, z: p.z - tz * 3.5, tx, tz, tipo: s[0] === 3 ? 'pare' : 'ceda' });
+    }
+    const sen = armarSenales(ras, marcas);
+    if (sen.postes) this.agregarMallaVial(sen.postes, new THREE.MeshStandardMaterial({ color: '#8c9096', roughness: 0.6, side: THREE.DoubleSide }), false);
+    for (const placa of sen.placas) {
+      this.agregarMallaVial(placa.geo, new THREE.MeshBasicMaterial({ map: sen.texturas[placa.tipo], alphaTest: 0.5, side: THREE.DoubleSide }), false);
+    }
+  }
+
+  /** Ciclo de los semáforos: el mismo verde / ámbar / rojo de utils/senalizacion.ts, con el desfase de cada uno. */
+  private animarSemaforos(): void {
+    if (!this.semaforosVivos.length) return;
+    const t = performance.now() / 1000;
+    for (const s of this.semaforosVivos) {
+      const e = estadoSemaforo(t, s.fase);
+      s.mats.forEach((m, k) => m.color.set(k === e ? COLORES_FOCO.encendido[k] : COLORES_FOCO.apagado));
+    }
+  }
+
   /** Textura de asfalto con rayas: u cruza la vía y v avanza a lo largo (un ciclo por repetición). */
   private texturaVia(tipo: 'principal' | 'local'): THREE.CanvasTexture {
     const W = 64, H = 128;
@@ -4180,11 +4755,52 @@ export class Mapa3dComponent implements AfterViewInit {
    * Dos capas que marcan un río: una clara para el cursor y otra ámbar para el elegido. Comparten la geometría
    * de una cinta más ancha que el agua (así suben con su vereda) y solo dibujan los tramos del río marcado.
    */
+  /**
+   * Cinta de pares (izquierda, derecha) → cinta de COLUMNAS_CAUCE vértices por corte, cada uno `sobre` m sobre el terreno
+   * tal como se dibuja. Un vértice a menos de 6 m de una vía o un puente baja por debajo de su calzada (el agua pasa por
+   * debajo); los demás del mismo corte no, para que la ladera no atraviese el agua. Las filas se unen donde la cinta
+   * original las unía.
+   */
+  private drapearCinta(g: GrupoCinta, sobre: number): GrupoCinta {
+    const K = COLUMNAS_CAUCE, filas = g.pos.length / 6, ras = this.rasante;
+    const bajo = 0.5 + (SOBRE_TERRENO_AGUA - sobre);       // la orilla y el halo quedan bajo el agua también junto a la vía
+    const techo = (x: number, z: number) => {
+      let h = Infinity;
+      for (const capa of [0, 1]) {
+        const q = ras?.consultar(x, z, capa);
+        if (q && q.d < 6) h = Math.min(h, ras!.alturaCalzada(q) - bajo);
+      }
+      return h;
+    };
+    const out: GrupoCinta = { pos: [], idx: [], ids: [], uv: [], pesos: [] };
+    for (let r = 0; r < filas; r++) {
+      const i = r * 6;
+      for (let c = 0; c < K; c++) {
+        const t = c / (K - 1);
+        const x = g.pos[i] + (g.pos[i + 3] - g.pos[i]) * t, z = g.pos[i + 2] + (g.pos[i + 5] - g.pos[i + 2]) * t;
+        const suelo = this.alturaSuelo(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat);
+        out.pos.push(x, Math.min(suelo + sobre, techo(x, z)), z);
+        out.ids.push(g.ids[r * 2]);
+        out.pesos.push(g.pesos[r * 2]);
+        out.uv.push(t, g.uv[r * 4 + 1]);
+      }
+    }
+    for (let k = 0; k + 5 < g.idx.length; k += 6) {
+      const r1 = g.idx[k] / 2 + 1;                       // agregarCinta: a0 = 2·(fila − 1), a0 + 2, a0 + 1, ...
+      for (let c = 0; c < K - 1; c++) {
+        const a = (r1 - 1) * K + c, b = r1 * K + c;
+        out.idx.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+    return out;
+  }
+
   private crearHalos(agua: GrupoCinta): void {
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(this.ensanchar(agua.pos, 2.4), 3));
+    const halo = this.drapearCinta({ ...agua, pos: this.ensanchar(agua.pos, 2.4) }, SOBRE_TERRENO_AGUA - 0.1);
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(halo.pos, 3));
     const atributo = geo.getAttribute('position') as THREE.BufferAttribute;
-    this.registrarCapa(atributo, agua.ids, agua.pesos);
+    this.registrarCapa(atributo, halo.ids, halo.pesos);
     const hacer = (color: string, opacidad: number, orden: number) => {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', atributo);
@@ -4210,8 +4826,10 @@ export class Mapa3dComponent implements AfterViewInit {
     const idx: number[] = [];
     for (const t of rio?.tramos ?? []) {
       for (let p = 1; p < t.n; p++) {
-        const a0 = 2 * (t.ini + p - 1);
-        idx.push(a0, a0 + 2, a0 + 1, a0 + 1, a0 + 2, a0 + 3);
+        for (let c = 0; c < COLUMNAS_CAUCE - 1; c++) {
+          const a = (t.ini + p - 1) * COLUMNAS_CAUCE + c, b = a + COLUMNAS_CAUCE;
+          idx.push(a, b, a + 1, a + 1, b, b + 1);
+        }
       }
     }
     return idx;
@@ -4294,11 +4912,91 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Aleja cada par de vértices de una cinta de su eje: mismas posiciones centrales, más ancha. */
+  /**
+   * Corre hacia el eje cada borde de una cinta (pares izquierda/derecha) que cae sobre una vía a nivel de la rasante, hasta el
+   * borde de su calzada. Si el eje mismo está sobre la vía (un puente que cruza el cauce) el par queda igual. Con `alSuelo`,
+   * cada borde baja además hasta 0,2 m sobre su terreno cuando este queda más abajo (la orilla no flota sobre un corredor).
+   */
+  private apartarDeVias(pos: number[], alSuelo = false): number[] {
+    const ras = this.rasante;
+    if (!ras) return pos;
+    const out = pos.slice();
+    const sobreVia = (x: number, z: number) => {
+      const c = ras.consultar(x, z);
+      if (!c || c.d > 0.5) return false;
+      const t = ras.tramos[c.tramo];
+      return t.puente === 0 && t.capa === 0 && t.levante < 0.3;
+    };
+    for (let i = 0; i + 5 < out.length; i += 6) {
+      const cx = (out[i] + out[i + 3]) / 2, cz = (out[i + 2] + out[i + 5]) / 2;
+      const ejeEnVia = sobreVia(cx, cz);
+      for (const o of [0, 3]) {
+        let ex = out[i + o], ez = out[i + o + 2];
+        // la primera vía del eje hacia afuera, buscada cada ~3 m (una calle angosta no se salta)
+        const n = ejeEnVia ? 0 : Math.max(2, Math.ceil(Math.hypot(ex - cx, ez - cz) / 3));
+        let s = 1;
+        while (s <= n && !sobreVia(cx + (ex - cx) * s / n, cz + (ez - cz) * s / n)) s++;
+        if (s <= n) {
+          let a = (s - 1) / n, b = s / n;                    // a: fuera de la vía, b: sobre ella
+          for (let k = 0; k < 8; k++) {
+            const m = (a + b) / 2;
+            if (sobreVia(cx + (ex - cx) * m, cz + (ez - cz) * m)) b = m; else a = m;
+          }
+          ex = cx + (ex - cx) * a;
+          ez = cz + (ez - cz) * a;
+          out[i + o] = ex;
+          out[i + o + 2] = ez;
+        }
+        if (alSuelo) out[i + o + 1] = Math.min(out[i + o + 1], this.alturaEn(this.lon0 + ex / this.mLon, this.lat0 - ez / this.mLat) + 0.2 + 1);
+      }
+    }
+    // El agua se dibuja 3 m sobre el terreno de su eje y los puentes van al nivel de sus estribos: el agua tapaba el tablero
+    // (78 de 90 puentes) y las vías por las que pasa un caño sin puente en OSM. Donde la cinta (su corte o el que va hacia el
+    // par siguiente) toca una vía o un puente, el par baja hasta quedar BAJO_VIA por debajo de su superficie.
+    const BAJO_VIA = 0.5;
+    const techo = (ax: number, az: number, bx: number, bz: number) => {
+      const n = Math.max(2, Math.ceil(Math.hypot(bx - ax, bz - az) / 3));
+      let h = Infinity;
+      for (let s = 0; s <= n; s++) {
+        const x = ax + (bx - ax) * s / n, z = az + (bz - az) * s / n;
+        for (const capa of [0, 1]) {
+          const c = ras.consultar(x, z, capa);
+          if (c && c.d < 0.3) h = Math.min(h, ras.alturaCalzada(c));
+        }
+      }
+      return h;
+    };
+    const tope = new Float64Array(out.length / 6).fill(Infinity);
+    for (let p = 0; p < tope.length; p++) {
+      const i = p * 6;
+      tope[p] = Math.min(tope[p], techo(out[i], out[i + 2], out[i + 3], out[i + 5]));
+      const j = i + 6;
+      if (j + 5 >= out.length) continue;
+      const ci = [(out[i] + out[i + 3]) / 2, (out[i + 2] + out[i + 5]) / 2], cj = [(out[j] + out[j + 3]) / 2, (out[j + 2] + out[j + 5]) / 2];
+      if (Math.hypot(ci[0] - cj[0], ci[1] - cj[1]) > 15) continue;          // el par siguiente es de otro tramo
+      const h = techo((out[i] + out[j]) / 2, (out[i + 2] + out[j + 2]) / 2, (out[i + 3] + out[j + 3]) / 2, (out[i + 5] + out[j + 5]) / 2);
+      tope[p] = Math.min(tope[p], h);
+      tope[p + 1] = Math.min(tope[p + 1], h);
+    }
+    // nunca por debajo del terreno más alto de su propio corte: con celdas de ~25 m el terreno atravesaba el agua bajada y
+    // dejaba cuñas grises junto a los puentes
+    const suelo = (x: number, z: number) => this.alturaEn(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat);
+    for (let p = 0; p < tope.length; p++) {
+      if (!Number.isFinite(tope[p])) continue;
+      const i = p * 6, n = Math.max(2, Math.ceil(Math.hypot(out[i + 3] - out[i], out[i + 5] - out[i + 2]) / 4));
+      let piso = -Infinity;
+      for (let s = 0; s <= n; s++) piso = Math.max(piso, suelo(out[i] + (out[i + 3] - out[i]) * s / n, out[i + 2] + (out[i + 5] - out[i + 2]) * s / n));
+      for (const o of [1, 4]) out[i + o] = Math.min(out[i + o], Math.max(tope[p] - BAJO_VIA, piso + 0.15));
+    }
+    return out;
+  }
+
   private ensanchar(pos: number[], f: number): number[] {
     const out = pos.slice();
     for (let i = 0; i + 5 < out.length; i += 6) {
+      // el centro se toma antes de mover ningún borde: si no, el segundo lado se ensanchaba más que el primero
+      const cx = (out[i] + out[i + 3]) / 2, cz = (out[i + 2] + out[i + 5]) / 2;
       for (const o of [0, 3]) {
-        const cx = (out[i] + out[i + 3]) / 2, cz = (out[i + 2] + out[i + 5]) / 2;
         out[i + o] = cx + (out[i + o] - cx) * f;
         out[i + o + 2] = cz + (out[i + o + 2] - cz) * f;
       }
@@ -4504,6 +5202,9 @@ export class Mapa3dComponent implements AfterViewInit {
         piso = this.alturaEn(ring[i][0] + (ring[j][0] - ring[i][0]) * t, ring[i][1] + (ring[j][1] - ring[i][1]) * t) + 0.05;
         pisoFijo = true;
       }
+      // la acera más cercana puede quedar muy por encima de la casa (la vía va por la cresta y la casa en la pendiente de abajo): sin tope, la casa
+      // flotaba sobre un muro de hasta decenas de metros. El piso nunca pasa de TOPE_PISO_SOBRE_TERRENO sobre el punto más alto de su huella.
+      if (piso > cima + TOPE_PISO_SOBRE_TERRENO) piso = cima + 0.3;
       // sótanos del catastro que se ven: en ladera, los pisos enteros que caben entre el piso y el terreno más bajo
       const sotanos = Math.min(d.s?.[n] ?? 0, Math.floor((piso - bajo) / SOTANO_MIN));
       const suelo = Math.min(bajo, piso) - 4, techo = piso + h;
@@ -4667,7 +5368,7 @@ export class Mapa3dComponent implements AfterViewInit {
             for (let b = 0; b < fondoPatio / 5; b++) {
               const t0 = a * l / celdas, t1 = (a + 1) * l / celdas, d0 = 0.3 + b * 5, d1 = 0.3 + (b + 1) * 5;
               const [cx2, cz2] = puntoE((t0 + t1) / 2, (d0 + d1) / 2);
-              const via = this.rasante?.consultar(cx2, cz2);
+              const via = this.rasante?.consultar(cx2, cz2, 0);
               if (via && via.d < 9) continue;
               const c = CONCRETO_PATIO[(a + b + n) % CONCRETO_PATIO.length];
               const ps = [puntoE(t0, d0), puntoE(t1, d0), puntoE(t1, d1), puntoE(t0, d1)].map(([px, pz]) => poner(px, sobre(px, pz, 0.3), pz, c));
@@ -4686,7 +5387,7 @@ export class Mapa3dComponent implements AfterViewInit {
               dobles([E(pa, pb, y0, sc), E(qa, qb, y0, sc), E(qa, qb, y1, sc), E(pa, pb, y1, sc)]);
             }
           };
-          const libreDeVia = (t: number, d: number): boolean => { const [px, pz] = puntoE(t, d); const v = this.rasante?.consultar(px, pz); return !v || v.d >= 9; };
+          const libreDeVia = (t: number, d: number): boolean => { const [px, pz] = puntoE(t, d); const v = this.rasante?.consultar(px, pz, 0); return !v || v.d >= 9; };
           // camiones con la caja pegada al portón (algunos muelles) y contenedores apilados hacia las esquinas del patio
           for (let k = 0; k < nPor; k++) {
             if (aleatorio(n, 70 + k + i * 9) > 0.4) continue;
@@ -4709,7 +5410,7 @@ export class Mapa3dComponent implements AfterViewInit {
             const t = 3 + (l - 6) * (k + 0.5) / nPor;
             for (const lado of [-3.4, 3.4]) {
               const [cx2, cz2] = puntoE(t + lado, 4);
-              const via = this.rasante?.consultar(cx2, cz2);
+              const via = this.rasante?.consultar(cx2, cz2, 0);
               if (via && via.d < 9) continue;
               const ps = [puntoE(t + lado - 0.12, 0.5), puntoE(t + lado + 0.12, 0.5), puntoE(t + lado + 0.12, 8), puntoE(t + lado - 0.12, 8)].map(([px, pz]) => poner(px, sobre(px, pz, 0.38), pz, RAYA_MUELLE));
               dobles(ps);
@@ -4831,9 +5532,6 @@ export class Mapa3dComponent implements AfterViewInit {
         geo.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(t.uv, 2));
         geo.setAttribute('color', new THREE.Float32BufferAttribute(t.col, 3));
-      // la acera más cercana puede quedar muy por encima de la casa (la vía va por la cresta y la casa en la pendiente de abajo): sin tope, la casa
-      // flotaba sobre un muro de hasta decenas de metros. El piso nunca pasa de TOPE_PISO_SOBRE_TERRENO sobre el punto más alto de su huella.
-      if (piso > cima + TOPE_PISO_SOBRE_TERRENO) piso = cima + 0.3;
         geo.setIndex(t.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(t.idx, 1) : new THREE.Uint16BufferAttribute(t.idx, 1));
         this.acolchar(geo);
         const malla = new THREE.Mesh(geo, this.matTejado);
@@ -5785,10 +6483,20 @@ export class Mapa3dComponent implements AfterViewInit {
     type Muestra = { x: number; z: number; tx: number; tz: number; p: number };
     const polis: [number, number][][] = [];
     const locales: [number, number][][] = [];
-    for (const v of vias.v!) {
+    const capaDe = new Map<[number, number][], number>();       // nivel OSM (0 a nivel, 1 sobre un puente) de cada polilínea
+    if (this.rasante) {
+      // con rasante, el tráfico va por el mismo eje suavizado y partido en los cruces en T que dibujan las cintas
+      for (const t of this.rasante.tramos) {
+        if (t.clase > 1 || t.x.length < 2) continue;
+        const l = t.x.map((x, i) => [x, t.z[i]] as [number, number]);
+        capaDe.set(l, t.capa);
+        (t.clase === 0 ? polis : locales).push(l);
+      }
+    } else for (const [idx, v] of vias.v!.entries()) {
       if (v[0] > 1) continue;
       const l = this.desdeDeltas(v, vias.k, 1).map(q => [this.aX(q[0]), this.aZ(q[1])] as [number, number]);
       if (l.length < 2) continue;
+      capaDe.set(l, this.viasMeta?.v[idx]?.[4] ?? 0);
       (v[0] === 0 ? polis : locales).push(l);
     }
     // muestras cada ~30 m con su tangente, agrupadas en celdas de 100 m
@@ -5831,12 +6539,12 @@ export class Mapa3dComponent implements AfterViewInit {
     });
 
     /** Una polilínea densificada (un punto cada ~15 m) con la altura de la vía en cada uno. */
-    const densificar = (l: [number, number][]) => {
+    const densificar = (l: [number, number][], capa = 0) => {
       const x: number[] = [], z: number[] = [], y: number[] = [], cum: number[] = [];
       let recorrido = 0;
       const agregar = (px: number, pz: number) => {
         if (x.length) recorrido += Math.hypot(px - x[x.length - 1], pz - z[z.length - 1]);
-        x.push(px); z.push(pz); y.push(this.calzadaXZ(px, pz)); cum.push(recorrido);
+        x.push(px); z.push(pz); y.push(this.calzadaXZ(px, pz, capa)); cum.push(recorrido);
       };
       agregar(l[0][0], l[0][1]);
       for (let i = 1; i < l.length; i++) {
@@ -5849,7 +6557,7 @@ export class Mapa3dComponent implements AfterViewInit {
         c.lp = []; c.ln = []; c.ap = []; c.an = [];
         for (let i = 0; i < x.length; i++) {
           const a = Math.max(0, i - 1), b = Math.min(x.length - 1, i + 1), L = Math.hypot(x[b] - x[a], z[b] - z[a]) || 1;
-          const w = this.rasante.anchos(x[i], z[i], (x[b] - x[a]) / L, (z[b] - z[a]) / L);
+          const w = this.rasante.anchos(x[i], z[i], (x[b] - x[a]) / L, (z[b] - z[a]) / L, capa);
           c.lp.push(w?.[0] ?? Infinity); c.ln.push(w?.[1] ?? Infinity); c.ap.push(w?.[2] ?? Infinity); c.an.push(w?.[3] ?? Infinity);
         }
       }
@@ -5873,7 +6581,7 @@ export class Mapa3dComponent implements AfterViewInit {
         const tramo = r.l.slice(desde, i + 1);
         desde = i;
         if (tramo.length < 2) continue;
-        const d = densificar(tramo);
+        const d = densificar(tramo, capaDe.get(r.l) ?? 0);
         if (d.largo < 5) continue;
         const idx = this.aristas.length;
         const ini = llave(tramo[0]), fin = llave(tramo[tramo.length - 1]);
@@ -5902,7 +6610,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const enRed = new Set(red.filter(r => r.poli >= 0).map(r => r.poli));
     for (const p of dobles) {
       if (enRed.has(p)) continue;
-      const d = densificar(polis[p]);
+      const d = densificar(polis[p], capaDe.get(polis[p]) ?? 0);
       if (d.largo < 150) continue;
       this.calzadas.push(d);
       // el FJ solo la recorre si casi todo su trazado pasa por veredas
@@ -5915,7 +6623,7 @@ export class Mapa3dComponent implements AfterViewInit {
         this.autos.push({
           calzada: this.calzadas.length - 1, s: rnd() * d.largo, i: 0,
           v: TRAFICO_VELOCIDAD[0] + rnd() * (TRAFICO_VELOCIDAD[1] - TRAFICO_VELOCIDAD[0]),
-          carril: [-8, 0, 8][Math.floor(rnd() * 3)], tipo, k: porTipo[tipo]++,
+          carril: CARRILES_UNICO[Math.floor(rnd() * 2)], tipo, k: porTipo[tipo]++,
         });
       }
     }
@@ -5932,7 +6640,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const tipo = elegir(e.vf === 1, e.rural);
       this.autosRed.push({
         arista, s: rnd() * e.largo, i: 0, dir: e.unico || rnd() < 0.5 ? 1 : -1,
-        v: TRAFICO_VELOCIDAD[0] + rnd() * (TRAFICO_VELOCIDAD[1] - TRAFICO_VELOCIDAD[0]), carril: [-8, 0, 8][Math.floor(rnd() * 3)],
+        v: TRAFICO_VELOCIDAD[0] + rnd() * (TRAFICO_VELOCIDAD[1] - TRAFICO_VELOCIDAD[0]), carril: CARRILES_UNICO[Math.floor(rnd() * 2)],
         tipo, k: porTipo[tipo]++,
       });
     }
@@ -6225,7 +6933,7 @@ export class Mapa3dComponent implements AfterViewInit {
         if (!ruta) continue;
         this.autosRed.push({
           arista: j, s: dir > 0 ? Math.min(t, o.largo) : Math.max(0, o.largo - t), i: 0, dir,
-          v: TRAFICO_VELOCIDAD[0] + rnd() * (TRAFICO_VELOCIDAD[1] - TRAFICO_VELOCIDAD[0]), carril: [-8, 0, 8][Math.floor(rnd() * 3)],
+          v: TRAFICO_VELOCIDAD[0] + rnd() * (TRAFICO_VELOCIDAD[1] - TRAFICO_VELOCIDAD[0]), carril: CARRILES_UNICO[Math.floor(rnd() * 2)],
           tipo: FJ, k: porTipo[FJ]++, ruta, central, ida: true,
         });
         salieron++;
@@ -6355,7 +7063,7 @@ export class Mapa3dComponent implements AfterViewInit {
           a.dir = d;
           a.s = d > 0 ? Math.min(resto, this.aristas[j].largo) : Math.max(0, this.aristas[j].largo - resto);
           a.i = 0;
-          a.carril = [-8, 0, 8][Math.floor(Math.random() * 3)];
+          a.carril = CARRILES_UNICO[Math.floor(Math.random() * 2)];
         } else if (!e.unico) {
           a.dir = a.dir > 0 ? -1 : 1;                       // calle sin salida: da la vuelta
           a.s = Math.min(e.largo, Math.max(0, a.s));
@@ -6370,7 +7078,7 @@ export class Mapa3dComponent implements AfterViewInit {
         e = this.aristas[a.arista];
       }
       // en las vías de doble sentido va por el carril derecho; en la doble calzada, en el que le tocó
-      a.i = colocar(a, a.tipo, a.k, e, a.i, a.s, a.dir, e.unico ? a.carril : ANCHO_VIA[e.vf < 1 ? 1 : 0] / 4);
+      a.i = colocar(a, a.tipo, a.k, e, a.i, a.s, a.dir, e.unico ? a.carril : CARRIL_DERECHO);
     });
     for (const mallas of this.flota) for (const malla of mallas) malla.instanceMatrix.needsUpdate = true;
   }
@@ -6843,13 +7551,14 @@ export class Mapa3dComponent implements AfterViewInit {
       const base = sobreVia ?? (modelo.losa ? Math.max(...alturas) : alturas[12]) + 1, minimo = Math.min(...alturas);
       const id = this.idEn(q.lon, q.lat), peso = id >= 0 ? this.pesoBorde(q.lon, q.lat, id) : 0;
       giro.makeRotationY(yaw);
-      const poner = (g: THREE.BufferGeometry, color: THREE.Color) => {
+      const poner = (g: THREE.BufferGeometry, color: THREE.Color, ladrillo = false) => {
         const geo = g.index ? g.toNonIndexed() : g.clone();
         geo.applyMatrix4(giro);
         geo.translate(q.x, base, q.z);
         const cnt = geo.getAttribute('position').count, col = new Float32Array(cnt * 3);
         for (let i = 0; i < cnt; i++) { col[i * 3] = color.r; col[i * 3 + 1] = color.g; col[i * 3 + 2] = color.b; }
         geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        geo.setAttribute('aLadrillo', new THREE.BufferAttribute(new Float32Array(cnt).fill(ladrillo ? 1 : 0), 1));
         geo.deleteAttribute('uv');
         geos.push(geo);
         for (let i = 0; i < cnt; i++) { ids.push(id); pesos.push(peso); }
@@ -6860,7 +7569,7 @@ export class Mapa3dComponent implements AfterViewInit {
       }
       let alto = 0;
       for (const p of modelo.piezas) {
-        poner(p.g, new THREE.Color(p.color));
+        poner(p.g, new THREE.Color(p.color), p.ladrillo);
         p.g.computeBoundingBox();
         alto = Math.max(alto, p.g.boundingBox!.max.y);
       }
@@ -6883,7 +7592,7 @@ export class Mapa3dComponent implements AfterViewInit {
     geos.forEach(g => g.dispose());
     if (!geo) return;
     this.geoEquip = geo;
-    this.matEquip = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide });
+    this.matEquip = materialConLadrillo(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
     const malla = new THREE.Mesh(geo, this.matEquip);
     this.mallaEquip = malla;
     malla.castShadow = true;
@@ -7473,7 +8182,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const gb = new THREE.BufferGeometry();
       gb.setAttribute('position', new THREE.Float32BufferAttribute(borde, 3));
       grupo.add(new THREE.LineSegments(gb, new THREE.LineBasicMaterial({ color })));
-      if (nombre && rotulo) grupo.add(this.rotuloBarrio(nombre, color, rotulo));
+      if (nombre && rotulo) grupo.add(this.rotuloBarrio(nombre, color, rotulo, true));
     });
     grupo.visible = true;
     this.grupoBarrios = grupo;
@@ -7481,30 +8190,38 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Nombre del barrio en una etiqueta que mira a la cámara, sobre su punto interior; no la tapan los techos. */
-  private rotuloBarrio(nombre: string, color: THREE.Color, [lon, lat]: [number, number]): THREE.Sprite {
+  private rotuloBarrio(nombre: string, color: THREE.Color, [lon, lat]: [number, number], sutil = false): THREE.Sprite {
     const c = document.createElement('canvas'), x = c.getContext('2d')!;
-    const fuente = '600 44px system-ui, sans-serif';
+    // sutil (barrios): más pequeña, translúcida y de borde fino, para distinguirla de las cápsulas de las veredas
+    const fuente = sutil ? '600 40px system-ui, sans-serif' : '600 44px system-ui, sans-serif';
     x.font = fuente;
-    const w = Math.ceil(x.measureText(nombre).width) + 44, h = 72;
+    const w = Math.ceil(x.measureText(nombre).width) + (sutil ? 36 : 44), h = sutil ? 60 : 72;
     c.width = w; c.height = h;
     x.font = fuente;
-    x.fillStyle = 'rgba(255,255,255,.92)';
-    x.beginPath(); x.roundRect(2, 2, w - 4, h - 4, 18); x.fill();
-    x.lineWidth = 5; x.strokeStyle = `#${color.getHexString()}`; x.stroke();
-    x.fillStyle = '#1f2d3a'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = sutil ? 'rgba(255,255,255,.62)' : 'rgba(255,255,255,.92)';
+    x.beginPath(); x.roundRect(2, 2, w - 4, h - 4, sutil ? 30 : 18); x.fill();
+    x.lineWidth = sutil ? 3 : 5; x.strokeStyle = `#${color.getHexString()}`; x.stroke();
+    x.fillStyle = sutil ? 'rgba(31,45,58,.85)' : '#1f2d3a'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(nombre, w / 2, h / 2 + 2);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     // tamaño fijo en pantalla (sin perspectiva): se lee igual de lejos que de cerca
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false }));
-    const alto = 0.026;                       // fracción del alto de la vista
+    const alto = sutil ? 0.017 : 0.026;       // fracción del alto de la vista
     s.scale.set(alto * w / h, alto, 1);
     s.position.set(this.aX(lon), this.alturaEn(lon, lat) + 15, this.aZ(lat));
-    // de lejos los 17 nombres se montan unos sobre otros: aparecen al acercarse (de 2,6 km a 1,6 km de la cámara)
     const material = s.material;
-    s.onBeforeRender = (_r, _e, cam) => {
-      material.opacity = Math.min(1, Math.max(0, (2600 - cam.position.distanceTo(s.position)) / 1000));
-    };
+    if (sutil) {
+      // siempre a la vista como las veredas, pero más tenue de lejos para no saturar (de 6 km a 2 km sube de 55 % a 100 %)
+      s.onBeforeRender = (_r, _e, cam) => {
+        material.opacity = Math.min(1, Math.max(0.55, 0.55 + 0.45 * (6000 - cam.position.distanceTo(s.position)) / 4000));
+      };
+    } else {
+      // de lejos los nombres se montan unos sobre otros: aparecen al acercarse (de 2,6 km a 1,6 km de la cámara)
+      s.onBeforeRender = (_r, _e, cam) => {
+        material.opacity = Math.min(1, Math.max(0, (2600 - cam.position.distanceTo(s.position)) / 1000));
+      };
+    }
     s.renderOrder = 12;
     return s;
   }
@@ -9181,6 +9898,7 @@ export class Mapa3dComponent implements AfterViewInit {
         this.actualizarArboles();
         this.actualizarFachadas();
         this.actualizarCercas();
+        this.animarSemaforos();
         this.animarNubes(dt);
         this.animarNiebla(dt);
         this.animarPajaros(dt);
@@ -10028,6 +10746,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.controles?.dispose();
     this.renderer?.dispose();
     this.terreno?.geometry.dispose();
+    for (const m of this.mallasSenalizacion) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }
     for (const f of this.mallasCercas) f.malla.geometry.dispose();
     for (const f of this.mallasFachadas) f.malla.geometry.dispose();
     this.matCercas?.dispose(); this.texCercas?.dispose();

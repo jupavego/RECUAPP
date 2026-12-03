@@ -170,6 +170,8 @@ for i in np.argsort(-sobre):
         if origen[i] != 2:
             quitadas_catastro.append(int(i))
         continue
+    if nuevo.geom_type != 'Polygon':           # una huella en varias partes: queda la mayor
+        nuevo = max(getattr(nuevo, 'geoms', []), key=lambda g: g.area)
     polis[i] = nuevo
     anillos[i] = np.asarray(nuevo.exterior.coords)[:-1]
     cambiada[i] = True
