@@ -4,6 +4,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { catchError, filter, of, switchMap } from 'rxjs';
 import { OrganigramaComponent } from '../organigrama/organigrama.component';
+import { PuebloComponent } from '../pueblo/pueblo.component';
 import { matizDe } from '../responsables/responsables.datos';
 import { icono3d as rutaIcono3d } from '../../services/iconos-3d';
 import { CargadorComponent } from '../../../../shared/components/cargador/cargador.component';
@@ -39,7 +40,8 @@ type Tarjeta = 'lineas' | 'sectores' | 'programas' | 'resultado' | 'responsables
   selector: 'app-plan',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CargadorComponent, OrganigramaComponent],
+  // el pueblo 3D solo se usa dentro de @defer: va en su propio trozo y se descarga al elegirlo
+  imports: [CargadorComponent, OrganigramaComponent, PuebloComponent],
   templateUrl: './plan.component.html',
   styleUrl: './plan.component.scss',
 })
@@ -83,6 +85,19 @@ export class PlanComponent {
     effect(() => { if (this.orgPendiente() && this.dlgOrg()) { this.orgPendiente.set(false); this.abrirOrganigrama(); } });
     // si se sale de la vista con la ventana abierta (p. ej. al tocar un nodo), la página vuelve a desplazarse
     inject(DestroyRef).onDestroy(() => document.documentElement.classList.remove('org-modal-abierto'));
+  }
+
+  /** Responsables se ve en tarjetas (por defecto) o, si se elige, en el pueblo 3D */
+  readonly vistaResp = signal<'tarjetas' | 'pueblo'>('tarjetas');
+  /** el pueblo recibe la rueda y los gestos solo después de un clic; se suelta al salir el cursor */
+  readonly puebloActivo = signal(false);
+  readonly tactil = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
+  verResp(v: 'tarjetas' | 'pueblo'): void {
+    if (this.vistaResp() === v) return;
+    this.vistaResp.set(v);
+    this.puebloActivo.set(false);
+    // al volver a las tarjetas, el icono de la dependencia activa vuelve al centro de la tira
+    if (v === 'tarjetas') setTimeout(() => this.centrarIcono(), 60);
   }
 
   /** Organigrama en ventana: se abre desde el botón de la cabecera de Responsables */

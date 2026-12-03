@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { TemaService } from '../../../../core/services/tema.service';
-import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostBinding, NgZone, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostBinding, NgZone, ViewChild, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, of, switchMap } from 'rxjs';
@@ -205,15 +205,16 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [RouterLink],
+  host: { '[class.incrustado]': 'incrustado()' },
   template: `
     <div class="vista">
     <header class="titulo">
-      <div class="titulo__txt">
+      <div class="titulo__txt" [hidden]="incrustado()">
         <span class="titulo__ojo">{{ plan()?.municipio ?? 'Girardota' }} · Plan de desarrollo 2024-2027</span>
         <h1>Conoce a los responsables del plan</h1>
         <p>Cada pin del pueblo es una dependencia de la alcaldía: pasa el cursor para ver quién la dirige y toca para abrir su ficha.</p>
       </div>
-      <button type="button" class="titulo__ley" [class.on]="leyenda()" [attr.aria-expanded]="leyenda()" (click)="leyenda.set(!leyenda())">☰ {{ leyenda() ? 'Ocultar la lista' : 'Ver la lista de responsables' }}</button>
+      <button type="button" class="titulo__ley" [class.on]="leyenda()" [attr.aria-expanded]="leyenda()" (click)="leyenda.set(!leyenda())">☰ <span class="ley-largo">{{ leyenda() ? 'Ocultar la lista' : 'Ver la lista de responsables' }}</span><span class="ley-corto">{{ leyenda() ? 'Ocultar' : 'Lista' }}</span></button>
     </header>
     <div class="cuerpo" [class.cuerpo--ley]="leyenda()">
       @if (leyenda()) {
@@ -295,6 +296,15 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
     /* el pueblo ocupa la pantalla */
     :host { display: block; }
     .vista { display: flex; flex-direction: column; height: calc(100dvh - var(--alto-barra)); }
+    /* dentro de la tarjeta Responsables del plan: ocupa la caja que lo contiene y el título lo pone la tarjeta */
+    :host(.incrustado) { height: 100%; }
+    :host(.incrustado) .vista { height: 100%; min-height: 0 !important; }
+    :host(.incrustado) .titulo { position: absolute; z-index: 6; top: 10px; right: 12px; padding: 0; }
+    :host(.incrustado) .cuerpo { padding: 0; min-height: 0; }
+    :host(.incrustado) .mapa { border-radius: 18px; }
+    :host(.incrustado) .ficha { top: 66px; }
+    :host(.incrustado) .titulo__ley { box-shadow: 0 4px 14px rgba(20, 40, 25, .25); }
+    .ley-corto { display: none; }
     .cuerpo { flex: 1; min-height: 420px; display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px 12px 0; }
     .cuerpo--ley { grid-template-columns: 280px 1fr; }
     .leyenda { min-height: 0; overflow-y: auto; padding: 2px 4px 2px 0; display: flex; flex-direction: column; gap: 2px; scrollbar-width: thin; }
@@ -407,11 +417,20 @@ interface Pin { sprite: THREE.Sprite; aspecto: number; tex: THREE.CanvasTexture;
       .leyenda button { flex: none; width: auto; grid-template-columns: 28px auto; }
       .leyenda button b { display: none; }
       .ficha { top: auto; bottom: 12px; }
+      :host(.incrustado) { height: auto; }
+      :host(.incrustado) .vista { height: auto; }
+      :host(.incrustado) .ficha { top: auto; }
+      :host(.incrustado) .titulo__ley { min-height: 40px; padding: 0 14px; font-size: .8rem; }
+      /* en la tarjeta del teléfono el botón comparte la fila con el reloj: texto corto */
+      :host(.incrustado) .ley-largo { display: none; }
+      :host(.incrustado) .ley-corto { display: inline; }
     }
   `],
 })
 export class PuebloComponent implements AfterViewInit {
   @ViewChild('lienzo', { static: true }) private lienzo!: ElementRef<HTMLDivElement>;
+  /** dentro de la tarjeta Responsables del plan (vista opcional a las tarjetas) */
+  readonly incrustado = input(false);
   /** deslizador de la hora: el bucle lo mueve directamente, porque corre fuera de la detección de cambios de Angular */
   @ViewChild('mandoHora') private mandoHora?: ElementRef<HTMLInputElement>;
   private readonly zona = inject(NgZone);

@@ -4,7 +4,6 @@ import { CargadorComponent } from '../../../../shared/components/cargador/cargad
 import { filter } from 'rxjs/operators';
 import { SECCIONES_RECORRIDO, esRecorrido, rutaDe, seccionDe } from '../../../../core/recorrido';
 import { PlanComponent } from '../../../plan/pages/plan/plan.component';
-import { PuebloComponent } from '../../../plan/pages/pueblo/pueblo.component';
 import { Mapa3dComponent } from '../../../mapa3d/pages/mapa3d/mapa3d.component';
 import { MapaComponent } from '../../../mapa/pages/mapa/mapa.component';
 import { QuienesSomosComponent } from '../../../../shared/pages/quienes-somos/quienes-somos.component';
@@ -77,7 +76,7 @@ const ANIOS_POB = [2018, 2025, 2030, 2035, 2042, 2050];
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   // las vistas solo se usan dentro de @defer: Angular las separa en trozos que se descargan al llegar a ellas
-  imports: [RouterLink, CargadorComponent, Mapa3dComponent, PlanComponent, PuebloComponent, MapaComponent, QuienesSomosComponent],
+  imports: [RouterLink, CargadorComponent, Mapa3dComponent, PlanComponent, MapaComponent, QuienesSomosComponent],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.scss',
 })
@@ -92,7 +91,7 @@ export class InicioComponent implements OnInit, AfterViewInit {
   readonly heroVisible = signal(true);
 
   /** vista con la rueda activa (mapas, pueblo o catálogo): se activa con un clic y se suelta al salir el ratón */
-  readonly activa = signal<'m3d' | 'resp' | 'mapa' | null>(null);
+  readonly activa = signal<'m3d' | 'mapa' | null>(null);
 
   private readonly router = inject(Router);
   /** ruta que puso el propio seguimiento al desplazarse (esa navegación no debe mover la página) */
@@ -108,7 +107,7 @@ export class InicioComponent implements OnInit, AfterViewInit {
    * Activa la rueda de una vista y, si la sección no está completa en pantalla, la centra: la deja justo debajo de la barra
    * para que el mapa quede entero en el viewport. Si ya está alineada no se mueve.
    */
-  activar(clave: 'm3d' | 'resp' | 'mapa', id: string): void {
+  activar(clave: 'm3d' | 'mapa', id: string): void {
     this.activa.set(clave);
     const el = document.getElementById(id);
     if (!el) return;
@@ -172,9 +171,12 @@ export class InicioComponent implements OnInit, AfterViewInit {
     this.irA(this.router.url);
 
     // el menú marca la sección visible: la que cruza la mitad de la pantalla pone su ruta (sin agregar historial)
-    const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && this.visible(e.target.id)),
-      { rootMargin: '-45% 0px -54% 0px' });
-    SECCIONES_RECORRIDO.forEach(s => { const el = document.getElementById(s.id); if (el) obs.observe(el); });
+    // una subsección (Responsables, dentro del plan) que sale de la franja devuelve la ruta a su sección si esta sigue a la vista
+    const obs = new IntersectionObserver(es => {
+      es.filter(e => !e.isIntersecting).forEach(e => this.salio(e.target.id));
+      es.filter(e => e.isIntersecting).forEach(e => this.visible(e.target.id));
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    SECCIONES_RECORRIDO.forEach(s => this.cuandoExista(s.id, el => obs.observe(el)));
 
     // un clic en el menú (o en un enlace) hacia otra sección lleva la página hasta ella
     const sub = this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd)).subscribe(e => {
@@ -194,10 +196,28 @@ export class InicioComponent implements OnInit, AfterViewInit {
     this.router.navigateByUrl('/' + s.ruta, { replaceUrl: true });
   }
 
+  /** una subsección se carga con su vista: se espera a que aparezca para seguirla (hasta un par de minutos) */
+  private cuandoExista(id: string, hacer: (el: HTMLElement) => void, intentos = 0): void {
+    const el = document.getElementById(id);
+    if (el) { hacer(el); return; }
+    if (intentos < 300) this.relojes.push(setTimeout(() => this.cuandoExista(id, hacer, intentos + 1), 400));
+  }
+
+  /** al salir una subsección de la franja central, si su sección aún la cruza, la ruta vuelve a la de la sección */
+  private salio(id: string): void {
+    const s = SECCIONES_RECORRIDO.find(x => x.id === id);
+    if (!s?.dentro) return;
+    const madre = document.getElementById(s.dentro)?.getBoundingClientRect();
+    const mitad = window.innerHeight * .455;
+    if (madre && madre.top <= mitad && madre.bottom >= mitad) this.visible(s.dentro);
+  }
+
   /** salta a la sección de la url (y a su ancla, si trae #…); el salto es directo para no cargar las vistas de en medio */
   private irA(url: string): void {
     const s = seccionDe(url);
     if (!s) return;
+    // una subsección: se baja a su sección y, cuando la vista cargue, hasta ella (como un ancla)
+    if (s.dentro && !url.includes('#')) { this.irA('/' + (SECCIONES_RECORRIDO.find(x => x.id === s.dentro)?.ruta ?? '') + '#' + s.id); return; }
     const ancla = url.includes('#') ? decodeURIComponent(url.split('#')[1]) : '';
     // 'instant' a propósito: la app declara scroll-behavior: smooth en <html> y un salto largo pasaría por (y cargaría) todo lo de en medio
     const alinear = () => {

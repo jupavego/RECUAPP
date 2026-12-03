@@ -141,7 +141,9 @@ export class JuegoService {
     const porCodigo = new Map(catalogo.map(l => [l.codigo, l]));
     const avisos = movs.map<AvisoJuego>(m => {
       const l = m.logro ? porCodigo.get(m.logro) : undefined;
-      const nivel = l && m.nivel && l.niveles.length > 1 ? l.niveles[m.nivel - 1]?.nombre ?? null : null;
+      // pago por objeto (p. ej. una secretaría): sin nivel; el objeto va en el motivo, tras « · »
+      const nivel = l && !m.nivel ? m.motivo.split(' · ').slice(1).join(' · ') || null
+        : l && m.nivel && l.niveles.length > 1 ? l.niveles[m.nivel - 1]?.nombre ?? null : null;
       return {
         id: m.id,
         titulo: l?.nombre ?? m.motivo,
@@ -208,6 +210,9 @@ export class JuegoService {
       const sig = nivel < total ? logro.niveles[nivel] : null;
       const progreso = lu?.progreso ?? 0;
       const meta = sig ? umbrales[nivel] : umbrales[total - 1];
+      // puntos por objeto distinto (021): lo recorrido ya los ganó; el total sale del umbral «todas»
+      const pObj = logro.regla.tipo === 'distintos' ? logro.regla.puntos_objeto ?? 0 : 0;
+      const objetos = pObj ? Math.max(...umbrales, progreso) : 0;
       return {
         logro,
         nivel,
@@ -218,8 +223,8 @@ export class JuegoService {
         meta,
         pct: meta > 0 ? Math.min(100, Math.round(100 * Math.min(progreso, meta) / meta)) : 0,
         siguiente: sig ? { nombre: sig.nombre ?? null, puntos: sig.puntos, umbral: umbrales[nivel] } : null,
-        puntosGanados: logro.niveles.slice(0, nivel).reduce((s, n) => s + n.puntos, 0),
-        puntosPosibles: logro.niveles.reduce((s, n) => s + n.puntos, 0),
+        puntosGanados: logro.niveles.slice(0, nivel).reduce((s, n) => s + n.puntos, 0) + pObj * progreso,
+        puntosPosibles: logro.niveles.reduce((s, n) => s + n.puntos, 0) + pObj * objetos,
       };
     }));
   }

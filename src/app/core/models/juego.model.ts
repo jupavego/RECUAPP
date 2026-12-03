@@ -15,6 +15,8 @@ export interface ReglaLogro {
   evento?: string;
   objeto?: string;
   logros?: string[];
+  /** solo «distintos»: puntos por cada objeto distinto, aparte de los niveles (021) */
+  puntos_objeto?: number;
 }
 
 export interface Logro {

@@ -19,10 +19,26 @@
 
 <ng-template #item let-m>
   <a class="it" [routerLink]="m.r" [style.--c]="m.c"
-     [class.is-on]="m.activo(url())" [attr.aria-current]="m.activo(url()) ? 'page' : null" [title]="m.t">
+     [class.is-on]="m.activo(url())" [class.is-madre]="desplegado(m, url()) && !m.activo(url())"
+     [attr.aria-current]="m.activo(url()) ? 'page' : null" [attr.aria-expanded]="m.hijos?.length ? desplegado(m, url()) : null" [title]="m.t">
     <span class="it__insig"><svg class="ico" aria-hidden="true"><use [attr.href]="'#nav-' + m.g"/></svg></span>
     <span class="it__t">{{ m.t }}</span>
+    @if (m.hijos?.length) { <svg class="it__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg> }
   </a>
+  <!-- subsecciones: una rama que cuelga del módulo, visible solo mientras se está en él -->
+  @if (m.hijos?.length) {
+    <div class="sub" [class.abierta]="desplegado(m, url())" [style.--cm]="m.c" [style.--ch]="m.hijos[0].c">
+      <div class="sub__dentro">
+        @for (h of m.hijos; track h.r) {
+          <a class="it it--sub" [routerLink]="h.r" [style.--c]="h.c" [class.is-on]="h.activo(url())"
+             [attr.aria-current]="h.activo(url()) ? 'page' : null" [attr.tabindex]="desplegado(m, url()) ? null : -1" [title]="h.t">
+            <span class="it__insig"><svg class="ico" aria-hidden="true"><use [attr.href]="'#nav-' + h.g"/></svg></span>
+            <span class="it__t">{{ h.t }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  }
 </ng-template>
 
 <aside class="lado" aria-label="Navegación principal">
@@ -45,6 +61,8 @@
       <span class="lado__actual-t">{{ a.t }}</span>
     </span>
   }
+  <!-- avisos de la persona con sesión: pestaña en el borde del panel (escritorio) o en la barra (móvil) -->
+  @if (session.isLoggedIn()) { <app-campana class="lado__campana" /> }
   <button type="button" class="lado__menu" [class.abierto]="menuAbierto()" (click)="alternarMenu()"
           [attr.aria-expanded]="menuAbierto()" aria-controls="menu-movil"
           [attr.aria-label]="menuAbierto() ? 'Cerrar el menú' : 'Abrir el menú'">

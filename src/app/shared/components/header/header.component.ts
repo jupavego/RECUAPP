@@ -6,6 +6,7 @@ import { filter, map } from 'rxjs/operators';
 import { TemaService } from '../../../core/services/tema.service';
 import { SessionService } from '../../../core/services/session.service';
 import { UserWidgetComponent } from '../user-widget/user-widget.component';
+import { CampanaComponent } from '../campana/campana.component';
 import { SITE } from '../../../data/site.data';
 
 type Glifo = 'home' | 'plan' | 'users' | 'pin' | 'cube' | 'key' | 'shield' | 'login' | 'nosotros' | 'charla';
@@ -17,6 +18,8 @@ interface ItemNav {
   c: string;
   g: Glifo;
   activo: (url: string) => boolean;
+  /** subsecciones: se despliegan debajo cuando el módulo o alguna de ellas está abierta */
+  hijos?: ItemNav[];
 }
 
 interface GrupoNav { nombre: string; items: ItemNav[]; }
@@ -34,7 +37,7 @@ const leerPlegado = () => { try { return localStorage.getItem(CLAVE_PLEGADO) ===
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterModule, NgTemplateOutlet, UserWidgetComponent],
+  imports: [RouterModule, NgTemplateOutlet, UserWidgetComponent, CampanaComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   host: { '[class.is-plegado]': 'plegado()', '(document:keydown.escape)': 'cerrarMenu()' },
@@ -52,17 +55,19 @@ export class HeaderComponent {
 
   // el inicio es la portada; el mapa 3D va justo debajo, con su sección propia
   readonly inicio: ItemNav = { t: 'Inicio', r: '/', c: '#4FA22E', g: 'home', activo: u => u === '/' };
-  readonly mapa3d: ItemNav = { t: 'Mapa 3D', r: '/mapa3d', c: '#2E86C1', g: 'cube', activo: u => u === '/mapa3d' };
+  // el mapa territorial (2D) es una subsección del Mapa 3D: se despliega al entrar al 3D
+  readonly mapa3d: ItemNav = { t: 'Mapa 3D', r: '/mapa3d', c: '#2E86C1', g: 'cube', activo: u => u === '/mapa3d', hijos: [
+    { t: 'Mapa territorial', r: '/mapa', c: '#16A085', g: 'pin', activo: u => u === '/mapa' },
+  ] };
 
   readonly ingresar: ItemNav = { t: 'Ingresar', r: '/auth/login', c: '#6B7F6E', g: 'login', activo: () => false };
 
   readonly grupos: GrupoNav[] = [
     { nombre: 'Plan', items: [
-      { t: 'El plan en claro', r: '/plan', c: '#4FA22E', g: 'plan', activo: u => /^\/plan(\/\d+)?$/.test(u) },
-      { t: 'Responsables', r: '/responsables', c: '#D99A14', g: 'users', activo: u => u.startsWith('/responsables') },
-    ] },
-    { nombre: 'Territorio', items: [
-      { t: 'Mapa territorial', r: '/mapa', c: '#16A085', g: 'pin', activo: u => u === '/mapa' },
+      // Responsables es una subsección del plan (su última tarjeta): se despliega al entrar al plan
+      { t: 'El plan en claro', r: '/plan', c: '#4FA22E', g: 'plan', activo: u => /^\/plan(\/\d+)?$/.test(u), hijos: [
+        { t: 'Responsables', r: '/responsables', c: '#D99A14', g: 'users', activo: u => u.startsWith('/responsables') },
+      ] },
     ] },
     // foros abiertos: opinar, proponer y conversar (color rosa de jardín)
     { nombre: 'Comunidad', items: [
@@ -82,6 +87,9 @@ export class HeaderComponent {
     return it;
   });
 
+  /** el módulo muestra sus subsecciones si está abierto él o una de ellas */
+  desplegado(m: ItemNav, u: string): boolean { return !!m.hijos?.length && (m.activo(u) || m.hijos.some(h => h.activo(u))); }
+
   /** panel plegado a riel de íconos: la vista gana el ancho (se recuerda en el navegador) */
   readonly plegado = signal(leerPlegado());
 
@@ -98,7 +106,7 @@ export class HeaderComponent {
   /** el módulo abierto, para mostrarlo en la barra superior de móvil */
   readonly actual = computed<ItemNav | null>(() => {
     const u = this.url();
-    const todos = [this.inicio, this.mapa3d, ...this.grupos.flatMap(g => g.items), ...this.cuenta()];
+    const todos = [this.inicio, ...[this.mapa3d, ...this.grupos.flatMap(g => g.items)].flatMap(m => [...(m.hijos ?? []), m]), ...this.cuenta()];
     return todos.find(m => m.activo(u)) ?? null;
   });
 

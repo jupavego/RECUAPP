@@ -11,14 +11,18 @@ export interface SeccionRecorrido {
   /** id del elemento de la sección dentro de la página */
   id: string;
   nombre: string;
+  /** subsección: vive dentro de otra sección (su id) y aparece cuando esa vista termina de cargar */
+  dentro?: string;
 }
 
 export const SECCIONES_RECORRIDO: SeccionRecorrido[] = [
   { ruta: '', id: 'sec-inicio', nombre: 'Inicio' },
   { ruta: 'mapa3d', id: 'sec-mapa3d', nombre: 'Mapa 3D' },
-  { ruta: 'plan', id: 'sec-plan', nombre: 'El plan en claro' },
-  { ruta: 'responsables', id: 'sec-responsables', nombre: 'Responsables' },
+  // el mapa 2D cuelga del Mapa 3D en el menú: su sección va justo debajo
   { ruta: 'mapa', id: 'sec-mapa', nombre: 'Mapa territorial' },
+  { ruta: 'plan', id: 'sec-plan', nombre: 'El plan en claro' },
+  // Responsables es la última tarjeta de «El plan en claro» (el pueblo 3D es una vista opcional dentro de ella)
+  { ruta: 'responsables', id: 'responsables', nombre: 'Responsables', dentro: 'sec-plan' },
   { ruta: 'quienes-somos', id: 'sec-nosotros', nombre: 'Quiénes somos' },
 ];
 

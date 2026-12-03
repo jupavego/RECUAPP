@@ -93,23 +93,6 @@
   }
 </section>
 
-<section class="sec" id="sec-plan" aria-label="El plan en claro">
-  @defer (on viewport) { <app-plan /> }
-  @placeholder { <app-cargador class="sec__espera" tipo="plan" /> }
-  @loading (minimum 600ms) { <app-cargador class="sec__espera" tipo="plan" /> }
-</section>
-
-<section class="sec" id="sec-responsables" aria-label="Responsables" (mouseleave)="activa.set(null)">
-  @defer (on viewport) { <app-pueblo /> }
-  @placeholder { <app-cargador class="sec__espera sec__espera--pantalla" tipo="resp" /> }
-  @loading (minimum 600ms) { <app-cargador class="sec__espera sec__espera--pantalla" tipo="resp" /> }
-  @if (activa() !== 'resp') {
-    <button type="button" class="cerrojo" (click)="activar('resp', 'sec-responsables')">
-      <span><svg class="ico" aria-hidden="true"><use href="#in-users"/></svg>{{ tactil ? 'Toca' : 'Haz clic' }} para recorrer el pueblo</span>
-    </button>
-  }
-</section>
-
 <section class="sec" id="sec-mapa" aria-label="Mapa territorial" (mouseleave)="activa.set(null)">
   @defer (on viewport) { <app-mapa /> }
   @placeholder { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
@@ -119,6 +102,12 @@
       <span><svg class="ico" aria-hidden="true"><use href="#in-pin"/></svg>{{ tactil ? 'Toca' : 'Haz clic' }} para explorar el mapa territorial</span>
     </button>
   }
+</section>
+
+<section class="sec" id="sec-plan" aria-label="El plan en claro">
+  @defer (on viewport) { <app-plan /> }
+  @placeholder { <app-cargador class="sec__espera" tipo="plan" /> }
+  @loading (minimum 600ms) { <app-cargador class="sec__espera" tipo="plan" /> }
 </section>
 
 <section class="sec" id="sec-nosotros" aria-label="Quiénes somos">

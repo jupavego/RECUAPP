@@ -172,6 +172,38 @@
   }
 }
 
+// ── Subsecciones: una rama que cuelga del módulo (Responsables bajo El plan en claro, Mapa territorial bajo Mapa 3D) ──
+// la flecha del módulo gira al desplegarse; la rama se abre con una transición de alto (0fr → 1fr)
+.it__flecha {
+  flex: none; width: 14px; height: 14px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round; opacity: .55; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), opacity .2s;
+}
+.it[aria-expanded='true'] .it__flecha { transform: rotate(90deg); opacity: .9; }
+// el módulo madre mientras se está en una de sus subsecciones: tinte suave, sin la hoja indicadora
+.it.is-madre { color: var(--tinta); font-weight: 600; .it__insig { background: color-mix(in srgb, var(--c) 22%, transparent); } }
+
+.sub {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .28s cubic-bezier(.3, .8, .3, 1), visibility .28s;
+  &.abierta { grid-template-rows: 1fr; visibility: visible; }
+  &__dentro {
+    min-height: 0; overflow: hidden; position: relative; display: flex; flex-direction: column; gap: 1px;
+    padding-left: 22px;
+    // la rama: una línea que baja desde el brote del módulo y se curva hacia cada subsección
+    &::before { content: ''; position: absolute; left: 23px; top: 0; bottom: 20px; width: 2px; border-radius: 2px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--cm) 45%, transparent), color-mix(in srgb, var(--ch) 55%, transparent)); }
+  }
+}
+.it--sub {
+  margin: 2px 0 2px 10px; padding: 5px 12px 5px 7px; font-size: .85rem;
+  .it__insig { width: 26px; height: 26px; .ico { width: 15px; height: 15px; } }
+  // brote que une la rama con la subsección
+  &::after { content: ''; position: absolute; left: -9px; top: 50%; width: 9px; height: 2px; border-radius: 2px;
+    background: color-mix(in srgb, var(--c) 55%, transparent); }
+  &::before { left: -4px; }
+}
+@media (prefers-reduced-motion: reduce) { .sub, .it__flecha { transition: none; } }
+
 :host-context(body.tema-oscuro) .lado__btn--cta { color: #A6D65A; &:hover { background: rgba(166, 214, 90, .1); } }
 :host-context(body.tema-oscuro) .it__insig { background: color-mix(in srgb, var(--c) 20%, transparent); }
 :host-context(body.tema-oscuro) .it.is-on { background: color-mix(in srgb, var(--c) 16%, transparent); }
@@ -195,6 +227,9 @@
   &:hover { color: var(--lado-texto); background: var(--lado-hover); }
   &:focus-visible { outline: 2px solid #E0B33A; outline-offset: 2px; }
 }
+
+// campana de avisos: en escritorio, una pestaña pegada al borde derecho del panel, arriba
+.lado__campana { position: absolute; top: 22px; left: 100%; z-index: 5; }
 
 // ── Plegado: riel de íconos (solo escritorio) ──────────────────────────────
 @media (min-width: 768px) {
@@ -224,8 +259,10 @@
     }
     .lado__grupo { margin: 10px 6px 4px; font-size: 0; &::after { margin: 0; } }
     .it { justify-content: center; padding: 7px 0; gap: 0; }
-    .it__t { display: none; }
+    .it__t, .it__flecha { display: none; }
     .it::before { left: -6px; }
+    .sub__dentro { padding-left: 0; &::before { display: none; } }
+    .it--sub { margin: 0; padding: 4px 0; &::after { display: none; } }
     // pie en el riel: Ingresar queda solo como ícono, con el tema debajo
     .lado__pie { flex-direction: column; }
     .lado__btn { flex: none; justify-content: center; width: 38px; height: 38px; padding: 0; span { display: none; } }
@@ -249,6 +286,8 @@
     &__cab { padding: 0; flex: none; }
     &__marca { padding: 0; min-width: 44px; min-height: 44px; justify-content: center; span { display: none; } }
     &__plegar, &__solo-escritorio { display: none; }
+    &__campana { position: static; flex: none; margin-left: auto; }
+    &__campana + .lado__menu { margin-left: 0; }
     &__solo-movil { display: contents; }
 
     // módulo abierto, a la izquierda del botón
@@ -299,6 +338,8 @@
   // en el panel, los módulos son filas amplias y fáciles de tocar
   .lado__panel .it { padding: 9px 12px 9px 9px; font-size: .95rem; }
   .lado__panel .it__insig { width: 32px; height: 32px; }
+  .lado__panel .it--sub { padding: 8px 12px 8px 8px; min-height: 44px; .it__insig { width: 28px; height: 28px; } }
+  .lado__panel .sub__dentro::before { left: 25px; }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .lado__panel, .lado__velo, .lado__menu svg path { transition: none; }

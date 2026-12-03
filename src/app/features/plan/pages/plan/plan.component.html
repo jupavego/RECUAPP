@@ -279,10 +279,22 @@
             </div>
           </div>
         </dialog>
-        <details class="como">
-          <summary>Cómo se lee esta sección</summary>
-          <p class="nota">Las dependencias de la alcaldía, tomadas de su sitio web. El anillo de cada responsable muestra su porcentaje de los {{ p.productos.length }} productos del plan; un producto con varios responsables cuenta en cada uno.</p>
-        </details>
+        <!-- cómo se lee y, a la derecha, cómo se ve: las tarjetas (por defecto) o el pueblo 3D -->
+        <div class="resp-barra">
+          <details class="como">
+            <summary>Cómo se lee esta sección</summary>
+            <p class="nota">Las dependencias de la alcaldía, tomadas de su sitio web. @if (vistaResp() === 'tarjetas') { El anillo de cada responsable muestra su porcentaje de los {{ p.productos.length }} productos del plan; un producto con varios responsables cuenta en cada uno. } @else { En el pueblo 3D cada pin es una dependencia sobre el casco urbano de Girardota: pasa el cursor para ver quién la dirige y toca para abrir su ficha. }</p>
+          </details>
+          <div class="vista-resp" role="radiogroup" aria-label="Cómo ver a los responsables">
+            <button type="button" role="radio" [attr.aria-checked]="vistaResp() === 'tarjetas'" [class.on]="vistaResp() === 'tarjetas'" (click)="verResp('tarjetas')">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></svg>Tarjetas
+            </button>
+            <button type="button" role="radio" [attr.aria-checked]="vistaResp() === 'pueblo'" [class.on]="vistaResp() === 'pueblo'" (click)="verResp('pueblo')">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Pueblo 3D
+            </button>
+          </div>
+        </div>
+        @if (vistaResp() === 'tarjetas') {
         <div class="cf" [style.--eje]="matizDep(ordenCarrusel()[activo()]?.id ?? '')">
         <!-- Selector: un icono por dependencia; lleva el carrusel a su tarjeta -->
         <div class="cf__selector" role="tablist" aria-label="Elegir una dependencia">
@@ -373,6 +385,19 @@
         </ul>
         </div>
         </div>
+        } @else {
+          <!-- pueblo 3D: se descarga solo al elegirlo; la rueda del ratón no lo mueve hasta hacer clic (como los mapas del recorrido) -->
+          <div class="pueblo-caja" (mouseleave)="puebloActivo.set(false)">
+            @defer (on immediate) { <app-pueblo [incrustado]="true" /> }
+            @placeholder { <app-cargador class="pueblo-caja__espera" tipo="resp" /> }
+            @loading (minimum 400ms) { <app-cargador class="pueblo-caja__espera" tipo="resp" /> }
+            @if (!puebloActivo()) {
+              <button type="button" class="pueblo-caja__cerrojo" (click)="puebloActivo.set(true)">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>{{ tactil ? 'Toca' : 'Haz clic' }} para recorrer el pueblo</span>
+              </button>
+            }
+          </div>
+        }
         @if (p.otras_entidades.length) {
           <p class="nota">También aparecen fuera de la lista de dependencias: {{ nombresOtras() }}.</p>
         }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, HostBinding, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostBinding, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
@@ -121,9 +121,38 @@ export class ResponsablesComponent {
   constructor() {
     // al cambiar de dependencia se vuelve al panorama y los filtros arrancan limpios
     effect(() => { this.depId(); untracked(() => { this.pestana.set('panorama'); this.limpiarFiltros(); }); });
-    // gamificación: abrir la ficha de una dependencia cuenta para «Conoce tu alcaldía» (la base valida el id)
-    effect(() => { const id = this.depId(); if (id) untracked(() => void this.juego.registrar('vio_secretaria', id)); });
+    // gamificación: la ficha de una dependencia cuenta para «Conoce tu alcaldía» cuando se baja más allá
+    // de su mitad (la base valida el id y paga puntos por cada secretaría distinta)
+    effect(onCleanup => {
+      const id = this.depId();
+      if (!id || !this.actual() || this.recorridas.has(id)) return;
+      const host = this.el.nativeElement;
+      let marco = 0;
+      const medir = () => {
+        marco = 0;
+        if (this.recorridas.has(id)) return;
+        const r = host.getBoundingClientRect();
+        // el borde inferior de la pantalla ya pasó la mitad de la ficha (cuenta solo al desplazarse)
+        if (r.height > 0 && window.innerHeight - r.top >= r.height * 0.5) {
+          this.recorridas.add(id);
+          quitar();
+          untracked(() => void this.juego.registrar('vio_secretaria', id));
+        }
+      };
+      const alMover = () => { if (!marco) marco = requestAnimationFrame(medir); };
+      const quitar = () => {
+        document.removeEventListener('scroll', alMover, true);
+        window.removeEventListener('resize', alMover);
+        if (marco) cancelAnimationFrame(marco);
+      };
+      document.addEventListener('scroll', alMover, { capture: true, passive: true });
+      window.addEventListener('resize', alMover, { passive: true });
+      onCleanup(quitar);
+    });
   }
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** dependencias que ya se recorrieron hasta la mitad en esta visita (no se reportan dos veces) */
+  private readonly recorridas = new Set<string>();
   private readonly poco = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /** abre una pestaña; desde una tarjeta de la portada además baja hasta las pestañas */
