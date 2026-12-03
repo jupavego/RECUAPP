@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, HostBinding, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { TemaService } from '../../../../core/services/tema.service';
 import { JuegoService } from '../../../../core/services/juego.service';
@@ -62,6 +62,7 @@ const ANILLO = 2 * Math.PI * 52;
 export class ResponsablesComponent {
   private readonly servicio = inject(PlanService);
   private readonly ruta = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly tema = inject(TemaService);
 
   /** undefined mientras carga, null si no hay datos de la entidad */
@@ -102,7 +103,12 @@ export class ResponsablesComponent {
   /** responsable de la ruta /responsables/:dep */
   private readonly juego = inject(JuegoService);
   readonly depId = toSignal(this.ruta.paramMap.pipe(map(p => p.get('dep'))), { initialValue: this.ruta.snapshot.paramMap.get('dep') });
-  readonly pestana = signal<Pestana>('panorama');
+  /** cada pestaña tiene su ruta: /responsables/:dep (panorama) y /responsables/:dep/:seccion */
+  private readonly seccion = toSignal(this.ruta.paramMap.pipe(map(p => p.get('seccion'))), { initialValue: this.ruta.snapshot.paramMap.get('seccion') });
+  readonly pestana = computed<Pestana>(() => {
+    const s = this.seccion() as Pestana | null;
+    return s && SECCIONES.some(x => x.p === s) ? s : 'panorama';
+  });
   readonly anios = ANIOS;
 
   // ── filtros de la pestaña Productos ──
@@ -122,12 +128,17 @@ export class ResponsablesComponent {
   // ── portada ──
   readonly secciones = SECCIONES;
   constructor() {
-    // al cambiar de dependencia se vuelve al panorama y los filtros arrancan limpios
-    // (?pestana=actividades abre directo esa pestaña: así enlaza el muro de Interactuemos)
-    effect(() => { this.depId(); untracked(() => {
+    // al cambiar de dependencia los filtros arrancan limpios
+    effect(() => { this.depId(); untracked(() => this.limpiarFiltros()); });
+    // enlaces viejos (?pestana=actividades, p. ej. en avisos ya enviados) y secciones que no existen
+    // pasan a la ruta de la pestaña, sin dejar la dirección vieja en el historial
+    effect(() => {
+      const dep = this.depId(), s = this.seccion();
+      if (!dep) return;
       const q = this.ruta.snapshot.queryParamMap.get('pestana') as Pestana | null;
-      this.pestana.set(q && SECCIONES.some(s => s.p === q) ? q : 'panorama'); this.limpiarFiltros();
-    }); });
+      const destino = q && SECCIONES.some(x => x.p === q) ? q : s && !SECCIONES.some(x => x.p === s) ? 'panorama' : null;
+      if (destino) untracked(() => this.router.navigate(this.rutaDe(dep, destino), { replaceUrl: true }));
+    });
     // gamificación: la ficha de una dependencia cuenta para «Conoce tu alcaldía» cuando se baja más allá
     // de su mitad (la base valida el id y paga puntos por cada secretaría distinta)
     effect(onCleanup => {
@@ -160,9 +171,15 @@ export class ResponsablesComponent {
   private readonly poco = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /** abre una pestaña; desde una tarjeta de la portada además baja hasta las pestañas */
-  abrir(p: Pestana, bajar = false): void {
-    this.pestana.set(p);
+  async abrir(p: Pestana, bajar = false): Promise<void> {
+    const dep = this.depId();
+    if (dep && p !== this.pestana()) await this.router.navigate(this.rutaDe(dep, p));
     if (bajar) setTimeout(() => document.getElementById('secciones')?.scrollIntoView({ behavior: this.poco ? 'auto' : 'smooth', block: 'start' }));
+  }
+
+  /** ruta de una pestaña: el panorama es la ficha sin sección */
+  private rutaDe(dep: string, p: Pestana): string[] {
+    return p === 'panorama' ? ['/responsables', dep] : ['/responsables', dep, p];
   }
 
   /** retrato de quien dirige la dependencia, o null si no hay foto */
@@ -409,8 +426,8 @@ export class ResponsablesComponent {
   /** abre un producto del plan desde el plan de acción */
   verProducto(ip: string): void {
     this.limpiarFiltros();
-    this.abrir('productos');
-    setTimeout(() => document.getElementById('prod-' + ip)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    void this.abrir('productos').then(() =>
+      setTimeout(() => document.getElementById('prod-' + ip)?.scrollIntoView({ behavior: 'smooth', block: 'center' })));
   }
 
   /** pesos en millones, con un decimal cuando hace falta */

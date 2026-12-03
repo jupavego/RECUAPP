@@ -45,9 +45,14 @@ export class AppComponent {
 
     // Cada página nueva arranca arriba, como antes, salvo las secciones del recorrido (las desplaza la propia página)
     // y los enlaces con fragmento (los baja el enrutador hasta su ancla).
+    // Cambiar de pestaña dentro de la ficha de un responsable (/responsables/:dep/…) tampoco sube.
+    let anterior = this.router.url;
     this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd)).subscribe(e => {
       const url = e.urlAfterRedirects;
-      if (!esRecorrido(url) && !url.includes('#')) window.scrollTo(0, 0);
+      const ficha = (u: string) => /^\/responsables\/([^/?#]+)/.exec(u)?.[1];
+      const mismaFicha = !!ficha(url) && ficha(url) === ficha(anterior);
+      anterior = url;
+      if (!esRecorrido(url) && !url.includes('#') && !mismaFicha) window.scrollTo(0, 0);
     });
   }
 }

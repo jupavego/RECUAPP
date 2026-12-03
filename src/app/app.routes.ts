@@ -1,7 +1,18 @@
 import { inject } from '@angular/core';
-import { Router, Routes } from '@angular/router';
+import { Router, Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { authGuard, publicOnlyGuard, registroCompletoGuard, roleGuard } from './core';
 import { recorridoMatcher } from './core/recorrido';
+
+/**
+ * /responsables/:dep y /responsables/:dep/:seccion (productos, plan, actividades, equipo) en un solo
+ * registro: así Angular reutiliza la ficha al cambiar de pestaña, sin volver a crearla.
+ */
+function fichaResponsable(seg: UrlSegment[]): UrlMatchResult | null {
+  if (seg[0]?.path !== 'responsables' || (seg.length !== 2 && seg.length !== 3)) return null;
+  const posParams: Record<string, UrlSegment> = { dep: seg[1] };
+  if (seg[2]) posParams['seccion'] = seg[2];
+  return { consumed: seg, posParams };
+}
 
 export const routes: Routes = [
 
@@ -18,7 +29,7 @@ export const routes: Routes = [
   // ── Plan de desarrollo por entidad (público; piloto) ─────────────────────
   { path: 'responsables/pueblo', redirectTo: 'responsables', pathMatch: 'full' },
   {
-    path: 'responsables/:dep',
+    matcher: fichaResponsable,
     loadComponent: () =>
       import('./features/plan/pages/responsables/responsables.component').then(m => m.ResponsablesComponent),
   },

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { SessionService } from '../../../../core/services/session.service';
 import { irAIngresar, haceCuanto } from '../../services/foros.service';
 import { CAMPOS_PLAN, CampoPlan, NOMBRE_CAMPO, PlanCatalogoService, SIN_PLAN, SeleccionPlan } from '../../services/plan-catalogo.service';
@@ -280,7 +280,12 @@ export class ProponerComponent {
 
   constructor() {
     this.catalogo.cargar();
-    this.srv.dependencias().then(d => this.dependencias.set(d));
+    // ?dep=<código> llega desde la pestaña Actividades de cada secretaría
+    const pedida = inject(ActivatedRoute).snapshot.queryParamMap.get('dep');
+    this.srv.dependencias().then(d => {
+      this.dependencias.set(d);
+      if (pedida && !this.dep() && d.some(x => x.id === pedida)) this.dep.set(pedida);
+    });
     this.srv.espacios().then(e => this.espacios.set(e));
     this.srv.zonas().then(z => this.zonas.set(z));
     effect(() => {

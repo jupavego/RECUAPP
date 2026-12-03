@@ -30,6 +30,10 @@ import { haceCuanto } from '../services/foros.service';
       <button type="button" class="btn btn--pri" (click)="nueva()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publicar una actividad
       </button>
+    } @else if (!puede()) {
+      <a class="btn btn--pri" routerLink="/interactuemos/actividades/proponer" [queryParams]="{ dep: depId() }">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>Proponer una actividad
+      </a>
     }
   </header>
 
@@ -108,7 +112,7 @@ import { haceCuanto } from '../services/foros.service';
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         <p>{{ nombre() }} aún no ha publicado actividades.</p>
         @if (puede()) { <p>Publica la primera: le llegará un aviso a todas las personas con cuenta.</p> }
-        @else if (!session.isLoggedIn()) { <p>Ingresa y te avisaremos cuando publique una.</p> }
+        @else { <p>¿Hace falta una capacitación o un taller? Propónsela con el botón de arriba: la revisa su equipo.</p> }
       </div>
     } @else {
       @if (proximas().length) {
@@ -156,7 +160,7 @@ import { haceCuanto } from '../services/foros.service';
     .ad__cab { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1.25rem; }
     .ad__cab h3 { font-family: var(--font-heading); font-size: 1.3rem; margin: 0 0 .3rem; }
     .ad__cab p { margin: 0; color: var(--txt2); max-width: 60ch; line-height: 1.5; }
-    .ad__cab a { color: var(--c); font-weight: 600; }
+    .ad__cab p a { color: var(--c); font-weight: 600; }
     .ad__form-t { font-family: var(--font-heading); font-size: 1.15rem; margin: 0 0 1.2rem; }
     .ad__sub { display: flex; gap: .5rem; align-items: center; font-size: .82rem; font-weight: 800; text-transform: uppercase;
       letter-spacing: .08em; color: var(--txt3); margin: 0 0 .7rem; }
