@@ -1,0 +1,84 @@
+modulo,subtema,autor,obra,editorial,anio,isbn_doi,tipo,verificacion,correccion,acceso_legal,prioridad_recuapp
+01,Poética,Aristóteles,Poética,Gredos,1974,,clásico,conocimiento,,dominio público (texto); traducción con derechos,alta
+01,Tres actos,Syd Field,Screenplay: The Foundations of Screenwriting,Dell,1979,,manual,conocimiento,,compra,alta
+01,Narrador y focalización,Mieke Bal,Narratology (4.ª ed.),University of Toronto Press,2017,,académico,conocimiento,,compra/biblioteca,media
+01,Tiempo narrativo,Gérard Genette,Narrative Discourse: An Essay in Method,Cornell University Press,1980,,académico,conocimiento,Original francés: Figures III (1972),compra/biblioteca,media
+01,Historia y discurso,Seymour Chatman,Story and Discourse,Cornell University Press,1978,,académico,conocimiento,,compra/biblioteca,media
+01,Complementaria,H. Porter Abbott,The Cambridge Introduction to Narrative (2.ª ed.),Cambridge University Press,2008,,académico,conocimiento,,compra/biblioteca,baja
+01,Complementaria,Kent Puckett,Narrative Theory: A Critical Introduction,Cambridge University Press,2016,,académico,conocimiento,,compra/biblioteca,baja
+02,Construcción dramática,Robert McKee,Story,ReganBooks,1997,,manual,conocimiento,,compra,alta
+02,Conflicto,Lajos Egri,The Art of Dramatic Writing,Simon & Schuster,1946,,manual,conocimiento,Versión anterior: How to Write a Play (1942),compra,media
+02,Clímax,Aristotle / Stephen Halliwell,Poetics,University of Chicago Press,1998,,clásico,dudosa,La traducción de Halliwell es de 1987 (Duckworth/UNC); Chicago 1998 es reedición de su estudio Aristotle's Poetics; también Loeb 1995,compra,baja
+02,Diálogo y subtexto,David Mamet,On Directing Film,Viking,1991,,manual,conocimiento,,compra,media
+02,Complementaria,John Truby,The Anatomy of Story,Farrar Straus and Giroux,2007,,manual,conocimiento,,compra,media
+02,Complementaria,Christopher Vogler,The Writer's Journey (3.ª ed.),Michael Wiese Productions,2007,,manual,conocimiento,,compra,media
+03,Realismo mágico,Gabriel García Márquez,Cien años de soledad,Sudamericana,1967,,literatura,conocimiento,,compra,media
+03,Narrativa conceptual,Jorge Luis Borges,Ficciones,Sur,1944,,literatura,conocimiento,,compra,baja
+03,Estructura experimental,Julio Cortázar,Rayuela,Sudamericana,1963,,literatura,conocimiento,,compra,baja
+03,Psicología,Fiódor Dostoyevski,Crimen y castigo,,1866,,literatura,conocimiento,,dominio público (Gutenberg),baja
+03,Narración coral,León Tolstói,Guerra y paz,,1865-1869,,literatura,conocimiento,,dominio público (Gutenberg),baja
+03,Tragedia y monólogo,William Shakespeare,Hamlet,,c.1600-1601,,literatura,conocimiento,,dominio público (Gutenberg),baja
+03,Épica,Homero,Odisea,,s. VIII a. C. (trad.),,literatura,conocimiento,,dominio público (traducciones antiguas),baja
+03,Glosario,M. H. Abrams; Geoffrey Harpham,A Glossary of Literary Terms (11.ª ed.),Cengage,2015,,referencia,conocimiento,,compra,baja
+03,Lectura atenta,Francine Prose,Reading Like a Writer,HarperCollins,2006,,manual,conocimiento,,compra,media
+03,Narrador,Wayne C. Booth,The Rhetoric of Fiction,University of Chicago Press,1961,,académico,conocimiento,,compra/biblioteca,baja
+03,Literatura antioqueña (añadida),Tomás Carrasquilla,En la diestra de Dios Padre; Simón el mago,,1897; 1890,,literatura,conocimiento,Añadida: tradición oral antioqueña,dominio público en Colombia,media
+04,Historia mundial,Peter N. Stearns,World History: The Basics,Routledge,2011,9780415582759,académico,verificada (búsqueda),Stearns es autor no editor; hay 2.ª ed. 2026,compra,baja
+04,Microhistoria,Carlo Ginzburg,The Cheese and the Worms,Johns Hopkins University Press,1980,,académico,conocimiento,Original italiano 1976,compra/biblioteca,alta
+04,Biografía,François Dosse,Le pari biographique: écrire une vie,La Découverte,2005,,académico,conocimiento,,compra/biblioteca,baja
+04,Método y comparación,Marc Bloch,The Historian's Craft,Manchester University Press,1954,,clásico,conocimiento,Original Apologie pour l'histoire (1949 póstumo),compra/biblioteca,media
+04,Crítica de fuentes,Martha C. Howell; Walter Prevenier,From Reliable Sources,Cornell University Press,2001,,manual,conocimiento,,compra/biblioteca,alta
+04,Hechos vs. interpretación,Richard J. Evans,In Defence of History,Granta,1997,,académico,conocimiento,,compra/biblioteca,media
+04,Complementaria,E. H. Carr,What Is History?,Macmillan,1961,,clásico,conocimiento,,compra,media
+04,Complementaria,John Lewis Gaddis,The Landscape of History,Oxford University Press,2002,,académico,conocimiento,,compra,baja
+04,Complementaria,Hayden White,The Content of the Form,Johns Hopkins University Press,1987,,académico,conocimiento,,compra/biblioteca,baja
+05,Motivación,Abraham H. Maslow,Motivation and Personality (2.ª ed.),Harper & Row,1970,,académico,conocimiento,La pirámide rígida es una popularización,compra/biblioteca,baja
+05,Identidad narrativa,Dan P. McAdams,The Stories We Live By,William Morrow,1993,,académico,conocimiento,,compra,media
+05,Teoría de la mente,Lisa Zunshine,Why We Read Fiction,Ohio State University Press,2006,,académico,conocimiento,,compra/biblioteca,baja
+05,Memoria de trabajo,Alan Baddeley,"Working Memory, Thought, and Action",Oxford University Press,2007,,académico,conocimiento,,compra/biblioteca,baja
+05,Dilemas morales,Lawrence Kohlberg,Essays on Moral Development Vol. I,Harper & Row,1981,,académico,conocimiento,Contrastar con Gilligan (1982),compra/biblioteca,baja
+05,Transporte narrativo,Melanie C. Green; Timothy C. Brock,The Role of Transportation in the Persuasiveness of Public Narratives (JPSP 79(5) 701-721),APA,2000,10.1037/0022-3514.79.5.701,artículo,verificada (DOI),,artículo (pago; preprints circulan),alta
+06,Investigación,Mark Lee Hunter et al.,Story-Based Inquiry: A Manual for Investigative Journalists,UNESCO,2009,,manual,verificada (búsqueda),Posible edición 2025 (por confirmar en unesdoc),acceso abierto UNESCO,alta
+06,Crónica,Truman Capote,In Cold Blood,Random House,1966,,no ficción,conocimiento,Tiene fabricaciones documentadas: modelo técnico no ético,compra,baja
+06,Entrevista,Steinar Kvale; Svend Brinkmann,InterViews (2.ª ed.),SAGE,2009,,manual,conocimiento,,compra/biblioteca,media
+06,Reportaje,John McPhee,Draft No. 4,Farrar Straus and Giroux,2017,,manual,conocimiento,,compra,media
+06,Verificación,Craig Silverman (ed.),Verification Handbook,European Journalism Centre,2014,,manual,conocimiento,,acceso abierto (verificationhandbook.com),alta
+06,Periodismo literario,Norman Sims (ed.),The Literary Journalists,Ballantine,1984,,antología,conocimiento,,compra,baja
+07,Descripción visual,John Gardner,The Art of Fiction,Knopf (Vintage 1991),1984,,manual,conocimiento,Primera ed. Knopf 1984; Vintage es reedición,compra,media
+07,Paisaje sonoro,R. Murray Schafer,The Tuning of the World / The Soundscape,Knopf / Destiny Books,1977 / 1994,,académico,verificada (búsqueda),Título original The Tuning of the World (Knopf 1977); The Soundscape es la reedición de Destiny Books 1994,compra,alta
+07,Tacto,Constance Classen (ed.),The Book of Touch,Berg,2005,,académico,conocimiento,,compra/biblioteca,baja
+07,Metáfora,George Lakoff; Mark Johnson,Metaphors We Live By,University of Chicago Press,1980,,académico,conocimiento,,compra,alta
+07,Función poética,Roman Jakobson,Linguistics and Poetics (en Sebeok ed. Style in Language),MIT Press,1960,,artículo,conocimiento,,biblioteca,baja
+08,Organización del discurso,Stephen E. Lucas,The Art of Public Speaking,McGraw-Hill,varias,,manual,conocimiento,,compra,alta
+08,Voz y locución,James R. Alburger,The Art of Voice Acting (7.ª ed.),Routledge / Focal Press,2024 (dic-2023),9781032370729,manual,verificada (búsqueda),Año de imprenta 2024; salió a la venta dic-2023,compra,alta
+08,Emoción e intención,Konstantin Stanislavski,An Actor Prepares,Theatre Arts Books,1936,,clásico,conocimiento,,compra,baja
+08,Articulación,Cicely Berry,Your Voice and How to Use It Successfully,Harrap,1975,,manual,verificada (búsqueda),No es de 1973 ni de Virgin: Harrap 1975; Virgin reeditó con título corto; 1973 es Voice and the Actor,compra,media
+09,Mitología griega,Robert Graves,The Greek Myths,Penguin,1955,,compendio,conocimiento,Interpretaciones de Graves discutidas,compra,baja
+09,Mitología nórdica,Carolyne Larrington (trad.),The Poetic Edda,Oxford University Press,1996,,clásico traducido,conocimiento,2.ª ed. 2014,compra,baja
+09,Mitología egipcia,Geraldine Pinch,Egyptian Mythology: A Guide to the Gods...,Oxford University Press,2004,,académico,conocimiento,Primera ed. ABC-CLIO 2002 como Handbook of Egyptian Mythology,compra,baja
+09,Estructuras míticas,Claude Lévi-Strauss,Myth and Meaning,University of Toronto Press,1978,,académico,conocimiento,,compra,baja
+09,Folclor de frontera,Américo Paredes,Folklore and Culture on the Texas-Mexican Border,CMAS Books / University of Texas,1993,,académico,conocimiento,No representa el folclor latinoamericano en general,compra/biblioteca,baja
+09,Folclor antioqueño (añadida),Javier Ocampo López,Mitos y leyendas de Antioquia la Grande,(por confirmar),2001,,compendio,parcial (búsqueda),Editorial no confirmada; verificar en Biblioteca Nacional de Colombia,compra/biblioteca,alta
+09,Folclor colombiano (añadida),Javier Ocampo López,"Mitos, leyendas y relatos colombianos",Plaza & Janés,2006,,compendio,parcial (búsqueda),,compra,media
+09,Arquetipos,Joseph Campbell,The Hero with a Thousand Faces,Princeton University Press,2004,,académico,conocimiento,Original 1949,compra,media
+09,Mundos secundarios,J. R. R. Tolkien,On Fairy-Stories (en Tree and Leaf),Allen & Unwin,1964,,ensayo,conocimiento,Conferencia 1939; primera publicación 1947,compra,media
+09,Funciones del cuento,Vladimir Propp,Morphology of the Folktale (2.ª ed.),University of Texas Press,1968,,académico,conocimiento,Original ruso 1928,compra,media
+10,Analogía,Dedre Gentner,Structure-Mapping: A Theoretical Framework for Analogy (Cognitive Science 7(2) 155-170),Cognitive Science Society,1983,10.1207/s15516709cog0702_3,artículo,conocimiento (DOI por confirmar),,acceso abierto (Wiley),media
+10,Ironía,Wayne C. Booth,A Rhetoric of Irony,University of Chicago Press,1974,,académico,conocimiento,,compra/biblioteca,baja
+10,Humor,Salvatore Attardo,Linguistic Theories of Humor,Mouton de Gruyter,1994,,académico,conocimiento,,biblioteca,baja
+10,Argumentación,Stephen Toulmin,The Uses of Argument,Cambridge University Press,1958,,académico,conocimiento,,compra,alta
+10,Retórica clásica,Aristóteles,Retórica,Gredos,1990,,clásico,conocimiento,,dominio público (texto); traducción con derechos,alta
+10,Audiencia,Chaïm Perelman; Lucie Olbrechts-Tyteca,The New Rhetoric,University of Notre Dame Press,1969,,académico,conocimiento,Original francés 1958,compra/biblioteca,media
+10,Complementaria,Quintiliano,Institutio Oratoria,,s. I,,clásico,conocimiento,,dominio público (Loeb en LacusCurtius),baja
+10,Complementaria,Edward de Bono,Lateral Thinking,Harper & Row,1970,,manual,conocimiento,,compra,baja
+10,Complementaria,J. P. Guilford,Creativity (American Psychologist 5(9) 444-454),APA,1950,10.1037/h0063487,artículo,conocimiento (DOI por confirmar),,artículo,baja
+10,Práctica (añadida),Chip Heath; Dan Heath,Made to Stick,Random House,2007,,manual,conocimiento,Añadida,compra,alta
+10,Práctica (añadida),Nancy Duarte,Resonate,Wiley,2010,,manual,conocimiento,Añadida,compra (versión web gratuita del autor),alta
+10,Práctica (añadida),Cole Nussbaumer Knaflic,Storytelling with Data,Wiley,2015,,manual,conocimiento,Añadida,compra,alta
+10,Práctica (añadida),Randy Olson,"Houston, We Have a Narrative",University of Chicago Press,2015,,manual,conocimiento,Añadida (ABT),compra,media
+11,Planos y composición,Joseph V. Mascelli,The Five C's of Cinematography,Cine/Grafic Publications,1965,,manual,conocimiento,Añadida (cámara),compra,alta
+11,Planificación de tomas,Steven D. Katz,Film Directing Shot by Shot,Michael Wiese Productions,1991,,manual,conocimiento,Añadida (cámara),compra,alta
+11,Fotografía cinematográfica,Blain Brown,Cinematography: Theory and Practice,Focal Press / Routledge,varias,,manual,conocimiento,Añadida (cámara),compra,media
+12,Montaje,Walter Murch,In the Blink of an Eye (2.ª ed.),Silman-James Press,2001,,manual,conocimiento,Añadida (edición; regla de seis),compra,alta
+12,Sonido y imagen,Michel Chion,Audio-Vision: Sound on Screen,Columbia University Press,1994,,académico,conocimiento,Añadida (edición); original francés 1990,compra/biblioteca,media
+12,Color,Alexis Van Hurkman,Color Correction Handbook (2.ª ed.),Peachpit Press,2014,,manual,conocimiento,Añadida (edición),compra,baja
