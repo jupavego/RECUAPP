@@ -10,15 +10,15 @@
   /* Tablero de trabajo: resumen arriba, alertas, estado por subregión + fechas, tabla filtrable. */
   :root {
     --bg: #F3F6F1; --panel: #FFFFFF; --fg: #1B2A1F; --muted: #5E6E62; --line: #DCE4D8;
-    --verde: #3E8E4E; --lima: #8CC63F; --ok: #2E7D45; --warn: #B7791F; --bad: #C0392B; --borr: #9AA79C; --fuera: #E4EAE1;
+    --verde: #3E8E4E; --lima: #8CC63F; --ok: #2E7D45; --warn: #B7791F; --bad: #C0392B; --borr: #9AA79C; --fuera: #E4EAE1; --rad: #2C6FB5; --resp: #138583;
     --display: "Nunito", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
     --bg: #111A14; --panel: #18241C; --fg: #E7EFE6; --muted: #9DB0A1; --line: #2A3A2E;
-    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; --fuera: #223027; color-scheme: dark; } }
+    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; --fuera: #223027; --rad: #6FA8E6; --resp: #4CC3BC; color-scheme: dark; } }
   :root[data-theme="dark"] { --bg: #111A14; --panel: #18241C; --fg: #E7EFE6; --muted: #9DB0A1; --line: #2A3A2E;
-    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; --fuera: #223027; color-scheme: dark; }
+    --verde: #6CC07D; --lima: #A6DB5E; --ok: #6CC07D; --warn: #E3A94B; --bad: #EF7B6B; --borr: #5F7064; --fuera: #223027; --rad: #6FA8E6; --resp: #4CC3BC; color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
   .wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -170,7 +170,7 @@
 const DATOS = __DATOS__;
 const CORTE = "__CORTE__";
 const ESTADOS = ['Reunión agendada', 'Radicado', 'Respondido', 'Datos enviados', 'Rebote parcial', 'Enviado', 'Borrador', 'Sin propuesta'];
-const COLOR = { 'Reunión agendada': 'var(--lima)', 'Radicado': 'var(--ok)', 'Respondido': 'var(--ok)', 'Datos enviados': 'var(--warn)', 'Rebote parcial': 'var(--warn)', 'Enviado': 'var(--verde)', 'Borrador': 'var(--borr)', 'Sin propuesta': 'var(--bad)' };
+const COLOR = { 'Reunión agendada': 'var(--lima)', 'Radicado': 'var(--rad)', 'Respondido': 'var(--resp)', 'Datos enviados': 'var(--warn)', 'Rebote parcial': 'var(--warn)', 'Enviado': 'var(--verde)', 'Borrador': 'var(--borr)', 'Sin propuesta': 'var(--bad)' };
 const ATENDER = ['Datos enviados', 'Rebote parcial', 'Sin propuesta'];
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const fecha = (s) => { if (!s) return '—'; const [y, m, d] = s.split('-').map(Number); return d + ' ' + MES[m - 1]; };
