@@ -1,0 +1,62 @@
+@if (cargando()) {
+  <div class="admin-loading"><span class="spinner"></span></div>
+} @else {
+  <div class="admin-page aa">
+    <div class="admin-page__header">
+      <h1 class="admin-page__title">Aportes de la ciudadanía</h1>
+      <a routerLink="/admin/dashboard" class="btn-back">Volver</a>
+    </div>
+
+    <div class="aa__lineas">
+      @for (x of porLinea(); track x.l.codigo) {
+        <button type="button" class="aa__linea" [class.is-on]="fLinea() === x.l.codigo"
+                (click)="fLinea.set(fLinea() === x.l.codigo ? '' : x.l.codigo)">
+          <b>{{ x.n }}</b>
+          <span>{{ x.l.nombre }}</span>
+          <i [style.width.%]="x.pct"></i>
+        </button>
+      }
+    </div>
+
+    <div class="admin-filters">
+      <select class="filter-select" (change)="fEstado.set($any($event.target).value)" aria-label="Estado">
+        <option value="" [selected]="!fEstado()">Todos los estados ({{ aportes().length }})</option>
+        @for (e of estadosLista; track e) { <option [value]="e" [selected]="fEstado() === e">{{ estadosTxt[e] }} ({{ porEstado()[e] ?? 0 }})</option> }
+      </select>
+      <select class="filter-select" (change)="fTipo.set($any($event.target).value)" aria-label="Tipo">
+        <option value="">Todos los tipos</option>
+        @for (t of tipos; track t.v) { <option [value]="t.v">{{ t.t }}</option> }
+      </select>
+    </div>
+
+    <ul class="aa__lista">
+      @for (a of filtrados(); track a.id) {
+        <li class="aa__item">
+          <div class="aa__cab">
+            <span class="aa__tipo">{{ tipoTexto(a.tipo) }}</span>
+            <span class="aa__estado aa__estado--{{ a.estado }}">{{ estadosTxt[a.estado] }}</span>
+            <b>{{ autores().get(a.user_id) ?? 'Usuario' }}</b>
+            <time [attr.datetime]="a.creado">{{ a.creado | date:'d MMM y, h:mm a' }}</time>
+          </div>
+          <p class="aa__txt">{{ a.texto }}</p>
+          <p class="aa__clasif">
+            {{ nombre('linea', a.linea) }} · {{ nombre('sector', a.sector) }}
+            @if (a.programa) { · {{ nombre('programa', a.programa) }} }
+            @if (a.zona) { · <b>{{ nombre('zona', a.zona) }}</b> }
+          </p>
+          <textarea class="field-input aa__resp" rows="2" maxlength="2000" placeholder="Respuesta para la persona (opcional)"
+                    [value]="respuestas()[a.id] ?? ''" (input)="escribir(a.id, $any($event.target).value)"
+                    [attr.aria-label]="'Respuesta al aporte de ' + (autores().get(a.user_id) ?? 'usuario')"></textarea>
+          <div class="aa__acc">
+            <button type="button" (click)="revisar(a, 'revisado')" [disabled]="guardando() === a.id">Revisado</button>
+            <button type="button" class="aa__util" (click)="revisar(a, 'util')" [disabled]="guardando() === a.id"
+                    title="Le da 25 puntos al autor la primera vez">Útil (+25 al autor)</button>
+            <button type="button" (click)="revisar(a, 'descartado')" [disabled]="guardando() === a.id">Descartar</button>
+          </div>
+        </li>
+      } @empty {
+        <li class="admin-table__empty">No hay aportes con estos filtros.</li>
+      }
+    </ul>
+  </div>
+}

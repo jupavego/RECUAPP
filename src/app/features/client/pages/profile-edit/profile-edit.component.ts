@@ -1,12 +1,29 @@
 import { Component, OnInit, ViewEncapsulation, inject, signal, computed } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs/operators';
 import { SessionService } from '../../../../core/services/session.service';
 import { AuthService } from '../../../../core/services/auth.service';
+import { JuegoService } from '../../../../core/services/juego.service';
 import { ProfileService } from '../../services/profile.service';
+import { MisPuntosComponent } from '../../components/mis-puntos/mis-puntos.component';
+import { MisInsigniasComponent } from '../../components/mis-insignias/mis-insignias.component';
+import { CompletaPerfilComponent } from '../../components/completa-perfil/completa-perfil.component';
+import { MisAportesComponent } from '../../components/mis-aportes/mis-aportes.component';
 
 export type ProfileSection = 'personal' | 'password';
+
+/** Pestañas del perfil (?pestana=…): las cuatro del juego y la cuenta de siempre. */
+export type Pestana = 'puntos' | 'insignias' | 'perfil' | 'aportes' | 'cuenta';
+const PESTANAS: { id: Pestana; t: string }[] = [
+  { id: 'puntos',    t: 'Mis puntos' },
+  { id: 'insignias', t: 'Insignias' },
+  { id: 'perfil',    t: 'Completa tu perfil' },
+  { id: 'aportes',   t: 'Mis aportes' },
+  { id: 'cuenta',    t: 'Cuenta' },
+];
 
 const SECTION_FIELDS: Record<ProfileSection, string[]> = {
   personal: ['full_name', 'phone'],
@@ -16,16 +33,45 @@ const SECTION_FIELDS: Record<ProfileSection, string[]> = {
 @Component({
   selector: 'app-profile-edit',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [
+    CommonModule, ReactiveFormsModule, RouterModule,
+    MisPuntosComponent, MisInsigniasComponent, CompletaPerfilComponent, MisAportesComponent,
+  ],
   templateUrl: './profile-edit.component.html',
   styleUrl: './profile-edit.component.scss',
   encapsulation: ViewEncapsulation.None,
 })
 export class ProfileEditComponent implements OnInit {
   readonly session = inject(SessionService);
+  readonly juego   = inject(JuegoService);
   private fb       = inject(FormBuilder);
   private profile  = inject(ProfileService);
   private auth     = inject(AuthService);
+  private ruta     = inject(ActivatedRoute);
+  private router   = inject(Router);
+
+  readonly pestanas = PESTANAS;
+  readonly pestana = toSignal(
+    this.ruta.queryParamMap.pipe(map(q => {
+      const p = q.get('pestana') as Pestana | null;
+      return PESTANAS.some(x => x.id === p) ? p! : 'puntos';
+    })),
+    { initialValue: 'puntos' as Pestana },
+  );
+
+  ir(p: string): void {
+    this.router.navigate([], { relativeTo: this.ruta, queryParams: { pestana: p }, replaceUrl: true });
+  }
+
+  /** flechas izquierda/derecha entre pestañas (patrón ARIA de pestañas) */
+  alTeclearPestana(ev: KeyboardEvent, i: number): void {
+    const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    ev.preventDefault();
+    const sig = PESTANAS[(i + d + PESTANAS.length) % PESTANAS.length];
+    this.ir(sig.id);
+    setTimeout(() => document.getElementById('pestana-' + sig.id)?.focus());
+  }
 
   saving          = signal(false);
   uploadingAvatar = signal(false);
@@ -152,6 +198,7 @@ export class ProfileEditComponent implements OnInit {
 
     this.avatarUrl.set(freshUrl);
     this.successMsg.set('Foto actualizada correctamente');
+    void this.juego.sincronizar();   // la primera foto da el logro «Con cara propia»
     setTimeout(() => this.successMsg.set(null), 3000);
   }
 
@@ -180,6 +227,7 @@ export class ProfileEditComponent implements OnInit {
     // Cerrar sección tras guardar
     this.toggleSection('personal');
     this.successMsg.set('Perfil actualizado correctamente');
+    void this.juego.sincronizar();   // el teléfono da el logro «Estamos en contacto»
     setTimeout(() => this.successMsg.set(null), 3000);
   }
 

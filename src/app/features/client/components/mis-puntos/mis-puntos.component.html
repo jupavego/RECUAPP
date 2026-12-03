@@ -1,0 +1,74 @@
+<div class="mp">
+  <!-- nivel actual -->
+  <section class="j-tarjeta mp__nivel">
+    @if (juego.puntaje(); as p) {
+      <app-insignia [icono]="p.nivel?.icono ?? 'semilla'" categoria="nivel" [ganada]="true" [tamano]="72" />
+      <div class="mp__nivel-txt">
+        <small>Tu nivel</small>
+        <h2>{{ p.nivel?.nombre ?? 'Semilla' }}</h2>
+        <p class="mp__cifra"><b>{{ p.puntos }}</b> puntos · {{ ganados() }} insignias</p>
+        @if (avance(); as a) {
+          <div class="j-barra" role="progressbar" [attr.aria-valuenow]="a.pct" aria-valuemin="0" aria-valuemax="100"
+               [attr.aria-label]="'Avance hacia el siguiente nivel'"><i [style.width.%]="a.pct"></i></div>
+          <p class="mp__falta">
+            @if (p.siguiente) { Te faltan <b>{{ a.faltan }}</b> puntos para llegar a <b>{{ p.siguiente.nombre }}</b> }
+            @else { Llegaste al nivel más alto. ¡Eres un bosque! }
+          </p>
+        }
+      </div>
+    } @else {
+      <p class="j-vacio">Cargando tus puntos…</p>
+    }
+  </section>
+
+  <!-- logros más cercanos -->
+  <section class="j-tarjeta">
+    <h3 class="j-titulo">Próximos logros</h3>
+    <p class="j-sub">Los que tienes más cerca. Cada uno suma puntos a tu nivel.</p>
+    @if (proximos().length) {
+      <ul class="mp__lista">
+        @for (e of proximos(); track e.logro.codigo) {
+          <li class="mp__prox">
+            <app-insignia [icono]="e.logro.icono" [categoria]="e.logro.categoria" [tamano]="40" />
+            <div class="mp__prox-txt">
+              <b>{{ e.logro.nombre }}@if (e.siguiente?.nombre && e.total > 1) { · {{ e.siguiente!.nombre }} }</b>
+              <span>{{ ayuda(e) }}</span>
+              @if (e.meta > 1) {
+                <div class="j-barra"><i [style.width.%]="e.pct"></i></div>
+                <small>{{ e.progreso > e.meta ? e.meta : e.progreso }} de {{ e.meta }}</small>
+              }
+            </div>
+            <span class="j-pts">+{{ e.siguiente?.puntos }}</span>
+            @if (destino(e); as d) {
+              <button type="button" class="mp__ir" (click)="ir.emit(d)" [attr.aria-label]="'Ir a ' + e.logro.nombre">→</button>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="j-vacio">Ganaste todos los logros disponibles. Pronto habrá más.</p>
+    }
+  </section>
+
+  <!-- últimos movimientos -->
+  <section class="j-tarjeta">
+    <h3 class="j-titulo">Últimos puntos</h3>
+    @if (movimientos(); as movs) {
+      @if (movs.length) {
+        <ul class="mp__movs">
+          @for (m of movs; track m.id) {
+            <li>
+              <span>{{ m.motivo }}</span>
+              <time [attr.datetime]="m.creado">{{ m.creado | date:'d MMM, h:mm a' }}</time>
+              <b [class.neg]="m.puntos < 0">{{ m.puntos > 0 ? '+' : '' }}{{ m.puntos }}</b>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="j-vacio">Aún no tienes puntos. Completa tu perfil para ganar los primeros.</p>
+      }
+    } @else {
+      <p class="j-vacio">Cargando…</p>
+    }
+  </section>
+</div>

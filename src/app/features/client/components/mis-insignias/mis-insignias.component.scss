@@ -1,0 +1,57 @@
+@use '../../juego.styles' as *;
+
+:host { display: block; }
+
+.mi__resumen {
+  margin: 0 0 16px;
+  color: var(--color-text-secondary);
+  b { font-size: 1.2rem; color: #2F7D45; }
+}
+
+.mi__grupo { margin-bottom: 22px; }
+
+.mi__rejilla {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.mi__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  border: 1.5px dashed var(--color-brand-border, #C8D9C0);
+  border-radius: 16px;
+  background: var(--color-background-primary);
+
+  b { font-size: .95rem; }
+  small { font-size: .76rem; color: var(--color-text-tertiary); }
+  .j-barra { width: 100%; }
+  .j-pts { margin-top: auto; }
+
+  &.is-ganada {
+    border-style: solid;
+    border-color: color-mix(in srgb, #4FA22E 45%, var(--color-brand-border, #C8D9C0));
+    background: color-mix(in srgb, #4FA22E 5%, var(--color-background-primary));
+  }
+}
+
+.mi__desc { font-size: .8rem; color: var(--color-text-secondary); line-height: 1.4; }
+
+// un punto por nivel: lleno si ya se alcanzó
+.mi__niveles {
+  display: flex;
+  gap: 5px;
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px 50% 50% 50%;
+    background: color-mix(in srgb, #4FA22E 18%, transparent);
+    &.on { background: #4FA22E; }
+  }
+}

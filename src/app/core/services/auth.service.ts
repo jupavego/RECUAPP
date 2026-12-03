@@ -17,8 +17,9 @@ export interface AuthResult {
 // Guards y componentes la consumen via getRouteForRole()
 // para no duplicar esta tabla en múltiples archivos.
 const ROLE_ROUTES: Record<string, string> = {
-  admin:    '/admin/dashboard',
-  user:     '/app',
+  admin:       '/admin/dashboard',
+  user:        '/app',
+  funcionario: '/app',
 };
 
 @Injectable({ providedIn: 'root' })

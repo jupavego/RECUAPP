@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
-import { authGuard, publicOnlyGuard, roleGuard } from './core';
+import { authGuard, publicOnlyGuard, registroCompletoGuard, roleGuard } from './core';
 import { recorridoMatcher } from './core/recorrido';
 
 export const routes: Routes = [
@@ -69,7 +69,7 @@ export const routes: Routes = [
   // Aquí viven las pantallas de tu app. 'items' es el CRUD de ejemplo.
   {
     path: 'app',
-    canActivate: [authGuard],
+    canActivate: [authGuard, registroCompletoGuard],
     children: [
       {
         path: '',
@@ -109,6 +109,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./shared/pages/confirm/auth-confirm.component')
             .then(m => m.AuthConfirmComponent),
+      },
+      // «Completa tu registro»: el paso de gamificación después de crear la cuenta
+      {
+        path: 'completar',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/auth/pages/completar/completar.component')
+            .then(m => m.CompletarComponent),
       },
       // Rutas solo para no logueados
       {
@@ -155,6 +163,19 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin/pages/users-list/users-list.component')
             .then(m => m.UsersListComponent),
+      },
+      // gamificación: catálogo de logros, puntos manuales e indicadores; bandeja de aportes
+      {
+        path: 'juego',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-juego/admin-juego.component')
+            .then(m => m.AdminJuegoComponent),
+      },
+      {
+        path: 'aportes',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-aportes/admin-aportes.component')
+            .then(m => m.AdminAportesComponent),
       },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],

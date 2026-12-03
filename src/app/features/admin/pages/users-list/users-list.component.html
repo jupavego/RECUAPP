@@ -20,6 +20,7 @@
     >
       <option value="all">Todos los roles</option>
       <option value="user">Usuarios</option>
+      <option value="funcionario">Funcionarios</option>
       <option value="admin">Admins</option>
     </select>
   </div>
@@ -56,8 +57,18 @@
                   (change)="onRoleChange(user, $any($event.target).value)"
                 >
                   <option value="user">user</option>
+                  <option value="funcionario">funcionario</option>
                   <option value="admin">admin</option>
                 </select>
+                @if (user.role === 'funcionario') {
+                  <select class="role-select" (change)="onDependenciaChange(user, $any($event.target).value)"
+                          [attr.aria-label]="'Dependencia de ' + (user.full_name || 'la persona')">
+                    <option value="" [selected]="!user.dependencia">Sin dependencia</option>
+                    @for (d of dependencias(); track d.codigo) {
+                      <option [value]="d.codigo" [selected]="user.dependencia === d.codigo">{{ d.nombre }}</option>
+                    }
+                  </select>
+                }
               </td>
             </tr>
           } @empty {

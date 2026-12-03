@@ -1,0 +1,59 @@
+@use '../../juego.styles' as *;
+
+.cp {
+  display: grid;
+  gap: 14px;
+
+  &__cab {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    > div { flex: 1; min-width: 0; }
+  }
+
+  &__bloque {
+    &.is-ganado { border-color: color-mix(in srgb, #4FA22E 40%, var(--color-brand-border, #C8D9C0)); }
+    &.is-bloqueado { opacity: .7; }
+  }
+
+  &__bloque-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    .j-titulo { margin: 0; }
+  }
+
+  &__texto { resize: vertical; min-height: 84px; font-family: inherit; }
+  &__etq { flex: 1 1 160px; min-width: 140px; min-height: 40px; }
+  &__sugeridas { margin-top: 4px; .j-ficha { font-size: .8rem; min-height: 34px; color: var(--color-text-secondary); } }
+
+  &__dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  &__btn-sec {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm, 8px);
+    border: 1.5px solid var(--color-brand-border, #C8D9C0);
+    background: none;
+    color: #2F7D45;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__retiro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 4px 0 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .cp__dos { grid-template-columns: 1fr; }
+}

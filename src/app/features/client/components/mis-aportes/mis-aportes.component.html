@@ -1,0 +1,108 @@
+@if (cargando()) {
+  <p class="j-vacio">Cargando…</p>
+} @else {
+  <div class="ma">
+    <section class="j-tarjeta">
+      <h3 class="j-titulo">Cuéntale algo a tu alcaldía</h3>
+      <p class="j-sub">Tu primer aporte suma 10 puntos. Cada aporte que una secretaría marque como útil suma 25 más.</p>
+
+      <form (submit)="$event.preventDefault(); enviar()" novalidate>
+        <div class="j-campo">
+          <span class="j-etq">¿Qué quieres contar?</span>
+          <div class="j-fichas" role="radiogroup" aria-label="Tipo de aporte">
+            @for (t of tipos; track t.v) {
+              <button type="button" class="j-ficha" role="radio" [attr.aria-checked]="tipo() === t.v" [class.is-on]="tipo() === t.v" (click)="tipo.set(t.v)">{{ t.t }}</button>
+            }
+          </div>
+        </div>
+
+        <div class="j-campo">
+          <label for="ma-texto">{{ ayudaTipo() }}</label>
+          <textarea id="ma-texto" class="field-input ma__texto" rows="4" maxlength="1500"
+                    [value]="texto()" (input)="texto.set($any($event.target).value)"></textarea>
+          <small [class.ma__corto]="largo() > 0 && largo() < 20">{{ largo() }}/1500 · mínimo 20 caracteres</small>
+        </div>
+
+        <div class="ma__rejilla">
+          <div class="j-campo">
+            <label for="ma-linea">Línea estratégica del plan</label>
+            <select id="ma-linea" class="field-input" (change)="elegirLinea($any($event.target).value)">
+              <option value="" [selected]="!linea()">Elige…</option>
+              @for (l of lineas(); track l.codigo) { <option [value]="l.codigo" [selected]="linea() === l.codigo">{{ l.nombre }}</option> }
+            </select>
+          </div>
+          <div class="j-campo">
+            <label for="ma-sector">Sector</label>
+            <select id="ma-sector" class="field-input" (change)="elegirSector($any($event.target).value)" [disabled]="!linea()">
+              <option value="" [selected]="!sector()">Elige…</option>
+              @for (s of sectoresDeLinea(); track s.codigo) { <option [value]="s.codigo" [selected]="sector() === s.codigo">{{ s.nombre }}</option> }
+            </select>
+          </div>
+          <div class="j-campo">
+            <label for="ma-programa">Programa <small>(opcional)</small></label>
+            <select id="ma-programa" class="field-input" (change)="programa.set($any($event.target).value)" [disabled]="!sector() || !programasDeSector().length">
+              <option value="" [selected]="!programa()">Ninguno en particular</option>
+              @for (p of programasDeSector(); track p.codigo) { <option [value]="p.codigo" [selected]="programa() === p.codigo">{{ p.nombre }}</option> }
+            </select>
+          </div>
+          <div class="j-campo">
+            <label for="ma-zona">Barrio o vereda <small>(opcional)</small></label>
+            <select id="ma-zona" class="field-input" (change)="zona.set($any($event.target).value)">
+              <option value="" [selected]="!zona()">Sin zona</option>
+              <optgroup label="Barrios">
+                @for (z of barrios(); track z.codigo) { <option [value]="z.codigo" [selected]="zona() === z.codigo">{{ z.nombre }}</option> }
+              </optgroup>
+              <optgroup label="Veredas">
+                @for (z of veredas(); track z.codigo) { <option [value]="z.codigo" [selected]="zona() === z.codigo">{{ z.nombre }}</option> }
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        @if (!autorizado()) {
+          <label class="j-autoriza">
+            <input type="checkbox" [checked]="acepta()" (change)="acepta.set($any($event.target).checked)" />
+            <span>Autorizo que la alcaldía lea mi aporte junto con mi nombre y lo use para planear (Ley 1581 de 2012).
+              <a routerLink="/privacidad" target="_blank">Política de privacidad</a></span>
+          </label>
+        }
+
+        <div class="j-acciones">
+          @if (error()) { <span class="j-msg j-msg--error">{{ error() }}</span> }
+          @if (exito()) { <span class="j-msg j-msg--ok">¡Recibido! Lo verás abajo con su estado.</span> }
+          <button type="submit" class="btn-primary" [disabled]="!valido() || enviando()">
+            {{ enviando() ? 'Enviando…' : 'Enviar aporte' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="j-tarjeta">
+      <h3 class="j-titulo">Mis aportes</h3>
+      @if (aportes().length) {
+        <ul class="ma__lista">
+          @for (a of aportes(); track a.id) {
+            <li class="ma__item">
+              <div class="ma__item-cab">
+                <b>{{ tipoTexto(a.tipo) }}</b>
+                <span class="ma__estado ma__estado--{{ a.estado }}">{{ estados[a.estado] }}</span>
+                <time [attr.datetime]="a.creado">{{ a.creado | date:'d MMM y' }}</time>
+              </div>
+              <p class="ma__txt">{{ a.texto }}</p>
+              <p class="ma__clasif">
+                {{ nombre('linea', a.linea) }} · {{ nombre('sector', a.sector) }}
+                @if (a.programa) { · {{ nombre('programa', a.programa) }} }
+                @if (a.zona) { · {{ nombre('zona', a.zona) }} }
+              </p>
+              @if (a.respuesta) {
+                <div class="ma__resp"><small>Respuesta de la alcaldía</small><p>{{ a.respuesta }}</p></div>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="j-vacio">Aún no has enviado aportes.</p>
+      }
+    </section>
+  </div>
+}

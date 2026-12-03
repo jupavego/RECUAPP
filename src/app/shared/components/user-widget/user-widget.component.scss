@@ -106,6 +106,9 @@
     letter-spacing: 0.04em;
   }
 
+  // puntos del juego junto al nivel o el rol
+  &__pts { color: #E0B33A; font-weight: 700; text-transform: none; letter-spacing: 0; }
+
   // ── Chevron ──────────────────────────────────────────────────────────────
   &__chevron {
     color: rgba(255, 255, 255, 0.65);
@@ -159,6 +162,13 @@
 
     &:hover {
       background: #f4f4f5;
+    }
+
+    &--cta {
+      color: #2F7D45;
+      font-weight: 600;
+
+      svg { color: #4FA22E; }
     }
 
     &--danger {

@@ -1,0 +1,121 @@
+@if (cargando()) {
+  <div class="admin-loading"><span class="spinner"></span></div>
+} @else {
+  <div class="admin-page aj">
+    <div class="admin-page__header">
+      <h1 class="admin-page__title">Puntos y logros</h1>
+      <a routerLink="/admin/dashboard" class="btn-back">Volver</a>
+    </div>
+
+    @if (mensaje(); as m) {
+      <div class="aj__aviso" [class.is-error]="!m.ok" role="status">{{ m.texto }}</div>
+    }
+
+    <!-- indicadores -->
+    @if (indicadores(); as i) {
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-card__value">{{ i.total }}</span><span class="stat-card__label">Personas registradas</span></div>
+        <div class="stat-card"><span class="stat-card__value">{{ i.completos }}</span><span class="stat-card__label">Completaron el registro</span></div>
+        <div class="stat-card"><span class="stat-card__value">{{ i.ciudadanos }} · {{ i.empresas }} · {{ i.funcionarios }}</span><span class="stat-card__label">Personas · empresas · funcionarios</span></div>
+        <div class="stat-card">
+          <span class="stat-card__value">{{ i.pctMujeres === null ? '—' : i.pctMujeres + ' %' }}</span>
+          <span class="stat-card__label">Mujeres (de {{ i.declararon }} que declararon mujer u hombre)</span>
+        </div>
+      </div>
+    }
+
+    <section class="aj__seccion">
+      <h2 class="aj__titulo">Población (solo totales)</h2>
+      @if (poblacion(); as p) {
+        @if (p.grupos.length) {
+          <p class="aj__nota">Respondieron: {{ p.respondieron ?? 'menos de 5' }}. Los grupos con menos de 5 personas no se muestran para que nadie pueda ser identificado.</p>
+          <ul class="aj__pob">
+            @for (g of p.grupos; track g.grupo) {
+              <li><span>{{ nombrePoblacion.get(g.grupo) ?? g.grupo }}</span><b>{{ g.personas ?? '< 5' }}</b></li>
+            }
+          </ul>
+        } @else { <p class="aj__nota">Aún nadie ha respondido la pregunta de población.</p> }
+      } @else { <p class="aj__nota">No se pudo leer el resumen de población.</p> }
+    </section>
+
+    <!-- catálogo -->
+    <section class="aj__seccion">
+      <h2 class="aj__titulo">Catálogo de logros</h2>
+      <p class="aj__nota">Al guardar un cambio de umbral o puntos se paga a quienes ya lo cumplían. Bajar puntos no descuenta lo ya pagado.</p>
+      <div class="admin-table-wrapper">
+        <table class="admin-table aj__tabla">
+          <thead><tr><th></th><th>Logro</th><th>Regla</th><th>Niveles (umbral → puntos)</th><th>Activo</th><th></th></tr></thead>
+          <tbody>
+            @for (l of logros(); track l.codigo) {
+              <tr [class.aj__inactivo]="!l.activo">
+                <td><app-insignia [icono]="l.icono" [categoria]="l.categoria" [ganada]="l.activo" [tamano]="36" /></td>
+                <td><b>{{ l.nombre }}</b><br /><small>{{ l.codigo }} · {{ l.categoria }}</small></td>
+                <td><small>{{ textoRegla(l) }}</small></td>
+                <td>
+                  <div class="aj__niveles">
+                    @for (n of borrador()[l.codigo]; track $index) {
+                      <span class="aj__nivel">
+                        <input type="text" [value]="n.n" (change)="editarNivel(l.codigo, $index, 'n', $any($event.target).value)"
+                               [attr.aria-label]="'Umbral del nivel ' + ($index + 1)" />
+                        →
+                        <input type="number" min="0" [value]="n.puntos" (change)="editarNivel(l.codigo, $index, 'puntos', $any($event.target).value)"
+                               [attr.aria-label]="'Puntos del nivel ' + ($index + 1)" />
+                      </span>
+                    }
+                  </div>
+                </td>
+                <td>
+                  <button type="button" class="aj__interruptor" [class.is-on]="l.activo" (click)="alternarActivo(l)"
+                          role="switch" [attr.aria-checked]="l.activo" [attr.aria-label]="'Activar ' + l.nombre"><i></i></button>
+                </td>
+                <td>
+                  @if (cambiado(l)) { <button type="button" class="btn-primary aj__btn" (click)="guardarLogro(l)">Guardar</button> }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- puntos manuales -->
+    <section class="aj__seccion">
+      <h2 class="aj__titulo">Otorgar puntos a mano</h2>
+      <p class="aj__nota">Para reconocer algo que la app no mide (asistió a una reunión, reportó un dato). Un número negativo corrige un error. Queda en la bitácora.</p>
+      <form class="aj__manual" (submit)="$event.preventDefault(); otorgar()">
+        <select class="filter-select" [value]="mUsuario()" (change)="mUsuario.set($any($event.target).value)" aria-label="Persona">
+          <option value="">Elige a la persona…</option>
+          @for (u of usuarios(); track u.id) { <option [value]="u.id">{{ u.full_name || u.id.slice(0, 8) }}</option> }
+        </select>
+        <input class="filter-input aj__num" type="number" [value]="mPuntos()" (input)="mPuntos.set(+$any($event.target).value)" aria-label="Puntos" />
+        <input class="filter-input" type="text" maxlength="200" placeholder="Motivo" [value]="mMotivo()" (input)="mMotivo.set($any($event.target).value)" aria-label="Motivo" />
+        <button type="submit" class="btn-primary" [disabled]="!mUsuario() || !mPuntos() || mMotivo().trim().length < 3">Otorgar</button>
+      </form>
+    </section>
+
+    <!-- clasificación -->
+    <section class="aj__seccion">
+      <h2 class="aj__titulo">Clasificación</h2>
+      <div class="admin-filters">
+        <select class="filter-select" [value]="filtroAud()" (change)="filtrarRanking($any($event.target).value)" aria-label="Audiencia">
+          <option value="">Todas las audiencias</option>
+          <option value="ciudadano">Personas</option>
+          <option value="empresa">Empresas</option>
+          <option value="funcionario">Funcionarios</option>
+        </select>
+      </div>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead><tr><th>#</th><th>Nombre</th><th>Audiencia</th><th>Dependencia</th><th>Puntos</th></tr></thead>
+          <tbody>
+            @for (r of ranking(); track r.user_id; let i = $index) {
+              <tr><td>{{ i + 1 }}</td><td>{{ r.nombre || '—' }}</td><td>{{ r.audiencia }}</td><td>{{ r.dependencia || '—' }}</td><td><b>{{ r.puntos }}</b></td></tr>
+            } @empty {
+              <tr><td colspan="5" class="admin-table__empty">Aún nadie tiene puntos.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+}

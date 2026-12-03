@@ -1,0 +1,85 @@
+<section class="auth-container">
+  <div class="auth-card completar">
+
+    @if (yaCompleto()) {
+      <div class="auth-success">
+        <div class="auth-success__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7M12 14c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg>
+        </div>
+        <h2>Tu registro ya está completo</h2>
+        <p>Sigue sumando puntos completando tu perfil y enviando aportes.</p>
+        <a routerLink="/profile" [queryParams]="{ pestana: 'perfil' }" class="btn-primary">Ir a mi perfil</a>
+      </div>
+    } @else {
+
+      <div class="auth-header">
+        <span class="completar__premio">+10 puntos</span>
+        <h1 class="auth-title">Hola{{ nombre() ? ', ' + nombre() : '' }}. Echa raíz en RECUAPP</h1>
+        <p class="auth-subtitle">Tres preguntas rápidas y empiezas a sumar puntos por participar en tu municipio.</p>
+      </div>
+
+      <form class="auth-form" (submit)="$event.preventDefault(); guardar()" novalidate>
+
+        <fieldset class="completar__grupo">
+          <legend class="field-label">¿Cómo te identificas?</legend>
+          <div class="completar__opciones">
+            @for (s of sexos; track s.v) {
+              <label class="completar__op" [class.is-on]="sexo() === s.v">
+                <input type="radio" name="sexo" [value]="s.v" [checked]="sexo() === s.v" (change)="sexo.set(s.v)" />
+                {{ s.t }}
+              </label>
+            }
+          </div>
+          <p class="completar__ayuda">Nos permite saber si mujeres y hombres participan por igual. No se muestra a nadie.</p>
+          @if (intentado() && !sexo()) { <span class="field-error">Elige una opción (puede ser «Prefiero no decir»).</span> }
+        </fieldset>
+
+        @if (!esFuncionario()) {
+          <fieldset class="completar__grupo">
+            <legend class="field-label">Participas como</legend>
+            <div class="completar__opciones">
+              <label class="completar__op" [class.is-on]="audiencia() === 'ciudadano'">
+                <input type="radio" name="audiencia" value="ciudadano" [checked]="audiencia() === 'ciudadano'" (change)="audiencia.set('ciudadano')" />
+                Persona
+              </label>
+              <label class="completar__op" [class.is-on]="audiencia() === 'empresa'">
+                <input type="radio" name="audiencia" value="empresa" [checked]="audiencia() === 'empresa'" (change)="audiencia.set('empresa')" />
+                Empresa u organización
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="completar__grupo">
+            <legend class="field-label">Tu municipio</legend>
+            <div class="completar__opciones">
+              <label class="completar__op" [class.is-on]="municipio() === '05308'">
+                <input type="radio" name="municipio" value="05308" [checked]="municipio() === '05308'" (change)="municipio.set('05308')" />
+                Girardota
+              </label>
+              <label class="completar__op" [class.is-on]="municipio() === 'otro'">
+                <input type="radio" name="municipio" value="otro" [checked]="municipio() === 'otro'" (change)="municipio.set('otro')" />
+                Otro municipio
+              </label>
+            </div>
+          </fieldset>
+        }
+
+        <label class="completar__autoriza" [class.is-error]="intentado() && !autoriza()">
+          <input type="checkbox" [checked]="autoriza()" (change)="autoriza.set($any($event.target).checked)" />
+          <span>
+            Autorizo el tratamiento de mis datos de perfil para participar en RECUAPP y para que la alcaldía
+            conozca, de forma agregada, quiénes participan (Ley 1581 de 2012). Puedo retirar esta autorización
+            cuando quiera desde mi perfil. <a routerLink="/privacidad" target="_blank">Política de privacidad</a>
+          </span>
+        </label>
+
+        @if (error()) { <div class="auth-alert auth-alert--error">{{ error() }}</div> }
+
+        <button type="submit" class="btn-primary" [disabled]="guardando()">
+          @if (guardando()) { <span class="btn-spinner"></span> Guardando… } @else { Completar y ganar 10 puntos }
+        </button>
+        <button type="button" class="completar__omitir" (click)="omitir()">Ahora no</button>
+      </form>
+    }
+  </div>
+</section>

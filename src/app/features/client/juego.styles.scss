@@ -1,0 +1,156 @@
+// Estilos compartidos de las pestañas de gamificación del perfil (puntos, insignias, perfil, aportes).
+// Paleta de jardín del panel lateral: helecho #4FA22E, musgo #2F7D45, caléndula #D99A14, cielo #2E86C1,
+// terracota #D35C37. Cada componente importa con: @use '../../juego.styles' as *;
+
+$helecho: #4FA22E;
+$musgo: #2F7D45;
+$dorado: #E0B33A;
+
+.j-tarjeta {
+  border: 1.5px solid var(--color-brand-border, #C8D9C0);
+  border-radius: 18px;
+  padding: 20px;
+  background: var(--color-background-primary);
+}
+
+.j-titulo {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.j-sub {
+  margin: 0 0 14px;
+  font-size: .88rem;
+  color: var(--color-text-secondary);
+}
+
+.j-vacio {
+  margin: 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  font-size: .9rem;
+  text-align: center;
+}
+
+// barra de progreso
+.j-barra {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, $helecho 14%, transparent);
+  overflow: hidden;
+
+  > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #99CC33, $helecho);
+    transition: width .6s ease;
+  }
+}
+
+// puntos: «+15»
+.j-pts {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, $dorado 18%, transparent);
+  color: #8a6510;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &--ganado {
+    background: color-mix(in srgb, $helecho 16%, transparent);
+    color: $musgo;
+  }
+}
+
+// fichas seleccionables (44 px de alto, cómodas en móvil)
+.j-fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.j-ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-brand-border, #C8D9C0);
+  border-radius: 999px;
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+
+  &:hover { border-color: #66AA33; }
+  &.is-on {
+    border-color: $helecho;
+    background: color-mix(in srgb, $helecho 12%, transparent);
+    font-weight: 600;
+  }
+  &:focus-visible { outline: 2px solid #66AA33; outline-offset: 2px; }
+  &:disabled { opacity: .5; cursor: not-allowed; }
+}
+
+.j-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+
+  > label, > .j-etq { font-size: .85rem; font-weight: 600; color: var(--color-text-primary); }
+  small { font-size: .78rem; color: var(--color-text-tertiary); }
+}
+
+.j-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.j-msg {
+  font-size: .85rem;
+  &--ok { color: $musgo; }
+  &--error { color: var(--color-text-danger, #b42318); }
+}
+
+.j-autoriza {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--color-background-secondary);
+  font-size: .82rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+
+  input { margin-top: 3px; width: 18px; height: 18px; accent-color: $helecho; flex: none; }
+  a { color: $musgo; font-weight: 600; }
+}
+
+.j-enlace {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: .8rem;
+  text-decoration: underline;
+  cursor: pointer;
+  &:hover { color: var(--color-text-danger, #b42318); }
+}

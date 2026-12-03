@@ -1,0 +1,197 @@
+@if (cargando()) {
+  <p class="j-vacio">Cargando tu perfil…</p>
+} @else {
+  <div class="cp">
+
+    <section class="j-tarjeta cp__cab">
+      <app-insignia icono="flor" categoria="perfil" [ganada]="completo()" [tamano]="56" />
+      <div>
+        <h3 class="j-titulo">Perfil en flor: {{ completos() }} de 6 bloques</h3>
+        <p class="j-sub">Cada bloque suma puntos. Completa los seis y ganas 50 puntos más.</p>
+        <div class="j-barra"><i [style.width.%]="completos() / 6 * 100"></i></div>
+      </div>
+    </section>
+
+    <!-- ── Descripción ─────────────────────────────────────── -->
+    <section class="j-tarjeta cp__bloque" [class.is-ganado]="ganado('descripcion')">
+      <header class="cp__bloque-cab">
+        <h3 class="j-titulo">Así soy yo</h3>
+        <span class="j-pts" [class.j-pts--ganado]="ganado('descripcion')">{{ ganado('descripcion') ? '✓ Ganado' : '+' + puntos('descripcion') }}</span>
+      </header>
+      <div class="j-campo">
+        <label for="cp-desc">Cuéntanos quién eres y qué te mueve</label>
+        <textarea id="cp-desc" class="field-input cp__texto" rows="3" maxlength="600"
+                  [value]="descripcion()" (input)="descripcion.set($any($event.target).value)"
+                  placeholder="Ej.: Soy docente en la vereda San Andrés, me gusta el deporte y quiero ayudar a los jóvenes."></textarea>
+        <small>{{ descripcion().trim().length }}/600 · mínimo 40 caracteres</small>
+      </div>
+      <div class="j-campo">
+        <span class="j-etq">Etiquetas</span>
+        <div class="j-fichas">
+          @for (t of etiquetas(); track t) {
+            <button type="button" class="j-ficha is-on" (click)="quitarEtiqueta(t)" [attr.aria-label]="'Quitar etiqueta ' + t">#{{ t }} ×</button>
+          }
+          <input class="field-input cp__etq" type="text" maxlength="30" placeholder="Escribe y pulsa Enter"
+                 [value]="nuevaEtiqueta()" (input)="nuevaEtiqueta.set($any($event.target).value)"
+                 (keydown)="alEscribirEtiqueta($event)" (blur)="agregarEtiqueta()"
+                 [disabled]="etiquetas().length >= 10" aria-label="Nueva etiqueta" />
+        </div>
+        <div class="j-fichas cp__sugeridas">
+          @for (s of sugeridas; track s) {
+            @if (!etiquetas().includes(s)) {
+              <button type="button" class="j-ficha" (click)="agregarEtiqueta(s)" [disabled]="etiquetas().length >= 10">+ {{ s }}</button>
+            }
+          }
+        </div>
+      </div>
+      <div class="j-acciones">
+        @if (mensaje(); as m) { @if (m.bloque === 'descripcion') { <span class="j-msg" [class.j-msg--ok]="m.ok" [class.j-msg--error]="!m.ok">{{ m.texto }}</span> } }
+        <button type="button" class="btn-primary" (click)="guardar('descripcion')"
+                [disabled]="guardando() !== null || !descripcionValida()">
+          {{ guardando() === 'descripcion' ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Foto ────────────────────────────────────────────── -->
+    <section class="j-tarjeta cp__bloque cp__bloque--fila" [class.is-ganado]="avatarGanado()">
+      <header class="cp__bloque-cab">
+        <h3 class="j-titulo">Con cara propia</h3>
+        <span class="j-pts" [class.j-pts--ganado]="avatarGanado()">{{ avatarGanado() ? '✓ Ganado' : '+10' }}</span>
+      </header>
+      <p class="j-sub">Sube una foto de perfil.</p>
+      <div class="j-acciones">
+        <button type="button" class="btn-secondary cp__btn-sec" (click)="ir.emit('cuenta')">{{ avatarGanado() ? 'Cambiar foto' : 'Subir foto' }}</button>
+      </div>
+    </section>
+
+    <!-- ── Contacto ────────────────────────────────────────── -->
+    <section class="j-tarjeta cp__bloque" [class.is-ganado]="ganado('contacto')">
+      <header class="cp__bloque-cab">
+        <h3 class="j-titulo">Estamos en contacto</h3>
+        <span class="j-pts" [class.j-pts--ganado]="ganado('contacto')">{{ ganado('contacto') ? '✓ Ganado' : '+' + puntos('contacto') }}</span>
+      </header>
+      <div class="j-campo">
+        <label for="cp-tel">Teléfono</label>
+        <input id="cp-tel" class="field-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"
+               placeholder="3001234567" [value]="telefono()" (input)="telefono.set($any($event.target).value)" />
+        <small>Solo para que la alcaldía pueda contactarte sobre tus aportes.</small>
+      </div>
+      <div class="j-acciones">
+        @if (mensaje(); as m) { @if (m.bloque === 'contacto') { <span class="j-msg" [class.j-msg--ok]="m.ok" [class.j-msg--error]="!m.ok">{{ m.texto }}</span> } }
+        <button type="button" class="btn-primary" (click)="guardar('contacto')" [disabled]="guardando() !== null || !telefonoValido()">
+          {{ guardando() === 'contacto' ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Autorización del perfil ampliado ───────────────── -->
+    @if (!aut().perfil) {
+      <label class="j-autoriza">
+        <input type="checkbox" (change)="autorizar('perfil', $any($event.target).checked)" />
+        <span>Para guardar los bloques «Cuéntanos de ti» y «Lo que me mueve», autorizo el tratamiento de esos datos
+          para que la alcaldía conozca, de forma agregada, quiénes participan (Ley 1581 de 2012).
+          <a routerLink="/privacidad" target="_blank">Política de privacidad</a></span>
+      </label>
+    }
+
+    <!-- ── Sobre ti ────────────────────────────────────────── -->
+    <section class="j-tarjeta cp__bloque" [class.is-ganado]="ganado('sobre_ti')" [class.is-bloqueado]="!aut().perfil">
+      <header class="cp__bloque-cab">
+        <h3 class="j-titulo">Cuéntanos de ti</h3>
+        <span class="j-pts" [class.j-pts--ganado]="ganado('sobre_ti')">{{ ganado('sobre_ti') ? '✓ Ganado' : '+' + puntos('sobre_ti') }}</span>
+      </header>
+      <div class="j-campo">
+        <span class="j-etq">Estrato</span>
+        <div class="j-fichas" role="radiogroup" aria-label="Estrato">
+          @for (e of estratos; track e) {
+            <button type="button" class="j-ficha" role="radio" [attr.aria-checked]="estrato() === e" [class.is-on]="estrato() === e" (click)="estrato.set(e)" [disabled]="!aut().perfil">{{ e }}</button>
+          }
+          <button type="button" class="j-ficha" role="radio" [attr.aria-checked]="estrato() === 'prefiero_no_decir'" [class.is-on]="estrato() === 'prefiero_no_decir'" (click)="estrato.set('prefiero_no_decir')" [disabled]="!aut().perfil">Prefiero no decir</button>
+        </div>
+      </div>
+      <div class="cp__dos">
+        <div class="j-campo">
+          <label for="cp-edu">Nivel educativo</label>
+          <select id="cp-edu" class="field-input" [value]="nivelEdu() ?? ''" (change)="nivelEdu.set($any($event.target).value || null)" [disabled]="!aut().perfil">
+            <option value="">Elige…</option>
+            @for (e of educacion; track e.v) { <option [value]="e.v" [selected]="nivelEdu() === e.v">{{ e.t }}</option> }
+            <option value="prefiero_no_decir" [selected]="nivelEdu() === 'prefiero_no_decir'">Prefiero no decir</option>
+          </select>
+        </div>
+        <div class="j-campo">
+          <label for="cp-prof">Profesión u oficio</label>
+          <input id="cp-prof" class="field-input" type="text" maxlength="120" list="cp-profesiones"
+                 [value]="profesion()" (input)="profesion.set($any($event.target).value)" [disabled]="!aut().perfil" />
+          <datalist id="cp-profesiones">@for (p of profesiones; track p) { <option [value]="p"></option> }</datalist>
+        </div>
+      </div>
+      <div class="j-acciones">
+        @if (mensaje(); as m) { @if (m.bloque === 'sobre_ti') { <span class="j-msg" [class.j-msg--ok]="m.ok" [class.j-msg--error]="!m.ok">{{ m.texto }}</span> } }
+        <button type="button" class="btn-primary" (click)="guardar('sobre_ti')" [disabled]="guardando() !== null || !aut().perfil || !sobreTiValido()">
+          {{ guardando() === 'sobre_ti' ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Intereses ───────────────────────────────────────── -->
+    <section class="j-tarjeta cp__bloque" [class.is-ganado]="ganado('intereses')" [class.is-bloqueado]="!aut().perfil">
+      <header class="cp__bloque-cab">
+        <h3 class="j-titulo">Lo que me mueve</h3>
+        <span class="j-pts" [class.j-pts--ganado]="ganado('intereses')">{{ ganado('intereses') ? '✓ Ganado' : '+' + puntos('intereses') }}</span>
+      </header>
+      <p class="j-sub">Los temas del plan de desarrollo que más te interesan.</p>
+      <div class="j-fichas">
+        @for (s of sectores(); track s.codigo) {
+          <button type="button" class="j-ficha" [class.is-on]="temas().includes(s.codigo)" [attr.aria-pressed]="temas().includes(s.codigo)"
+                  (click)="alternarTema(s.codigo)" [disabled]="!aut().perfil">{{ s.nombre }}</button>
+        }
+      </div>
+      <div class="j-acciones">
+        @if (mensaje(); as m) { @if (m.bloque === 'intereses') { <span class="j-msg" [class.j-msg--ok]="m.ok" [class.j-msg--error]="!m.ok">{{ m.texto }}</span> } }
+        <button type="button" class="btn-primary" (click)="guardar('intereses')" [disabled]="guardando() !== null || !aut().perfil || !temas().length">
+          {{ guardando() === 'intereses' ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Población (dato sensible) ───────────────────────── -->
+    <section class="j-tarjeta cp__bloque" [class.is-ganado]="ganado('poblacion')">
+      <header class="cp__bloque-cab">
+        <h3 class="j-titulo">Todas las voces</h3>
+        <span class="j-pts" [class.j-pts--ganado]="ganado('poblacion')">{{ ganado('poblacion') ? '✓ Ganado' : '+' + puntos('poblacion') }}</span>
+      </header>
+      <p class="j-sub">¿Haces parte de alguno de estos grupos? Es opcional y «Prefiero no responder» también suma los puntos.
+        Nadie más ve tu respuesta: la alcaldía solo recibe totales.</p>
+      @if (!aut().datos_sensibles) {
+        <label class="j-autoriza">
+          <input type="checkbox" (change)="autorizar('datos_sensibles', $any($event.target).checked)" />
+          <span>Autorizo de forma expresa el tratamiento de este dato sensible, solo para estadísticas agregadas de
+            participación. Sé que no estoy obligado a responder (Ley 1581 de 2012, art. 6).</span>
+        </label>
+      }
+      <div class="j-fichas">
+        @for (p of poblaciones; track p.v) {
+          <button type="button" class="j-ficha" [class.is-on]="poblacion().includes(p.v)" [attr.aria-pressed]="poblacion().includes(p.v)"
+                  (click)="alternarPoblacion(p.v)" [disabled]="!aut().datos_sensibles">{{ p.t }}</button>
+        }
+        <button type="button" class="j-ficha" [class.is-on]="poblacion().includes('ninguna')" (click)="alternarPoblacion('ninguna')" [disabled]="!aut().datos_sensibles">Ninguno</button>
+        <button type="button" class="j-ficha" [class.is-on]="poblacion().includes('prefiero_no_decir')" (click)="alternarPoblacion('prefiero_no_decir')" [disabled]="!aut().datos_sensibles">Prefiero no responder</button>
+      </div>
+      <div class="j-acciones">
+        @if (mensaje(); as m) { @if (m.bloque === 'poblacion') { <span class="j-msg" [class.j-msg--ok]="m.ok" [class.j-msg--error]="!m.ok">{{ m.texto }}</span> } }
+        <button type="button" class="btn-primary" (click)="guardar('poblacion')" [disabled]="guardando() !== null || !aut().datos_sensibles || !poblacion().length">
+          {{ guardando() === 'poblacion' ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Retirar autorizaciones ──────────────────────────── -->
+    @if (aut().perfil || aut().datos_sensibles) {
+      <p class="cp__retiro">
+        @if (aut().perfil) { <button type="button" class="j-enlace" (click)="autorizar('perfil', false)">Retirar la autorización del perfil ampliado</button> }
+        @if (aut().datos_sensibles) { <button type="button" class="j-enlace" (click)="autorizar('datos_sensibles', false)">Retirar la autorización de población y borrar mi respuesta</button> }
+      </p>
+    }
+  </div>
+}

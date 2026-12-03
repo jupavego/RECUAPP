@@ -1,8 +1,27 @@
 <div class="panel">
   <div class="panel-header">
     <h1 class="panel-title">Mi perfil</h1>
-    <a routerLink="/app" class="btn-back">Volver</a>
+    @if (juego.puntaje(); as p) {
+      <span class="perfil-pts" [title]="'Nivel ' + (p.nivel?.nombre ?? 'Semilla')">{{ p.nivel?.nombre ?? 'Semilla' }} · <b>{{ p.puntos }}</b> pts</span>
+    }
   </div>
+
+  <div class="perfil-pestanas" role="tablist" aria-label="Secciones del perfil">
+    @for (t of pestanas; track t.id; let i = $index) {
+      <button type="button" role="tab" class="perfil-pestana" [id]="'pestana-' + t.id"
+              [class.is-on]="pestana() === t.id" [attr.aria-selected]="pestana() === t.id"
+              [attr.tabindex]="pestana() === t.id ? 0 : -1" aria-controls="perfil-panel"
+              (click)="ir(t.id)" (keydown)="alTeclearPestana($event, i)">{{ t.t }}</button>
+    }
+  </div>
+
+  <div id="perfil-panel" role="tabpanel" [attr.aria-labelledby]="'pestana-' + pestana()">
+  @switch (pestana()) {
+    @case ('puntos')    { <app-mis-puntos (ir)="ir($event)" /> }
+    @case ('insignias') { <app-mis-insignias /> }
+    @case ('perfil')    { <app-completa-perfil (ir)="ir($event)" /> }
+    @case ('aportes')   { <app-mis-aportes /> }
+    @default {
 
   <!-- ── Foto de perfil ─────────────────────────────────────────────────── -->
   <section class="edit-section">
@@ -217,5 +236,9 @@
     <p class="profile-danger__text">Cierra tu sesión en este dispositivo.</p>
     <button class="btn-danger" (click)="logout()">Cerrar sesión</button>
   </section>
+
+    }
+  }
+  </div>
 
 </div>

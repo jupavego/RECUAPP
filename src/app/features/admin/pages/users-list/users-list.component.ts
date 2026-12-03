@@ -4,6 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AdminService } from '../../services/admin.service';
 import { Profile, UserRole } from '../../../../core/models/profile.model';
+import { Referencia } from '../../../../core/models/juego.model';
+import { JuegoService } from '../../../../core/services/juego.service';
+import { SupabaseService } from '../../../../core/services/supabase.service';
 
 @Component({
   selector: 'app-users-list',
@@ -15,6 +18,11 @@ import { Profile, UserRole } from '../../../../core/models/profile.model';
 })
 export class UsersListComponent implements OnInit {
   private adminService = inject(AdminService);
+  private juego        = inject(JuegoService);
+  private supabase     = inject(SupabaseService);
+
+  /** dependencias del piloto, para asignar la de cada funcionario */
+  dependencias = signal<Referencia[]>([]);
 
   users      = signal<Profile[]>([]);
   loading    = signal(true);
@@ -36,6 +44,7 @@ export class UsersListComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.users.set(await this.adminService.getUsers());
+    this.juego.referencias('dependencia').then(d => this.dependencias.set([...d].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')))).catch(() => {});
     this.loading.set(false);
   }
 
@@ -48,9 +57,17 @@ export class UsersListComponent implements OnInit {
     }
   }
 
+  // Solo un admin cambia la dependencia de un funcionario (trigger proteger_perfil_juego, 013).
+  async onDependenciaChange(user: Profile, dependencia: string): Promise<void> {
+    const cambios = { dependencia: dependencia || null, dane: '05308' };
+    const { error } = await this.supabase.from('profiles').update(cambios).eq('id', user.id);
+    if (!error) this.users.update(us => us.map(u => u.id === user.id ? { ...u, ...cambios } : u));
+  }
+
   roleBadgeClass(role: string): string {
     const map: Record<string, string> = {
-      admin:    'badge--admin',
+      admin:       'badge--admin',
+      funcionario: 'badge--success',
       user:     'badge--client',
     };
     return map[role] ?? '';

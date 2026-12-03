@@ -16,8 +16,11 @@
   <div class="user-widget__info">
     <span class="user-widget__name">{{ displayName }}</span>
     <span class="user-widget__role">
-      @if (session.isAdmin())    { Administrador }
-      @if (session.isUser())     { Usuario }
+      @if (session.isAdmin()) { Administrador }
+      @else if (session.role() === 'funcionario') { Funcionario }
+      @else if (juego.puntaje()) { {{ juego.puntaje()?.nivel?.nombre ?? 'Semilla' }} }
+      @else { Usuario }
+      @if (juego.puntaje(); as p) { <span class="user-widget__pts">· {{ p.puntos }} pts</span> }
     </span>
   </div>
 
@@ -34,6 +37,18 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         Mi perfil
       </a>
+
+      <a routerLink="/profile" [queryParams]="{ pestana: 'insignias' }" class="user-widget__dropdown-item" (click)="closeMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+        Mis logros
+      </a>
+
+      @if (!session.profile()?.registro_completo && !session.isAdmin()) {
+        <a routerLink="/auth/completar" class="user-widget__dropdown-item user-widget__dropdown-item--cta" (click)="closeMenu()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7M12 14c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg>
+          Completa tu registro (+10)
+        </a>
+      }
 
       @if (session.isAdmin()) {
         <a routerLink="/admin/dashboard" class="user-widget__dropdown-item" (click)="closeMenu()">

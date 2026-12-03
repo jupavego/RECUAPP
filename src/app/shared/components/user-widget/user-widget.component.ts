@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, HostListener, inject, s
 import { RouterModule } from '@angular/router';
 import { SessionService } from '../../../core/services/session.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { JuegoService } from '../../../core/services/juego.service';
 
 @Component({
   selector: 'app-user-widget',
@@ -14,6 +15,7 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class UserWidgetComponent {
   readonly session = inject(SessionService);
+  readonly juego   = inject(JuegoService);
   private auth     = inject(AuthService);
   private el       = inject(ElementRef);
 

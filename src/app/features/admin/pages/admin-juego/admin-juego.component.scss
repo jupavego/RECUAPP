@@ -1,0 +1,88 @@
+@use '../../admin.styles' as *;
+
+.aj {
+  &__aviso {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--color-background-success);
+    color: var(--color-text-success);
+    font-size: .9rem;
+    &.is-error { background: var(--color-background-danger); color: var(--color-text-danger); }
+  }
+
+  &__seccion { display: flex; flex-direction: column; gap: 10px; }
+  &__titulo { margin: 0; font-size: 1rem; font-weight: 600; }
+  &__nota { margin: 0; font-size: .85rem; color: var(--color-text-secondary); }
+
+  &__tabla td { padding: .75rem 1rem; }
+  &__inactivo td { opacity: .55; }
+
+  &__niveles { display: flex; flex-wrap: wrap; gap: 6px; }
+  &__nivel {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 6px;
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: 8px;
+    font-size: .8rem;
+    input {
+      width: 52px;
+      padding: 3px 5px;
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: 6px;
+      background: var(--color-background-primary);
+      color: var(--color-text-primary);
+      font: inherit;
+    }
+  }
+
+  &__btn { padding: 6px 14px; font-size: .85rem; }
+
+  &__interruptor {
+    position: relative;
+    width: 44px;
+    height: 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-border-tertiary);
+    cursor: pointer;
+    transition: background .2s ease;
+    i {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .2s ease;
+    }
+    &.is-on { background: #4FA22E; i { transform: translateX(18px); } }
+  }
+
+  &__manual {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    > * { min-height: 40px; }
+    .filter-input { flex: 1 1 200px; }
+  }
+  &__num { flex: 0 0 90px !important; }
+
+  &__pob {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 6px 16px;
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--color-border-tertiary);
+      font-size: .88rem;
+    }
+  }
+}

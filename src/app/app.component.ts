@@ -8,11 +8,13 @@ import { filter, map } from 'rxjs/operators';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { esRecorrido } from './core/recorrido';
 import { ContadorVisitasService } from './core/services/contador-visitas.service';
+import { JuegoService } from './core/services/juego.service';
+import { AvisoLogroComponent } from './shared/components/aviso-logro/aviso-logro.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, ConsentBannerComponent, CommonModule],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, ConsentBannerComponent, AvisoLogroComponent, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -38,6 +40,8 @@ export class AppComponent {
 
   constructor() {
     inject(ContadorVisitasService).iniciar();
+    // puntos y logros: arranca con la sesión (registra la visita del día y anuncia lo nuevo)
+    inject(JuegoService);
 
     // Cada página nueva arranca arriba, como antes, salvo las secciones del recorrido (las desplaza la propia página)
     // y los enlaces con fragmento (los baja el enrutador hasta su ancla).

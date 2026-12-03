@@ -1,2 +1,45 @@
 @use '../../client.styles' as *;
 @use '../../panel.styles' as *;
+
+// puntos y nivel junto al título
+.perfil-pts {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #E0B33A 18%, transparent);
+  color: #8a6510;
+  font-size: .88rem;
+  font-weight: 600;
+  b { font-size: 1rem; }
+}
+
+// pestañas del perfil: desplazables en móvil, 44 px de alto
+.perfil-pestanas {
+  display: flex;
+  gap: 4px;
+  margin: -1rem 0 1.5rem;
+  border-bottom: 1.5px solid var(--color-brand-border, #C8D9C0);
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.perfil-pestana {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s ease, border-color .2s ease;
+
+  &:hover { color: var(--color-text-primary); }
+  &.is-on { color: #2F7D45; border-bottom-color: #4FA22E; }
+  &:focus-visible { outline: 2px solid #66AA33; outline-offset: -2px; border-radius: 8px 8px 0 0; }
+}

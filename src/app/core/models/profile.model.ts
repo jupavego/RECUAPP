@@ -1,6 +1,8 @@
 // Para añadir roles: agrégalos aquí, en el enum SQL (supabase/migrations/001),
 // en ROLE_ROUTES (auth.service.ts) y en la whitelist de handle_new_user().
-export type UserRole = 'user' | 'admin';
+import { Audiencia, Sexo } from './juego.model';
+
+export type UserRole = 'user' | 'admin' | 'funcionario';
 
 export interface Profile {
   id: string;
@@ -9,4 +11,12 @@ export interface Profile {
   avatar_url: string | null;
   phone: string | null;
   created_at: string;
+  // gamificación (013)
+  audiencia: Audiencia;
+  dane: string | null;
+  dependencia: string | null;
+  sexo: Sexo | null;
+  descripcion: string | null;
+  etiquetas: string[];
+  registro_completo: boolean;
 }

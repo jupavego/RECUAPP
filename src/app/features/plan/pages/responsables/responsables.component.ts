@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { TemaService } from '../../../../core/services/tema.service';
+import { JuegoService } from '../../../../core/services/juego.service';
 import { Dependencia, ENTIDAD_PILOTO, Funcionario, PlanAccion, PlanAccionDependencia, PlanEntidad, PlanService, ProyectoPlanAccion, ProyectoZona, Seguimiento, ZonasPlan, daneDeRuta } from '../../services/plan.service';
 import { FilaProducto, Resumen, atmosferaDe, construirResumen, construirResumenes, matizDe } from './responsables.datos';
 import { icono3d } from '../../services/iconos-3d';
@@ -96,6 +97,7 @@ export class ResponsablesComponent {
   @HostBinding('class.tema-oscuro') get oscuro(): boolean { return this.tema.oscuro(); }
 
   /** responsable de la ruta /responsables/:dep */
+  private readonly juego = inject(JuegoService);
   readonly depId = toSignal(this.ruta.paramMap.pipe(map(p => p.get('dep'))), { initialValue: this.ruta.snapshot.paramMap.get('dep') });
   readonly pestana = signal<Pestana>('panorama');
   readonly anios = ANIOS;
@@ -119,6 +121,8 @@ export class ResponsablesComponent {
   constructor() {
     // al cambiar de dependencia se vuelve al panorama y los filtros arrancan limpios
     effect(() => { this.depId(); untracked(() => { this.pestana.set('panorama'); this.limpiarFiltros(); }); });
+    // gamificación: abrir la ficha de una dependencia cuenta para «Conoce tu alcaldía» (la base valida el id)
+    effect(() => { const id = this.depId(); if (id) untracked(() => void this.juego.registrar('vio_secretaria', id)); });
   }
   private readonly poco = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
