@@ -98,7 +98,7 @@ export class OrganigramaComponent {
       if (el) requestAnimationFrame(() => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; });
     });
   }
-  /** dentro de otra vista (Responsables): el título lo pone la sección que lo contiene */
+  /** dentro de otra vista (la ventana del plan): el título lo pone quien lo contiene */
   readonly incrustado = input(false);
 
   readonly dane = toSignal(daneDeRuta(this.ruta), { initialValue: ENTIDAD_PILOTO });

@@ -22,10 +22,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/plan/pages/responsables/responsables.component').then(m => m.ResponsablesComponent),
   },
-  // el organigrama ahora vive debajo del pueblo de responsables; los enlaces viejos llevan a esa sección
+  // el organigrama ahora se abre en una ventana desde Responsables, en el plan; los enlaces viejos la abren
   {
     path: 'plan/:dane/organigrama',
-    redirectTo: () => inject(Router).createUrlTree(['/responsables'], { fragment: 'organigrama' }),
+    redirectTo: () => inject(Router).createUrlTree(['/plan'], { fragment: 'organigrama' }),
   },
   {
     path: 'plan/:dane',

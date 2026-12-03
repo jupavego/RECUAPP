@@ -10,7 +10,7 @@
           <button type="button" [class.on]="vista() === 'loto'" (click)="vista.set('loto')">Loto</button>
           <button type="button" [class.on]="vista() === 'arbol'" (click)="vista.set('arbol')">Árbol</button>
         </div>
-        <a class="org__volver" [routerLink]="['/plan', dane()]">Ver plan de desarrollo</a>
+        @if (!incrustado()) { <a class="org__volver" [routerLink]="['/plan', dane()]">Ver plan de desarrollo</a> }
       </div>
     </header>
 

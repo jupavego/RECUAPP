@@ -169,7 +169,32 @@
 
       <!-- Responsables -->
       <article data-ico="responsables" id="responsables" class="tarjeta tarjeta--ancha" [class.tarjeta--abierta]="abierta() === 'responsables'">
-        <h2>Responsables <span class="cuenta">{{ raices().length }} dependencias</span></h2>
+        <h2>Responsables <span class="cuenta">{{ raices().length }} dependencias</span>
+          <!-- el organigrama vive en una ventana aparte: en el escritorio, centrada; en el teléfono, a pantalla completa -->
+          <button type="button" class="org-cta" aria-haspopup="dialog" [attr.aria-expanded]="orgAbierto()" (click)="abrirOrganigrama()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="9" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5M12 12v5"/></svg>
+            <span><span class="org-cta__ver">Ver el </span>organigrama</span>
+          </button>
+        </h2>
+        <dialog #dlgOrg class="org-dlg" aria-labelledby="org-dlg-t" (close)="alCerrarOrganigrama()" (click)="clicFondoOrg($event)">
+          <div class="org-dlg__panel">
+            <header class="org-dlg__cab">
+              <span class="org-dlg__insignia" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="9" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5M12 12v5"/></svg>
+              </span>
+              <div class="org-dlg__tit">
+                <span class="org-dlg__ojo">¿Quién responde a quién?</span>
+                <h2 id="org-dlg-t">Así se organiza la alcaldía</h2>
+              </div>
+              <button type="button" class="org-dlg__cerrar" aria-label="Cerrar el organigrama" (click)="cerrarOrganigrama()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </header>
+            <div class="org-dlg__cuerpo">
+              @if (orgAbierto()) { <app-organigrama [incrustado]="true" /> }
+            </div>
+          </div>
+        </dialog>
         <details class="como">
           <summary>Cómo se lee esta sección</summary>
           <p class="nota">Las dependencias de la alcaldía, tomadas de su sitio web. El anillo de cada responsable muestra su porcentaje de los {{ p.productos.length }} productos del plan; un producto con varios responsables cuenta en cada uno.</p>

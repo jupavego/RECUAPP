@@ -929,3 +929,86 @@ html { scroll-behavior: smooth; }
 
 // 16 px evita que iOS acerque la pantalla al tocar el buscador
 @media (max-width: 640px) { .buscar { font-size: 16px; } }
+
+// ── Organigrama: botón en la esquina de Responsables y ventana aparte ──
+// el botón cierra la cabecera (después del contador); en el tema botánico la línea de luz queda entre el título y el contador
+.org-cta {
+  --c: var(--acento, #3A8F8A);
+  order: 4; margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 16px 0 12px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: .84rem; font-weight: 700; letter-spacing: 0; white-space: nowrap;
+  color: color-mix(in srgb, var(--c) 72%, #0E1F1C); background: color-mix(in srgb, var(--c) 9%, var(--color-background-primary, #fff));
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 18%, transparent);
+  transition: background .2s ease, color .2s ease, transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s ease;
+  svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  &:hover { background: var(--c); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 18px color-mix(in srgb, var(--c) 32%, transparent); }
+  &:hover svg { transform: rotate(-8deg) scale(1.08); }
+  &:focus-visible { outline: 3px solid color-mix(in srgb, var(--c) 70%, #E0B33A); outline-offset: 2px; }
+}
+:host(.tema-oscuro) .org-cta { color: color-mix(in srgb, var(--c) 30%, #F4F8EE); background: color-mix(in srgb, var(--c) 18%, #121A14); }
+:host(.tema-oscuro) .org-cta:hover { color: #fff; background: var(--c); }
+@media (pointer: coarse) { .org-cta { min-height: 44px; } }
+
+// ventana: centrada y amplia en el escritorio
+.org-dlg {
+  width: min(1180px, calc(100vw - 48px)); height: min(880px, calc(100dvh - 48px)); max-width: none; max-height: none;
+  margin: auto; padding: 0; border: 0; background: transparent; color: inherit; overflow: visible;
+  &::backdrop { background: rgb(16 28 20 / .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  &__panel {
+    height: 100%; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px;
+    background: var(--color-page-bg, #FCF9F6); color: var(--color-text-primary, #1a1a1a);
+    border: 1px solid #C8D9C0; box-shadow: 0 30px 80px rgb(10 25 15 / .35);
+  }
+  &__cab {
+    flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 16px 12px 22px;
+    border-bottom: 1px solid color-mix(in srgb, #7FA83A 25%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, #7FA83A 12%, transparent), transparent);
+  }
+  // insignia en hoja, la misma que llevaba la sección en Responsables
+  &__insignia { flex: none; width: 46px; height: 46px; display: grid; place-items: center; color: #fff;
+    border-radius: 6px 50% 50% 50%; background: linear-gradient(140deg, #A6D65A, #7FA83A 45%, #3F7A35);
+    box-shadow: 0 8px 20px rgb(127 168 58 / .35), inset 0 -3px 0 rgb(0 0 0 / .08);
+    svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } }
+  &__tit { flex: 1; min-width: 0; }
+  &__ojo { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5E8A2A; }
+  // el h2 de la ventana no lleva la ficha ni la línea de las tarjetas
+  &__tit h2 { display: block; margin: 2px 0 0; font-size: clamp(1.1rem, 2.4vw, 1.5rem); line-height: 1.15; color: #243746;
+    &::before, &::after { content: none; } }
+  &__cerrar { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #C8D9C0; border-radius: 50%;
+    background: var(--color-background-primary, #fff); color: #29422F; cursor: pointer; transition: background .2s ease, transform .2s ease;
+    svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    &:hover { background: #29422F; color: #fff; transform: rotate(90deg); }
+    &:focus-visible { outline: 3px solid #66AA33; outline-offset: 2px; } }
+  &__cuerpo { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+:host(.tema-oscuro) .org-dlg__panel { background: #16201A; border-color: #2F4533; }
+:host(.tema-oscuro) .org-dlg__tit h2 { color: #eaf3e4; }
+:host(.tema-oscuro) .org-dlg__ojo { color: #a9cf8f; }
+:host(.tema-oscuro) .org-dlg__cerrar { background: #233229; border-color: #2F4533; color: #eaf3e4; }
+
+// en el teléfono: pantalla completa, sube desde abajo y la cabecera se queda arriba; el dibujo se recorre de lado
+@media (max-width: 640px) {
+  .org-cta { padding: 0 14px 0 10px; }
+  .org-cta__ver { display: none; }
+  .org-dlg { width: 100vw; height: 100dvh; margin: 0; inset: 0; }
+  .org-dlg__panel { border-radius: 0; border: 0; }
+  .org-dlg__cab { padding: max(10px, env(safe-area-inset-top)) 12px 10px 14px; gap: 10px; }
+  .org-dlg__insignia { width: 38px; height: 38px; svg { width: 19px; height: 19px; } }
+  .org-dlg__cuerpo { padding-bottom: env(safe-area-inset-bottom); }
+}
+// en pantallas muy angostas el botón baja a su propia línea, debajo del título
+@media (max-width: 400px) {
+  #responsables > h2 { flex-wrap: wrap; }
+  .org-cta { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .org-dlg[open] { animation: orgEntra .32s cubic-bezier(.2, .9, .3, 1); }
+  .org-dlg[open]::backdrop { animation: orgFondo .25s ease-out; }
+  @media (max-width: 640px) { .org-dlg[open] { animation-name: orgSube; } }
+  @keyframes orgEntra { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+  @keyframes orgSube { from { transform: translateY(100%); } }
+  @keyframes orgFondo { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .org-cta, .org-cta svg, .org-dlg__cerrar { transition: none; } }

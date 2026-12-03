@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, HostBinding, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostBinding, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { TemaService } from '../../../../core/services/tema.service';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
-import { catchError, of, switchMap } from 'rxjs';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { catchError, filter, of, switchMap } from 'rxjs';
+import { OrganigramaComponent } from '../organigrama/organigrama.component';
 import { matizDe } from '../responsables/responsables.datos';
 import { icono3d as rutaIcono3d } from '../../services/iconos-3d';
 import { CargadorComponent } from '../../../../shared/components/cargador/cargador.component';
@@ -38,7 +39,7 @@ type Tarjeta = 'lineas' | 'sectores' | 'programas' | 'resultado' | 'responsables
   selector: 'app-plan',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CargadorComponent],
+  imports: [CargadorComponent, OrganigramaComponent],
   templateUrl: './plan.component.html',
   styleUrl: './plan.component.scss',
 })
@@ -74,7 +75,35 @@ export class PlanComponent {
     if (q === 'botanico' || q === 'oscuro') this.tema.fijar(q);
     // al cargar el plan, deja el icono de la tarjeta inicial en el centro de la tira
     effect(() => { if (this.ordenCarrusel().length) setTimeout(() => this.centrarIcono(), 120); });
+    // /plan#organigrama (y la ruta vieja /plan/:dane/organigrama) abre la ventana del organigrama
+    // (se espera a que el plan cargue y la ventana exista)
+    this.orgPendiente.set(this.router.url.split('#')[1] === 'organigrama');
+    this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd), takeUntilDestroyed())
+      .subscribe(e => { if (e.urlAfterRedirects.split('#')[1] === 'organigrama') this.orgPendiente.set(true); });
+    effect(() => { if (this.orgPendiente() && this.dlgOrg()) { this.orgPendiente.set(false); this.abrirOrganigrama(); } });
+    // si se sale de la vista con la ventana abierta (p. ej. al tocar un nodo), la página vuelve a desplazarse
+    inject(DestroyRef).onDestroy(() => document.documentElement.classList.remove('org-modal-abierto'));
   }
+
+  /** Organigrama en ventana: se abre desde el botón de la cabecera de Responsables */
+  private readonly dlgOrg = viewChild<ElementRef<HTMLDialogElement>>('dlgOrg');
+  readonly orgAbierto = signal(false);
+  private readonly orgPendiente = signal(false);
+  abrirOrganigrama(): void {
+    const d = this.dlgOrg()?.nativeElement;
+    if (!d || d.open) return;
+    this.orgAbierto.set(true);
+    d.showModal();
+    document.documentElement.classList.add('org-modal-abierto');
+  }
+  cerrarOrganigrama(): void { this.dlgOrg()?.nativeElement.close(); }
+  /** el diálogo se cerró (botón, Esc o clic fuera): suelta el contenido y devuelve el desplazamiento */
+  alCerrarOrganigrama(): void {
+    this.orgAbierto.set(false);
+    document.documentElement.classList.remove('org-modal-abierto');
+  }
+  /** un clic sobre el fondo oscuro (el propio <dialog>, fuera del panel) cierra */
+  clicFondoOrg(ev: MouseEvent): void { if (ev.target === ev.currentTarget) this.cerrarOrganigrama(); }
 
   readonly abierta = signal<Tarjeta | null>(null);
 

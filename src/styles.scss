@@ -319,3 +319,6 @@ html.tema-botanico.tema-oscuro {
 /* ── Navegación maestro-detalle: alto de la franja superior. En escritorio no hay franja (cuenta y tema van al pie del panel lateral); en móvil, la barra de módulos ──*/
 :root { --alto-barra: 0px; }
 @media (max-width: 767.98px) { :root { --alto-barra: 60px; } }
+
+// con la ventana del organigrama abierta (plan · Responsables) la página de atrás no se desplaza
+html.org-modal-abierto { overflow: hidden; }
