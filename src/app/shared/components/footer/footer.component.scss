@@ -35,7 +35,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .75rem clamp(1.25rem, 3.5vw, 3rem);
-  padding: .9rem clamp(1rem, 3vw, 2rem);
+  padding: 1rem clamp(1rem, 3vw, 2rem);
 }
 
 /* ── Marca ── */
@@ -81,55 +81,11 @@
   &:hover { color: var(--f-accent); }
 }
 
-/* ── Redes: invitación discreta ── */
+/* ── Redes: discos con el color de cada red, en fila al otro extremo de la franja ── */
 .footer__social {
   --rs-ink: var(--f-ink-soft);
   --rs-accent: var(--f-accent);
-  padding-left: .9rem;
-  border-left: 1px solid var(--f-line);
-}
-
-.footer__links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: .45rem;
-
-  a {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 38px;
-    font-size: .95rem;
-    font-weight: 500;
-    color: var(--f-ink);
-    text-decoration: none;
-    transition: color .2s, padding-left .2s;
-
-    &::before {
-      content: '';
-      width: 0;
-      height: 2px;
-      margin-right: 0;
-      border-radius: 2px;
-      background: var(--f-accent);
-      transition: width .2s, margin-right .2s;
-    }
-
-    &:hover, &:focus-visible {
-      color: var(--f-accent);
-      &::before { width: 14px; margin-right: .5rem; }
-    }
-  }
-}
-
-.footer__links--grid {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .1rem 1.25rem;
+  --rs-fondo: #fffdf9;
 }
 
 /* ── Franja inferior ── */
@@ -178,6 +134,7 @@
 }
 
 /* ── Tema oscuro ── */
+:host-context(body.tema-oscuro) .footer__social { --rs-fondo: #1a2b20; --rs-viveza: 55%; }
 :host-context(html.tema-oscuro) .footer {
   --f-ink: #eaf1e6;
   --f-ink-soft: #b4c2b4;
@@ -193,13 +150,12 @@
 
 @include respond-to($bp-xs) {
   .footer__inner { grid-template-columns: 1fr; gap: 1.5rem; }
-  .footer__links--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
 }
 
 /* ── Pantallas táctiles: cada enlace con al menos 44 px de alto para el dedo ── */
 @media (pointer: coarse) {
   .footer__eyebrow { font-size: .75rem; }
-  .footer__links a, .footer__legal a { min-height: 44px; }
+  .footer__legal a { min-height: 44px; }
   .footer__dev { display: inline-flex; align-items: center; min-height: 44px; }
 }

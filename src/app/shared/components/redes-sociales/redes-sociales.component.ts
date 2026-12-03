@@ -5,12 +5,13 @@ import { SITE } from '../../../data/site.data';
  * Invitación discreta a seguir las redes oficiales (lista en SITE.social).
  * Colores por variables del contenedor: --rs-ink (iconos y texto) y --rs-accent (al pasar el cursor).
  * destacado: versión grande para portadas; cada red se enciende con su propio color al pasar el cursor.
+ * fila (con destacado): los mismos discos, más pequeños y en línea con la etiqueta, para franjas como el pie.
  */
 @Component({
   selector: 'app-redes-sociales',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  host: { '[class.rs--destacado]': 'destacado()' },
+  host: { '[class.rs--destacado]': 'destacado()', '[class.rs--fila]': 'fila()' },
   template: `
     <span class="rs__label">Síguenos</span>
     <ul class="rs__list">
@@ -86,6 +87,12 @@ import { SITE } from '../../../data/site.data';
       background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
     }
     :host(.rs--destacado) .rs__link:active { transform: translateY(-1px) scale(.96); }
+    /* ── Fila: discos medianos junto a la etiqueta ── */
+    :host(.rs--destacado.rs--fila) { flex-direction: row; gap: .9rem; }
+    :host(.rs--destacado.rs--fila) .rs__list { gap: .55rem; }
+    :host(.rs--destacado.rs--fila) .rs__link { width: 42px; height: 42px; }
+    :host(.rs--destacado.rs--fila) .rs__link svg { width: 20px; height: 20px; }
+    @media (pointer: coarse) { :host(.rs--destacado.rs--fila) .rs__link { width: 44px; height: 44px; } }
     @media (prefers-reduced-motion: reduce) {
       :host(.rs--destacado) .rs__link, :host(.rs--destacado) .rs__link:hover { transition: color .2s, background .2s; transform: none; }
     }
@@ -94,4 +101,5 @@ import { SITE } from '../../../data/site.data';
 export class RedesSocialesComponent {
   readonly redes = SITE.social;
   readonly destacado = input(false);
+  readonly fila = input(false);
 }
