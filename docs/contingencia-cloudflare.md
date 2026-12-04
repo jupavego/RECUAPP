@@ -4,11 +4,12 @@ Si Vercel se cae, el sitio sigue en pie desde Cloudflare Pages.
 
 ## Estado actual (4-dic-2026)
 
-- **Copia en línea: https://recuapp-6ca.pages.dev** — proyecto `recuapp` en la cuenta de Cloudflare de recuaapp@gmail.com, creado por **subida directa** (no conectado a GitHub). Es una foto del commit `e1185844`: **no se actualiza sola**.
-- Comprobado: rutas de la app, cabeceras de seguridad, archivos de datos y mapa 3D; Supabase responde desde la copia.
-- **Pendiente:** Google Maps (el mapa 2D no carga en la copia hasta añadir el dominio a la clave) y Supabase Auth (redirect URLs). Turnstile no aplica: en producción no tiene clave.
+- **Copia en línea: https://recuapp-respaldo.pages.dev** — proyecto `recuapp-respaldo` en la cuenta de Cloudflare de recuaapp@gmail.com, **conectado a GitHub** (`jupavego/RECUAPP`, rama `main`; build `npm run build`, salida `dist/recuapp/browser`, `NODE_VERSION=24`). Se publica solo en cada push, igual que Vercel.
+- Comprobado: rutas de la app, cabeceras de seguridad, archivos de datos, mapa 3D y contador de visitas (Supabase responde desde la copia).
+- **Pendiente:** Google Maps (el mapa 2D no carga en la copia hasta añadir `https://recuapp-respaldo.pages.dev/*` a la clave de producción) y Supabase Auth (añadir `https://recuapp-respaldo.pages.dev/**` a Redirect URLs). Turnstile no aplica: en producción no tiene clave.
+- Hay además un proyecto viejo `recuapp` (https://recuapp-6ca.pages.dev) de subida directa, una foto fija del 4-dic; se puede borrar.
 
-### Actualizar la copia a mano
+### Subida a mano (solo si falla la conexión con GitHub)
 
 1. `npm run build`
 2. Comprimir `dist/recuapp/browser` **con rutas de barra normal**. No usar `Compress-Archive` de Windows PowerShell 5.1: guarda `data\poblacion\...` con barra invertida y Cloudflare deja rotos todos los archivos que van dentro de carpetas. Sirve el script de Python con `zipfile` (rutas con `/`), o arrastrar la **carpeta** en lugar del zip.
