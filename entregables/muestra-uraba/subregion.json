@@ -1,0 +1,143 @@
+{
+ "subregion": "Urabá",
+ "municipios": [
+  {
+   "municipio": "Apartadó",
+   "dane": "05045",
+   "paginas": 279,
+   "plan_pdf": "PDM 2024-2027 Apartado.pdf",
+   "alcalde": "Héctor Rangel Palacios Rodríguez",
+   "fem": false,
+   "para": [
+    "alcaldia@apartado.gov.co",
+    "contactenos@apartado.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Arboletes",
+   "dane": "05051",
+   "paginas": 672,
+   "plan_pdf": "PDM 2024-2027 Arboletes.pdf",
+   "alcalde": "Álvaro González Ávila",
+   "fem": false,
+   "para": [
+    "alcaldia@arboletes-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Carepa",
+   "dane": "05147",
+   "paginas": 207,
+   "plan_pdf": "PDM 2024-2027 Carepa.pdf",
+   "alcalde": "Agapito Murillo Palacios",
+   "fem": false,
+   "para": [
+    "alcaldia@carepa-antioquia.gov.co",
+    "contactenos@carepa-antioquia.gov.co",
+    "comunicaciones@carepa-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chigorodó",
+   "dane": "05172",
+   "paginas": 207,
+   "plan_pdf": "PDM 2024-2027 Chigorodo.pdf",
+   "alcalde": "Tulia Irene Ruiz García",
+   "fem": true,
+   "para": [
+    "alcaldia@chigorodo-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Murindó",
+   "dane": "05475",
+   "paginas": 138,
+   "plan_pdf": "PDM 2024-2027 Murindo.pdf",
+   "alcalde": "Emperatriz Mena Palacio",
+   "fem": true,
+   "para": [
+    "alcaldia@murindo-antioquia.gov.co",
+    "contactenos@murindo-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Mutatá",
+   "dane": "05480",
+   "paginas": 206,
+   "plan_pdf": "PDM 2024-2027 Mutata.pdf",
+   "alcalde": "Jairo Enrique Ortiz Palacios",
+   "fem": false,
+   "para": [
+    "alcaldia@mutata-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Necoclí",
+   "dane": "05490",
+   "paginas": 301,
+   "plan_pdf": "PDM 2024-2027 Necocli.pdf",
+   "alcalde": "Guillermo José Cardona Moreno",
+   "fem": false,
+   "para": [
+    "alcaldia@necocli-antioquia.gov.co",
+    "contactenos@necocli-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Pedro de Urabá",
+   "dane": "05665",
+   "paginas": 340,
+   "plan_pdf": "PDM 2024-2027 San Pedro de Uraba.pdf",
+   "alcalde": "Never Jacinto Carvajal Miranda",
+   "fem": false,
+   "para": [
+    "alcaldia@sanpedrodeuraba-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Vigía del Fuerte",
+   "dane": "05873",
+   "paginas": 259,
+   "plan_pdf": "PDM 2024-2027 Vigia del Fuerte.pdf",
+   "alcalde": "Jhoselin Lozano Mena",
+   "fem": true,
+   "para": [
+    "contactenos@vigiadelfuerte-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Turbo",
+   "dane": "05837",
+   "paginas": 379,
+   "plan_pdf": "PDM 2024-2027 Turbo.pdf",
+   "alcalde": "Alejandro Abuchar González",
+   "fem": false,
+   "para": [
+    "alcaldia@turbo-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Juan de Urabá",
+   "dane": "05659",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Julia Esperanza Medrano Coa",
+   "fem": true,
+   "para": [
+    "alcaldia@sanjuandeuraba-antioquia.gov.co",
+    "contactenos@sanjuandeuraba-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  }
+ ]
+}
