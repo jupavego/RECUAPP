@@ -6,7 +6,9 @@ import { SessionService } from './session.service';
 // Cada navegador lleva un id aleatorio, sin datos personales, suma una visita por día de Colombia y
 // recibe un número fijo de visitante en orden de llegada (lo muestra la cápsula de bienvenida del inicio).
 // No cuentan: los navegadores donde entró un admin (quedan marcados para siempre), los abiertos una
-// vez con ?no-contar en la dirección, y localhost (las pruebas de desarrollo).
+// vez con ?no-contar en la dirección, localhost (las pruebas de desarrollo), los robots y navegadores
+// automatizados, y los navegadores nuevos que no hacen ningún gesto de persona (mover el ratón, tocar,
+// desplazarse o teclear): así no suman los rastreadores ni los antivirus que abren los enlaces del correo.
 const CLAVE_ID      = 'recuapp_visitante';
 const CLAVE_EXCLUIR = 'recuapp_no_contar';
 
@@ -86,6 +88,33 @@ export class ContadorVisitasService {
       return;
     }
 
+    // Robots declarados o navegadores automatizados: ven el número, no suman.
+    if (esRobot()) {
+      this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
+        if (!error && data != null) this.numero.set(Number(data));
+      });
+      return;
+    }
+
+    // Quien ya tiene id pasó antes la prueba de persona: suma su visita del día enseguida.
+    if (leer(CLAVE_ID)) { this.enviarVisita(); return; }
+
+    // Navegador nuevo: los rastreadores y los antivirus de correo cargan la página sin tocarla.
+    // Mientras no haya un gesto de persona se muestra el número que le tocaría; al primer gesto se registra.
+    this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
+      if (!error && data != null && leer(CLAVE_ID) == null) this.numero.set(Number(data) + 1);
+    });
+    // sin 'scroll': también lo dispara el desplazamiento que hace la propia página al cargar
+    const gestos = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'] as const;
+    const alPrimerGesto = (e: Event) => {
+      if (!e.isTrusted) return;
+      gestos.forEach(g => removeEventListener(g, alPrimerGesto, true));
+      this.enviarVisita();
+    };
+    gestos.forEach(g => addEventListener(g, alPrimerGesto, { capture: true, passive: true }));
+  }
+
+  private enviarVisita(): void {
     let id = leer(CLAVE_ID);
     if (!id) { id = crypto.randomUUID(); guardar(CLAVE_ID, id); }
 
@@ -93,6 +122,15 @@ export class ContadorVisitasService {
       if (!error && data != null) this.numero.set(Number(data));
     });
   }
+}
+
+const UA_ROBOT = /bot|crawl|spider|slurp|scan|preview|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp|telegram|skype|embedly|quora|pinterest|vkshare|w3c_validator|python|curl|wget|java\/|go-http|node-fetch|axios|phantom|selenium|puppeteer|playwright|chrome-lighthouse|gtmetrix|pingdom|uptime|monitor/i;
+
+function esRobot(): boolean {
+  try {
+    if (navigator.webdriver) return true;
+    return UA_ROBOT.test(navigator.userAgent || '');
+  } catch { return false; }
 }
 
 function esLocal(): boolean {
