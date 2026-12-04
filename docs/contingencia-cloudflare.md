@@ -7,7 +7,7 @@ Si Vercel se cae, el sitio sigue en pie desde Cloudflare Pages.
 - **Copia en línea: https://recuapp-respaldo.pages.dev** — proyecto `recuapp-respaldo` en la cuenta de Cloudflare de recuaapp@gmail.com, **conectado a GitHub** (`jupavego/RECUAPP`, rama `main`; build `npm run build`, salida `dist/recuapp/browser`, `NODE_VERSION=24`). Se publica solo en cada push, igual que Vercel.
 - Comprobado: rutas de la app, cabeceras de seguridad, archivos de datos, mapa 3D y contador de visitas (Supabase responde desde la copia).
 - **Pendiente:** Google Maps (el mapa 2D no carga en la copia hasta añadir `https://recuapp-respaldo.pages.dev/*` a la clave de producción) y Supabase Auth (añadir `https://recuapp-respaldo.pages.dev/**` a Redirect URLs). Turnstile no aplica: en producción no tiene clave.
-- Hay además un proyecto viejo `recuapp` (https://recuapp-6ca.pages.dev) de subida directa, una foto fija del 4-dic; se puede borrar.
+- El proyecto de prueba `recuapp` (recuapp-6ca.pages.dev, subida directa) se borró el 4-dic.
 
 ### Subida a mano (solo si falla la conexión con GitHub)
 
