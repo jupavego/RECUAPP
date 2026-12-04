@@ -8,7 +8,7 @@ export const environment = {
   supabaseAnonKey: 'sb_publishable_q6Uw2kOYKC1smmJtMJWAAQ_Nlu4nnpT',
   sentryDsn: '',          // vacío en desarrollo — Sentry solo activo en producción
   turnstileSiteKey: '',   // clave pública de Cloudflare Turnstile (vacío = sin captcha)
-  googleMapsApiKey: 'AIzaSyDbJTm65fipASI_Q93Y_qo3DGIqKhbIoco',   // Maps JavaScript API (clave de Comeren) — restringida a localhost:* en Google Cloud Console
+  googleMapsApiKey: 'AIzaSyBrCBVmykhzYNx8rtzEOefb-YCRowLuX4Y',   // la misma de producción (proyecto recuapp-516717); admite http://localhost:4200/*
   // true = el mapa 2D carga Google Maps solo al abrir la página; false = espera al botón "Cargar mapa" (cada carga se factura)
   mapaGoogleAuto: false,
 };
