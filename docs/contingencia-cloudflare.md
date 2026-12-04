@@ -1,6 +1,20 @@
 # Plan B: copia del sitio en Cloudflare Pages
 
-Si Vercel se cae, el sitio sigue en pie desde Cloudflare Pages. Los dos se publican solos desde el mismo repositorio en cada push a `main`, así que la copia siempre está al día.
+Si Vercel se cae, el sitio sigue en pie desde Cloudflare Pages.
+
+## Estado actual (4-dic-2026)
+
+- **Copia en línea: https://recuapp-6ca.pages.dev** — proyecto `recuapp` en la cuenta de Cloudflare de recuaapp@gmail.com, creado por **subida directa** (no conectado a GitHub). Es una foto del commit `e1185844`: **no se actualiza sola**.
+- Comprobado: rutas de la app, cabeceras de seguridad, archivos de datos y mapa 3D; Supabase responde desde la copia.
+- **Pendiente:** Google Maps (el mapa 2D no carga en la copia hasta añadir el dominio a la clave) y Supabase Auth (redirect URLs). Turnstile no aplica: en producción no tiene clave.
+
+### Actualizar la copia a mano
+
+1. `npm run build`
+2. Comprimir `dist/recuapp/browser` **con rutas de barra normal**. No usar `Compress-Archive` de Windows PowerShell 5.1: guarda `data\poblacion\...` con barra invertida y Cloudflare deja rotos todos los archivos que van dentro de carpetas. Sirve el script de Python con `zipfile` (rutas con `/`), o arrastrar la **carpeta** en lugar del zip.
+3. Cloudflare → Workers & Pages → `recuapp` → **Create deployment** → Production → subir → Deploy site.
+
+Para que se actualice sola hay que crear un proyecto nuevo conectado a GitHub (ver paso 1): un proyecto de subida directa no se puede pasar a Git. La autorización de GitHub debe hacerse con la cuenta **jupavego**, dueña del repositorio.
 
 ## Qué ya está en el repositorio
 
