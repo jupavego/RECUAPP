@@ -1,0 +1,240 @@
+{
+ "subregion": "Occidente",
+ "municipios": [
+  {
+   "municipio": "Abriaquí",
+   "dane": "05004",
+   "paginas": 155,
+   "plan_pdf": "PDM 2024-2027 Abriaqui.pdf",
+   "alcalde": "Daniel Alberto Salas Gallego",
+   "fem": false,
+   "para": [
+    "alcaldia@abriaqui-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Buriticá",
+   "dane": "05113",
+   "paginas": 278,
+   "plan_pdf": "PDM 2024-2027 Buritica (version abril 2024).pdf",
+   "alcalde": "José Luis Rodríguez Úsuga",
+   "fem": false,
+   "para": [
+    "alcaldia@buritica-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Caicedo",
+   "dane": "05125",
+   "paginas": 252,
+   "plan_pdf": "PDM 2024-2027 Caicedo.pdf",
+   "alcalde": "Yúber Felipe Molina Murillo",
+   "fem": false,
+   "para": [
+    "alcaldia@caicedo-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cañasgordas",
+   "dane": "05138",
+   "paginas": 164,
+   "plan_pdf": "PDM 2024-2027 Canasgordas.pdf",
+   "alcalde": "Diego Alonso Vanegas Arango",
+   "fem": false,
+   "para": [
+    "alcaldia@canasgordas-antioquia.gov.co",
+    "contactenos@canasgordas-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Dabeiba",
+   "dane": "05234",
+   "paginas": 188,
+   "plan_pdf": "PDM 2024-2027 Dabeiba.pdf",
+   "alcalde": "Daniel Higuita Herrera",
+   "fem": false,
+   "para": [
+    "alcaldia@dabeiba-antioquia.gov.co",
+    "contactenos@dabeiba-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ebéjico",
+   "dane": "05240",
+   "paginas": 69,
+   "plan_pdf": "PDM 2024-2027 Ebejico (acuerdo 03).pdf",
+   "alcalde": "David Alonso Restrepo Castrillón",
+   "fem": false,
+   "para": [
+    "alcaldia@ebejico-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Frontino",
+   "dane": "05284",
+   "paginas": 316,
+   "plan_pdf": "PDM 2024-2027 Frontino.pdf",
+   "alcalde": "Luz Gabriela Rivera Cano",
+   "fem": true,
+   "para": [
+    "alcaldia@frontino-antioquia.gov.co",
+    "contactenos@frontino-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Giraldo",
+   "dane": "05306",
+   "paginas": 4,
+   "plan_pdf": "PDM 2024-2027 Giraldo (acuerdo 005).pdf",
+   "alcalde": "María Camila Manco Suárez",
+   "fem": true,
+   "para": [
+    "alcaldia@giraldo-antioquia.gov.co",
+    "contactenos@giraldo-antioquia.gov.co"
+   ],
+   "excluir": "el PDF tiene 4 págs.: parece solo el acuerdo"
+  },
+  {
+   "municipio": "Heliconia",
+   "dane": "05347",
+   "paginas": 282,
+   "plan_pdf": "PDM 2024-2027 Heliconia.pdf",
+   "alcalde": "Jorge Alexander Álvarez Arango",
+   "fem": false,
+   "para": [
+    "alcaldia@heliconia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Liborina",
+   "dane": "05411",
+   "paginas": 296,
+   "plan_pdf": "PDM 2024-2027 Liborina.pdf",
+   "alcalde": "Nancy Amparo Avendaño Moreno",
+   "fem": true,
+   "para": [
+    "alcaldia@liborina-antioquia.gov.co",
+    "contactenos@liborina-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Olaya",
+   "dane": "05501",
+   "paginas": 203,
+   "plan_pdf": "PDM 2024-2027 Olaya.pdf",
+   "alcalde": "Jesús David Hernández Londoño",
+   "fem": false,
+   "para": [
+    "alcaldia@olaya-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Peque",
+   "dane": "05543",
+   "paginas": 206,
+   "plan_pdf": "PDM 2024-2027 Peque.pdf",
+   "alcalde": "Emilson de Jesús Hernández Hernández",
+   "fem": false,
+   "para": [
+    "alcaldia@peque-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sabanalarga",
+   "dane": "05628",
+   "paginas": 308,
+   "plan_pdf": "PDM 2024-2027 Sabanalarga.pdf",
+   "alcalde": "César Alonso Cuadros George",
+   "fem": false,
+   "para": [
+    "alcaldia@sabanalarga-antioquia.gov.co",
+    "contactenos@sabanalarga-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Fe de Antioquia",
+   "dane": "05042",
+   "paginas": 140,
+   "plan_pdf": "PDM 2024-2027 Santa Fe de Antioquia.pdf",
+   "alcalde": "Yamid Carvajal Carvajal",
+   "fem": false,
+   "para": [
+    "alcaldia@santafedeantioquia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sopetrán",
+   "dane": "05761",
+   "paginas": 241,
+   "plan_pdf": "PDM 2024-2027 Sopetran.pdf",
+   "alcalde": "Tatiana Alexandra Carballo Hoyos",
+   "fem": true,
+   "para": [
+    "alcaldia@sopetran-antioquia.gov.co",
+    "contactenos@sopetran-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Uramita",
+   "dane": "05842",
+   "paginas": 133,
+   "plan_pdf": "PDM 2024-2027 Uramita.pdf",
+   "alcalde": "Leonardo Úsuga Correa",
+   "fem": false,
+   "para": [
+    "alcaldia@uramita-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Anzá",
+   "dane": "05044",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Juan Guillermo Hincapié Figueroa",
+   "fem": false,
+   "para": [
+    "alcaldia@anza-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  },
+  {
+   "municipio": "Armenia",
+   "dane": "05059",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Martha Libia Parra Gil",
+   "fem": true,
+   "para": [
+    "alcaldia@armenia-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  },
+  {
+   "municipio": "San Jerónimo",
+   "dane": "05656",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Donaldo Fernán Vivares Gallego",
+   "fem": false,
+   "para": [
+    "alcaldia@sanjeronimo-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  }
+ ]
+}
