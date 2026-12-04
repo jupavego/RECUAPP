@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { SupabaseService } from './supabase.service';
+import { baseDeLaRuta } from '../base-ruta';
 
 export interface RegisterData {
   email: string;
@@ -65,7 +66,7 @@ export class AuthService {
     await this.supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin + '/',
+        redirectTo: window.location.origin + baseDeLaRuta(),
       },
     });
   }
@@ -89,13 +90,13 @@ export class AuthService {
     } finally {
       // Reload completo: limpia el estado Angular en memoria,
       // el lock de Supabase y cualquier subscripción activa.
-      window.location.href = '/';
+      window.location.href = baseDeLaRuta();
     }
   }
 
   async recoverPassword(email: string): Promise<AuthResult> {
     const { error } = await this.supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+      redirectTo: `${window.location.origin}${baseDeLaRuta()}auth/reset-password`,
     });
 
     if (error) return { success: false, error: this.mapAuthError(error.message) };

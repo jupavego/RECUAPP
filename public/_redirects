@@ -1,0 +1,3 @@
+# Cloudflare Pages: la raíz lleva a la edición de Girardota, como en vercel.json.
+# Las rutas de la app funcionan con y sin /girardota (src/app/core/base-ruta.ts).
+/  /girardota  302

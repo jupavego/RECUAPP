@@ -6,12 +6,16 @@ import {
 import * as Sentry from '@sentry/angular';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { APP_BASE_HREF } from '@angular/common';
 import { routes } from './app.routes';
+import { baseDeLaRuta } from './core/base-ruta';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
+    // Rutas bajo /girardota cuando se entra por ahí; los archivos siguen en la raíz (core/base-ruta.ts).
+    { provide: APP_BASE_HREF, useFactory: baseDeLaRuta },
     provideRouter(
       routes,
       // anchorScrolling: un enlace con fragmento (p. ej. /quienes-somos#biblioteca) baja hasta esa sección.

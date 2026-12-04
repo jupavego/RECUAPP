@@ -14,7 +14,7 @@ export class DatosJsonService {
   private readonly cache = new Map<string, Observable<unknown>>();
 
   obtener<T>(url: string): Observable<T> {
-    // 'data/x.json' y '/data/x.json' son el mismo archivo (la app vive en la raíz: <base href="/">)
+    // 'data/x.json' y '/data/x.json' son el mismo archivo (los archivos viven en la raíz: <base href="/">, aunque las rutas vayan bajo /girardota)
     const clave = url.replace(/^\/+/, '');
     let o = this.cache.get(clave) as Observable<T> | undefined;
     if (!o) {

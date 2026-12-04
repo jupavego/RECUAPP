@@ -18,10 +18,26 @@ Si Vercel se cae, el sitio sigue en pie desde Cloudflare Pages.
 
 Para que se actualice sola hay que crear un proyecto nuevo conectado a GitHub (ver paso 1): un proyecto de subida directa no se puede pasar a Git. La autorización de GitHub debe hacerse con la cuenta **jupavego**, dueña del repositorio.
 
+## Cambio automático con recuaapp.com (activo desde 4-dic-2026)
+
+Estado: los servidores de nombres ya son de Cloudflare. El Worker `recuaapp-frente` atiende la ruta `*recuaapp.com/*` en modo **fail open**: si el propio Worker falla, la visita pasa directo a Vercel por el registro A. Los registros están en «Proxied», el SSL en «Full» y el certificado universal está activo. Para comprobarlo:
+
+```
+curl -sI https://recuaapp.com/ | grep x-recuapp-origen                               # vercel
+curl -sI https://recuaapp.com/ -H "x-recuapp-forzar: pages" | grep x-recuapp-origen   # pages
+```
+
+Historial de la puesta en marcha:
+
+- El DNS de `recuaapp.com` pasa a Cloudflare: zona en la cuenta recuaapp@gmail.com, servidores `albert.ns.cloudflare.com` y `hazel.ns.cloudflare.com`, que se ponen en Dynadot. El dominio sigue registrado en Dynadot.
+- Registros: A `@` → `216.198.79.1` y CNAME `www` → `8c5e6a8ff3f65898.vercel-dns-017.com`. Quedaron en «DNS only» mientras se cambian los servidores, así que el sitio sigue igual.
+- Después: el Worker `infra/cloudflare-worker/respaldo.js` va delante de `recuaapp.com/*` y `www.recuaapp.com/*`, con los registros en «Proxied». Pide cada página a `recuapp.vercel.app`; si da 5xx o no contesta en 8 s, la pide a `recuaapp.pages.dev`. También manda `www` a `recuaapp.com`. Se prueba con la cabecera `x-recuapp-forzar: pages`, y la respuesta dice de dónde vino en `x-recuapp-origen`.
+
 ## Qué ya está en el repositorio
 
 - **`public/_headers`**: las mismas cabeceras de seguridad (CSP, HSTS, etc.) de `vercel.json`, en el formato de Cloudflare. **No se edita a mano**: lo genera `scripts/generar_headers_cloudflare.mjs` antes de cada `npm run build` (script `prebuild`). Si cambias la CSP, cámbiala en `vercel.json`.
-- **Rutas de la aplicación** (`/mapa`, `/interactuemos/...`): Cloudflare Pages las manda a `index.html` por sí solo mientras no exista un `404.html` en la raíz. Por eso no hay `_redirects`. Ojo: una regla `/* /index.html 200` en Cloudflare se ignora con un aviso de bucle infinito.
+- **Rutas de la aplicación** (`/mapa`, `/interactuemos/...`): Cloudflare Pages las manda a `index.html` por sí solo mientras no exista un `404.html` en la raíz. Ojo: una regla `/* /index.html 200` en Cloudflare se ignora con un aviso de bucle infinito.
+- **`/girardota`** (desde 4-dic-2026): la edición de Girardota vive en `recuaapp.com/girardota`. `vercel.json` redirige allí la raíz y las rutas viejas sin punto (`/mapa3d` → `/girardota/mapa3d`). Los archivos (`/img`, `/data`, `/propuestas`, el build) siguen en la raíz. En Cloudflare, `public/_redirects` solo redirige `/`; las rutas viejas funcionan igual porque la app acepta las dos formas (`src/app/core/base-ruta.ts`).
 - Diferencia menor: Cloudflare quita la extensión `.html` (`/sistema-documental.html` redirige a `/sistema-documental`). Los dos enlaces funcionan.
 
 ## 1. Crear el proyecto en Cloudflare Pages (una sola vez, unos 10 min)

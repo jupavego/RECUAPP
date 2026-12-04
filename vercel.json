@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/girardota",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!girardota(?:/|$)|_vercel/)[^.]*)",
+      "destination": "/girardota/:path",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
