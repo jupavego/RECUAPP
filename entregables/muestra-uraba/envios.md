@@ -4,16 +4,16 @@ Para: listado de alcaldes de la Gobernación (30-oct-2026). CC: contactos.json (
 
 | Municipio | Alcalde(sa) | Para | CC | Estado | Radicado | Respuesta |
 |---|---|---|---|---|---|---|
-| Apartadó | Héctor Rangel Palacios Rodríguez | alcaldia@apartado.gov.co · contactenos@apartado.gov.co | gobierno@apartado.gov.co · educacion@apartado.gov.co | borrador 2026-12-04 | | |
-| Arboletes | Álvaro González Ávila | alcaldia@arboletes-antioquia.gov.co | secretariadeplaneacion@arboletes-antioquia.gov.co | borrador 2026-12-04 | | |
-| Carepa | Agapito Murillo Palacios | alcaldia@carepa-antioquia.gov.co · contactenos@carepa-antioquia.gov.co · comunicaciones@carepa-antioquia.gov.co | planeacion@carepa-antioquia.gov.co · secr.gobierno@carepa-antioquia.gov.co · educacion@carepa-antioquia.gov.co | borrador 2026-12-04 | | |
-| Chigorodó | Tulia Irene Ruiz García | alcaldia@chigorodo-antioquia.gov.co | planeacion@chigorodo-antioquia.gov.co · gobierno@chigorodo-antioquia.gov.co · educacion@chigorodo-antioquia.gov.co | borrador 2026-12-04 | | |
-| Murindó | Emperatriz Mena Palacio | alcaldia@murindo-antioquia.gov.co · contactenos@murindo-antioquia.gov.co | planeacion@murindo-antioquia.gov.co · gobierno@murindo-antioquia.gov.co · educacion@murindo-antioquia.gov.co | borrador 2026-12-04 | | |
-| Mutatá | Jairo Enrique Ortiz Palacios | alcaldia@mutata-antioquia.gov.co | planeacion@mutata-antioquia.gov.co · secretariageneral@mutata-antioquia.gov.co · educacion@mutata-antioquia.gov.co | borrador 2026-12-04 | | |
-| Necoclí | Guillermo José Cardona Moreno | alcaldia@necocli-antioquia.gov.co · contactenos@necocli-antioquia.gov.co | planeacion@necocli-antioquia.gov.co · gobierno@necocli-antioquia.gov.co · educacion@necocli-antioquia.gov.co | borrador 2026-12-04 | | |
-| San Pedro de Urabá | Never Jacinto Carvajal Miranda | alcaldia@sanpedrodeuraba-antioquia.gov.co | planeacion@sanpedrodeuraba-antioquia.gov.co · gobierno@sanpedrodeuraba-antioquia.gov.co · educacion@sanpedrodeuraba-antioquia.gov.co | borrador 2026-12-04 | | |
-| Vigía del Fuerte | Jhoselin Lozano Mena | contactenos@vigiadelfuerte-antioquia.gov.co | planeacion@vigiadelfuerte-antioquia.gov.co | borrador 2026-12-04 | | |
-| Turbo | Alejandro Abuchar González | alcaldia@turbo-antioquia.gov.co | planeacion@turbo-antioquia.gov.co · gobierno@turbo-antioquia.gov.co | borrador 2026-12-04 | | |
+| Apartadó | Héctor Rangel Palacios Rodríguez | alcaldia@apartado.gov.co · contactenos@apartado.gov.co | gobierno@apartado.gov.co · educacion@apartado.gov.co | enviado 2026-12-04 17:36 | | |
+| Arboletes | Álvaro González Ávila | alcaldia@arboletes-antioquia.gov.co | secretariadeplaneacion@arboletes-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| Carepa | Agapito Murillo Palacios | alcaldia@carepa-antioquia.gov.co · contactenos@carepa-antioquia.gov.co · comunicaciones@carepa-antioquia.gov.co | planeacion@carepa-antioquia.gov.co · secr.gobierno@carepa-antioquia.gov.co · educacion@carepa-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| Chigorodó | Tulia Irene Ruiz García | alcaldia@chigorodo-antioquia.gov.co | planeacion@chigorodo-antioquia.gov.co · gobierno@chigorodo-antioquia.gov.co · educacion@chigorodo-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| Murindó | Emperatriz Mena Palacio | alcaldia@murindo-antioquia.gov.co · contactenos@murindo-antioquia.gov.co | planeacion@murindo-antioquia.gov.co · gobierno@murindo-antioquia.gov.co · educacion@murindo-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| Mutatá | Jairo Enrique Ortiz Palacios | alcaldia@mutata-antioquia.gov.co | planeacion@mutata-antioquia.gov.co · secretariageneral@mutata-antioquia.gov.co · educacion@mutata-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| Necoclí | Guillermo José Cardona Moreno | alcaldia@necocli-antioquia.gov.co · contactenos@necocli-antioquia.gov.co | planeacion@necocli-antioquia.gov.co · gobierno@necocli-antioquia.gov.co · educacion@necocli-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| San Pedro de Urabá | Never Jacinto Carvajal Miranda | alcaldia@sanpedrodeuraba-antioquia.gov.co | planeacion@sanpedrodeuraba-antioquia.gov.co · gobierno@sanpedrodeuraba-antioquia.gov.co · educacion@sanpedrodeuraba-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| Vigía del Fuerte | Jhoselin Lozano Mena | contactenos@vigiadelfuerte-antioquia.gov.co | planeacion@vigiadelfuerte-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
+| Turbo | Alejandro Abuchar González | alcaldia@turbo-antioquia.gov.co | planeacion@turbo-antioquia.gov.co · gobierno@turbo-antioquia.gov.co | enviado 2026-12-04 17:36 | | |
 | San Juan de Urabá | Julia Esperanza Medrano Coa | alcaldia@sanjuandeuraba-antioquia.gov.co · contactenos@sanjuandeuraba-antioquia.gov.co | | sin propuesta: falta el plan de desarrollo | | |
 
 ## Notas de datos y contactos (2026-12-04)
