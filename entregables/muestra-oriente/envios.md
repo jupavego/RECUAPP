@@ -5,7 +5,7 @@ Para: listado de alcaldes de la Gobernación (30-oct-2026). CC: contactos.json (
 | Municipio | Alcalde(sa) | Para | CC | Estado | Radicado | Respuesta |
 |---|---|---|---|---|---|---|
 | Abejorral | Manuel Alberto Guzmán Marín | alcalde@abejorral-antioquia.gov.co | planeacion@abejorral-antioquia.gov.co · gobierno@abejorral-antioquia.gov.co · educacion@abejorral-antioquia.gov.co | enviado 2026-12-03 12:44 | | |
-| Alejandría | Gloria Cecilia Naranjo Osorio | alcaldia@alejandria-antioquia.gov.co |  | enviado 2026-12-03 12:44 | | |
+| Alejandría | Gloria Cecilia Naranjo Osorio | alcaldia@alejandria-antioquia.gov.co |  | enviado 2026-12-03 12:44 · reunión agendada | 20260774 (03-dic 15:35) | Planeación asignó reunión virtual el miércoles 9-dic, 8:30 a. m. |
 | Argelia | Diego Alexander López Giraldo | alcaldia@argelia-antioquia.gov.co | gobierno@argelia-antioquia.gov.co | enviado 2026-12-03 12:44 | | |
 | Cocorná | David Alejandro Gómez Hoyos | alcaldia@cocorna-antioquia.gov.co | | sin propuesta: el PDF tiene 4 págs.: parece solo el acuerdo | | |
 | Concepción | Adrián Henao Carvajal | alcaldia@concepcion-antioquia.gov.co | | sin propuesta: el PDF tiene 26 págs.: parece solo el acuerdo | | |
@@ -27,3 +27,13 @@ Para: listado de alcaldes de la Gobernación (30-oct-2026). CC: contactos.json (
 | San Vicente Ferrer | Nelson de Jesús Henao Zapata | alcaldia@sanvicente-antioquia.gov.co | planeacion@sanvicente-antioquia.gov.co · educacion@sanvicente-antioquia.gov.co | enviado 2026-12-03 12:45 | | |
 | Sonsón | Juan Diego Zuluaga Pulgarín | alcalde@sonson-antioquia.gov.co | planeacion@sonson-antioquia.gov.co · secgobierno@sonson-antioquia.gov.co · seceducacion@sonson-antioquia.gov.co | enviado 2026-12-03 12:45 | | |
 | El Santuario | Martín Alberto Duque Gallo | despachoalcaldia@elsantuario-antioquia.gov.co | | sin propuesta: falta el plan de desarrollo | | |
+
+## Revisión de rebotes (2026-12-05)
+Búsqueda en Google de correos alternos, solo de orígenes aceptados.
+- La Ceja: el sitio oficial publica contactenos@laceja-antioquia.gov.co, que no se había usado. El usuario reenvió allí la petición original con el PDF el 2026-12-05 a las 16:26. No rebotó.
+
+## Reunión con Alejandría (respuesta del 2026-12-04)
+- La respuesta llegó a **jupavego@hotmail.com** el viernes 4-dic a las 10:23 a. m., desde planeacion@alejandria-antioquia.gov.co. No llegó a recuaapp@gmail.com.
+- Reunión **virtual** el **miércoles 9 de diciembre de 2026, 8:30 a. m.** (30 min, sin compromiso).
+- Lidera la Secretaría de Planeación e Infraestructura: Ing. Marisol González Gómez.
+- Piden enviar el enlace de la reunión a planeacion@alejandria-antioquia.gov.co y por WhatsApp al 312 288 1816 (número de su firma).

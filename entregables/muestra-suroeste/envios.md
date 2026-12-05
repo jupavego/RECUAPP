@@ -27,3 +27,8 @@ Para: listado de alcaldes de la Gobernación (30-oct-2026). CC: contactos.json (
 | Amagá | Wilser Darío Molina Molina | alcaldia@amaga-antioquia.gov.co | | sin propuesta: falta el plan de desarrollo | | |
 | Andes | Germán Alexander Vélez Orozco | alcaldia@andes-antioquia.gov.co | | sin propuesta: falta el plan de desarrollo | | |
 | Hispania | Orlando Arturo Marín Atehortua | alcaldia@hispania-antioquia.gov.co · contactenos@hispania-antioquia.gov.co | | sin propuesta: falta el plan de desarrollo | | |
+
+## Revisión de rebotes (2026-12-05)
+Búsqueda en Google de correos alternos, solo de orígenes aceptados.
+- Ciudad Bolívar: el sitio publica alcaldia@, que ya lo recibió, y notificacionesjudiciales@, que no es para esto. Nada que reenviar.
+- Tarso: el sitio publica alcaldia@ y gobierno@, que ya lo recibieron. Nada que reenviar.

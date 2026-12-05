@@ -1,0 +1,78 @@
+{
+ "subregion": "Bajo Cauca",
+ "municipios": [
+  {
+   "municipio": "Cáceres",
+   "dane": "05120",
+   "paginas": 203,
+   "plan_pdf": "PDM 2024-2027 Caceres.pdf",
+   "alcalde": "Damiana María Monterrosa Pérez",
+   "fem": true,
+   "para": [
+    "alcaldia@caceres-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Caucasia",
+   "dane": "05154",
+   "paginas": 242,
+   "plan_pdf": "PDM 2024-2027 Caucasia.pdf",
+   "alcalde": "Jhoan Oderis Montes Cortés",
+   "fem": false,
+   "para": [
+    "alcaldia@caucasia-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Bagre",
+   "dane": "05250",
+   "paginas": 255,
+   "plan_pdf": "PDM 2024-2027 El Bagre.pdf",
+   "alcalde": "Marco Fidel Trespalacio Bulloso",
+   "fem": false,
+   "para": [
+    "alcaldia@elbagre-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nechí",
+   "dane": "05495",
+   "paginas": 313,
+   "plan_pdf": "PDM 2024-2027 Nechi.pdf",
+   "alcalde": "Yumaris Patricia Henríquez Banquet",
+   "fem": true,
+   "para": [
+    "alcaldia@nechi-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Zaragoza",
+   "dane": "05895",
+   "paginas": 188,
+   "plan_pdf": "PDM 2024-2027 Zaragoza.pdf",
+   "alcalde": "Andrés Emilio Lujan Monroy",
+   "fem": false,
+   "para": [
+    "alcaldia@zaragoza-antioquia.gov.co",
+    "contactenos@zaragoza-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tarazá",
+   "dane": "05790",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Yomer Fabián Álvarez Correa",
+   "fem": false,
+   "para": [
+    "alcaldia@taraza-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  }
+ ]
+}

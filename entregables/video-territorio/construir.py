@@ -33,7 +33,9 @@ CLIPS = AQUI / ("clips_h" if HORIZ else "clips")
 W, H = (1920, 1080) if HORIZ else (1080, 1920)
 FPS, SR = 30, 44100
 SALIDA = "RECUAPP-video-territorio-escritorio.mp4" if HORIZ else "RECUAPP-video-territorio.mp4"
-MUSICA = AQUI.parent / "video-alcaldes" / "musica_fondo.mp3"   # la pista libre de derechos que el usuario eligió para la marca
+# Música: la pista sintetizada de musica(). La de Pixabay (musinova, «Downtempo Electronic») tiene Content ID
+# (HAAWK) y YouTube bloqueó el Short el 2026-12-04. Para usar otra pista, ponla aquí como musica_fondo.mp3.
+MUSICA = AQUI / "musica_fondo.mp3"   # no existe: suena musica()
 OV = 0.38            # duración de cada transición
 GAP = 0.20           # silencio entre escenas
 LEAD = 0.12          # la voz empieza casi de inmediato (gancho)

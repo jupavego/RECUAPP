@@ -17,3 +17,7 @@ Llamar por el radicado si no hay noticias: martes 15 de diciembre. Vence el plaz
 | Vegachí | José María Ochoa Muñoz | alcaldia@vegachi-antioquia.gov.co · contactenos@vegachi-antioquia.gov.co | 2026-12-02 | | |
 | Yalí | Jhon Jairo Giraldo Posada | alcaldia@yali-antioquia.gov.co | 2026-12-02 | | |
 | Yolombó | Jesús Amador Pérez Palacio | alcaldia@yolombo-antioquia.gov.co | 2026-12-02 | | |
+
+## Revisión de rebotes (2026-12-05)
+Búsqueda en Google de correos alternos, solo de orígenes aceptados.
+- Vegachí: el sitio solo publica alcaldia@, que ya lo recibió, y casajusticia@. Nada que reenviar.

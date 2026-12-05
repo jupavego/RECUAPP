@@ -16,6 +16,14 @@
       "url": "http://localhost:4240"
     },
     {
+      "name": "tablero-campana",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4250", "--bind", "127.0.0.1", "--directory", "entregables/tablero-campana"],
+      "port": 4250,
+      "autoPort": false,
+      "url": "http://localhost:4250"
+    },
+    {
       "name": "recuapp-dev-alt",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start", "--", "--port", "4210"],
