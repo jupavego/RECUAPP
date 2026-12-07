@@ -5,7 +5,8 @@ import { colocar, tamanoIcono } from './aura';
  * Baliza de agenda: la señal de que un espacio público tiene actividad próxima.
  * Un punto rojo con latido, pegado a la parte superior del ícono del espacio como la insignia de una
  * notificación; lleva en el centro el número de actividades programadas. Si el espacio no tiene ícono, el punto flota sobre el sitio.
- * Solo sprites: una textura por cantidad (1…9+) compartida y ninguna asignación por cuadro.
+ * Solo sprites: una textura y un material por cantidad (1…9+) compartidos, ninguna asignación por cuadro y,
+ * lo que queda detrás de la cámara, ni se calcula ni se dibuja.
  */
 
 const ROJO = '#e5322d';
@@ -58,21 +59,24 @@ export function crearBalizas(escena: THREE.Object3D) {
   escena.add(grupo);
 
   const texturas = new Map<number, THREE.CanvasTexture>();
-  const textura = (n: number) => {
+  const materiales = new Map<number, THREE.SpriteMaterial>();
+  /** Material compartido por cantidad: todos los puntos con el mismo número usan el mismo. */
+  const material = (n: number) => {
     const k = Math.min(n, 10);
-    let t = texturas.get(k);
-    if (!t) texturas.set(k, t = texturaBaliza(k));
-    return t;
+    let m = materiales.get(k);
+    if (!m) {
+      const t = texturaBaliza(k);
+      texturas.set(k, t);
+      materiales.set(k, m = new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
+    }
+    return m;
   };
 
   let balizas: Baliza[] = [];
-  const derecha = new THREE.Vector3(), arriba = new THREE.Vector3(), p = new THREE.Vector3();
+  const derecha = new THREE.Vector3(), arriba = new THREE.Vector3(), frente = new THREE.Vector3(), p = new THREE.Vector3();
 
   const vaciar = () => {
-    for (const b of balizas) {
-      grupo.remove(b.sprite);
-      b.sprite.material.dispose();
-    }
+    for (const b of balizas) grupo.remove(b.sprite);   // los materiales son compartidos: se liberan en dispose()
     balizas = [];
   };
 
@@ -81,7 +85,7 @@ export function crearBalizas(escena: THREE.Object3D) {
     poner(datos: BalizaDato[]): void {
       vaciar();
       datos.forEach((d, i) => {
-        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: textura(d.total), transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
+        const sprite = new THREE.Sprite(material(d.total));
         sprite.renderOrder = 13;                    // sobre los íconos (12)
         grupo.add(sprite);
         balizas.push({ ...d, sprite, fase: (i * 0.37) % 1 });
@@ -97,7 +101,12 @@ export function crearBalizas(escena: THREE.Object3D) {
       const cam = camara.position;
       derecha.setFromMatrixColumn(camara.matrixWorld, 0);
       arriba.setFromMatrixColumn(camara.matrixWorld, 1);
+      frente.setFromMatrixColumn(camara.matrixWorld, 2).negate();
       for (const b of balizas) {
+        // detrás de la cámara no se ve: se salta todo el cálculo (con un margen por la altura del ícono)
+        const detras = p.set(b.x - cam.x, b.suelo - cam.y, b.z - cam.z).dot(frente) < -40;
+        b.sprite.visible = !detras;
+        if (detras) continue;
         const d = Math.max(cam.distanceTo(p.set(b.x, b.suelo, b.z)), 1);
         const tamIcono = tamanoIcono(d);
         // latido: un golpe corto y seco cada ~2,4 s, no un vaivén continuo
@@ -118,6 +127,7 @@ export function crearBalizas(escena: THREE.Object3D) {
       if (!grupo.visible) return null;
       let mejor: string | null = null, dMin = FUERA;
       for (const b of balizas) {
+        if (!b.sprite.visible) continue;
         p.copy(b.sprite.position).project(camara);
         if (p.z > 1) continue;                        // detrás de la cámara
         const d = Math.hypot((p.x * 0.5 + 0.5) * ancho - px, (-p.y * 0.5 + 0.5) * alto - py);
@@ -129,6 +139,8 @@ export function crearBalizas(escena: THREE.Object3D) {
     dispose(): void {
       vaciar();
       escena.remove(grupo);
+      materiales.forEach(m => m.dispose());
+      materiales.clear();
       texturas.forEach(t => t.dispose());
       texturas.clear();
     },
