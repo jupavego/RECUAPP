@@ -55,10 +55,15 @@ def preparar(sub, munis_extra=None):
         cand = [p for p in pdfs if re.search(r'(?<![a-z])' + re.escape(norm(m)) + r'(?![a-z])', norm(p.stem))]
         return min(cand, key=lambda p: p.stat().st_size) if cand else None
     nombres = [r[0] for k, r in alc.items() if pdf_de(r[0])] + list(munis_extra or [])
+    def paginas(p):
+        try:
+            return len(pypdf.PdfReader(p).pages)
+        except Exception:  # p. ej. cifrado AES sin la librería cryptography: se cuentan los objetos /Type /Page
+            return len(re.findall(rb'/Type\s*/Page(?![s\w])', p.read_bytes()))
     out = []
     for m in dict.fromkeys(nombres):
         r = alc.get(norm(m)); p = pdf_de(m)
-        pags = len(pypdf.PdfReader(p).pages) if p else 0
+        pags = paginas(p) if p else 0
         excl = '' if pags >= MIN_PAGS else ('falta el plan de desarrollo' if not p else f'el PDF tiene {pags} págs.: parece solo el acuerdo')
         out.append({'municipio': r[0] if r else m, 'dane': dane.get(norm(m)) or next((v for k, v in dane.items() if k and (norm(m).removeprefix('el ').startswith(k) or k.startswith(norm(m).removeprefix('el ')))), ''), 'paginas': pags,
                     'plan_pdf': p.name if p else '', 'alcalde': nombre_propio(r[1]) if r else '',

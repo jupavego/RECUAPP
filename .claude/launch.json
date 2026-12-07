@@ -24,6 +24,14 @@
       "url": "http://localhost:4250"
     },
     {
+      "name": "reel-dominio",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "9982", "--bind", "127.0.0.1", "--directory", "entregables/redes/reel-dominio"],
+      "port": 9982,
+      "autoPort": false,
+      "url": "http://localhost:9982"
+    },
+    {
       "name": "recuapp-dev-alt",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start", "--", "--port", "4210"],

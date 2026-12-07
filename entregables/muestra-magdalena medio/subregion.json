@@ -1,0 +1,79 @@
+{
+ "subregion": "Magdalena Medio",
+ "municipios": [
+  {
+   "municipio": "Caracolí",
+   "dane": "05142",
+   "paginas": 255,
+   "plan_pdf": "PDM 2024-2027 Caracoli.pdf",
+   "alcalde": "Rodrigo Alveiro Cadavid Herrera",
+   "fem": false,
+   "para": [
+    "alcaldia@caracoli-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puerto Berrío",
+   "dane": "05579",
+   "paginas": 322,
+   "plan_pdf": "PDM 2024-2027 Puerto Berrio.pdf",
+   "alcalde": "Robinson Alberto Baena Zuluaga",
+   "fem": false,
+   "para": [
+    "alcaldia@puertoberrio-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puerto Nare",
+   "dane": "05585",
+   "paginas": 82,
+   "plan_pdf": "PDM 2024-2027 Puerto Nare (acuerdo 003).pdf",
+   "alcalde": "Juan Carlos Acevedo Alzate",
+   "fem": false,
+   "para": [
+    "alcaldia@puertonare-antioquia.gov.co",
+    "contactenos@puertonare-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puerto Triunfo",
+   "dane": "05591",
+   "paginas": 173,
+   "plan_pdf": "PDM 2024-2027 Puerto Triunfo.pdf",
+   "alcalde": "Franklin Portillo Gómez",
+   "fem": false,
+   "para": [
+    "alcaldia@puertotriunfo-antioquia.gov.co",
+    "contactenos@puertotriunfo-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Yondó",
+   "dane": "05893",
+   "paginas": 176,
+   "plan_pdf": "PDM 2024-2027 Yondo.pdf",
+   "alcalde": "Yerson Antonio Ariza Rivera",
+   "fem": false,
+   "para": [
+    "alcaldia@yondo-antioquia.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Maceo",
+   "dane": "05425",
+   "paginas": 0,
+   "plan_pdf": "",
+   "alcalde": "Carolina Andrea Sosa Gómez",
+   "fem": true,
+   "para": [
+    "alcaldia@maceo-antioquia.gov.co"
+   ],
+   "excluir": "falta el plan de desarrollo"
+  }
+ ]
+}
