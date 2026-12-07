@@ -24,6 +24,8 @@ import { Conduccion } from '../../utils/conduccion';
 import { Avioneta } from '../../utils/avioneta';
 import { ESCALA_ACTIVOS } from '../../utils/escala';
 import { DatosRasante, Rasante, TramoRasante } from '../../utils/rasante';
+import { CalzadaUnion, Malla } from '../../utils/calzada';
+import { CalzadaEnHilo } from '../../utils/calzada-hilo';
 import { Cantera, DatosCantera } from '../../utils/cantera';
 import { Brazo, contornoCruce, limpiarBrazos } from '../../utils/interseccion';
 import { COLORES_FOCO, Cruce, Semaforo, Senal, cebras, estadoSemaforo, estructurasElevadas, semaforos, senales as armarSenales, texturaCebra } from '../../utils/senalizacion';
@@ -635,7 +637,6 @@ interface GrupoCinta { pos: number[]; idx: number[]; ids: number[]; uv: number[]
  * ([anillo exterior, huecos...], cada anillo [lon0, lat0, dlon, dlat, ...] × k) y, por fila de la rasante, los dm que se
  * recortan a su cinta al principio y al final en un cruce (null: la vía no entra en la unión y se dibuja como antes).
  */
-interface CalzadaUnion { k: number; principal: number[][][]; local: number[][][]; acera: number[][][]; cortes: ([number, number] | null)[] }
 
 /**
  * scripts/generar_cauces.py: c = cauces de OSM [ancho_m, i_nombre, x0, y0, dx, dy…], i = tramos del IGAC 1:100.000 que
@@ -2286,6 +2287,8 @@ export class Mapa3dComponent implements AfterViewInit {
   private catastroVias: Compacto | null = null;
   /** superficie de las vías como una sola unión (scripts/generar_calzada.py); null si no hay o no corresponde a la rasante */
   private calzadaUnion: CalzadaUnion | null = null;
+  private calzadaHilo: CalzadaEnHilo | null = null;
+  private pintarCalzada: (() => Promise<void>) | null = null;
   /** puntos (x, z) de las vías que OSM marca como puente o viaducto, con su estructura ya dibujada */
   private puentesOsm: [number, number][] = [];
   /** cuántos puentes genéricos sobre cauces dibujó construirPuentes (para revisar en lote) */
@@ -2662,6 +2665,13 @@ export class Mapa3dComponent implements AfterViewInit {
           this.zonasPlan = zonasPlan;
           this.cantera = cantera ? new Cantera(cantera) : null;   // antes de construir(): alturaEn() ya cuenta el foso
           this.avanzar(32);
+          // la calzada se va calculando en su propio hilo mientras se arma el resto
+          this.proyectar(relieve.bbox);
+          this.calzadaUnion = calzada && calzada.cortes?.length === rasante?.v?.length ? calzada : null;
+          if (this.calzadaUnion && rasante) {
+            const { lon0, lat0, mLon, mLat } = this;
+            this.calzadaHilo = new CalzadaEnHilo(this.calzadaUnion, rasante, { lon0, lat0, mLon, mLat }, EXAGERACION);
+          }
           this.construir(relieve, muni.municipios, terr.v);
           this.avanzar(42);
           if (await this.ceder()) return;
@@ -2671,11 +2681,11 @@ export class Mapa3dComponent implements AfterViewInit {
           this.equipamientos = await this.ubicarEquipamientos(puntos, vias, ajustes);
           if (this.destruido) return;
           this.nivelarPlazas();
+          if (this.rasante) this.calzadaHilo?.alturas(this.rasante);          // después de nivelar: las plazas bajan la rasante
           this.avanzar(48);
           if (await this.ceder()) return;
           this.viasMeta = viasMeta;
           this.catastroVias = edificios;
-          this.calzadaUnion = calzada?.cortes?.length === this.rasante?.tramos.length ? calzada : null;
           if (vias?.v) { await this.construirVias(vias); if (this.destruido) return; this.holguraConduccion = this.medirVias(vias); }
           this.avanzar(56);
           if (await this.ceder()) return;
@@ -2726,6 +2736,9 @@ export class Mapa3dComponent implements AfterViewInit {
           this.avanzar(98);
           if (await this.ceder()) return;
           this.construirVegetacion(vias, dibujados, cauces);
+          await this.pintarCalzada?.();
+          this.pintarCalzada = null;
+          if (this.destruido) return;
           this.avanzar(100);
           this.construido = true;
           this.abrirPuntoDeLaRuta();
@@ -2744,7 +2757,7 @@ export class Mapa3dComponent implements AfterViewInit {
       },
       error: () => { this.error.set('No se pudieron cargar los datos del territorio.'); this.cargando.set(false); },
     });
-    this.destroyRef.onDestroy(() => { this.destruido = true; this.soltarPagina?.(); this.liberar(); });
+    this.destroyRef.onDestroy(() => { this.destruido = true; this.calzadaHilo?.cerrar(); this.soltarPagina?.(); this.liberar(); });
   }
 
   /** la escena ya está completa: hasta entonces el bucle de dibujo no pinta (se construye por tandas) */
@@ -2850,9 +2863,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.alturas = new Int16Array(bytes.buffer);
 
     const [o, s, e, n] = relieve.bbox;
-    this.lon0 = (o + e) / 2;
-    this.lat0 = (s + n) / 2;
-    this.mLon = 111320 * Math.cos(this.lat0 * Math.PI / 180);
+    this.proyectar(relieve.bbox);
     this.ancho = (e - o) * this.mLon;
     this.alto = (n - s) * this.mLat;
 
@@ -2987,6 +2998,13 @@ export class Mapa3dComponent implements AfterViewInit {
       window.removeEventListener('resize', redim);
       obsCont.disconnect();
     });
+  }
+
+  /** Origen del modelo (centro del relieve) y metros por grado de longitud. */
+  private proyectar([o, s, e, n]: number[]): void {
+    this.lon0 = (o + e) / 2;
+    this.lat0 = (s + n) / 2;
+    this.mLon = 111320 * Math.cos(this.lat0 * Math.PI / 180);
   }
 
   private aX(lon: number): number { return (lon - this.lon0) * this.mLon; }
@@ -3977,25 +3995,26 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     if (union && ras) {
       // la unión va justo debajo de las cintas (que ponen las rayas encima) y pegada a la rasante
-      const uP = this.nuevoGrupo(), uL = this.nuevoGrupo();
-      const calzadaEn = (x: number, z: number) => { const c = ras.consultar(x, z); return c ? ras.alturaCalzada(c) : this.alturaXZ(x, z) + 0.3; };
-      const aceraEn = (x: number, z: number) => {
-        const c = ras.consultar(x, z);
-        if (!c) return this.alturaXZ(x, z) + 0.3;
-        // la acera sube con su terreno hacia la fachada (como la de las cintas), sin bajar del bordillo
-        const base = ras.alturaCalzada(c) + ras.bordillo, propia = ras.alturaEn(c);
-        return propia !== null && c.d > 0 ? Math.max(base, Math.min(propia, base + 0.8)) : base;
+      // se dibuja al final de la carga: mientras su hilo termina, el mapa arma lo demás
+      this.pintarCalzada = async () => {
+        const m = await this.calzadaHilo!.mallas(ras, () => this.ceder());
+        if (!m || this.destruido) return;
+        const uP = this.nuevoGrupo(), uL = this.nuevoGrupo();
+        this.agregarMalla(uP, m.principal);
+        if (await this.ceder()) return;
+        this.agregarMalla(uL, m.local);
+        if (await this.ceder()) return;
+        this.agregarMalla(aceraL, m.acera);
+        this.crearCinta(uP, '#3e4146', 0, 0.6);
+        this.crearCinta(uL, '#55585d', 0, 0.5);
+        this.crearCinta(aceraL, '#b4b5b2', 0, 0);       // la de las cintas y cruces más la de la unión
+        this.calzadaHilo = null;
       };
-      for (const p of union.principal) { this.agregarPoligonoUnion(uP, p, union.k, calzadaEn); if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); } }
-      for (const p of union.local) { this.agregarPoligonoUnion(uL, p, union.k, calzadaEn); if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); } }
-      for (const p of union.acera) { this.agregarPoligonoUnion(aceraL, p, union.k, aceraEn); if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); } }
-      this.crearCinta(uP, '#3e4146', 0, 0.6);
-      this.crearCinta(uL, '#55585d', 0, 0.5);
     }
     if (ras) {
       // aceras: franjas propias a cada lado, un bordillo por encima de la calzada
       this.crearCinta(aceraP, '#a9aaa8', 0, 0);
-      this.crearCinta(aceraL, '#b4b5b2', 0, 0);
+      if (!union) this.crearCinta(aceraL, '#b4b5b2', 0, 0);
     } else {
       // acera / cuneta: la misma cinta, más ancha y apenas por debajo, en gris claro
       this.crearCinta({ ...principal, pos: this.ensanchar(principal.pos, 1.3) }, '#a9aaa8', 1, 0);
@@ -4152,65 +4171,15 @@ export class Mapa3dComponent implements AfterViewInit {
     }
   }
 
-  /**
-   * Un polígono de la superficie por unión ([exterior, huecos...] en lon/lat × k, con diferencias) pegado a `altura`: los bordes
-   * se parten cada ~3 m, se triangula (earcut de three) y todo lado de más de LADO m se parte por la mitad (el punto medio se
-   * comparte entre los dos triángulos del lado, así no quedan grietas) para que la superficie siga la pendiente de la vía.
-   */
-  private agregarPoligonoUnion(g: GrupoCinta, pol: number[][], k: number, altura: (x: number, z: number) => number): void {
-    // en el casco urbano (a menos de 1 km del centro) triángulos de 4 m; en lo rural, donde la rasante trae puntos cada 20 m, de 8
-    const x0 = this.aX(pol[0][0] / k), z0 = this.aZ(pol[0][1] / k);
-    const urbano = Math.hypot(x0 - 170, z0 + 60) < 1000;
-    // los bordes ya traen un punto cada PASO m: solo se parten las diagonales largas que deja la triangulación (partir todo lado
-    // de más de 4 m multiplicaba por diez los triángulos de las tiras largas y finas)
-    const PASO = urbano ? 3 : 6, LADO = PASO * 3;
-    const anillos = pol.map(r => {
-      const pts: THREE.Vector2[] = [];
-      let lon = 0, lat = 0;
-      for (let i = 0; i < r.length; i += 2) {
-        lon += r[i]; lat += r[i + 1];
-        pts.push(new THREE.Vector2(this.aX(lon / k), this.aZ(lat / k)));
-      }
-      // bordes partidos cada PASO m
-      const out: THREE.Vector2[] = [];
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i], b = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(a.distanceTo(b) / PASO));
-        for (let s = 0; s < n; s++) out.push(new THREE.Vector2(a.x + (b.x - a.x) * s / n, a.y + (b.y - a.y) * s / n));
-      }
-      return out;
-    });
-    if (anillos[0].length < 3) return;
-    const caras = THREE.ShapeUtils.triangulateShape(anillos[0], anillos.slice(1));
-    const vx: number[] = [], vz: number[] = [];
-    for (const r of anillos) for (const p of r) { vx.push(p.x); vz.push(p.y); }
-    const medio = new Map<string, number>();
-    const mitad = (a: number, b: number): number => {
-      const clave = a < b ? `${a},${b}` : `${b},${a}`;
-      let m = medio.get(clave);
-      if (m === undefined) { m = vx.push((vx[a] + vx[b]) / 2) - 1; vz.push((vz[a] + vz[b]) / 2); medio.set(clave, m); }
-      return m;
-    };
-    const tris: number[] = [];
-    const largo = (a: number, b: number) => Math.hypot(vx[a] - vx[b], vz[a] - vz[b]) > LADO;
-    const partir = (a: number, b: number, c: number, prof: number): void => {
-      const ab = largo(a, b), bc = largo(b, c), ca = largo(c, a);
-      if (prof > 8 || (!ab && !bc && !ca)) { tris.push(a, b, c); return; }
-      const mab = ab ? mitad(a, b) : -1, mbc = bc ? mitad(b, c) : -1, mca = ca ? mitad(c, a) : -1;
-      if (ab && bc && ca) { partir(a, mab, mca, prof + 1); partir(mab, b, mbc, prof + 1); partir(mca, mbc, c, prof + 1); partir(mab, mbc, mca, prof + 1); return; }
-      if (ab && bc) { partir(a, mab, c, prof + 1); partir(mab, mbc, c, prof + 1); partir(mab, b, mbc, prof + 1); return; }
-      if (bc && ca) { partir(a, b, mbc, prof + 1); partir(a, mbc, mca, prof + 1); partir(mca, mbc, c, prof + 1); return; }
-      if (ab && ca) { partir(a, mab, mca, prof + 1); partir(mab, b, c, prof + 1); partir(mca, mab, c, prof + 1); return; }
-      if (ab) { partir(a, mab, c, prof + 1); partir(mab, b, c, prof + 1); return; }
-      if (bc) { partir(a, b, mbc, prof + 1); partir(a, mbc, c, prof + 1); return; }
-      partir(a, b, mca, prof + 1); partir(mca, b, c, prof + 1);
-    };
-    for (const [a, b, c] of caras) partir(a, b, c, 0);
+  /** Suma al grupo una malla de la superficie unificada (utils/calzada.ts); donde no hay rasante, la altura sale del terreno. */
+  private agregarMalla(g: GrupoCinta, { pos, idx }: Malla): void {
     const ini = g.pos.length / 3;
-    for (let i = 0; i < vx.length; i++) {
-      g.pos.push(vx[i], altura(vx[i], vz[i]), vz[i]);
+    for (let i = 0; i < pos.length; i += 3) {
+      const x = pos[i], y = pos[i + 1], z = pos[i + 2];
+      g.pos.push(x, Number.isNaN(y) ? this.alturaXZ(x, z) + 0.3 : y, z);
       g.ids.push(-1); g.pesos.push(0); g.uv.push(0.5, 0.5);
     }
-    for (const i of tris) g.idx.push(ini + i);
+    for (let i = 0; i < idx.length; i++) g.idx.push(ini + idx[i]);
   }
 
   /** Abanico plano pegado al relieve: sector de círculo de `radio` m entre los ángulos `a0` y `a1` (un círculo si abarcan 2π). */
