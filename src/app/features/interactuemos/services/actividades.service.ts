@@ -176,7 +176,7 @@ export class ActividadesService {
   private mapa = inject(MapaService);
   readonly dane = ENTIDAD_PILOTO;
 
-  /** el muro: publicadas y canceladas desde `desde` (por defecto, hoy), en orden de fecha */
+  /** el muro: publicadas y canceladas desde `desde` (por defecto, hoy) que aún no terminan, en orden de fecha */
   async proximas(opc: { dependencia?: string; desde?: Date; limite?: number } = {}): Promise<Actividad[]> {
     const desde = opc.desde ?? inicioDeHoy();
     let q = this.supabase.from('actividades').select(COLS)
@@ -188,7 +188,7 @@ export class ActividadesService {
     if (opc.dependencia) q = q.eq('dependencia', opc.dependencia);
     const { data, error } = await q;
     if (error) throw error;
-    return (data ?? []) as Actividad[];
+    return ((data ?? []) as Actividad[]).filter(a => !yaPaso(a));
   }
 
   /** las que ya pasaron, de la más reciente a la más vieja */
@@ -196,13 +196,13 @@ export class ActividadesService {
     let q = this.supabase.from('actividades').select(COLS)
       .eq('dane', this.dane)
       .eq('estado', 'publicada')
-      .lt('inicio', inicioDeHoy().toISOString())
+      .lt('inicio', new Date().toISOString())          // incluye las de hoy que ya terminaron
       .order('inicio', { ascending: false })
       .limit(opc.limite ?? 60);
     if (opc.dependencia) q = q.eq('dependencia', opc.dependencia);
     const { data, error } = await q;
     if (error) throw error;
-    return ((data ?? []) as Actividad[]).filter(a => !sigueEnCurso(a));
+    return ((data ?? []) as Actividad[]).filter(yaPaso);
   }
 
   /** todas las de una dependencia, también las ocultas si quien mira puede publicar por ella (lo decide la RLS) */
@@ -332,7 +332,7 @@ export function sigueEnCurso(a: Pick<Actividad, 'inicio' | 'fin'>): boolean {
 }
 
 export function yaPaso(a: Pick<Actividad, 'inicio' | 'fin'>): boolean {
-  return Date.parse(a.fin ?? a.inicio) + (a.fin ? 0 : 3 * 3600e3) < Date.now();
+  return Date.parse(a.fin ?? a.inicio) + (a.fin ? 0 : 2 * 3600e3) < Date.now();          // sin hora de fin, 2 h (igual que el mapa 3D)
 }
 
 const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-CO', o);
@@ -379,7 +379,7 @@ export function grupoDeFecha(iso: string): string {
 export function cuentaRegresiva(a: Pick<Actividad, 'inicio' | 'fin'>): string {
   if (sigueEnCurso(a)) return 'En curso';
   const ms = Date.parse(a.inicio) - Date.now();
-  if (ms < 0) return 'Ya pasó';
+  if (ms < 0) return yaPaso(a) ? 'Ya pasó' : 'En curso';          // sin hora de fin se dan 2 h de margen
   const h = ms / 3600e3;
   if (h < 1) return `Empieza en ${Math.max(1, Math.round(ms / 60e3))} min`;
   const g = grupoDeFecha(a.inicio);
