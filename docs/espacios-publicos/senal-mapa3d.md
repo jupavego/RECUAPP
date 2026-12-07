@@ -4,9 +4,11 @@ Estado: **construido** (2026-12-06). Falta correr `supabase/migrations/026_agend
 
 ## Qué hace
 Un espacio público con actividad próxima (publicada y sin terminar, de secretaría o de ciudadanía) lleva en el mapa 3D una **baliza**:
-- punto rojo con latido y, si tiene 2 o más actividades, el número (como la insignia de una notificación);
-- un hilo que lo ata al sitio y dos ondas rojas que se abren en el suelo (sonar), legibles a cualquier zoom;
-- si el espacio ya tiene ícono de equipamiento, el punto se prende de su esquina; si no, flota sobre el sitio.
+- un punto rojo con latido, pegado a la parte superior del ícono del espacio como la insignia de una notificación; lleva en el centro el número de actividades programadas;
+- el ícono base del espacio se ve siempre que tenga actividad, aunque su capa de la leyenda esté apagada;
+- si el espacio no tiene ícono en el mapa, el punto flota sobre el sitio.
+
+(Se probaron ondas de sonar en el suelo y un hilo, y se quitaron el 2026-12-06 por rendimiento y porque ensuciaban el territorio.)
 
 Al hacer clic se abre el panel de siempre con una columna **«Actividades agendadas»**: las 3 próximas (título, día y hora, quién organiza, cupos libres), cada una con enlace a `/interactuemos/actividades/:id`, y «Ver toda la agenda de este espacio» → `/interactuemos/espacios?espacio=<id>` (esa página ahora filtra por espacio).
 
