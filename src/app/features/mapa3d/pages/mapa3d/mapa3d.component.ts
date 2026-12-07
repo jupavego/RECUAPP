@@ -2315,6 +2315,8 @@ export class Mapa3dComponent implements AfterViewInit {
   private balizas: Balizas | null = null;
   private readonly agendaEspacios = inject(AgendaEspaciosService);
   private agendaPorId = new Map<string, AgendaEspacio>();
+  /** pin del mapa (`tipo:índice`) → espacio con agenda: así el clic en el ícono también muestra las actividades */
+  private readonly espacioDeRef = new Map<string, string>();
   private refBaliza = new Map<string, RefPin>();
   /** íconos de espacios con actividad agendada: se ven aunque su capa de la leyenda esté apagada, con la señal roja en la esquina */
   private readonly iconosConAgenda = new Set<Icono>();
@@ -11903,8 +11905,17 @@ export class Mapa3dComponent implements AfterViewInit {
 
   cerrarPin(): void { this.pinFicha.set(null); }
 
-  /** Abre el panel lateral derecho con los datos del pin (equipamiento o industria). */
+  /** Abre el panel con los datos del pin y, si su espacio tiene actividades agendadas, la sección de agenda. */
   private abrirPin(ref: RefPin): void {
+    this.fichaPin(ref);
+    const id = this.espacioDeRef.get(`${ref.tipo}:${ref.i}`);
+    const a = id ? this.agendaPorId.get(id) : undefined;
+    const ficha = this.pinFicha();
+    if (a && ficha) this.pinFicha.set({ ...ficha, agenda: this.fichaAgenda(a) });
+  }
+
+  /** Arma la ficha del pin (equipamiento, servicio o industria). */
+  private fichaPin(ref: RefPin): void {
     const capa: string = ref.tipo === 'fabrica' ? 'industria' : ref.tipo === 'servicio' ? this.servicios[ref.i].pin!.cat : this.equipamientos[ref.i].datos.p.c;
     if (!this.capasActivas().has(capa)) this.alternarCapa(capa);     // el pin que se abre debe verse
     if (ref.tipo === 'servicio') {
@@ -11951,6 +11962,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (this.destruido || !agenda.length) return;
     this.agendaPorId = new Map(agenda.map(a => [a.espacio, a]));
     this.refBaliza.clear();
+    this.espacioDeRef.clear();
     this.iconosConAgenda.clear();
     const sinTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(de|del|la|el|los|las|girardota)\b/g, '').replace(/\s+/g, ' ').trim();
     const equip = this.iconosEquip.filter(ic => ic.ref?.tipo === 'equip');
@@ -11965,7 +11977,7 @@ export class Mapa3dComponent implements AfterViewInit {
         let dMin = 35;
         for (const ic of equip) { const d = Math.hypot(ic.x - x0, ic.z - z0); if (d < dMin) { dMin = d; cerca = ic; } }
       }
-      if (cerca?.ref) { this.refBaliza.set(a.espacio, cerca.ref); this.iconosConAgenda.add(cerca); }
+      if (cerca?.ref) { this.refBaliza.set(a.espacio, cerca.ref); this.espacioDeRef.set(`${cerca.ref.tipo}:${cerca.ref.i}`, a.espacio); this.iconosConAgenda.add(cerca); }
       const x = cerca ? cerca.x : x0, z = cerca ? cerca.z : z0;
       return { id: a.espacio, x, z, suelo: cerca ? this.alturaXZ(x, z) : this.alturaEn(a.lng, a.lat), cima: cerca ? cerca.cima : null, total: a.total };
     });
@@ -11984,7 +11996,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const a = this.agendaPorId.get(id);
     if (!a) return;
     const ref = this.refBaliza.get(id);
-    if (ref) this.abrirPin(ref);
+    if (ref) this.abrirPin(ref);                          // ya incorpora la agenda del espacio
     else {
       const t = TIPO_ESPACIO[a.tipoEspacio] ?? TIPO_ESPACIO['parque'];
       this.pinFicha.set({
@@ -11993,7 +12005,7 @@ export class Mapa3dComponent implements AfterViewInit {
       });
     }
     const ficha = this.pinFicha();
-    if (ficha) this.pinFicha.set({ ...ficha, agenda: this.fichaAgenda(a) });
+    if (ficha && !ficha.agenda) this.pinFicha.set({ ...ficha, agenda: this.fichaAgenda(a) });
     const objetivo = new THREE.Vector3(this.aX(a.lng), this.alturaEn(a.lng, a.lat) + 10, this.aZ(a.lat));
     this.volarA(objetivo.clone().add(this.camara.position.clone().sub(this.controles.target).normalize().multiplyScalar(450)), objetivo);
   }
