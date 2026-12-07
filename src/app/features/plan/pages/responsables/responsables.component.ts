@@ -7,6 +7,8 @@ import { JuegoService } from '../../../../core/services/juego.service';
 import { Dependencia, ENTIDAD_PILOTO, Funcionario, PlanAccion, PlanAccionDependencia, PlanEntidad, PlanService, ProyectoPlanAccion, ProyectoZona, Seguimiento, ZonasPlan, daneDeRuta } from '../../services/plan.service';
 import { FilaProducto, Resumen, atmosferaDe, construirResumen, construirResumenes, matizDe } from './responsables.datos';
 import { icono3d } from '../../services/iconos-3d';
+import { RetosComponent } from './retos.component';
+import { RETOS } from './retos.datos';
 import { ContactoSecretariaComponent, OpcionPlan } from './contacto-secretaria.component';
 import { ActividadesDependenciaComponent } from '../../../interactuemos/components/actividades-dependencia.component';
 
@@ -14,7 +16,7 @@ const ANIOS = ['2024', '2025', '2026', '2027'];
 /** año de los planes de acción publicados que se muestran en la ficha */
 const ANIO_PLAN_ACCION = 2026;
 
-export type Pestana = 'panorama' | 'plan' | 'productos' | 'equipo' | 'actividades';
+export type Pestana = 'panorama' | 'plan' | 'productos' | 'equipo' | 'actividades' | 'retos';
 /** estado de un producto en el informe: cumplido, en curso, con menos de 50 % o sin informe */
 export type EstadoProducto = 'ok' | 'medio' | 'bajo' | 'nd';
 
@@ -25,6 +27,8 @@ const SECCIONES: { p: Pestana; pestana: string; color: string; d: string }[] = [
   { p: 'plan', pestana: 'Plan ' + ANIO_PLAN_ACCION, color: 'v-seguir', d: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M8 17h6' },
   // lo que la secretaría convoca: talleres, jornadas, encuentros (se publican también en Interactuemos)
   { p: 'actividades', pestana: 'Actividades', color: 'v-convocar', d: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9.5 15l1.8 1.8 3.7-3.6' },
+  // preguntas abiertas a la ciudadanía (retos.datos.ts); solo en las dependencias que las tienen
+  { p: 'retos', pestana: 'Retos', color: 'v-retar', d: 'M12 21v-9M12 14C6.5 14.5 4 11 4 6.5c5-.5 8 2.5 8 7.5zM12 12c0-5 3-8 8-7.5 0 4.5-2.5 8-8 7.5z' },
   { p: 'equipo', pestana: 'Equipo', color: 'v-conocer',
     d: 'M9 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4M17 11.4a2.4 2.4 0 1 0 0-4.8M16 14.6c2.6.1 4.4 1.9 5 4.4' },
 ];
@@ -55,7 +59,7 @@ const ANILLO = 2 * Math.PI * 52;
   selector: 'app-responsables',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterLink, ContactoSecretariaComponent, ActividadesDependenciaComponent],
+  imports: [RouterLink, ContactoSecretariaComponent, ActividadesDependenciaComponent, RetosComponent],
   templateUrl: './responsables.component.html',
   styleUrl: './responsables.component.scss',
 })
@@ -107,8 +111,11 @@ export class ResponsablesComponent {
   private readonly seccion = toSignal(this.ruta.paramMap.pipe(map(p => p.get('seccion'))), { initialValue: this.ruta.snapshot.paramMap.get('seccion') });
   readonly pestana = computed<Pestana>(() => {
     const s = this.seccion() as Pestana | null;
+    if (s === 'retos' && !this.tieneRetos()) return 'panorama';
     return s && SECCIONES.some(x => x.p === s) ? s : 'panorama';
   });
+  /** las preguntas son de Girardota y no todas las dependencias tienen */
+  readonly tieneRetos = computed(() => this.plan()?.dane === ENTIDAD_PILOTO && !!RETOS[this.depId() ?? '']);
   readonly anios = ANIOS;
 
   // ── filtros de la pestaña Productos ──

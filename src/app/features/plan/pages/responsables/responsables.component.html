@@ -163,9 +163,9 @@
 
         <div class="pestanas" id="secciones" role="tablist" aria-label="Secciones del responsable">
           @for (s of secciones; track s.p) {
-            @if (s.p !== 'plan' || planResumen()) {
+            @if ((s.p !== 'plan' || planResumen()) && (s.p !== 'retos' || tieneRetos())) {
               <button type="button" role="tab" [class]="'pest ' + s.color" [attr.aria-selected]="pestana() === s.p" [class.on]="pestana() === s.p" (click)="abrir(s.p)">
-                <span class="pest__insig" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="s.d" /></svg></span>{{ s.pestana }}
+                <span class="pest__insig" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="s.d" /></svg></span>{{ s.p === 'retos' && r.dep.id === 'des' ? 'Desafíos' : s.pestana }}
                 @if (s.p === 'productos') { <span class="pest__n">{{ cantidad(r) }}</span> }
                 @if (s.p === 'plan' && planResumen()) { <span class="pest__n">{{ planResumen()!.acciones }}</span> }
               </button>
@@ -509,6 +509,10 @@
         }
         @if (pestana() === 'actividades') {
           <app-actividades-dependencia [depId]="r.dep.id" [nombre]="r.dep.nombre" />
+        }
+
+        @if (pestana() === 'retos') {
+          <app-retos [depId]="r.dep.id" [atm]="atm" />
         }
 
         @if (pestana() === 'equipo') {
