@@ -190,7 +190,7 @@ export const tamanoIcono = (d: number): number => Math.min(420, Math.max(4, d * 
 
 /** Sitúa un sprite sobre una cima: siempre por encima del edificio y, cuanto más se mira desde arriba, se sube y se
  *  corre hacia el fondo de la vista para no taparlo; flota despacio. */
-function colocar(sprite: THREE.Sprite, x: number, cima: number, z: number, tam: number, t: number, cam: THREE.Vector3): void {
+export function colocar(sprite: THREE.Sprite, x: number, cima: number, z: number, tam: number, t: number, cam: THREE.Vector3): void {
   const d = Math.max(cam.distanceTo(sprite.position.set(x, cima, z)), 1);
   const picado = Math.min(1, Math.max(0, (cam.y - cima) / d));          // 0 = vista de lado, 1 = vista desde arriba
   let dx = x - cam.x, dz = z - cam.z;

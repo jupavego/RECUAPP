@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { SessionService } from '../../../../core/services/session.service';
 import { ActividadBoletaComponent } from '../../components/actividad-boleta.component';
 import { irAIngresar } from '../../services/foros.service';
@@ -52,6 +52,10 @@ type Cuando = '' | 'hoy' | 'semana' | 'finde';
       <p class="cargando" aria-live="polite">Cargando la agenda…</p>
     } @else {
       <div class="filtros">
+        @if (fEspacio()) {
+          <p class="nota" role="status">Mostrando solo <b>{{ nombreEspacio() || 'este espacio' }}</b>.
+            <button type="button" class="enlace" (click)="fEspacio.set('')">Ver todos los espacios</button></p>
+        }
         <div class="chips" role="group" aria-label="Cuándo">
           @for (c of cuandos; track c.v) {
             <button type="button" class="fchip" [class.on]="fCuando() === c.v" (click)="fCuando.set(c.v)">{{ c.n }}</button>
@@ -189,6 +193,7 @@ export class EspaciosComponent {
   private srv = inject(EncuentrosService);
   private act = inject(ActividadesService);
   private router = inject(Router);
+  private ruta = inject(ActivatedRoute);
 
   readonly encuentros = signal<Encuentro[]>([]);
   readonly espacios = signal<Espacio[]>([]);
@@ -203,7 +208,10 @@ export class EspaciosComponent {
   readonly fCuando = signal<Cuando>('');
   readonly fTipo = signal<TipoEspacio | ''>('');
   readonly fZona = signal('');
-  readonly hayFiltros = computed(() => !!(this.fCuando() || this.fTipo() || this.fZona()));
+  /** un solo espacio: llega con ?espacio=<id> desde la señal roja del mapa 3D */
+  readonly fEspacio = signal(this.ruta.snapshot.queryParamMap.get('espacio') ?? '');
+  readonly nombreEspacio = computed(() => this.espacios().find(s => s.id === this.fEspacio())?.nombre ?? '');
+  readonly hayFiltros = computed(() => !!(this.fCuando() || this.fTipo() || this.fZona() || this.fEspacio()));
 
   readonly cuandos: { v: Cuando; n: string }[] = [
     { v: '', n: 'Todo' }, { v: 'hoy', n: 'Hoy' }, { v: 'semana', n: 'Esta semana' }, { v: 'finde', n: 'Este fin de semana' },
@@ -218,9 +226,9 @@ export class EspaciosComponent {
   private readonly tipoDeEspacio = computed(() => new Map(this.espacios().map(e => [e.id, e.tipo])));
 
   readonly filtrados = computed(() => {
-    const c = this.fCuando(), t = this.fTipo(), z = this.fZona(), tipos = this.tipoDeEspacio();
+    const c = this.fCuando(), t = this.fTipo(), z = this.fZona(), sp = this.fEspacio(), tipos = this.tipoDeEspacio();
     return this.encuentros().filter(e =>
-      (!t || tipos.get(e.espacio ?? '') === t) && (!z || e.zona === z) && enRango(e.inicio, c));
+      (!sp || e.espacio === sp) && (!t || tipos.get(e.espacio ?? '') === t) && (!z || e.zona === z) && enRango(e.inicio, c));
   });
 
   readonly grupos = computed(() => {
@@ -262,7 +270,7 @@ export class EspaciosComponent {
 
   proximosEn(id: string): number { return this.porEspacio().get(id) ?? 0; }
   comoActividad(e: Encuentro): Actividad { return e as unknown as Actividad; }
-  limpiar(): void { this.fCuando.set(''); this.fTipo.set(''); this.fZona.set(''); }
+  limpiar(): void { this.fCuando.set(''); this.fTipo.set(''); this.fZona.set(''); this.fEspacio.set(''); }
 
   async seguirEspacio(s: Espacio): Promise<void> { await this.alternar('espacio', s.id, s.nombre); }
   async seguirZona(): Promise<void> {

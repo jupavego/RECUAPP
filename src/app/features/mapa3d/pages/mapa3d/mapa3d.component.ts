@@ -18,6 +18,8 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { MapaService, Municipio, Punto, Zona } from '../../../mapa/services/mapa.service';
 import { CATEGORIA, CATEGORIAS } from '../../../mapa/utils/puntos';
 import { Aura, CategoriaServicio, COLOR_INDUSTRIA, GLIFO, Icono, ItemAura, SERVICIOS, SERVICIOS_GRUPO, crearAgrupador, crearAuras, crearIcono } from '../../utils/aura';
+import { crearBalizas, type Balizas } from '../../utils/baliza';
+import { AgendaEspaciosService, type AgendaEspacio } from '../../services/agenda-espacios.service';
 import { Conduccion } from '../../utils/conduccion';
 import { Avioneta } from '../../utils/avioneta';
 import { ESCALA_ACTIVOS } from '../../utils/escala';
@@ -825,6 +827,12 @@ interface Industria {
   em?: Record<string, number>; kgh?: Record<string, number>;
 }
 
+/** Cómo se rotula un espacio del catálogo (024) que no tiene ícono propio en el mapa. */
+const TIPO_ESPACIO: Record<string, { nombre: string; glifo: string }> = {
+  deportivo: { nombre: 'Deportivo', glifo: '⚽' }, cultural: { nombre: 'Cultural', glifo: '🎭' },
+  parque: { nombre: 'Parque', glifo: '🌳' }, plaza: { nombre: 'Plaza', glifo: '⛲' }, natural: { nombre: 'Natural', glifo: '🌿' },
+};
+
 /** Panel lateral derecho de un pin: datos en forma de tooltip, que se irán ampliando. */
 interface FichaPin {
   color: string; glifo: string; categoria: string; titulo: string;
@@ -834,6 +842,14 @@ interface FichaPin {
   mapa2d: { punto: string; lat: number; lng: number; desde: '3d' } | null;
   /** la coordenada es aproximada (centro de la vereda o estimada de la dirección) */
   aproximada: boolean;
+  /** actividades próximas del espacio (supabase 026), si tiene alguna */
+  agenda?: FichaAgenda | null;
+}
+
+/** Sección «Actividades» del panel de un espacio: las próximas y el enlace a su agenda completa. */
+interface FichaAgenda {
+  espacio: string; total: number;
+  items: { id: string; titulo: string; cuando: string; quien: string; cupos: string }[];
 }
 
 /** Proyección de población de una vereda en todos los años, para el panel de la zona elegida. */
@@ -1387,6 +1403,23 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
             @for (f of p.filas; track f.k) { <div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div> }
           </dl>
         </section>
+        @if (p.agenda; as ag) {
+          <section class="col col-agenda" aria-label="Actividades agendadas en este espacio">
+            <h3><span class="punto-agenda" aria-hidden="true"></span>Actividades agendadas <small>{{ ag.total }}</small></h3>
+            <ul>
+              @for (it of ag.items; track it.id) {
+                <li>
+                  <a [routerLink]="['/interactuemos/actividades', it.id]"><strong>{{ it.titulo }}</strong></a>
+                  <span>{{ it.cuando }} · {{ it.quien }}</span>
+                  @if (it.cupos) { <span>{{ it.cupos }}</span> }
+                </li>
+              }
+            </ul>
+            <a class="ver-agenda" routerLink="/interactuemos/espacios" [queryParams]="{ espacio: ag.espacio }">
+              Ver toda la agenda de este espacio <span aria-hidden="true">→</span>
+            </a>
+          </section>
+        }
       </aside>
     }
 
@@ -1913,6 +1946,19 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
     .zona-panel .proyectos__ind { overflow-wrap: anywhere; }
     .zona-panel .barra b { font-size: .68rem; }
     .lugar-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); grid-auto-flow: row; }
+    .lugar-panel:has(.col-agenda) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1.5fr); }
+    .col-agenda h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: #6b8294; }
+    .col-agenda h3 small { margin-left: auto; padding: 1px 8px; border-radius: 99px; background: #e5322d; color: #fff; font-size: .72rem; }
+    .punto-agenda { width: 10px; height: 10px; border-radius: 50%; background: #e5322d; box-shadow: 0 0 0 0 rgba(229,50,45,.55); animation: latido-agenda 2.4s ease-out infinite; }
+    @keyframes latido-agenda { 70%, 100% { box-shadow: 0 0 0 9px rgba(229,50,45,0); } }
+    @media (prefers-reduced-motion: reduce) { .punto-agenda { animation: none; } }
+    .col-agenda ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+    .col-agenda li { display: grid; gap: 1px; padding-left: 10px; border-left: 3px solid #e5322d; font-size: .84rem; }
+    .col-agenda li span { color: #6b8294; font-size: .76rem; }
+    .col-agenda li a { color: #26425a; text-decoration: none; }
+    .col-agenda li a:hover strong { text-decoration: underline; }
+    .col-agenda .ver-agenda { display: inline-block; font-size: .82rem; font-weight: 600; color: #7B5EA7; text-decoration: none; }
+    .col-agenda .ver-agenda:hover { text-decoration: underline; }
     .lugar-panel .col-datos dl { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 18px; }
     /* Con el detalle abierto, los controles suben por encima de la franja y el panel lateral se acorta. */
     :host:has(.pin-panel) .zoom, :host:has(.pin-panel) .foto, :host:has(.pin-panel) .momento, :host:has(.pin-panel) .conducir { bottom: calc(var(--alto-det) + 28px); }
@@ -2265,6 +2311,11 @@ export class Mapa3dComponent implements AfterViewInit {
   /** neón en el círculo de cada equipamiento y su icono flotante */
   private auraEquip: Aura | null = null;
   private iconosEquip: Icono[] = [];
+  /** señal roja de los espacios con actividad agendada (026) y a qué ícono de equipamiento se prende cada una */
+  private balizas: Balizas | null = null;
+  private readonly agendaEspacios = inject(AgendaEspaciosService);
+  private agendaPorId = new Map<string, AgendaEspacio>();
+  private refBaliza = new Map<string, RefPin>();
   /** tipos de edificio cuyos pines se muestran (la leyenda los deja apagados al inicio) */
   readonly capasActivas = signal<ReadonlySet<string>>(new Set());
   readonly leyenda = [
@@ -2644,6 +2695,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.construirInfraestructura(infra);
           this.construirInstalacionesAgua(instalaciones);
           this.construirPinesServicios();
+          void this.construirBalizas();
           this.avanzar(76);
           if (await this.ceder()) return;
           this.edificiosBase = await this.sinIndustrias(edificios, vias);
@@ -8877,6 +8929,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.auraEquip?.animar(t);
     this.auraIndustrias?.animar(t);
     this.agrupadorIconos?.animar(t, this.camara);
+    this.balizas?.animar(t, this.camara, !foto);
   }
 
   /**
@@ -10768,6 +10821,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.auraIndustrias?.dispose();
     this.iconosEquip.forEach(ic => ic.dispose());
     this.agrupadorIconos?.dispose();
+    this.balizas?.dispose();
     this.humoInst?.malla.geometry.dispose();
     (this.humoInst?.malla.material as THREE.Material | undefined)?.dispose();
     this.geoAutos.forEach(g => g.dispose());
@@ -11180,6 +11234,7 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   private resolverHover(ev: PointerEvent): void {
+    if (this.balizaBajoCursor(ev)) { this.lienzo.nativeElement.style.cursor = 'pointer'; return; }
     const pin = this.pinBajoCursor(ev);
     if (pin) {                                           // un pin tapa todo lo que tenga detrás (ríos, veredas, edificios)
       const ref = pin.icono?.ref;
@@ -11300,6 +11355,8 @@ export class Mapa3dComponent implements AfterViewInit {
     // cursor (un río, un pin) ya no es la zona
     const doble = this.zonaDobleClic(ev);
     if (doble >= 0) { this.alternarAislada(doble); return; }
+    const bal = this.balizaBajoCursor(ev);
+    if (bal) { this.abrirBaliza(bal); return; }           // clic en la señal roja de un espacio con agenda
     const pin = this.pinBajoCursor(ev);
     if (pin?.grupo) {                                    // clic en un grupo: la cámara se acerca para separarlo
       const objetivo = new THREE.Vector3(pin.x, this.alturaXZ(pin.x, pin.z) + 10, pin.z);
@@ -11881,6 +11938,73 @@ export class Mapa3dComponent implements AfterViewInit {
       { k: 'Ubicación', v: p.a ? 'Aproximada (centro de la vereda)' : p.g ? 'Estimada a partir de la dirección' : '' },
     ].filter(f => f.v);
     this.pinFicha.set({ color: cat?.color ?? '#64748b', glifo: GLIFO[p.c], categoria: cat?.nombre ?? p.c, titulo: p.n, filas, fuente: p.f, mapa2d: { punto: p.n, lat: p.lat ?? q.lat, lng: p.lng ?? q.lon, desde: '3d' }, aproximada: !!p.a || !!p.g });
+  }
+
+  /**
+   * Levanta la señal roja de cada espacio con actividad próxima. Va aparte del arranque (no lo retrasa) y, si la base no
+   * responde, simplemente no hay señales. Si el espacio ya tiene ícono a menos de 35 m, el punto se prende de su esquina.
+   */
+  private async construirBalizas(): Promise<void> {
+    const agenda = await this.agendaEspacios.agenda();
+    if (this.destruido || !agenda.length) return;
+    this.agendaPorId = new Map(agenda.map(a => [a.espacio, a]));
+    this.refBaliza.clear();
+    const sinTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(de|del|la|el|los|las|girardota)\b/g, '').replace(/\s+/g, ' ').trim();
+    const equip = this.iconosEquip.filter(ic => ic.ref?.tipo === 'equip');
+    const datos = agenda.map(a => {
+      // el ícono del edificio manda sobre las coordenadas del catálogo: primero por nombre, si no, el más cercano a menos de 35 m
+      const nombre = sinTildes(a.nombre), x0 = this.aX(a.lng), z0 = this.aZ(a.lat);
+      let cerca: Icono | undefined = equip.find(ic => {
+        const n = sinTildes(this.equipamientos[ic.ref!.i].n);
+        return n.length > 3 && (n === nombre || n.includes(nombre) || nombre.includes(n));
+      });
+      if (!cerca) {
+        let dMin = 35;
+        for (const ic of equip) { const d = Math.hypot(ic.x - x0, ic.z - z0); if (d < dMin) { dMin = d; cerca = ic; } }
+      }
+      if (cerca?.ref) this.refBaliza.set(a.espacio, cerca.ref);
+      const x = cerca ? cerca.x : x0, z = cerca ? cerca.z : z0;
+      return { id: a.espacio, x, z, suelo: cerca ? this.alturaXZ(x, z) : this.alturaEn(a.lng, a.lat), cima: cerca ? cerca.cima : null, total: a.total };
+    });
+    this.balizas ??= crearBalizas(this.escena);
+    this.balizas.poner(datos);
+  }
+
+  private balizaBajoCursor(ev: PointerEvent): string | null {
+    if (!this.balizas?.cantidad) return null;
+    const r = this.renderer.domElement.getBoundingClientRect();
+    return this.balizas.bajoCursor(this.camara, ev.clientX - r.left, ev.clientY - r.top, r.width, r.height);
+  }
+
+  /** Abre el panel del espacio con su agenda; si tiene ícono usa su ficha de siempre, si no arma una con lo del catálogo. */
+  private abrirBaliza(id: string): void {
+    const a = this.agendaPorId.get(id);
+    if (!a) return;
+    const ref = this.refBaliza.get(id);
+    if (ref) this.abrirPin(ref);
+    else {
+      const t = TIPO_ESPACIO[a.tipoEspacio] ?? TIPO_ESPACIO['parque'];
+      this.pinFicha.set({
+        color: '#7B5EA7', glifo: t.glifo, categoria: `Espacio público · ${t.nombre}`, titulo: a.nombre,
+        filas: [], fuente: 'Catálogo de espacios públicos · Interacción territorial', mapa2d: null, aproximada: false,
+      });
+    }
+    const ficha = this.pinFicha();
+    if (ficha) this.pinFicha.set({ ...ficha, agenda: this.fichaAgenda(a) });
+    const objetivo = new THREE.Vector3(this.aX(a.lng), this.alturaEn(a.lng, a.lat) + 10, this.aZ(a.lat));
+    this.volarA(objetivo.clone().add(this.camara.position.clone().sub(this.controles.target).normalize().multiplyScalar(450)), objetivo);
+  }
+
+  private fichaAgenda(a: AgendaEspacio): FichaAgenda {
+    const dia = new Intl.DateTimeFormat('es-CO', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' });
+    return {
+      espacio: a.espacio, total: a.total,
+      items: a.proximas.map(p => ({
+        id: p.id, titulo: p.titulo, cuando: dia.format(new Date(p.inicio)),
+        quien: p.organiza === 'ciudadania' ? 'Organiza la ciudadanía' : p.dependencia,
+        cupos: p.cupos ? `${Math.max(p.cupos - p.inscritos, 0)} de ${p.cupos} cupos libres` : '',
+      })),
+    };
   }
 
   vistaGeneral(): void {
