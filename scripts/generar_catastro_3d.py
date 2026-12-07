@@ -22,6 +22,9 @@ otra, a la más baja se le resta lo que cubre la más alta, para no dibujar dos 
     public/data/mapa3d/canchas-<id>.json
         {"k": 1e6, "e": [[tipo, x0, y0, dx, dy, ...], ...]}: canchas y placas deportivas (NO_CONVENC = 077); tipo 0 placa
         abierta, 1 placa cubierta (CANCHAS_CUBIERTAS), 2 campo de grama (AREA_GRAMA m² o más). Antes, bloques macizos de 1 piso.
+    public/data/mapa3d/parcelas-<id>.json
+        {"k": 1e6, "e": [[x0, y0, dx, dy, ...], ...]}: lotes de parcelaciones (TIPO L sin pisos; verificado en la foto satelital,
+        2026-12-07). Se dibujan sobre el terreno; antes salían como bloques de 1 piso de hasta 5.000 m².
 
 La descarga trae además TIPO (B balcón, H propiedad horizontal, N no PH, M mejora), NO_CONVENC (construcción no convencional:
 020 piscina; 077 placas o cubiertas grandes; 019, 076, 085 otras) y NO_SOTANOS, para usarlos en el mapa.
@@ -61,6 +64,8 @@ K = 1_000_000
 ALTO_PISO = 3.0           # m
 MAX_PISOS = 15            # el catastro trae algún registro de 19-20 pisos que es un error
 AREA_MINIMA = 10          # m²
+LOTE = 'L'                # TIPO de los lotes de parcelación (vienen con 0 pisos): no son construcciones
+SALIDA_PARCELAS = RAIZ / f'public/data/mapa3d/parcelas-{MUNICIPIO}.json'
 CELDA_COBERTURA = 250     # m, celda con al menos MIN_COBERTURA construcciones del catastro = zona cubierta
 MIN_COBERTURA = 2
 SIMPLIFICAR = 0.35        # m
@@ -135,6 +140,7 @@ edificios, pisos_l, usos_l, rural_l, sotanos_l = [], [], [], [], []
 descartadas = Counter()
 piscinas = defaultdict(list)       # predio -> polígonos en metros
 canchas = []                       # polígonos en metros
+lotes = []                         # polígonos en metros
 sotanos = {}                       # (predio, pisos, uso) -> sótanos (NO_SOTANOS, hasta 2)
 huellas = []                       # (polígono en metros, pisos, uso, origen)
 for nombre, capa in CAPAS.items():
@@ -150,6 +156,9 @@ for nombre, capa in CAPAS.items():
             continue
         if (p.get('NO_CONVENC') or '').strip() == CANCHA:
             canchas.append(make_valid(a_metros(shape(f['geometry']))))
+            continue
+        if (p.get('TIPO') or '').strip() == LOTE and not p.get('NO_PISOS'):
+            lotes.append(make_valid(a_metros(shape(f['geometry']))))
             continue
         pisos = min(max(int(p.get('NO_PISOS') or 1), 1), MAX_PISOS)
         clave = (p['PK_PREDIOS'], pisos, USOS.get(p.get('USO'), 0))
@@ -278,6 +287,16 @@ for g in canchas:
         deporte.append([tipo] + deltas(list(orient(Polygon(s.exterior), 1.0).exterior.coords)[:-1]))
 SALIDA_CANCHAS.write_text(json.dumps({'k': K, 'e': deporte}, separators=(',', ':')), encoding='utf-8')
 print(f'{SALIDA_CANCHAS.name}: {len(deporte)} canchas (0 placa abierta, 1 cubierta, 2 grama: {dict(tipos)})')
+
+parcelas = []
+for g in lotes:
+    for parte in (g.geoms if hasattr(g, 'geoms') else [g]):
+        s = parte.buffer(0).simplify(SIMPLIFICAR, preserve_topology=True)
+        if s.is_empty or s.geom_type != 'Polygon' or s.area < AREA_MINIMA:
+            continue
+        parcelas.append(deltas(list(orient(Polygon(s.exterior), 1.0).exterior.coords)[:-1]))
+SALIDA_PARCELAS.write_text(json.dumps({'k': K, 'e': parcelas}, separators=(',', ':')), encoding='utf-8')
+print(f'{SALIDA_PARCELAS.name}: {len(parcelas)} lotes de parcelación')
 
 por_celda = Counter()
 for b in edificios:

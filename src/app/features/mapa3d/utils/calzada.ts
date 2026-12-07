@@ -22,8 +22,11 @@ export interface Malla { pos: Float32Array; idx: Uint32Array }
 export type Plantas = Record<GrupoCalzada, Planta>;
 export type Mallas = Record<GrupoCalzada, Malla>;
 
-/** Triangula un polígono ([anillo exterior, huecos...], cada anillo [lon0, lat0, dlon, dlat, ...] × k) y lo agrega a `vx`, `vz`, `idx`. */
-function triangular(pol: number[][], k: number, p: Proyeccion, vxAll: number[], vzAll: number[], idxAll: number[]): void {
+/**
+ * Triangula un polígono ([anillo exterior, huecos...], cada anillo [lon0, lat0, dlon, dlat, ...] × k) en trozos cortos, que se pueden
+ * asentar sobre el relieve, y lo agrega a `vx`, `vz`, `idx`. Lo usan la calzada y los lotes de las parcelaciones.
+ */
+export function triangular(pol: number[][], k: number, p: Proyeccion, vxAll: number[], vzAll: number[], idxAll: number[]): void {
   const aX = (lon: number) => (lon - p.lon0) * p.mLon, aZ = (lat: number) => -(lat - p.lat0) * p.mLat;
   // en el casco urbano (a menos de 1 km del centro) triángulos de 4 m; en lo rural, donde la rasante trae puntos cada 20 m, de 8
   const x0 = aX(pol[0][0] / k), z0 = aZ(pol[0][1] / k);
