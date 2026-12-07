@@ -5994,7 +5994,7 @@ export class Mapa3dComponent implements AfterViewInit {
   /** Arbolado de calle: a ambos lados de las vías del tejido urbano, con huecos, sin pisar edificios, calzadas ni equipamientos. */
   private async arbolesDeCalle(vias: Compacto | null): Promise<{ lon: number; lat: number; x: number; z: number }[]> {
     if (!vias?.v) return [];
-    const holgura = this.holguraVias(vias), rnd = mulberry32(777);
+    const holgura = this.holguraVias(vias, true), rnd = mulberry32(777);
     // cuadrícula de 40 m con las cajas de los edificios para saber rápido si un punto cae sobre uno
     const CELDA = 40, rejilla = new Map<number, { x0: number; x1: number; z0: number; z1: number }[]>();
     for (const cajas of this.cajasViv.values()) {
@@ -7453,14 +7453,21 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Función (x, z) → distancia al borde de la vía más cercana (principales y locales; los senderos no cuentan). */
-  private holguraVias(vias: Compacto | null): (x: number, z: number) => number {
-    const medir = this.medirVias(vias);
-    return (x, z) => medir(x, z)[0];
+  private holguraVias(vias: Compacto | null, soloCerca = false): (x: number, z: number) => number {
+    // primero la rejilla fina (compara con muchas menos vías); solo si no hay calzada cerca se repite en la amplia.
+    // Con celdas de FINA m ve todo tramo a menos de FINA m del punto, así que un resultado ≤ FINA - SEMIANCHO es el exacto.
+    // `soloCerca`: quien solo compara con márgenes de pocos metros no necesita la distancia exacta cuando la calzada queda lejos
+    const FINA = 50, SEMIANCHO = 10;   // la calzada más ancha tiene 7,6 m a cada lado
+    const fina = this.medirVias(vias, FINA);
+    let amplia: ReturnType<typeof this.medirVias> | null = null;
+    return (x, z) => {
+      const d = fina(x, z)[0];
+      return soloCerca || d <= FINA - SEMIANCHO ? d : (amplia ??= this.medirVias(vias))(x, z)[0];
+    };
   }
 
   /** Para un punto: [distancia al borde de la calzada más cercana (negativa encima), x y z del punto del eje más próximo, y el rumbo (tx, tz) del eje ahí]. */
-  private medirVias(vias: Compacto | null): (x: number, z: number) => [number, number, number, number, number] {
-    const REJ = 200;
+  private medirVias(vias: Compacto | null, REJ = 200): (x: number, z: number) => [number, number, number, number, number] {
     const segs = new Map<number, number[][]>();
     // [ax, az, bx, bz, media calzada del lado a (-sz, sx), la del otro lado]: con rasante, el ancho que cabe entre fachadas
     const lista: number[][] = [];
@@ -7547,7 +7554,7 @@ export class Mapa3dComponent implements AfterViewInit {
 
   private async sinIndustrias(e: Compacto | null, vias: Compacto | null): Promise<Compacto | null> {
     if (!e?.e) return e;
-    const k = e.k, holgura = this.holguraVias(vias);
+    const k = e.k, holgura = this.holguraVias(vias, true);          // márgenes de 0 y MARGEN_VIA
     this.medirDensidad(e);
     const decidir = (b: number[], n: number): boolean => {
       const q = this.desdeDeltas(b, k, 1);
