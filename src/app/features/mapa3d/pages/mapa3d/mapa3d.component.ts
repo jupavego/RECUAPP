@@ -2316,6 +2316,8 @@ export class Mapa3dComponent implements AfterViewInit {
   private readonly agendaEspacios = inject(AgendaEspaciosService);
   private agendaPorId = new Map<string, AgendaEspacio>();
   private refBaliza = new Map<string, RefPin>();
+  /** íconos de espacios con actividad agendada: se ven aunque su capa de la leyenda esté apagada, con la señal roja en la esquina */
+  private readonly iconosConAgenda = new Set<Icono>();
   /** tipos de edificio cuyos pines se muestran (la leyenda los deja apagados al inicio) */
   readonly capasActivas = signal<ReadonlySet<string>>(new Set());
   readonly leyenda = [
@@ -2324,7 +2326,7 @@ export class Mapa3dComponent implements AfterViewInit {
   ];
   /** con una zona elegida solo se ven los pines de esa zona, y solo de los tipos activados en la leyenda */
   private readonly pinVisible = (ic: Icono): boolean =>
-    !this.modoFoto() && (this.capasActivas().has(ic.cat) || (this.subterraneo() && ic.cat.startsWith('srv-'))) && (this.aisladas.size ? ic.zona !== undefined && this.aisladas.has(ic.zona) : (this.elegida < 0 || ic.zona === this.elegida));
+    !this.modoFoto() && (this.capasActivas().has(ic.cat) || this.iconosConAgenda.has(ic) || (this.subterraneo() && ic.cat.startsWith('srv-'))) && (this.aisladas.size ? ic.zona !== undefined && this.aisladas.has(ic.zona) : (this.elegida < 0 || ic.zona === this.elegida));
 
   /** Redes de servicios (alta tensión, subestaciones, plantas): un grupo que la barra de controles enciende y apaga. */
   readonly redesVisibles = signal(false);   // el mapa abre sin capas encendidas
@@ -11949,6 +11951,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (this.destruido || !agenda.length) return;
     this.agendaPorId = new Map(agenda.map(a => [a.espacio, a]));
     this.refBaliza.clear();
+    this.iconosConAgenda.clear();
     const sinTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(de|del|la|el|los|las|girardota)\b/g, '').replace(/\s+/g, ' ').trim();
     const equip = this.iconosEquip.filter(ic => ic.ref?.tipo === 'equip');
     const datos = agenda.map(a => {
@@ -11962,7 +11965,7 @@ export class Mapa3dComponent implements AfterViewInit {
         let dMin = 35;
         for (const ic of equip) { const d = Math.hypot(ic.x - x0, ic.z - z0); if (d < dMin) { dMin = d; cerca = ic; } }
       }
-      if (cerca?.ref) this.refBaliza.set(a.espacio, cerca.ref);
+      if (cerca?.ref) { this.refBaliza.set(a.espacio, cerca.ref); this.iconosConAgenda.add(cerca); }
       const x = cerca ? cerca.x : x0, z = cerca ? cerca.z : z0;
       return { id: a.espacio, x, z, suelo: cerca ? this.alturaXZ(x, z) : this.alturaEn(a.lng, a.lat), cima: cerca ? cerca.cima : null, total: a.total };
     });
