@@ -14,6 +14,8 @@
   <symbol id="nav-foro" viewBox="0 0 24 24"><path d="M3 5h12v8H8l-3 3v-3H3z"/><path d="M15 9h6v8h-2v3l-3-3h-5v-4"/></symbol>
   <!-- actividades: hoja de calendario con un visto -->
   <symbol id="nav-espacio" viewBox="0 0 24 24"><path d="M12 22v-7M7 15h10l-5-12zM3 22h18"/></symbol>
+  <!-- mercado local: toldo de puesto de mercado -->
+  <symbol id="nav-mercado" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M5 12v8h14v-8M10 20v-4h4v4"/></symbol>
   <symbol id="nav-agenda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9.5 15l1.8 1.8 3.7-3.6"/></symbol>
   <!-- quiénes somos: una persona que saluda con un corazón (el equipo detrás de la app) -->
   <symbol id="nav-nosotros" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20.5c0-3.8 2.9-6.5 6.5-6.5 1.6 0 3 .5 4.1 1.4"/><path d="M18 20.5l-3.2-3.1a2 2 0 012.9-2.8l.3.3.3-.3a2 2 0 012.9 2.8z"/></symbol>
@@ -39,6 +41,7 @@
              [attr.aria-current]="h.activo(url()) ? 'page' : null" [attr.tabindex]="desplegado(m, url()) ? null : -1" [title]="h.t">
             <span class="it__insig"><svg class="ico" aria-hidden="true"><use [attr.href]="'#nav-' + h.g"/></svg></span>
             <span class="it__t">{{ h.t }}</span>
+            @if (h.enDesarrollo) { <span class="it__dev" title="Este módulo está en construcción">En desarrollo</span> }
           </a>
         }
       </div>

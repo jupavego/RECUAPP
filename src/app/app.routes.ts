@@ -91,6 +91,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/interactuemos/pages/espacios/mis-encuentros.component').then(m => m.MisEncuentrosComponent),
   },
+  // Mercado Local: módulo en desarrollo (solo la página de anuncio, sin datos todavía)
+  {
+    path: 'interactuemos/mercado',
+    loadComponent: () =>
+      import('./features/interactuemos/pages/mercado/mercado.component').then(m => m.MercadoComponent),
+  },
   {
     path: 'interactuemos/:foro',
     loadComponent: () =>

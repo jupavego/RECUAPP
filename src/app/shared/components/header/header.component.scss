@@ -212,6 +212,13 @@
     background: color-mix(in srgb, var(--c) 55%, transparent); }
   &::before { left: -4px; }
 }
+// insignia de un módulo en construcción: franja de obra discreta junto al nombre
+.it__dev {
+  flex: none; margin-left: auto; padding: 1px 6px; border-radius: 999px; font-size: .62rem; font-weight: 800; letter-spacing: .02em;
+  white-space: nowrap; color: #7A4B00; background: repeating-linear-gradient(135deg, #FFD65C 0 5px, #FFE9A3 5px 10px);
+  border: 1px solid #E0A800;
+}
+:host-context(body.tema-oscuro) .it__dev { color: #FFE9A3; background: repeating-linear-gradient(135deg, #6B4B00 0 5px, #4F3700 5px 10px); border-color: #9A6F00; }
 @media (prefers-reduced-motion: reduce) { .sub, .it__flecha { transition: none; } }
 
 :host-context(body.tema-oscuro) .lado__btn--cta { color: #A6D65A; &:hover { background: rgba(166, 214, 90, .1); } }
@@ -269,7 +276,7 @@
     }
     .lado__grupo { margin: 10px 6px 4px; font-size: 0; &::after { margin: 0; } }
     .it { justify-content: center; padding: 7px 0; gap: 0; }
-    .it__t, .it__flecha { display: none; }
+    .it__t, .it__flecha, .it__dev { display: none; }
     .it::before { left: -6px; }
     .sub__dentro { padding-left: 0; &::before { display: none; } }
     .it--sub { margin: 0; padding: 4px 0; &::after { display: none; } }

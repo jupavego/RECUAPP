@@ -81,6 +81,19 @@ import { EncuentrosService } from '../../services/encuentros.service';
         </span>
         <span class="puerta__ir">Ver la agenda →</span>
       </a>
+
+      <a class="puerta puerta--dev" routerLink="/interactuemos/mercado" style="--c:#B7791F">
+        <span class="puerta__cab">
+          <span class="hoja" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M5 12v8h14v-8M10 20v-4h4v4"/></svg>
+          </span>
+          <span>
+            <span class="puerta__t">Mercado Local <span class="puerta__dev">En desarrollo</span></span>
+            <span class="puerta__d">Un lugar para que productores y emprendedores de Girardota muestren lo que hacen y los vecinos les compren cerca.</span>
+          </span>
+        </span>
+        <span class="puerta__ir">Conocer lo que viene →</span>
+      </a>
     </div>
 
     @if (cargando()) {
@@ -145,6 +158,9 @@ import { EncuentrosService } from '../../services/encuentros.service';
     .puerta__d { display: block; color: var(--txt2); line-height: 1.5; }
     .puerta__cifras { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .86rem; color: var(--txt3); position: relative; z-index: 1; }
     .puerta__cifras b { font-size: 1.15rem; color: var(--c); margin-right: .15rem; }
+    .puerta__dev { display: inline-block; vertical-align: middle; margin-left: .4rem; padding: 2px 9px; border-radius: 999px; font-family: var(--font-body, inherit);
+      font-size: .66rem; font-weight: 800; color: #7A4B00; border: 1px solid #E0A800; background: repeating-linear-gradient(135deg, #FFD65C 0 6px, #FFE9A3 6px 12px); }
+    .puerta--dev { border-style: dashed; }
     .puerta__ir { color: var(--c); font-weight: 800; position: relative; z-index: 1; }
 
     .vivo { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
