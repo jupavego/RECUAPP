@@ -1,5 +1,6 @@
-"""Ortofoto propia desde Sentinel-2 L2A (Copernicus): mediana por píxel de escenas con poca nube, con máscara SCL,
-recortada al recuadro del relieve y guardada como textura del terreno 3D. Candidata A de T26, base de T2.
+"""Ortofoto propia desde Sentinel-2 L2A (Copernicus): percentil por píxel de escenas con poca nube, con máscara SCL,
+recortada al recuadro del relieve y guardada como textura del terreno 3D (public/data/mapa3d/ortofoto-<id>.jpg).
+Candidata A de T26; desde T2 (2026-12-13) es la ortofoto oficial del mapa y reemplaza la de EOX 2020 (no comercial).
 
 Licencia de los datos: Copernicus Sentinel (aviso legal de la UE, uso libre, también comercial). Atribución exigida:
 «Contains modified Copernicus Sentinel data <años>» (en pantalla: «Contiene datos modificados de Copernicus Sentinel
@@ -17,13 +18,18 @@ Cómo funciona (receta reproducible para cualquier municipio: solo cambia el rec
   4. Guarda la mediana en reflectancia (GeoTIFF uint16 en la caché) para poder retocar el color sin volver a leer.
   5. Pasa a color: reflectancia × --ganancia, curva de tono suave, gamma, saturación y un realce de nitidez leve;
      luego proyecta a la rejilla lon/lat del recuadro (--ancho px de ancho, el alto sale del recuadro como en
-     generar_ortofoto.py) con remuestreo Lanczos y guarda el JPG.
+     el antiguo generar_ortofoto.py de EOX) con remuestreo Lanczos y guarda el JPG.
+  6. Antes de proyectar, atenúa los techos claros aislados fuera de la cabecera (--techos): a 10 m, una bodega o un
+     techo blanco en una ladera se estira sobre el relieve y se ve como un parche blanco. Solo baja el brillo hacia el
+     de su entorno de vegetación; dentro de los barrios (barrios-<id>.geojson) no toca nada.
+  7. Escribe un manifiesto JSON con escenas, fechas y parámetros (entregables/ortofoto-s2/ortofoto-<id>-manifiesto.json
+     cuando la salida está en public/).
 
 Uso:
   python -I scripts/generar_ortofoto_s2.py [id_municipio] [--salida RUTA] [--recuadro O S E N] [--ancho 3072]
          [--desde 2025-01-01] [--hasta 2026-12-10] [--max-escenas 36] [--solo-color]
-  Por defecto escribe entregables/prueba-fuentes-ortofoto/ortofoto-<id>-s2.jpg; para reemplazar la textura del mapa
-  pasar --salida public/data/mapa3d/ortofoto-<id>.jpg (T2).
+  Por defecto escribe la textura del mapa, public/data/mapa3d/ortofoto-<id>.jpg (con --salida, en otra parte para
+  pruebas). Con --solo-color se retoca el color o el suavizado sin volver a leer las escenas (usa la caché).
 
 Requisitos: rasterio (GDAL), numpy, pillow, pystac-client. Memoria: unos 0,8 GB con 36 escenas y el recuadro de
 Girardota (13 × 16 km); el uso de CPU es bajo (casi todo es esperar la red). Va por la cola de TRADINGBOT.
@@ -82,7 +88,19 @@ def args():
     p.add_argument('--saturacion', type=float, default=1.3)
     p.add_argument('--contraste', type=float, default=0.20, help='fuerza de la curva S (0 = lineal)')
     p.add_argument('--nitidez', type=float, default=60, help='porcentaje del realce (UnsharpMask); 0 = sin realce')
-    p.add_argument('--calidad', type=int, default=88)
+    p.add_argument('--techos', type=float, default=0.75,
+                   help='fuerza del suavizado de techos claros aislados fuera de la cabecera (0 = no tocar, 1 = al tope)')
+    p.add_argument('--techos-radio', type=float, default=80, help='m: radio del entorno con que se compara cada píxel')
+    p.add_argument('--techos-pendiente', type=float, default=8,
+                   help='grados: dentro de la cabecera solo se atenúa desde esta pendiente (rampa de 6°)')
+    p.add_argument('--techos-tope-ladera', type=float, default=0.52,
+                   help='luminancia máxima de un techo blanco en ladera dentro de la cabecera')
+    p.add_argument('--techos-margen', type=float, default=0.10,
+                   help='cuánto más claro que su entorno puede quedar un píxel antes de atenuarlo (luminancia 0-1)')
+    p.add_argument('--calidad', type=int, default=76,
+                   help='calidad JPG; 76 deja la imagen en ~1,5 MB sin pérdida visible frente a 88')
+    p.add_argument('--manifiesto', help='ruta del JSON con escenas, fechas y parámetros (por defecto junto a la salida, '
+                                        'o entregables/ortofoto-s2/ si la salida está en public/)')
     return p.parse_args()
 
 
@@ -239,15 +257,96 @@ def rodilla(x, k):
     return np.where(x < k, x, k + (1 - k) * np.tanh((x - k) / (1 - k)))
 
 
+def caja(x, r):
+    """Media en una ventana cuadrada de lado 2r+1 (sumas acumuladas, bordes recortados)."""
+    if r <= 0:
+        return x
+    h, w = x.shape
+    s = np.zeros((h + 1, w + 1), np.float64)
+    s[1:, 1:] = x.cumsum(0).cumsum(1)
+    f0, f1 = np.clip(np.arange(h) - r, 0, h), np.clip(np.arange(h) + r + 1, 0, h)
+    c0, c1 = np.clip(np.arange(w) - r, 0, w), np.clip(np.arange(w) + r + 1, 0, w)
+    tot = s[f1][:, c1] - s[f0][:, c1] - s[f1][:, c0] + s[f0][:, c0]
+    return (tot / ((f1 - f0)[:, None] * (c1 - c0)[None, :])).astype(np.float32)
+
+
+def mascara_cabecera(municipio, crs, T, forma):
+    """1 dentro de los barrios de la cabecera (public/data/mapa3d/barrios-<id>.geojson) y unos 50 m alrededor, con
+    borde suave; 0 fuera. Si el municipio no tiene ese archivo, todo es 0 (el suavizado de techos vale en todas partes)."""
+    ruta = RAIZ / f'public/data/mapa3d/barrios-{municipio}.geojson'
+    if not ruta.exists():
+        return np.zeros(forma, np.float32), None
+    from rasterio.features import rasterize
+    from rasterio.warp import transform_geom
+    geos = [transform_geom('EPSG:4326', crs, f['geometry']) for f in json.loads(ruta.read_text(encoding='utf-8'))['features']]
+    m = rasterize(geos, out_shape=forma, transform=T, fill=0, default_value=1, dtype='uint8').astype(bool)
+    return np.clip(caja(crecer(m, 5).astype(np.float32), 3), 0, 1), ruta.relative_to(RAIZ).as_posix()
+
+
+def pendiente_grados(municipio, crs, T, forma):
+    """Pendiente del terreno (grados) en la rejilla UTM, a partir de public/data/mapa3d/relieve-<id>.json (int16 en
+    decímetros, fila 0 al norte, ~25 m entre muestras). None si no hay relieve."""
+    ruta = RAIZ / f'public/data/mapa3d/relieve-{municipio}.json'
+    if not ruta.exists():
+        return None
+    import base64
+    r = json.loads(ruta.read_text(encoding='utf-8'))
+    z = np.frombuffer(base64.b64decode(r['dm']), np.int16).reshape(r['ny'], r['nx']).astype(np.float32) / 10
+    o, s, e, n = r['bbox']
+    dst = np.zeros(forma, np.float32)
+    reproject(z, dst, src_transform=from_bounds(o, s, e, n, r['nx'], r['ny']), src_crs='EPSG:4326',
+              dst_transform=T, dst_crs=crs, resampling=Resampling.bilinear)
+    dz_y, dz_x = np.gradient(caja(dst, 2), RES)
+    return np.degrees(np.arctan(np.hypot(dz_x, dz_y)))
+
+
+def suavizar_techos(rgb, a, crs, T):
+    """Atenúa las manchas claras aisladas fuera de la cabecera: techos y bodegas blancas en las laderas que, a 10 m y
+    estirados sobre el relieve, se ven como parches blancos. Un píxel cuenta si es más claro que su entorno
+    (media en --techos-radio m) por más de --techos-margen y el entorno es vegetación (oscuro). Solo se le baja el
+    brillo hacia el entorno (no se borra ni se cambia el tono): la construcción sigue visible, más tenue.
+    Dentro de los barrios de la cabecera lo claro es el tejido urbano y en lo plano no se toca; pero en ladera (pendiente
+    de --techos-pendiente grados o más) los techos blancos (claros y casi sin color: no las tejas de barro) bajan hasta
+    --techos-tope-ladera: en 3D un techo blanco grande en una loma, sin edificio modelado encima, se ve como una mancha
+    estirada; queda gris claro, visible pero sin deslumbrar."""
+    if a.techos <= 0:
+        return rgb, {}
+    lum = rgb.mean(0)
+    entorno = caja(lum, max(1, round(a.techos_radio / RES)))
+    cab, fuente = mascara_cabecera(a.municipio, crs, T, lum.shape)
+    # peso 1 con entorno de vegetación (luminancia < 0,30), 0 cuando el entorno ya es claro (> 0,45: zona construida)
+    veg = np.clip((0.45 - entorno) / 0.15, 0, 1)
+    tope = entorno + a.techos_margen
+    exceso = np.maximum(lum - tope, 0)
+    pend = pendiente_grados(a.municipio, crs, T, lum.shape)
+    ladera = np.zeros_like(lum) if pend is None else np.clip((pend - a.techos_pendiente) / 6, 0, 1)
+    peso = a.techos * veg * (1 - cab)
+    croma = rgb.max(0) - rgb.min(0)
+    blanco = np.clip((0.22 - croma) / 0.10, 0, 1)          # 1 blanco o gris, 0 teja anaranjada o verde
+    exceso_l = np.maximum(lum - a.techos_tope_ladera, 0) * blanco
+    peso_l = ladera * cab
+    nueva = lum - np.maximum(exceso * peso, exceso_l * peso_l)   # con techos=1 el píxel queda justo en el tope
+    factor = np.where(lum > 1e-4, nueva / np.maximum(lum, 1e-4), 1).astype(np.float32)
+    # el factor se suaviza en 30 m: píxel a píxel deja un moteado blanco y negro que el realce de nitidez exagera
+    factor = np.minimum(caja(factor, 1), 1)
+    tocados = (lum - nueva > 0.02)
+    info = {'pixeles_atenuados_10m': int(tocados.sum()), 'fraccion': round(float(tocados.mean()), 5),
+            'cabecera_protegida_en_plano': fuente, 'pixeles_atenuados_en_ladera_de_la_cabecera': int((exceso_l * peso_l > 0.02).sum())}
+    print(f'techos claros atenuados: {info["pixeles_atenuados_10m"]} píxeles de 10 m ({tocados.mean():.2%})', flush=True)
+    return rgb * factor[None], info
+
+
 def colorear(a, oeste, sur, este, norte, cache, salida):
     with rasterio.open(cache) as src:
         refl = src.read([1, 2, 3]).astype(np.float32) / 10000.0
+        cuenta = src.read(4)
         crs, T = src.crs, src.transform
         tags = src.tags()
     rgb = rodilla(refl * a.ganancia, a.rodilla)
     rgb = curva(rgb, a.contraste) ** a.gamma
     gris = rgb.mean(0, keepdims=True)
     rgb = np.clip(gris + (rgb - gris) * a.saturacion, 0, 1)
+    rgb, techos = suavizar_techos(rgb, a, crs, T)
 
     alto = round(a.ancho * ((norte - sur) * 110574) / ((este - oeste) * 111320 * math.cos(math.radians((sur + norte) / 2))))
     Td = from_bounds(oeste, sur, este, norte, a.ancho, alto)
@@ -259,10 +358,46 @@ def colorear(a, oeste, sur, este, norte, cache, salida):
     if a.nitidez > 0:
         im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=int(a.nitidez), threshold=2))
     salida.parent.mkdir(parents=True, exist_ok=True)
-    im.save(salida, quality=a.calidad)
+    # JPG normal, no progresivo: Chromium gasta ~180 MB más de pico al decodificar uno progresivo de este tamaño
+    im.save(salida, quality=a.calidad, optimize=True)
     print(f'{a.ancho}x{alto}, {salida.stat().st_size / 1024:.0f} KB → {salida}')
-    anios = sorted({f[:4] for f in tags.get('fechas', '').split(',') if f})
-    print(f'Atribución: «Contains modified Copernicus Sentinel data {"-".join([anios[0], anios[-1]]) if len(anios) > 1 else anios[0]}»')
+    fechas = sorted(f for f in tags.get('fechas', '').split(',') if f)
+    anios = sorted({f[:4] for f in fechas})
+    rango = '-'.join([anios[0], anios[-1]]) if len(anios) > 1 else anios[0]
+    print(f'Atribución: «Contains modified Copernicus Sentinel data {rango}»')
+    # manifiesto: escenas, fechas y parámetros, para poder reproducir o auditar la imagen
+    man = Path(a.manifiesto) if a.manifiesto else (
+        RAIZ / f'entregables/ortofoto-s2/ortofoto-{a.municipio}-manifiesto.json' if 'public' in salida.parts
+        else salida.with_suffix('.json'))
+    man.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        rel = salida.resolve().relative_to(RAIZ).as_posix()
+    except ValueError:
+        rel = str(salida)
+    parametros = {k: getattr(a, k) for k in ('desde', 'hasta', 'nube_escena', 'max_escenas', 'percentil', 'min_despejado',
+                                             'margen_nube', 'epsg', 'ganancia', 'rodilla', 'gamma', 'saturacion',
+                                             'contraste', 'nitidez', 'techos', 'techos_radio', 'techos_margen', 'techos_pendiente', 'techos_tope_ladera', 'calidad')}
+    man.write_text(json.dumps({
+        'archivo': rel,
+        'generado': time.strftime('%Y-%m-%d %H:%M'),
+        'script': 'scripts/generar_ortofoto_s2.py',
+        'fuente': 'Copernicus Sentinel-2 L2A (B02, B03, B04 a 10 m; SCL para nubes), COG de Earth Search / AWS Open Data',
+        'catalogo_stac': tags.get('stac', STAC),
+        'licencia': 'Aviso legal de datos Copernicus Sentinel (Reglamento Delegado (UE) 1159/2013): libre y gratuito, también comercial',
+        'atribucion': f'Contains modified Copernicus Sentinel data {rango}',
+        'atribucion_es': f'Contiene datos modificados de Copernicus Sentinel {rango}',
+        'recuadro_lonlat': [oeste, sur, este, norte],
+        'tamano_px': [a.ancho, alto],
+        'georreferencia': 'rejilla lon/lat lineal sobre el recuadro (EPSG:4326), igual que relieve-<id>.json',
+        'pasadas': len(fechas),
+        'fechas': fechas,
+        'escenas': sorted(e for e in tags.get('escenas', '').split(',') if e),
+        'observaciones_limpias_por_pixel': {'minimo': int(cuenta.min()), 'mediana': int(np.median(cuenta))},
+        'parametros': parametros,
+        'suavizado_techos': techos,
+        'bytes': salida.stat().st_size,
+    }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(f'manifiesto → {man}')
 
 
 def main():
@@ -279,7 +414,7 @@ def main():
     cache = Path(a.cache) / clave
     if not (a.solo_color and cache.exists()):
         construir_mediana(a, oeste, sur, este, norte, crs, cache)
-    salida = Path(a.salida) if a.salida else RAIZ / f'entregables/prueba-fuentes-ortofoto/ortofoto-{a.municipio}-s2.jpg'
+    salida = Path(a.salida) if a.salida else RAIZ / f'public/data/mapa3d/ortofoto-{a.municipio}.jpg'
     colorear(a, oeste, sur, este, norte, cache, salida)
 
 

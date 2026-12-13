@@ -9,7 +9,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 antes, despues = (RAIZ / 'entregables/linea-base-mapas' / c for c in sys.argv[1:3])
 salida, etiqueta = Path(sys.argv[3]), sys.argv[4]
 ids = sys.argv[5:] or sorted(p.stem for p in despues.glob('3d-*.png'))
-fuente = ImageFont.load_default(size=22)
+try:  # la fuente por defecto de Pillow no trae tildes (la «é» de «Después» salía como un cuadro)
+    fuente = ImageFont.truetype('arial.ttf', 22)
+except OSError:
+    fuente = ImageFont.load_default(size=22)
 salida.mkdir(parents=True, exist_ok=True)
 for i in ids:
     a, d = Image.open(antes / f'{i}.png').convert('RGB'), Image.open(despues / f'{i}.png').convert('RGB')
