@@ -1,6 +1,7 @@
 import type { PedidoCalzada } from './calzada.worker';
 import { CalzadaUnion, Mallas, Proyeccion, mallas, plantas } from './calzada';
 import type { DatosRasante, Rasante } from './rasante';
+import { marcaCarga } from './medir-carga';
 
 /**
  * La calzada calculada en paralelo. Uso: crear apenas lleguen los datos, `alturas()` cuando la rasante ya no vaya a cambiar,
@@ -15,11 +16,13 @@ export class CalzadaEnHilo {
     try {
       const hilo = new Worker(new URL('./calzada.worker', import.meta.url), { type: 'module' });
       this.respuesta = new Promise(resolver => {
-        hilo.onmessage = ({ data }: MessageEvent<Mallas>) => { resolver(data); this.cerrar(); };
+        hilo.onmessage = ({ data }: MessageEvent<Mallas>) => { marcaCarga('calzada hilo: respuesta'); resolver(data); this.cerrar(); };
         hilo.onerror = () => { resolver(null); this.cerrar(); };
       });
       this.hilo = hilo;
+      marcaCarga('calzada hilo: envío');
       this.enviar({ tipo: 'planta', rasante, union, proyeccion, exageracion });
+      marcaCarga('calzada hilo: enviado');
     } catch { /* sin hilos: se calcula en el principal */ }
   }
 
