@@ -1,6 +1,6 @@
 {
   "archivo": "public/data/mapa3d/ortofoto-49.jpg",
-  "generado": "2026-12-13 01:25",
+  "generado": "2026-12-13 10:40",
   "script": "scripts/generar_ortofoto_s2.py",
   "fuente": "Copernicus Sentinel-2 L2A (B02, B03, B04 a 10 m; SCL para nubes), COG de Earth Search / AWS Open Data",
   "catalogo_stac": "https://earth-search.aws.element84.com/v1",
@@ -148,6 +148,14 @@
     "techos_margen": 0.1,
     "techos_pendiente": 8,
     "techos_tope_ladera": 0.52,
+    "tierra": 0.85,
+    "tierra_rg": 0.02,
+    "tierra_tope": 0.36,
+    "tierra_tono": [
+      1.1,
+      1.0,
+      0.82
+    ],
     "calidad": 76
   },
   "suavizado_techos": {
@@ -156,5 +164,16 @@
     "cabecera_protegida_en_plano": "public/data/mapa3d/barrios-49.geojson",
     "pixeles_atenuados_en_ladera_de_la_cabecera": 2209
   },
-  "bytes": 1577475
+  "tierra_descubierta": {
+    "pixeles_atenuados_10m": 50470,
+    "fraccion": 0.02404,
+    "hectareas": 504.7,
+    "protegidos": [
+      "edificios-49.json (+10 m)",
+      "vias-49.json (su trazo)",
+      "cantera-49.json (+50 m)",
+      "cabecera (barrios)"
+    ]
+  },
+  "bytes": 1566331
 }
