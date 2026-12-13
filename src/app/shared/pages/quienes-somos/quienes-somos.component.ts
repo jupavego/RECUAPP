@@ -9,11 +9,6 @@ import { CatalogoEdificiosComponent } from '../../../features/mapa3d/pages/catal
 import { CargadorComponent } from '../../components/cargador/cargador.component';
 import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
 
-const SIGLAS: Record<string, string> = {
-  osm: 'OSM', protomaps: 'PM', overture: 'OMF', igac: 'IGAC', ani: 'ANI', terrain: 'DEM', copernicus: 'S2', avion: '3D', maplibre: 'ML',
-};
-const TONOS = ['#2F8F6B', '#2E6FA7', '#B26A1E', '#7B5EA7', '#B0549A', '#3A8C9E'];
-
 /**
  * Quiénes somos: la presentación de RECUAPP (lo que antes era el inicio) y, debajo, las dos secciones de confianza:
  * el sistema documental, la biblioteca de fuentes y el muro de datos abiertos (créditos de las fuentes con licencia abierta,
@@ -92,39 +87,39 @@ const TONOS = ['#2F8F6B', '#2E6FA7', '#B26A1E', '#7B5EA7', '#B0549A', '#3A8C9E']
       }
     </section>
 
-    <!-- Muro de datos abiertos: crédito a quienes publican los datos con licencia abierta que usa el mapa (no son socios ni clientes) -->
-    <section class="sec muro" id="datos-abiertos" aria-labelledby="sec-muro-t" style="--c:#2F8F6B; --c2:#7CC6A4">
-      <div class="sec__cab muro__cab">
-        <span class="sec__insignia" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg>
-        </span>
-        <span class="sec__tit">
-          <span class="sec__ojo">Créditos</span>
-          <h2 id="sec-muro-t">Datos abiertos con los que construimos</h2>
-        </span>
-        <span class="sec__rama" aria-hidden="true"></span>
-      </div>
-      <p class="muro__intro">El mapa de RECUAPP se levanta sobre datos que estas comunidades y entidades publican con licencia abierta.
-        Las citamos como pide cada licencia.</p>
-      <ul class="muro__lista">
-        @for (m of muro; track m.id) {
-          <li class="muro__tarjeta" [style.--t]="m.tono">
-            <span class="muro__sigla" aria-hidden="true">{{ m.sigla }}</span>
-            <span class="muro__txt">
-              <a class="muro__nombre" [href]="m.url" target="_blank" rel="noopener">{{ m.titular }}</a>
-              <span class="muro__que">{{ m.titulo }}</span>
+    <!-- Muro de datos abiertos: crédito a quienes publican los datos con licencia abierta que usa el mapa (no son socios ni clientes).
+         Cada baldosa lleva el logo solo si la entidad permite usar su marca («logo» en fuentes.json); si no, su nombre. -->
+    <section class="muro" id="datos-abiertos" aria-labelledby="sec-muro-t">
+      <div class="muro__marco">
+        <div class="muro__cab">
+          <span class="muro__ojo">Créditos</span>
+          <h2 id="sec-muro-t">Construido con datos abiertos</h2>
+          <p class="muro__intro">El mapa de RECUAPP se levanta sobre datos que estas comunidades y entidades publican con licencia abierta.
+            Las citamos como pide cada licencia.</p>
+          <p class="muro__nota">No son socias ni clientes de RECUAPP y su mención no implica que respalden el proyecto. Los nombres y
+            marcas son de sus titulares. La lista completa, con todas las licencias, está en «Fuentes y licencias» de cada mapa.</p>
+        </div>
+        <ul class="muro__rejilla">
+          @for (m of muro; track m.id) {
+            <li class="muro__baldosa">
+              <a class="muro__marca" [href]="m.url" target="_blank" rel="noopener" [attr.aria-label]="m.marca + ' (abre su sitio)'">
+                @if (m.logo) {
+                  <img [src]="m.logo" [alt]="m.marca" loading="lazy">
+                } @else {
+                  <span class="muro__glifo" aria-hidden="true">{{ m.sigla }}</span>
+                  <span class="muro__nombre">{{ m.marca }}</span>
+                }
+              </a>
+              <span class="muro__detalle">{{ m.detalle }}</span>
               <span class="muro__lic">
                 @for (l of m.licencias; track l.nombre) {
-                  @if (l.url) { <a [href]="l.url" target="_blank" rel="noopener">{{ l.nombre }}</a> } @else { {{ l.nombre }} }
+                  @if (l.url) { <a [href]="l.url" target="_blank" rel="noopener">{{ l.corta }}</a> } @else { {{ l.corta }} }
                 }
               </span>
-            </span>
-          </li>
-        }
-      </ul>
-      <p class="muro__nota">Estas entidades publican datos abiertos: no son socias ni clientes de RECUAPP y su mención no implica que
-        respalden el proyecto. Los nombres y marcas son de sus titulares. La lista completa de fuentes, con sus licencias, está en el
-        enlace «Fuentes y licencias» de cada mapa.</p>
+            </li>
+          }
+        </ul>
+      </div>
     </section>
   `,
   styles: [`
@@ -180,33 +175,52 @@ const TONOS = ['#2F8F6B', '#2E6FA7', '#B26A1E', '#7B5EA7', '#B0549A', '#3A8C9E']
     :host-context(body.tema-oscuro) .sec h2 { color: #eaf3e4; }
     :host-context(body.tema-oscuro) .saltos a { background: color-mix(in srgb, var(--c) 18%, rgba(20,30,24,.7)); }
     @media (max-width: 640px) { .sec__rama { display: none; } }
-    /* muro de datos abiertos */
-    .muro__cab { cursor: default; }
-    .muro__intro, .muro__nota { max-width: 1180px; margin: 4px auto 14px; padding: 0 16px; color: #4b5d6b; font-size: .95rem; }
-    .muro__nota { margin-top: 16px; font-size: .8rem; color: #6b7c89; }
-    .muro__lista { list-style: none; max-width: 1180px; margin: 0 auto; padding: 0 16px; display: grid; gap: 12px;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-    .muro__tarjeta { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #fff;
-      border: 1px solid color-mix(in srgb, var(--t) 22%, #e4e9ee); box-shadow: 0 4px 14px rgba(30,50,40,.06); }
-    .muro__sigla { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px;
-      font: 800 .95rem/1 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: .02em; color: var(--t);
-      background: color-mix(in srgb, var(--t) 12%, #fff); }
-    .muro__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .muro__nombre { font-weight: 700; color: #1d3446; text-decoration: none; line-height: 1.25; }
-    .muro__nombre:hover { text-decoration: underline; }
-    .muro__que { font-size: .82rem; color: #4b5d6b; line-height: 1.3; }
-    .muro__lic { font-size: .75rem; color: #6b7c89; }
-    .muro__lic a { color: var(--t); font-weight: 600; }
-    :host-context(body.tema-oscuro) .muro__tarjeta { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
-    :host-context(body.tema-oscuro) .muro__nombre { color: #eaf3e4; }
-    :host-context(body.tema-oscuro) .muro__intro, :host-context(body.tema-oscuro) .muro__que { color: #c9d6cf; }
+    /* muro de datos abiertos: título a la izquierda y rejilla de baldosas blancas a la derecha */
+    .muro { padding: 48px 16px 56px; scroll-margin-top: var(--alto-barra, 0px); }
+    .muro__marco { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 64px); border-radius: 20px; background: #f3f4f1;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+    .muro__cab { position: sticky; top: calc(var(--alto-barra, 0px) + 24px); }
+    .muro__ojo { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2F8F6B; }
+    .muro h2 { margin: 6px 0 16px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.02; letter-spacing: -.02em; font-weight: 600; color: #12312a; }
+    .muro__intro { margin: 0; max-width: 34ch; font-size: 1rem; line-height: 1.55; color: #2c4a40; }
+    .muro__nota { margin: 18px 0 0; max-width: 40ch; font-size: .78rem; line-height: 1.5; color: #6b7c74; }
+    .muro__rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .muro__baldosa { position: relative; aspect-ratio: 1 / .95; display: grid; grid-template-rows: 1fr auto auto; justify-items: center;
+      padding: 16px 14px 14px; background: #fff; text-align: center; transition: box-shadow .25s, transform .25s; }
+    .muro__baldosa:hover { box-shadow: 0 10px 28px rgba(18,49,42,.10); transform: translateY(-2px); }
+    .muro__marca { align-self: center; max-width: 100%; min-width: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; color: #2d4f45; text-decoration: none; }
+    .muro__marca:focus-visible { outline: 2px solid #2F8F6B; outline-offset: 6px; border-radius: 6px; }
+    .muro__marca img { max-width: 150px; max-height: 56px; }
+    .muro__glifo { flex: none; min-width: 34px; height: 34px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; border: 2px solid currentColor;
+      font: 800 .72rem/1 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: .02em; }
+    .muro__nombre { min-width: 0; font: 800 clamp(.95rem, 1.4vw, 1.1rem)/1.15 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: -.01em; text-align: center; }
+    .muro__detalle { font-size: .75rem; line-height: 1.35; color: #6b7c74; }
+    .muro__lic { margin-top: 4px; font-size: .68rem; letter-spacing: .02em; color: #8a9891; }
+    .muro__lic a { color: inherit; text-underline-offset: 2px; }
+    .muro__lic a:hover { color: #2F8F6B; }
+    @media (max-width: 900px) {
+      .muro__marco { grid-template-columns: 1fr; }
+      .muro__cab { position: static; }
+    }
+    @media (max-width: 560px) {
+      .muro { padding: 32px 8px 40px; }
+      .muro__marco { padding: 24px 14px; border-radius: 16px; }
+      .muro__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .muro__nombre { font-size: .95rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .muro__baldosa { transition: none; } .muro__baldosa:hover { transform: none; } }
+    :host-context(body.tema-oscuro) .muro__marco { background: rgba(255,255,255,.04); }
+    :host-context(body.tema-oscuro) .muro__baldosa { background: rgba(255,255,255,.07); }
+    :host-context(body.tema-oscuro) .muro h2, :host-context(body.tema-oscuro) .muro__marca { color: #eaf3e4; }
+    :host-context(body.tema-oscuro) .muro__intro { color: #c9d6cf; }
   `],
 })
 export class QuienesSomosComponent {
   private readonly router = inject(Router);
-  /** tarjetas del muro: nombre del titular y una sigla tipográfica (no se usan logos: son marcas de cada entidad) */
-  readonly muro = MURO_DATOS_ABIERTOS.map((id, i) => ({
-    id, ...CREDITOS[id], sigla: SIGLAS[id] ?? CREDITOS[id].titular.slice(0, 3), tono: TONOS[i % TONOS.length],
+  /** baldosas del muro (marca, sigla y detalle en fuentes.json → creditos[].muro); la licencia, en su forma corta */
+  readonly muro = MURO_DATOS_ABIERTOS.map(m => ({
+    ...m, url: CREDITOS[m.id].url,
+    licencias: CREDITOS[m.id].licencias.map(l => ({ ...l, corta: l.nombre.split(' (')[0] })),
   }));
   /** catálogo 3D abierto: arranca cerrado salvo que la url apunte a él (/quienes-somos#catalogo o la ruta vieja) */
   readonly catAbierto = signal(this.pideCatalogo(this.router.url));

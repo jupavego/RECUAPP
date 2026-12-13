@@ -87,7 +87,7 @@ def armar(d):
         return [{'tema': s['tema'], 'medido': s['medido'], 'supuesto': s['supuesto']} for s in d.get('supuestos', [])
                 if any(v in TOKENS.get(t, [t]) for t in s['vistas'])]
 
-    muro = [cid for cid in orden if creditos[cid].get('muro') and cid in tabla]
+    muro = [{'id': cid, **creditos[cid]['muro']} for cid in orden if creditos[cid].get('muro') and cid in tabla]
     return {
         'creditos': tabla, 'vistas': vistas, 'supuestos': {v: supuestos_de(v) for v in VISTAS}, 'muro': muro,
     }, errores
@@ -126,8 +126,10 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {j(da
 
 export const SUPUESTOS: Record<VistaCreditos, Supuesto[]> = {j(datos['supuestos'])};
 
-/** fuentes abiertas (licencia confirmada) que se muestran en el muro de «Quiénes somos» */
-export const MURO_DATOS_ABIERTOS: string[] = {j(datos['muro'])};
+/** tarjeta del muro de «Quiénes somos»: fuentes abiertas con licencia confirmada */
+export interface TarjetaMuro {{ id: string; marca: string; sigla: string; detalle: string; /** vacío = sin permiso de usar el logo */ logo: string; }}
+
+export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = {j(datos['muro'])};
 """
 
 

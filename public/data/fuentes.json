@@ -10,7 +10,8 @@
   "fecha_archivo": "fecha del último commit del archivo",
   "reemplazo": "tarea del plan del mapa 3D que reemplaza una fuente no apta",
   "usa": "vistas que leen la capa, separadas por coma: mapa3d, mapa (los dos mapas 2D), mapa-google, mapa-libre, inicio, plan; lo que va entre paréntesis es aclaración",
-  "credito": "id en «creditos» con el texto que va en pantalla (las fuentes «propia» van solas a «recuapp»)"
+  "credito": "id en «creditos» con el texto que va en pantalla (las fuentes «propia» van solas a «recuapp»)",
+  "muro": "en «creditos»: tarjeta del muro de Quiénes somos (marca, sigla, detalle; «logo» = ruta bajo public/ solo con permiso de uso de la marca)"
  },
  "capas": [
   {
@@ -1593,11 +1594,11 @@
    "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es"
   },
   "LicenseRef-Terrain-Tiles": {
-   "nombre": "Atribución de Terrain Tiles (datos de USGS y NOAA de dominio público)",
+   "nombre": "Atribución Terrain Tiles (datos de USGS y NOAA de dominio público)",
    "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
   },
   "LicenseRef-Copernicus-Sentinel": {
-   "nombre": "Aviso legal de datos Copernicus Sentinel (uso libre, también comercial)",
+   "nombre": "Aviso legal Copernicus (datos Sentinel de uso libre, también comercial)",
    "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
   },
   "LicenseRef-Google-Maps-Platform-ToS": {
@@ -1628,7 +1629,12 @@
    "texto": "© colaboradores de OpenStreetMap",
    "corto": "© colaboradores de OpenStreetMap",
    "url": "https://www.openstreetmap.org/copyright",
-   "muro": true
+   "muro": {
+    "marca": "OpenStreetMap",
+    "sigla": "OSM",
+    "detalle": "Calles, ríos y lugares",
+    "logo": ""
+   }
   },
   "protomaps": {
    "titulo": "Protomaps Basemap (mapa base vectorial)",
@@ -1636,7 +1642,12 @@
    "texto": "© colaboradores de OpenStreetMap · Protomaps",
    "corto": "Protomaps",
    "url": "https://protomaps.com",
-   "muro": true
+   "muro": {
+    "marca": "Protomaps",
+    "sigla": "PM",
+    "detalle": "Mapa base del 2D",
+    "logo": ""
+   }
   },
   "overture": {
    "titulo": "Overture Maps (edificaciones)",
@@ -1644,7 +1655,12 @@
    "texto": "© colaboradores de OpenStreetMap, Overture Maps Foundation",
    "corto": "Overture Maps Foundation",
    "url": "https://docs.overturemaps.org/attribution",
-   "muro": true
+   "muro": {
+    "marca": "Overture Maps",
+    "sigla": "OM",
+    "detalle": "Huellas de edificaciones",
+    "logo": ""
+   }
   },
   "igac": {
    "titulo": "Cartografía básica 1:100.000 (red vial y drenajes)",
@@ -1652,7 +1668,12 @@
    "texto": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC), cartografía básica 1:100.000",
    "corto": "IGAC",
    "url": "https://www.colombiaenmapas.gov.co",
-   "muro": true
+   "muro": {
+    "marca": "IGAC",
+    "sigla": "IG",
+    "detalle": "Cartografía básica 1:100.000",
+    "logo": ""
+   }
   },
   "ani": {
    "titulo": "Tráfico Vehicular ANI (conteos del peaje El Trapiche)",
@@ -1660,7 +1681,12 @@
    "texto": "Agencia Nacional de Infraestructura (ANI), «Tráfico Vehicular ANI», datos.gov.co",
    "corto": "ANI",
    "url": "https://www.datos.gov.co/Transporte/Tr-fico-Vehicular-ANI/8yi9-t44c",
-   "muro": true
+   "muro": {
+    "marca": "ANI",
+    "sigla": "AN",
+    "detalle": "Conteos del peaje El Trapiche",
+    "logo": ""
+   }
   },
   "catastro": {
    "titulo": "Catastro de Girardota (construcciones, predios y manzanas)",
@@ -1675,7 +1701,12 @@
    "texto": "Relieve: Mapzen; datos de terreno SRTM y GMTED2010 cortesía del Servicio Geológico de los Estados Unidos (USGS); ETOPO1 de la Administración Nacional Oceánica y Atmosférica de los Estados Unidos (NOAA)",
    "corto": "Relieve: Mapzen, USGS, NOAA",
    "url": "https://registry.opendata.aws/terrain-tiles/",
-   "muro": true
+   "muro": {
+    "marca": "Mapzen Terrain Tiles",
+    "sigla": "MZ",
+    "detalle": "Relieve con datos de USGS y NOAA",
+    "logo": ""
+   }
   },
   "copernicus": {
    "titulo": "Copernicus Sentinel-2 (imagen satelital 2025-2026, mosaico propio)",
@@ -1683,7 +1714,12 @@
    "texto": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
    "corto": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
    "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
-   "muro": true
+   "muro": {
+    "marca": "Copernicus Sentinel-2",
+    "sigla": "CS",
+    "detalle": "Imagen satelital 2025-2026",
+    "logo": ""
+   }
   },
   "copernicus-2019": {
    "titulo": "Copernicus Sentinel-2 (2019-2020, referencia del trazo de la cantera)",
@@ -1754,7 +1790,12 @@
    "texto": "«Boeing 787» de brun.donizet (https://sketchfab.com/brun.donizet), con licencia CC BY 4.0; optimizado por RECUAPP",
    "corto": "",
    "url": "https://sketchfab.com/3d-models/boeing-787-af459757048a46c7a7b654c00e56f6d3",
-   "muro": true
+   "muro": {
+    "marca": "brun.donizet",
+    "sigla": "BD",
+    "detalle": "Modelo 3D del avión",
+    "logo": ""
+   }
   },
   "google": {
    "titulo": "Google Maps (mapa base, satélite y relieve)",
@@ -1769,7 +1810,12 @@
    "texto": "MapLibre GL JS y PMTiles",
    "corto": "",
    "url": "https://maplibre.org",
-   "muro": true
+   "muro": {
+    "marca": "MapLibre",
+    "sigla": "ML",
+    "detalle": "Motor del mapa 2D",
+    "logo": ""
+   }
   },
   "noto": {
    "titulo": "Tipografía Noto Sans del mapa",

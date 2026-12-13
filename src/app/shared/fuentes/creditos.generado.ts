@@ -110,7 +110,7 @@ export const CREDITOS: Record<string, Credito> = {
     "url": "https://registry.opendata.aws/terrain-tiles/",
     "licencias": [
       {
-        "nombre": "Atribución de Terrain Tiles (datos de USGS y NOAA de dominio público)",
+        "nombre": "Atribución Terrain Tiles (datos de USGS y NOAA de dominio público)",
         "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
       }
     ]
@@ -123,7 +123,7 @@ export const CREDITOS: Record<string, Credito> = {
     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
     "licencias": [
       {
-        "nombre": "Aviso legal de datos Copernicus Sentinel (uso libre, también comercial)",
+        "nombre": "Aviso legal Copernicus (datos Sentinel de uso libre, también comercial)",
         "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
       }
     ]
@@ -136,7 +136,7 @@ export const CREDITOS: Record<string, Credito> = {
     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
     "licencias": [
       {
-        "nombre": "Aviso legal de datos Copernicus Sentinel (uso libre, también comercial)",
+        "nombre": "Aviso legal Copernicus (datos Sentinel de uso libre, también comercial)",
         "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
       }
     ]
@@ -714,15 +714,71 @@ export const SUPUESTOS: Record<VistaCreditos, Supuesto[]> = {
   ]
 };
 
-/** fuentes abiertas (licencia confirmada) que se muestran en el muro de «Quiénes somos» */
-export const MURO_DATOS_ABIERTOS: string[] = [
-  "osm",
-  "protomaps",
-  "overture",
-  "igac",
-  "ani",
-  "terrain",
-  "copernicus",
-  "avion",
-  "maplibre"
+/** tarjeta del muro de «Quiénes somos»: fuentes abiertas con licencia confirmada */
+export interface TarjetaMuro { id: string; marca: string; sigla: string; detalle: string; /** vacío = sin permiso de usar el logo */ logo: string; }
+
+export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
+  {
+    "id": "osm",
+    "marca": "OpenStreetMap",
+    "sigla": "OSM",
+    "detalle": "Calles, ríos y lugares",
+    "logo": ""
+  },
+  {
+    "id": "protomaps",
+    "marca": "Protomaps",
+    "sigla": "PM",
+    "detalle": "Mapa base del 2D",
+    "logo": ""
+  },
+  {
+    "id": "overture",
+    "marca": "Overture Maps",
+    "sigla": "OM",
+    "detalle": "Huellas de edificaciones",
+    "logo": ""
+  },
+  {
+    "id": "igac",
+    "marca": "IGAC",
+    "sigla": "IG",
+    "detalle": "Cartografía básica 1:100.000",
+    "logo": ""
+  },
+  {
+    "id": "ani",
+    "marca": "ANI",
+    "sigla": "AN",
+    "detalle": "Conteos del peaje El Trapiche",
+    "logo": ""
+  },
+  {
+    "id": "terrain",
+    "marca": "Mapzen Terrain Tiles",
+    "sigla": "MZ",
+    "detalle": "Relieve con datos de USGS y NOAA",
+    "logo": ""
+  },
+  {
+    "id": "copernicus",
+    "marca": "Copernicus Sentinel-2",
+    "sigla": "CS",
+    "detalle": "Imagen satelital 2025-2026",
+    "logo": ""
+  },
+  {
+    "id": "avion",
+    "marca": "brun.donizet",
+    "sigla": "BD",
+    "detalle": "Modelo 3D del avión",
+    "logo": ""
+  },
+  {
+    "id": "maplibre",
+    "marca": "MapLibre",
+    "sigla": "ML",
+    "detalle": "Motor del mapa 2D",
+    "logo": ""
+  }
 ];
