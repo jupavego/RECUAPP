@@ -1250,24 +1250,59 @@
    "fecha_archivo": "2026-11-02"
   },
   {
-   "archivo": "(servicio) Google Maps JavaScript API",
-   "capa": "Mapa base del mapa territorial 2D (calles, satélite, relieve)",
-   "script": "src/app/core/services/google-maps-loader.service.ts",
+   "archivo": "data/mapa/base/girardota.pmtiles",
+   "capa": "Mapa base del mapa territorial 2D (calles, relieve sombreado)",
+   "script": "scripts/mapa2d/recortar_pmtiles.py (estilo: src/app/features/mapa/utils/estilo-base.ts)",
    "fuentes": [
     {
-     "nombre": "Google Maps JavaScript API (mapa base, satélite, relieve)",
-     "entidad": "Google LLC",
-     "url": "https://cloud.google.com/maps-platform/terms",
-     "licencia": "LicenseRef-Google-Maps-Platform-ToS",
-     "uso_comercial": false,
-     "atribucion": "Google (la API dibuja sus propios créditos)",
-     "reemplazo": "T28",
-     "nota": "NO APTA para la regla del 2026-12-12 (no pagar licencias de mapas): requiere clave y facturación. T28 la cambia por MapLibre con teselas abiertas."
+     "nombre": "Protomaps Basemap (teselas vectoriales de OpenStreetMap), recorte propio en PMTiles",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation; esquema y compilación de Protomaps",
+     "url": "https://docs.protomaps.com/basemaps/downloads",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© colaboradores de OpenStreetMap · Protomaps",
+     "fecha_datos": "2026-12-12",
+     "nota": "Recorte de build.protomaps.com/20261212.pmtiles: z0-8 Antioquia, z9-12 Valle de Aburrá y Norte, z13-14 Bello-Barbosa, z15 Girardota; 10,06 MiB. Se sirve desde public/ y se lee por rangos HTTP, sin clave ni facturación."
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "entidad": "Mapzen / Linux Foundation (Tilezen), alojado en AWS Open Data",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true,
+     "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "nota": "Vista «Relieve» del 2D: sombreado desde las teselas Terrarium de AWS (s3.amazonaws.com/elevation-tiles-prod), sin clave."
+    },
+    {
+     "nombre": "MapLibre GL JS y pmtiles (bibliotecas)",
+     "entidad": "MapLibre / Protomaps",
+     "url": "https://maplibre.org",
+     "licencia": "BSD-3-Clause",
+     "uso_comercial": true,
+     "atribucion": ""
     }
    ],
    "usa": "mapa",
-   "nota": "No es un archivo: es el servicio que dibuja el fondo del mapa 2D. Reemplazo: T28.",
-   "tipo": "servicio"
+   "fecha_archivo": "2026-12-12",
+   "nota": "T28 reemplazó la API de Google Maps por MapLibre sobre este recorte. «Satélite» del 2D reutiliza data/mapa3d/ortofoto-49.jpg y sus créditos (ver esa capa; hoy NO APTA, reemplazo T2)."
+  },
+  {
+   "archivo": "data/mapa/base/glifos/*",
+   "capa": "Tipografías de los rótulos del mapa 2D (glifos PBF)",
+   "script": "(descarga directa de protomaps/basemaps-assets, rangos 0-255, 256-511 y 8192-8447)",
+   "fuentes": [
+    {
+     "nombre": "Glifos Noto Sans (Regular, Medium, Italic) de protomaps/basemaps-assets",
+     "entidad": "Google / Noto (fuentes), empaquetado de Protomaps",
+     "url": "https://github.com/protomaps/basemaps-assets",
+     "licencia": "OFL-1.1",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Licencia en data/mapa/base/glifos/OFL.txt."
+    }
+   ],
+   "usa": "mapa",
+   "fecha_archivo": "2026-12-12"
   },
   {
    "archivo": "data/mapa/municipios.json",

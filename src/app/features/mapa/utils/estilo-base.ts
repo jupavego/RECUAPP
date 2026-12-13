@@ -51,13 +51,26 @@ const NOMBRE: ExpressionSpecification = ['coalesce', ['get', 'name:es'], ['get',
 
 const FUENTE = 'base';
 
-function capa(c: Omit<LayerSpecification, 'source'> & { 'source-layer'?: string }): LayerSpecification {
+/** Capa sin la fuente (todas usan la del mapa base); el tipo se comprueba al armar el estilo. */
+type CapaSinFuente = { id: string; type: LayerSpecification['type'] } & Record<string, unknown>;
+
+function capa(c: CapaSinFuente): LayerSpecification {
   return (c.type === 'background' ? c : { source: FUENTE, ...c }) as LayerSpecification;
 }
 
 /** Ancho de vía según el zoom (en píxeles de pantalla). */
 const ancho = (pares: [number, number][]): ExpressionSpecification =>
   ['interpolate', ['exponential', 1.6], ['zoom'], ...pares.flat()] as ExpressionSpecification;
+
+/**
+ * Ancho por zoom distinto según `kind`. MapLibre solo admite una interpolación por zoom y debe ir por fuera:
+ * por eso cada parada del zoom lleva su propio `match`.
+ */
+function porTipo(anchos: Record<string, number[]>, resto: number[], zooms: number[]): ExpressionSpecification {
+  const paradas = zooms.flatMap((z, i) => [z, ['match', ['get', 'kind'],
+    ...Object.entries(anchos).flatMap(([k, v]) => [k, v[i]]), resto[i]]]);
+  return ['interpolate', ['exponential', 1.6], ['zoom'], ...paradas] as ExpressionSpecification;
+}
 
 export function estiloBase(o: OpcionesEstiloBase): StyleSpecification {
   const capas: LayerSpecification[] = [
@@ -99,7 +112,7 @@ export function estiloBase(o: OpcionesEstiloBase): StyleSpecification {
       minzoom: 9,
       paint: {
         'line-color': P.aguaBorde,
-        'line-width': ['match', ['get', 'kind'], 'river', ancho([[9, 0.8], [13, 2.2], [17, 6]]), ancho([[11, 0.4], [14, 1], [17, 2.2]])],
+        'line-width': porTipo({ river: [0.8, 2.2, 6] }, [0.3, 0.9, 2.2], [9, 13, 17]),
       },
     }),
     capa({
@@ -126,10 +139,7 @@ export function estiloBase(o: OpcionesEstiloBase): StyleSpecification {
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': P.viaBorde,
-        'line-width': ['match', ['get', 'kind'],
-          'highway', ancho([[12, 3.2], [15, 8], [18, 22]]),
-          'major_road', ancho([[12, 2.4], [15, 6.5], [18, 18]]),
-          ancho([[13, 1.4], [15, 4], [18, 12]])],
+        'line-width': porTipo({ highway: [3.2, 8, 22], major_road: [2.4, 6.5, 18] }, [0.8, 4, 12], [12, 15, 18]),
       },
     }),
     capa({
@@ -138,10 +148,7 @@ export function estiloBase(o: OpcionesEstiloBase): StyleSpecification {
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': ['match', ['get', 'kind'], 'highway', P.autopista, 'major_road', P.principal, P.secundaria],
-        'line-width': ['match', ['get', 'kind'],
-          'highway', ancho([[6, 0.5], [12, 2], [15, 6], [18, 18]]),
-          'major_road', ancho([[8, 0.3], [12, 1.4], [15, 5], [18, 15]]),
-          ancho([[12, 0.4], [13, 0.6], [15, 2.8], [18, 10]])],
+        'line-width': porTipo({ highway: [0.5, 2, 6, 18], major_road: [0.2, 1.4, 5, 15] }, [0, 0.4, 2.8, 10], [6, 12, 15, 18]),
         // a zoom bajo las vías son líneas finas grises, como en el mapa de Google atenuado
         'line-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.6, 11, 1],
       },

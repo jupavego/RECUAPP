@@ -1,0 +1,114 @@
+{
+  "fecha": "2026-12-13T00:57:28",
+  "servidor": "http://localhost:4210",
+  "condiciones": "Chromium 1148 sin interfaz (Playwright 1.49.1), caché desactivada, una vista a la vez. Los tiempos dependen de la carga del equipo y de cómo se lanzó (ver «lanzado» en cada mapa): compárense solo con corridas hechas igual.",
+  "ortofoto": {
+    "ruta": "public/data/mapa3d/ortofoto-49.jpg",
+    "bytes": 1612273,
+    "megabytes": 1.61,
+    "ancho_px": 3072,
+    "alto_px": 3872,
+    "recuadro_m": [
+      12800,
+      16133
+    ],
+    "metros_por_pixel": [
+      4.17,
+      4.17
+    ]
+  },
+  "camaras_resueltas": {
+    "2d-01-municipio": {
+      "centro": {
+        "lng": -75.446,
+        "lat": 6.3765
+      },
+      "zoom": 11,
+      "zoom_google": 12
+    },
+    "2d-02-veredas": {
+      "centro": {
+        "lng": -75.47,
+        "lat": 6.4
+      },
+      "zoom": 12,
+      "zoom_google": 13
+    },
+    "2d-03-cabecera": {
+      "centro": {
+        "lng": -75.4455,
+        "lat": 6.378
+      },
+      "zoom": 14,
+      "zoom_google": 15
+    },
+    "2d-04-punto-catedral": {
+      "centro": {
+        "lng": -75.446176,
+        "lat": 6.37768
+      },
+      "zoom": 16,
+      "zoom_google": 17
+    }
+  },
+  "mapa2d": {
+    "lanzado": "cola de TRADINGBOT, prioridad IDLE",
+    "url": "http://localhost:4210/mapa",
+    "ventana": [
+      1280,
+      800
+    ],
+    "segundos_desde_clic_hasta_mosaicos": 77.0,
+    "segundos_desde_clic_hasta_ultima_descarga": 2.5,
+    "segundos_pagina_hasta_boton": 6.3,
+    "segundos_pagina_hasta_mosaicos": 83.4,
+    "con_boton_cargar": false,
+    "carga_inicial_del_mapa": {
+      "peticiones": 11,
+      "bytes": 346415,
+      "peticiones_google": 0,
+      "bytes_google": 0,
+      "google_por_host": {}
+    },
+    "por_vista": {
+      "2d-01-municipio": {
+        "peticiones": 0,
+        "bytes": 0,
+        "peticiones_google": 0,
+        "bytes_google": 0,
+        "google_por_host": {}
+      },
+      "2d-02-veredas": {
+        "peticiones": 6,
+        "bytes": 132958,
+        "peticiones_google": 0,
+        "bytes_google": 0,
+        "google_por_host": {}
+      },
+      "2d-03-cabecera": {
+        "peticiones": 7,
+        "bytes": 125330,
+        "peticiones_google": 0,
+        "bytes_google": 0,
+        "google_por_host": {}
+      },
+      "2d-04-punto-catedral": {
+        "peticiones": 4,
+        "bytes": 23270,
+        "peticiones_google": 0,
+        "bytes_google": 0,
+        "google_por_host": {}
+      }
+    },
+    "sesion_completa": {
+      "peticiones": 147,
+      "bytes": 17278146,
+      "peticiones_google": 3,
+      "bytes_google": 89545,
+      "google_por_host": {
+        "fonts.gstatic.com": 2,
+        "fonts.googleapis.com": 1
+      }
+    }
+  }
+}
