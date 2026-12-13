@@ -63,26 +63,24 @@
    "script": "scripts/generar_cantera.py",
    "fuentes": [
     {
-     "nombre": "Capturas de imagen satelital de Google Maps",
-     "entidad": "Google LLC",
-     "url": "https://www.google.com/intl/es/help/terms_maps/",
-     "licencia": "LicenseRef-Google-Maps-ToS",
-     "uso_comercial": false,
-     "atribucion": "(no aplica: los términos de Google Maps prohíben derivar datos de sus imágenes)",
-     "reemplazo": "T3",
-     "nota": "NO APTA: trazos calcados sobre capturas de pantalla. T3 los vuelve a trazar sobre imagen libre o en terreno.",
-     "fecha_datos": "2026-12-02"
+     "nombre": "Contornos de la cantera (trazado del equipo RECUAPP)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "fecha_datos": "2026-12-02",
+     "nota": "Foso, lago, corte NE, plataforma O y rampa trazados a ojo por el equipo (conocimiento propio). Contrastados en T3 (2026-12-13) con Copernicus Sentinel-2: coinciden con el estado de 2019-2020 (el lago trazado cae sobre el lago de esa fecha). El mosaico 2025-2026 del mapa muestra que la cantera cambió después (el lago se achicó y pasó al sureste; hay un acopio gris al centro-este). La forma se conserva sin mover, por decisión del usuario."
     },
     {
-     "nombre": "Sentinel-2 cloudless 2020 (s2maps.eu)",
-     "entidad": "EOX IT Services GmbH (contiene datos de Copernicus Sentinel modificados 2020)",
-     "url": "https://s2maps.eu",
-     "licencia": "CC-BY-NC-SA-4.0",
-     "uso_comercial": false,
-     "atribucion": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0",
-     "fecha_datos": "2020",
-     "reemplazo": "T2",
-     "nota": "Calibración de la captura contra la ortofoto EOX."
+     "nombre": "Copernicus Sentinel-2 L2A 2019-2020 (recorte de contraste de la cantera)",
+     "entidad": "Programa Copernicus de la Unión Europea / ESA; procesado por RECUAPP",
+     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true,
+     "atribucion": "Contiene datos modificados de Copernicus Sentinel 2019-2020",
+     "fecha_datos": "2019-2020",
+     "nota": "Solo contraste, no textura: recorte hecho con scripts/generar_ortofoto_s2.py --desde 2019-01-01 --hasta 2020-12-31 (12 pasadas), guardado con su manifiesto y la lámina de comparación en entregables/linea-base-mapas/t3-referencias/. Calibración confirmada: la ortofoto con que se calibró la plantilla y la Sentinel-2 2025-2026 del mapa difieren 4-8 m (correlación de imagen en la cantera, los tanques, el centro y el peaje)."
     },
     {
      "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
@@ -106,7 +104,7 @@
    "usa": "mapa3d",
    "supuesto": true,
    "fecha_archivo": "2026-12-02",
-   "nota": "Contornos calcados sobre una captura de Google; profundidad supuesta. Reemplazo: T3 (y T2 para la calibración)."
+   "nota": "Contornos propios contrastados con Sentinel-2: coinciden con 2019-2020; en 2025-2026 la cantera ya cambió (el usuario decidió dejarla así el 2026-12-13: es dibujo propio y no tiene implicaciones de licencia). Profundidad supuesta."
   },
   {
    "archivo": "data/mapa3d/tanques-49.json",
@@ -124,20 +122,29 @@
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
     {
-     "nombre": "Capturas de imagen satelital de Google Maps",
-     "entidad": "Google LLC",
-     "url": "https://www.google.com/intl/es/help/terms_maps/",
-     "licencia": "LicenseRef-Google-Maps-ToS",
-     "uso_comercial": false,
-     "atribucion": "(no aplica: los términos de Google Maps prohíben derivar datos de sus imágenes)",
-     "reemplazo": "T3",
-     "nota": "NO APTA: trazos calcados sobre capturas de pantalla. T3 los vuelve a trazar sobre imagen libre o en terreno.",
-     "fecha_datos": "2026-11-02"
+     "nombre": "Tanques grandes (trazado del equipo RECUAPP)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "fecha_datos": "2026-11-02",
+     "nota": "Posición y diámetro de los tanques grandes trazados a ojo por el equipo, alineados con las bodegas del catastro del Parque Industrial del Norte. Contrastados en T3 (2026-12-13) con la ortofoto Copernicus Sentinel-2 2025-2026 del mapa: caen sobre el patio claro de tanques. A 10 m por píxel no se distinguen uno a uno, así que el diámetro de cada tanque no se puede comprobar con imagen libre."
+    },
+    {
+     "nombre": "Copernicus Sentinel-2 L2A 2025-2026 (ortofoto del mapa, como contraste)",
+     "entidad": "Programa Copernicus de la Unión Europea / ESA; procesado por RECUAPP",
+     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true,
+     "atribucion": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+     "fecha_datos": "2025-2026",
+     "nota": "Lámina de contraste en entregables/linea-base-mapas/t3-referencias/."
     }
    ],
    "usa": "mapa3d",
    "fecha_archivo": "2026-11-03",
-   "nota": "Los tanques grandes se calcaron sobre una captura de Google; los pequeños salen del catastro. Reemplazo: T3."
+   "nota": "Tanques grandes: trazado propio contrastado con Sentinel-2 2025-2026; los pequeños salen del catastro (T36)."
   },
   {
    "archivo": "data/mapa3d/vias-49.json",
@@ -690,7 +697,7 @@
    ],
    "usa": "mapa3d",
    "fecha_archivo": "2026-11-02",
-   "nota": "Hereda los puntos de data/mapa/puntos/49.json, incluidos los ubicados sobre Google (ver esa capa)."
+   "nota": "Hereda los puntos de data/mapa/puntos/49.json (ver esa capa)."
   },
   {
    "archivo": "data/mapa3d/industrias-49.json",
@@ -1456,14 +1463,13 @@
      "nota": "23 puntos ubicados por dirección (marca g)."
     },
     {
-     "nombre": "Capturas de imagen satelital de Google Maps",
-     "entidad": "Google LLC",
-     "url": "https://www.google.com/intl/es/help/terms_maps/",
-     "licencia": "LicenseRef-Google-Maps-ToS",
-     "uso_comercial": false,
-     "atribucion": "(no aplica: los términos de Google Maps prohíben derivar datos de sus imágenes)",
-     "reemplazo": "T3",
-     "nota": "6 puntos «Observación sobre imagen satelital (Google Maps)»: Coliseo Metropolitano, Plaza de Mercado, Central de transporte veredal, Parqueadero de buses veredal, Centro comercial y Parqueadero Santa Ana (generar_puntos.py ~147-165)."
+     "nombre": "Conocimiento local del equipo RECUAPP (6 puntos sin registro oficial)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Coliseo Metropolitano, Plaza de Mercado, Central de transporte veredal (calle 5B), Parqueadero de buses veredal, Centro comercial (manzana del parque) y Parqueadero Santa Ana (generar_puntos.py, FUENTE_LOCAL y FUENTE_OSM_LOCAL). Contrastados con OpenStreetMap en T3 (2026-12-13): Plaza de Mercado y la central caen sobre sus polígonos de OSM (a menos de 2 m); el Coliseo, a 25 m del polígono de la sede del INDER; los otros tres no tienen objeto en OSM. Coordenadas sin cambio."
     },
     {
      "nombre": "Coordenadas manuales (scripts/coordenadas_manuales.json)",
@@ -1476,8 +1482,8 @@
     }
    ],
    "usa": "mapa, mapa3d",
-   "fecha_archivo": "2026-11-09",
-   "nota": "6 pines se ubicaron con el pin y la imagen de Google Maps: reemplazo T3."
+   "fecha_archivo": "2026-12-13",
+   "nota": "6 pines por conocimiento local, contrastados con OpenStreetMap en T3 (coordenadas sin cambio)."
   }
  ]
 }

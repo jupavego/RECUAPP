@@ -143,26 +143,36 @@ FUENTE_OSM = "OpenStreetMap · colaboradores (ODbL), sin verificar por Mindeport
 for o in json.loads((INSUMOS / "deporte" / "osm_escenarios_girardota.json").read_text(encoding="utf-8")):
     agregar(c="deporte", t=o["t"] + " (OSM)", n=o["n"] or o["t"], lat=o["lat"], lng=o["lng"], f=FUENTE_OSM)
 
-# Coliseo de la unidad deportiva del INDER: no está en el consolidado de Mindeporte ni en OSM; se ubica sobre la imagen satelital.
-FUENTE_OBS = "Observación sobre imagen satelital (Google Maps), sin registro en Mindeporte"
-agregar(c="deporte", t="Coliseo", n="Coliseo Metropolitano de Girardota", lat=6.372864, lng=-75.451106, f=FUENTE_OBS,
+# Puntos que ningún directorio oficial trae: los ubica el equipo con conocimiento local (sitios conocidos del casco) y se
+# contrastan con OpenStreetMap (T3, 2026-12-13): Plaza de Mercado y la central de la calle 5B caen sobre sus polígonos de OSM
+# (marketplace «Plaza de mercado» y el parqueadero contiguo, a menos de 2 m); el Coliseo, a 25 m del polígono de la sede del
+# INDER en OSM; los otros tres no tienen objeto en OSM y quedan como conocimiento local.
+FUENTE_LOCAL = "Ubicación del equipo RECUAPP (conocimiento local), contrastada con OpenStreetMap"
+FUENTE_OSM_LOCAL = "OpenStreetMap · colaboradores (ODbL), confirmado con conocimiento local"
+
+# Coliseo de la unidad deportiva del INDER: no está en el consolidado de Mindeporte; OSM solo trae la sede del INDER, a 25 m.
+agregar(c="deporte", t="Coliseo", n="Coliseo Metropolitano de Girardota", lat=6.372864, lng=-75.451106,
+        f=FUENTE_LOCAL + " (sede del INDER a 25 m), sin registro en Mindeporte",
         e="Responsable: INDER / Alcaldía de Girardota")
 
-# Plaza de mercado y centrales de transporte veredal: ubicadas con el pin de Google Maps y la imagen satelital.
-for _n, _t, _x, _lat, _lng in [
-    ("Plaza de Mercado", "Economía campesina / mercado local", "Plaza de mercado de Girardota, entre la carrera 16, la calle 6 y la calle 5B, junto al parque principal.", 6.3780336, -75.4454482),
-    ("Central de transporte veredal (calle 5b)", "Transporte público veredal", "Paradero de los camperos de ruta que salen hacia las veredas, sobre la calle 5B junto a la plaza de mercado.", 6.378196, -75.445186),
-    ("Parqueadero de buses veredal", "Transporte público veredal", "Parqueadero de los buses y camperos veredales, al oriente de la carrera 15.", 6.37779, -75.444644),
+# Plaza de mercado y centrales de transporte veredal.
+for _n, _t, _x, _lat, _lng, _f, _e in [
+    ("Plaza de Mercado", "Economía campesina / mercado local", "Plaza de mercado de Girardota, entre la carrera 16, la calle 6 y la calle 5B, junto al parque principal.", 6.3780336, -75.4454482,
+     FUENTE_OSM_LOCAL, "Ubicación: polígono «Plaza de mercado» de OpenStreetMap."),
+    ("Central de transporte veredal (calle 5b)", "Transporte público veredal", "Paradero de los camperos de ruta que salen hacia las veredas, sobre la calle 5B junto a la plaza de mercado.", 6.378196, -75.445186,
+     FUENTE_OSM_LOCAL, "Ubicación: parqueadero de OpenStreetMap contiguo a la plaza de mercado."),
+    ("Parqueadero de buses veredal", "Transporte público veredal", "Parqueadero de los buses y camperos veredales, al oriente de la carrera 15.", 6.37779, -75.444644,
+     FUENTE_LOCAL, "Ubicación por conocimiento local (sin objeto en OpenStreetMap)."),
 ]:
-    agregar(c="turismo", t=_t, n=_n, x=_x, lat=_lat, lng=_lng, f=FUENTE_OBS, e="Ubicación tomada del pin de Google Maps y de la imagen satelital.", v="Cabecera municipal")
-agregar(c="turismo", t="Centro comercial", n="Centro comercial (manzana del parque)", lat=6.37709, lng=-75.446718, f=FUENTE_OBS, v="Cabecera municipal",
-        x="Edificio comercial de dos pisos con cubierta plana blanca, en la manzana de las carreras 16 y 15, junto al parque principal.", e="Ubicación tomada de la imagen satelital.")
+    agregar(c="turismo", t=_t, n=_n, x=_x, lat=_lat, lng=_lng, f=_f, e=_e, v="Cabecera municipal")
+agregar(c="turismo", t="Centro comercial", n="Centro comercial (manzana del parque)", lat=6.37709, lng=-75.446718, f=FUENTE_LOCAL, v="Cabecera municipal",
+        x="Edificio comercial de dos pisos con cubierta plana blanca, en la manzana de las carreras 16 y 15, junto al parque principal.", e="Ubicación por conocimiento local (sin objeto en OpenStreetMap).")
 agregar(c="turismo", t="Peaje (Autopista Norte)", n="Peaje El Trapiche", lat=6.399593, lng=-75.43296, v="Vereda San Andres",
         f="ANI · Tráfico vehicular en peajes (datos.gov.co 8yi9-t44c); ubicación sobre la red vial (OSM)",
         x="Peaje de la Autopista Norte (Ruta 62), km 25, con casetas en las dos calzadas. En 2025 pasaron en promedio 19 268 vehículos por día (sin motos, que no pagan).",
         e="Ubicación: tramos en que OpenStreetMap corta las calzadas en las casetas, a 10 m de la coordenada de la ANI.")
-agregar(c="turismo", t="Parqueadero público", n="Parqueadero Santa Ana", lat=6.376837, lng=-75.447134, f=FUENTE_OBS, v="Cabecera municipal",
-        x="Parqueadero público a cielo abierto, con portón sobre la carrera 16, en el interior de la manzana entre las carreras 16 y 15.", e="Ubicación tomada de la imagen satelital y de Street View.")
+agregar(c="turismo", t="Parqueadero público", n="Parqueadero Santa Ana", lat=6.376837, lng=-75.447134, f=FUENTE_LOCAL, v="Cabecera municipal",
+        x="Parqueadero público a cielo abierto, con portón sobre la carrera 16, en el interior de la manzana entre las carreras 16 y 15.", e="Ubicación por conocimiento local (sin objeto en OpenStreetMap).")
 
 # ── Justicia (el Excel no trae coordenadas: se geocodifican en la app) ─────────
 for r in hoja("justicia/Directorio_Personerias_Defensoria_Antioquia_125_municipios.xlsx", 0).iter_rows(min_row=5, values_only=True):

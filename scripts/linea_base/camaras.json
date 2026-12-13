@@ -45,7 +45,7 @@
     },
     {
       "id": "3d-05-cantera",
-      "nombre": "Cantera junto a la planta Corona (centro de la captura de Google 6.3858, -75.4449), desde el sur",
+      "nombre": "Cantera junto a la planta Corona (centro del trazado 6.3858, -75.4449), desde el sur",
       "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
       "camara": {
         "posicion": { "lon": -75.4449, "lat": 6.3740, "sobre_suelo_m": 900 },
