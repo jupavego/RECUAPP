@@ -278,12 +278,25 @@ FIJAR_2D = """(v) => new Promise(res => { const c = ng.getComponent(document.que
   if (v.capas) { c.verVeredas.set(v.capas.veredas); c.verCorregimientos.set(v.capas.corregimientos); c.relleno.set(v.capas.relleno); }
   c.puntoSel.set(null);
   let hecho = false;
-  const fin = () => { if (hecho) return; hecho = true; res({ centro: m.getCenter().toJSON(), zoom: m.getZoom() }); };
+  const ml = typeof m.jumpTo === 'function';   // MapLibre (T28) o Google Maps (línea base del 2026-12-12)
+  const fin = () => { if (hecho) return; hecho = true;
+    res(ml ? { centro: m.getCenter(), zoom: m.getZoom(), zoom_google: m.getZoom() + 1 }
+           : { centro: m.getCenter().toJSON(), zoom: m.getZoom() }); };
+  setTimeout(fin, 15000);
+  if (ml) {
+    // MapLibre usa teselas de 512 px: el zoom de Google (256 px) es uno más para el mismo encuadre
+    setTimeout(() => { m.once('idle', fin); m.jumpTo({ zoom: v.zoom - 1, center: [v.centro.lng, v.centro.lat] }); }, 300);
+    return;
+  }
   // si el encuadre no cambia, 'idle' no llega: el tope de 15 s cierra igual
   google.maps.event.addListenerOnce(m, 'idle', () => {
     google.maps.event.addListenerOnce(m, 'tilesloaded', fin); setTimeout(fin, 8000); });
-  setTimeout(fin, 15000);
   m.setZoom(v.zoom); m.setCenter({ lat: v.centro.lat, lng: v.centro.lng }); })"""
+
+ESPERAR_MOSAICOS_2D = """() => new Promise(r => { const m = ng.getComponent(document.querySelector('app-mapa')).mapa;
+  setTimeout(r, 20000);
+  if (typeof m.jumpTo === 'function') { if (m.loaded() && m.areTilesLoaded()) r(); else m.once('idle', r); return; }
+  google.maps.event.addListenerOnce(m, 'tilesloaded', r); })"""
 
 
 def capturar_2d(p, cfg, vistas, carpeta, base):
@@ -298,25 +311,27 @@ def capturar_2d(p, cfg, vistas, carpeta, base):
     print(f'[2d] abriendo {url}', flush=True)
     t0 = time.time()
     pg.goto(url, wait_until='domcontentloaded')
-    # en desarrollo el mapa espera al botón «Cargar mapa» (environment.mapaGoogleAuto = false)
-    # el botón lo tapan el cerrojo y el aviso de privacidad: se llama a lo mismo que hace el botón
-    boton = pg.get_by_role('button', name='Cargar mapa')
-    boton.wait_for(timeout=120_000)
-    boton.scroll_into_view_if_needed()
+    # Google (línea base): en desarrollo el mapa espera al botón «Cargar mapa» (environment.mapaGoogleAuto = false).
+    # MapLibre (T28): no hay botón; el mapa se crea al aparecer app-mapa, y desde ahí se mide.
     pg.wait_for_function("() => window.ng && document.querySelector('app-mapa') && ng.getComponent(document.querySelector('app-mapa'))",
-                         timeout=60_000)
+                         timeout=120_000, polling=50)
     antes = red.marca()
     t_clic = time.time()
-    pg.evaluate("() => ng.getComponent(document.querySelector('app-mapa')).cargarMapa()")
-    pg.wait_for_function(LISTO_2D, timeout=180_000, polling=250)
-    pg.evaluate("""() => new Promise(r => { const m = ng.getComponent(document.querySelector('app-mapa')).mapa;
-      google.maps.event.addListenerOnce(m, 'tilesloaded', r); setTimeout(r, 20000); })""")
-    t_tiles = time.time() - t_clic
+    con_boton = pg.get_by_role('button', name='Cargar mapa').count() > 0
+    if con_boton:
+        # el botón lo tapan el cerrojo y el aviso de privacidad: se llama a lo mismo que hace el botón
+        pg.evaluate("() => ng.getComponent(document.querySelector('app-mapa')).cargarMapa()")
+    pg.wait_for_function(LISTO_2D, timeout=180_000, polling=100)
+    pg.evaluate(ESPERAR_MOSAICOS_2D)
+    t_fin = time.time()
+    t_tiles = t_fin - t_clic
     red.esperar_quieta(pg, 3.0, 120.0)
     carga = {'url': url, 'ventana': [v0['ancho'], v0['alto']],
              'segundos_desde_clic_hasta_mosaicos': round(t_tiles, 1),
              'segundos_desde_clic_hasta_ultima_descarga': round(red.ultima - t_clic, 1),
              'segundos_pagina_hasta_boton': round(t_clic - t0, 1),
+             'segundos_pagina_hasta_mosaicos': round(t_fin - t0, 1),
+             'con_boton_cargar': con_boton,
              'carga_inicial_del_mapa': red.resumen(antes)}
     print(f'[2d] mosaicos en {t_tiles:.1f} s; Google: {carga["carga_inicial_del_mapa"]["peticiones_google"]} peticiones',
           flush=True)

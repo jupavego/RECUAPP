@@ -42,8 +42,10 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              { "input": "node_modules/maplibre-gl/dist/maplibre-gl.css", "bundleName": "maplibre-gl", "inject": false }
             ],
+            "allowedCommonJsDependencies": ["maplibre-gl"],
             "scripts": []
           },
           "configurations": {
