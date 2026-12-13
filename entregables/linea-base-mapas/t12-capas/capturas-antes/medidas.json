@@ -1,0 +1,173 @@
+{
+  "fecha": "2026-12-13T18:16:55",
+  "servidor": "http://localhost:4312",
+  "condiciones": "Chromium 1148 sin interfaz (Playwright 1.49.1), caché desactivada, una vista a la vez. Los tiempos dependen de la carga del equipo y de cómo se lanzó (ver «lanzado» en cada mapa): compárense solo con corridas hechas igual.",
+  "ortofoto": {
+    "ruta": "public/data/mapa3d/ortofoto-49.jpg",
+    "bytes": 1566331,
+    "megabytes": 1.57,
+    "ancho_px": 3072,
+    "alto_px": 3872,
+    "recuadro_m": [
+      12800,
+      16133
+    ],
+    "metros_por_pixel": [
+      4.17,
+      4.17
+    ]
+  },
+  "camaras_resueltas": {
+    "3d-01-general": {
+      "posicion": [
+        -7948.86,
+        5884.51,
+        -71.87
+      ],
+      "objetivo": [
+        16.59,
+        169.06,
+        -71.87
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-04-peaje-trapiche": {
+      "posicion": [
+        1122.91,
+        223.85,
+        -2172.78
+      ],
+      "objetivo": [
+        1459.23,
+        64.8,
+        -2570.07
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-08-calle-parque": {
+      "posicion": [
+        60.85,
+        171.67,
+        -215.62
+      ],
+      "objetivo": [
+        -2.88,
+        182.63,
+        -147.06
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    }
+  },
+  "mapa3d": {
+    "lanzado": "cola de TRADINGBOT, prioridad IDLE",
+    "cargas": [
+      {
+        "vista": "3d-01-general",
+        "url": "http://localhost:4312/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 30.3,
+        "segundos_hasta_ultima_descarga": 17.8,
+        "red_quieta": true,
+        "peticiones": 73,
+        "bytes": 27483015,
+        "peticiones_google": 3,
+        "bytes_google": 89546,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2322,
+        "min_disponible_mb": 4002,
+        "abortado": null
+      },
+      {
+        "vista": "3d-04-peaje-trapiche",
+        "url": "http://localhost:4312/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 28.3,
+        "segundos_hasta_ultima_descarga": 15.4,
+        "red_quieta": true,
+        "peticiones": 73,
+        "bytes": 27482993,
+        "peticiones_google": 3,
+        "bytes_google": 89546,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2429,
+        "min_disponible_mb": 3730,
+        "abortado": null
+      },
+      {
+        "vista": "3d-08-calle-parque",
+        "url": "http://localhost:4312/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 27.5,
+        "segundos_hasta_ultima_descarga": 14.9,
+        "red_quieta": true,
+        "peticiones": 73,
+        "bytes": 27483051,
+        "peticiones_google": 3,
+        "bytes_google": 89545,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2527,
+        "min_disponible_mb": 3820,
+        "abortado": null
+      }
+    ],
+    "pico_chromium_mb": 2527,
+    "min_disponible_mb": 3730
+  }
+}

@@ -1,0 +1,162 @@
+{
+ "url": "http://localhost:4313",
+ "ventana": [
+  1600,
+  900
+ ],
+ "reposo_s": 20,
+ "fuera_s": 8,
+ "fecha": "2026-12-13 18:32",
+ "medidas": [
+  {
+   "estado": "mapa-1",
+   "heap_sin_gc_mb": 379.0,
+   "chromium_sin_gc_mb": 3278,
+   "heap_mb": 155.5,
+   "heap_total_mb": 159.0,
+   "chromium_mb": 2478,
+   "vivos": {
+    "componente": 1,
+    "escena": 7,
+    "renderizador": 1,
+    "geometria": 8924,
+    "material": 594,
+    "textura": 261,
+    "malla": 6174,
+    "lienzo": 243,
+    "contexto_webgl": 1
+   }
+  },
+  {
+   "estado": "fuera-1",
+   "heap_sin_gc_mb": 157.8,
+   "chromium_sin_gc_mb": 1624,
+   "heap_mb": 27.9,
+   "heap_total_mb": 30.0,
+   "chromium_mb": 845,
+   "vivos": {
+    "componente": 1,
+    "escena": 0,
+    "renderizador": 0,
+    "geometria": 17,
+    "material": 12,
+    "textura": 15,
+    "malla": 3,
+    "lienzo": 0,
+    "contexto_webgl": 0
+   }
+  },
+  {
+   "estado": "mapa-2",
+   "heap_sin_gc_mb": 269.1,
+   "chromium_sin_gc_mb": 3042,
+   "heap_mb": 168.7,
+   "heap_total_mb": 171.7,
+   "chromium_mb": 2448,
+   "vivos": {
+    "componente": 2,
+    "escena": 7,
+    "renderizador": 1,
+    "geometria": 8924,
+    "material": 594,
+    "textura": 261,
+    "malla": 6174,
+    "lienzo": 243,
+    "contexto_webgl": 1
+   }
+  },
+  {
+   "estado": "fuera-2",
+   "heap_sin_gc_mb": 170.0,
+   "chromium_sin_gc_mb": 1711,
+   "heap_mb": 27.6,
+   "heap_total_mb": 30.0,
+   "chromium_mb": 928,
+   "vivos": {
+    "componente": 1,
+    "escena": 0,
+    "renderizador": 0,
+    "geometria": 17,
+    "material": 12,
+    "textura": 15,
+    "malla": 3,
+    "lienzo": 0,
+    "contexto_webgl": 0
+   }
+  },
+  {
+   "estado": "mapa-3",
+   "heap_sin_gc_mb": 267.0,
+   "chromium_sin_gc_mb": 3151,
+   "heap_mb": 169.0,
+   "heap_total_mb": 171.9,
+   "chromium_mb": 2469,
+   "vivos": {
+    "componente": 2,
+    "escena": 7,
+    "renderizador": 1,
+    "geometria": 8924,
+    "material": 594,
+    "textura": 261,
+    "malla": 6174,
+    "lienzo": 244,
+    "contexto_webgl": 1
+   }
+  },
+  {
+   "estado": "fuera-3",
+   "heap_sin_gc_mb": 169.2,
+   "chromium_sin_gc_mb": 1735,
+   "heap_mb": 27.7,
+   "heap_total_mb": 29.8,
+   "chromium_mb": 951,
+   "vivos": {
+    "componente": 1,
+    "escena": 0,
+    "renderizador": 0,
+    "geometria": 17,
+    "material": 12,
+    "textura": 15,
+    "malla": 3,
+    "lienzo": 0,
+    "contexto_webgl": 0
+   }
+  },
+  {
+   "estado": "mapa-4",
+   "heap_sin_gc_mb": 266.2,
+   "chromium_sin_gc_mb": 3179,
+   "heap_mb": 168.7,
+   "heap_total_mb": 173.2,
+   "chromium_mb": 2511,
+   "vivos": {
+    "componente": 2,
+    "escena": 7,
+    "renderizador": 1,
+    "geometria": 8924,
+    "material": 594,
+    "textura": 261,
+    "malla": 6174,
+    "lienzo": 243,
+    "contexto_webgl": 1
+   }
+  }
+ ],
+ "segundos_primera_carga": 28.3,
+ "pico_chromium_mb": 3281,
+ "abortado": null,
+ "errores_pagina": [],
+ "reposo_mb": 155.5,
+ "reposo_sin_gc_mb": 379.0,
+ "reposo_chromium_mb": 2478,
+ "fuga_por_vuelta_mb": [
+  13.2,
+  0.3,
+  -0.3
+ ],
+ "fuga_chromium_por_vuelta_mb": [
+  -30,
+  21,
+  42
+ ]
+}

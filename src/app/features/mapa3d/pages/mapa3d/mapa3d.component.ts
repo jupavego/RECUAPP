@@ -2217,6 +2217,104 @@ export class Mapa3dComponent implements AfterViewInit {
   /** niebla que se acerca al bajar la cámara (perspectiva atmosférica); en false queda el rango fijo de siempre */
   atmosfera = true;
   private escena = new THREE.Scene();
+  /**
+   * T12 · Un grupo con nombre por capa (terreno, calzada, aceras, edificios, árboles…) colgado de la escena: así se puede
+   * medir cuánto cuesta cada una (`?capas`) y, más adelante, apagar o simplificar una capa entera. Los grupos están en el
+   * origen y sin `renderOrder`, de modo que el orden de dibujo y las posiciones son los mismos que con todo suelto.
+   */
+  private gruposCapa = new Map<string, THREE.Group>();
+  private grupoCapa(nombre: string): THREE.Group {
+    let g = this.gruposCapa.get(nombre);
+    if (!g) { g = new THREE.Group(); g.name = nombre; this.gruposCapa.set(nombre, g); }
+    if (g.parent !== this.escena) this.escena.add(g);
+    return g;
+  }
+  /** Cuelga los objetos del grupo de su capa. `ruta` es «capa» o «capa/nombre de la malla»; devuelve el primer objeto. */
+  private enCapa<T extends THREE.Object3D | null | undefined>(ruta: string, o: T, ...mas: THREE.Object3D[]): T {
+    const corte = ruta.indexOf('/');
+    const capa = corte < 0 ? ruta : ruta.slice(0, corte), nombre = corte < 0 ? '' : ruta.slice(corte + 1);
+    const g = this.grupoCapa(capa);
+    for (const x of [o, ...mas]) {
+      if (!x) continue;
+      x.name = nombre || x.name || capa;
+      x.traverse(c => { c.name ||= `${x.name} · ${c.type}`; });     // las piezas sin nombre propio llevan el de su malla
+      g.add(x);
+    }
+    return o;
+  }
+
+  /**
+   * Resumen por capa para `?capas` (y para los scripts de medición): mallas, triángulos, llamadas de dibujo y memoria de
+   * geometría de cada grupo, ordenado por triángulos. «ahora» es lo que la cámara actual dibuja (visible, en su capa y
+   * dentro del cono de visión, como lo decide el renderizador); el total es todo lo que la capa tiene cargado.
+   */
+  resumenCapas(imprimir = true): { capa: string; mallas: number; triangulos: number; trisAhora: number; llamadas: number; llamadasAhora: number; sombra: number; geometriaMB: number }[] {
+    const cam = this.camara;
+    cam.updateMatrixWorld();
+    this.escena.updateMatrixWorld();
+    const cono = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const vistos = new Set<ArrayBufferLike>();
+    const bytes = (g: THREE.BufferGeometry, extra: (THREE.BufferAttribute | THREE.InterleavedBufferAttribute | null | undefined)[]) => {
+      let b = 0;
+      for (const a of [...Object.values(g.attributes), g.index, ...extra]) {
+        if (!a) continue;
+        const arr = (a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute ? (a as THREE.InterleavedBufferAttribute).data.array : (a as THREE.BufferAttribute).array;
+        if (vistos.has(arr.buffer)) continue;
+        vistos.add(arr.buffer);
+        b += arr.byteLength;
+      }
+      return b;
+    };
+    const filas: ReturnType<Mapa3dComponent['resumenCapas']> = [];
+    const raices: [string, THREE.Object3D][] = [...this.escena.children].map(o => [o.name && this.gruposCapa.get(o.name) === o ? o.name : `(sin capa) ${o.type}`, o]);
+    for (const [capa, raiz] of raices) {
+      const f = { capa, mallas: 0, triangulos: 0, trisAhora: 0, llamadas: 0, llamadasAhora: 0, sombra: 0, geometriaMB: 0 };
+      let b = 0;
+      const recorrer = (o: THREE.Object3D, visible: boolean) => {
+        visible &&= o.visible;
+        const m = o as THREE.Mesh & THREE.InstancedMesh & THREE.Sprite;
+        if (m.isMesh || (o as THREE.Line).isLine || (o as THREE.Points).isPoints || m.isSprite) {
+          const g = m.geometry as THREE.BufferGeometry;
+          const n = m.isInstancedMesh ? m.count : 1;
+          const tris = m.isMesh || m.isSprite ? ((g.index ? g.index.count : g.getAttribute('position')?.count ?? 0) / 3) * n : 0;
+          const llamadas = Array.isArray(m.material) ? Math.max(1, g.groups.length) : 1;
+          f.mallas++;
+          f.triangulos += tris;
+          f.llamadas += llamadas;
+          b += bytes(g, m.isInstancedMesh ? [m.instanceMatrix, m.instanceColor] : []);
+          const enCono = !o.frustumCulled || (m.isSprite ? cono.intersectsSprite(m) : cono.intersectsObject(o));
+          if (visible && o.layers.test(cam.layers) && enCono && (!m.isInstancedMesh || m.count > 0)) {
+            f.trisAhora += tris;
+            f.llamadasAhora += llamadas;
+            if (o.castShadow) f.sombra += llamadas;
+          }
+        }
+        for (const c of o.children) recorrer(c, visible);
+      };
+      recorrer(raiz, true);
+      f.geometriaMB = Math.round(b / 2 ** 20 * 10) / 10;
+      if (f.mallas) filas.push(f);
+    }
+    filas.sort((a, z) => z.triangulos - a.triangulos);
+    if (imprimir) {
+      console.info(`[capas] ${filas.length} capas · ${filas.reduce((s, x) => s + x.mallas, 0)} mallas · ${(filas.reduce((s, x) => s + x.triangulos, 0) / 1e6).toFixed(2)} M triángulos cargados · `
+        + `ahora ${(filas.reduce((s, x) => s + x.trisAhora, 0) / 1e6).toFixed(2)} M y ${filas.reduce((s, x) => s + x.llamadasAhora, 0)} llamadas estimadas (sin contar sombras ni nubes)`);
+      console.table(filas.map(x => ({ ...x, triangulos: Math.round(x.triangulos), trisAhora: Math.round(x.trisAhora) })));
+    }
+    return filas;
+  }
+  /** Con `?capas` en la dirección, imprime el resumen por capa cuando la escena termina de construirse. */
+  private resumenCapasAlTerminar(): void {
+    let espera = 0;
+    const reloj = setInterval(() => {
+      if (this.destruido) { clearInterval(reloj); return; }
+      if (!this.construido) return;
+      if (++espera < 3) return;          // unos segundos más: llegan las capas que se piden aparte (barrios, flujo, redes)
+      clearInterval(reloj);
+      this.resumenCapas();
+    }, 1000);
+    this.destroyRef.onDestroy(() => clearInterval(reloj));
+  }
   private camara!: THREE.PerspectiveCamera;
   private controles!: OrbitControls;
   private terreno!: THREE.Mesh;
@@ -2999,6 +3097,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.renderer.domElement.addEventListener('webglcontextlost', perdido);
     this.destroyRef.onDestroy(() => this.renderer.domElement.removeEventListener('webglcontextlost', perdido));
     if (new URLSearchParams(location.search).has('perf')) this.crearPanelPerf(el);
+    if (new URLSearchParams(location.search).has('capas')) this.resumenCapasAlTerminar();
 
     this.escena.fog = new THREE.Fog('#dbeaf5', 26000, 56000);
     this.cielo = new CieloVolumetrico(this.renderer, SOL_DIRECCION, matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3490,7 +3589,7 @@ export class Mapa3dComponent implements AfterViewInit {
         g.boundingSphere.radius += ALZA_ELEGIDA + 30;
         const malla = new THREE.Mesh(g, material);
         malla.receiveShadow = true;
-        this.escena.add(malla);
+        this.enCapa('terreno/tesela', malla);
         this.teselas.push({ malla, i0, i1, j0, j1 });
       }
     }
@@ -3502,7 +3601,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.sombraTerreno.castShadow = true;
     this.sombraTerreno.frustumCulled = false;
     this.sombraTerreno.visible = false;
-    this.escena.add(this.sombraTerreno);
+    this.enCapa('terreno/sombra del relieve', this.sombraTerreno);
 
     // malla gruesa fuera de la escena: sirve para elegir con el cursor sin recorrer 600 mil triángulos
     this.proxy = new THREE.Mesh(malla(8).g);
@@ -3583,7 +3682,7 @@ export class Mapa3dComponent implements AfterViewInit {
     material.customProgramCacheKey = () => 'cantera';
     const malla = new THREE.Mesh(g, material);
     malla.receiveShadow = true;
-    this.escena.add(malla);
+    this.enCapa('cantera/foso', malla);
     // al levantar una vereda el parche sube con ella, como el terreno de al lado
     this.prepararVertices(g, pos);
     g.computeBoundingSphere();
@@ -3595,7 +3694,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.sombraCantera.castShadow = true;
     this.sombraCantera.frustumCulled = false;
     this.sombraCantera.visible = false;
-    this.escena.add(this.sombraCantera);
+    this.enCapa('cantera/sombra del foso', this.sombraCantera);
 
     // lago de la cantera: lámina de agua turquesa por debajo del fondo del foso
     const poli = c.datos.agua.poligono.map(([lo, la]) => new THREE.Vector2(this.aX(lo), this.aZ(la)));
@@ -3607,7 +3706,7 @@ export class Mapa3dComponent implements AfterViewInit {
     gp.computeVertexNormals();
     const agua = new THREE.Mesh(gp, new THREE.MeshStandardMaterial({ color: '#3d9c8c', roughness: 0.25, metalness: 0, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
     agua.receiveShadow = true;
-    this.escena.add(agua);
+    this.enCapa('cantera/lago', agua);
   }
 
   /** Registra el croquis de identificadores y agrupa los vértices del terreno por vereda. */
@@ -4092,32 +4191,32 @@ export class Mapa3dComponent implements AfterViewInit {
         this.agregarMalla(uL, m.local);
         if (await this.ceder()) return;
         this.agregarMalla(aceraL, m.acera);
-        this.crearCinta(uP, '#3e4146', 0, 0.6);
-        this.crearCinta(uL, '#55585d', 0, 0.5);
-        this.crearCinta(aceraL, '#b4b5b2', 0, 0);       // la de las cintas y cruces más la de la unión
+        this.enCapa('calzada/calzada principal', this.crearCinta(uP, '#3e4146', 0, 0.6));
+        this.enCapa('calzada/calzada local', this.crearCinta(uL, '#55585d', 0, 0.5));
+        this.enCapa('aceras/acera local', this.crearCinta(aceraL, '#b4b5b2', 0, 0));       // la de las cintas y cruces más la de la unión
         this.calzadaHilo = null;
       };
     }
     if (ras) {
       // aceras: franjas propias a cada lado, un bordillo por encima de la calzada
-      this.crearCinta(aceraP, '#a9aaa8', 0, 0);
-      if (!union) this.crearCinta(aceraL, '#b4b5b2', 0, 0);
+      this.enCapa('aceras/acera principal', this.crearCinta(aceraP, '#a9aaa8', 0, 0));
+      if (!union) this.enCapa('aceras/acera local', this.crearCinta(aceraL, '#b4b5b2', 0, 0));
     } else {
       // acera / cuneta: la misma cinta, más ancha y apenas por debajo, en gris claro
-      this.crearCinta({ ...principal, pos: this.ensanchar(principal.pos, 1.3) }, '#a9aaa8', 1, 0);
-      this.crearCinta({ ...local, pos: this.ensanchar(local.pos, 1.35) }, '#b4b5b2', 1, 0);
-      this.crearCinta(aceraP, '#a9aaa8', 1, 0);
-      this.crearCinta(aceraL, '#b4b5b2', 1, 0);
+      this.enCapa('aceras/cuneta principal', this.crearCinta({ ...principal, pos: this.ensanchar(principal.pos, 1.3) }, '#a9aaa8', 1, 0));
+      this.enCapa('aceras/cuneta local', this.crearCinta({ ...local, pos: this.ensanchar(local.pos, 1.35) }, '#b4b5b2', 1, 0));
+      this.enCapa('aceras/acera principal', this.crearCinta(aceraP, '#a9aaa8', 1, 0));
+      this.enCapa('aceras/acera local', this.crearCinta(aceraL, '#b4b5b2', 1, 0));
     }
     // asfalto con sus rayas
-    this.crearCinta(principal, '', 0, 1, this.texturaVia('principal'));
-    this.crearCinta(local, '', 0, 1, this.texturaVia('local'));
+    this.enCapa('franjas/carriles principales con rayas', this.crearCinta(principal, '', 0, 1, this.texturaVia('principal')));
+    this.enCapa('franjas/carriles locales con rayas', this.crearCinta(local, '', 0, 1, this.texturaVia('local')));
     // el cruce de una principal queda por encima del de una local: si dos cruces vecinos se traslapan con el mismo desfase de
     // profundidad, los dos grises se pelean píxel a píxel y salen astillas
-    this.crearCinta(asfaltoP, '#3e4146', 0, 2);
-    this.crearCinta(asfaltoL, '#55585d', 0, 1.5);
-    this.crearCinta(sendero, '#a98f66', 0, 1);
-    for (const [clase, g] of sendas) this.crearCinta(g, SENDAS[clase].color, 0, 1, clase === 'escalera' ? this.texturaEscalera() : undefined);
+    this.enCapa('calzada/cruces principales', this.crearCinta(asfaltoP, '#3e4146', 0, 2));
+    this.enCapa('calzada/cruces locales', this.crearCinta(asfaltoL, '#55585d', 0, 1.5));
+    this.enCapa('vías/sendero', this.crearCinta(sendero, '#a98f66', 0, 1));
+    for (const [clase, g] of sendas) this.enCapa(`vías/senda ${clase}`, this.crearCinta(g, SENDAS[clase].color, 0, 1, clase === 'escalera' ? this.texturaEscalera() : undefined));
   }
 
   /** Escalera: peldaños de concreto, dos por ciclo, con la huella clara y la contrahuella sombreada. */
@@ -4303,8 +4402,8 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     const colores: Record<number, string> = { 1: '#a8996f', 2: '#7a5c3a' };      // cuneta: afirmado / tierra
     for (const [estado, g] of porEstado) {
-      this.crearCinta({ ...g, pos: this.ensanchar(g.pos, 1.3) }, colores[estado], 0, 2);
-      this.crearCinta(g, '', 0, 3, this.texturaViaSinPavimento(estado === 1 ? 'mixta' : 'tierra'));
+      this.enCapa('vías/cuneta sin pavimento', this.crearCinta({ ...g, pos: this.ensanchar(g.pos, 1.3) }, colores[estado], 0, 2));
+      this.enCapa('vías/vía sin pavimento', this.crearCinta(g, '', 0, 3, this.texturaViaSinPavimento(estado === 1 ? 'mixta' : 'tierra')));
     }
   }
 
@@ -4439,10 +4538,10 @@ export class Mapa3dComponent implements AfterViewInit {
         orilla.idx.push(a, b, a + 1, a + 1, b, b + 1);
       }
     }
-    this.crearCinta(orilla, '#d3e2a6', 0, 0);                                                     // orilla clara
-    this.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5);
+    this.enCapa('ríos/orilla', this.crearCinta(orilla, '#d3e2a6', 0, 0));                                                     // orilla clara
+    this.enCapa('ríos/tramo soterrado', this.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5));
     this.texturaRio = this.texturaAgua();
-    const malla = this.crearCinta(aguaD, '', 0, 2, this.texturaRio);
+    const malla = this.enCapa('ríos/agua', this.crearCinta(aguaD, '', 0, 2, this.texturaRio));
     // el eje de cada par (selección con el cursor, veredas por donde pasa) se toma de la cinta de dos columnas
     this.aguaPos = new THREE.BufferAttribute(new Float32Array(agua.pos), 3);
     this.registrarCapa(this.aguaPos, agua.ids, agua.pesos);              // sube con su vereda, como la malla
@@ -4467,7 +4566,7 @@ export class Mapa3dComponent implements AfterViewInit {
         color: '#4db3e6', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
       }));
       m.renderOrder = 2;
-      this.escena.add(m);
+      this.enCapa('ríos/lago', m);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
       this.registrarSinLuz(m.material);
       // marco ámbar de la capa «Ríos y quebradas»: el mismo contorno, agrandado desde su centro, asoma bajo el agua
@@ -4486,7 +4585,7 @@ export class Mapa3dComponent implements AfterViewInit {
       h.visible = this.sistemaHidrico();
       h.frustumCulled = false;
       this.halosLagos.push(h);
-      this.escena.add(h);
+      this.enCapa('halos de ríos/marco de lago', h);
       this.registrarCapa(geoH.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
     }
   }
@@ -4724,7 +4823,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const mesh = new THREE.Mesh(geo, material);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
-      this.escena.add(mesh);
+      this.enCapa('puentes/puente', mesh);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, g.ids, g.pesos);
     };
     const doble = THREE.DoubleSide;
@@ -4751,7 +4850,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const m = new THREE.Mesh(geo, material);
     m.castShadow = sombra;
     m.receiveShadow = sombra;
-    this.escena.add(m);
+    this.enCapa('señalización', m);
     this.registrarLibre(geo);
     this.mallasSenalizacion.push(m);
     return m;
@@ -4765,7 +4864,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (!this.rasante) return;
     const e = estructurasElevadas(this.rasante, (x, z) => this.alturaSuelo(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat));
     this.puentesOsm = e.puentes;
-    if (e.concreto) this.agregarMallaVial(e.concreto, new THREE.MeshStandardMaterial({ color: '#c9c7c0', roughness: 0.9, side: THREE.DoubleSide }));
+    if (e.concreto) this.enCapa('estructuras viales/concreto', this.agregarMallaVial(e.concreto, new THREE.MeshStandardMaterial({ color: '#c9c7c0', roughness: 0.9, side: THREE.DoubleSide })));
   }
 
   /**
@@ -4784,20 +4883,20 @@ export class Mapa3dComponent implements AfterViewInit {
     if (geo) {
       const tex = texturaCebra();
       const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7 });
-      this.agregarMallaVial(geo, mat, false).renderOrder = 3;
+      this.enCapa('señalización/cebras', this.agregarMallaVial(geo, mat, false)).renderOrder = 3;
       this.registrarSinLuz(mat);
     }
 
     // semáforos
     const lista: Semaforo[] = d.s.filter(s => s[0] === 1).map((s, i) => ({ ...aModelo(s), ...rumbo(s), fase: i * 11 }));
     const sem = semaforos(ras, lista);
-    if (sem.estructura) this.agregarMallaVial(sem.estructura, new THREE.MeshStandardMaterial({ color: '#3d4045', roughness: 0.7, side: THREE.DoubleSide }));
+    if (sem.estructura) this.enCapa('señalización/semáforos', this.agregarMallaVial(sem.estructura, new THREE.MeshStandardMaterial({ color: '#3d4045', roughness: 0.7, side: THREE.DoubleSide })));
     const porSemaforo = new Map<number, THREE.MeshBasicMaterial[]>();
     for (const f of sem.focos) {
       let mats = porSemaforo.get(f.semaforo);
       if (!mats) { mats = COLORES_FOCO.encendido.map(c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); porSemaforo.set(f.semaforo, mats); }
       const m = new THREE.Mesh(f.geo, mats[f.color]);
-      this.escena.add(m);
+      this.enCapa('señalización/foco de semáforo', m);
       this.registrarLibre(f.geo);
       this.mallasSenalizacion.push(m);
     }
@@ -4815,9 +4914,9 @@ export class Mapa3dComponent implements AfterViewInit {
       marcas.push({ x: p.x - tx * 3.5, z: p.z - tz * 3.5, tx, tz, tipo: s[0] === 3 ? 'pare' : 'ceda' });
     }
     const sen = armarSenales(ras, marcas);
-    if (sen.postes) this.agregarMallaVial(sen.postes, new THREE.MeshStandardMaterial({ color: '#8c9096', roughness: 0.6, side: THREE.DoubleSide }), false);
+    if (sen.postes) this.enCapa('señalización/postes', this.agregarMallaVial(sen.postes, new THREE.MeshStandardMaterial({ color: '#8c9096', roughness: 0.6, side: THREE.DoubleSide }), false));
     for (const placa of sen.placas) {
-      this.agregarMallaVial(placa.geo, new THREE.MeshBasicMaterial({ map: sen.texturas[placa.tipo], alphaTest: 0.5, side: THREE.DoubleSide }), false);
+      this.enCapa(`señalización/placas ${placa.tipo}`, this.agregarMallaVial(placa.geo, new THREE.MeshBasicMaterial({ map: sen.texturas[placa.tipo], alphaTest: 0.5, side: THREE.DoubleSide }), false));
     }
   }
 
@@ -4923,7 +5022,7 @@ export class Mapa3dComponent implements AfterViewInit {
       }));
       m.renderOrder = orden;
       m.frustumCulled = false;
-      this.escena.add(m);
+      this.enCapa('halos de ríos/halo', m);
       this.registrarSinLuz(m.material);
       return m;
     };
@@ -5228,8 +5327,8 @@ export class Mapa3dComponent implements AfterViewInit {
     const nuevos = this.edificiosParaAnio(anio);
     if (!nuevos?.e) return;
     if (this.mallasEdificios.length) {
-      for (const m of this.mallasEdificios) { this.escena.remove(m); m.geometry.dispose(); }
-      for (const f of this.mallasFachadas) { this.escena.remove(f.malla); f.malla.geometry.dispose(); }
+      for (const m of this.mallasEdificios) { m.removeFromParent(); m.geometry.dispose(); }
+      for (const f of this.mallasFachadas) { f.malla.removeFromParent(); f.malla.geometry.dispose(); }
       this.mallasFachadas = [];
       (this.mallasEdificios[0].material as THREE.Material).dispose();
       this.capas = this.capas.filter(c => !this.capasEdificios.includes(c));
@@ -5631,7 +5730,7 @@ export class Mapa3dComponent implements AfterViewInit {
       this.acolchar(geo);
       const malla = new THREE.Mesh(geo, material);
       malla.receiveShadow = true;
-      this.escena.add(malla);
+      this.enCapa('edificios/tesela', malla);
       this.mallasEdificios.push(malla);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, t.ids, t.pesos);
       this.capasEdificios.push(this.capas[this.capas.length - 1]);
@@ -5648,7 +5747,7 @@ export class Mapa3dComponent implements AfterViewInit {
         this.acolchar(geo);
         const malla = new THREE.Mesh(geo, this.matTejado);
         malla.receiveShadow = true;
-        this.escena.add(malla);
+        this.enCapa('edificios/tejados de teja', malla);
         this.mallasEdificios.push(malla);
         this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, t.ids, t.pesos);
         this.capasEdificios.push(this.capas[this.capas.length - 1]);
@@ -5812,7 +5911,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const malla = new THREE.Mesh(geo, this.matFachadas);
       malla.receiveShadow = true;
       malla.visible = false;
-      this.escena.add(malla);
+      this.enCapa('fachadas/tesela', malla);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, t.ids, t.pesos);
       const capa = this.capas[this.capas.length - 1];
       this.capasEdificios.push(capa);
@@ -5938,7 +6037,7 @@ export class Mapa3dComponent implements AfterViewInit {
       this.acolchar(geo);
       const malla = new THREE.Mesh(geo, this.matCercas);
       malla.visible = false;
-      this.escena.add(malla);
+      this.enCapa('cercas/tesela', malla);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, t.ids, t.pesos);
       const capa = this.capas[this.capas.length - 1];
       this.alzado.forEach((alto, id) => {
@@ -6018,7 +6117,7 @@ export class Mapa3dComponent implements AfterViewInit {
       this.acolchar(geo);
       const malla = new THREE.Mesh(geo, material);
       malla.receiveShadow = true;
-      this.escena.add(malla);
+      this.enCapa('jardines/tesela', malla);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, t.ids, t.pesos);
     }
   }
@@ -6165,7 +6264,7 @@ export class Mapa3dComponent implements AfterViewInit {
     g.computeVertexNormals();
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#9a7d58', roughness: 1, side: THREE.DoubleSide }));
     m.receiveShadow = true;
-    this.escena.add(m);
+    this.enCapa('terreno/faldón', m);
 
     // base de la maqueta: cierra el fondo para verla desde abajo
     const tapa = new THREE.Mesh(new THREE.PlaneGeometry(this.ancho, this.alto),
@@ -6173,7 +6272,7 @@ export class Mapa3dComponent implements AfterViewInit {
     tapa.rotation.x = Math.PI / 2;
     this.registrarSinLuz(tapa.material);
     tapa.position.y = base;
-    this.escena.add(tapa);
+    this.enCapa('terreno/base de la maqueta', tapa);
   }
 
   /** Muro translúcido sobre el límite municipal: separa la "isla" de sus vecinos. */
@@ -6198,17 +6297,17 @@ export class Mapa3dComponent implements AfterViewInit {
       color: new THREE.Color().setHSL((((tono % 360) + 360) % 360) / 360, 0.65, 0.5),
       transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false, toneMapped: false,
     }));
-    this.escena.add(muro);
+    this.enCapa('borde municipal/muro', muro);
     const lg = new THREE.BufferGeometry();
     lg.setAttribute('position', new THREE.Float32BufferAttribute(linea, 3));
     const lineaBorde = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: '#ffffff', toneMapped: false }));
-    this.escena.add(lineaBorde);
+    this.enCapa('borde municipal/línea', lineaBorde);
     this.bordeMunicipio = [muro, lineaBorde];
   }
 
   private construirLuces(): void {
     this.hemi = new THREE.HemisphereLight('#ffffff', '#a8b090', 1.9);
-    this.escena.add(this.hemi);
+    this.enCapa('luces/hemisférica', this.hemi);
     const sol = new THREE.DirectionalLight('#fff6e8', 1.9);
     sol.castShadow = true;
     sol.shadow.mapSize.set(4096, 4096);
@@ -6216,7 +6315,7 @@ export class Mapa3dComponent implements AfterViewInit {
     sol.shadow.camera.far = 40000;
     sol.shadow.bias = -0.0004;
     this.sol = sol;
-    this.escena.add(sol, sol.target);
+    this.enCapa('luces/sol', sol); this.enCapa('luces/blanco del sol', sol.target);
     // momento del día: el de la dirección (?hora=atardecer) o el de siempre; sin transición al arrancar
     const pedido = new URLSearchParams(location.search).get('hora') as MomentoDia | null;
     this.momento.set(pedido && MOMENTOS.includes(pedido) ? pedido : 'dia');
@@ -6325,7 +6424,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const h = r.getDrawingBufferSize(this.tamLuces).y;
       mat.uniforms['uEscala'].value = h / (2 * Math.tan(THREE.MathUtils.degToRad((cam as THREE.PerspectiveCamera).fov) / 2));
     };
-    this.escena.add(this.lucesPueblo);
+    this.enCapa('luces del pueblo/ventanas', this.lucesPueblo);
   }
 
   /** Máscara de noche del atlas de fachadas: los vidrios (y letreros azulados) en luz cálida, el resto en negro. A media resolución. */
@@ -6437,7 +6536,7 @@ export class Mapa3dComponent implements AfterViewInit {
     }));
     this.disco.scale.setScalar(16000);
     this.disco.renderOrder = 11;
-    this.escena.add(this.disco);
+    this.enCapa('cielo/disco solar', this.disco);
     this.animarNubes(0);
   }
 
@@ -6536,7 +6635,7 @@ export class Mapa3dComponent implements AfterViewInit {
         const sprite = new THREE.Sprite(material);
         sprite.renderOrder = 9;
         this.registrarSinLuz(material);
-        this.escena.add(sprite);
+        this.enCapa('cielo/niebla', sprite);
         const x = c.x + (rnd() - 0.5) * 1400, z = c.z + (rnd() - 0.5) * 1400;
         const dy = 70 + rnd() * 110;
         this.nieblas.push({ sprite, x, z, x0: x, z0: z, dy, y: altoEn(x, z) + dy, ancho: 2200 + rnd() * 1800, fase: rnd() * Math.PI * 2 });
@@ -6782,7 +6881,7 @@ export class Mapa3dComponent implements AfterViewInit {
         malla.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         malla.frustumCulled = false;
         if (grupo === pintadas) for (let i = 0; i < cuenta; i++) malla.setColorAt(i, color.set(paleta[Math.floor(rnd() * paleta.length)]));
-        this.escena.add(malla);
+        this.enCapa('tráfico/vehículos', malla);
         return [malla];
       });
     });
@@ -6874,7 +6973,7 @@ export class Mapa3dComponent implements AfterViewInit {
       malla.setColorAt(0, new THREE.Color('#ffffff'));
       malla.frustumCulled = false;
       malla.count = 0;
-      this.escena.add(malla);
+      this.enCapa('gente/peatones', malla);
       return malla;
     });
   }
@@ -7717,13 +7816,13 @@ export class Mapa3dComponent implements AfterViewInit {
     this.mallaEquip = malla;
     malla.castShadow = true;
     malla.receiveShadow = true;
-    this.escena.add(malla);
+    this.enCapa('equipamientos/edificios públicos', malla);
     this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
     this.auraEquip = crearAuras(items);
     this.auraEquip.resaltar(-1);
-    this.escena.add(this.auraEquip.grupo);
-    for (const ic of this.iconosEquip) this.escena.add(ic.sprite);
-    this.agrupadorIconos ??= crearAgrupador(this.iconosEquip, this.escena, this.pinVisible);
+    this.enCapa('auras/equipamientos', this.auraEquip.grupo);
+    for (const ic of this.iconosEquip) this.enCapa('pines/equipamiento', ic.sprite);
+    this.agrupadorIconos ??= crearAgrupador(this.iconosEquip, this.grupoCapa('pines'), this.pinVisible);
   }
 
   /**
@@ -7761,7 +7860,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const malla = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.15 }));
     malla.castShadow = true;
     malla.receiveShadow = true;
-    this.escena.add(malla);
+    this.enCapa('tanques/tanques de agua', malla);
     this.mallaTanques = malla;
     this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
   }
@@ -7813,7 +7912,7 @@ export class Mapa3dComponent implements AfterViewInit {
     geoMuro.computeVertexNormals();
     const mallaMuro = new THREE.Mesh(geoMuro, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }));
     mallaMuro.castShadow = mallaMuro.receiveShadow = true;
-    this.escena.add(mallaAgua, mallaMuro);
+    this.enCapa('piscinas/agua', mallaAgua); this.enCapa('piscinas/muro', mallaMuro);
     this.registrarCapa(geoAgua.getAttribute('position') as THREE.BufferAttribute, agua.ids, agua.pesos);
     this.registrarCapa(geoMuro.getAttribute('position') as THREE.BufferAttribute, muro.ids, muro.pesos);
   }
@@ -7899,7 +7998,7 @@ export class Mapa3dComponent implements AfterViewInit {
       geo.setAttribute('color', new THREE.Float32BufferAttribute(m.col, canales));
       geo.setIndex(m.idx);
       geo.computeVertexNormals();
-      this.escena.add(new THREE.Mesh(geo, material));
+      this.enCapa('parcelas/cultivo', new THREE.Mesh(geo, material));
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, m.ids, m.pesos);
     };
     montar(suelo, 4, new THREE.MeshLambertMaterial({
@@ -7990,7 +8089,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const malla = new THREE.Mesh(geo, material);
       malla.receiveShadow = true;
       malla.castShadow = colores;
-      this.escena.add(malla);
+      this.enCapa('canchas/cancha', malla);
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, m.ids, m.pesos);
     };
     montar(placa, new THREE.MeshStandardMaterial({ map: this.texturaCancha(false), roughness: 0.85, side: THREE.DoubleSide }), false);
@@ -8102,7 +8201,7 @@ export class Mapa3dComponent implements AfterViewInit {
         m.frustumCulled = false;
         this.haloRed.add(m);
       }
-      this.escena.add(this.haloRed);
+      this.enCapa('marcaciones/halos de red', this.haloRed);
     }
     const [hover, elegido] = this.haloRed.children as THREE.Mesh[];
     hover.geometry.dispose();
@@ -8316,7 +8415,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.grupoRedes = grupo;
     this.hayRedes = true;
     grupo.visible = this.redesVisibles();
-    this.escena.add(grupo);
+    this.enCapa('redes/infraestructura eléctrica', grupo);
   }
 
   /**
@@ -8396,7 +8495,7 @@ export class Mapa3dComponent implements AfterViewInit {
     });
     grupo.visible = true;
     this.grupoBarrios = grupo;
-    this.escena.add(grupo);
+    this.enCapa('barrios/barrios', grupo);
   }
 
   /** Nombre del barrio en una etiqueta que mira a la cámara, sobre su punto interior; no la tapan los techos. */
@@ -8521,7 +8620,7 @@ export class Mapa3dComponent implements AfterViewInit {
     grupo.add(this.rotuloBarrio(`Peaje El Trapiche · ${fmt(p.base.tpd)} veh/día`, new THREE.Color('#d32f2f'), [p.lon, p.lat]));
     grupo.visible = true;
     this.grupoFlujo = grupo;
-    this.escena.add(grupo);
+    this.enCapa('flujo vehicular/flujo y peaje', grupo);
   }
 
   alternarSubterraneo(): void {
@@ -8624,7 +8723,7 @@ export class Mapa3dComponent implements AfterViewInit {
     // el modo subterráneo se pinta después de la superficie translúcida, sin quedar tapado por ella
     grupo.traverse(o => { o.renderOrder = 2; });
     this.grupoSub = grupo;
-    this.escena.add(grupo);
+    this.enCapa('redes de agua/subterráneo', grupo);
   }
 
   /**
@@ -8634,7 +8733,7 @@ export class Mapa3dComponent implements AfterViewInit {
    */
   private construirInstalacionesAgua(items: InstalacionAgua[]): void {
     if (!items.length) return;
-    if (!this.grupoRedes) { this.grupoRedes = new THREE.Group(); this.grupoRedes.visible = this.redesVisibles(); this.escena.add(this.grupoRedes); this.hayRedes = true; }
+    if (!this.grupoRedes) { this.grupoRedes = new THREE.Group(); this.grupoRedes.visible = this.redesVisibles(); this.enCapa('redes/infraestructura eléctrica', this.grupoRedes); this.hayRedes = true; }
     const grupo = this.grupoRedes;
     const mat = (c: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.65, ...extra });
     const concreto = mat(0xb9bdc0), azul = mat(0x2f8fff, { emissive: 0x1d5fb0, emissiveIntensity: 0.5 }), teal = mat(0x4aa3a8), caseta = mat(0xd9d4c7), techo = mat(0x7d6f63);
@@ -8646,7 +8745,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const o = new THREE.Mesh(g, m);
       o.position.set(x, y, z);
       o.castShadow = o.receiveShadow = true;
-      grupo.add(o);
+      grupo.add(Object.assign(o, { name: 'instalación de agua' }));
     };
     for (const [tipo, nombre, lon, lat, estado, radio] of items) {
       const x = this.aX(lon), z = this.aZ(lat), y = this.alturaXZ(x, z);
@@ -8668,10 +8767,10 @@ export class Mapa3dComponent implements AfterViewInit {
         const color = tipo === 'eca' ? 0xe0903f : 0x2bb3bf;
         const disco = new THREE.Mesh(new THREE.CylinderGeometry(radio, radio, 0.6, 40), new THREE.MeshStandardMaterial({ color, transparent: true, opacity: 0.4, roughness: 1, depthWrite: false }));
         disco.position.set(x, y + 0.6, z);
-        grupo.add(disco);
+        grupo.add(Object.assign(disco, { name: 'área de instalación' }));
         const aro = new THREE.Mesh(new THREE.TorusGeometry(radio, 0.7, 6, 48).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color }));
         aro.position.set(x, y + 0.9, z);
-        grupo.add(aro);
+        grupo.add(Object.assign(aro, { name: 'borde del área de instalación' }));
       }
       this.elementosEnergia.push({
         nombre,
@@ -8698,9 +8797,9 @@ export class Mapa3dComponent implements AfterViewInit {
       icono.ref = { tipo: 'servicio', i };
       icono.zona = this.idEn(this.lon0 + c.x / this.mLon, this.lat0 - c.z / this.mLat);
       this.iconosEquip.push(icono);
-      this.escena.add(icono.sprite);
+      this.enCapa('pines/servicio', icono.sprite);
     });
-    this.agrupadorIconos ??= crearAgrupador(this.iconosEquip, this.escena, this.pinVisible);
+    this.agrupadorIconos ??= crearAgrupador(this.iconosEquip, this.grupoCapa('pines'), this.pinVisible);
   }
 
   private asegurarRotuloEquip(): HTMLElement {
@@ -8970,7 +9069,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.cerrarPin();
     const t = this.controles.target, p = this.camara.position;
     this.antesDeConducir = { pos: p.clone(), objetivo: t.clone(), fov: this.camara.fov };
-    if (!this.conduccion.objeto.parent) this.escena.add(this.conduccion.objeto);
+    if (!this.conduccion.objeto.parent) this.enCapa('vehículo/conducido', this.conduccion.objeto);
     this.conduccion.teclas.clear();
     const o = punto ?? { x: t.x, z: t.z };
     const [dVia, vx, vz, tx, tz] = this.holguraConduccion?.(o.x, o.z) ?? [Infinity, o.x, o.z, 0, 1];
@@ -9217,9 +9316,9 @@ export class Mapa3dComponent implements AfterViewInit {
       icono.ref = { tipo: 'fabrica', i: n };
       icono.zona = this.idEn(f.datos.lon, f.datos.lat);
       this.iconosEquip.push(icono);
-      this.escena.add(icono.sprite);
+      this.enCapa('pines/industria', icono.sprite);
     });
-    this.agrupadorIconos ??= crearAgrupador(this.iconosEquip, this.escena, this.pinVisible);
+    this.agrupadorIconos ??= crearAgrupador(this.iconosEquip, this.grupoCapa('pines'), this.pinVisible);
     this.crearHumo();
 
     const geo = mergeGeometries(geos, false);
@@ -9231,11 +9330,11 @@ export class Mapa3dComponent implements AfterViewInit {
     this.mallaIndustrias = malla;
     malla.castShadow = true;
     malla.receiveShadow = true;
-    this.escena.add(malla);
+    this.enCapa('industrias/fábricas', malla);
     this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
     this.auraIndustrias = crearAuras(itemsAura);
     this.auraIndustrias.resaltar(-1);
-    this.escena.add(this.auraIndustrias.grupo);
+    this.enCapa('auras/industrias', this.auraIndustrias.grupo);
   }
 
   /**
@@ -9327,7 +9426,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const malla = new THREE.Mesh(geo, material);
     malla.frustumCulled = false;
     malla.renderOrder = 8;
-    this.escena.add(malla);
+    this.enCapa('humo/chimeneas', malla);
     this.humoInst = { malla, pos, esc, rot, col, op, atributos, rotAcum: rot };
   }
 
@@ -9391,7 +9490,7 @@ export class Mapa3dComponent implements AfterViewInit {
         grupo.add(hombro);
         return { hombro, codo };
       });
-      this.escena.add(grupo);
+      this.enCapa('pájaros/pájaro', grupo);
       this.pajaros.push({
         grupo, izq: izq.hombro, der: der.hombro, codoIzq: izq.codo, codoDer: der.codo,
         ox: i ? lado * fila * 55 + (rnd() - 0.5) * 40 : 0, oz: i ? fila * 70 + (rnd() - 0.5) * 50 : 0, oy: (rnd() - 0.5) * 50,
@@ -9467,7 +9566,7 @@ export class Mapa3dComponent implements AfterViewInit {
       grupo.add(sprite);
       return { sprite, tipo: l.tipo, tam: l.tam };
     });
-    this.escena.add(grupo);
+    this.enCapa('avión/avión', grupo);
     this.avion = { grupo, luces, x0: desde.x, z0: desde.z, dx, dz, t0, t1, y, amp: AMPLITUD_S_AVION, k: 2 * Math.PI / (t1 - t0) };
     // al abrir, el avión llega al centro del mapa en 20 s (t del punto de la recta más cercano al centro)
     const tCentro = -(desde.x * dx + desde.z * dz);
@@ -9532,7 +9631,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.estelaMalla.frustumCulled = false;
     this.estelaMalla.renderOrder = 8;
     this.estelaMalla.userData['sinMascara'] = true;
-    this.escena.add(this.estelaMalla);
+    this.enCapa('avión/estela', this.estelaMalla);
     for (let i = 0; i < ESTELA_PUFFS; i++) {
       const p: PuffEstela = { i, giro: rnd() * Math.PI * 2, tex: i % 4, edad: -1, x: 0, y: 0, z: 0, base: 8 + rnd() * 4 };
       this.estelaOpGiroTex.setXYZ(i, 0, p.giro, p.tex);
@@ -9554,7 +9653,7 @@ export class Mapa3dComponent implements AfterViewInit {
       sprite.scale.set(t, t * 0.75, 1);
       sprite.renderOrder = 9;
       this.registrarSinLuz(sprite.material);
-      this.escena.add(sprite);
+      this.enCapa('avión/nube que cruza', sprite);
       sprites.push(sprite);
     }
     this.nubeAvion = { x: cx, y: a.y, z: cz, sprites };
@@ -10492,7 +10591,7 @@ export class Mapa3dComponent implements AfterViewInit {
         m.rotation.y = yaw;
         m.scale.set(largo, 1, ancho);
         m.renderOrder = o;
-        this.escena.add(m);
+        this.enCapa('ríos/confluencia', m);
       }
       this.confluencias.push({ espuma, fase: Math.random() * Math.PI * 2, largo });
     }
@@ -10912,7 +11011,7 @@ export class Mapa3dComponent implements AfterViewInit {
         m.receiveShadow = true;
         m.computeBoundingSphere();
         m.boundingSphere!.radius += ALZA_ELEGIDA + 30;
-        this.escena.add(m);
+        this.enCapa(m === cerca ? 'árboles/tesela cercana' : 'árboles/tesela lejana', m);
       }
       lejos.visible = false;
       this.teselasArboles.push({ cerca, lejos, centro: cerca.boundingSphere!.center.clone() });
@@ -10949,7 +11048,7 @@ export class Mapa3dComponent implements AfterViewInit {
       malla.computeBoundingSphere();
       malla.boundingSphere!.radius += ALZA_ELEGIDA + 30;
       malla.visible = false;
-      this.escena.add(malla);
+      this.enCapa('árboles/bloque lejano', malla);
       const bloque: BloqueArboles = { lejos: malla, centro: malla.boundingSphere!.center.clone(), radio: malla.boundingSphere!.radius };
       for (const t of hijos) t.bloque = bloque;
       this.bloquesArboles.push(bloque);
@@ -11059,7 +11158,7 @@ export class Mapa3dComponent implements AfterViewInit {
       l.setAttribute('position', new THREE.Float32BufferAttribute(linea, 3));
       g.add(new THREE.LineSegments(l, new THREE.LineBasicMaterial({ color: '#ffffff' })));
       g.traverse(c => { c.frustumCulled = false; c.userData['sinMascara'] = true; });
-      this.escena.add(g);
+      this.enCapa('marcaciones/borde vecino', g);
       this.bordesHover.set(clave, g);
     }
     return g;
@@ -11088,7 +11187,7 @@ export class Mapa3dComponent implements AfterViewInit {
       l.setAttribute('position', new THREE.Float32BufferAttribute(linea, 3));
       g.add(new THREE.LineSegments(l, new THREE.LineBasicMaterial({ color: '#ffffff' })));
       g.traverse(o => { o.frustumCulled = false; });
-      this.escena.add(g);
+      this.enCapa('marcaciones/borde de zona', g);
       this.bordesHover.set(id, g);
     }
     return g;
@@ -11890,7 +11989,7 @@ export class Mapa3dComponent implements AfterViewInit {
         new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }),
       );
       this.anilloHover.renderOrder = 11;
-      this.escena.add(this.anilloHover);
+      this.enCapa('marcaciones/anillo bajo el cursor', this.anilloHover);
     }
     const f = this.fabricas[i];
     this.anilloHover.position.set(f.x, this.alturaXZ(f.x, f.z) + 5, f.z);
@@ -11937,7 +12036,7 @@ export class Mapa3dComponent implements AfterViewInit {
         new THREE.MeshBasicMaterial({ color: '#ffb81f', transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }),
       );
       this.anilloFabrica.renderOrder = 12;
-      this.escena.add(this.anilloFabrica);
+      this.enCapa('marcaciones/anillo de fábrica', this.anilloFabrica);
     }
     this.anilloFabrica.position.set(f.x, this.alturaXZ(f.x, f.z) + 6, f.z);
     this.anilloFabrica.scale.setScalar(f.esc);
@@ -12152,7 +12251,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const x = cerca ? cerca.x : x0, z = cerca ? cerca.z : z0;
       return { id: a.espacio, x, z, suelo: cerca ? this.alturaXZ(x, z) : this.alturaEn(a.lng, a.lat), cima: cerca ? cerca.cima : null, total: a.total };
     });
-    this.balizas ??= crearBalizas(this.escena);
+    this.balizas ??= crearBalizas(this.grupoCapa('balizas'));
     this.balizas.poner(datos);
   }
 
