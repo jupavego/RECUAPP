@@ -19,6 +19,7 @@ import {
 import { CAPA_BAJO_VIAS, PRIMER_ROTULO, estiloBase } from '../../utils/estilo-base';
 import { decodeGeometria } from '../../utils/polyline';
 import { CATEGORIA, CATEGORIAS } from '../../utils/puntos';
+import { FuentesLicenciasComponent } from '../../../../shared/components/fuentes-licencias/fuentes-licencias.component';
 
 /** Municipio que se elige al abrir el mapa (mientras dure la etapa de pruebas). */
 const MUNICIPIO_INICIAL = 'Girardota';
@@ -39,12 +40,11 @@ const RELIEVE_TESELAS = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium
 const RELIEVE_CREDITO = '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Relieve: Mapzen, USGS (SRTM, GMTED2010), NOAA</a>';
 
 /**
- * «Satélite» usa la misma ortofoto del mapa 3D (solo cubre Girardota), con sus créditos leídos de
- * data/fuentes.json: cuando la ortofoto se reemplace por una de uso comercial libre, el 2D la hereda sola.
+ * «Satélite» usa la misma ortofoto del mapa 3D (solo cubre Girardota). Los créditos de todo el mapa (base, relieve y
+ * ortofoto) los pone <app-fuentes-licencias vista="mapa-libre"> a partir de data/fuentes.json.
  */
 const ORTOFOTO = 'data/mapa3d/ortofoto-49.jpg';
 const ORTOFOTO_RECUADRO = 'data/mapa3d/relieve-49.json';   // la ortofoto cubre el mismo recuadro que el relieve
-const FUENTES = 'data/fuentes.json';
 
 /** Google Maps usa teselas de 256 px y MapLibre de 512: el mismo encuadre es un zoom menos en MapLibre. */
 const ZOOM_MAX = 18;
@@ -126,7 +126,7 @@ const CAPAS_CLIC = ['puntos-elegido', 'puntos', 'veredas-relleno', 'municipios-r
   selector: 'app-mapa-libre',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FuentesLicenciasComponent],
   templateUrl: './mapa-libre.component.html',
   styleUrl: './mapa-libre.component.scss',
 })
@@ -242,10 +242,8 @@ export class MapaLibreComponent implements AfterViewInit, OnDestroy {
   private encuadreClave = '';
   private ultimoEstado?: Estado;
   private observador?: ResizeObserver;
-  /** créditos de la ortofoto, leídos de data/fuentes.json la primera vez que se pide «Satélite» */
+  /** la ortofoto se pide la primera vez que se elige «Satélite» */
   private satelitePedido = false;
-  private creditoSatelite = '';
-  private creditos?: maplibregl.AttributionControl;
 
   constructor() {
     const q = this.ruta.snapshot.queryParamMap;
@@ -330,7 +328,6 @@ export class MapaLibreComponent implements AfterViewInit, OnDestroy {
       m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
       m.addControl(new maplibregl.FullscreenControl({ container: this.lienzo.nativeElement.parentElement! }), 'top-right');
       m.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
-      this.ponerCreditos(false);
 
       m.on('error', ev => console.warn('[mapa 2D]', ev.error?.message ?? ev));
       m.on('load', () => {
@@ -425,42 +422,19 @@ export class MapaLibreComponent implements AfterViewInit, OnDestroy {
     m.setLayoutProperty('relieve', 'visibility', tipo === 'terrain' ? 'visible' : 'none');
     if (tipo === 'satellite') this.asegurarSatelite(m);
     if (m.getLayer('satelite')) m.setLayoutProperty('satelite', 'visibility', tipo === 'satellite' ? 'visible' : 'none');
-    this.ponerCreditos(tipo === 'satellite');
   }
 
-  /**
-   * Créditos visibles. Las fuentes vectoriales y de relieve traen los suyos; la ortofoto (fuente de imagen) no
-   * admite «attribution», así que se agrega como crédito propio mientras se ve «Satélite».
-   */
-  private ponerCreditos(satelite: boolean): void {
-    const m = this.mapa;
-    if (!m) return;
-    if (this.creditos) m.removeControl(this.creditos);
-    const extra = satelite && this.creditoSatelite ? `Imagen: ${this.creditoSatelite}` : undefined;
-    this.creditos = new maplibregl.AttributionControl({ compact: false, customAttribution: extra });
-    m.addControl(this.creditos, 'bottom-right');
-  }
-
-  /** Crea la capa de la ortofoto la primera vez que se pide, con su recuadro y sus créditos. */
+  /** Crea la capa de la ortofoto la primera vez que se pide, con su recuadro. */
   private asegurarSatelite(m: maplibregl.Map): void {
     if (this.satelitePedido) return;
     this.satelitePedido = true;
     const base = new URL('.', document.baseURI).href;
-    Promise.all([
-      fetch(base + ORTOFOTO_RECUADRO).then(r => r.json()) as Promise<{ bbox: Caja }>,
-      fetch(base + FUENTES).then(r => r.json()).catch(() => null) as Promise<{
-        capas: { archivo: string; fuentes: { atribucion?: string }[] }[];
-      } | null>,
-    ]).then(([{ bbox: [o, s, e, n] }, fuentes]) => {
+    (fetch(base + ORTOFOTO_RECUADRO).then(r => r.json()) as Promise<{ bbox: Caja }>).then(({ bbox: [o, s, e, n] }) => {
       if (!this.mapa || m.getSource('satelite')) return;
-      const capa = fuentes?.capas.find(c => c.archivo === ORTOFOTO);
-      const credito = capa?.fuentes.map(f => f.atribucion).filter(Boolean).join(' · ') || 'Ortofoto del mapa 3D';
       m.addSource('satelite', {
         type: 'image', url: base + ORTOFOTO,
         coordinates: [[o, n], [e, n], [e, s], [o, s]],
       });
-      this.creditoSatelite = credito;
-      this.ponerCreditos(this.tipoMapa() === 'satellite');
       m.addLayer({
         id: 'satelite', type: 'raster', source: 'satelite',
         layout: { visibility: this.tipoMapa() === 'satellite' ? 'visible' : 'none' },

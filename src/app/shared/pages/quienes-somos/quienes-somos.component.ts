@@ -7,10 +7,17 @@ import { BibliotecaComponent } from '../biblioteca/biblioteca.component';
 import { DocumentosComponent } from '../../../features/documentos/pages/documentos/documentos.component';
 import { CatalogoEdificiosComponent } from '../../../features/mapa3d/pages/catalogo-edificios/catalogo-edificios.component';
 import { CargadorComponent } from '../../components/cargador/cargador.component';
+import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
+
+const SIGLAS: Record<string, string> = {
+  osm: 'OSM', protomaps: 'PM', overture: 'OMF', igac: 'IGAC', ani: 'ANI', terrain: 'DEM', copernicus: 'S2', avion: '3D', maplibre: 'ML',
+};
+const TONOS = ['#2F8F6B', '#2E6FA7', '#B26A1E', '#7B5EA7', '#B0549A', '#3A8C9E'];
 
 /**
  * Quiénes somos: la presentación de RECUAPP (lo que antes era el inicio) y, debajo, las dos secciones de confianza:
- * el sistema documental y la biblioteca de fuentes. El inicio de la app es la portada (features/inicio) y el mapa 3D vive en /mapa3d.
+ * el sistema documental, la biblioteca de fuentes y el muro de datos abiertos (créditos de las fuentes con licencia abierta,
+ * generados desde public/data/fuentes.json por scripts/generar_creditos.py). El inicio de la app es la portada (features/inicio) y el mapa 3D vive en /mapa3d.
  */
 @Component({
   selector: 'app-quienes-somos',
@@ -26,6 +33,9 @@ import { CargadorComponent } from '../../components/cargador/cargador.component'
       </a>
       <a routerLink="/quienes-somos" fragment="biblioteca" style="--c:#D35C37">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/></svg>Biblioteca
+      </a>
+      <a routerLink="/quienes-somos" fragment="datos-abiertos" style="--c:#2F8F6B">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg>Datos abiertos
       </a>
     </nav>
 
@@ -81,6 +91,41 @@ import { CargadorComponent } from '../../components/cargador/cargador.component'
       </div>
       }
     </section>
+
+    <!-- Muro de datos abiertos: crédito a quienes publican los datos con licencia abierta que usa el mapa (no son socios ni clientes) -->
+    <section class="sec muro" id="datos-abiertos" aria-labelledby="sec-muro-t" style="--c:#2F8F6B; --c2:#7CC6A4">
+      <div class="sec__cab muro__cab">
+        <span class="sec__insignia" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg>
+        </span>
+        <span class="sec__tit">
+          <span class="sec__ojo">Créditos</span>
+          <h2 id="sec-muro-t">Datos abiertos con los que construimos</h2>
+        </span>
+        <span class="sec__rama" aria-hidden="true"></span>
+      </div>
+      <p class="muro__intro">El mapa de RECUAPP se levanta sobre datos que estas comunidades y entidades publican con licencia abierta.
+        Las citamos como pide cada licencia.</p>
+      <ul class="muro__lista">
+        @for (m of muro; track m.id) {
+          <li class="muro__tarjeta" [style.--t]="m.tono">
+            <span class="muro__sigla" aria-hidden="true">{{ m.sigla }}</span>
+            <span class="muro__txt">
+              <a class="muro__nombre" [href]="m.url" target="_blank" rel="noopener">{{ m.titular }}</a>
+              <span class="muro__que">{{ m.titulo }}</span>
+              <span class="muro__lic">
+                @for (l of m.licencias; track l.nombre) {
+                  @if (l.url) { <a [href]="l.url" target="_blank" rel="noopener">{{ l.nombre }}</a> } @else { {{ l.nombre }} }
+                }
+              </span>
+            </span>
+          </li>
+        }
+      </ul>
+      <p class="muro__nota">Estas entidades publican datos abiertos: no son socias ni clientes de RECUAPP y su mención no implica que
+        respalden el proyecto. Los nombres y marcas son de sus titulares. La lista completa de fuentes, con sus licencias, está en el
+        enlace «Fuentes y licencias» de cada mapa.</p>
+    </section>
   `,
   styles: [`
     :host { display: block; }
@@ -135,10 +180,34 @@ import { CargadorComponent } from '../../components/cargador/cargador.component'
     :host-context(body.tema-oscuro) .sec h2 { color: #eaf3e4; }
     :host-context(body.tema-oscuro) .saltos a { background: color-mix(in srgb, var(--c) 18%, rgba(20,30,24,.7)); }
     @media (max-width: 640px) { .sec__rama { display: none; } }
+    /* muro de datos abiertos */
+    .muro__cab { cursor: default; }
+    .muro__intro, .muro__nota { max-width: 1180px; margin: 4px auto 14px; padding: 0 16px; color: #4b5d6b; font-size: .95rem; }
+    .muro__nota { margin-top: 16px; font-size: .8rem; color: #6b7c89; }
+    .muro__lista { list-style: none; max-width: 1180px; margin: 0 auto; padding: 0 16px; display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .muro__tarjeta { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #fff;
+      border: 1px solid color-mix(in srgb, var(--t) 22%, #e4e9ee); box-shadow: 0 4px 14px rgba(30,50,40,.06); }
+    .muro__sigla { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px;
+      font: 800 .95rem/1 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: .02em; color: var(--t);
+      background: color-mix(in srgb, var(--t) 12%, #fff); }
+    .muro__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .muro__nombre { font-weight: 700; color: #1d3446; text-decoration: none; line-height: 1.25; }
+    .muro__nombre:hover { text-decoration: underline; }
+    .muro__que { font-size: .82rem; color: #4b5d6b; line-height: 1.3; }
+    .muro__lic { font-size: .75rem; color: #6b7c89; }
+    .muro__lic a { color: var(--t); font-weight: 600; }
+    :host-context(body.tema-oscuro) .muro__tarjeta { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+    :host-context(body.tema-oscuro) .muro__nombre { color: #eaf3e4; }
+    :host-context(body.tema-oscuro) .muro__intro, :host-context(body.tema-oscuro) .muro__que { color: #c9d6cf; }
   `],
 })
 export class QuienesSomosComponent {
   private readonly router = inject(Router);
+  /** tarjetas del muro: nombre del titular y una sigla tipográfica (no se usan logos: son marcas de cada entidad) */
+  readonly muro = MURO_DATOS_ABIERTOS.map((id, i) => ({
+    id, ...CREDITOS[id], sigla: SIGLAS[id] ?? CREDITOS[id].titular.slice(0, 3), tono: TONOS[i % TONOS.length],
+  }));
   /** catálogo 3D abierto: arranca cerrado salvo que la url apunte a él (/quienes-somos#catalogo o la ruta vieja) */
   readonly catAbierto = signal(this.pideCatalogo(this.router.url));
   /** documentos y biblioteca arrancan plegados; el menú o un enlace con #documentos / #biblioteca / #catalogo los abre */
@@ -151,6 +220,7 @@ export class QuienesSomosComponent {
         const f = this.fragmento(e.urlAfterRedirects);
         if (f === 'documentos') { this.docAbierto.set(true); this.bajarA('documentos'); }
         else if (f === 'biblioteca') { this.bibAbierta.set(true); this.bajarA('biblioteca'); }
+        else if (f === 'datos-abiertos') { this.bajarA('datos-abiertos'); }
         else if (f === 'catalogo') { this.bibAbierta.set(true); this.catAbierto.set(true); this.mostrarCatalogo(); }
       });
     // esta vista se carga tarde dentro del recorrido: si la url pedía el catálogo, se baja hasta él cuando ya existe

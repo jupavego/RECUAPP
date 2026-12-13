@@ -112,6 +112,8 @@
     <div class="mapa__lienzo" #lienzo role="img"
          aria-label="Croquis de Antioquia por subregiones y municipios"></div>
     <div class="mapa__pista" #pista hidden></div>
+    <!-- créditos: salen del manifiesto public/data/fuentes.json (scripts/generar_creditos.py) -->
+    <app-fuentes-licencias class="mapa__creditos" vista="mapa-google" />
     @if (esperaCarga()) {
       <div class="mapa__espera">
         <p>El mapa de Google está en pausa para no gastar cargas.</p>

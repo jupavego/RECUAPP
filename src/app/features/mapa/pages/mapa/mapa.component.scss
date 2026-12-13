@@ -89,6 +89,13 @@
   }
 
   // Rótulo que sigue al cursor sobre un municipio, corregimiento o vereda.
+  // Créditos del mapa (salen de public/data/fuentes.json): línea corta sobre el logo de Google o la escala, abajo a la izquierda.
+  &__creditos {
+    position: absolute; z-index: 2; left: 8px; bottom: 30px; max-width: calc(100% - 70px);
+    padding: 2px 8px; border-radius: 6px; font-size: .7rem; line-height: 1.35; color: var(--neutral-700, #3f3f46);
+    background: rgba(255, 255, 255, .82);
+  }
+
   &__pista {
     position: absolute;
     z-index: 1;

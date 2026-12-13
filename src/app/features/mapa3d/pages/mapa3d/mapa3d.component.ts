@@ -1,5 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { CargadorComponent } from '../../../../shared/components/cargador/cargador.component';
+import { FuentesLicenciasComponent } from '../../../../shared/components/fuentes-licencias/fuentes-licencias.component';
 import { PERIODO_CERCA, crearTexturaCercas, filaCerca } from '../../utils/cercas';
 import { FAMILIAS_FACHADA, FamiliaFachada, NEGOCIOS_ATLAS, PALETAS_ATLAS, celdaBahia, celdaLocal, crearAtlasFachadas, crearTexturaTeja } from '../../utils/fachadas';
 import { HttpClient } from '@angular/common/http';
@@ -1013,7 +1014,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
   standalone: true,
   // en móvil los controles y modos arrancan plegados; al conducir o elegir salida siempre se ven (hay que poder salir)
   host: { '[class.ctl-plegado]': '!controlesAbiertos() && !conduciendo() && !eligiendoSalida()', '[class.conduce]': 'conduciendo()' },
-  imports: [DecimalPipe, RouterLink, CargadorComponent],
+  imports: [DecimalPipe, RouterLink, CargadorComponent, FuentesLicenciasComponent],
   template: `
     <div #lienzo class="lienzo" [class.eligiendo]="eligiendoSalida()"
          (mousedown)="alRatonAbajo($event)" (pointerdown)="capaInfo.set(null); alPulsar($event)" (pointerup)="alSoltar($event)"
@@ -1424,7 +1425,8 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
       </aside>
     }
 
-    <p class="creditos">Datos: © colaboradores de OpenStreetMap · Overture Maps · IGAC (drenajes 1:100.000) · Catastro © Alcaldía de Girardota · Contiene datos modificados de Copernicus Sentinel 2025-2026</p>
+    <!-- créditos: salen del manifiesto public/data/fuentes.json (scripts/generar_creditos.py) -->
+    <app-fuentes-licencias class="creditos" vista="mapa3d" />
 
     <button type="button" class="foto" [class.activa]="modoFoto()" (click)="alternarFoto()"
             [attr.aria-pressed]="modoFoto()" [attr.title]="modoFoto() ? 'Mostrar marcaciones e íconos' : 'Modo fotografía: ocultar marcaciones e íconos'"
