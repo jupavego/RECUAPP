@@ -1,0 +1,113 @@
+{
+  "_nota": "Vistas fijas de la línea base T25. 3D: posición y objetivo en lon/lat con altura sobre el relieve (m de escena, el relieve va ×1,6); el script las pasa a coordenadas de la escena con aX/aZ/alturaEn del componente y anota las resueltas en medidas.json. 'foto' = modo fotografía (sin marcaciones; los halos verdes son intencionales). 'hora' usa ?hora= de la app (dia, amanecer, atardecer, noche). 2D: centro y zoom de Google Maps y las capas del panel. Coordenadas de public/data/mapa/puntos/49.json salvo donde se dice.",
+  "url_base": "http://localhost:4200",
+  "ruta_3d": "/mapa3d",
+  "ruta_2d": "/mapa",
+  "dpr": 1,
+  "espera_tras_camara_ms": 6000,
+  "espera_2d_ms": 1500,
+  "vistas_3d": [
+    {
+      "id": "3d-01-general",
+      "nombre": "Vista general del municipio (desde el oeste, como la vista inicial)",
+      "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.5180, "lat": 6.3770, "sobre_suelo_m": 5200 },
+        "objetivo": { "lon": -75.4460, "lat": 6.3770, "sobre_suelo_m": 0 }
+      }
+    },
+    {
+      "id": "3d-02-parque-catedral",
+      "nombre": "Parque principal y catedral, desde el suroeste",
+      "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.4490, "lat": 6.3748, "sobre_suelo_m": 260 },
+        "objetivo": { "lon": -75.446176, "lat": 6.37768, "sobre_suelo_m": 10 }
+      }
+    },
+    {
+      "id": "3d-03-la-holanda",
+      "nombre": "La Holanda: la parte más alta del municipio (mirador 6.4255, -75.48 del video territorio), desde el sureste",
+      "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.4660, "lat": 6.4120, "sobre_suelo_m": 700 },
+        "objetivo": { "lon": -75.4800, "lat": 6.4255, "sobre_suelo_m": 0 }
+      }
+    },
+    {
+      "id": "3d-04-peaje-trapiche",
+      "nombre": "Peaje El Trapiche sobre la Autopista Norte (rumbo 39°), desde el suroeste a lo largo de la vía",
+      "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.4360, "lat": 6.3960, "sobre_suelo_m": 160 },
+        "objetivo": { "lon": -75.43296, "lat": 6.399593, "sobre_suelo_m": 0 }
+      }
+    },
+    {
+      "id": "3d-05-cantera",
+      "nombre": "Cantera junto a la planta Corona (centro de la captura de Google 6.3858, -75.4449), desde el sur",
+      "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.4449, "lat": 6.3740, "sobre_suelo_m": 900 },
+        "objetivo": { "lon": -75.4449, "lat": 6.3858, "sobre_suelo_m": 0 }
+      }
+    },
+    {
+      "id": "3d-06-vereda-alta-el-yarumo",
+      "nombre": "Vereda alta del oriente: El Yarumo (escuela rural 6.35765, -75.407408), desde el valle al oeste",
+      "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.4250, "lat": 6.3576, "sobre_suelo_m": 600 },
+        "objetivo": { "lon": -75.407408, "lat": 6.35765, "sobre_suelo_m": 0 }
+      }
+    },
+    {
+      "id": "3d-07-noche-cabecera",
+      "nombre": "Cabecera de noche (?hora=noche), desde el oeste",
+      "hora": "noche", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.4600, "lat": 6.3740, "sobre_suelo_m": 900 },
+        "objetivo": { "lon": -75.4464, "lat": 6.3775, "sobre_suelo_m": 0 }
+      }
+    },
+    {
+      "id": "3d-08-calle-parque",
+      "nombre": "Cerca, a nivel de calle: la catedral desde el noreste (desde el parque los árboles tapan la vista)",
+      "hora": "dia", "foto": true, "ventana": { "ancho": 1600, "alto": 900 },
+      "camara": {
+        "posicion": { "lon": -75.44560, "lat": 6.37830, "sobre_suelo_m": 8 },
+        "objetivo": { "lon": -75.446176, "lat": 6.37768, "sobre_suelo_m": 14 }
+      }
+    }
+  ],
+  "vistas_2d": [
+    {
+      "id": "2d-01-municipio",
+      "nombre": "Municipio completo",
+      "ventana": { "ancho": 1280, "alto": 800 },
+      "centro": { "lat": 6.3765, "lng": -75.4460 }, "zoom": 12,
+      "capas": { "veredas": true, "corregimientos": true, "relleno": 20 }
+    },
+    {
+      "id": "2d-02-veredas",
+      "nombre": "Veredas del occidente (La Holanda, San Andrés…) con relleno más fuerte",
+      "ventana": { "ancho": 1280, "alto": 800 },
+      "centro": { "lat": 6.4000, "lng": -75.4700 }, "zoom": 13,
+      "capas": { "veredas": true, "corregimientos": true, "relleno": 40 }
+    },
+    {
+      "id": "2d-03-cabecera",
+      "nombre": "Cabecera municipal",
+      "ventana": { "ancho": 1280, "alto": 800 },
+      "centro": { "lat": 6.3780, "lng": -75.4455 }, "zoom": 15,
+      "capas": { "veredas": true, "corregimientos": true, "relleno": 20 }
+    },
+    {
+      "id": "2d-04-punto-catedral",
+      "nombre": "Punto de interés: catedral y parque principal",
+      "ventana": { "ancho": 1280, "alto": 800 },
+      "centro": { "lat": 6.37768, "lng": -75.446176 }, "zoom": 17,
+      "capas": { "veredas": true, "corregimientos": true, "relleno": 20 }
+    }
+  ]
+}
