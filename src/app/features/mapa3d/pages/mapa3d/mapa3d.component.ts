@@ -198,6 +198,32 @@ function compartirGeometria(g: THREE.BufferGeometry): THREE.BufferGeometry {
   if (g.index) nueva.setIndex(g.index);
   return nueva;
 }
+/**
+ * Suelta la memoria de GPU de todo lo que cuelga de `raiz`: cada geometría, material y textura (las de los mapas del
+ * material y las que van en uniforms de un ShaderMaterial), una sola vez aunque se compartan.
+ */
+function liberarArbol(raiz: THREE.Object3D): void {
+  const geometrias = new Set<THREE.BufferGeometry>(), materiales = new Set<THREE.Material>(), texturas = new Set<THREE.Texture>();
+  const textura = (v: unknown) => {
+    if (v instanceof THREE.Texture) texturas.add(v);
+    else if (Array.isArray(v)) for (const x of v) if (x instanceof THREE.Texture) texturas.add(x);
+  };
+  raiz.traverse(o => {
+    const m = o as Partial<THREE.Mesh>;
+    if (m.geometry instanceof THREE.BufferGeometry) geometrias.add(m.geometry);
+    for (const mat of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) materiales.add(mat);
+  });
+  if (raiz instanceof THREE.Scene) { textura(raiz.background); textura(raiz.environment); }
+  for (const mat of materiales) {
+    for (const v of Object.values(mat)) textura(v);
+    const uniforms = (mat as THREE.ShaderMaterial).uniforms;
+    if (uniforms) for (const u of Object.values(uniforms)) textura(u?.value);
+  }
+  for (const g of geometrias) g.dispose();
+  for (const m of materiales) m.dispose();
+  for (const t of texturas) t.dispose();
+}
+
 /** fachadas detalladas: lado (m) de la tesela, distancia de la cámara a la que se dibujan, ancho de un hueco y lado mínimo */
 const TESELA_FACHADA = 400;
 const DISTANCIA_FACHADA = 900;
@@ -1024,6 +1050,18 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
 
     @if (cargando()) { <div class="estado"><app-cargador tipo="mapa3d" [progreso]="progreso()" /></div> }
     @if (error()) { <div class="estado error">{{ error() }}</div> }
+    @if (contextoPerdido()) {
+      <!-- el navegador cerró el contexto WebGL (casi siempre por falta de memoria): sin esto el mapa queda congelado en negro -->
+      <div class="contexto-perdido" role="alertdialog" aria-modal="false" aria-labelledby="ctx-perdido-t" aria-describedby="ctx-perdido-d">
+        <div class="aviso-salida">
+          <b id="ctx-perdido-t">El mapa se cerró por falta de memoria</b>
+          <span id="ctx-perdido-d">El navegador lo detuvo para liberar memoria. Cierra otras pestañas si puedes y vuelve a cargarlo.</span>
+          <span class="aviso-salida__acciones">
+            <button #btnRecargar type="button" (click)="recargarMapa()">Volver a cargar</button>
+          </span>
+        </div>
+      </div>
+    }
 
     <div #rotulos class="rotulos" [hidden]="modoFoto() && !conduciendo()" [class.solo-zonas]="conduciendo()"></div>
 
@@ -1571,6 +1609,11 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
     .aviso-salida button:hover { filter: brightness(1.06); }
     .aviso-salida kbd { padding: 0 5px; border-radius: 4px; background: rgba(0,0,0,.12); font: 600 .68rem ui-monospace, monospace; }
     @keyframes aviso-entra { from { opacity: 0; transform: translate(-50%, 6px); } }
+    /* contexto WebGL perdido: el lienzo queda en negro, así que el aviso va al centro sobre un velo y tapa los controles */
+    .contexto-perdido { position: absolute; inset: 0; z-index: 40; background: rgba(14, 30, 46, .55); }
+    .contexto-perdido .aviso-salida { top: 50%; bottom: auto; transform: translate(-50%, -50%); animation: none; padding: 16px 20px; }
+    .contexto-perdido .aviso-salida button { padding: 8px 16px; font-size: .85rem; }
+    .contexto-perdido .aviso-salida button:focus-visible { outline: 3px solid #26425a; outline-offset: 2px; }
     /* tilt-shift: desenfoca arriba y abajo y deja nítida la franja del centro, como una foto de maqueta. Lo hace el
        compositor del navegador sobre el lienzo ya dibujado (no es una pasada de three.js); los rótulos van encima y
        no se desenfocan. Sin desenfoque queda oculto para no costar nada. */
@@ -2121,6 +2164,9 @@ export class Mapa3dComponent implements AfterViewInit {
   readonly progreso = signal(0);
   private avanzar(p: number) { this.progreso.update(a => Math.max(a, Math.min(100, Math.round(p)))); }
   readonly error = signal('');
+  /** el navegador cerró el contexto WebGL (webglcontextlost): el lienzo queda en negro y se ofrece volver a cargar */
+  readonly contextoPerdido = signal(false);
+  @ViewChild('btnRecargar') private btnRecargar?: ElementRef<HTMLButtonElement>;
   readonly seleccion = signal<Zona | null>(null);
   readonly pinFicha = signal<FichaPin | null>(null);
   /** Franja inferior de la zona: categorías del acordeón horizontal y la que está desplegada. */
@@ -2663,6 +2709,7 @@ export class Mapa3dComponent implements AfterViewInit {
       [k, (o as Observable<unknown>).pipe(tap({ complete: () => this.avanzar(++descargadas / total * 30) }))])) as unknown as typeof fuentes;
     forkJoin(contadas).subscribe({
       next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, ajustes, industriasCat, tanques, infra, instalaciones }) => {
+        if (this.destruido) return;   // se salió del mapa antes de que terminara la descarga
         try {
           this.foto = foto;
           this.zonasPlan = zonasPlan;
@@ -2754,6 +2801,7 @@ export class Mapa3dComponent implements AfterViewInit {
           });
           this.destroyRef.onDestroy(() => sub.unsubscribe());
         } catch (e) {
+          if (this.destruido) return;   // se salió a media construcción: lo que falle después ya no importa
           console.error(e);
           this.error.set('No se pudo iniciar la vista 3D en este navegador.');
         }
@@ -2761,7 +2809,26 @@ export class Mapa3dComponent implements AfterViewInit {
       },
       error: () => { this.error.set('No se pudieron cargar los datos del territorio.'); this.cargando.set(false); },
     });
-    this.destroyRef.onDestroy(() => { this.destruido = true; this.calzadaHilo?.cerrar(); this.soltarPagina?.(); this.liberar(); });
+    this.destroyRef.onDestroy(() => {
+      this.destruido = true; this.calzadaHilo?.cerrar(); this.soltarPagina?.(); this.liberar();
+      // después de los demás onDestroy (se registran más tarde y aún usan el renderizador y el lienzo)
+      queueMicrotask(() => this.soltarReferencias());
+    });
+  }
+
+  /**
+   * El enrutador de Angular retiene la página que se dejó hasta dos navegaciones después (Router › lastSuccessfulNavigation
+   * › previousNavigation › canDeactivateChecks › InicioComponent › … › este componente; medido en F2/T5). Así, al volver
+   * al mapa convivían dos escenas completas. Ya liberada la GPU, se sueltan todas las referencias a objetos del
+   * componente (escena, mallas, datos, servicios): lo que quede retenido es un cascarón de pocos kB. Las señales y las
+   * funciones flecha se quedan; los números y banderas (destruido) también.
+   */
+  private soltarReferencias(): void {
+    const yo = this as unknown as Record<string, unknown>;
+    for (const k of Object.keys(yo)) {
+      const v = yo[k];
+      if (v !== null && typeof v === 'object') yo[k] = null;
+    }
   }
 
   /** la escena ya está completa: hasta entonces el bucle de dibujo no pinta (se construye por tandas) */
@@ -2775,6 +2842,11 @@ export class Mapa3dComponent implements AfterViewInit {
   private async ceder(): Promise<boolean> {
     await new Promise<void>(r => setTimeout(r, 0));
     return this.destruido;
+  }
+
+  /** «Volver a cargar» tras perder el contexto WebGL: la página entera, para empezar con la memoria limpia. */
+  recargarMapa(): void {
+    location.reload();
   }
 
   /** Imagen de fondo del terreno; si falta, el terreno queda en un color liso. */
@@ -2915,6 +2987,17 @@ export class Mapa3dComponent implements AfterViewInit {
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1;
     el.appendChild(this.renderer.domElement);
+    // si el navegador cierra el contexto (teléfono sin memoria, GPU reiniciada) el lienzo queda en negro: se avisa y se
+    // deja de dibujar. Al salir del mapa el contexto se suelta a propósito (liberar) y ahí no hay nada que avisar.
+    const perdido = (ev: Event) => {
+      ev.preventDefault();
+      if (this.destruido) return;
+      cancelAnimationFrame(this.animacion);
+      this.zona.run(() => this.contextoPerdido.set(true));
+      setTimeout(() => this.btnRecargar?.nativeElement.focus());
+    };
+    this.renderer.domElement.addEventListener('webglcontextlost', perdido);
+    this.destroyRef.onDestroy(() => this.renderer.domElement.removeEventListener('webglcontextlost', perdido));
     if (new URLSearchParams(location.search).has('perf')) this.crearPanelPerf(el);
 
     this.escena.fog = new THREE.Fog('#dbeaf5', 26000, 56000);
@@ -5583,7 +5666,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const mapa = new Map<number, TeselaFachada>();
     let i = 0;
     const paso = () => {
-      if (ticket !== this.trabajoFachadas) return;
+      if (ticket !== this.trabajoFachadas || this.destruido) return;
       const t0 = performance.now();
       while (i < pendientes.length && performance.now() - t0 < 5) {
         const p = pendientes[i++];
@@ -5777,6 +5860,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const cache = new Map<number, [number, number]>();
     let i = 0;
     const paso = () => {
+      if (this.destruido) return;
       const t0 = performance.now();
       while (i < trabajos.length && performance.now() - t0 < 6) {
         const w = trabajos[i++];
@@ -8265,7 +8349,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (this.cargandoBarrios()) return;
       this.cargandoBarrios.set(true);
       this.http.get<Barrios>(`data/mapa3d/barrios-${ID_MUNICIPIO}.geojson`).subscribe({
-        next: d => { this.construirBarrios(d); this.cargandoBarrios.set(false); this.barriosVisibles.set(true); },
+        next: d => { if (this.destruido) return; this.construirBarrios(d); this.cargandoBarrios.set(false); this.barriosVisibles.set(true); },
         error: () => this.cargandoBarrios.set(false),
       });
       return;
@@ -8374,6 +8458,7 @@ export class Mapa3dComponent implements AfterViewInit {
         proy: this.http.get<TraficoPeaje>(`data/mapa3d/trafico-trapiche-${ID_MUNICIPIO}.json`),
       }).subscribe({
         next: d => {
+          if (this.destruido) return;
           this.datosFlujo = d;
           this.construirFlujo(d.red, d.proy);
           this.flujoPeaje.set(d.proy.base.tpd);
@@ -8445,7 +8530,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (this.cargandoRedesAgua()) return;
       this.cargandoRedesAgua.set(true);
       this.http.get<RedesAgua>(`data/mapa3d/redes-agua-${ID_MUNICIPIO}.json`).subscribe({
-        next: d => { this.construirRedesAgua(d); this.cargandoRedesAgua.set(false); this.aplicarSubterraneo(true); },
+        next: d => { if (this.destruido) return; this.construirRedesAgua(d); this.cargandoRedesAgua.set(false); this.aplicarSubterraneo(true); },
         error: () => this.cargandoRedesAgua.set(false),
       });
       return;
@@ -9987,6 +10072,7 @@ export class Mapa3dComponent implements AfterViewInit {
       obs.observe(this.lienzo.nativeElement);
       this.destroyRef.onDestroy(() => obs.disconnect());
       const bucle = (t: number) => {
+        if (this.contextoPerdido()) return;
         this.animacion = requestAnimationFrame(bucle);
         if (!this.lienzoVisible || !this.construido) return;
         // durante los primeros segundos la escena aún se completa (capas que llegan después): sombra siempre fresca
@@ -10875,7 +10961,6 @@ export class Mapa3dComponent implements AfterViewInit {
     this.salirDeConducir();
     cancelAnimationFrame(this.animacion);
     this.controles?.dispose();
-    this.renderer?.dispose();
     this.terreno?.geometry.dispose();
     for (const m of this.mallasSenalizacion) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }
     for (const f of this.mallasCercas) f.malla.geometry.dispose();
@@ -10918,6 +11003,18 @@ export class Mapa3dComponent implements AfterViewInit {
     this.estelaMalla?.geometry.dispose();
     (this.estelaMalla?.material as THREE.Material | undefined)?.dispose();
     for (const s of this.nubeAvion?.sprites ?? []) s.material.dispose();
+    // la lista de arriba solo cubre lo que vive fuera de la escena o se creó aparte; lo demás (teselas, árboles, calzada,
+    // edificios, bordes, barrios, ríos, puentes, la ortofoto…) se suelta recorriendo la escena, así ninguna capa nueva
+    // se queda fuera. dispose() dos veces no hace daño.
+    for (const raiz of [this.escena, this.avion?.grupo]) if (raiz) liberarArbol(raiz);
+    this.texturaRio?.dispose();
+    this.texturaColor?.dispose();
+    this.texturaResalte?.dispose();
+    this.escena.clear();
+    this.renderer?.dispose();
+    // el contexto WebGL no se suelta hasta que el recolector pase por el lienzo; forzarlo devuelve ya la memoria de la GPU
+    this.renderer?.forceContextLoss();
+    this.renderer?.domElement.remove();
   }
 
   /** Borde de la vereda elegida y de la que está bajo el cursor: el mismo muro translúcido con línea blanca que rodea el municipio. */
