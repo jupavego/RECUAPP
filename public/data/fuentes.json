@@ -1,6 +1,6 @@
 {
  "descripcion": "Manifiesto de fuentes y licencias de los datos de los mapas de RECUAPP (mapa 3D y mapa territorial 2D). Una entrada por archivo de public/ (o patrón, o servicio). Lo revisa scripts/listar_fuentes.py.",
- "actualizado": "2026-12-12",
+ "actualizado": "2026-12-13",
  "regla": "Uso comercial: no se paga ninguna licencia de mapas; todo debe salir de datos abiertos que permitan uso comercial (decisión del usuario, 2026-12-12).",
  "campos": {
   "archivo": "ruta bajo public/ (admite * ) o «(servicio) …»",
@@ -41,22 +41,21 @@
   {
    "archivo": "data/mapa3d/ortofoto-49.jpg",
    "capa": "Ortofoto (textura satelital del terreno)",
-   "script": "scripts/generar_ortofoto.py",
+   "script": "scripts/generar_ortofoto_s2.py",
    "fuentes": [
     {
-     "nombre": "Sentinel-2 cloudless 2020 (s2maps.eu)",
-     "entidad": "EOX IT Services GmbH (contiene datos de Copernicus Sentinel modificados 2020)",
-     "url": "https://s2maps.eu",
-     "licencia": "CC-BY-NC-SA-4.0",
-     "uso_comercial": false,
-     "atribucion": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020), CC BY-NC-SA 4.0",
-     "fecha_datos": "2020",
-     "reemplazo": "T2",
-     "nota": "NO APTA: licencia no comercial y RECUAPP se ofrece con propuesta económica. T2 la reemplaza (IGAC, AMVA/Alcaldía o Sentinel-2 procesado de Copernicus)."
+     "nombre": "Copernicus Sentinel-2 L2A (B02, B03, B04 y SCL), COG de Earth Search en AWS Open Data",
+     "entidad": "Programa Copernicus de la Unión Europea / ESA; procesado por RECUAPP",
+     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true,
+     "atribucion": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+     "fecha_datos": "2025-2026",
+     "nota": "Aviso legal de datos Copernicus Sentinel (Reglamento Delegado (UE) 1159/2013): acceso libre y gratuito, también para uso comercial, con la atribución «Contains modified Copernicus Sentinel data <años>». Mosaico propio: percentil 35 por píxel de las pasadas más despejadas, máscara de nubes SCL y suavizado de techos claros fuera de la cabecera. Escenas, fechas y parámetros en entregables/ortofoto-s2/ortofoto-49-manifiesto.json. Reemplaza la de EOX 2020 (CC BY-NC-SA, no comercial) desde T2."
     }
    ],
    "usa": "mapa3d",
-   "fecha_archivo": "2026-10-28"
+   "fecha_archivo": "2026-12-13"
   },
   {
    "archivo": "data/mapa3d/cantera-49.json",

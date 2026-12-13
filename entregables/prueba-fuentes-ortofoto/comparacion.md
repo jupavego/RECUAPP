@@ -57,3 +57,9 @@ python -I scripts/lamina_vistas_3d.py 2026-12-12 t26-candidata-a entregables/pru
 En este equipo va por la cola de TRADINGBOT (`--min-ram-mb 1500`). Para T2: `--salida public/data/mapa3d/ortofoto-49.jpg` y
 actualizar la entrada de la ortofoto en `public/data/fuentes.json` (licencia y atribución de Copernicus).
 Nota técnica: Earth Search ya resta el desfase BOA de la línea base ≥ 04.00 (`earthsearch:boa_offset_applied`); el script lo respeta.
+
+## Resultado (T2, 2026-12-13)
+
+La candidata A quedó como ortofoto oficial: `public/data/mapa3d/ortofoto-49.jpg` (1,58 MB, la de EOX pesaba 1,61), con
+suavizado de techos claros, JPG calidad 76 y manifiesto en `entregables/ortofoto-s2/ortofoto-49-manifiesto.json`.
+El interruptor `?ortofoto=s2` se retiró. Vistas y láminas: `entregables/linea-base-mapas/t2-ortofoto-s2/` (ver `notas.md`).

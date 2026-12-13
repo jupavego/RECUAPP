@@ -209,7 +209,7 @@ INFO_3D = """() => { const c = ng.getComponent(document.querySelector('app-mapa3
            lon0: c.lon0, lat0: c.lat0, mLon: c.mLon, mLat: c.mLat, fov: c.camara.fov }; }"""
 
 
-CONSULTA = ''  # parámetros extra para la URL del 3D (--consulta), p. ej. ortofoto=s2 (interruptor de desarrollo, T26)
+CONSULTA = ''  # parámetros extra para la URL del 3D (--consulta), p. ej. para un interruptor de desarrollo
 
 
 def capturar_3d(p, cfg, vistas, carpeta, base, min_mb=3500, espera_s=1800, piso_mb=1024):
@@ -387,7 +387,7 @@ def main():
     ap.add_argument('--esperar-s', type=int, default=1800, help='cuánto esperar a que haya memoria antes de cada vista')
     ap.add_argument('--ortofoto', default='public/data/mapa3d/ortofoto-49.jpg',
                     help='archivo a medir (relativo a la raíz del repositorio)')
-    ap.add_argument('--consulta', default='', help='parámetros extra para la URL del 3D, p. ej. ortofoto=s2')
+    ap.add_argument('--consulta', default='', help='parámetros extra para la URL del 3D (clave=valor&...)')
     a = ap.parse_args()
     global CONSULTA
     CONSULTA = a.consulta

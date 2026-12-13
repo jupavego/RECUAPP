@@ -316,13 +316,13 @@ export const FUENTES: Fuente[] = [
   },
   {
     id: 'eox-s2', cat: 'cartografia', verif: 'leida',
-    titulo: 'Sentinel-2 cloudless (2020), s2maps.eu',
-    entidad: 'EOX IT Services GmbH (contiene datos de Copernicus Sentinel modificados 2020)',
-    anio: '2020',
-    url: 'https://s2maps.eu',
-    uso: 'Textura satelital del terreno 3D (~10 m). Solo prototipo: para producción reemplazar con ortoimágenes con licencia adecuada (p. ej. IGAC).',
-    licencia: 'CC BY-NC-SA 4.0',
-    local: 'scripts/generar_ortofoto.py',
+    titulo: 'Copernicus Sentinel-2 L2A (2025-2026), mosaico propio',
+    entidad: 'Programa Copernicus de la Unión Europea / ESA (contiene datos modificados de Copernicus Sentinel 2025-2026)',
+    anio: '2025-2026',
+    url: 'https://registry.opendata.aws/sentinel-2-l2a-cogs/',
+    uso: 'Textura satelital del terreno 3D (10 m): percentil 35 por píxel de 36 pasadas sin nubes, procesado por RECUAPP. Reemplaza la de EOX 2020 (no comercial).',
+    licencia: 'Aviso legal de datos Copernicus (libre, también comercial)',
+    local: 'scripts/generar_ortofoto_s2.py',
   },
 
   // ── Software y librerías ─────────────────────────────────────────────────

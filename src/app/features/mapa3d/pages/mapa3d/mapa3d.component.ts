@@ -4,7 +4,7 @@ import { PERIODO_CERCA, crearTexturaCercas, filaCerca } from '../../utils/cercas
 import { FAMILIAS_FACHADA, FamiliaFachada, NEGOCIOS_ATLAS, PALETAS_ATLAS, celdaBahia, celdaLocal, crearAtlasFachadas, crearTexturaTeja } from '../../utils/fachadas';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
-import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, effect, inject, signal, isDevMode } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, effect, inject, signal } from '@angular/core';
 import { Observable, catchError, forkJoin, of, tap } from 'rxjs';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -118,6 +118,8 @@ const MARGEN_TRANSPARENCIA = 9;      // m: los árboles a menos de esto de una c
 const PINO_DESDE = 1900, PINO_TOTAL = 2100;
 /** Cantidad de guayacanes amarillos en todo el territorio. */
 const GUAYACANES = 62;
+/** Semilla del sorteo de los árboles urbanos (especie, tono y altura): fija para que no dependa de la ortofoto. */
+const SEMILLA_URBANOS = 1293120752;
 /** Especies de zona baja: nombre en el catálogo, altura (m) con que se siembra, color de la copa en la versión lejana. */
 const ESPECIES_BAJAS: { nombre: string; alto: number; copa: string }[] = [
   { nombre: 'Samán', alto: 17, copa: '#3f8a3c' },
@@ -1422,7 +1424,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
       </aside>
     }
 
-    <p class="creditos">Datos: © colaboradores de OpenStreetMap · Overture Maps · IGAC (drenajes 1:100.000) · Catastro © Alcaldía de Girardota · Sentinel-2 © EOX</p>
+    <p class="creditos">Datos: © colaboradores de OpenStreetMap · Overture Maps · IGAC (drenajes 1:100.000) · Catastro © Alcaldía de Girardota · Contiene datos modificados de Copernicus Sentinel 2025-2026</p>
 
     <button type="button" class="foto" [class.activa]="modoFoto()" (click)="alternarFoto()"
             [attr.aria-pressed]="modoFoto()" [attr.title]="modoFoto() ? 'Mostrar marcaciones e íconos' : 'Modo fotografía: ocultar marcaciones e íconos'"
@@ -2622,7 +2624,7 @@ export class Mapa3dComponent implements AfterViewInit {
       relieve: this.http.get<Relieve>(`data/mapa3d/relieve-${ID_MUNICIPIO}.json`),
       muni: this.mapa.municipios$,
       terr: this.mapa.territorio(ID_MUNICIPIO),
-      foto: this.cargarImagen(`data/mapa3d/ortofoto-${ID_MUNICIPIO}${this.ortofotoDePrueba()}.jpg`),
+      foto: this.cargarImagen(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`),
       vias: this.http.get<Compacto>(`data/mapa3d/vias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasEstado: this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       // el catastro ordenado (sin duplicados, con muros libres y la puerta de cada casa) sale del asentado, que trae las casas
@@ -2774,14 +2776,6 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Imagen de fondo del terreno; si falta, el terreno queda en un color liso. */
-  /** Solo en desarrollo (T26): `?ortofoto=s2` carga `ortofoto-<id>-s2.jpg` (archivo temporal, no versionado) para comparar
-   *  fuentes de la ortofoto en las vistas de la línea base. En producción siempre es la ortofoto oficial. */
-  private ortofotoDePrueba(): string {
-    if (!isDevMode()) return '';
-    const v = new URLSearchParams(location.search).get('ortofoto');
-    return v && /^[a-z0-9-]+$/.test(v) ? `-${v}` : '';
-  }
-
   private cargarImagen(url: string): Observable<HTMLImageElement | null> {
     return new Observable(obs => {
       const img = new Image();
@@ -10708,6 +10702,10 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     bajos.slice(0, GUAYACANES).forEach(i => lista[i].especie = 4);
     // árboles del casco urbano (patios y calles): más bajos que los del bosque; samán, yarumo y algún guayacán florecido (la ceiba, que es enorme, no)
+    // el sorteo de los urbanos arranca de una semilla fija: si dependiera de cuántos árboles salieron de la foto, al cambiar
+    // la ortofoto cambiarían las especies (y los guayacanes amarillos del parque saldrían verdes). Es el estado que tenía el
+    // sorteo con la ortofoto de EOX, así que cada árbol urbano conserva la especie, el tono y la altura de antes (T2)
+    semilla = SEMILLA_URBANOS;
     for (const u of this.arbolesUrbanos) {
       const id = this.idEn(u.lon, u.lat), r = azar();
       lista.push({
