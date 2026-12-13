@@ -13,6 +13,7 @@ Las capas con «desplegado»: false no se acreditan (no llegan a la app).
 Uso:  python -I scripts/generar_creditos.py              (escribe el archivo)
       python -I scripts/generar_creditos.py --comprobar  (sale con 1 si el archivo no está al día o el manifiesto tiene huecos)
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -98,10 +99,17 @@ def armar(d):
     }, errores
 
 
-def escribir_ts(datos, actualizado):
+def huella(texto_manifiesto):
+    """sha256 del manifiesto con saltos de línea \\n: scripts/comprobar_licencias.mjs la compara para saber si este archivo
+    está al día sin depender de Python (en Windows git puede dejar el manifiesto con \\r\\n)."""
+    return hashlib.sha256(texto_manifiesto.replace('\r\n', '\n').encode('utf-8')).hexdigest()
+
+
+def escribir_ts(datos, actualizado, firma):
     j = lambda x: json.dumps(x, ensure_ascii=False, indent=2)
     return f"""// GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado {actualizado}). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
+// huella del manifiesto: sha256:{firma}
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -150,11 +158,12 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = {j(datos['muro'])};
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    d = json.loads(MANIFIESTO.read_text(encoding='utf-8'))
+    texto_manifiesto = MANIFIESTO.read_text(encoding='utf-8')
+    d = json.loads(texto_manifiesto)
     datos, errores = armar(d)
     for e in errores:
         print('  ! ' + e)
-    texto = escribir_ts(datos, d.get('actualizado', ''))
+    texto = escribir_ts(datos, d.get('actualizado', ''), huella(texto_manifiesto))
     if '--comprobar' in sys.argv:
         al_dia = SALIDA.exists() and SALIDA.read_text(encoding='utf-8') == texto
         print('Créditos al día.' if al_dia else 'Créditos desactualizados: correr scripts/generar_creditos.py')
