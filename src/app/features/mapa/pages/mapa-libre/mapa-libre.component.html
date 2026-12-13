@@ -1,0 +1,145 @@
+<section class="mapa">
+  <header class="mapa__barra" aria-label="Filtros del mapa">
+    <div class="mapa__titulo">
+      <h1>Mapa de Girardota</h1>
+      <p>Corregimientos, veredas y puntos de interés del municipio.</p>
+    </div>
+
+    <div class="mapa__filtros">
+      <div class="campo">
+        <label for="f-corregimiento">Corregimiento o cabecera</label>
+        <select id="f-corregimiento" (change)="onCorregimiento($any($event.target).value)"
+                [disabled]="!territorio()">
+          <option value="" [selected]="corrIdx() == null">
+            {{ cargandoTerritorio() ? 'Cargando…' : muniId() == null ? 'Elige un municipio' : 'Todos' }}
+          </option>
+          @for (c of corregimientos(); track c.idx) {
+            <option [value]="c.idx" [selected]="c.idx === corrIdx()">{{ c.n }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="f-vereda">Vereda o zona</label>
+        <select id="f-vereda" (change)="onVereda($any($event.target).value)" [disabled]="!territorio()">
+          <option value="" [selected]="verIdx() == null">
+            {{ cargandoTerritorio() ? 'Cargando…' : muniId() == null ? 'Elige un municipio' : 'Todas (' + veredas().length + ')' }}
+          </option>
+          @for (v of veredas(); track v.idx) {
+            <option [value]="v.idx" [selected]="v.idx === verIdx()">{{ v.n }}</option>
+          }
+        </select>
+      </div>
+
+      <button type="button" class="mapa__limpiar" (click)="limpiar()" [disabled]="!hayFiltro()">
+        Quitar filtros
+      </button>
+      <button type="button" class="mapa__ley" [class.is-activa]="leyenda()" [attr.aria-expanded]="leyenda()"
+              (click)="leyenda.set(!leyenda())">
+        ☰ {{ leyenda() ? 'Ocultar la leyenda' : 'Ver la leyenda' }}
+      </button>
+    </div>
+
+    @if (error(); as msg) {
+      <p class="mapa__error" role="alert">{{ msg }}</p>
+    }
+
+    @if (municipio(); as m) {
+      <p class="mapa__resumen">
+        <b>{{ m.n }}</b>
+        @if (territorio()) {
+          · {{ corregimientos().length }} corregimientos · {{ territorio()!.v.length }} veredas y zonas
+        }
+        @if (nombreCorr(); as c) { · <b>{{ c }}</b> }
+        @if (nombreVereda(); as v) { · <b>{{ v }}</b> }
+      </p>
+    }
+  </header>
+
+  <div class="mapa__cuerpo" [class.mapa__cuerpo--ley]="leyenda()">
+  @if (leyenda()) {
+  <aside class="mapa__controles" aria-label="Leyenda y controles del mapa">
+    <section class="ley">
+      <h2>Vista</h2>
+      <div class="mapa__tipos" role="radiogroup" aria-label="Tipo de mapa">
+        @for (t of [['roadmap', 'Mapa'], ['terrain', 'Relieve'], ['satellite', 'Satélite']]; track t[0]) {
+          <button type="button" role="radio" [attr.aria-checked]="tipoMapa() === t[0]"
+                  [class.is-activa]="tipoMapa() === t[0]" (click)="onTipoMapa($any(t[0]))">{{ t[1] }}</button>
+        }
+      </div>
+    </section>
+
+    <section class="ley">
+      <h2>Capas</h2>
+      <label class="ley__fila">
+        <input type="checkbox" class="ley__sw" [checked]="verCorregimientos()" (change)="verCorregimientos.set($any($event.target).checked)">
+        <span class="ley__nombre">Corregimientos</span>
+      </label>
+      <label class="ley__fila">
+        <input type="checkbox" class="ley__sw" [checked]="verVeredas()" (change)="verVeredas.set($any($event.target).checked)">
+        <span class="ley__nombre">Veredas</span>
+      </label>
+    </section>
+
+    @if (puntos().length) {
+      <section class="ley">
+        <h2>Puntos de interés</h2>
+        @for (c of categorias; track c.id) {
+          @if (cuentaPuntos().get(c.id); as n) {
+            <label class="ley__fila ley__fila--punto" [style.--c]="c.color">
+              <input type="checkbox" class="ley__sw" [checked]="!catsOcultas().has(c.id)"
+                     (change)="onCategoria(c.id, $any($event.target).checked)">
+              <span class="ley__nombre">{{ c.nombre }}</span>
+              <small>{{ n }}</small>
+            </label>
+          }
+        }
+      </section>
+    }
+
+    <section class="ley">
+      <label class="mapa__deslizador">
+        <span><h2>Relleno</h2> <b>{{ relleno() }}%</b></span>
+        <input type="range" min="0" max="100" step="2" [value]="relleno()" (input)="onRelleno($any($event.target).value)">
+      </label>
+    </section>
+
+    <button type="button" class="mapa__centrar" (click)="centrar()">Centrar vista</button>
+  </aside>
+  }
+
+  <div class="mapa__mapa">
+    <div class="mapa__lienzo" #lienzo role="img"
+         aria-label="Croquis de Antioquia por subregiones y municipios"></div>
+    <div class="mapa__pista" #pista hidden></div>
+
+    @if (puntoSel(); as p) {
+      <aside class="mapa__panel" aria-label="Información del punto">
+        <header>
+          <span class="mapa__etiqueta" [style.background]="categoriaSel()!.color">{{ categoriaSel()!.nombre }}</span>
+          <button type="button" class="mapa__cerrar" (click)="cerrarPunto()" aria-label="Cerrar panel">×</button>
+        </header>
+        <h2>{{ p.n }}</h2>
+        <p class="mapa__tipo">{{ p.t }}</p>
+        <dl>
+          @if (p.d) { <dt>Dirección o ubicación</dt><dd>{{ p.d }}</dd> }
+          @if (p.v) { <dt>Vereda o zona</dt><dd>{{ p.v }}</dd> }
+          @if (p.tel) { <dt>Teléfono</dt><dd>{{ p.tel }}</dd> }
+          @if (p.mail) { <dt>Correo</dt><dd>{{ p.mail }}</dd> }
+          @if (webSegura(p.web); as url) { <dt>Sitio web</dt><dd><a [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></dd> }
+          @if (p.x) { <dt>Detalle</dt><dd>{{ p.x }}</dd> }
+          @if (p.e) { <dt>Estado</dt><dd>{{ p.e }}</dd> }
+          @if (!p.a) { <dt>Coordenadas</dt><dd>{{ p.lat!.toFixed(5) }}, {{ p.lng!.toFixed(5) }}</dd> }
+          <dt>Fuente</dt><dd>{{ p.f }}</dd>
+        </dl>
+        @if (p.g) { <p class="mapa__aviso">Ubicación estimada a partir de la dirección (OpenStreetMap): puede variar unos cientos de metros.</p> }
+        @else if (p.a) { <p class="mapa__aviso">Ubicación aproximada: la fuente no trae coordenadas exactas.</p> }
+        @if (desde3d(); as o) {
+          <a class="mapa__volver" routerLink="/mapa3d" [queryParams]="{ punto: p.n, lat: p.lat, lng: p.lng }">← Volver al mapa 3D</a>
+        }
+      </aside>
+    }
+
+  </div>
+  </div>
+</section>

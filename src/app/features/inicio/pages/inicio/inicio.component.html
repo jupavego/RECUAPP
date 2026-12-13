@@ -94,9 +94,17 @@
 </section>
 
 <section class="sec" id="sec-mapa" aria-label="Mapa territorial" (mouseleave)="activa.set(null)">
-  @defer (on viewport) { <app-mapa /> }
-  @placeholder { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
-  @loading (minimum 600ms) { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
+  <!-- Mapa 2D: Google por defecto; MapLibre (teselas abiertas) como alternativa con environment.mapa2d = 'libre'.
+       Cada uno en su @defer para que el que no se usa ni se descargue. -->
+  @if (mapa2d === 'libre') {
+    @defer (on viewport) { <app-mapa-libre /> }
+    @placeholder { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
+    @loading (minimum 600ms) { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
+  } @else {
+    @defer (on viewport) { <app-mapa /> }
+    @placeholder { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
+    @loading (minimum 600ms) { <app-cargador class="sec__espera sec__espera--pantalla" tipo="mapa" /> }
+  }
   @if (activa() !== 'mapa') {
     <button type="button" class="cerrojo" (click)="activar('mapa', 'sec-mapa')">
       <span><svg class="ico" aria-hidden="true"><use href="#in-pin"/></svg>{{ tactil ? 'Toca' : 'Haz clic' }} para explorar el mapa territorial</span>

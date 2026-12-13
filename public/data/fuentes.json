@@ -1249,9 +1249,29 @@
    "fecha_archivo": "2026-11-02"
   },
   {
+   "archivo": "(servicio) Google Maps JavaScript API",
+   "capa": "Mapa base del mapa territorial 2D (calles, satélite, relieve)",
+   "script": "src/app/core/services/google-maps-loader.service.ts",
+   "fuentes": [
+    {
+     "nombre": "Google Maps JavaScript API (mapa base, satélite, relieve)",
+     "entidad": "Google LLC",
+     "url": "https://cloud.google.com/maps-platform/terms",
+     "licencia": "LicenseRef-Google-Maps-Platform-ToS",
+     "uso_comercial": false,
+     "atribucion": "Google (la API dibuja sus propios créditos)",
+     "reemplazo": "T28",
+     "nota": "NO APTA para la regla del 2026-12-12 (no pagar licencias de mapas): requiere clave y facturación. Se mantiene por decisión del usuario (13-dic); alternativa lista: MapLibre (T28, environment.mapa2d = 'libre')."
+    }
+   ],
+   "usa": "mapa",
+   "nota": "No es un archivo: es el servicio que dibuja el fondo del mapa 2D. Decisión del usuario 13-dic: sigue siendo el mapa 2D principal; la alternativa abierta (MapLibre, T28) está lista y se activa con environment.mapa2d = 'libre'.",
+   "tipo": "servicio"
+  },
+  {
    "archivo": "data/mapa/base/girardota.pmtiles",
    "capa": "Mapa base del mapa territorial 2D (calles, relieve sombreado)",
-   "script": "scripts/mapa2d/recortar_pmtiles.py (estilo: src/app/features/mapa/utils/estilo-base.ts)",
+   "script": "scripts/mapa2d/recortar_pmtiles.py (estilo: src/app/features/mapa/utils/estilo-base.ts; componente: src/app/features/mapa/pages/mapa-libre/)",
    "fuentes": [
     {
      "nombre": "Protomaps Basemap (teselas vectoriales de OpenStreetMap), recorte propio en PMTiles",
@@ -1283,7 +1303,7 @@
    ],
    "usa": "mapa",
    "fecha_archivo": "2026-12-12",
-   "nota": "T28 reemplazó la API de Google Maps por MapLibre sobre este recorte. «Satélite» del 2D reutiliza data/mapa3d/ortofoto-49.jpg y sus créditos (ver esa capa; hoy NO APTA, reemplazo T2)."
+   "nota": "Alternativa al mapa de Google (T28), activable con environment.mapa2d = 'libre' (componente mapa-libre). «Satélite» de esta alternativa reutiliza data/mapa3d/ortofoto-49.jpg y sus créditos."
   },
   {
    "archivo": "data/mapa/base/glifos/*",

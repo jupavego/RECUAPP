@@ -6,6 +6,8 @@ import { SECCIONES_RECORRIDO, esRecorrido, rutaDe, seccionDe } from '../../../..
 import { PlanComponent } from '../../../plan/pages/plan/plan.component';
 import { Mapa3dComponent } from '../../../mapa3d/pages/mapa3d/mapa3d.component';
 import { MapaComponent } from '../../../mapa/pages/mapa/mapa.component';
+import { MapaLibreComponent } from '../../../mapa/pages/mapa-libre/mapa-libre.component';
+import { environment } from '../../../../../environments/environment';
 import { QuienesSomosComponent } from '../../../../shared/pages/quienes-somos/quienes-somos.component';
 import { ContadorVisitasService } from '../../../../core/services/contador-visitas.service';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
@@ -76,11 +78,13 @@ const ANIOS_POB = [2018, 2025, 2030, 2035, 2042, 2050];
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   // las vistas solo se usan dentro de @defer: Angular las separa en trozos que se descargan al llegar a ellas
-  imports: [RouterLink, CargadorComponent, Mapa3dComponent, PlanComponent, MapaComponent, QuienesSomosComponent],
+  imports: [RouterLink, CargadorComponent, Mapa3dComponent, PlanComponent, MapaComponent, MapaLibreComponent, QuienesSomosComponent],
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.scss',
 })
 export class InicioComponent implements OnInit, AfterViewInit {
+  /** qué mapa 2D se muestra: Google (principal) o MapLibre (alternativa abierta) */
+  protected readonly mapa2d = environment.mapa2d;
   /** archivos de datos compartidos (la proyección por edad también la lee el mapa 3D) */
   private readonly datos = inject(DatosJsonService);
   private readonly destroy = inject(DestroyRef);
