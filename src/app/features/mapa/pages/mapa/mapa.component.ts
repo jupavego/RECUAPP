@@ -14,6 +14,7 @@ import {
 } from '../../utils/paleta';
 import { decodeGeometria } from '../../utils/polyline';
 import { CATEGORIA, CATEGORIAS } from '../../utils/puntos';
+import { FuentesLicenciasComponent } from '../../../../shared/components/fuentes-licencias/fuentes-licencias.component';
 
 /** Municipio que se elige al abrir el mapa (mientras dure la etapa de pruebas). */
 const MUNICIPIO_INICIAL = 'Girardota';
@@ -71,7 +72,7 @@ function limitesDe(rutas: Ruta[]): google.maps.LatLngBounds {
   selector: 'app-mapa',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FuentesLicenciasComponent],
   templateUrl: './mapa.component.html',
   styleUrl: './mapa.component.scss',
 })

@@ -8,7 +8,10 @@
   "supuesto": "true si parte del contenido sale de supuestos o conocimiento local, no de una medición",
   "desplegado": "false si angular.json lo excluye del despliegue",
   "fecha_archivo": "fecha del último commit del archivo",
-  "reemplazo": "tarea del plan del mapa 3D que reemplaza una fuente no apta"
+  "reemplazo": "tarea del plan del mapa 3D que reemplaza una fuente no apta",
+  "usa": "vistas que leen la capa, separadas por coma: mapa3d, mapa (los dos mapas 2D), mapa-google, mapa-libre, inicio, plan; lo que va entre paréntesis es aclaración",
+  "credito": "id en «creditos» con el texto que va en pantalla (las fuentes «propia» van solas a «recuapp»)",
+  "muro": "en «creditos»: tarjeta del muro de Quiénes somos. «logo» = ruta bajo public/, solo con permiso de uso de la marca («permiso» dice cuál y «logo_origen» de dónde salió el archivo; nunca recolorear). «logo_con_nombre»: el logo ya trae el nombre. «aviso_marca»: aviso que pide el titular de la marca. «logo_alto»: alto en px para logos verticales (0 = el de siempre)."
  },
  "capas": [
   {
@@ -23,6 +26,7 @@
      "licencia": "LicenseRef-Terrain-Tiles",
      "uso_comercial": true,
      "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
      "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
     },
     {
@@ -50,11 +54,12 @@
      "licencia": "LicenseRef-Copernicus-Sentinel",
      "uso_comercial": true,
      "atribucion": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+     "credito": "copernicus",
      "fecha_datos": "2025-2026",
      "nota": "Aviso legal de datos Copernicus Sentinel (Reglamento Delegado (UE) 1159/2013): acceso libre y gratuito, también para uso comercial, con la atribución «Contains modified Copernicus Sentinel data <años>». Mosaico propio: percentil 35 por píxel de las pasadas más despejadas, máscara de nubes SCL y suavizado de techos claros fuera de la cabecera. Escenas, fechas y parámetros en entregables/ortofoto-s2/ortofoto-49-manifiesto.json. Reemplaza la de EOX 2020 (CC BY-NC-SA, no comercial) desde T2."
     }
    ],
-   "usa": "mapa3d",
+   "usa": "mapa3d, mapa-libre («Satélite»)",
    "fecha_archivo": "2026-12-13"
   },
   {
@@ -79,6 +84,7 @@
      "licencia": "LicenseRef-Copernicus-Sentinel",
      "uso_comercial": true,
      "atribucion": "Contiene datos modificados de Copernicus Sentinel 2019-2020",
+     "credito": "copernicus-2019",
      "fecha_datos": "2019-2020",
      "nota": "Solo contraste, no textura: recorte hecho con scripts/generar_ortofoto_s2.py --desde 2019-01-01 --hasta 2020-12-31 (12 pasadas), guardado con su manifiesto y la lámina de comparación en entregables/linea-base-mapas/t3-referencias/. Calibración confirmada: la ortofoto con que se calibró la plantilla y la Sentinel-2 2025-2026 del mapa difieren 4-8 m (correlación de imagen en la cantera, los tanques, el centro y el peaje)."
     },
@@ -89,6 +95,7 @@
      "licencia": "LicenseRef-Terrain-Tiles",
      "uso_comercial": true,
      "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
      "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
     },
     {
@@ -118,6 +125,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -138,6 +146,7 @@
      "licencia": "LicenseRef-Copernicus-Sentinel",
      "uso_comercial": true,
      "atribucion": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+     "credito": "copernicus",
      "fecha_datos": "2025-2026",
      "nota": "Lámina de contraste en entregables/linea-base-mapas/t3-referencias/."
     }
@@ -158,6 +167,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -177,6 +187,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -195,6 +206,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -224,6 +236,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -233,6 +246,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     }
    ],
@@ -251,6 +265,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -260,6 +275,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -270,6 +286,7 @@
      "licencia": "LicenseRef-Terrain-Tiles",
      "uso_comercial": true,
      "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
      "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
     },
     {
@@ -296,6 +313,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -305,6 +323,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -332,6 +351,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -341,6 +361,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "copyrightText del servicio: «IGAC»; licencia por la Resolución IGAC 616 de 2020."
     },
     {
@@ -350,6 +371,7 @@
      "licencia": "LicenseRef-Terrain-Tiles",
      "uso_comercial": true,
      "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
      "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
     },
     {
@@ -377,6 +399,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -387,6 +410,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
      "nota": "Complemento (origen 2) donde el catastro no tiene cobertura."
     },
     {
@@ -416,6 +440,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -426,6 +451,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
      "nota": "El docstring de generar_vias_edificios.py dice «ODbL / CDLA-Permissive-2.0»; CDLA es del tema places. buildings y transportation son ODbL."
     },
     {
@@ -435,6 +461,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -444,6 +471,7 @@
      "licencia": "LicenseRef-Terrain-Tiles",
      "uso_comercial": true,
      "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
      "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
     },
     {
@@ -473,6 +501,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -483,6 +512,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
      "nota": "El docstring de generar_vias_edificios.py dice «ODbL / CDLA-Permissive-2.0»; CDLA es del tema places. buildings y transportation son ODbL."
     },
     {
@@ -492,6 +522,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -501,6 +532,7 @@
      "licencia": "LicenseRef-Terrain-Tiles",
      "uso_comercial": true,
      "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
      "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
     },
     {
@@ -530,6 +562,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     }
@@ -549,6 +582,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     }
@@ -568,6 +602,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     }
@@ -588,6 +623,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -598,6 +634,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -616,6 +653,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -645,6 +683,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -655,6 +694,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: PBOT de Girardota, Municipio de Girardota",
+     "credito": "pbot",
      "nota": "Nombres: PBOT 2020, figura 1-2 y tabla 1-1."
     }
    ],
@@ -673,6 +713,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -683,6 +724,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -711,6 +753,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: Corantioquia, inventario de emisiones 2021",
+     "credito": "corantioquia",
      "fecha_datos": "2021",
      "nota": "No se encontró licencia publicada."
     }
@@ -731,6 +774,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: Corantioquia, inventario de emisiones 2021",
+     "credito": "corantioquia",
      "fecha_datos": "2021",
      "nota": "No se encontró licencia publicada."
     },
@@ -741,6 +785,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -751,6 +796,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -769,6 +815,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -787,6 +834,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: PBOT de Girardota, Municipio de Girardota",
+     "credito": "pbot",
      "nota": "Figura 2-78 del documento de formulación 2022, p. 345, georreferenciada con su retícula (± ~25 m)."
     }
    ],
@@ -805,6 +853,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "© EPM (copyrightText del servicio: «@EPM»)",
+     "credito": "epm",
      "nota": "Sin licencia confirmada: el servicio no publica términos de uso (consultado 2026-12-12). Pedir autorización a EPM."
     }
    ],
@@ -824,6 +873,7 @@
      "licencia": "CC-BY-SA-4.0",
      "uso_comercial": true,
      "atribucion": "Agencia Nacional de Infraestructura - ANI, Bogotá D.C. (datos.gov.co), CC BY-SA 4.0",
+     "credito": "ani",
      "nota": "Licencia leída en los metadatos del conjunto (api/views/8yi9-t44c.json, 2026-12-12). Share-alike: lo derivado que se publique va con CC BY-SA 4.0."
     },
     {
@@ -833,6 +883,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
      "fecha_datos": "2021 (versión editada que publica el AMVA)",
      "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
     },
@@ -843,6 +894,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: DANE, proyecciones de población",
+     "credito": "dane",
      "fecha_datos": "2025 (actualización)",
      "nota": "Licencia sin confirmar (ver DANE CNPV)."
     },
@@ -853,6 +905,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -862,6 +915,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     },
     {
@@ -891,6 +945,7 @@
      "licencia": "CC-BY-SA-4.0",
      "uso_comercial": true,
      "atribucion": "Agencia Nacional de Infraestructura - ANI, Bogotá D.C. (datos.gov.co), CC BY-SA 4.0",
+     "credito": "ani",
      "nota": "Licencia leída en los metadatos del conjunto (api/views/8yi9-t44c.json, 2026-12-12). Share-alike: lo derivado que se publique va con CC BY-SA 4.0."
     },
     {
@@ -918,6 +973,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "«Boeing 787» by brun.donizet (https://sketchfab.com/brun.donizet), licensed under CC BY 4.0",
+     "credito": "avion",
      "nota": "Licencia leída en asset.extras del GLB original (insumos/modelos 3d/boeing_787.glb). El GLB optimizado perdió esos metadatos y el crédito no está en pantalla (T4). «Boeing» es marca registrada: el modelo no debe sugerir patrocinio."
     }
    ],
@@ -936,6 +992,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
      "nota": "El docstring de generar_vias_edificios.py dice «ODbL / CDLA-Permissive-2.0»; CDLA es del tema places. buildings y transportation son ODbL."
     }
    ],
@@ -955,6 +1012,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
      "nota": "El docstring de generar_vias_edificios.py dice «ODbL / CDLA-Permissive-2.0»; CDLA es del tema places. buildings y transportation son ODbL."
     },
     {
@@ -964,6 +1022,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -993,6 +1052,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     },
     {
@@ -1002,6 +1062,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -1022,6 +1083,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     },
     {
@@ -1031,6 +1093,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -1049,6 +1112,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     },
     {
@@ -1058,6 +1122,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -1067,6 +1132,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "Mapa base de la vista: la política de teselas de OSM no admite uso intensivo; es solo para revisión interna."
     }
    ],
@@ -1084,7 +1150,8 @@
      "url": "https://docs.overturemaps.org/attribution",
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
-     "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation"
+     "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture"
     },
     {
      "nombre": "OpenStreetMap (Overpass API)",
@@ -1093,6 +1160,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     }
    ],
@@ -1111,6 +1179,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -1120,6 +1189,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     }
    ],
@@ -1138,6 +1208,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -1147,6 +1218,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     }
    ],
@@ -1165,6 +1237,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
     },
     {
@@ -1174,6 +1247,7 @@
      "licencia": "CC-BY-4.0",
      "uso_comercial": true,
      "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
      "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
     }
    ],
@@ -1192,6 +1266,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: DANE, proyecciones de población",
+     "credito": "dane",
      "fecha_datos": "2025 (actualización)",
      "nota": "Licencia sin confirmar (ver DANE CNPV)."
     },
@@ -1202,6 +1277,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: DANE, CNPV 2018 y MGN",
+     "credito": "dane",
      "fecha_datos": "2018 (veredas 2020)",
      "nota": "No se pudo confirmar la licencia: la página de términos del DANE no respondió (2026-12-12). Información pública oficial; probablemente uso libre citando la fuente, sin confirmar."
     },
@@ -1212,6 +1288,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: Gobernación de Antioquia",
+     "credito": "gobernacion-poblacion",
      "nota": "Solo se usa para comparar con el DANE."
     },
     {
@@ -1221,6 +1298,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
      "nota": "El docstring de generar_vias_edificios.py dice «ODbL / CDLA-Permissive-2.0»; CDLA es del tema places. buildings y transportation son ODbL."
     },
     {
@@ -1249,6 +1327,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: Alcaldía de Girardota",
+     "credito": "alcaldia-plan",
      "nota": "Documento público del municipio cliente."
     }
    ],
@@ -1267,11 +1346,12 @@
      "licencia": "LicenseRef-Google-Maps-Platform-ToS",
      "uso_comercial": false,
      "atribucion": "Google (la API dibuja sus propios créditos)",
+     "credito": "google",
      "reemplazo": "T28",
      "nota": "NO APTA para la regla del 2026-12-12 (no pagar licencias de mapas): requiere clave y facturación. Se mantiene por decisión del usuario (13-dic); alternativa lista: MapLibre (T28, environment.mapa2d = 'libre')."
     }
    ],
-   "usa": "mapa",
+   "usa": "mapa-google",
    "nota": "No es un archivo: es el servicio que dibuja el fondo del mapa 2D. Decisión del usuario 13-dic: sigue siendo el mapa 2D principal; la alternativa abierta (MapLibre, T28) está lista y se activa con environment.mapa2d = 'libre'.",
    "tipo": "servicio"
   },
@@ -1287,6 +1367,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© colaboradores de OpenStreetMap · Protomaps",
+     "credito": "protomaps",
      "fecha_datos": "2026-12-12",
      "nota": "Recorte de build.protomaps.com/20261212.pmtiles: z0-8 Antioquia, z9-12 Valle de Aburrá y Norte, z13-14 Bello-Barbosa, z15 Girardota; 10,06 MiB. Se sirve desde public/ y se lee por rangos HTTP, sin clave ni facturación."
     },
@@ -1297,6 +1378,7 @@
      "licencia": "LicenseRef-Terrain-Tiles",
      "uso_comercial": true,
      "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
      "nota": "Vista «Relieve» del 2D: sombreado desde las teselas Terrarium de AWS (s3.amazonaws.com/elevation-tiles-prod), sin clave."
     },
     {
@@ -1305,10 +1387,11 @@
      "url": "https://maplibre.org",
      "licencia": "BSD-3-Clause",
      "uso_comercial": true,
-     "atribucion": ""
+     "atribucion": "",
+     "credito": "maplibre"
     }
    ],
-   "usa": "mapa",
+   "usa": "mapa-libre",
    "fecha_archivo": "2026-12-12",
    "nota": "Alternativa al mapa de Google (T28), activable con environment.mapa2d = 'libre' (componente mapa-libre). «Satélite» de esta alternativa reutiliza data/mapa3d/ortofoto-49.jpg y sus créditos."
   },
@@ -1324,10 +1407,11 @@
      "licencia": "OFL-1.1",
      "uso_comercial": true,
      "atribucion": "",
+     "credito": "noto",
      "nota": "Licencia en data/mapa/base/glifos/OFL.txt."
     }
    ],
-   "usa": "mapa",
+   "usa": "mapa-libre",
    "fecha_archivo": "2026-12-12"
   },
   {
@@ -1342,6 +1426,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: Mapa Veredal Digital de Antioquia, DAP Gobernación de Antioquia",
+     "credito": "veredal",
      "nota": "Llega de segunda mano (repositorio Encuentrala); no se conoce la licencia ni del repositorio ni de la capa original."
     }
    ],
@@ -1360,6 +1445,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: Mapa Veredal Digital de Antioquia, DAP Gobernación de Antioquia",
+     "credito": "veredal",
      "nota": "Llega de segunda mano (repositorio Encuentrala); no se conoce la licencia ni del repositorio ni de la capa original."
     }
    ],
@@ -1377,6 +1463,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: DANE, CNPV 2018 y MGN",
+     "credito": "dane",
      "fecha_datos": "2018 (veredas 2020)",
      "nota": "No se pudo confirmar la licencia: la página de términos del DANE no respondió (2026-12-12). Información pública oficial; probablemente uso libre citando la fuente, sin confirmar."
     },
@@ -1387,6 +1474,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: DANE, proyecciones de población",
+     "credito": "dane",
      "fecha_datos": "2025 (actualización)",
      "nota": "Licencia sin confirmar (ver DANE CNPV)."
     },
@@ -1397,6 +1485,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
      "nota": "El docstring de generar_vias_edificios.py dice «ODbL / CDLA-Permissive-2.0»; CDLA es del tema places. buildings y transportation son ODbL."
     },
     {
@@ -1424,6 +1513,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Citar cada entidad (campo f de cada punto)",
+     "credito": "directorios",
      "nota": "Muchos conjuntos de datos.gov.co son CC BY-SA 4.0, pero no se comprobó uno por uno; los Excel están en insumos/."
     },
     {
@@ -1433,6 +1523,7 @@
      "licencia": "CC-BY-SA-4.0",
      "uso_comercial": true,
      "atribucion": "Agencia Nacional de Infraestructura - ANI, Bogotá D.C. (datos.gov.co), CC BY-SA 4.0",
+     "credito": "ani",
      "nota": "Licencia leída en los metadatos del conjunto (api/views/8yi9-t44c.json, 2026-12-12). Share-alike: lo derivado que se publique va con CC BY-SA 4.0."
     },
     {
@@ -1442,6 +1533,7 @@
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Fuente: PBOT de Girardota, Municipio de Girardota",
+     "credito": "pbot",
      "nota": "Documento público del municipio cliente; sin licencia de datos declarada. Ubicaciones georreferenciadas a mano sobre figuras."
     },
     {
@@ -1451,6 +1543,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "Canchas y piscinas de OSM que Mindeporte no trae (5 puntos)."
     },
     {
@@ -1460,6 +1553,7 @@
      "licencia": "ODbL-1.0",
      "uso_comercial": true,
      "atribucion": "© OpenStreetMap contributors, con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
      "nota": "23 puntos ubicados por dirección (marca g)."
     },
     {
@@ -1484,6 +1578,421 @@
    "usa": "mapa, mapa3d",
    "fecha_archivo": "2026-12-13",
    "nota": "6 pines por conocimiento local, contrastados con OpenStreetMap en T3 (coordenadas sin cambio)."
+  }
+ ],
+ "licencias": {
+  "ODbL-1.0": {
+   "nombre": "ODbL 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "CC-BY-4.0": {
+   "nombre": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/deed.es"
+  },
+  "CC-BY-SA-4.0": {
+   "nombre": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+  },
+  "LicenseRef-Terrain-Tiles": {
+   "nombre": "Atribución Terrain Tiles (datos de USGS y NOAA de dominio público)",
+   "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+  },
+  "LicenseRef-Copernicus-Sentinel": {
+   "nombre": "Aviso legal Copernicus (datos Sentinel de uso libre, también comercial)",
+   "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+  },
+  "LicenseRef-Google-Maps-Platform-ToS": {
+   "nombre": "Términos de Google Maps Platform",
+   "url": "https://cloud.google.com/maps-platform/terms"
+  },
+  "BSD-3-Clause": {
+   "nombre": "BSD de 3 cláusulas",
+   "url": "https://opensource.org/license/bsd-3-clause"
+  },
+  "OFL-1.1": {
+   "nombre": "SIL Open Font License 1.1",
+   "url": "https://openfontlicense.org"
+  },
+  "desconocido": {
+   "nombre": "Información pública oficial; términos de uso por confirmar con la entidad",
+   "url": ""
+  },
+  "propia": {
+   "nombre": "Elaboración propia de RECUAPP",
+   "url": ""
+  }
+ },
+ "creditos": {
+  "osm": {
+   "titulo": "OpenStreetMap",
+   "titular": "Colaboradores de OpenStreetMap",
+   "texto": "© colaboradores de OpenStreetMap",
+   "corto": "© colaboradores de OpenStreetMap",
+   "url": "https://www.openstreetmap.org/copyright",
+   "muro": {
+    "marca": "OpenStreetMap",
+    "sigla": "OSM",
+    "detalle": "Calles, ríos y lugares",
+    "logo": "img/creditos/openstreetmap.svg",
+    "logo_con_nombre": false,
+    "logo_origen": "https://wiki.openstreetmap.org/wiki/File:Public-images-osm_logo.svg",
+    "aviso_marca": "OpenStreetMap® es una marca de la OpenStreetMap Foundation y se usa para enlazar a su proyecto; RECUAPP no está respaldado por ella ni afiliado a ella.",
+    "permiso": "Política de marca de la OSMF, sec. 3.3.4 (logo sin modificar, solo como enlace a OpenStreetMap); aviso de la sec. 2.2. Revisado 2026-12-13.",
+    "logo_alto": 0
+   }
+  },
+  "protomaps": {
+   "titulo": "Protomaps Basemap (mapa base vectorial)",
+   "titular": "Protomaps (sobre datos de OpenStreetMap)",
+   "texto": "© colaboradores de OpenStreetMap · Protomaps",
+   "corto": "Protomaps",
+   "url": "https://protomaps.com",
+   "muro": {
+    "marca": "Protomaps",
+    "sigla": "PM",
+    "detalle": "Mapa base del 2D",
+    "logo": "img/creditos/protomaps.svg",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://protomaps.com (logo de la cabecera del sitio)",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
+   }
+  },
+  "overture": {
+   "titulo": "Overture Maps (edificaciones)",
+   "titular": "Overture Maps Foundation",
+   "texto": "© colaboradores de OpenStreetMap, Overture Maps Foundation",
+   "corto": "Overture Maps Foundation",
+   "url": "https://docs.overturemaps.org/attribution",
+   "muro": {
+    "marca": "Overture Maps",
+    "sigla": "OM",
+    "detalle": "Huellas de edificaciones",
+    "logo": "img/creditos/overture.png",
+    "logo_con_nombre": false,
+    "aviso_marca": "",
+    "logo_origen": "https://docs.overturemaps.org/img/omf_logo_transparent.png",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
+   }
+  },
+  "igac": {
+   "titulo": "Cartografía básica 1:100.000 (red vial y drenajes)",
+   "titular": "Instituto Geográfico Agustín Codazzi (IGAC)",
+   "texto": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC), cartografía básica 1:100.000",
+   "corto": "IGAC",
+   "url": "https://www.colombiaenmapas.gov.co",
+   "muro": {
+    "marca": "IGAC",
+    "sigla": "IG",
+    "detalle": "Cartografía básica 1:100.000",
+    "logo": "img/creditos/igac.svg",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://www.igac.gov.co/sites/default/files/2023-05/Logo%20IGAC%2003.svg",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
+   }
+  },
+  "ani": {
+   "titulo": "Tráfico Vehicular ANI (conteos del peaje El Trapiche)",
+   "titular": "Agencia Nacional de Infraestructura (ANI)",
+   "texto": "Agencia Nacional de Infraestructura (ANI), «Tráfico Vehicular ANI», datos.gov.co",
+   "corto": "ANI",
+   "url": "https://www.datos.gov.co/Transporte/Tr-fico-Vehicular-ANI/8yi9-t44c",
+   "muro": {
+    "marca": "ANI",
+    "sigla": "AN",
+    "detalle": "Conteos del peaje El Trapiche",
+    "logo": "img/creditos/ani.png",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://www.ani.gov.co/documents/20117/33959/logoani.png",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 76
+   }
+  },
+  "catastro": {
+   "titulo": "Catastro de Girardota (construcciones, predios y manzanas)",
+   "titular": "Alcaldía de Girardota, publicado por el Área Metropolitana del Valle de Aburrá",
+   "texto": "Catastro © Alcaldía de Girardota (geoportal del Área Metropolitana del Valle de Aburrá)",
+   "corto": "Catastro © Alcaldía de Girardota",
+   "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer"
+  },
+  "terrain": {
+   "titulo": "Terrain Tiles (relieve)",
+   "titular": "Mapzen (Terrain Tiles en AWS), con datos de USGS y NOAA",
+   "texto": "Relieve: Mapzen; datos de terreno SRTM y GMTED2010 cortesía del Servicio Geológico de los Estados Unidos (USGS); ETOPO1 de la Administración Nacional Oceánica y Atmosférica de los Estados Unidos (NOAA)",
+   "corto": "Relieve: Mapzen, USGS, NOAA",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "muro": {
+    "marca": "Mapzen Terrain Tiles",
+    "sigla": "MZ",
+    "detalle": "Relieve con datos de USGS y NOAA",
+    "logo": "img/creditos/mapzen.png",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://blog.openstreetmap.org/wp-content/uploads/2015/06/mapzen-logo-e1434563155679.png (Mapzen cerró en 2018)",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
+   }
+  },
+  "copernicus": {
+   "titulo": "Copernicus Sentinel-2 (imagen satelital 2025-2026, mosaico propio)",
+   "titular": "Programa Copernicus de la Unión Europea / Agencia Espacial Europea",
+   "texto": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+   "corto": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+   "muro": {
+    "marca": "Copernicus Sentinel-2",
+    "sigla": "CS",
+    "detalle": "Imagen satelital 2025-2026",
+    "logo": "img/creditos/copernicus.png",
+    "logo_con_nombre": true,
+    "aviso_marca": "Copernicus es una marca de la Unión Europea; su uso no implica respaldo de la UE.",
+    "logo_origen": "https://atmosphere.copernicus.eu/branding-guidelines («Copernicus vecto def Europe's eyes on Earth.png», reducido a 480 px de ancho)",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
+   }
+  },
+  "copernicus-2019": {
+   "titulo": "Copernicus Sentinel-2 (2019-2020, referencia del trazo de la cantera)",
+   "titular": "Programa Copernicus de la Unión Europea / Agencia Espacial Europea",
+   "texto": "Contiene datos modificados de Copernicus Sentinel 2019-2020",
+   "corto": "",
+   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+  },
+  "epm": {
+   "titulo": "Redes de acueducto y alcantarillado",
+   "titular": "Empresas Públicas de Medellín (EPM)",
+   "texto": "© EPM, geoportal público de redes",
+   "corto": "",
+   "url": "https://services1.arcgis.com/lHSB5M3vxFT82S7P/ArcGIS/rest/services/"
+  },
+  "pbot": {
+   "titulo": "PBOT de Girardota (revisión y ajuste 2020-2022)",
+   "titular": "Municipio de Girardota",
+   "texto": "Fuente: PBOT de Girardota, Municipio de Girardota",
+   "corto": "",
+   "url": "https://www.girardota.gov.co"
+  },
+  "corantioquia": {
+   "titulo": "Inventario de emisiones atmosféricas 2021 (industrias)",
+   "titular": "Corantioquia",
+   "texto": "Fuente: Corantioquia, inventario de emisiones 2021",
+   "corto": "",
+   "url": "https://www.corantioquia.gov.co"
+  },
+  "dane": {
+   "titulo": "Proyecciones de población, CNPV 2018 y Marco Geoestadístico Nacional",
+   "titular": "DANE",
+   "texto": "Fuente: DANE, proyecciones de población, CNPV 2018 y MGN",
+   "corto": "",
+   "url": "https://www.dane.gov.co/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion"
+  },
+  "gobernacion-poblacion": {
+   "titulo": "Población de Antioquia 2006-2035",
+   "titular": "Gobernación de Antioquia",
+   "texto": "Fuente: Gobernación de Antioquia",
+   "corto": "",
+   "url": "https://www.antioquia.gov.co"
+  },
+  "veredal": {
+   "titulo": "Mapa Veredal Digital de Antioquia (límites de municipios, corregimientos y veredas)",
+   "titular": "Departamento Administrativo de Planeación, Gobernación de Antioquia",
+   "texto": "Fuente: Mapa Veredal Digital de Antioquia, DAP Gobernación de Antioquia",
+   "corto": "",
+   "url": "https://www.antioquia.gov.co"
+  },
+  "alcaldia-plan": {
+   "titulo": "Informes de seguimiento del Plan de Desarrollo",
+   "titular": "Alcaldía de Girardota",
+   "texto": "Fuente: Alcaldía de Girardota",
+   "corto": "",
+   "url": "https://www.girardota.gov.co"
+  },
+  "directorios": {
+   "titulo": "Directorios oficiales de puntos de interés",
+   "titular": "MinEducación, MinCulturas, Biblioteca Nacional (RNBP), Mindeporte, Policía, Minsalud (REPS) y Alcaldía",
+   "texto": "Fuentes oficiales citadas en la ficha de cada punto",
+   "corto": "",
+   "url": "https://www.datos.gov.co"
+  },
+  "avion": {
+   "titulo": "Modelo 3D «Boeing 787»",
+   "titular": "brun.donizet (Sketchfab)",
+   "texto": "«Boeing 787» de brun.donizet (https://sketchfab.com/brun.donizet), con licencia CC BY 4.0; optimizado por RECUAPP",
+   "corto": "",
+   "url": "https://sketchfab.com/3d-models/boeing-787-af459757048a46c7a7b654c00e56f6d3",
+   "muro": {
+    "marca": "brun.donizet",
+    "sigla": "BD",
+    "detalle": "Modelo 3D del avión",
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": "",
+    "logo_alto": 0
+   }
+  },
+  "google": {
+   "titulo": "Google Maps (mapa base, satélite y relieve)",
+   "titular": "Google",
+   "texto": "Mapa base © Google: sus créditos aparecen en la esquina del mapa",
+   "corto": "",
+   "url": "https://cloud.google.com/maps-platform/terms"
+  },
+  "maplibre": {
+   "titulo": "MapLibre GL JS y PMTiles (programas)",
+   "titular": "MapLibre y Protomaps",
+   "texto": "MapLibre GL JS y PMTiles",
+   "corto": "",
+   "url": "https://maplibre.org",
+   "muro": {
+    "marca": "MapLibre",
+    "sigla": "ML",
+    "detalle": "Motor del mapa 2D",
+    "logo": "img/creditos/maplibre.svg",
+    "logo_con_nombre": true,
+    "logo_origen": "https://maplibre.org/brand-assets",
+    "aviso_marca": "MapLibre es una marca de Open Source Collective.",
+    "permiso": "Recursos de marca publicados en maplibre.org/brand-assets, sin condiciones escritas; logo para fondo claro sin modificar. Revisado 2026-12-13.",
+    "logo_alto": 0
+   }
+  },
+  "noto": {
+   "titulo": "Tipografía Noto Sans del mapa",
+   "titular": "Google / Noto, empaquetada por Protomaps",
+   "texto": "Noto Sans",
+   "corto": "",
+   "url": "https://github.com/protomaps/basemaps-assets"
+  },
+  "recuapp": {
+   "titulo": "Procesamiento, trazos propios y supuestos",
+   "titular": "Equipo RECUAPP",
+   "texto": "Elaboración propia de RECUAPP (ver «Qué es medido y qué es supuesto»)",
+   "corto": "",
+   "url": ""
+  }
+ },
+ "supuestos": [
+  {
+   "tema": "Edificaciones",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [
+    "data/mapa3d/catastro-ordenado-49.json",
+    "data/mapa3d/catastro-asentado-49.json",
+    "data/mapa3d/catastro-49.json"
+   ],
+   "medido": "La forma y la ubicación de cada construcción salen del catastro municipal; donde el catastro no llega, de Overture Maps y OpenStreetMap.",
+   "supuesto": "El número de pisos es estimado en muchas casas: unos se pusieron por conocimiento local y los que el catastro trae imposibles (más de 7 en zonas de casas) se cambiaron por los de las vecinas. Fachadas, colores, techos, portones y patios de las bodegas son ilustrativos: no son fotos de cada edificio."
+  },
+  {
+   "tema": "Calles y pasos peatonales",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [
+    "data/mapa3d/senales-49.json"
+   ],
+   "medido": "El trazado de las vías sale de OpenStreetMap y del IGAC; carriles y sentido, cuando OpenStreetMap los trae. Solo 8 cebras y 1 semáforo están registrados.",
+   "supuesto": "Las demás cebras de las esquinas del centro (unas 190) son supuestas: muestran dónde suele haberlas, no que estén pintadas. Donde no hay dato de ancho se usó 9 m para vías principales y 7 m para locales. No se dibujan los semáforos del Viaducto porque no hay inventario."
+  },
+  {
+   "tema": "Peaje El Trapiche",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [],
+   "medido": "La ubicación y el rumbo salen de la red vial (coinciden a 10 m con la coordenada de la ANI); los conteos de vehículos son de la ANI.",
+   "supuesto": "Los 4 carriles de cobro por sentido, las casetas, la oficina y el largo de la plaza son supuestos: no se tomaron de un plano ni de una foto."
+  },
+  {
+   "tema": "Cantera junto a la planta Corona",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [
+    "data/mapa3d/cantera-49.json"
+   ],
+   "medido": "El relieve general (30 m) es medido por satélite. El contorno, trazado por el equipo, coincide con imágenes Copernicus Sentinel-2 de 2019-2020.",
+   "supuesto": "La profundidad no se ve desde arriba: los 3 bancos de 7 m y el lago 7 m más hondo son supuestos. El trazo muestra la cantera de 2019-2020; hoy cambió (el lago es más pequeño y está al sureste)."
+  },
+  {
+   "tema": "Tanques del Parque Industrial",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [],
+   "medido": "Los tanques pequeños salen del catastro.",
+   "supuesto": "Los tanques grandes fueron trazados por el equipo y caen sobre el patio de tanques de la imagen satelital, pero su diámetro uno a uno no se puede comprobar."
+  },
+  {
+   "tema": "Relieve, ríos y quebradas",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [],
+   "medido": "El relieve sale de modelos de elevación satelital de unos 30 m; el trazado de ríos y quebradas, de OpenStreetMap y del IGAC.",
+   "supuesto": "Bajo edificios y vías el terreno se niveló para que asienten bien. Cuando OpenStreetMap no trae el ancho de un cauce, se calcula por el tamaño de su cuenca."
+  },
+  {
+   "tema": "Tráfico",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [
+    "data/mapa3d/trafico-49.json",
+    "data/mapa3d/trafico-trapiche-49.json"
+   ],
+   "medido": "Solo el peaje El Trapiche tiene conteos reales (ANI).",
+   "supuesto": "El tráfico de las demás calles es una estimación de un modelo (población, empleos y red vial), no un conteo; las cifras a 2035 son escenarios."
+  },
+  {
+   "tema": "Población por vereda",
+   "vistas": [
+    "mapa3d",
+    "mapa"
+   ],
+   "capas": [
+    "data/poblacion/05308-edad.json",
+    "data/mapa/poblacion/veredas-05308.geojson"
+   ],
+   "medido": "La población del municipio por edad y sexo son las proyecciones oficiales del DANE.",
+   "supuesto": "El reparto por vereda se hace según las viviendas de cada una, y los años 2043 a 2050 se extienden con la tendencia del DANE."
+  },
+  {
+   "tema": "Puntos de interés",
+   "vistas": [
+    "mapa3d",
+    "mapa"
+   ],
+   "capas": [],
+   "medido": "Colegios, escenarios, centros de salud y demás salen de directorios oficiales con su coordenada.",
+   "supuesto": "23 puntos se ubicaron por su dirección y pueden correrse unos cientos de metros (lo dice su ficha). 6 sitios sin registro oficial (Coliseo, Plaza de Mercado, central de transporte veredal, dos parqueaderos y un centro comercial) se ubicaron por conocimiento local."
+  },
+  {
+   "tema": "Árboles, jardines, carros, personas y avión",
+   "vistas": [
+    "mapa3d"
+   ],
+   "capas": [
+    "data/mapa3d/jardines-49.json"
+   ],
+   "medido": "Nada: son ambientación.",
+   "supuesto": "Se reparten para dar vida al mapa y no representan árboles, vehículos ni personas reales."
+  },
+  {
+   "tema": "Imagen satelital",
+   "vistas": [
+    "mapa3d",
+    "mapa-libre"
+   ],
+   "capas": [],
+   "medido": "Es un mosaico propio de imágenes Copernicus Sentinel-2 de 2025-2026, a 10 m por píxel.",
+   "supuesto": "Se combinaron las pasadas más despejadas y se suavizaron algunos techos claros: a esa resolución no se distinguen casas una a una."
   }
  ]
 }
