@@ -67,7 +67,7 @@ def args():
     p.add_argument('--hasta', default='2026-12-10')
     p.add_argument('--nube-escena', type=float, default=60, help='%% máximo de nube de la escena completa')
     p.add_argument('--max-escenas', type=int, default=36)
-    p.add_argument('--percentil', type=float, default=50,
+    p.add_argument('--percentil', type=float, default=35,
                    help='percentil por píxel (50 = mediana; 30-40 quita la bruma fina que la SCL no marca)')
     p.add_argument('--min-despejado', type=float, default=0.15, help='fracción mínima despejada del recuadro')
     p.add_argument('--margen-nube', type=int, default=3, help='píxeles de 10 m que se crece la máscara de nube')
@@ -78,9 +78,9 @@ def args():
     # color
     p.add_argument('--ganancia', type=float, default=3.0, help='reflectancia × ganancia antes de la curva')
     p.add_argument('--rodilla', type=float, default=0.75, help='desde aquí las luces se comprimen en vez de quemarse')
-    p.add_argument('--gamma', type=float, default=0.65)
+    p.add_argument('--gamma', type=float, default=0.70)
     p.add_argument('--saturacion', type=float, default=1.3)
-    p.add_argument('--contraste', type=float, default=0.10, help='fuerza de la curva S (0 = lineal)')
+    p.add_argument('--contraste', type=float, default=0.20, help='fuerza de la curva S (0 = lineal)')
     p.add_argument('--nitidez', type=float, default=60, help='porcentaje del realce (UnsharpMask); 0 = sin realce')
     p.add_argument('--calidad', type=int, default=88)
     return p.parse_args()

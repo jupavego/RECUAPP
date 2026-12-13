@@ -209,6 +209,9 @@ INFO_3D = """() => { const c = ng.getComponent(document.querySelector('app-mapa3
            lon0: c.lon0, lat0: c.lat0, mLon: c.mLon, mLat: c.mLat, fov: c.camara.fov }; }"""
 
 
+CONSULTA = ''  # parámetros extra para la URL del 3D (--consulta), p. ej. ortofoto=s2 (interruptor de desarrollo, T26)
+
+
 def capturar_3d(p, cfg, vistas, carpeta, base, min_mb=3500, espera_s=1800, piso_mb=1024):
     """Una vista a la vez y un navegador nuevo por vista (se cierra entre una y otra): cada vista es una carga en frío."""
     medidas, resueltas = [], {}
@@ -237,7 +240,8 @@ def _cargar_y_capturar_3d(p, cfg, grupo, carpeta, base, hora, ancho, alto, resue
         b = navegador(p)
         pg = pagina_nueva(b, {'ancho': ancho, 'alto': alto}, cfg.get('dpr', 1))
         red = Red(pg)
-        url = base + cfg['ruta_3d'] + ('' if hora == 'dia' else f'?hora={hora}')
+        params = ([] if hora == 'dia' else [f'hora={hora}']) + ([CONSULTA] if CONSULTA else [])
+        url = base + cfg['ruta_3d'] + ('?' + '&'.join(params) if params else '')
         print(f'[3d] abriendo {url} ({ancho}×{alto})', flush=True)
         t0 = time.time()
         pg.goto(url, wait_until='domcontentloaded')
@@ -383,7 +387,10 @@ def main():
     ap.add_argument('--esperar-s', type=int, default=1800, help='cuánto esperar a que haya memoria antes de cada vista')
     ap.add_argument('--ortofoto', default='public/data/mapa3d/ortofoto-49.jpg',
                     help='archivo a medir (relativo a la raíz del repositorio)')
+    ap.add_argument('--consulta', default='', help='parámetros extra para la URL del 3D, p. ej. ortofoto=s2')
     a = ap.parse_args()
+    global CONSULTA
+    CONSULTA = a.consulta
 
     cfg = json.loads(CAMARAS.read_text(encoding='utf-8'))
     base = (a.url or cfg['url_base']).rstrip('/')

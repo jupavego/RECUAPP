@@ -1,0 +1,221 @@
+{
+  "fecha": "2026-12-13T00:10:33",
+  "servidor": "http://127.0.0.1:4226",
+  "condiciones": "Chromium 1148 sin interfaz (Playwright 1.49.1), caché desactivada, una vista a la vez. Los tiempos dependen de la carga del equipo y de cómo se lanzó (ver «lanzado» en cada mapa): compárense solo con corridas hechas igual.",
+  "ortofoto": {
+    "ruta": "public/data/mapa3d/ortofoto-49-s2.jpg",
+    "bytes": 2383795,
+    "megabytes": 2.38,
+    "ancho_px": 3072,
+    "alto_px": 3872,
+    "recuadro_m": [
+      12800,
+      16133
+    ],
+    "metros_por_pixel": [
+      4.17,
+      4.17
+    ]
+  },
+  "camaras_resueltas": {
+    "3d-01-general": {
+      "posicion": [
+        -7948.86,
+        5884.51,
+        -71.87
+      ],
+      "objetivo": [
+        16.59,
+        169.06,
+        -71.87
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-02-parque-catedral": {
+      "posicion": [
+        -315.3,
+        495.73,
+        171.39
+      ],
+      "objetivo": [
+        -2.88,
+        178.63,
+        -147.06
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-07-noche-cabecera": {
+      "posicion": [
+        -1532.24,
+        1093.1,
+        259.85
+      ],
+      "objetivo": [
+        -27.66,
+        168.5,
+        -127.16
+      ],
+      "momento": "noche",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-08-calle-parque": {
+      "posicion": [
+        60.85,
+        171.67,
+        -215.62
+      ],
+      "objetivo": [
+        -2.88,
+        182.63,
+        -147.06
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    }
+  },
+  "mapa3d": {
+    "lanzado": "cola de TRADINGBOT, prioridad IDLE",
+    "cargas": [
+      {
+        "vista": "3d-01-general",
+        "url": "http://127.0.0.1:4226/mapa3d?ortofoto=s2",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 27.2,
+        "segundos_hasta_ultima_descarga": 14.8,
+        "red_quieta": true,
+        "peticiones": 72,
+        "bytes": 28111673,
+        "peticiones_google": 3,
+        "bytes_google": 89545,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2479,
+        "min_disponible_mb": 3665,
+        "abortado": null
+      },
+      {
+        "vista": "3d-02-parque-catedral",
+        "url": "http://127.0.0.1:4226/mapa3d?ortofoto=s2",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 23.9,
+        "segundos_hasta_ultima_descarga": 11.6,
+        "red_quieta": true,
+        "peticiones": 72,
+        "bytes": 28111632,
+        "peticiones_google": 3,
+        "bytes_google": 89545,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2537,
+        "min_disponible_mb": 3564,
+        "abortado": null
+      },
+      {
+        "vista": "3d-07-noche-cabecera",
+        "url": "http://127.0.0.1:4226/mapa3d?hora=noche&ortofoto=s2",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 24.5,
+        "segundos_hasta_ultima_descarga": 11.9,
+        "red_quieta": true,
+        "peticiones": 72,
+        "bytes": 28090522,
+        "peticiones_google": 3,
+        "bytes_google": 68376,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2615,
+        "min_disponible_mb": 3574,
+        "abortado": null
+      },
+      {
+        "vista": "3d-08-calle-parque",
+        "url": "http://127.0.0.1:4226/mapa3d?ortofoto=s2",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 24.0,
+        "segundos_hasta_ultima_descarga": 11.7,
+        "red_quieta": true,
+        "peticiones": 72,
+        "bytes": 28111610,
+        "peticiones_google": 3,
+        "bytes_google": 89545,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2624,
+        "min_disponible_mb": 3549,
+        "abortado": null
+      }
+    ],
+    "pico_chromium_mb": 2624,
+    "min_disponible_mb": 3549
+  }
+}

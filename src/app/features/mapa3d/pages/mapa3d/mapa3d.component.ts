@@ -4,9 +4,7 @@ import { PERIODO_CERCA, crearTexturaCercas, filaCerca } from '../../utils/cercas
 import { FAMILIAS_FACHADA, FamiliaFachada, NEGOCIOS_ATLAS, PALETAS_ATLAS, celdaBahia, celdaLocal, crearAtlasFachadas, crearTexturaTeja } from '../../utils/fachadas';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
-import {
-  AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, effect, inject, signal,
-} from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, effect, inject, signal, isDevMode } from '@angular/core';
 import { Observable, catchError, forkJoin, of, tap } from 'rxjs';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -2624,7 +2622,7 @@ export class Mapa3dComponent implements AfterViewInit {
       relieve: this.http.get<Relieve>(`data/mapa3d/relieve-${ID_MUNICIPIO}.json`),
       muni: this.mapa.municipios$,
       terr: this.mapa.territorio(ID_MUNICIPIO),
-      foto: this.cargarImagen(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`),
+      foto: this.cargarImagen(`data/mapa3d/ortofoto-${ID_MUNICIPIO}${this.ortofotoDePrueba()}.jpg`),
       vias: this.http.get<Compacto>(`data/mapa3d/vias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasEstado: this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       // el catastro ordenado (sin duplicados, con muros libres y la puerta de cada casa) sale del asentado, que trae las casas
@@ -2776,6 +2774,14 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Imagen de fondo del terreno; si falta, el terreno queda en un color liso. */
+  /** Solo en desarrollo (T26): `?ortofoto=s2` carga `ortofoto-<id>-s2.jpg` (archivo temporal, no versionado) para comparar
+   *  fuentes de la ortofoto en las vistas de la línea base. En producción siempre es la ortofoto oficial. */
+  private ortofotoDePrueba(): string {
+    if (!isDevMode()) return '';
+    const v = new URLSearchParams(location.search).get('ortofoto');
+    return v && /^[a-z0-9-]+$/.test(v) ? `-${v}` : '';
+  }
+
   private cargarImagen(url: string): Observable<HTMLImageElement | null> {
     return new Observable(obs => {
       const img = new Image();
