@@ -15,7 +15,7 @@ Hallazgos:
 - **Cantera:** los contornos coinciden con el estado de 2019-2020 (el lago trazado cae sobre el lago de entonces).
   En 2025-2026 la cantera cambió: el lago se achicó y pasó al sureste, y hay un acopio gris al centro-este. No es un
   error de ubicación (la ortofoto vieja y la nueva difieren 4-8 m por correlación de imagen) sino de fecha. Forma
-  conservada; volver a trazarla al estado 2025-2026 queda a decisión del usuario.
+  conservada: el usuario decidió dejarla así (2026-12-13), es dibujo propio sin implicaciones de licencia.
 - **Tanques:** caen sobre el patio claro de tanques; a 10 m/px no se distinguen uno a uno, así que el diámetro no se
   puede comprobar con imagen libre.
 - **Pines:** Plaza de Mercado y la central de la calle 5B caen sobre sus polígonos de OSM (< 2 m). El Coliseo queda

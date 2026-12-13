@@ -104,7 +104,7 @@
    "usa": "mapa3d",
    "supuesto": true,
    "fecha_archivo": "2026-12-02",
-   "nota": "Contornos propios contrastados con Sentinel-2: coinciden con 2019-2020; en 2025-2026 la cantera ya cambió (decidir si se vuelve a trazar). Profundidad supuesta."
+   "nota": "Contornos propios contrastados con Sentinel-2: coinciden con 2019-2020; en 2025-2026 la cantera ya cambió (el usuario decidió dejarla así el 2026-12-13: es dibujo propio y no tiene implicaciones de licencia). Profundidad supuesta."
   },
   {
    "archivo": "data/mapa3d/tanques-49.json",
