@@ -105,7 +105,7 @@ import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
             <li class="muro__baldosa">
               <a class="muro__marca" [href]="m.url" target="_blank" rel="noopener" [attr.aria-label]="m.marca + ' (abre su sitio)'">
                 @if (m.logo) {
-                  <img [src]="m.logo" [alt]="m.logo_con_nombre ? m.marca : ''" [class.muro__logo--icono]="!m.logo_con_nombre" loading="lazy">
+                  <img [src]="m.logo" [alt]="m.logo_con_nombre ? m.marca : ''" [class.muro__logo--icono]="!m.logo_con_nombre" [style.height.px]="m.logo_alto || null" loading="lazy">
                   @if (!m.logo_con_nombre) { <span class="muro__nombre">{{ m.marca }}</span> }
                 } @else {
                   <span class="muro__glifo" aria-hidden="true">{{ m.sigla }}</span>
@@ -193,7 +193,8 @@ import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
     .muro__baldosa:hover { box-shadow: 0 10px 28px rgba(18,49,42,.10); transform: translateY(-2px); }
     .muro__marca { align-self: center; max-width: 100%; min-width: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; color: #2d4f45; text-decoration: none; }
     .muro__marca:focus-visible { outline: 2px solid #2F8F6B; outline-offset: 6px; border-radius: 6px; }
-    .muro__marca img { display: block; max-width: min(160px, 100%); max-height: 40px; }
+    /* alto fijo y ancho según la proporción (algunos SVG no declaran tamaño); nunca se deforman */
+    .muro__marca img { display: block; height: 52px; width: auto; max-width: min(160px, 100%); object-fit: contain; }
     .muro__marca img.muro__logo--icono { width: 44px; height: 44px; max-height: none; }
     .muro__glifo { flex: none; min-width: 34px; height: 34px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; border: 2px solid currentColor;
       font: 800 .72rem/1 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: .02em; }

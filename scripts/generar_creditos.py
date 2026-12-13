@@ -87,7 +87,7 @@ def armar(d):
         return [{'tema': s['tema'], 'medido': s['medido'], 'supuesto': s['supuesto']} for s in d.get('supuestos', [])
                 if any(v in TOKENS.get(t, [t]) for t in s['vistas'])]
 
-    CAMPOS_MURO = ('marca', 'sigla', 'detalle', 'logo', 'logo_con_nombre', 'aviso_marca')
+    CAMPOS_MURO = ('marca', 'sigla', 'detalle', 'logo', 'logo_con_nombre', 'logo_alto', 'aviso_marca')
     muro = [{'id': cid, **{k: creditos[cid]['muro'].get(k, '') for k in CAMPOS_MURO}}
             for cid in orden if creditos[cid].get('muro') and cid in tabla]
     for m in muro:
@@ -138,6 +138,8 @@ export interface TarjetaMuro {{
   logo: string;
   /** el logo ya trae el nombre escrito */
   logo_con_nombre: boolean;
+  /** alto en px para logos verticales; 0 = el de siempre */
+  logo_alto: number;
   /** aviso que pide el titular de la marca */
   aviso_marca: string;
 }}

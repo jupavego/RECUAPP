@@ -721,6 +721,8 @@ export interface TarjetaMuro {
   logo: string;
   /** el logo ya trae el nombre escrito */
   logo_con_nombre: boolean;
+  /** alto en px para logos verticales; 0 = el de siempre */
+  logo_alto: number;
   /** aviso que pide el titular de la marca */
   aviso_marca: string;
 }
@@ -733,6 +735,7 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "detalle": "Calles, ríos y lugares",
     "logo": "img/creditos/openstreetmap.svg",
     "logo_con_nombre": false,
+    "logo_alto": 0,
     "aviso_marca": "OpenStreetMap® es una marca de la OpenStreetMap Foundation y se usa para enlazar a su proyecto; RECUAPP no está respaldado por ella ni afiliado a ella."
   },
   {
@@ -740,8 +743,9 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Protomaps",
     "sigla": "PM",
     "detalle": "Mapa base del 2D",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/protomaps.svg",
+    "logo_con_nombre": true,
+    "logo_alto": 0,
     "aviso_marca": ""
   },
   {
@@ -749,8 +753,9 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Overture Maps",
     "sigla": "OM",
     "detalle": "Huellas de edificaciones",
-    "logo": "",
+    "logo": "img/creditos/overture.png",
     "logo_con_nombre": false,
+    "logo_alto": 0,
     "aviso_marca": ""
   },
   {
@@ -758,8 +763,9 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "IGAC",
     "sigla": "IG",
     "detalle": "Cartografía básica 1:100.000",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/igac.svg",
+    "logo_con_nombre": true,
+    "logo_alto": 0,
     "aviso_marca": ""
   },
   {
@@ -767,8 +773,9 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "ANI",
     "sigla": "AN",
     "detalle": "Conteos del peaje El Trapiche",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/ani.png",
+    "logo_con_nombre": true,
+    "logo_alto": 76,
     "aviso_marca": ""
   },
   {
@@ -776,8 +783,9 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Mapzen Terrain Tiles",
     "sigla": "MZ",
     "detalle": "Relieve con datos de USGS y NOAA",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/mapzen.png",
+    "logo_con_nombre": true,
+    "logo_alto": 0,
     "aviso_marca": ""
   },
   {
@@ -785,9 +793,10 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Copernicus Sentinel-2",
     "sigla": "CS",
     "detalle": "Imagen satelital 2025-2026",
-    "logo": "",
-    "logo_con_nombre": false,
-    "aviso_marca": ""
+    "logo": "img/creditos/copernicus.png",
+    "logo_con_nombre": true,
+    "logo_alto": 0,
+    "aviso_marca": "Copernicus es una marca de la Unión Europea; su uso no implica respaldo de la UE."
   },
   {
     "id": "avion",
@@ -796,6 +805,7 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "detalle": "Modelo 3D del avión",
     "logo": "",
     "logo_con_nombre": false,
+    "logo_alto": 0,
     "aviso_marca": ""
   },
   {
@@ -805,6 +815,7 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "detalle": "Motor del mapa 2D",
     "logo": "img/creditos/maplibre.svg",
     "logo_con_nombre": true,
+    "logo_alto": 0,
     "aviso_marca": "MapLibre es una marca de Open Source Collective."
   }
 ];

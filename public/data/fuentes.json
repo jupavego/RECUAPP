@@ -11,7 +11,7 @@
   "reemplazo": "tarea del plan del mapa 3D que reemplaza una fuente no apta",
   "usa": "vistas que leen la capa, separadas por coma: mapa3d, mapa (los dos mapas 2D), mapa-google, mapa-libre, inicio, plan; lo que va entre paréntesis es aclaración",
   "credito": "id en «creditos» con el texto que va en pantalla (las fuentes «propia» van solas a «recuapp»)",
-  "muro": "en «creditos»: tarjeta del muro de Quiénes somos. «logo» = ruta bajo public/, solo con permiso de uso de la marca («permiso» dice cuál y «logo_origen» de dónde salió el archivo; nunca recolorear). «logo_con_nombre»: el logo ya trae el nombre. «aviso_marca»: aviso que pide el titular de la marca."
+  "muro": "en «creditos»: tarjeta del muro de Quiénes somos. «logo» = ruta bajo public/, solo con permiso de uso de la marca («permiso» dice cuál y «logo_origen» de dónde salió el archivo; nunca recolorear). «logo_con_nombre»: el logo ya trae el nombre. «aviso_marca»: aviso que pide el titular de la marca. «logo_alto»: alto en px para logos verticales (0 = el de siempre)."
  },
  "capas": [
   {
@@ -1637,7 +1637,8 @@
     "logo_con_nombre": false,
     "logo_origen": "https://wiki.openstreetmap.org/wiki/File:Public-images-osm_logo.svg",
     "aviso_marca": "OpenStreetMap® es una marca de la OpenStreetMap Foundation y se usa para enlazar a su proyecto; RECUAPP no está respaldado por ella ni afiliado a ella.",
-    "permiso": "Política de marca de la OSMF, sec. 3.3.4 (logo sin modificar, solo como enlace a OpenStreetMap); aviso de la sec. 2.2. Revisado 2026-12-13."
+    "permiso": "Política de marca de la OSMF, sec. 3.3.4 (logo sin modificar, solo como enlace a OpenStreetMap); aviso de la sec. 2.2. Revisado 2026-12-13.",
+    "logo_alto": 0
    }
   },
   "protomaps": {
@@ -1650,9 +1651,12 @@
     "marca": "Protomaps",
     "sigla": "PM",
     "detalle": "Mapa base del 2D",
-    "logo": "",
-    "logo_con_nombre": false,
-    "aviso_marca": ""
+    "logo": "img/creditos/protomaps.svg",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://protomaps.com (logo de la cabecera del sitio)",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
    }
   },
   "overture": {
@@ -1665,9 +1669,12 @@
     "marca": "Overture Maps",
     "sigla": "OM",
     "detalle": "Huellas de edificaciones",
-    "logo": "",
+    "logo": "img/creditos/overture.png",
     "logo_con_nombre": false,
-    "aviso_marca": ""
+    "aviso_marca": "",
+    "logo_origen": "https://docs.overturemaps.org/img/omf_logo_transparent.png",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
    }
   },
   "igac": {
@@ -1680,9 +1687,12 @@
     "marca": "IGAC",
     "sigla": "IG",
     "detalle": "Cartografía básica 1:100.000",
-    "logo": "",
-    "logo_con_nombre": false,
-    "aviso_marca": ""
+    "logo": "img/creditos/igac.svg",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://www.igac.gov.co/sites/default/files/2023-05/Logo%20IGAC%2003.svg",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
    }
   },
   "ani": {
@@ -1695,9 +1705,12 @@
     "marca": "ANI",
     "sigla": "AN",
     "detalle": "Conteos del peaje El Trapiche",
-    "logo": "",
-    "logo_con_nombre": false,
-    "aviso_marca": ""
+    "logo": "img/creditos/ani.png",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://www.ani.gov.co/documents/20117/33959/logoani.png",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 76
    }
   },
   "catastro": {
@@ -1717,9 +1730,12 @@
     "marca": "Mapzen Terrain Tiles",
     "sigla": "MZ",
     "detalle": "Relieve con datos de USGS y NOAA",
-    "logo": "",
-    "logo_con_nombre": false,
-    "aviso_marca": ""
+    "logo": "img/creditos/mapzen.png",
+    "logo_con_nombre": true,
+    "aviso_marca": "",
+    "logo_origen": "https://blog.openstreetmap.org/wp-content/uploads/2015/06/mapzen-logo-e1434563155679.png (Mapzen cerró en 2018)",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
    }
   },
   "copernicus": {
@@ -1732,9 +1748,12 @@
     "marca": "Copernicus Sentinel-2",
     "sigla": "CS",
     "detalle": "Imagen satelital 2025-2026",
-    "logo": "",
-    "logo_con_nombre": false,
-    "aviso_marca": ""
+    "logo": "img/creditos/copernicus.png",
+    "logo_con_nombre": true,
+    "aviso_marca": "Copernicus es una marca de la Unión Europea; su uso no implica respaldo de la UE.",
+    "logo_origen": "https://atmosphere.copernicus.eu/branding-guidelines («Copernicus vecto def Europe's eyes on Earth.png», reducido a 480 px de ancho)",
+    "permiso": "Sin permiso escrito del titular: decisión del usuario (2026-12-13) de mostrarlo como agradecimiento, sin modificar. Retirar (vaciar «logo») si el titular lo pide.",
+    "logo_alto": 0
    }
   },
   "copernicus-2019": {
@@ -1812,7 +1831,8 @@
     "detalle": "Modelo 3D del avión",
     "logo": "",
     "logo_con_nombre": false,
-    "aviso_marca": ""
+    "aviso_marca": "",
+    "logo_alto": 0
    }
   },
   "google": {
@@ -1836,7 +1856,8 @@
     "logo_con_nombre": true,
     "logo_origen": "https://maplibre.org/brand-assets",
     "aviso_marca": "MapLibre es una marca de Open Source Collective.",
-    "permiso": "Recursos de marca publicados en maplibre.org/brand-assets, sin condiciones escritas; logo para fondo claro sin modificar. Revisado 2026-12-13."
+    "permiso": "Recursos de marca publicados en maplibre.org/brand-assets, sin condiciones escritas; logo para fondo claro sin modificar. Revisado 2026-12-13.",
+    "logo_alto": 0
    }
   },
   "noto": {
