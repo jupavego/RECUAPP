@@ -715,7 +715,15 @@ export const SUPUESTOS: Record<VistaCreditos, Supuesto[]> = {
 };
 
 /** tarjeta del muro de «Quiénes somos»: fuentes abiertas con licencia confirmada */
-export interface TarjetaMuro { id: string; marca: string; sigla: string; detalle: string; /** vacío = sin permiso de usar el logo */ logo: string; }
+export interface TarjetaMuro {
+  id: string; marca: string; sigla: string; detalle: string;
+  /** ruta bajo public/; vacío = sin permiso de usar el logo */
+  logo: string;
+  /** el logo ya trae el nombre escrito */
+  logo_con_nombre: boolean;
+  /** aviso que pide el titular de la marca */
+  aviso_marca: string;
+}
 
 export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
   {
@@ -723,62 +731,80 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "OpenStreetMap",
     "sigla": "OSM",
     "detalle": "Calles, ríos y lugares",
-    "logo": ""
+    "logo": "img/creditos/openstreetmap.svg",
+    "logo_con_nombre": false,
+    "aviso_marca": "OpenStreetMap® es una marca de la OpenStreetMap Foundation y se usa para enlazar a su proyecto; RECUAPP no está respaldado por ella ni afiliado a ella."
   },
   {
     "id": "protomaps",
     "marca": "Protomaps",
     "sigla": "PM",
     "detalle": "Mapa base del 2D",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
   },
   {
     "id": "overture",
     "marca": "Overture Maps",
     "sigla": "OM",
     "detalle": "Huellas de edificaciones",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
   },
   {
     "id": "igac",
     "marca": "IGAC",
     "sigla": "IG",
     "detalle": "Cartografía básica 1:100.000",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
   },
   {
     "id": "ani",
     "marca": "ANI",
     "sigla": "AN",
     "detalle": "Conteos del peaje El Trapiche",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
   },
   {
     "id": "terrain",
     "marca": "Mapzen Terrain Tiles",
     "sigla": "MZ",
     "detalle": "Relieve con datos de USGS y NOAA",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
   },
   {
     "id": "copernicus",
     "marca": "Copernicus Sentinel-2",
     "sigla": "CS",
     "detalle": "Imagen satelital 2025-2026",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
   },
   {
     "id": "avion",
     "marca": "brun.donizet",
     "sigla": "BD",
     "detalle": "Modelo 3D del avión",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
   },
   {
     "id": "maplibre",
     "marca": "MapLibre",
     "sigla": "ML",
     "detalle": "Motor del mapa 2D",
-    "logo": ""
+    "logo": "img/creditos/maplibre.svg",
+    "logo_con_nombre": true,
+    "aviso_marca": "MapLibre es una marca de Open Source Collective."
   }
 ];

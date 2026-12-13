@@ -98,13 +98,15 @@ import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
             Las citamos como pide cada licencia.</p>
           <p class="muro__nota">No son socias ni clientes de RECUAPP y su mención no implica que respalden el proyecto. Los nombres y
             marcas son de sus titulares. La lista completa, con todas las licencias, está en «Fuentes y licencias» de cada mapa.</p>
+          @for (a of avisosMarca; track a) { <p class="muro__nota muro__nota--marca">{{ a }}</p> }
         </div>
         <ul class="muro__rejilla">
           @for (m of muro; track m.id) {
             <li class="muro__baldosa">
               <a class="muro__marca" [href]="m.url" target="_blank" rel="noopener" [attr.aria-label]="m.marca + ' (abre su sitio)'">
                 @if (m.logo) {
-                  <img [src]="m.logo" [alt]="m.marca" loading="lazy">
+                  <img [src]="m.logo" [alt]="m.logo_con_nombre ? m.marca : ''" [class.muro__logo--icono]="!m.logo_con_nombre" loading="lazy">
+                  @if (!m.logo_con_nombre) { <span class="muro__nombre">{{ m.marca }}</span> }
                 } @else {
                   <span class="muro__glifo" aria-hidden="true">{{ m.sigla }}</span>
                   <span class="muro__nombre">{{ m.marca }}</span>
@@ -183,6 +185,7 @@ import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
     .muro__ojo { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2F8F6B; }
     .muro h2 { margin: 6px 0 16px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.02; letter-spacing: -.02em; font-weight: 600; color: #12312a; }
     .muro__intro { margin: 0; max-width: 34ch; font-size: 1rem; line-height: 1.55; color: #2c4a40; }
+    .muro__nota--marca { margin-top: 8px !important; }
     .muro__nota { margin: 18px 0 0; max-width: 40ch; font-size: .78rem; line-height: 1.5; color: #6b7c74; }
     .muro__rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .muro__baldosa { position: relative; aspect-ratio: 1 / .95; display: grid; grid-template-rows: 1fr auto auto; justify-items: center;
@@ -190,7 +193,8 @@ import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
     .muro__baldosa:hover { box-shadow: 0 10px 28px rgba(18,49,42,.10); transform: translateY(-2px); }
     .muro__marca { align-self: center; max-width: 100%; min-width: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; color: #2d4f45; text-decoration: none; }
     .muro__marca:focus-visible { outline: 2px solid #2F8F6B; outline-offset: 6px; border-radius: 6px; }
-    .muro__marca img { max-width: 150px; max-height: 56px; }
+    .muro__marca img { display: block; max-width: min(160px, 100%); max-height: 40px; }
+    .muro__marca img.muro__logo--icono { width: 44px; height: 44px; max-height: none; }
     .muro__glifo { flex: none; min-width: 34px; height: 34px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; border: 2px solid currentColor;
       font: 800 .72rem/1 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: .02em; }
     .muro__nombre { min-width: 0; font: 800 clamp(.95rem, 1.4vw, 1.1rem)/1.15 'Nunito', ui-rounded, system-ui, sans-serif; letter-spacing: -.01em; text-align: center; }
@@ -222,6 +226,8 @@ export class QuienesSomosComponent {
     ...m, url: CREDITOS[m.id].url,
     licencias: CREDITOS[m.id].licencias.map(l => ({ ...l, corta: l.nombre.split(' (')[0] })),
   }));
+  /** avisos que piden los titulares de las marcas cuyos logos se muestran */
+  readonly avisosMarca = MURO_DATOS_ABIERTOS.filter(m => m.logo && m.aviso_marca).map(m => m.aviso_marca);
   /** catálogo 3D abierto: arranca cerrado salvo que la url apunte a él (/quienes-somos#catalogo o la ruta vieja) */
   readonly catAbierto = signal(this.pideCatalogo(this.router.url));
   /** documentos y biblioteca arrancan plegados; el menú o un enlace con #documentos / #biblioteca / #catalogo los abre */

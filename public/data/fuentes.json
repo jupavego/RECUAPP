@@ -11,7 +11,7 @@
   "reemplazo": "tarea del plan del mapa 3D que reemplaza una fuente no apta",
   "usa": "vistas que leen la capa, separadas por coma: mapa3d, mapa (los dos mapas 2D), mapa-google, mapa-libre, inicio, plan; lo que va entre paréntesis es aclaración",
   "credito": "id en «creditos» con el texto que va en pantalla (las fuentes «propia» van solas a «recuapp»)",
-  "muro": "en «creditos»: tarjeta del muro de Quiénes somos (marca, sigla, detalle; «logo» = ruta bajo public/ solo con permiso de uso de la marca)"
+  "muro": "en «creditos»: tarjeta del muro de Quiénes somos. «logo» = ruta bajo public/, solo con permiso de uso de la marca («permiso» dice cuál y «logo_origen» de dónde salió el archivo; nunca recolorear). «logo_con_nombre»: el logo ya trae el nombre. «aviso_marca»: aviso que pide el titular de la marca."
  },
  "capas": [
   {
@@ -1633,7 +1633,11 @@
     "marca": "OpenStreetMap",
     "sigla": "OSM",
     "detalle": "Calles, ríos y lugares",
-    "logo": ""
+    "logo": "img/creditos/openstreetmap.svg",
+    "logo_con_nombre": false,
+    "logo_origen": "https://wiki.openstreetmap.org/wiki/File:Public-images-osm_logo.svg",
+    "aviso_marca": "OpenStreetMap® es una marca de la OpenStreetMap Foundation y se usa para enlazar a su proyecto; RECUAPP no está respaldado por ella ni afiliado a ella.",
+    "permiso": "Política de marca de la OSMF, sec. 3.3.4 (logo sin modificar, solo como enlace a OpenStreetMap); aviso de la sec. 2.2. Revisado 2026-12-13."
    }
   },
   "protomaps": {
@@ -1646,7 +1650,9 @@
     "marca": "Protomaps",
     "sigla": "PM",
     "detalle": "Mapa base del 2D",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
    }
   },
   "overture": {
@@ -1659,7 +1665,9 @@
     "marca": "Overture Maps",
     "sigla": "OM",
     "detalle": "Huellas de edificaciones",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
    }
   },
   "igac": {
@@ -1672,7 +1680,9 @@
     "marca": "IGAC",
     "sigla": "IG",
     "detalle": "Cartografía básica 1:100.000",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
    }
   },
   "ani": {
@@ -1685,7 +1695,9 @@
     "marca": "ANI",
     "sigla": "AN",
     "detalle": "Conteos del peaje El Trapiche",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
    }
   },
   "catastro": {
@@ -1705,7 +1717,9 @@
     "marca": "Mapzen Terrain Tiles",
     "sigla": "MZ",
     "detalle": "Relieve con datos de USGS y NOAA",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
    }
   },
   "copernicus": {
@@ -1718,7 +1732,9 @@
     "marca": "Copernicus Sentinel-2",
     "sigla": "CS",
     "detalle": "Imagen satelital 2025-2026",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
    }
   },
   "copernicus-2019": {
@@ -1794,7 +1810,9 @@
     "marca": "brun.donizet",
     "sigla": "BD",
     "detalle": "Modelo 3D del avión",
-    "logo": ""
+    "logo": "",
+    "logo_con_nombre": false,
+    "aviso_marca": ""
    }
   },
   "google": {
@@ -1814,7 +1832,11 @@
     "marca": "MapLibre",
     "sigla": "ML",
     "detalle": "Motor del mapa 2D",
-    "logo": ""
+    "logo": "img/creditos/maplibre.svg",
+    "logo_con_nombre": true,
+    "logo_origen": "https://maplibre.org/brand-assets",
+    "aviso_marca": "MapLibre es una marca de Open Source Collective.",
+    "permiso": "Recursos de marca publicados en maplibre.org/brand-assets, sin condiciones escritas; logo para fondo claro sin modificar. Revisado 2026-12-13."
    }
   },
   "noto": {

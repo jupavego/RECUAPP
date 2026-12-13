@@ -87,7 +87,12 @@ def armar(d):
         return [{'tema': s['tema'], 'medido': s['medido'], 'supuesto': s['supuesto']} for s in d.get('supuestos', [])
                 if any(v in TOKENS.get(t, [t]) for t in s['vistas'])]
 
-    muro = [{'id': cid, **creditos[cid]['muro']} for cid in orden if creditos[cid].get('muro') and cid in tabla]
+    CAMPOS_MURO = ('marca', 'sigla', 'detalle', 'logo', 'logo_con_nombre', 'aviso_marca')
+    muro = [{'id': cid, **{k: creditos[cid]['muro'].get(k, '') for k in CAMPOS_MURO}}
+            for cid in orden if creditos[cid].get('muro') and cid in tabla]
+    for m in muro:
+        if m['logo'] and not (RAIZ / 'public' / m['logo']).is_file():
+            errores.append(f"muro: el logo de «{m['id']}» no existe en public/{m['logo']}")
     return {
         'creditos': tabla, 'vistas': vistas, 'supuestos': {v: supuestos_de(v) for v in VISTAS}, 'muro': muro,
     }, errores
@@ -127,7 +132,15 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {j(da
 export const SUPUESTOS: Record<VistaCreditos, Supuesto[]> = {j(datos['supuestos'])};
 
 /** tarjeta del muro de «Quiénes somos»: fuentes abiertas con licencia confirmada */
-export interface TarjetaMuro {{ id: string; marca: string; sigla: string; detalle: string; /** vacío = sin permiso de usar el logo */ logo: string; }}
+export interface TarjetaMuro {{
+  id: string; marca: string; sigla: string; detalle: string;
+  /** ruta bajo public/; vacío = sin permiso de usar el logo */
+  logo: string;
+  /** el logo ya trae el nombre escrito */
+  logo_con_nombre: boolean;
+  /** aviso que pide el titular de la marca */
+  aviso_marca: string;
+}}
 
 export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = {j(datos['muro'])};
 """
