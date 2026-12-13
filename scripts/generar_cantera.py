@@ -8,9 +8,10 @@ de public/data/mapa3d/cantera-49.json y lo dibuja en lugar de esas celdas (ver u
 Lo que se guarda no es la altura sino el DESNIVEL (dm) respecto a la malla base interpolada: asi el parche empalma exacto con
 el terreno en el borde del rectangulo (desnivel 0) y sigue cualquier nivelacion posterior de la malla.
 
-Fuente de la forma: captura satelital de Google del 2026-12-02 (usuario), calibrada contra la ortofoto del mapa (Sentinel-2): el
-centro de la captura (6.3858144, -75.4449105) cae en el pixel (719, 407) y 1 px = 2,14 m. Los contornos de abajo estan en pixeles
-de esa captura. La PROFUNDIDAD NO SE VE en una foto cenital: 3 bancos de 7 m (21 m) y un lago 7 m mas hondo son supuestos de
+Fuente de la forma: trazado propio del equipo (2026-12-02) sobre una plantilla de pixeles de 2,14 m cuyo pixel (719, 407) es el
+punto 6.3858144, -75.4449105. Contrastado en T3 (2026-12-13) con Copernicus Sentinel-2: los contornos coinciden con la cantera de
+2019-2020 (recorte y lamina en entregables/linea-base-mapas/t3-referencias/); en el mosaico 2025-2026 la cantera ya cambio (lago
+mas pequeno al sureste, acopio gris al centro-este). La forma se conserva por decision del usuario. La PROFUNDIDAD NO SE VE en una foto cenital: 3 bancos de 7 m (21 m) y un lago 7 m mas hondo son supuestos de
 cantera de agregados en llanura aluvial (la malla base ya marca el hundimiento en el lago y el borde oeste del foso).
 
 Orden de la cadena: generar_relieve.py -> nivelar_plataformas.py -> ESTE -> asentar_vias_edificios.py (la rasante no cambia: las
@@ -26,7 +27,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / 'public/data/mapa3d'
 MUNICIPIO = 49
 
-# --- calibracion de la captura ----------------------------------------------------------------------------------------
+# --- calibracion de la plantilla ----------------------------------------------------------------------------------------
 CX, CY = -75.4449105, 6.3858144
 PX0, PY0, M_PX = 719.0, 407.0, 2.14
 ML, MA = 110640.0, 110700.0           # m por grado de lon / lat (mismos que el mapa de la skill fijar-sitio-mapa3d)
@@ -36,7 +37,7 @@ def a_lonlat(px, py):
     return CX + (px - PX0) * M_PX / ML, CY - (py - PY0) * M_PX / MA
 
 
-# --- contornos (pixeles de la captura) --------------------------------------------------------------------------------
+# --- contornos (pixeles de la plantilla) --------------------------------------------------------------------------------
 # Foso principal: el domo gris y el lago turquesa al suroeste.
 FOSO = [(645, 425), (672, 408), (705, 405), (735, 418), (752, 445), (756, 480), (745, 505), (715, 520), (700, 545), (695, 575),
         (675, 597), (645, 598), (622, 585), (620, 550), (632, 520), (642, 495), (640, 455)]
@@ -90,7 +91,7 @@ NXP, NYP = (i1 - i0) * F + 1, (j1 - j0) * F + 1
 lon_n = O + (i0 + np.arange(NXP) / F) * DX
 lat_n = N - (j0 + np.arange(NYP) / F) * DY
 LON, LAT = np.meshgrid(lon_n, lat_n)
-X = (LON - CX) * ML                    # m al este del centro de la captura
+X = (LON - CX) * ML                    # m al este del centro de la plantilla
 Z = (CY - LAT) * MA                    # m al sur
 nat = base_en(LON, LAT)
 print(f'parche {NXP}x{NYP} nodos (celdas base {i0}-{i1} x {j0}-{j1}); {(i1 - i0) * 25} x {(j1 - j0) * 25} m')

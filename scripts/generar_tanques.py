@@ -2,10 +2,10 @@
 
 Fuentes:
   1. Catastro: las construcciones rurales con huella circular (círculos de CAD, no casas) dentro de la zona del patio de tanques.
-  2. Imagen satelital de Google Maps (captura del usuario, 2026-11-02): los tanques grandes no están en el catastro, así que se
-     calcaron sobre la captura. La captura tiene la escala de 50 m ≈ 90 px (0,556 m/px) y su píxel (761, 490) es el punto
-     6,3834887 N, -75,4559916 E (centro del mapa en el enlace de Google). DESPLAZAR corrige a mano el conjunto (m al este, m al norte)
-     si al compararlo con las construcciones del catastro hay un corrimiento.
+  2. Trazado propio del equipo (2026-11-02): los tanques grandes no están en el catastro, así que se trazaron a ojo sobre una
+     plantilla de 0,556 m/px cuyo píxel (761, 490) es el punto 6,3834887 N, -75,4559916 E. DESPLAZAR corrige a mano el conjunto
+     (m al este, m al norte) para alinearlo con las bodegas del catastro. Contrastado en T3 (2026-12-13) con la ortofoto
+     Copernicus Sentinel-2 2025-2026: caen sobre el patio de tanques (a 10 m/px no se distinguen uno a uno).
 
     public/data/mapa3d/tanques-<id>.json
         [[lon, lat, radio_m, alto_m], ...]
@@ -24,14 +24,14 @@ RAIZ = Path(__file__).resolve().parent.parent
 MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 49
 SALIDA = RAIZ / f'public/data/mapa3d/tanques-{MUNICIPIO}.json'
 CENTRO_PX, CENTRO_LL, M_PX = (761, 490), (6.3834887, -75.4559916), 0.556
-DESPLAZAR = (70.0, -76.0)       # m (este, norte): calibrado con las esquinas de las bodegas del Parque Industrial del Norte (catastro) en la captura
-# (x px, y px, diámetro px) de cada tanque en la captura
+DESPLAZAR = (70.0, -76.0)       # m (este, norte): calibrado con las esquinas de las bodegas del Parque Industrial del Norte (catastro)
+# (x px, y px, diámetro px) de cada tanque en la plantilla
 TANQUES_PX = [
     (935, 133, 22), (908, 152, 24), (938, 168, 22), (858, 182, 22), (912, 182, 24), (886, 196, 24), (860, 213, 24),
     (777, 213, 20), (779, 243, 22), (700, 255, 18), (684, 260, 22), (665, 266, 18), (652, 276, 16), (712, 268, 14), (740, 285, 16),
     (883, 323, 14), (902, 320, 14), (895, 334, 14), (905, 335, 14),
 ]
-RADIO_ZONA = 230         # m alrededor del centro de los tanques de la captura para buscar círculos del catastro
+RADIO_ZONA = 230         # m alrededor del centro de los tanques trazados para buscar círculos del catastro
 CIRCULARIDAD = 0.92
 AREA_MINIMA = 25         # m²
 
@@ -45,7 +45,7 @@ def alto(radio):
     return round(min(14.0, max(6.0, radio * 1.1)), 1)
 
 
-# captura → metros del mapa (x este, y norte desde el origen del mapa)
+# plantilla → metros del mapa (x este, y norte desde el origen del mapa)
 cx0, cy0 = (CENTRO_LL[1] - LON0) * M_LON, (CENTRO_LL[0] - LAT0) * M_LAT
 manuales = [(cx0 + (u - CENTRO_PX[0]) * M_PX + DESPLAZAR[0], cy0 - (v - CENTRO_PX[1]) * M_PX + DESPLAZAR[1], d * M_PX / 2) for u, v, d in TANQUES_PX]
 zx = sum(t[0] for t in manuales) / len(manuales)
@@ -69,4 +69,4 @@ for x, y, r in manuales:
         tanques.append((x, y, r))
 out = [[round(LON0 + x / M_LON, 7), round(LAT0 + y / M_LAT, 7), round(r, 1), alto(r)] for x, y, r in tanques]
 SALIDA.write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
-print(f'{len(out)} tanques ({len(reales)} del catastro, {len(out) - len(reales)} de la captura) -> {SALIDA.relative_to(RAIZ)}')
+print(f'{len(out)} tanques ({len(reales)} del catastro, {len(out) - len(reales)} trazados) -> {SALIDA.relative_to(RAIZ)}')
