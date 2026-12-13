@@ -1335,6 +1335,124 @@
    "fecha_archivo": "2026-11-02"
   },
   {
+   "archivo": "data/plan/05308.json",
+   "capa": "Plan de desarrollo de Girardota (dependencias, responsables y productos)",
+   "script": "scripts/plan_desarrollo/",
+   "fuentes": [
+    {
+     "nombre": "Plan indicativo en SisPT y PDF del Plan de Desarrollo «Decencia en lo Público»",
+     "entidad": "DNP (SisPT) y Alcaldía de Girardota",
+     "url": "https://www.girardota.gov.co",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Fuente: Alcaldía de Girardota, Plan de Desarrollo; DNP, SisPT",
+     "credito": "alcaldia-plan",
+     "nota": "Documento público del municipio cliente; licencia sin confirmar (T36)."
+    },
+    {
+     "nombre": "Resúmenes, agrupación de dependencias e iconos",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    }
+   ],
+   "usa": "plan",
+   "fecha_archivo": "2026-12-01",
+   "nota": "No es una capa de mapa: datos del plan que leen las vistas de responsables. Entrada agregada en T33 para que todo public/data tenga fuente."
+  },
+  {
+   "archivo": "data/plan/05308-seguimiento.json",
+   "capa": "Seguimiento del plan por indicador (2024-2025)",
+   "script": "scripts/plan_desarrollo/seguimiento_json.py",
+   "fuentes": [
+    {
+     "nombre": "Informes de seguimiento del Plan de Desarrollo de Girardota",
+     "entidad": "Alcaldía de Girardota",
+     "url": "https://www.girardota.gov.co",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Fuente: Alcaldía de Girardota",
+     "credito": "alcaldia-plan",
+     "nota": "Documento público del municipio cliente."
+    }
+   ],
+   "usa": "plan",
+   "fecha_archivo": "2026-12-01",
+   "nota": "No es una capa de mapa. Entrada agregada en T33."
+  },
+  {
+   "archivo": "data/plan/05308-plan-accion-*.json",
+   "capa": "Planes de acción anuales por dependencia",
+   "script": "scripts/plan_desarrollo/planes_accion.py",
+   "fuentes": [
+    {
+     "nombre": "Planes de acción publicados por la alcaldía (Transparencia · Planeación, Gestión y Control)",
+     "entidad": "Alcaldía de Girardota",
+     "url": "https://www.girardota.gov.co/Transparencia/PlaneacionGestionyControl",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Fuente: Alcaldía de Girardota",
+     "credito": "alcaldia-plan",
+     "nota": "Documento público del municipio cliente; licencia sin confirmar (T36)."
+    }
+   ],
+   "usa": "plan",
+   "fecha_archivo": "2026-11-09",
+   "nota": "No es una capa de mapa. Entrada agregada en T33."
+  },
+  {
+   "archivo": "data/plan/girardota-diorama.json",
+   "capa": "Maqueta del Pueblo 3D de responsables (relieve, vías, ríos y casas)",
+   "script": "scripts/generar_catastro.py (casas); el resto se armó una vez desde las capas del mapa 3D",
+   "fuentes": [
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "entidad": "Mapzen / Linux Foundation (Tilezen), alojado en AWS Open Data",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true,
+     "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
+     "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "entidad": "Área Metropolitana del Valle de Aburrá, con datos de la Alcaldía de Girardota (Catastro)",
+     "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
+     "fecha_datos": "2021 (versión editada que publica el AMVA)",
+     "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
+    },
+    {
+     "nombre": "Sitios de cada dependencia y simplificación de la maqueta",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    }
+   ],
+   "usa": "plan",
+   "supuesto": true,
+   "fecha_archivo": "2026-11-02",
+   "nota": "Derivada del relieve (Terrain Tiles), las vías y quebradas (OpenStreetMap) y las construcciones del catastro del mapa 3D; hereda sus licencias. La ubicación de los edificios de cada dependencia es simbólica. Entrada agregada en T33."
+  },
+  {
    "archivo": "(servicio) Google Maps JavaScript API",
    "capa": "Mapa base del mapa territorial 2D (calles, satélite, relieve)",
    "script": "src/app/core/services/google-maps-loader.service.ts",

@@ -1,0 +1,14 @@
+{
+ "descripcion": "Fuentes no aptas para uso comercial (licencia NC/ND, de Google o uso_comercial: false) que el usuario aprobó a sabiendas. scripts/comprobar_licencias.mjs las deja pasar solo si coinciden archivo, fuente y licencia. Agregar una entrada aquí es una decisión del usuario, no del código: poner la fecha y el motivo que dio.",
+ "excepciones": [
+  {
+   "archivo": "(servicio) Google Maps JavaScript API",
+   "fuente": "Google Maps JavaScript API (mapa base, satélite, relieve)",
+   "licencia": "LicenseRef-Google-Maps-Platform-ToS",
+   "aprobada": "2026-12-13",
+   "por": "usuario",
+   "motivo": "Google Maps sigue siendo el mapa base principal del mapa 2D por decisión del usuario. La alternativa abierta (MapLibre + Protomaps, T28) está lista y se activa con environment.mapa2d = 'libre'.",
+   "revisar": "Quitar esta excepción si el mapa 2D pasa a MapLibre."
+  }
+ ]
+}

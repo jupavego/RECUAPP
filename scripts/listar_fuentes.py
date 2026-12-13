@@ -2,7 +2,8 @@
 
 Imprime cuántas capas hay, cuáles no son aptas para uso comercial, cuáles no tienen licencia confirmada y qué archivos de
 public/data/mapa3d y public/data/mapa no tienen entrada. Sale con código 1 si hay alguna no apta, alguna sin confirmar o algún
-archivo sin entrada (semilla del comprobador de licencias, T33); con 0 si todo está en regla.
+archivo sin entrada; con 0 si todo está en regla. Es un resumen para leer: el que detiene el despliegue es
+scripts/comprobar_licencias.mjs (T33, ver scripts/README-licencias.md), que respeta las excepciones aprobadas.
 
 Uso:  python -I scripts/listar_fuentes.py [--detalle]
 """
