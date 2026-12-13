@@ -109,6 +109,21 @@
         "fonts.gstatic.com": 2,
         "fonts.googleapis.com": 1
       }
+    },
+    "tiempo_repetido": {
+      "nota": "La cifra segundos_desde_clic_hasta_mosaicos (77 s) de esta corrida no vale: el servidor de desarrollo recién arrancado recargó la página al optimizar dependencias (3 «abriendo») con la CPU del equipo al 91-95 %. Se repitió aparte con el servidor ya caliente: 3 navegadores nuevos, caché desactivada, datos del 3D bloqueados, GPU (ANGLE D3D11, GTX 750 Ti).",
+      "segundos_app_mapa_a_mapa_completo": [
+        1.33,
+        2.13,
+        1.33
+      ],
+      "mediana": 1.33,
+      "segundos_navegacion_a_mapa_completo": [
+        3.27,
+        4.8,
+        3.26
+      ],
+      "comparar_con": "2026-12-12: 1,9 s desde el clic en «Cargar mapa» hasta tilesloaded de Google"
     }
   }
 }
