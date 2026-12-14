@@ -25,135 +25,111 @@
    "primer": null
   },
   {
-   "archivo": "carga-005.1s.jpg",
-   "s": 5.1,
-   "listo": false,
-   "cargador": false,
-   "indicador": "Ubicando colegios y plazas...42 %",
-   "primer": 4843.800000071526
-  },
-  {
-   "archivo": "carga-006.2s.jpg",
-   "s": 6.2,
+   "archivo": "carga-008.0s.jpg",
+   "s": 8.0,
    "listo": false,
    "cargador": false,
    "indicador": "Tendiendo las vías...48 %",
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-007.2s.jpg",
-   "s": 7.2,
+   "archivo": "carga-009.0s.jpg",
+   "s": 9.0,
    "listo": false,
    "cargador": false,
    "indicador": "Llenando ríos y quebradas...56 %",
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-013.3s.jpg",
-   "s": 13.3,
-   "listo": false,
-   "cargador": false,
-   "indicador": "Ordenando el catastro...76 %",
-   "primer": 4843.800000071526
-  },
-  {
-   "archivo": "carga-015.7s.jpg",
-   "s": 15.7,
-   "listo": false,
-   "cargador": false,
-   "indicador": "Levantando los edificios...86 %",
-   "primer": 4843.800000071526
-  },
-  {
-   "archivo": "carga-016.7s.jpg",
-   "s": 16.7,
+   "archivo": "carga-018.6s.jpg",
+   "s": 18.6,
    "listo": false,
    "cargador": false,
    "indicador": "Levantando los edificios...89 %",
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-017.7s.jpg",
-   "s": 17.7,
+   "archivo": "carga-019.6s.jpg",
+   "s": 19.6,
+   "listo": false,
+   "cargador": false,
+   "indicador": "Cercando jardines y canchas...90 %",
+   "primer": 6073.100000023842
+  },
+  {
+   "archivo": "carga-020.6s.jpg",
+   "s": 20.6,
    "listo": false,
    "cargador": false,
    "indicador": "Sembrando los árboles...94 %",
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-018.7s.jpg",
-   "s": 18.7,
+   "archivo": "carga-021.6s.jpg",
+   "s": 21.6,
    "listo": false,
    "cargador": false,
    "indicador": "Sembrando los árboles...94 %",
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-019.7s.jpg",
-   "s": 19.7,
-   "listo": false,
-   "cargador": false,
-   "indicador": "Sembrando los árboles...94 %",
-   "primer": 4843.800000071526
-  },
-  {
-   "archivo": "carga-021.0s.jpg",
-   "s": 21.0,
+   "archivo": "carga-022.7s.jpg",
+   "s": 22.7,
    "listo": false,
    "cargador": false,
    "indicador": "Pavimentando las calles...98 %",
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-024.8s.jpg",
-   "s": 24.8,
+   "archivo": "carga-028.6s.jpg",
+   "s": 28.6,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-025.8s.jpg",
-   "s": 25.8,
+   "archivo": "carga-029.6s.jpg",
+   "s": 29.6,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-026.8s.jpg",
-   "s": 26.8,
+   "archivo": "carga-030.6s.jpg",
+   "s": 30.6,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-027.8s.jpg",
-   "s": 27.8,
+   "archivo": "carga-031.6s.jpg",
+   "s": 31.6,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   },
   {
-   "archivo": "carga-028.8s.jpg",
-   "s": 28.8,
+   "archivo": "carga-032.6s.jpg",
+   "s": 32.6,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 4843.800000071526
+   "primer": 6073.100000023842
   }
  ],
  "arrastre": {
-  "s": 13.3,
-  "foto": "arrastre-013.3s.jpg"
+  "s": 9.0,
+  "foto": "arrastre-009.0s.jpg"
  },
  "errores": [],
  "resumen": {
-  "inicio": 1508.6000000238419,
-  "datos": 1826,
-  "listo": 24414.600000023842,
-  "primerCuadro": 4843.800000071526
+  "inicio": 1561.3999999761581,
+  "datos": 1882.2000000476837,
+  "listo": 26125.5,
+  "primerCuadro": 6073.100000023842
  }
 }

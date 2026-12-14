@@ -4,8 +4,8 @@
   "estado_al_salir": {
    "listo": false,
    "cargador": false,
-   "indicador": "Tendiendo las vías...48 %",
-   "primer": 5825.299999952316
+   "indicador": "Ubicando colegios y plazas...42 %",
+   "primer": 6125.099999904633
   },
   "errores": []
  },
@@ -15,7 +15,7 @@
    "listo": false,
    "cargador": false,
    "indicador": "Tendiendo las vías...48 %",
-   "primer": 5503.199999928474
+   "primer": 6865.5
   },
   "errores": []
  },
@@ -24,8 +24,8 @@
   "estado_al_salir": {
    "listo": false,
    "cargador": false,
-   "indicador": "Ordenando el catastro...76 %",
-   "primer": 4912.600000023842
+   "indicador": "Poniendo puentes y señales...62 %",
+   "primer": 6011.300000071526
   },
   "errores": []
  },
@@ -35,7 +35,7 @@
    "listo": false,
    "cargador": false,
    "indicador": "Ordenando el catastro...76 %",
-   "primer": 4972.399999976158
+   "primer": 6354.200000047684
   },
   "errores": []
  },
@@ -45,7 +45,7 @@
    "listo": false,
    "cargador": false,
    "indicador": "Pavimentando las calles...98 %",
-   "primer": 5214.900000095367
+   "primer": 5151.400000095367
   },
   "errores": []
  }

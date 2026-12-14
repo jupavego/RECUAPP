@@ -2862,7 +2862,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('terreno (construir) y envío al hilo de calzada');
           // ya hay relieve: el mapa empieza a verse y lo demás llega encima (T10)
           this.dibujable = true;
-          this.presentarCapas('Ubicando colegios y plazas');
+          this.presentarCapas('Ubicando colegios y plazas', true);
           if (await this.ceder()) return;
           this.rasante = rasante?.v?.length ? new Rasante(rasante, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
           this.fabricas = this.ubicarIndustrias(industrias, vias, industriasCat);
@@ -2881,14 +2881,14 @@ export class Mapa3dComponent implements AfterViewInit {
           if (vias?.v) { await this.construirVias(vias); if (this.destruido) return; this.holguraConduccion = this.medirVias(vias); }
           this.avanzar(56);
           this.medir.hasta('vías');
-          this.presentarCapas('Llenando ríos y quebradas');
+          this.presentarCapas('Llenando ríos y quebradas', true);
           if (await this.ceder()) return;
           if (USAR_ESTADO_VIAL && viasEstado?.v) { await this.construirViasEstado(viasEstado); if (this.destruido) return; }
           this.medir.hasta('estado vial');
           if (cauces?.c) this.construirCauces(cauces);
           this.avanzar(62);
           this.medir.hasta('cauces');
-          this.presentarCapas('Poniendo puentes y señales');
+          this.presentarCapas('Poniendo puentes y señales', true);
           if (await this.ceder()) return;
           this.construirEstructurasViales();
           if (vias?.v && cauces?.c) this.construirPuentes(vias, cauces);
@@ -2927,7 +2927,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (dibujados?.e) await this.construirEdificiosEnTandas(dibujados);
           this.avanzar(90);
           this.medir.hasta('edificios (tandas)');
-          this.presentarCapas('Cercando jardines y canchas');
+          this.presentarCapas('Cercando jardines y canchas', true);
           if (await this.ceder()) return;
           await this.construirJardines(jardines);
           if (this.destruido) return;
@@ -3006,8 +3006,12 @@ export class Mapa3dComponent implements AfterViewInit {
   private dibujable = false;
   /** compilaciones de sombreadores en curso (compileAsync): mientras tanto el bucle no dibuja, para no congelarse */
   private compilando = 0;
-  /** ms de CPU del último cuadro (actualizar + dibujar): fija el ritmo de dibujo mientras se construye */
-  private costoCuadro = 0;
+  /** momento (rAF) en que la cámara se movió por última vez durante la construcción */
+  private movidoEnCarga = 0;
+  /** terminó una etapa (y sus sombreadores compilaron): durante la construcción se dibuja un cuadro para mostrarla */
+  private cuadroPendiente = false;
+  /** ya se dibujó un cuadro con la escena completa (marca «completo» de la medición) */
+  private vistaCompleta = false;
   /** momento (rAF) del último cuadro dibujado durante la construcción */
   private ultimoDibujo = 0;
   /** ya se dibujó el primer cuadro: el cargador de pantalla completa da paso al indicador discreto */
@@ -3019,18 +3023,22 @@ export class Mapa3dComponent implements AfterViewInit {
   /**
    * Al terminar cada etapa de la construcción: compila en paralelo (KHR_parallel_shader_compile) los sombreadores de lo
    * que llegó, para que el primer cuadro con esas capas no se detenga a compilarlos (antes eran ~2,5 s tras el cargador),
-   * `fase` es lo que sigue, para el indicador. La sombra no se repinta aquí: desde la vista inicial solo el relieve proyecta
+   * `fase` es lo que sigue, para el indicador; con `dibujar`, al terminar de compilar se dibuja un cuadro (solo en los hitos que
+   * más se ven: terreno, vías, cauces, edificios; cada cuadro sube a la GPU lo nuevo y eso alargaba la carga).
+   * La sombra no se repinta aquí: desde la vista inicial solo el relieve proyecta
    * sombra (edificios y árboles, solo de cerca) y repintar el mapa de 4096² en cada etapa alargaba la carga; si la cámara
    * se mueve, actualizarSombras la repinta, y al terminar se repinta con todo durante 4 s.
    */
-  private presentarCapas(fase?: string): void {
+  private presentarCapas(fase?: string, dibujar = false): void {
     if (fase) this.faseCarga.set(fase);
     if (!this.dibujable || this.destruido || this.contextoPerdido()) return;
+    // compilar recorre toda la escena (miles de mallas): solo en los hitos que se dibujan y al terminar (sin `fase`)
+    if (!dibujar && fase) return;
     this.compilando++;
     // tope de 3 s: si el navegador no avisara que terminó, el bucle seguiría quieto (y compilaría al dibujar, como antes)
     Promise.race([this.renderer.compileAsync(this.escena, this.camara), new Promise(r => setTimeout(r, 3000))])
       .catch(() => undefined)
-      .finally(() => { this.compilando = Math.max(0, this.compilando - 1); });
+      .finally(() => { this.compilando = Math.max(0, this.compilando - 1); if (dibujar) this.cuadroPendiente = true; });
   }
 
   /**
@@ -10286,17 +10294,19 @@ export class Mapa3dComponent implements AfterViewInit {
           && this.controles.target.distanceToSquared(this.objetivoRitmo) < 1e-4;
         let intervalo: number;
         if (!this.construido) {
-          // mientras se construye el resto, el dibujo no debe quitarle tiempo: pocos cuadros (el costo de cada uno por 20,
-          // al menos 500 ms: ≤5 % del hilo) salvo si alguien mueve la cámara, que entonces responde a 30 por segundo
+          // mientras se construye el resto, el dibujo no debe quitarle tiempo: un solo cuadro al terminar cada etapa (las capas
+          // nuevas aparecen de una vez) y nada más, salvo si alguien mueve la cámara, que entonces responde a 30 por segundo.
+          // Con cuadros periódicos (2 por segundo) la carga se alargaba ~2 s.
           const moviendo = !camaraQuieta || !!this.vuelo || !!this.pulsado || this.flechas.size > 0
             || this.zoomPendiente !== 0 || this.giroPendiente !== 0 || this.inclinacionPendiente !== 0;
-          if (moviendo) this.ultimaActividad = t;
-          // entre 0,5 y 1,5 s: el primer cuadro (compila y pinta la sombra) cuesta mucho y no debe aplazar los siguientes
-          intervalo = t - this.ultimaActividad < 600 ? 1000 / 30 : THREE.MathUtils.clamp(this.costoCuadro * 20, 500, 1500);
+          // (no se usa ultimaActividad: el hover del ratón la renueva y haría dibujar sin que la cámara se mueva)
+          if (moviendo) this.movidoEnCarga = t;
+          intervalo = 1000 / 30;
           this.camaraRitmo.copy(this.camara.position);
           this.objetivoRitmo.copy(this.controles.target);
-          // se cuenta desde el último cuadro dibujado (no se agenda el siguiente): si alguien toma el mapa, responde ya
+          if (!this.cuadroPendiente && t - this.movidoEnCarga >= 600) return;
           if (t - this.ultimoDibujo + 2 < intervalo) return;
+          this.cuadroPendiente = false;
           this.ultimoDibujo = this.proximoCuadro = t;
         } else {
           if (!camaraQuieta || this.vuelo || this.conduciendo() || this.moverPendiente || cargando) this.ultimaActividad = t;
@@ -10306,7 +10316,6 @@ export class Mapa3dComponent implements AfterViewInit {
           if (t + 2 < this.proximoCuadro) return;           // 2 ms de holgura: los cuadros de 60 Hz no llegan exactos
           this.proximoCuadro = t - this.proximoCuadro > intervalo ? t + intervalo : this.proximoCuadro + intervalo;
         }
-        const tCosto = performance.now();
         if (this.construido) this.atenderMover();
         else this.moverPendiente = null;                   // a medio construir no hay hover: faltan capas que señalar
         const dt = Math.min(0.1, (t - anterior) / 1000);
@@ -10346,7 +10355,7 @@ export class Mapa3dComponent implements AfterViewInit {
         if (this.construido) this.ajustarResolucion(t, dt);   // a pocos cuadros por segundo creería que la GPU no da abasto
         const t1 = this.perf ? performance.now() : 0;
         this.renderizar();
-        this.costoCuadro = performance.now() - tCosto;
+        if (this.construido && !this.vistaCompleta) { this.vistaCompleta = true; this.medir.completo(); }
         if (!this.vistaLista()) {
           this.medir.primerCuadro();
           this.zona.run(() => this.vistaLista.set(true));   // ya hay algo en el lienzo: el cargador se vuelve discreto

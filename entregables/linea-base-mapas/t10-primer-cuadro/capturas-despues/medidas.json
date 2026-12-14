@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-13T19:53:07",
+  "fecha": "2026-12-14T01:54:59",
   "servidor": "http://localhost:4291",
   "condiciones": "Chromium 1148 sin interfaz (Playwright 1.49.1), caché desactivada, una vista a la vez. Los tiempos dependen de la carga del equipo y de cómo se lanzó (ver «lanzado» en cada mapa): compárense solo con corridas hechas igual.",
   "ortofoto": {
@@ -83,13 +83,13 @@
           1600,
           900
         ],
-        "segundos_hasta_escena_construida": 28.9,
-        "segundos_hasta_ultima_descarga": 17.8,
+        "segundos_hasta_escena_construida": 27.0,
+        "segundos_hasta_ultima_descarga": 16.6,
         "red_quieta": true,
         "peticiones": 73,
-        "bytes": 27510279,
+        "bytes": 27512309,
         "peticiones_google": 3,
-        "bytes_google": 89546,
+        "bytes_google": 89545,
         "google_por_host": {
           "fonts.gstatic.com": 2,
           "fonts.googleapis.com": 1
@@ -102,8 +102,8 @@
           "mLat": 110574,
           "fov": 38
         },
-        "pico_chromium_mb": 2363,
-        "min_disponible_mb": 2943,
+        "pico_chromium_mb": 2541,
+        "min_disponible_mb": 2898,
         "abortado": null
       },
       {
@@ -113,11 +113,11 @@
           1600,
           900
         ],
-        "segundos_hasta_escena_construida": 27.3,
-        "segundos_hasta_ultima_descarga": 16.5,
+        "segundos_hasta_escena_construida": 26.3,
+        "segundos_hasta_ultima_descarga": 16.0,
         "red_quieta": true,
         "peticiones": 73,
-        "bytes": 27510748,
+        "bytes": 27512313,
         "peticiones_google": 3,
         "bytes_google": 89546,
         "google_por_host": {
@@ -132,8 +132,8 @@
           "mLat": 110574,
           "fov": 38
         },
-        "pico_chromium_mb": 2467,
-        "min_disponible_mb": 3284,
+        "pico_chromium_mb": 2641,
+        "min_disponible_mb": 2799,
         "abortado": null
       },
       {
@@ -143,11 +143,11 @@
           1600,
           900
         ],
-        "segundos_hasta_escena_construida": 26.7,
-        "segundos_hasta_ultima_descarga": 16.5,
+        "segundos_hasta_escena_construida": 26.5,
+        "segundos_hasta_ultima_descarga": 16.3,
         "red_quieta": true,
         "peticiones": 73,
-        "bytes": 27510735,
+        "bytes": 27512307,
         "peticiones_google": 3,
         "bytes_google": 89546,
         "google_por_host": {
@@ -162,12 +162,12 @@
           "mLat": 110574,
           "fov": 38
         },
-        "pico_chromium_mb": 2483,
-        "min_disponible_mb": 2981,
+        "pico_chromium_mb": 2548,
+        "min_disponible_mb": 2863,
         "abortado": null
       }
     ],
-    "pico_chromium_mb": 2483,
-    "min_disponible_mb": 2943
+    "pico_chromium_mb": 2641,
+    "min_disponible_mb": 2799
   }
 }

@@ -6,15 +6,15 @@
  ],
  "reposo_s": 20,
  "fuera_s": 8,
- "fecha": "2026-12-13 20:02",
+ "fecha": "2026-12-14 02:00",
  "medidas": [
   {
    "estado": "mapa-1",
-   "heap_sin_gc_mb": 163.0,
-   "chromium_sin_gc_mb": 2996,
+   "heap_sin_gc_mb": 419.1,
+   "chromium_sin_gc_mb": 3217,
    "heap_mb": 156.7,
-   "heap_total_mb": 159.9,
-   "chromium_mb": 2529,
+   "heap_total_mb": 162.9,
+   "chromium_mb": 2422,
    "vivos": {
     "componente": 1,
     "escena": 7,
@@ -29,11 +29,11 @@
   },
   {
    "estado": "fuera-1",
-   "heap_sin_gc_mb": 159.2,
-   "chromium_sin_gc_mb": 1640,
+   "heap_sin_gc_mb": 159.0,
+   "chromium_sin_gc_mb": 1564,
    "heap_mb": 27.9,
-   "heap_total_mb": 30.0,
-   "chromium_mb": 868,
+   "heap_total_mb": 29.8,
+   "chromium_mb": 789,
    "vivos": {
     "componente": 1,
     "escena": 0,
@@ -48,11 +48,11 @@
   },
   {
    "estado": "mapa-2",
-   "heap_sin_gc_mb": 268.5,
-   "chromium_sin_gc_mb": 3194,
-   "heap_mb": 170.0,
-   "heap_total_mb": 174.9,
-   "chromium_mb": 2521,
+   "heap_sin_gc_mb": 269.5,
+   "chromium_sin_gc_mb": 3168,
+   "heap_mb": 170.2,
+   "heap_total_mb": 173.4,
+   "chromium_mb": 2495,
    "vivos": {
     "componente": 2,
     "escena": 7,
@@ -67,11 +67,11 @@
   },
   {
    "estado": "fuera-2",
-   "heap_sin_gc_mb": 170.5,
-   "chromium_sin_gc_mb": 1707,
-   "heap_mb": 27.6,
-   "heap_total_mb": 29.8,
-   "chromium_mb": 922,
+   "heap_sin_gc_mb": 170.7,
+   "chromium_sin_gc_mb": 1725,
+   "heap_mb": 27.5,
+   "heap_total_mb": 29.5,
+   "chromium_mb": 940,
    "vivos": {
     "componente": 1,
     "escena": 0,
@@ -87,10 +87,10 @@
   {
    "estado": "mapa-3",
    "heap_sin_gc_mb": 275.7,
-   "chromium_sin_gc_mb": 3232,
+   "chromium_sin_gc_mb": 3200,
    "heap_mb": 170.4,
-   "heap_total_mb": 174.9,
-   "chromium_mb": 2560,
+   "heap_total_mb": 174.6,
+   "chromium_mb": 2532,
    "vivos": {
     "componente": 2,
     "escena": 7,
@@ -105,11 +105,11 @@
   },
   {
    "estado": "fuera-3",
-   "heap_sin_gc_mb": 171.0,
-   "chromium_sin_gc_mb": 1718,
-   "heap_mb": 27.8,
-   "heap_total_mb": 30.3,
-   "chromium_mb": 939,
+   "heap_sin_gc_mb": 170.9,
+   "chromium_sin_gc_mb": 1755,
+   "heap_mb": 27.6,
+   "heap_total_mb": 29.8,
+   "chromium_mb": 975,
    "vivos": {
     "componente": 1,
     "escena": 0,
@@ -124,11 +124,11 @@
   },
   {
    "estado": "mapa-4",
-   "heap_sin_gc_mb": 270.0,
-   "chromium_sin_gc_mb": 3250,
-   "heap_mb": 169.9,
-   "heap_total_mb": 173.6,
-   "chromium_mb": 2581,
+   "heap_sin_gc_mb": 274.4,
+   "chromium_sin_gc_mb": 3190,
+   "heap_mb": 170.1,
+   "heap_total_mb": 174.4,
+   "chromium_mb": 2521,
    "vivos": {
     "componente": 2,
     "escena": 7,
@@ -142,21 +142,21 @@
    }
   }
  ],
- "segundos_primera_carga": 27.8,
- "pico_chromium_mb": 3246,
+ "segundos_primera_carga": 28.6,
+ "pico_chromium_mb": 3280,
  "abortado": null,
  "errores_pagina": [],
  "reposo_mb": 156.7,
- "reposo_sin_gc_mb": 163.0,
- "reposo_chromium_mb": 2529,
+ "reposo_sin_gc_mb": 419.1,
+ "reposo_chromium_mb": 2422,
  "fuga_por_vuelta_mb": [
-  13.3,
-  0.4,
-  -0.5
+  13.5,
+  0.2,
+  -0.3
  ],
  "fuga_chromium_por_vuelta_mb": [
-  -8,
-  39,
-  21
+  73,
+  37,
+  -11
  ]
 }
