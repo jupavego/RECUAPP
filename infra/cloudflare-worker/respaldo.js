@@ -85,6 +85,11 @@ function ajustar(respuesta, url, origen) {
       // Location inválida: se deja como vino.
     }
   }
+  // T11: Pages no distingue «?v=» y marca toda /data/ como immutable; lo que llegue sin la huella no debe quedar
+  // guardado un año (en Vercel la regla ya exige ?v=). No toca nada fuera de /data/ (ni Supabase, que va por su dominio).
+  if (origen === 'pages' && url.pathname.startsWith('/data/') && !url.searchParams.has('v')) {
+    r.headers.set('cache-control', 'public, max-age=0, must-revalidate');
+  }
   r.headers.set('x-recuapp-origen', origen);
   return r;
 }

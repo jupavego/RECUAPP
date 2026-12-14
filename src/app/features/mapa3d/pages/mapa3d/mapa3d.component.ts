@@ -26,13 +26,16 @@ import { DatosRasante, Rasante, TramoRasante } from '../../utils/rasante';
 import { CalzadaUnion, Malla, triangular } from '../../utils/calzada';
 import { CalzadaEnHilo } from '../../utils/calzada-hilo';
 import { Cantera, DatosCantera } from '../../utils/cantera';
+import { CaucesPrecalculados, aplicarMovimientos, precalculoValido, techosDrapeado, topesAgua } from '../../utils/cauces-cintas';
 import { Brazo, contornoCruce, limpiarBrazos } from '../../utils/interseccion';
+import { Firma, SinIndustriasPrecalculado, VERSION_SIN_INDUSTRIAS, comprimirQuitar, expandirQuitar, precalculoSinIndustrias } from '../../utils/sin-industrias';
 import { COLORES_FOCO, Cruce, Semaforo, Senal, cebras, estadoSemaforo, estructurasElevadas, semaforos, senales as armarSenales, texturaCebra } from '../../utils/senalizacion';
 import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, modelarEquipamiento, unidadParque } from '../../utils/equipamientos';
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
 import { MedirCarga } from '../../utils/medir-carga';
+import { urlDatos } from '../../../../core/datos/url-datos';
 
 /** Municipio de la prueba de concepto (mismo id que en public/data/mapa). */
 const ID_MUNICIPIO = 49;
@@ -649,6 +652,8 @@ interface Compacto {
   f?: number[];
   /** catastro (scripts/generar_catastro_3d.py): sótanos de cada construcción (NO_SOTANOS, hasta 2; 0 en el complemento) */
   s?: number[];
+  /** catastro ordenado (scripts/precalcular_sin_industrias.py, T38): qué construcciones quita sinIndustrias y la firma de lo que usó */
+  q?: SinIndustriasPrecalculado;
 }
 
 /** scripts/generar_jardines.py: contornos de patios y jardines del casco urbano (j) y puntos de árboles (a) y matas (m) de cada uno. */
@@ -679,6 +684,8 @@ interface Cauces {
   i?: number[][];
   t?: number[][];
   l?: number[][];
+  /** consultas a la rasante ya resueltas (scripts/precalcular_cauces.mjs, utils/cauces-cintas.ts) */
+  p?: CaucesPrecalculados;
 }
 
 /** Un río o quebrada seleccionable: todos sus tramos con el mismo nombre. */
@@ -2805,7 +2812,7 @@ export class Mapa3dComponent implements AfterViewInit {
       relieve: this.http.get<Relieve>(`data/mapa3d/relieve-${ID_MUNICIPIO}.json`),
       muni: this.mapa.municipios$,
       terr: this.mapa.territorio(ID_MUNICIPIO),
-      foto: this.cargarImagen(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`),
+      foto: this.cargarImagen(urlDatos(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`)),
       vias: this.http.get<Compacto>(`data/mapa3d/vias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasEstado: this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       // el catastro ordenado (sin duplicados, con muros libres y la puerta de cada casa) sale del asentado, que trae las casas
@@ -3306,17 +3313,17 @@ export class Mapa3dComponent implements AfterViewInit {
 
   /** Altura (ya exagerada y relativa al punto más bajo) en una posición lon/lat. */
   private alturaEn(lon: number, lat: number): number {
-    const { bbox: [o, s, e, n], nx, ny, min } = this.relieve;
+    // sin desestructurar ni cierres: se llama millones de veces en la carga (las cuentas son las mismas)
+    const r = this.relieve, bb = r.bbox, o = bb[0], s = bb[1], e = bb[2], n = bb[3], nx = r.nx, ny = r.ny, al = this.alturas;
     const fx = Math.min(Math.max((lon - o) / (e - o), 0), 1) * (nx - 1);
     const fy = Math.min(Math.max((n - lat) / (n - s), 0), 1) * (ny - 1);
     const x0 = Math.floor(fx), y0 = Math.floor(fy);
     const x1 = Math.min(x0 + 1, nx - 1), y1 = Math.min(y0 + 1, ny - 1);
     const tx = fx - x0, ty = fy - y0;
-    const h = (x: number, y: number) => this.alturas[y * nx + x] / 10;
-    const v = h(x0, y0) * (1 - tx) * (1 - ty) + h(x1, y0) * tx * (1 - ty)
-      + h(x0, y1) * (1 - tx) * ty + h(x1, y1) * tx * ty;
+    const v = al[y0 * nx + x0] / 10 * (1 - tx) * (1 - ty) + al[y0 * nx + x1] / 10 * tx * (1 - ty)
+      + al[y1 * nx + x0] / 10 * (1 - tx) * ty + al[y1 * nx + x1] / 10 * tx * ty;
     // dentro del rectángulo de la cantera se suma el desnivel de sus bancos (0 en el borde)
-    return (v - min + (this.cantera ? this.cantera.desnivel(lon, lat) : 0)) * EXAGERACION;
+    return (v - r.min + (this.cantera ? this.cantera.desnivel(lon, lat) : 0)) * EXAGERACION;
   }
 
   /**
@@ -3325,15 +3332,41 @@ export class Mapa3dComponent implements AfterViewInit {
    */
   private alturaSuelo(lon: number, lat: number): number {
     if (this.cantera?.contiene(lon, lat)) return this.alturaEn(lon, lat);   // el parche se dibuja con alturaEn, sin diagonales
-    const { bbox: [o, s, e, n], nx, ny, min } = this.relieve;
+    const r = this.relieve, bb = r.bbox, o = bb[0], s = bb[1], e = bb[2], n = bb[3], nx = r.nx, ny = r.ny, al = this.alturas;
     const fx = Math.min(Math.max((lon - o) / (e - o), 0), 1) * (nx - 1);
     const fy = Math.min(Math.max((n - lat) / (n - s), 0), 1) * (ny - 1);
     const x0 = Math.min(Math.floor(fx), nx - 2), y0 = Math.min(Math.floor(fy), ny - 2);
-    const tx = fx - x0, ty = fy - y0;
-    const h = (x: number, y: number) => this.alturas[y * nx + x] / 10;
-    const a = h(x0, y0), b = h(x0 + 1, y0), c = h(x0, y0 + 1), d = h(x0 + 1, y0 + 1);
+    const tx = fx - x0, ty = fy - y0, k = y0 * nx + x0;
+    const a = al[k] / 10, b = al[k + 1] / 10, c = al[k + nx] / 10, d = al[k + nx + 1] / 10;
     const tri = tx + ty <= 1 ? a + (b - a) * tx + (c - a) * ty : d + (c - d) * (1 - tx) + (b - d) * (1 - ty);
-    return Math.max(this.alturaEn(lon, lat), (tri - min) * EXAGERACION);
+    return Math.max(this.alturaEn(lon, lat), (tri - r.min) * EXAGERACION);
+  }
+
+  /**
+   * alturaSuelo en (x, z) del modelo, para millones de puntos (cauces, T37): las mismas cuentas, con las constantes del relieve
+   * sacadas fuera y sin llamadas anidadas. Si cambia alturaEn o alturaSuelo, cambiar también esto.
+   */
+  private sueloXZ(): (x: number, z: number) => number {
+    const r = this.relieve, bb = r.bbox, o = bb[0], s = bb[1], e = bb[2], n = bb[3], nx = r.nx, ny = r.ny, min = r.min, al = this.alturas;
+    const lon0 = this.lon0, lat0 = this.lat0, mLon = this.mLon, mLat = this.mLat, cantera = this.cantera;
+    return (x, z) => {
+      const lon = lon0 + x / mLon, lat = lat0 - z / mLat;
+      if (cantera?.contiene(lon, lat)) return this.alturaEn(lon, lat);
+      const fx = Math.min(Math.max((lon - o) / (e - o), 0), 1) * (nx - 1);
+      const fy = Math.min(Math.max((n - lat) / (n - s), 0), 1) * (ny - 1);
+      // alturaEn (bilineal; la cantera suma 0 fuera de su rectángulo)
+      const xe = Math.floor(fx), ye = Math.floor(fy), x1 = Math.min(xe + 1, nx - 1), y1 = Math.min(ye + 1, ny - 1);
+      const ux = fx - xe, uy = fy - ye;
+      const v = al[ye * nx + xe] / 10 * (1 - ux) * (1 - uy) + al[ye * nx + x1] / 10 * ux * (1 - uy)
+        + al[y1 * nx + xe] / 10 * (1 - ux) * uy + al[y1 * nx + x1] / 10 * ux * uy;
+      const en = (v - min + (cantera ? cantera.desnivel(lon, lat) : 0)) * EXAGERACION;
+      // triángulo de la malla
+      const x0 = Math.min(xe, nx - 2), y0 = Math.min(ye, ny - 2);
+      const tx = fx - x0, ty = fy - y0, k = y0 * nx + x0;
+      const a = al[k] / 10, b = al[k + 1] / 10, c = al[k + nx] / 10, d = al[k + nx + 1] / 10;
+      const tri = tx + ty <= 1 ? a + (b - a) * tx + (c - a) * ty : d + (c - d) * (1 - tx) + (b - d) * (1 - ty);
+      return Math.max(en, (tri - min) * EXAGERACION);
+    };
   }
 
   /** Traza los anillos de una geometría (lat/lon) sobre un canvas que cubre todo el bbox. */
@@ -4085,11 +4118,12 @@ export class Mapa3dComponent implements AfterViewInit {
   /** Malla de un grupo de cintas; `bajar` la hunde unos metros (para bordes) y `orden` decide qué se pinta encima. */
   private crearCinta(g: GrupoCinta, color: string, bajar: number, orden: number, textura?: THREE.Texture, opacidad = 1): THREE.Mesh | null {
     if (!g.pos.length) return null;
-    const pos = g.pos.map((val, i) => (i % 3 === 1 ? val - bajar : val));
+    const pos = new Float32Array(g.pos.length);
+    for (let i = 0; i < pos.length; i += 3) { pos[i] = g.pos[i]; pos[i + 1] = g.pos[i + 1] - bajar; pos[i + 2] = g.pos[i + 2]; }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2));
-    geo.setIndex(g.idx);
+    geo.setIndex(Array.isArray(g.idx) ? g.idx : new THREE.BufferAttribute(g.idx as Uint32Array, 1));   // tipado: cauces (T37)
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
       color: textura ? '#ffffff' : color, map: textura ?? null, side: THREE.DoubleSide,
       transparent: opacidad < 1, opacity: opacidad, depthWrite: opacidad >= 1,
@@ -4617,33 +4651,48 @@ export class Mapa3dComponent implements AfterViewInit {
     }
     // el cauce se dibuja más ancho que el real (FACTOR_ANCHO_CAUCE) y plano de orilla a orilla: donde una vía a nivel corre al
     // lado, el agua y la orilla quedaban como una tabla clara encima de la calzada. Sus bordes se detienen en el borde de la vía
-    agua.pos = this.apartarDeVias(agua.pos);
+    // las consultas a la rasante de apartarDeVias y drapearCinta vienen precalculadas en cauces-<id>.json (T37,
+    // utils/cauces-cintas.ts); si el precálculo no casa con los datos, se hace el cálculo completo, que da lo mismo
+    const motivo = this.rasante ? precalculoValido(d.p, agua.pos, this.rasante) : 'sin rasante';
+    const pre = motivo ? null : d.p!;
+    if (motivo && this.rasante) console.warn(`[mapa3d] ${motivo}: los cauces se calculan completos (~2,5 s más)`);
+    agua.pos = pre ? this.apartarPrecalculado(agua.pos, pre) : this.apartarDeVias(agua.pos);
     // agua, orilla y halos siguen el terreno de orilla a orilla (COLUMNAS_CAUCE vértices por corte): planos, los cauces
     // anchos quedaban cortados en línea recta donde la ladera sube por encima de la lámina
-    const aguaD = this.drapearCinta(agua, SOBRE_TERRENO_AGUA);
+    const aguaD = pre ? this.drapearPrecalculado(agua, SOBRE_TERRENO_AGUA, pre.da) : this.drapearCinta(agua, SOBRE_TERRENO_AGUA);
     // orilla clara: los mismos puntos del agua 0,3 m más abajo y una columna más a cada lado hasta su borde (1,35 veces más
-    // ancha). Con puntos propios, en las laderas empinadas la orilla iba recta por encima del quiebre del agua y asomaba
-    const bordes = this.drapearCinta({ ...agua, pos: this.apartarDeVias(this.ensanchar(agua.pos, 1.35), true) }, SOBRE_TERRENO_AGUA - 0.65);
+    // ancha). Con puntos propios, en las laderas empinadas la orilla iba recta por encima del quiebre del agua y asomaba.
+    // De la orilla drapeada solo se usan las dos columnas de borde
+    const bordes = pre
+      ? this.drapearPrecalculado({ ...agua, pos: aplicarMovimientos(this.ensanchar(agua.pos, 1.35), pre.bm) }, SOBRE_TERRENO_AGUA - 0.65, pre.db, true)
+      : this.drapearCinta({ ...agua, pos: this.apartarDeVias(this.ensanchar(agua.pos, 1.35), true) }, SOBRE_TERRENO_AGUA - 0.65);
     const K = COLUMNAS_CAUCE, KO = K + 2, filas = agua.pos.length / 6;
-    const orilla: GrupoCinta = { pos: [], idx: [], ids: [], uv: [], pesos: [] };
+    const orilla: GrupoCinta = {
+      // arreglos tipados donde van decimales (ver drapearPrecalculado)
+      pos: new Float64Array(filas * KO * 3) as unknown as number[], idx: new Uint32Array((agua.idx.length / 6) * (KO - 1) * 6) as unknown as number[],
+      ids: new Int32Array(filas * KO) as unknown as number[], uv: new Float64Array(filas * KO * 2) as unknown as number[], pesos: new Float64Array(filas * KO) as unknown as number[],
+    };
     for (let r = 0; r < filas; r++) {
-      const fila: number[] = [];
-      fila.push(...bordes.pos.slice(r * K * 3, r * K * 3 + 3));
+      const o = r * KO * 3, b0 = r * K * 3, b1 = (r * K + K - 1) * 3, op = orilla.pos;
+      op[o] = bordes.pos[b0]; op[o + 1] = bordes.pos[b0 + 1]; op[o + 2] = bordes.pos[b0 + 2];
       for (let c = 0; c < K; c++) {
-        const w = (r * K + c) * 3;
-        fila.push(aguaD.pos[w], aguaD.pos[w + 1] - 0.3, aguaD.pos[w + 2]);
+        const w = (r * K + c) * 3, v = o + (c + 1) * 3;
+        op[v] = aguaD.pos[w]; op[v + 1] = aguaD.pos[w + 1] - 0.3; op[v + 2] = aguaD.pos[w + 2];
       }
-      fila.push(...bordes.pos.slice((r * K + K - 1) * 3, (r * K + K) * 3));
-      fila[1] = Math.min(fila[1], fila[4]);                    // el borde nunca por encima del agua junto a él
-      fila[KO * 3 - 2] = Math.min(fila[KO * 3 - 2], fila[KO * 3 - 5]);
-      orilla.pos.push(...fila);
-      for (let c = 0; c < KO; c++) { orilla.ids.push(agua.ids[r * 2]); orilla.pesos.push(agua.pesos[r * 2]); orilla.uv.push(c / (KO - 1), agua.uv[r * 4 + 1]); }
+      const u = o + (KO - 1) * 3;
+      op[u] = bordes.pos[b1]; op[u + 1] = bordes.pos[b1 + 1]; op[u + 2] = bordes.pos[b1 + 2];
+      op[o + 1] = Math.min(op[o + 1], op[o + 4]);                    // el borde nunca por encima del agua junto a él
+      op[o + KO * 3 - 2] = Math.min(op[o + KO * 3 - 2], op[o + KO * 3 - 5]);
+      for (let c = 0; c < KO; c++) {
+        const v = r * KO + c;
+        orilla.ids[v] = agua.ids[r * 2]; orilla.pesos[v] = agua.pesos[r * 2]; orilla.uv[v * 2] = c / (KO - 1); orilla.uv[v * 2 + 1] = agua.uv[r * 4 + 1];
+      }
     }
-    for (let k = 0; k + 5 < agua.idx.length; k += 6) {
+    for (let k = 0, j = 0; k + 5 < agua.idx.length; k += 6) {
       const r1 = agua.idx[k] / 2 + 1;
-      for (let c = 0; c < KO - 1; c++) {
-        const a = (r1 - 1) * KO + c, b = r1 * KO + c;
-        orilla.idx.push(a, b, a + 1, a + 1, b, b + 1);
+      for (let c = 0; c < KO - 1; c++, j += 6) {
+        const a = (r1 - 1) * KO + c, b = r1 * KO + c, oi = orilla.idx;
+        oi[j] = a; oi[j + 1] = b; oi[j + 2] = a + 1; oi[j + 3] = a + 1; oi[j + 4] = b; oi[j + 5] = b + 1;
       }
     }
     this.enCapa('ríos/orilla', this.crearCinta(orilla, '#d3e2a6', 0, 0));                                                     // orilla clara
@@ -4653,7 +4702,7 @@ export class Mapa3dComponent implements AfterViewInit {
     // el eje de cada par (selección con el cursor, veredas por donde pasa) se toma de la cinta de dos columnas
     this.aguaPos = new THREE.BufferAttribute(new Float32Array(agua.pos), 3);
     this.registrarCapa(this.aguaPos, agua.ids, agua.pesos);              // sube con su vereda, como la malla
-    this.crearHalos(agua);
+    this.crearHalos(agua, pre?.dh);
     this.construirConfluencias(lineasMedellin, afluentes);
     if (malla) this.teñirAgua(malla, medellin.map(([a, b]) => [a / 2 * COLUMNAS_CAUCE, b / 2 * COLUMNAS_CAUCE] as [number, number]));
 
@@ -5114,9 +5163,72 @@ export class Mapa3dComponent implements AfterViewInit {
     return out;
   }
 
-  private crearHalos(agua: GrupoCinta): void {
+  /**
+   * drapearCinta con el techo de cada vértice ya resuelto en planta (cauces-<id>.json, T37): el mismo resultado sin consultar
+   * la rasante. Con `soloBordes` calcula solo la primera y la última columna (la orilla no usa las demás) y no arma índices.
+   */
+  private drapearPrecalculado(g: GrupoCinta, sobre: number, techos: number[], soloBordes = false): GrupoCinta {
+    const K = COLUMNAS_CAUCE, filas = g.pos.length / 6;
+    const bajo = 0.5 + (SOBRE_TERRENO_AGUA - sobre);
+    const cols = soloBordes ? [0, K - 1] : Array.from({ length: K }, (_, c) => c);
+    // arreglos tipados donde van decimales: un number[] de millones de ceros se copia entero al recibir el primer decimal
+    const out: GrupoCinta = { pos: new Float64Array(filas * K * 3) as unknown as number[], idx: [], ids: [], uv: [], pesos: [] };
+    const pos = out.pos, suelo = this.sueloXZ();
+    for (let r = 0; r < filas; r++) {
+      const i = r * 6;
+      for (const c of cols) {
+        const t = c / (K - 1), w = (r * K + c) * 3;
+        const x = g.pos[i] + (g.pos[i + 3] - g.pos[i]) * t, z = g.pos[i + 2] + (g.pos[i + 5] - g.pos[i + 2]) * t;
+        pos[w] = x;
+        pos[w + 1] = suelo(x, z) + sobre;
+        pos[w + 2] = z;
+      }
+    }
+    techosDrapeado(this.rasante!, g.pos, K, cols, techos, (v, h) => {
+      const r = Math.floor(v / cols.length), w = (r * K + cols[v - r * cols.length]) * 3 + 1;
+      pos[w] = Math.min(pos[w], h - bajo);
+    });
+    if (soloBordes) return out;
+    const ids = out.ids = new Int32Array(filas * K) as unknown as number[], pesos = out.pesos = new Float64Array(filas * K) as unknown as number[];
+    const uv = out.uv = new Float64Array(filas * K * 2) as unknown as number[], idx = out.idx = new Uint32Array((g.idx.length / 6) * (K - 1) * 6) as unknown as number[];
+    for (let r = 0; r < filas; r++) {
+      for (let c = 0; c < K; c++) {
+        const v = r * K + c;
+        ids[v] = g.ids[r * 2];
+        pesos[v] = g.pesos[r * 2];
+        uv[v * 2] = c / (K - 1);
+        uv[v * 2 + 1] = g.uv[r * 4 + 1];
+      }
+    }
+    for (let k = 0, j = 0; k + 5 < g.idx.length; k += 6) {
+      const r1 = g.idx[k] / 2 + 1;
+      for (let c = 0; c < K - 1; c++, j += 6) {
+        const a = (r1 - 1) * K + c, b = r1 * K + c;
+        idx[j] = a; idx[j + 1] = b; idx[j + 2] = a + 1; idx[j + 3] = a + 1; idx[j + 4] = b; idx[j + 5] = b + 1;
+      }
+    }
+    return out;
+  }
+
+  /** apartarDeVias con los bordes y los techos ya resueltos en planta (cauces-<id>.json, T37); las alturas, como allí. */
+  private apartarPrecalculado(pos: number[], pre: CaucesPrecalculados): number[] {
+    const out = aplicarMovimientos(pos, pre.am), tope = topesAgua(this.rasante!, out, pre.at);
+    const BAJO_VIA = 0.5;
+    const suelo = (x: number, z: number) => this.alturaEn(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat);
+    for (let p = 0; p < tope.length; p++) {
+      if (!Number.isFinite(tope[p])) continue;
+      const i = p * 6, n = Math.max(2, Math.ceil(Math.hypot(out[i + 3] - out[i], out[i + 5] - out[i + 2]) / 4));
+      let piso = -Infinity;
+      for (let s = 0; s <= n; s++) piso = Math.max(piso, suelo(out[i] + (out[i + 3] - out[i]) * s / n, out[i + 2] + (out[i + 5] - out[i + 2]) * s / n));
+      for (const o of [1, 4]) out[i + o] = Math.min(out[i + o], Math.max(tope[p] - BAJO_VIA, piso + 0.15));
+    }
+    return out;
+  }
+
+  private crearHalos(agua: GrupoCinta, precalculado?: number[]): void {
     const geo = new THREE.BufferGeometry();
-    const halo = this.drapearCinta({ ...agua, pos: this.ensanchar(agua.pos, 2.4) }, SOBRE_TERRENO_AGUA - 0.1);
+    const ancha = { ...agua, pos: this.ensanchar(agua.pos, 2.4) };
+    const halo = precalculado ? this.drapearPrecalculado(ancha, SOBRE_TERRENO_AGUA - 0.1, precalculado) : this.drapearCinta(ancha, SOBRE_TERRENO_AGUA - 0.1);
     geo.setAttribute('position', new THREE.Float32BufferAttribute(halo.pos, 3));
     const atributo = geo.getAttribute('position') as THREE.BufferAttribute;
     this.registrarCapa(atributo, halo.ids, halo.pesos);
@@ -7816,10 +7928,24 @@ export class Mapa3dComponent implements AfterViewInit {
     });
   }
 
+  /**
+   * Quita del catastro lo que queda bajo una fábrica, una subestación, un tanque o un equipamiento con modelo propio, y lo
+   * que pisa la calzada. El resultado viene precalculado en `e.q` (T38, utils/sin-industrias.ts): si la firma de las
+   * entradas casa, solo se filtra; si no, avisa en la consola y hace el cálculo completo (~2,3 s), que da lo mismo.
+   */
   private async sinIndustrias(e: Compacto | null, vias: Compacto | null): Promise<Compacto | null> {
     if (!e?.e) return e;
-    const k = e.k, holgura = this.holguraVias(vias, true);          // márgenes de 0 y MARGEN_VIA
     this.medirDensidad(e);
+    const sin = (quedan: boolean[]): Compacto => {
+      const f = <T>(a?: T[]) => a?.filter((_, n) => quedan[n]);
+      return { ...e, q: undefined, e: f(e.e), p: f(e.p), u: f(e.u), r: f(e.r), n: f(e.n), a: f(e.a), f: f(e.f), s: f(e.s) };
+    };
+    const precalcular = typeof location !== 'undefined' && new URLSearchParams(location.search).get('precalcular') === 'sin-industrias';
+    const firma = this.firmaSinIndustrias(e, vias);
+    const motivo = precalcular ? null : precalculoSinIndustrias(e.q, e.e.length, firma);
+    if (!precalcular && !motivo) return sin(expandirQuitar(e.q!.quitar, e.e.length));
+    if (motivo) console.warn(`[mapa3d] ${motivo}: el catastro se filtra completo (~2,3 s más)`);
+    const k = e.k, holgura = this.holguraVias(vias, true);          // márgenes de 0 y MARGEN_VIA
     const decidir = (b: number[], n: number): boolean => {
       const q = this.desdeDeltas(b, k, 1);
       const lon = q.reduce((m, p) => m + p[0], 0) / q.length, lat = q.reduce((m, p) => m + p[1], 0) / q.length;
@@ -7843,8 +7969,33 @@ export class Mapa3dComponent implements AfterViewInit {
       quedan.push(decidir(e.e[n], n));
       if (performance.now() - t0 > 25) { if (await this.ceder()) return e; t0 = performance.now(); }
     }
-    const sin = <T>(a?: T[]) => a?.filter((_, n) => quedan[n]);
-    return { ...e, e: sin(e.e), p: sin(e.p), u: sin(e.u), r: sin(e.r), n: sin(e.n), a: sin(e.a), f: sin(e.f), s: sin(e.s) };
+    if (precalcular) {                                // scripts/precalcular_sin_industrias.py lo lee y lo guarda en el catastro
+      const q: SinIndustriasPrecalculado = { v: VERSION_SIN_INDUSTRIAS, n: e.e.length, firma, quitar: comprimirQuitar(quedan) };
+      (window as unknown as { __sinIndustrias: SinIndustriasPrecalculado }).__sinIndustrias = q;
+      console.info(`[mapa3d] precálculo de industrias: ${e.e.length - quedan.filter(Boolean).length} de ${e.e.length} construcciones se quitan`);
+    }
+    return sin(quedan);
+  }
+
+  /** Firma de todo lo que decide sinIndustrias: si cambia una parte, el precálculo de `e.q` ya no sirve. */
+  private firmaSinIndustrias(e: Compacto, vias: Compacto | null): Record<string, string> {
+    const catastro = new Firma().num(e.k).lista(e.p);
+    for (const b of e.e!) catastro.lista(b);
+    const calzada = new Firma().num(this.rasante ? 1 : 0);
+    if (this.rasante) for (const t of this.rasante.tramos) calzada.lista(t.x).lista(t.z).lista(t.wa).lista(t.wb);
+    else { calzada.num(vias?.k).lista(ANCHO_VIA); for (const v of vias?.v ?? []) calzada.lista(v); }
+    const fabricas = new Firma().num(this.fabricas.length);
+    for (const f of this.fabricas) fabricas.num(f.x).num(f.z).num(f.r).num(f.yaw).lista(f.cat?.poly.flat());
+    const equipamientos = new Firma().num(this.equipamientos.length);
+    for (const q of this.equipamientos) equipamientos.num(q.x).num(q.z).num(q.r).num(q.yaw).lista(q.datos.modelo.huella);
+    const tanques = new Firma().num(this.tanques.length);
+    for (const t of this.tanques) tanques.lista(t);
+    const subestaciones = new Firma().num(this.huellasSub.length);
+    for (const h of this.huellasSub) subestaciones.lista(h.flat());
+    const proyeccion = new Firma().num(this.lon0 * 1e6).num(this.lat0 * 1e6).num(this.mLon).num(this.mLat).num(this.ancho).num(this.alto)
+      .num(MARGEN_VIA).num(CELDA_URBANA).num(MIN_URBANO);
+    return Object.fromEntries(Object.entries({ catastro, calzada, fabricas, equipamientos, tanques, subestaciones, proyeccion })
+      .map(([k, f]) => [k, f.texto()]));
   }
 
   /**
@@ -9681,7 +9832,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.tiempoAvion = (tCentro - t0) / VELOCIDAD_AVION - 20;
 
     // el avión tarda ~20 s en llegar: su modelo (3,6 MB) se pide cuando ya terminó de bajar el resto de la escena
-    const pedir = setTimeout(() => new GLTFLoader().load('data/mapa3d/boeing-787.glb', gltf => grupo.add(gltf.scene)), 5000);
+    const pedir = setTimeout(() => new GLTFLoader().load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => grupo.add(gltf.scene)), 5000);
     this.destroyRef.onDestroy(() => clearTimeout(pedir));
     this.construirEstela(tCentro + 1800);
   }
@@ -10633,15 +10784,33 @@ export class Mapa3dComponent implements AfterViewInit {
     if (!med.length || !afluentes.length) return;
     type Cand = { d: number; px: number; pz: number; tx: number; tz: number; ex: number; ez: number; ancho: number };
     const cand: Cand[] = [];
+    // solo cuenta el segmento más cercano si está a menos de 48 m: cada segmento va en las celdas que toca su recuadro ampliado
+    // 49 m, y cada extremo recorre solo los de su celda, en el mismo orden (gana el primero entre iguales, como antes)
+    const CELDA = 64, celdas = new Map<number, number[]>();
+    med.forEach((l, k) => {
+      for (let i = 1; i < l.length; i++) {
+        const i0 = Math.floor((Math.min(l[i - 1][0], l[i][0]) - 49) / CELDA), i1 = Math.floor((Math.max(l[i - 1][0], l[i][0]) + 49) / CELDA);
+        const j0 = Math.floor((Math.min(l[i - 1][1], l[i][1]) - 49) / CELDA), j1 = Math.floor((Math.max(l[i - 1][1], l[i][1]) + 49) / CELDA);
+        for (let a = i0; a <= i1; a++) for (let b = j0; b <= j1; b++) {
+          const c = a * 100003 + b;
+          (celdas.get(c) ?? celdas.set(c, []).get(c)!).push(k, i);
+        }
+      }
+    });
     for (const a of afluentes) {
       let mejor: Cand | null = null;
-      for (const l of med) {
-        for (let i = 1; i < l.length; i++) {
+      const lista = celdas.get(Math.floor(a.p[0] / CELDA) * 100003 + Math.floor(a.p[1] / CELDA)) ?? [];
+      for (let q = 0; q < lista.length; q += 2) {
+        const l = med[lista[q]], i = lista[q + 1];
+        {
           const [ax, az] = l[i - 1], [bx, bz] = l[i];
           const sx = bx - ax, sz = bz - az, ll = sx * sx + sz * sz;
           if (ll < 1e-6) continue;
           const t = Math.min(1, Math.max(0, ((a.p[0] - ax) * sx + (a.p[1] - az) * sz) / ll));
-          const px = ax + sx * t, pz = az + sz * t, d = Math.hypot(a.p[0] - px, a.p[1] - pz);
+          const px = ax + sx * t, pz = az + sz * t, ex = a.p[0] - px, ez = a.p[1] - pz;
+          // descarte rápido (sin Math.hypot) de lo que no puede quedar más cerca que el mejor hasta ahora
+          if (mejor && ex * ex + ez * ez > mejor.d * mejor.d * 1.000001) continue;
+          const d = Math.hypot(ex, ez);
           if (!mejor || d < mejor.d) { const lg = Math.sqrt(ll); mejor = { d, px, pz, tx: sx / lg, tz: sz / lg, ex: a.p[0], ez: a.p[1], ancho: a.ancho }; }
         }
       }
@@ -10651,7 +10820,6 @@ export class Mapa3dComponent implements AfterViewInit {
     const elegidas: Cand[] = [];
     for (const c of cand) if (elegidas.every(o => Math.hypot(o.px - c.px, o.pz - c.pz) > 70)) elegidas.push(c);
     if (!elegidas.length) return;
-
     const lienzo = () => { const c = document.createElement('canvas'); c.width = c.height = 256; return c; };
     const ver = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; this.texturasConfluencia.push(t); return t; };
     // mezcla: elipse que va del azul del afluente al café del río y se desvanece hacia el borde
@@ -10765,17 +10933,40 @@ export class Mapa3dComponent implements AfterViewInit {
     for (const [a, b] of rangos) { tinte.fill(1, a, Math.min(n, b)); esMedellin.fill(1, a, Math.min(n, b)); }
     // degradado en cada confluencia: el Medellín se aclara hacia el azul justo después de la boca y recupera su café río
     // abajo; el afluente, a su vez, vira de azul a café en sus últimos ~100 m. La interpolación entre vértices lo suaviza.
+    // se lee el arreglo de posiciones directamente y se descarta por distancia al cuadrado antes de Math.hypot (mismo resultado)
+    const arr = pos.array as Float32Array;
+    // recuadro de cada tanda de vértices: se saltan las tandas enteras que quedan lejos
+    const tandas = (cuantos: number, lista: number[] | null, T = 256) => {
+      const out: { a: number; b: number; x0: number; x1: number; z0: number; z1: number }[] = [];
+      for (let a = 0; a < cuantos; a += T) {
+        const b = Math.min(cuantos, a + T);
+        let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+        for (let q = a; q < b; q++) { const i = lista ? lista[q] : q; x0 = Math.min(x0, arr[i * 3]); x1 = Math.max(x1, arr[i * 3]); z0 = Math.min(z0, arr[i * 3 + 2]); z1 = Math.max(z1, arr[i * 3 + 2]); }
+        out.push({ a, b, x0, x1, z0, z1 });
+      }
+      return out;
+    };
+    const lejosDe = (t: { x0: number; x1: number; z0: number; z1: number }, x: number, z: number) => {
+      const dx = Math.max(t.x0 - x, 0, x - t.x1), dz = Math.max(t.z0 - z, 0, z - t.z1);
+      return dx * dx + dz * dz;
+    };
+    const tandasTodos = tandas(n, null);
     for (const b of this.bocas) {
-      for (let i = 0; i < n; i++) {
-        const rx = pos.getX(i) - b.x, rz = pos.getZ(i) - b.z, d = Math.hypot(rx, rz);
-        if (d > 200) continue;
-        if (esMedellin[i]) {
-          const along = rx * b.dx + rz * b.dz;
-          if (along < -25 || Math.abs(rx * b.dz - rz * b.dx) > 75) continue;      // aguas arriba de la boca sigue café
-          const t = Math.min(1, (along + 25) / 190);
-          tinte[i] = Math.min(tinte[i], 1 - 0.8 * Math.pow(1 - t, 1.4));
-        } else if (d < 100) {
-          tinte[i] = Math.max(tinte[i], Math.pow(1 - d / 100, 1.3));
+      for (const tanda of tandasTodos) {
+        if (lejosDe(tanda, b.x, b.z) > 40000.04) continue;
+        for (let i = tanda.a; i < tanda.b; i++) {
+          const rx = arr[i * 3] - b.x, rz = arr[i * 3 + 2] - b.z;
+          if (rx * rx + rz * rz > 40000.04) continue;
+          const d = Math.hypot(rx, rz);
+          if (d > 200) continue;
+          if (esMedellin[i]) {
+            const along = rx * b.dx + rz * b.dz;
+            if (along < -25 || Math.abs(rx * b.dz - rz * b.dx) > 75) continue;      // aguas arriba de la boca sigue café
+            const t = Math.min(1, (along + 25) / 190);
+            tinte[i] = Math.min(tinte[i], 1 - 0.8 * Math.pow(1 - t, 1.4));
+          } else if (d < 100) {
+            tinte[i] = Math.max(tinte[i], Math.pow(1 - d / 100, 1.3));
+          }
         }
       }
     }
@@ -10784,14 +10975,32 @@ export class Mapa3dComponent implements AfterViewInit {
     // el tramo vecino, que aparece y se disipa sola. Por vértice: peso, tipo (0 añil · 1 carmín) y fase.
     const mancha = new Float32Array(n * 3);
     const rnd = mulberry32(8128);
+    const delMedellin: number[] = [];
+    for (let i = 0; i < n; i++) if (esMedellin[i]) delMedellin.push(i);
+    const tandasMed = tandas(delMedellin.length, delMedellin);
     for (const f of this.fabricas) {
+      // el vértice más cercano: primero por distancia al cuadrado y luego Math.hypot solo entre los que empatan con él
+      let d2 = Infinity;
+      const cercanas = tandasMed.map(t => [lejosDe(t, f.x, f.z), t] as const).sort((a, b) => a[0] - b[0]);   // las cercanas primero
+      for (const [lejosT, t] of cercanas) {
+        if (lejosT > d2) break;
+        for (let q = t.a; q < t.b; q++) { const i = delMedellin[q], dx = arr[i * 3] - f.x, dz = arr[i * 3 + 2] - f.z; d2 = Math.min(d2, dx * dx + dz * dz); }
+      }
       let cerca = Infinity;
-      for (let i = 0; i < n; i++) if (esMedellin[i]) cerca = Math.min(cerca, Math.hypot(pos.getX(i) - f.x, pos.getZ(i) - f.z));
+      for (const t of tandasMed) {
+        if (lejosDe(t, f.x, f.z) > d2 * 1.000001) continue;
+        for (let q = t.a; q < t.b; q++) {
+          const i = delMedellin[q], dx = arr[i * 3] - f.x, dz = arr[i * 3 + 2] - f.z;
+          if (dx * dx + dz * dz <= d2 * 1.000001) cerca = Math.min(cerca, Math.hypot(dx, dz));
+        }
+      }
       const tipo = rnd() < 0.6 ? 0 : 1, fase = rnd() * Math.PI * 2;
       if (cerca > ALCANCE_CERCA_RIO) continue;
-      for (let i = 0; i < n; i++) {
-        if (!esMedellin[i]) continue;
-        const peso = Math.pow(Math.max(0, 1 - Math.hypot(pos.getX(i) - f.x, pos.getZ(i) - f.z) / (cerca + ALCANCE_MANCHA)), 1.3);
+      const lejos = (cerca + ALCANCE_MANCHA) ** 2 * 1.000001;    // más allá, el peso es 0
+      for (const t of tandasMed) if (lejosDe(t, f.x, f.z) <= lejos) for (let q = t.a; q < t.b; q++) {
+        const i = delMedellin[q], dx = arr[i * 3] - f.x, dz = arr[i * 3 + 2] - f.z;
+        if (dx * dx + dz * dz > lejos) continue;
+        const peso = Math.pow(Math.max(0, 1 - Math.hypot(dx, dz) / (cerca + ALCANCE_MANCHA)), 1.3);
         if (peso > mancha[i * 3]) { mancha[i * 3] = peso; mancha[i * 3 + 1] = tipo; mancha[i * 3 + 2] = fase; }
       }
     }
