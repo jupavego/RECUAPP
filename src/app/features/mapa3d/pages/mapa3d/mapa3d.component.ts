@@ -22,9 +22,10 @@ import { AgendaEspaciosService, type AgendaEspacio } from '../../services/agenda
 import { Conduccion } from '../../utils/conduccion';
 import { Avioneta } from '../../utils/avioneta';
 import { ESCALA_ACTIVOS } from '../../utils/escala';
-import { DatosRasante, Rasante, TramoRasante } from '../../utils/rasante';
+import { Rasante, TramoRasante } from '../../utils/rasante';
 import { CalzadaUnion, Malla, triangular } from '../../utils/calzada';
 import { CalzadaEnHilo } from '../../utils/calzada-hilo';
+import { cargarCalzada, cargarRasante } from '../../utils/vias-carga';
 import { Cantera, DatosCantera } from '../../utils/cantera';
 import { CaucesPrecalculados, aplicarMovimientos, precalculoValido, techosDrapeado, topesAgua } from '../../utils/cauces-cintas';
 import { Brazo, contornoCruce, limpiarBrazos } from '../../utils/interseccion';
@@ -2576,7 +2577,7 @@ export class Mapa3dComponent implements AfterViewInit {
   /** huellas del catastro, para que las esquinas de los cruces no las pisen */
   private catastroVias: Compacto | null = null;
   /** superficie de las vías como una sola unión (scripts/generar_calzada.py); null si no hay o no corresponde a la rasante */
-  private calzadaUnion: CalzadaUnion | null = null;
+  private calzadaUnion: Pick<CalzadaUnion, 'cortes'> | null = null;
   private calzadaHilo: CalzadaEnHilo | null = null;
   private pintarCalzada: (() => Promise<void>) | null = null;
   /** puntos (x, z) de las vías que OSM marca como puente o viaducto, con su estructura ya dibujada */
@@ -2930,8 +2931,9 @@ export class Mapa3dComponent implements AfterViewInit {
       edificios: this.http.get<Compacto>(`data/mapa3d/catastro-ordenado-${ID_MUNICIPIO}.json`).pipe(
         catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-asentado-${ID_MUNICIPIO}.json`)),
         catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-${ID_MUNICIPIO}.json`)), catchError(() => of(null))),
-      rasante: this.http.get<DatosRasante>(`data/mapa3d/rasante-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
-      calzada: this.http.get<CalzadaUnion>(`data/mapa3d/calzada-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      // T9: .bin (utils/vias-binario.ts) o, si falta, el JSON
+      rasante: cargarRasante(this.http, ID_MUNICIPIO),
+      calzada: cargarCalzada(this.http, ID_MUNICIPIO),
       cauces: this.http.get<Cauces>(`data/mapa3d/cauces-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       industrias: this.http.get<Industria[]>(`data/mapa3d/industrias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of([] as Industria[]))),
       poblacion: this.http.get<PoblacionVeredas>(`data/mapa/poblacion/veredas-${CODIGO_DANE}.geojson`).pipe(catchError(() => of(null))),
@@ -2969,10 +2971,10 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('preparar (foto, cantera)');
           // la calzada se va calculando en su propio hilo mientras se arma el resto
           this.proyectar(relieve.bbox);
-          this.calzadaUnion = calzada && calzada.cortes?.length === rasante?.v?.length ? calzada : null;
-          if (this.calzadaUnion && rasante) {
+          this.calzadaUnion = calzada && calzada.cortes?.length === rasante?.datos.v?.length ? calzada : null;
+          if (calzada && this.calzadaUnion && rasante) {
             const { lon0, lat0, mLon, mLat } = this;
-            this.calzadaHilo = new CalzadaEnHilo(this.calzadaUnion, rasante, { lon0, lat0, mLon, mLat }, EXAGERACION);
+            this.calzadaHilo = new CalzadaEnHilo(calzada, rasante, { lon0, lat0, mLon, mLat }, EXAGERACION);
           }
           this.construir(relieve, muni.municipios, terr.v);
           this.avanzar(42);
@@ -2981,7 +2983,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.dibujable = true;
           this.presentarCapas('Ubicando colegios y plazas', true);
           if (await this.ceder()) return;
-          this.rasante = rasante?.v?.length ? new Rasante(rasante, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
+          this.rasante = rasante?.datos.v?.length ? new Rasante(rasante.datos, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
           this.fabricas = this.ubicarIndustrias(industrias, vias, industriasCat);
           this.despejarFabricas(this.fabricas);
           this.medir.hasta('rasante e industrias (ubicar)');

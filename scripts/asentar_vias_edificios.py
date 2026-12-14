@@ -33,6 +33,8 @@ Salidas:   public/data/mapa3d/rasante-<id>.json
                construcciones que el eje de una vía atraviesa (el trazado de la vía y el catastro no coinciden): para revisar.
 
 Uso:      python -I scripts/asentar_vias_edificios.py [id_municipio]   (por defecto 49 = Girardota)
+          El mapa lee la rasante de rasante-<id>.bin: al terminar la cadena de la malla vial, corre
+          node scripts/binarizar_rasante_calzada.mjs (orden completo en scripts/precalcular_sin_industrias.py, T9).
 Requiere: pip install shapely numpy     (un solo proceso, ~1 min y < 1 GB)
 """
 import base64, json, math, os, sys, time

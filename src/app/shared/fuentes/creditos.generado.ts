@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:0a82a29437c9c9414027fd39dc12b4534a01e875be18b0dc42f49f6d3ecd3661
+// huella del manifiesto: sha256:545cd5fa72ce2300e4e7455ade60813bc2e9a6ade17e3b438c2d1c9f75dcfaef
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -323,7 +323,9 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Señalización (cruces peatonales, semáforos, pare, paraderos)",
         "Estado de las vías sin pavimentar",
         "Rasante de vías (ancho y altura por punto)",
+        "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
+        "Calzada y aceras (unión de superficies) · binario (T9)",
         "Ríos, quebradas y lagos",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)",
@@ -365,7 +367,9 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "capas": [
         "Tanques del patio junto al Parque Industrial del Norte",
         "Rasante de vías (ancho y altura por punto)",
+        "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
+        "Calzada y aceras (unión de superficies) · binario (T9)",
         "Construcciones del catastro (huellas y pisos)",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)",
@@ -386,6 +390,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Relieve (malla de elevación de 25 m, con plataformas y corredores tallados)",
         "Cantera de Girardota (parche fino con bancos)",
         "Rasante de vías (ancho y altura por punto)",
+        "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Ríos, quebradas y lagos",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)"
@@ -470,7 +475,9 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Tanques del patio junto al Parque Industrial del Norte",
         "Señalización (cruces peatonales, semáforos, pare, paraderos)",
         "Rasante de vías (ancho y altura por punto)",
+        "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
+        "Calzada y aceras (unión de superficies) · binario (T9)",
         "Ríos, quebradas y lagos",
         "Construcciones del catastro (huellas y pisos)",
         "Construcciones asentadas en la acera",

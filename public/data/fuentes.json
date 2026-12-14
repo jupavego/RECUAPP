@@ -298,8 +298,57 @@
      "atribucion": ""
     }
    ],
-   "usa": "mapa3d",
+   "usa": "mapa3d (respaldo si falta el .bin; scripts)",
    "fecha_archivo": "2026-12-03"
+  },
+  {
+   "archivo": "data/mapa3d/rasante-49.bin",
+   "capa": "Rasante de vías (ancho y altura por punto) · binario (T9)",
+   "script": "scripts/binarizar_rasante_calzada.mjs",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "entidad": "Área Metropolitana del Valle de Aburrá, con datos de la Alcaldía de Girardota (Catastro)",
+     "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
+     "fecha_datos": "2021 (versión editada que publica el AMVA)",
+     "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "entidad": "Mapzen / Linux Foundation (Tilezen), alojado en AWS Open Data",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true,
+     "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
+     "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    }
+   ],
+   "usa": "mapa3d",
+   "fecha_archivo": "2026-12-14",
+   "nota": "Mismos enteros que rasante-49.json (sin pérdida), en binario comprimido: es lo que pide el mapa 3D. El JSON queda como fuente de los scripts y respaldo si falta el .bin."
   },
   {
    "archivo": "data/mapa3d/calzada-49.json",
@@ -336,8 +385,47 @@
      "atribucion": ""
     }
    ],
-   "usa": "mapa3d",
+   "usa": "mapa3d (respaldo si falta el .bin; scripts)",
    "fecha_archivo": "2026-12-03"
+  },
+  {
+   "archivo": "data/mapa3d/calzada-49.bin",
+   "capa": "Calzada y aceras (unión de superficies) · binario (T9)",
+   "script": "scripts/binarizar_rasante_calzada.mjs",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "entidad": "Área Metropolitana del Valle de Aburrá, con datos de la Alcaldía de Girardota (Catastro)",
+     "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
+     "fecha_datos": "2021 (versión editada que publica el AMVA)",
+     "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    }
+   ],
+   "usa": "mapa3d",
+   "fecha_archivo": "2026-12-14",
+   "nota": "Mismos enteros que calzada-49.json (sin pérdida), en binario comprimido: es lo que pide el mapa 3D. El JSON queda como fuente de los scripts y respaldo si falta el .bin."
   },
   {
    "archivo": "data/mapa3d/cauces-49.json",

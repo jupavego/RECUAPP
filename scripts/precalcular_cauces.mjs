@@ -5,7 +5,8 @@
 // src/app/features/mapa3d/utils/cauces-cintas.ts (el mismo módulo que usa el componente), que se compila aquí con esbuild.
 //
 // ORDEN: corre DESPUÉS de generar_cauces.py y de la cadena de la malla vial que reescribe rasante-<id>.json
-// (asentar_vias_edificios → tallar_corredores → asentar_vias_edificios …). Si cambian los cauces, la rasante (en planta)
+// (asentar_vias_edificios → tallar_corredores → asentar_vias_edificios … → generar_calzada → binarizar_rasante_calzada.mjs;
+// este lee el JSON y el mapa el .bin, que dicen lo mismo: T9). Si cambian los cauces, la rasante (en planta)
 // o el recuadro del relieve sin volver a correr este script, el mapa lo detecta (huellas), avisa en la consola y hace el
 // cálculo completo de antes: se ve igual, pero tarda ~2,5 s más.
 //

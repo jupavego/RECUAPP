@@ -1,0 +1,74 @@
+{
+ "medianas": {
+  "json": {
+   "pico_mb": 54.8,
+   "retenido_mb": 45.5,
+   "principal_mb": 22.8,
+   "hilo_mb": 22.7,
+   "ms": 224,
+   "vivos": true
+  },
+  "bin": {
+   "pico_mb": 39.3,
+   "retenido_mb": 22.8,
+   "principal_mb": 9.1,
+   "hilo_mb": 13.7,
+   "ms": 159,
+   "vivos": true
+  }
+ },
+ "corridas": {
+  "json": [
+   {
+    "pico_mb": 54.8,
+    "retenido_mb": 45.5,
+    "principal_mb": 22.8,
+    "hilo_mb": 22.7,
+    "ms": 187,
+    "vivos": true
+   },
+   {
+    "pico_mb": 54.8,
+    "retenido_mb": 45.5,
+    "principal_mb": 22.8,
+    "hilo_mb": 22.7,
+    "ms": 224,
+    "vivos": true
+   },
+   {
+    "pico_mb": 54.8,
+    "retenido_mb": 45.5,
+    "principal_mb": 22.8,
+    "hilo_mb": 22.7,
+    "ms": 269,
+    "vivos": true
+   }
+  ],
+  "bin": [
+   {
+    "pico_mb": 39.3,
+    "retenido_mb": 22.8,
+    "principal_mb": 9.1,
+    "hilo_mb": 13.7,
+    "ms": 159,
+    "vivos": true
+   },
+   {
+    "pico_mb": 39.3,
+    "retenido_mb": 22.8,
+    "principal_mb": 9.1,
+    "hilo_mb": 13.7,
+    "ms": 164,
+    "vivos": true
+   },
+   {
+    "pico_mb": 39.3,
+    "retenido_mb": 22.8,
+    "principal_mb": 9.1,
+    "hilo_mb": 13.7,
+    "ms": 149,
+    "vivos": true
+   }
+  ]
+ }
+}

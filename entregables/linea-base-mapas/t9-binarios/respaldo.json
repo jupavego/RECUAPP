@@ -1,0 +1,31 @@
+{
+ "normal": {
+  "listo_s": 22.3,
+  "hilo_calzada": true,
+  "avisos": [],
+  "pedidos": [
+   "rasante-49.bin?v=caae129310",
+   "calzada-49.bin?v=adcc74a76c"
+  ],
+  "capas_calzada": 1
+ },
+ "sin_bin": {
+  "listo_s": 19.8,
+  "hilo_calzada": true,
+  "avisos": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Error 404: Http failure response for http://127.0.0.1:4295/data/mapa3d/rasante-49.bin?v=caae129310: 404 Not Found",
+   "[mapa3d] rasante-49.bin: HTTP 404; se usa rasante-49.json (más pesado)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Error 404: Http failure response for http://127.0.0.1:4295/data/mapa3d/calzada-49.bin?v=adcc74a76c: 404 Not Found",
+   "[mapa3d] calzada-49.bin: HTTP 404; se usa calzada-49.json (más pesado)"
+  ],
+  "pedidos": [
+   "rasante-49.bin?v=caae129310",
+   "calzada-49.bin?v=adcc74a76c",
+   "rasante-49.json?v=716ba60734",
+   "calzada-49.json?v=0c08921b0d"
+  ],
+  "capas_calzada": 1
+ }
+}
