@@ -36,6 +36,7 @@ import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
 import { MedirCarga } from '../../utils/medir-carga';
 import { urlDatos } from '../../../../core/datos/url-datos';
+import { TeselasCintas } from '../../utils/teselas-cintas';
 
 /** Municipio de la prueba de concepto (mismo id que en public/data/mapa). */
 const ID_MUNICIPIO = 49;
@@ -2264,6 +2265,12 @@ export class Mapa3dComponent implements AfterViewInit {
    * origen y sin `renderOrder`, de modo que el orden de dibujo y las posiciones son los mismos que con todo suelto.
    */
   private gruposCapa = new Map<string, THREE.Group>();
+  /** T13: cintas de todo el municipio partidas en teselas; antes de cada dibujo se deja solo lo que ve la cámara */
+  private readonly teselasCintas = new TeselasCintas();
+  private teselar<T extends THREE.Mesh | null | undefined>(m: T): T {
+    this.escena.onBeforeRender = (_r, _e, cam) => this.teselasCintas.actualizar(cam);
+    return this.teselasCintas.teselar(m);
+  }
   private grupoCapa(nombre: string): THREE.Group {
     let g = this.gruposCapa.get(nombre);
     if (!g) { g = new THREE.Group(); g.name = nombre; this.gruposCapa.set(nombre, g); }
@@ -2294,6 +2301,7 @@ export class Mapa3dComponent implements AfterViewInit {
     cam.updateMatrixWorld();
     this.escena.updateMatrixWorld();
     const cono = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    this.teselasCintas.actualizar(cam);
     const vistos = new Set<ArrayBufferLike>();
     const bytes = (g: THREE.BufferGeometry, extra: (THREE.BufferAttribute | THREE.InterleavedBufferAttribute | null | undefined)[]) => {
       let b = 0;
@@ -2325,7 +2333,7 @@ export class Mapa3dComponent implements AfterViewInit {
           b += bytes(g, m.isInstancedMesh ? [m.instanceMatrix, m.instanceColor] : []);
           const enCono = !o.frustumCulled || (m.isSprite ? cono.intersectsSprite(m) : cono.intersectsObject(o));
           if (visible && o.layers.test(cam.layers) && enCono && (!m.isInstancedMesh || m.count > 0)) {
-            f.trisAhora += tris;
+            f.trisAhora += this.teselasCintas.triangulosAhora(o) ?? tris;
             f.llamadasAhora += llamadas;
             if (o.castShadow) f.sombra += llamadas;
           }
@@ -4333,30 +4341,30 @@ export class Mapa3dComponent implements AfterViewInit {
         this.agregarMalla(uL, m.local);
         if (await this.ceder()) return;
         this.agregarMalla(aceraL, m.acera);
-        this.enCapa('calzada/calzada principal', this.crearCinta(uP, '#3e4146', 0, 0.6));
-        this.enCapa('calzada/calzada local', this.crearCinta(uL, '#55585d', 0, 0.5));
-        this.enCapa('aceras/acera local', this.crearCinta(aceraL, '#b4b5b2', 0, 0));       // la de las cintas y cruces más la de la unión
+        this.enCapa('calzada/calzada principal', this.teselar(this.crearCinta(uP, '#3e4146', 0, 0.6)));
+        this.enCapa('calzada/calzada local', this.teselar(this.crearCinta(uL, '#55585d', 0, 0.5)));
+        this.enCapa('aceras/acera local', this.teselar(this.crearCinta(aceraL, '#b4b5b2', 0, 0)));       // la de las cintas y cruces más la de la unión
         this.calzadaHilo = null;
       };
     }
     if (ras) {
       // aceras: franjas propias a cada lado, un bordillo por encima de la calzada
-      this.enCapa('aceras/acera principal', this.crearCinta(aceraP, '#a9aaa8', 0, 0));
-      if (!union) this.enCapa('aceras/acera local', this.crearCinta(aceraL, '#b4b5b2', 0, 0));
+      this.enCapa('aceras/acera principal', this.teselar(this.crearCinta(aceraP, '#a9aaa8', 0, 0)));
+      if (!union) this.enCapa('aceras/acera local', this.teselar(this.crearCinta(aceraL, '#b4b5b2', 0, 0)));
     } else {
       // acera / cuneta: la misma cinta, más ancha y apenas por debajo, en gris claro
-      this.enCapa('aceras/cuneta principal', this.crearCinta({ ...principal, pos: this.ensanchar(principal.pos, 1.3) }, '#a9aaa8', 1, 0));
-      this.enCapa('aceras/cuneta local', this.crearCinta({ ...local, pos: this.ensanchar(local.pos, 1.35) }, '#b4b5b2', 1, 0));
-      this.enCapa('aceras/acera principal', this.crearCinta(aceraP, '#a9aaa8', 1, 0));
-      this.enCapa('aceras/acera local', this.crearCinta(aceraL, '#b4b5b2', 1, 0));
+      this.enCapa('aceras/cuneta principal', this.teselar(this.crearCinta({ ...principal, pos: this.ensanchar(principal.pos, 1.3) }, '#a9aaa8', 1, 0)));
+      this.enCapa('aceras/cuneta local', this.teselar(this.crearCinta({ ...local, pos: this.ensanchar(local.pos, 1.35) }, '#b4b5b2', 1, 0)));
+      this.enCapa('aceras/acera principal', this.teselar(this.crearCinta(aceraP, '#a9aaa8', 1, 0)));
+      this.enCapa('aceras/acera local', this.teselar(this.crearCinta(aceraL, '#b4b5b2', 1, 0)));
     }
     // asfalto con sus rayas
-    this.enCapa('franjas/carriles principales con rayas', this.crearCinta(principal, '', 0, 1, this.texturaVia('principal')));
-    this.enCapa('franjas/carriles locales con rayas', this.crearCinta(local, '', 0, 1, this.texturaVia('local')));
+    this.enCapa('franjas/carriles principales con rayas', this.teselar(this.crearCinta(principal, '', 0, 1, this.texturaVia('principal'))));
+    this.enCapa('franjas/carriles locales con rayas', this.teselar(this.crearCinta(local, '', 0, 1, this.texturaVia('local'))));
     // el cruce de una principal queda por encima del de una local: si dos cruces vecinos se traslapan con el mismo desfase de
     // profundidad, los dos grises se pelean píxel a píxel y salen astillas
-    this.enCapa('calzada/cruces principales', this.crearCinta(asfaltoP, '#3e4146', 0, 2));
-    this.enCapa('calzada/cruces locales', this.crearCinta(asfaltoL, '#55585d', 0, 1.5));
+    this.enCapa('calzada/cruces principales', this.teselar(this.crearCinta(asfaltoP, '#3e4146', 0, 2)));
+    this.enCapa('calzada/cruces locales', this.teselar(this.crearCinta(asfaltoL, '#55585d', 0, 1.5)));
     this.enCapa('vías/sendero', this.crearCinta(sendero, '#a98f66', 0, 1));
     for (const [clase, g] of sendas) this.enCapa(`vías/senda ${clase}`, this.crearCinta(g, SENDAS[clase].color, 0, 1, clase === 'escalera' ? this.texturaEscalera() : undefined));
   }
@@ -4695,8 +4703,8 @@ export class Mapa3dComponent implements AfterViewInit {
         oi[j] = a; oi[j + 1] = b; oi[j + 2] = a + 1; oi[j + 3] = a + 1; oi[j + 4] = b; oi[j + 5] = b + 1;
       }
     }
-    this.enCapa('ríos/orilla', this.crearCinta(orilla, '#d3e2a6', 0, 0));                                                     // orilla clara
-    this.enCapa('ríos/tramo soterrado', this.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5));
+    this.enCapa('ríos/orilla', this.teselar(this.crearCinta(orilla, '#d3e2a6', 0, 0)));                                                     // orilla clara
+    this.enCapa('ríos/tramo soterrado', this.teselar(this.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5)));
     this.texturaRio = this.texturaAgua();
     const malla = this.enCapa('ríos/agua', this.crearCinta(aguaD, '', 0, 2, this.texturaRio));
     // el eje de cada par (selección con el cursor, veredas por donde pasa) se toma de la cinta de dos columnas
@@ -4705,6 +4713,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.crearHalos(agua, pre?.dh);
     this.construirConfluencias(lineasMedellin, afluentes);
     if (malla) this.teñirAgua(malla, medellin.map(([a, b]) => [a / 2 * COLUMNAS_CAUCE, b / 2 * COLUMNAS_CAUCE] as [number, number]));
+    this.teselar(malla);                                                                  // después del tinte, que cambia su material
 
     // lagos: superficie plana al nivel medio de su orilla
     for (const l of d.l ?? []) {
@@ -8257,7 +8266,7 @@ export class Mapa3dComponent implements AfterViewInit {
       geo.setAttribute('color', new THREE.Float32BufferAttribute(m.col, canales));
       geo.setIndex(m.idx);
       geo.computeVertexNormals();
-      this.enCapa('parcelas/cultivo', new THREE.Mesh(geo, material));
+      this.enCapa('parcelas/cultivo', this.teselar(new THREE.Mesh(geo, material)));
       this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, m.ids, m.pesos);
     };
     montar(suelo, 4, new THREE.MeshLambertMaterial({
@@ -11402,6 +11411,7 @@ export class Mapa3dComponent implements AfterViewInit {
     window.removeEventListener('keydown', this.alTeclaSalida);
     this.salirDeConducir();
     cancelAnimationFrame(this.animacion);
+    this.teselasCintas.liberar();
     this.controles?.dispose();
     this.terreno?.geometry.dispose();
     for (const m of this.mallasSenalizacion) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }
