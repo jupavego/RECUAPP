@@ -116,7 +116,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;   // PCFSoftShadowMap ya no existe en three r187 (avisaba y usaba este)
     el.appendChild(this.renderer.domElement);
 
     this.escena.add(new THREE.HemisphereLight(0xffffff, 0x88aa77, 1.15));
