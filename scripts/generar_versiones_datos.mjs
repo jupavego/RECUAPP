@@ -64,7 +64,8 @@ const texto = [
   '',
 ].join('\n');
 
-const actual = existsSync(destino) ? readFileSync(destino, 'utf8') : '';
+// sin \r: con core.autocrlf el archivo puede salir de git con CRLF y no por eso está desactualizado
+const actual = existsSync(destino) ? readFileSync(destino, 'utf8').replace(/\r\n/g, '\n') : '';
 if (process.argv.includes('--comprobar')) {
   if (actual !== texto) {
     console.error('versiones-datos.generado.ts está desactualizado: corre node scripts/generar_versiones_datos.mjs');
