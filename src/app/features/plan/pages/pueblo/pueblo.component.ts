@@ -556,7 +556,7 @@ export class PuebloComponent implements AfterViewInit {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     el.appendChild(this.renderer.domElement);
 
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x88aa77, 1.2);
