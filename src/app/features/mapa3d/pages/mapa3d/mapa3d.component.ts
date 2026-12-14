@@ -34,6 +34,7 @@ import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
 import { MedirCarga } from '../../utils/medir-carga';
+import { urlDatos } from '../../../../core/datos/url-datos';
 
 /** Municipio de la prueba de concepto (mismo id que en public/data/mapa). */
 const ID_MUNICIPIO = 49;
@@ -2777,7 +2778,7 @@ export class Mapa3dComponent implements AfterViewInit {
       relieve: this.http.get<Relieve>(`data/mapa3d/relieve-${ID_MUNICIPIO}.json`),
       muni: this.mapa.municipios$,
       terr: this.mapa.territorio(ID_MUNICIPIO),
-      foto: this.cargarImagen(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`),
+      foto: this.cargarImagen(urlDatos(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`)),
       vias: this.http.get<Compacto>(`data/mapa3d/vias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasEstado: this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       // el catastro ordenado (sin duplicados, con muros libres y la puerta de cada casa) sale del asentado, que trae las casas
@@ -9703,7 +9704,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.tiempoAvion = (tCentro - t0) / VELOCIDAD_AVION - 20;
 
     // el avión tarda ~20 s en llegar: su modelo (3,6 MB) se pide cuando ya terminó de bajar el resto de la escena
-    const pedir = setTimeout(() => new GLTFLoader().load('data/mapa3d/boeing-787.glb', gltf => grupo.add(gltf.scene)), 5000);
+    const pedir = setTimeout(() => new GLTFLoader().load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => grupo.add(gltf.scene)), 5000);
     this.destroyRef.onDestroy(() => clearTimeout(pedir));
     this.construirEstela(tCentro + 1800);
   }

@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { CATEGORIAS } from '../../../mapa/utils/puntos';
 import { VARIANTES, Variante, modelarEquipamiento } from '../../utils/equipamientos';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { urlDatos } from '../../../../core/datos/url-datos';
 import { Aura, CategoriaIcono, COLOR_INDUSTRIA, SERVICIOS, SERVICIOS_GRUPO, crearAura, crearIcono, tamanoIcono } from '../../utils/aura';
 
 /** Lo que no es un punto de interés ni una fábrica no lleva neón ni icono. */
@@ -263,7 +264,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     this.encuadrar(tam);
     if (v.nombre === 'Avión') {
       // el Boeing 787 es un modelo .glb: se carga aparte y se deja en el aire, sobre la plataforma
-      new GLTFLoader().load('data/mapa3d/boeing-787.glb', gltf => {
+      new GLTFLoader().load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => {
         if (this.modelo !== grupo) return;
         const caja = new THREE.Box3().setFromObject(gltf.scene);
         gltf.scene.position.y = 8 - caja.min.y;
