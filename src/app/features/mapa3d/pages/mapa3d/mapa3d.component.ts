@@ -5,7 +5,7 @@ import { PERIODO_CERCA, crearTexturaCercas, filaCerca } from '../../utils/cercas
 import { FAMILIAS_FACHADA, FamiliaFachada, NEGOCIOS_ATLAS, PALETAS_ATLAS, celdaBahia, celdaLocal, crearAtlasFachadas, crearTexturaTeja } from '../../utils/fachadas';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
-import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, effect, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, computed, effect, inject, isDevMode, signal, untracked } from '@angular/core';
 import { Observable, catchError, forkJoin, of, tap } from 'rxjs';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -820,6 +820,9 @@ interface ElementoRed {
 }
 /** A qué edificio señala un pin: un equipamiento, una fábrica o un edificio de servicios públicos. */
 type RefPin = { tipo: 'equip' | 'fabrica' | 'servicio'; i: number };
+/** Renglón de «Lista de lugares» (T20): una vereda (índice de pieza) o un pin. */
+interface ItemLista { clave: string; n: string; detalle: string; zona?: number; ref?: RefPin }
+interface GrupoLista { id: string; nombre: string; color: string; glifo: string; items: ItemLista[] }
 const TOLERANCIA_RED_PX = 8;
 const NOMBRE_TUBERIA: Record<string, string> = {
   a1: 'Acueducto · red primaria', a2: 'Acueducto · red secundaria', rs: 'Alcantarillado sanitario', rl: 'Alcantarillado de aguas lluvias',
@@ -1043,12 +1046,17 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
   selector: 'app-mapa3d',
   standalone: true,
   // en móvil los controles y modos arrancan plegados; al conducir o elegir salida siempre se ven (hay que poder salir)
-  host: { '[class.ctl-plegado]': '!controlesAbiertos() && !conduciendo() && !eligiendoSalida()', '[class.conduce]': 'conduciendo()' },
+  host: { '[class.ctl-plegado]': '!controlesAbiertos() && !conduciendo() && !eligiendoSalida()', '[class.conduce]': 'conduciendo()',
+    '(document:keydown.escape)': 'alEscape($event)' },
   imports: [DecimalPipe, RouterLink, CargadorComponent, FuentesLicenciasComponent],
   template: `
+    <!-- T20: el lienzo es una aplicación con nombre y foco (las flechas lo desplazan); las fichas también se abren desde «Lista de lugares» -->
     <div #lienzo class="lienzo" [class.eligiendo]="eligiendoSalida()" [class.aparece]="vistaLista()"
+         role="application" aria-label="Mapa 3D de Girardota" aria-describedby="lienzo-ayuda" tabindex="0"
          (mousedown)="alRatonAbajo($event)" (pointerdown)="capaInfo.set(null); alPulsar($event)" (pointerup)="alSoltar($event)"
          (pointerleave)="alSalir()" (contextmenu)="conduciendo() && $event.preventDefault()"></div>
+    <p id="lienzo-ayuda" class="solo-lector">Con el foco en el mapa, las flechas o W A S D lo desplazan y Shift va más rápido. Arrastra para girar y usa la rueda para acercar.
+      Para abrir la ficha de una vereda o de un lugar sin el ratón, usa el botón «Lista de lugares». Escape cierra la ficha abierta.</p>
     <div #tilt class="tilt" aria-hidden="true"></div>
     <div class="vineta" aria-hidden="true"></div>
 
@@ -1183,6 +1191,41 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
       <span aria-hidden="true">?</span>
     </button>
 
+    <!-- T20: lista de veredas y lugares para teclado y lector de pantalla; abre las mismas fichas que el clic en el 3D -->
+    <button #btnLista type="button" class="lista-btn" [class.activa]="listaAbierta()" (click)="alternarLista()"
+            [attr.aria-expanded]="listaAbierta()" aria-controls="lista-lugares" aria-label="Lista de lugares" title="Lista de lugares">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.500" cy="6" r="1.300" fill="currentColor" stroke="none"/><circle cx="4.500" cy="12" r="1.300" fill="currentColor" stroke="none"/><circle cx="4.500" cy="18" r="1.300" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    @if (listaAbierta()) {
+      <nav id="lista-lugares" class="lista-lugares" aria-labelledby="lista-lugares-t">
+        <div class="lista-lugares__cab">
+          <h2 id="lista-lugares-t">Lugares del mapa</h2>
+          <button type="button" class="lista-lugares__x" (click)="cerrarLista()" aria-label="Cerrar la lista de lugares">×</button>
+        </div>
+        <label class="lista-lugares__buscar">
+          <span>Buscar una vereda o un lugar</span>
+          <input #buscarLista type="search" [value]="filtroLista()" (input)="filtroLista.set($any($event.target).value)" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="solo-lector" role="status">{{ totalLista() }} {{ totalLista() === 1 ? 'resultado' : 'resultados' }}</p>
+        <div class="lista-lugares__grupos">
+          @for (g of gruposLista(); track g.id) {
+            <details [open]="!!filtroLista() || g.id === 'zonas'">
+              <summary><span class="medalla" [style.background]="g.color" aria-hidden="true">{{ g.glifo }}</span>{{ g.nombre }}<b>{{ g.items.length }}</b></summary>
+              <ul>
+                @for (it of g.items; track it.clave) {
+                  <li><button type="button" (click)="abrirDesdeLista(it)">{{ it.n }}@if (it.detalle) {<span class="solo-lector">, </span><small>{{ it.detalle }}</small> }</button></li>
+                }
+              </ul>
+            </details>
+          } @empty {
+            <p class="lista-lugares__vacio">{{ cargando() && !filtroLista() ? 'Los lugares aún se están cargando.' : 'Ningún lugar coincide con la búsqueda.' }}</p>
+          }
+        </div>
+      </nav>
+    }
+
     <!-- Leyendas de las capas de redes: flotan bajo el ícono de ayuda mientras la capa está encendida -->
     @if (hayRedes && redesVisibles() && !subterraneo()) {
       <div class="ley-flot" role="group" aria-label="Redes y servicios">
@@ -1212,7 +1255,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
 
     <!-- Fichas de lo seleccionado que no es una vereda con proyección: industria, red, río o zona sin datos -->
     @if (fabricaSeleccion(); as f) {
-      <aside class="pin-panel fab-panel" style="--c:#6b7280" aria-label="Detalle de la industria">
+      <aside class="pin-panel fab-panel" style="--c:#6b7280" aria-label="Detalle de la industria" tabindex="-1">
         <button type="button" class="cerrar" (click)="cerrarSeleccion()" aria-label="Cerrar detalle">×</button>
         <section class="col col-cab">
           <div class="pin-cab">
@@ -1242,7 +1285,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
         </section>
       </aside>
     } @else if (redSeleccion() || rioSeleccion() || (seleccion() && !proyeccion(seleccion()!) && !pinFicha())) {
-      <aside class="sel-chip" aria-live="polite">
+      <aside class="sel-chip" aria-live="polite" aria-label="Lo seleccionado en el mapa" tabindex="-1">
         @let rd = redSeleccion();
         @let rio = rioSeleccion();
         @let z = seleccion();
@@ -1301,7 +1344,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
 
     @if (!pinFicha() && !fabricaSeleccion() && seleccion(); as z) {
       @if (proyeccion(z); as pr) {
-        <aside class="pin-panel zona-panel" aria-label="Proyección de población de la vereda">
+        <aside class="pin-panel zona-panel" aria-label="Proyección de población de la vereda" tabindex="-1">
           <button type="button" class="cerrar" (click)="cerrarZona()" aria-label="Cerrar detalle">×</button>
           <header class="zona-tit">
             <strong>{{ pr.nombre }}</strong><span class="tipo">{{ pr.tipo }} · proyección de población</span>
@@ -1433,7 +1476,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
     }
 
     @if (pinFicha(); as p) {
-      <aside class="pin-panel lugar-panel" [style.--c]="p.color" aria-label="Detalle del lugar">
+      <aside class="pin-panel lugar-panel" [style.--c]="p.color" aria-label="Detalle del lugar" tabindex="-1">
         <button type="button" class="cerrar" (click)="cerrarPin()" aria-label="Cerrar detalle">×</button>
         <section class="col col-cab">
           @if (seleccion(); as z) {
@@ -1864,6 +1907,45 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
     .ayuda-btn:hover span { background: linear-gradient(140deg, #9BD24A, #458C2E 70%); }
     .ayuda-btn.nueva::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid #f5b400; animation: latir 1.6s ease-out infinite; }
     @keyframes latir { from { opacity: .9; transform: scale(.9); } to { opacity: 0; transform: scale(1.35); } }
+    /* T20: accesibilidad. Texto solo para lectores de pantalla; foco visible del lienzo, de las fichas y de la lista */
+    .solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .lienzo:focus { outline: none; }
+    .lienzo:focus-visible { outline: 3px solid #E0B33A; outline-offset: -3px; }
+    .pin-panel:focus, .sel-chip:focus { outline: none; }
+    .pin-panel:focus-visible, .sel-chip:focus-visible { outline: 3px solid #E0B33A; outline-offset: 2px; }
+    .lista-btn:focus-visible, .ayuda-btn:focus-visible, .lista-lugares button:focus-visible, .lista-lugares summary:focus-visible, .lista-lugares input:focus-visible,
+    .zoom button:focus-visible, .foto:focus-visible, .momento:focus-visible, .conducir:focus-visible, .pin-panel button:focus-visible, .sel-chip button:focus-visible,
+    .pin-panel a:focus-visible, .capa-info__x:focus-visible, .barra-ley .ley:focus-visible { outline: 3px solid #E0B33A; outline-offset: 2px; }
+    /* botón «Lista de lugares»: arriba a la izquierda, gemelo del de ayuda; el panel se pliega y no tapa el mapa mientras está cerrado */
+    .lista-btn { position: absolute; z-index: 11; top: 12px; left: 16px; width: 46px; height: 46px; padding: 0; display: grid; place-items: center;
+      border-radius: 50%; background: rgba(255,255,255,.86); color: #26425a; backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(30,60,90,.2); }
+    .lista-btn:hover { background: #fff; }
+    .lista-btn.activa { background: #26425a; color: #fff; }
+    .lista-lugares { position: absolute; z-index: 13; top: 66px; left: 16px; width: 290px; max-height: calc(100% - 66px - 16px); box-sizing: border-box;
+      display: flex; flex-direction: column; border-radius: 16px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px);
+      box-shadow: 0 6px 24px rgba(30,60,90,.22); font: .86rem system-ui; color: #26425a; animation: subir-det .2s ease-out; }
+    :host:has(.pin-panel) .lista-lugares { max-height: calc(100% - 66px - var(--alto-det) - 28px); }
+    .lista-lugares__cab { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 4px 14px; }
+    .lista-lugares__cab h2 { margin: 0; font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: #4d6a80; }
+    .lista-lugares__x { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: rgba(38,66,90,.1); color: #26425a; font-size: 1.2rem; line-height: 1; }
+    .lista-lugares__x:hover { background: rgba(38,66,90,.2); }
+    .lista-lugares__buscar { display: grid; gap: 3px; padding: 0 14px 8px; font-size: .74rem; font-weight: 600; color: #4d6a80; }
+    .lista-lugares__buscar input { box-sizing: border-box; width: 100%; padding: 7px 10px; border: 1px solid rgba(38,66,90,.3); border-radius: 10px; background: #fff; font: .86rem system-ui; color: #26425a; }
+    .lista-lugares__grupos { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 8px; scrollbar-width: thin; }
+    .lista-lugares details { border-top: 1px solid rgba(38,66,90,.1); }
+    .lista-lugares summary { display: flex; align-items: center; gap: 8px; padding: 7px 8px; cursor: pointer; font-weight: 700; border-radius: 8px; }
+    .lista-lugares summary:hover { background: rgba(38,66,90,.06); }
+    .lista-lugares summary b { margin-left: auto; font-size: .74rem; color: #6b8294; }
+    .lista-lugares .medalla { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; }
+    .lista-lugares ul { list-style: none; margin: 0; padding: 0 0 6px 30px; }
+    .lista-lugares li button { display: block; width: 100%; padding: 5px 8px; border-radius: 8px; background: none; color: #26425a; font: inherit; text-align: left; }
+    .lista-lugares li button:hover { background: rgba(38,66,90,.08); }
+    .lista-lugares li small { display: block; font-size: .7rem; color: #6b8294; }
+    .lista-lugares__vacio { margin: 8px; font-size: .8rem; color: #6b8294; }
+    :host(.conduce) .lista-btn, :host(.conduce) .lista-lugares { display: none !important; }
+    :host-context(body.tema-oscuro) .lista-lugares { background: rgba(22,34,28,.95); color: #eaf3e4; }
+    :host-context(body.tema-oscuro) .lista-lugares li button, :host-context(body.tema-oscuro) .lista-lugares__x { color: #eaf3e4; }
+    :host-context(body.tema-oscuro) .lista-lugares__cab h2, :host-context(body.tema-oscuro) .lista-lugares__buscar { color: #a9c3d4; }
     /* leyenda de redes encendidas, bajo el botón de ayuda */
     .ley-flot { position: absolute; z-index: 10; top: 70px; right: 16px; width: 230px; display: grid; gap: 4px; padding: 10px 12px; border-radius: 14px;
       background: rgba(255,255,255,.86); backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(30,60,90,.18); font: .78rem system-ui; color: #26425a; }
@@ -2125,6 +2207,11 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
       .barra-ley .pista::-webkit-scrollbar { display: none; }
       .barra-ley .ley-nombre { display: none; }
       .ayuda-btn { top: 8px; right: 8px; width: 42px; height: 42px; }
+      /* la leyenda ocupa la izquierda: la lista se abre desde un botón junto al de ayuda */
+      .barra-ley { max-width: calc(100% - 116px); }
+      .lista-btn { top: 8px; left: auto; right: 58px; width: 42px; height: 42px; }
+      .lista-lugares { top: 58px; left: 8px; right: 8px; width: auto; max-height: calc(100% - 58px - 8px); }
+      :host:has(.pin-panel) .lista-lugares { display: none; }
       .ley-flot { top: 58px; right: 8px; width: min(230px, calc(100% - 16px)); }
       .capa-info { left: 8px; width: min(270px, calc(100% - 68px)); }
       .sel-chip { left: 8px; max-width: calc(100% - 68px); }
@@ -3091,6 +3178,110 @@ export class Mapa3dComponent implements AfterViewInit {
     this.soltarRed();
   }
 
+  // ───────────────────────── accesibilidad (T20): lista de lugares, Escape y foco ─────────────────────────
+  @ViewChild('btnLista') private btnLista?: ElementRef<HTMLButtonElement>;
+  @ViewChild('buscarLista') private set campoBuscar(c: ElementRef<HTMLInputElement> | undefined) { if (c && this.enfocarBuscar) { this.enfocarBuscar = false; c.nativeElement.focus(); } }
+  private enfocarBuscar = false;
+  readonly listaAbierta = signal(false);
+  readonly filtroLista = signal('');
+  /** Veredas y lugares con ficha, agrupados como en la leyenda. Se rearma al abrir la lista y al terminar la carga. */
+  private readonly lugaresLista = computed(() => {
+    this.cargando();
+    return this.listaAbierta() ? untracked(() => this.armarLugares()) : [];
+  });
+  readonly gruposLista = computed(() => {
+    const norma = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const q = norma(this.filtroLista().trim());
+    const grupos = this.lugaresLista();
+    if (!q) return grupos;
+    return grupos.map(g => ({ ...g, items: g.items.filter(it => norma(`${it.n} ${it.detalle} ${g.nombre}`).includes(q)) })).filter(g => g.items.length);
+  });
+  readonly totalLista = computed(() => this.gruposLista().reduce((t, g) => t + g.items.length, 0));
+  /** Dónde estaba el foco cuando se abrió la ficha: al cerrarla (Escape o ×) vuelve allí. */
+  private focoAntesDeFicha: HTMLElement | null = null;
+  private habiaFicha = false;
+  private readonly hayFicha = computed(() => !!(this.pinFicha() || this.fabricaSeleccion() || this.seleccion() || this.redSeleccion() || this.rioSeleccion()));
+  private readonly vigilarFoco = effect(() => {
+    const hay = this.hayFicha();
+    untracked(() => {
+      if (hay && !this.habiaFicha) this.focoAntesDeFicha ??= document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
+      else if (!hay && this.habiaFicha) this.devolverFoco();
+      this.habiaFicha = hay;
+    });
+  });
+
+  alternarLista(): void { if (this.listaAbierta()) this.cerrarLista(); else { this.enfocarBuscar = true; this.listaAbierta.set(true); } }
+  cerrarLista(): void {
+    this.listaAbierta.set(false);
+    setTimeout(() => this.btnLista?.nativeElement.focus());
+  }
+
+  private armarLugares(): GrupoLista[] {
+    const grupos = new Map<string, GrupoLista>();
+    const poner = (clave: string, nombre: string, color: string, glifo: string, item: ItemLista) => {
+      const g = grupos.get(clave) ?? grupos.set(clave, { id: clave, nombre, color, glifo, items: [] }).get(clave)!;
+      g.items.push(item);
+    };
+    this.equipamientos.forEach((e, i) => {
+      const p = e.datos.p, cat = CATEGORIA.get(p.c);
+      poner(p.c, cat?.nombre ?? p.c, cat?.color ?? '#64748b', GLIFO[p.c] ?? '•', { clave: `equip:${i}`, n: p.n, detalle: p.v ?? '', ref: { tipo: 'equip', i } });
+    });
+    this.servicios.forEach((e, i) => {
+      const info = SERVICIOS.find(x => x.id === e.pin!.cat);
+      if (info) poner(info.id, info.nombre, info.color, info.glifo, { clave: `servicio:${i}`, n: e.nombre, detalle: e.pin!.tipo, ref: { tipo: 'servicio', i } });
+    });
+    this.fabricas.forEach((f, i) => poner('industria', 'Industrias', COLOR_INDUSTRIA, GLIFO.industria, { clave: `fabrica:${i}`, n: f.n, detalle: '', ref: { tipo: 'fabrica', i } }));
+    const lugares = [...grupos.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    lugares.forEach(g => g.items.sort((a, b) => a.n.localeCompare(b.n, 'es')));
+    const zonas: GrupoLista = {
+      id: 'zonas', nombre: 'Veredas y zonas', color: '#8CC63F', glifo: '🗺️',
+      items: this.piezas.map((p, i) => ({ clave: `zona:${i}`, n: p.zona.n, detalle: this.tipoDe(p.zona), zona: i }))
+        .sort((a, b) => a.n.localeCompare(b.n, 'es')),
+    };
+    return zonas.items.length ? [zonas, ...lugares] : lugares;
+  }
+
+  /** Abre la misma ficha que el clic en el 3D, lleva la cámara al sitio y pasa el foco a la ficha. */
+  abrirDesdeLista(it: ItemLista): void {
+    this.focoAntesDeFicha = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.capaInfo.set(null);
+    this.cerrarPin();
+    if (it.zona !== undefined) this.elegir(it.zona);
+    else if (it.ref) {
+      this.cerrarSeleccion();
+      this.irAPin(it.ref);
+    }
+    setTimeout(() => this.host.nativeElement.querySelector<HTMLElement>('.pin-panel, .sel-chip')?.focus());
+  }
+
+  /** Escape: cierra la ficha abierta (o la lista) y devuelve el foco a donde estaba. La conducción tiene su propio Escape. */
+  alEscape(ev: Event): void {
+    if (this.conduciendo() || this.eligiendoSalida()) return;
+    // el tutorial cierra con su propio Escape cuando tiene el foco; si se abrió solo y el foco quedó fuera, también se cierra aquí
+    if (this.tutorialAbierto()) { this.cerrarTutorial(); ev.preventDefault(); return; }
+    if (this.pinFicha()) this.cerrarPin();
+    else if (this.fabricaSeleccion() || this.redSeleccion() || this.rioSeleccion()) this.cerrarSeleccion();
+    else if (this.seleccion()) this.cerrarZona();
+    else if (this.listaAbierta()) this.cerrarLista();
+    else if (this.capaInfo()) this.capaInfo.set(null);
+    else return;
+    ev.preventDefault();
+    // la ficha de un lugar dentro de una vereda vuelve a la de la vereda: el foco pasa a ella
+    if (this.hayFicha()) setTimeout(() => this.host.nativeElement.querySelector<HTMLElement>('.pin-panel, .sel-chip')?.focus());
+  }
+
+  private devolverFoco(): void {
+    const el = this.focoAntesDeFicha;
+    this.focoAntesDeFicha = null;
+    setTimeout(() => {
+      const ahora = document.activeElement;
+      // si el usuario ya puso el foco en otro sitio (clic en el mapa, otro botón) no se le mueve
+      if (ahora && ahora !== document.body && this.host.nativeElement.contains(ahora) && !ahora.closest('.pin-panel, .sel-chip')) return;
+      const destino = el?.isConnected && el.getClientRects().length ? el : this.listaAbierta() ? this.btnLista?.nativeElement : this.lienzo.nativeElement;
+      destino?.focus({ preventScroll: true });
+    });
+  }
+
   // ───────────────────────── tutorial ─────────────────────────
   /** Niveles del tutorial: qué se puede hacer en el mapa y con qué teclas o gestos. */
   readonly pasosTutorial: readonly { emblema: string; color: string; titulo: string; texto: string; controles: { teclas: string[]; accion: string }[] }[] = [
@@ -3204,7 +3395,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.renderer.setPixelRatio(this.ratioMax);
     this.renderer.setSize(el.clientWidth, el.clientHeight);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;   // PCFSoftShadowMap ya no existe en three r187 (avisaba y usaba este)
     this.renderer.shadowMap.autoUpdate = false;
     // tone mapping: las luces fuertes (tejados al sol, fachadas blancas) se comprimen como en una foto en vez de quemarse
     // en blanco; es una operación más por píxel al final del mismo shader, sin pasadas. Neutral deja los colores medios
@@ -3278,7 +3469,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (ev.type === 'keyup') { this.flechas.delete(dir); return; }
       const t = ev.target as HTMLElement | null;
       if (ev.ctrlKey || ev.metaKey || ev.altKey || this.conduciendo() || this.tutorialAbierto() || !this.lienzoVisible
-        || t?.closest?.('input, textarea, select, [contenteditable]')) return;
+        || t?.closest?.('input, textarea, select, [contenteditable], .lista-lugares')) return;
       ev.preventDefault();
       this.flechaRapida = ev.shiftKey;
       this.flechas.add(dir);
@@ -7460,7 +7651,7 @@ export class Mapa3dComponent implements AfterViewInit {
         salieron++;
       }
     });
-    console.info(`[mapa3d] camperos de ruta: ${salieron} en ${this.centrales.length} centrales, ${destinos.length} veredas de destino`);
+    if (isDevMode()) console.info(`[mapa3d] camperos de ruta: ${salieron} en ${this.centrales.length} centrales, ${destinos.length} veredas de destino`);
   }
 
   /** Si un vehículo de ese tipo puede circular por la vía: el camión solo en principales y el FJ solo en veredas. */
@@ -7739,7 +7930,7 @@ export class Mapa3dComponent implements AfterViewInit {
           modelo.losa = dim;
           modelo.huella = dim;
           ocupadas.push({ x: px, z: pz, yaw: fijo.yaw, dim });
-          if (ajuste < 1 || px !== x0) console.info(`[mapa3d] ${p.n}: huella al ${Math.round(ajuste * 100)} % y corrida ${Math.round(Math.hypot(px - x0, pz - z0))} m para no tapar vías`);
+          if (isDevMode() && (ajuste < 1 || px !== x0)) console.info(`[mapa3d] ${p.n}: huella al ${Math.round(ajuste * 100)} % y corrida ${Math.round(Math.hypot(px - x0, pz - z0))} m para no tapar vías`);
         }
         const dentro = incluidos.get(p.n) ?? [];
         const ficha: Punto = dentro.length ? { ...p, x: [p.x, ...dentro.map(q => `${q.n}: ${q.x ?? q.t}`)].filter(Boolean).join(' · ') } : p;
@@ -7890,7 +8081,7 @@ export class Mapa3dComponent implements AfterViewInit {
       o.lon = this.lon0 + o.x / this.mLon; o.lat = this.lat0 - o.z / this.mLat;
       arreglados++;
     }
-    if (arreglados || sinArreglo.length) console.info(`[mapa3d] equipamientos despejados de la calzada: ${arreglados}${sinArreglo.length ? `; sin arreglo: ${sinArreglo.join(', ')}` : ''}`);
+    if (isDevMode() && (arreglados || sinArreglo.length)) console.info(`[mapa3d] equipamientos despejados de la calzada: ${arreglados}${sinArreglo.length ? `; sin arreglo: ${sinArreglo.join(', ')}` : ''}`);
   }
 
   /** Las bodegas de las fábricas (contorno real del catastro o su radio) tampoco pisan la calzada: se corren hasta DESPEJE_CORRIDA m. */
@@ -7911,7 +8102,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const libre = (dx: number, dz: number) => muestras.every(([a, b]) => borde(f.x + dx + a, f.z + dz + b) >= DESPEJE);
       if (libre(0, 0)) continue;
       const c = corridas.find(([dx, dz]) => libre(dx, dz));
-      if (!c) { console.info(`[mapa3d] ${f.n}: pisa la calzada y no cabe corriéndola ${DESPEJE_CORRIDA} m`); continue; }
+      if (!c) { if (isDevMode()) console.info(`[mapa3d] ${f.n}: pisa la calzada y no cabe corriéndola ${DESPEJE_CORRIDA} m`); continue; }
       f.x += c[0]; f.z += c[1];
       f.lon = this.lon0 + f.x / this.mLon; f.lat = this.lat0 - f.z / this.mLat;
     }
