@@ -1,0 +1,103 @@
+{
+ "fecha": "2026-12-14 10:22",
+ "dist": "dist/t16-antes/browser",
+ "uso_3_13s": {
+  "ventana_s": [
+   3,
+   13
+  ],
+  "fps": 30.0,
+  "cpu_pct_nucleo": {
+   "pestana": 44.6,
+   "gpu": 24.0,
+   "resto": 0.6,
+   "total": 69.2
+  }
+ },
+ "reposo_25_45s": {
+  "ventana_s": [
+   25,
+   45
+  ],
+  "fps": 29.8,
+  "cpu_pct_nucleo": {
+   "pestana": 46.8,
+   "gpu": 27.9,
+   "resto": 1.4,
+   "total": 76.1
+  }
+ },
+ "anim_reposo": {
+  "agua_por_s": 0.6008,
+  "pajaros_por_s": 1.001
+ },
+ "despertar": [
+  {
+   "primer_cuadro_ms": 17.3,
+   "fps_1s": 30
+  },
+  {
+   "primer_cuadro_ms": 1.5,
+   "fps_1s": 30
+  },
+  {
+   "primer_cuadro_ms": 18.7,
+   "fps_1s": 30
+  },
+  {
+   "primer_cuadro_ms": 18.3,
+   "fps_1s": 30
+  },
+  {
+   "primer_cuadro_ms": 2.3,
+   "fps_1s": 30
+  }
+ ],
+ "anim_uso": {
+  "agua_por_s": 0.6006,
+  "pajaros_por_s": 1.001
+ },
+ "oculta_5s_cuadros": 163,
+ "al_volver_1s_cuadros": 30,
+ "foto_reposo_25_35s": {
+  "ventana_s": [
+   25,
+   35
+  ],
+  "fps": 30.0,
+  "cpu_pct_nucleo": {
+   "pestana": 44.2,
+   "gpu": 25.8,
+   "resto": 0.5,
+   "total": 70.5
+  }
+ },
+ "pleno_reposo_25_35s": {
+  "ventana_s": [
+   25,
+   35
+  ],
+  "fps": 30.0,
+  "cpu_pct_nucleo": {
+   "pestana": 45.2,
+   "gpu": 26.0,
+   "resto": 0.6,
+   "total": 71.8
+  }
+ },
+ "perf_reposo_25_35s": {
+  "ventana_s": [
+   25,
+   35
+  ],
+  "fps": 30.0,
+  "cpu_pct_nucleo": {
+   "pestana": 45.8,
+   "gpu": 26.6,
+   "resto": 0.8,
+   "total": 73.2
+  }
+ },
+ "pico_chromium_mb": 3452,
+ "errores": []
+}
