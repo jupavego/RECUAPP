@@ -1,0 +1,2000 @@
+{
+ "fecha": "2026-12-14 02:13",
+ "mbps": 0,
+ "corridas": [
+  {
+   "inicio": 1764.2000000476837,
+   "datos": 2437.100000023842,
+   "listo": 24667.799999952316,
+   "primerCuadro": 5855.399999976158,
+   "completo": 25168.700000047684,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 672.8999999761581,
+     "desde": 1764.2000000476837
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 10.699999928474426,
+     "desde": 2437.100000023842
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1638.2000000476837,
+     "desde": 2447.7999999523163
+    },
+    {
+     "nombre": "rasante e industrias (ubicar)",
+     "ms": 531.2000000476837,
+     "desde": 4086
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 4091.1999999284744,
+     "desde": 1764.2000000476837
+    },
+    {
+     "nombre": "equipamientos (ubicar) y plazas",
+     "ms": 2645.2999999523163,
+     "desde": 4617.200000047684
+    },
+    {
+     "nombre": "vías",
+     "ms": 1255.8999999761581,
+     "desde": 7262.5
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 323.89999997615814,
+     "desde": 8518.399999976158
+    },
+    {
+     "nombre": "cauces",
+     "ms": 4135.400000095367,
+     "desde": 8842.299999952316
+    },
+    {
+     "nombre": "estructuras viales, puentes, señales, tráfico",
+     "ms": 487.89999997615814,
+     "desde": 12977.700000047684
+    },
+    {
+     "nombre": "industrias y equipamientos (modelos)",
+     "ms": 780.5,
+     "desde": 13465.600000023842
+    },
+    {
+     "nombre": "tanques, infraestructura, pines",
+     "ms": 98.69999992847443,
+     "desde": 14246.100000023842
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 2251.8000000715256,
+     "desde": 14344.799999952316
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 1596.2999999523163,
+     "desde": 16596.600000023842
+    },
+    {
+     "nombre": "jardines, cercas, piscinas, canchas",
+     "ms": 1291.8000000715256,
+     "desde": 18192.899999976158
+    },
+    {
+     "nombre": "árboles de jardín y de calle",
+     "ms": 2138.399999976158,
+     "desde": 19484.700000047684
+    },
+    {
+     "nombre": "vegetación",
+     "ms": 1679.8999999761581,
+     "desde": 21623.100000023842
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 1186.3999999761581,
+     "desde": 23303
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/rasante-49.json",
+     "inicio": 8.699999928474426,
+     "fin": 525.1999999284744,
+     "ms": 516.5,
+     "kb": 4931.9462890625
+    },
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 24.5,
+     "fin": 504.7999999523163,
+     "ms": 480.2999999523163,
+     "kb": 1529.9130859375
+    },
+    {
+     "archivo": "data/mapa3d/calzada-49.json",
+     "inicio": 9.5,
+     "fin": 487.09999990463257,
+     "ms": 477.59999990463257,
+     "kb": 3425.873046875
+    },
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 8,
+     "fin": 474.2999999523163,
+     "ms": 466.2999999523163,
+     "kb": 3350.1328125
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 24,
+     "fin": 480.59999990463257,
+     "ms": 456.59999990463257,
+     "kb": 6.7333984375
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 21.59999990463257,
+     "fin": 474.5,
+     "ms": 452.90000009536743,
+     "kb": 11.4951171875
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 22.299999952316284,
+     "fin": 473.1999999284744,
+     "ms": 450.89999997615814,
+     "kb": 3.3291015625
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 23.199999928474426,
+     "fin": 472.89999997615814,
+     "ms": 449.7000000476837,
+     "kb": 1.0712890625
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 20.199999928474426,
+     "fin": 456.5,
+     "ms": 436.3000000715256,
+     "kb": 5.7587890625
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 20.899999976158142,
+     "fin": 457.09999990463257,
+     "ms": 436.1999999284744,
+     "kb": 7.5595703125
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 19.399999976158142,
+     "fin": 454.59999990463257,
+     "ms": 435.1999999284744,
+     "kb": 4.0400390625
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 18.5,
+     "fin": 448.2999999523163,
+     "ms": 429.7999999523163,
+     "kb": 33.14453125
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 17.399999976158142,
+     "fin": 446.6999999284744,
+     "ms": 429.2999999523163,
+     "kb": 67.9736328125
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 14.599999904632568,
+     "fin": 442.6999999284744,
+     "ms": 428.10000002384186,
+     "kb": 1788.7685546875
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 15.199999928474426,
+     "fin": 429.89999997615814,
+     "ms": 414.7000000476837,
+     "kb": 774.076171875
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 16.5,
+     "fin": 427.5,
+     "ms": 411,
+     "kb": 5.783203125
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 15.899999976158142,
+     "fin": 412.6999999284744,
+     "ms": 396.7999999523163,
+     "kb": 165.4306640625
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 13.799999952316284,
+     "fin": 391.39999997615814,
+     "ms": 377.60000002384186,
+     "kb": 44.427734375
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 13,
+     "fin": 381,
+     "ms": 368,
+     "kb": 50.6162109375
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 11.799999952316284,
+     "fin": 365.1999999284744,
+     "ms": 353.39999997615814,
+     "kb": 77.08203125
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 11,
+     "fin": 361.7999999523163,
+     "ms": 350.7999999523163,
+     "kb": 18.654296875
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 10.299999952316284,
+     "fin": 349.89999997615814,
+     "ms": 339.60000002384186,
+     "kb": 94.734375
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 6.5,
+     "fin": 333.09999990463257,
+     "ms": 326.59999990463257,
+     "kb": 245.3017578125
+    },
+    {
+     "archivo": "data/mapa3d/vias-estado-49.json",
+     "inicio": 7.199999928474426,
+     "fin": 332,
+     "ms": 324.8000000715256,
+     "kb": 165.3681640625
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 4.599999904632568,
+     "fin": 328.7999999523163,
+     "ms": 324.2000000476837,
+     "kb": 180.9228515625
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 3.899999976158142,
+     "fin": 257.89999997615814,
+     "ms": 254,
+     "kb": 863.4658203125
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 5.399999976158142,
+     "fin": 159.79999995231628,
+     "ms": 154.39999997615814,
+     "kb": 7.060546875
+    }
+   ],
+   "fuentes": {
+    "edad": 12,
+    "terr": 249.79999995231628,
+    "relieve": 307.59999990463257,
+    "muni": 343.59999990463257,
+    "viasEstado": 363.1999999284744,
+    "vias": 365.89999997615814,
+    "cauces": 439.09999990463257,
+    "industrias": 487.7999999523163,
+    "poblacion": 494.7999999523163,
+    "puntos": 504.1999999284744,
+    "edificios": 553.5,
+    "zonasPlan": 562.7999999523163,
+    "viasMeta": 568.0999999046326,
+    "piscinas": 569.0999999046326,
+    "canchas": 569.5999999046326,
+    "parcelas": 570.2999999523163,
+    "industriasCat": 570.7999999523163,
+    "jardines": 579.7999999523163,
+    "tanques": 583.7999999523163,
+    "instalaciones": 584.0999999046326,
+    "infra": 584.5,
+    "cercas": 589.8999999761581,
+    "ajustes": 592.0999999046326,
+    "cantera": 592.8999999761581,
+    "senales": 593.3999999761581,
+    "calzada": 616.5,
+    "foto": 629.1999999284744,
+    "rasante": 672.0999999046326
+   },
+   "hiloCalzada": {
+    "envio": 685.3999999761581,
+    "enviado": 713,
+    "respuesta": 11711.899999976158
+   },
+   "reloj_s": 26.4,
+   "vuelta": 1,
+   "estado": "frio",
+   "mbps": 0
+  },
+  {
+   "inicio": 866.7000000476837,
+   "datos": 1248.2000000476837,
+   "listo": 22889,
+   "primerCuadro": 3596.399999976158,
+   "completo": 23150.399999976158,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 381.5,
+     "desde": 866.7000000476837
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 10.799999952316284,
+     "desde": 1248.2000000476837
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1293.2000000476837,
+     "desde": 1259
+    },
+    {
+     "nombre": "rasante e industrias (ubicar)",
+     "ms": 366.7999999523163,
+     "desde": 2552.2000000476837
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 2729.6999999284744,
+     "desde": 866.7000000476837
+    },
+    {
+     "nombre": "equipamientos (ubicar) y plazas",
+     "ms": 2111.399999976158,
+     "desde": 2919
+    },
+    {
+     "nombre": "vías",
+     "ms": 1161.8000000715256,
+     "desde": 5030.399999976158
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 306.39999997615814,
+     "desde": 6192.200000047684
+    },
+    {
+     "nombre": "cauces",
+     "ms": 4373.899999976158,
+     "desde": 6498.600000023842
+    },
+    {
+     "nombre": "estructuras viales, puentes, señales, tráfico",
+     "ms": 660.3000000715256,
+     "desde": 10872.5
+    },
+    {
+     "nombre": "industrias y equipamientos (modelos)",
+     "ms": 252.79999995231628,
+     "desde": 11532.800000071526
+    },
+    {
+     "nombre": "tanques, infraestructura, pines",
+     "ms": 389.39999997615814,
+     "desde": 11785.600000023842
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 2424.5,
+     "desde": 12175
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 1486.6000000238419,
+     "desde": 14599.5
+    },
+    {
+     "nombre": "jardines, cercas, piscinas, canchas",
+     "ms": 938.2999999523163,
+     "desde": 16086.100000023842
+    },
+    {
+     "nombre": "árboles de jardín y de calle",
+     "ms": 2508.9000000953674,
+     "desde": 17024.399999976158
+    },
+    {
+     "nombre": "vegetación",
+     "ms": 1715,
+     "desde": 19533.300000071526
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 1366.8999999761581,
+     "desde": 21248.300000071526
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/rasante-49.json",
+     "inicio": 7.799999952316284,
+     "fin": 184,
+     "ms": 176.20000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/calzada-49.json",
+     "inicio": 8.699999928474426,
+     "fin": 105.5,
+     "ms": 96.80000007152557,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 7,
+     "fin": 87.5,
+     "ms": 80.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 4.600000023841858,
+     "fin": 78.10000002384186,
+     "ms": 73.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 14.100000023841858,
+     "fin": 84.60000002384186,
+     "ms": 70.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 14.899999976158142,
+     "fin": 80.29999995231628,
+     "ms": 65.39999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 22.699999928474426,
+     "fin": 78.19999992847443,
+     "ms": 55.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 23.5,
+     "fin": 78.79999995231628,
+     "ms": 55.299999952316284,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 24.399999976158142,
+     "fin": 79,
+     "ms": 54.60000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 17.5,
+     "fin": 71.5,
+     "ms": 54,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 20.199999928474426,
+     "fin": 72.89999997615814,
+     "ms": 52.700000047683716,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 18.299999952316284,
+     "fin": 70.60000002384186,
+     "ms": 52.300000071525574,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 21,
+     "fin": 73.29999995231628,
+     "ms": 52.299999952316284,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 19.399999976158142,
+     "fin": 71.10000002384186,
+     "ms": 51.700000047683716,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 21.899999976158142,
+     "fin": 73.10000002384186,
+     "ms": 51.200000047683716,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 15.799999952316284,
+     "fin": 66.39999997615814,
+     "ms": 50.60000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 13.199999928474426,
+     "fin": 49.299999952316284,
+     "ms": 36.10000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 16.600000023841858,
+     "fin": 52.39999997615814,
+     "ms": 35.799999952316284,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 12.299999952316284,
+     "fin": 47.39999997615814,
+     "ms": 35.10000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 11.100000023841858,
+     "fin": 44.299999952316284,
+     "ms": 33.199999928474426,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 9.5,
+     "fin": 39.10000002384186,
+     "ms": 29.600000023841858,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 10.399999976158142,
+     "fin": 38.5,
+     "ms": 28.100000023841858,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-estado-49.json",
+     "inicio": 6.299999952316284,
+     "fin": 31.799999952316284,
+     "ms": 25.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 3.799999952316284,
+     "fin": 22.899999976158142,
+     "ms": 19.100000023841858,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 2.100000023841858,
+     "fin": 19.199999928474426,
+     "ms": 17.09999990463257,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 5.299999952316284,
+     "fin": 19.100000023841858,
+     "ms": 13.800000071525574,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 2.899999976158142,
+     "fin": 14.899999976158142,
+     "ms": 12,
+     "kb": 0.29296875
+    }
+   ],
+   "fuentes": {
+    "edad": 11.199999928474426,
+    "relieve": 51.60000002384186,
+    "muni": 54.10000002384186,
+    "vias": 56.60000002384186,
+    "viasEstado": 58.299999952316284,
+    "terr": 59.299999952316284,
+    "cauces": 63,
+    "industrias": 64.79999995231628,
+    "poblacion": 66.5,
+    "puntos": 71.5,
+    "zonasPlan": 73.10000002384186,
+    "senales": 74.60000002384186,
+    "cantera": 81,
+    "canchas": 83.69999992847443,
+    "parcelas": 90.89999997615814,
+    "infra": 91.29999995231628,
+    "industriasCat": 91.79999995231628,
+    "viasMeta": 95.5,
+    "instalaciones": 100.5,
+    "piscinas": 100.89999997615814,
+    "tanques": 101.19999992847443,
+    "foto": 101.5,
+    "ajustes": 101.79999995231628,
+    "cercas": 110.5,
+    "jardines": 130.79999995231628,
+    "edificios": 173.60000002384186,
+    "calzada": 341.10000002384186,
+    "rasante": 381.2999999523163
+   },
+   "hiloCalzada": {
+    "envio": 393.6999999284744,
+    "enviado": 420.2999999523163,
+    "respuesta": 10027
+   },
+   "reloj_s": 24.5,
+   "vuelta": 1,
+   "estado": "caliente",
+   "mbps": 0
+  },
+  {
+   "inicio": 1416.1000000238419,
+   "datos": 1735.7999999523163,
+   "listo": 23545.100000023842,
+   "primerCuadro": 4685.899999976158,
+   "completo": 24134.399999976158,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 319.6999999284744,
+     "desde": 1416.1000000238419
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 12.700000047683716,
+     "desde": 1735.7999999523163
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1277.5,
+     "desde": 1748.5
+    },
+    {
+     "nombre": "rasante e industrias (ubicar)",
+     "ms": 463.10000002384186,
+     "desde": 3026
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 3269.7999999523163,
+     "desde": 1416.1000000238419
+    },
+    {
+     "nombre": "equipamientos (ubicar) y plazas",
+     "ms": 2552.1999999284744,
+     "desde": 3489.100000023842
+    },
+    {
+     "nombre": "vías",
+     "ms": 1158.3000000715256,
+     "desde": 6041.299999952316
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 312.39999997615814,
+     "desde": 7199.600000023842
+    },
+    {
+     "nombre": "cauces",
+     "ms": 4116.399999976158,
+     "desde": 7512
+    },
+    {
+     "nombre": "estructuras viales, puentes, señales, tráfico",
+     "ms": 548.2000000476837,
+     "desde": 11628.399999976158
+    },
+    {
+     "nombre": "industrias y equipamientos (modelos)",
+     "ms": 756.3999999761581,
+     "desde": 12176.600000023842
+    },
+    {
+     "nombre": "tanques, infraestructura, pines",
+     "ms": 103.39999997615814,
+     "desde": 12933
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 2251,
+     "desde": 13036.399999976158
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 1620.8999999761581,
+     "desde": 15287.399999976158
+    },
+    {
+     "nombre": "jardines, cercas, piscinas, canchas",
+     "ms": 1479.2000000476837,
+     "desde": 16908.299999952316
+    },
+    {
+     "nombre": "árboles de jardín y de calle",
+     "ms": 2089.2999999523163,
+     "desde": 18387.5
+    },
+    {
+     "nombre": "vegetación",
+     "ms": 1661.3000000715256,
+     "desde": 20476.799999952316
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 1171.6000000238419,
+     "desde": 22138.100000023842
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/rasante-49.json",
+     "inicio": 7.299999952316284,
+     "fin": 204.60000002384186,
+     "ms": 197.30000007152557,
+     "kb": 4931.9462890625
+    },
+    {
+     "archivo": "data/mapa3d/calzada-49.json",
+     "inicio": 8.299999952316284,
+     "fin": 155.39999997615814,
+     "ms": 147.10000002384186,
+     "kb": 3425.873046875
+    },
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 6.5,
+     "fin": 149.60000002384186,
+     "ms": 143.10000002384186,
+     "kb": 3350.1328125
+    },
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 23.199999928474426,
+     "fin": 102.79999995231628,
+     "ms": 79.60000002384186,
+     "kb": 1529.9130859375
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 22.699999928474426,
+     "fin": 99,
+     "ms": 76.30000007152557,
+     "kb": 6.7333984375
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 21.899999976158142,
+     "fin": 97.79999995231628,
+     "ms": 75.89999997615814,
+     "kb": 1.0712890625
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 19.600000023841858,
+     "fin": 92.89999997615814,
+     "ms": 73.29999995231628,
+     "kb": 7.5595703125
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 20.399999976158142,
+     "fin": 92.69999992847443,
+     "ms": 72.29999995231628,
+     "kb": 11.4951171875
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 21.100000023841858,
+     "fin": 92.10000002384186,
+     "ms": 71,
+     "kb": 3.3291015625
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 13.399999976158142,
+     "fin": 84.10000002384186,
+     "ms": 70.70000004768372,
+     "kb": 1788.7685546875
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 18,
+     "fin": 82.39999997615814,
+     "ms": 64.39999997615814,
+     "kb": 4.0400390625
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 18.799999952316284,
+     "fin": 83,
+     "ms": 64.20000004768372,
+     "kb": 5.7587890625
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 17.299999952316284,
+     "fin": 79.60000002384186,
+     "ms": 62.300000071525574,
+     "kb": 33.14453125
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 16.5,
+     "fin": 78.19999992847443,
+     "ms": 61.699999928474426,
+     "kb": 67.9736328125
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 15.699999928474426,
+     "fin": 75.29999995231628,
+     "ms": 59.60000002384186,
+     "kb": 5.783203125
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 14.199999928474426,
+     "fin": 72.19999992847443,
+     "ms": 58,
+     "kb": 774.076171875
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 14.899999976158142,
+     "fin": 69.60000002384186,
+     "ms": 54.700000047683716,
+     "kb": 165.4306640625
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 12.699999928474426,
+     "fin": 61.299999952316284,
+     "ms": 48.60000002384186,
+     "kb": 44.427734375
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 11.799999952316284,
+     "fin": 58.199999928474426,
+     "ms": 46.39999997615814,
+     "kb": 50.6162109375
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 10.799999952316284,
+     "fin": 56.199999928474426,
+     "ms": 45.39999997615814,
+     "kb": 77.08203125
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 9.299999952316284,
+     "fin": 49.199999928474426,
+     "ms": 39.89999997615814,
+     "kb": 94.734375
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 10.100000023841858,
+     "fin": 47.39999997615814,
+     "ms": 37.299999952316284,
+     "kb": 18.654296875
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 1.7999999523162842,
+     "fin": 33.199999928474426,
+     "ms": 31.399999976158142,
+     "kb": 863.4658203125
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 4.699999928474426,
+     "fin": 30.100000023841858,
+     "ms": 25.40000009536743,
+     "kb": 245.3017578125
+    },
+    {
+     "archivo": "data/mapa3d/vias-estado-49.json",
+     "inicio": 5.699999928474426,
+     "fin": 28.699999928474426,
+     "ms": 23,
+     "kb": 165.3681640625
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 2.5,
+     "fin": 17.100000023841858,
+     "ms": 14.600000023841858,
+     "kb": 180.9228515625
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 3.600000023841858,
+     "fin": 15.100000023841858,
+     "ms": 11.5,
+     "kb": 7.060546875
+    }
+   ],
+   "fuentes": {
+    "edad": 11,
+    "relieve": 104.79999995231628,
+    "muni": 107.89999997615814,
+    "terr": 109.39999997615814,
+    "vias": 112.10000002384186,
+    "viasEstado": 113.79999995231628,
+    "industrias": 123.39999997615814,
+    "cauces": 126.19999992847443,
+    "poblacion": 127.79999995231628,
+    "jardines": 176,
+    "puntos": 184.19999992847443,
+    "zonasPlan": 185,
+    "cercas": 190.89999997615814,
+    "cantera": 192.29999995231628,
+    "senales": 193.29999995231628,
+    "viasMeta": 194.10000002384186,
+    "piscinas": 194.69999992847443,
+    "canchas": 195,
+    "parcelas": 195.19999992847443,
+    "infra": 195.39999997615814,
+    "industriasCat": 195.79999995231628,
+    "instalaciones": 196,
+    "tanques": 196.19999992847443,
+    "ajustes": 196.39999997615814,
+    "foto": 203.60000002384186,
+    "edificios": 239.69999992847443,
+    "calzada": 278.6999999284744,
+    "rasante": 319
+   },
+   "hiloCalzada": {
+    "envio": 333.7999999523163,
+    "enviado": 361.2999999523163,
+    "respuesta": 10236.100000023842
+   },
+   "reloj_s": 25.3,
+   "vuelta": 2,
+   "estado": "frio",
+   "mbps": 0
+  },
+  {
+   "inicio": 912.5,
+   "datos": 1350.3999999761581,
+   "listo": 22382.799999952316,
+   "primerCuadro": 3624.1999999284744,
+   "completo": 22653,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 437.89999997615814,
+     "desde": 912.5
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 8.899999976158142,
+     "desde": 1350.3999999761581
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1271.3999999761581,
+     "desde": 1359.2999999523163
+    },
+    {
+     "nombre": "rasante e industrias (ubicar)",
+     "ms": 426.90000009536743,
+     "desde": 2630.6999999284744
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 2711.6999999284744,
+     "desde": 912.5
+    },
+    {
+     "nombre": "equipamientos (ubicar) y plazas",
+     "ms": 1943.8999999761581,
+     "desde": 3057.600000023842
+    },
+    {
+     "nombre": "vías",
+     "ms": 1149.2999999523163,
+     "desde": 5001.5
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 266.8000000715256,
+     "desde": 6150.799999952316
+    },
+    {
+     "nombre": "cauces",
+     "ms": 4321.199999928474,
+     "desde": 6417.600000023842
+    },
+    {
+     "nombre": "estructuras viales, puentes, señales, tráfico",
+     "ms": 653.5,
+     "desde": 10738.799999952316
+    },
+    {
+     "nombre": "industrias y equipamientos (modelos)",
+     "ms": 463,
+     "desde": 11392.299999952316
+    },
+    {
+     "nombre": "tanques, infraestructura, pines",
+     "ms": 79.39999997615814,
+     "desde": 11855.299999952316
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 2417.4000000953674,
+     "desde": 11934.699999928474
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 1559.8999999761581,
+     "desde": 14352.100000023842
+    },
+    {
+     "nombre": "jardines, cercas, piscinas, canchas",
+     "ms": 1080.8999999761581,
+     "desde": 15912
+    },
+    {
+     "nombre": "árboles de jardín y de calle",
+     "ms": 2155.2000000476837,
+     "desde": 16992.899999976158
+    },
+    {
+     "nombre": "vegetación",
+     "ms": 1703.2999999523163,
+     "desde": 19148.100000023842
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 1306.5,
+     "desde": 20851.399999976158
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 4.199999928474426,
+     "fin": 273.5,
+     "ms": 269.3000000715256,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 13.100000023841858,
+     "fin": 238.5,
+     "ms": 225.39999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 14.799999952316284,
+     "fin": 235,
+     "ms": 220.20000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 22.899999976158142,
+     "fin": 228.69999992847443,
+     "ms": 205.79999995231628,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 21.899999976158142,
+     "fin": 226.29999995231628,
+     "ms": 204.39999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 24.699999928474426,
+     "fin": 228.79999995231628,
+     "ms": 204.10000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 20.399999976158142,
+     "fin": 208.10000002384186,
+     "ms": 187.70000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 21.100000023841858,
+     "fin": 208.29999995231628,
+     "ms": 187.19999992847443,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 19.699999928474426,
+     "fin": 206.5,
+     "ms": 186.80000007152557,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/rasante-49.json",
+     "inicio": 7.299999952316284,
+     "fin": 172.39999997615814,
+     "ms": 165.10000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 15.799999952316284,
+     "fin": 175.10000002384186,
+     "ms": 159.30000007152557,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 17.5,
+     "fin": 175.29999995231628,
+     "ms": 157.79999995231628,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 19.100000023841858,
+     "fin": 176.39999997615814,
+     "ms": 157.29999995231628,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 18.299999952316284,
+     "fin": 175,
+     "ms": 156.70000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 12.199999928474426,
+     "fin": 167.5,
+     "ms": 155.30000007152557,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 16.699999928474426,
+     "fin": 171.89999997615814,
+     "ms": 155.20000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 10.5,
+     "fin": 162.29999995231628,
+     "ms": 151.79999995231628,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 9.799999952316284,
+     "fin": 161.39999997615814,
+     "ms": 151.60000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 11.299999952316284,
+     "fin": 162.5,
+     "ms": 151.20000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/calzada-49.json",
+     "inicio": 8.299999952316284,
+     "fin": 124,
+     "ms": 115.70000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 9,
+     "fin": 120.60000002384186,
+     "ms": 111.60000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 6.399999976158142,
+     "fin": 115.60000002384186,
+     "ms": 109.20000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 1.7999999523162842,
+     "fin": 82.19999992847443,
+     "ms": 80.39999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 2.600000023841858,
+     "fin": 79.29999995231628,
+     "ms": 76.69999992847443,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 3.399999976158142,
+     "fin": 78.79999995231628,
+     "ms": 75.39999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 5,
+     "fin": 76,
+     "ms": 71,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-estado-49.json",
+     "inicio": 5.699999928474426,
+     "fin": 75.60000002384186,
+     "ms": 69.90000009536743,
+     "kb": 0.29296875
+    }
+   ],
+   "fuentes": {
+    "edad": 10.5,
+    "viasEstado": 77.79999995231628,
+    "vias": 80.39999997615814,
+    "muni": 82.5,
+    "terr": 83.19999992847443,
+    "relieve": 87.5,
+    "cauces": 129.5,
+    "edificios": 156.5,
+    "calzada": 207.79999995231628,
+    "industrias": 219.19999992847443,
+    "poblacion": 220.79999995231628,
+    "puntos": 222.29999995231628,
+    "zonasPlan": 224.60000002384186,
+    "cantera": 229.10000002384186,
+    "senales": 229.89999997615814,
+    "viasMeta": 231.19999992847443,
+    "rasante": 391.89999997615814,
+    "piscinas": 411.10000002384186,
+    "parcelas": 411.5,
+    "industriasCat": 411.89999997615814,
+    "infra": 412.2999999523163,
+    "canchas": 412.60000002384186,
+    "instalaciones": 412.7999999523163,
+    "tanques": 413.10000002384186,
+    "ajustes": 413.39999997615814,
+    "cercas": 418.60000002384186,
+    "foto": 420.60000002384186,
+    "jardines": 437.60000002384186
+   },
+   "hiloCalzada": {
+    "envio": 448.2999999523163,
+    "enviado": 475.89999997615814,
+    "respuesta": 9848.199999928474
+   },
+   "reloj_s": 24.7,
+   "vuelta": 2,
+   "estado": "caliente",
+   "mbps": 0
+  },
+  {
+   "inicio": 1471.1000000238419,
+   "datos": 1859.8999999761581,
+   "listo": 23733.5,
+   "primerCuadro": 4835.5,
+   "completo": 24299.899999976158,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 388.7999999523163,
+     "desde": 1471.1000000238419
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 10.700000047683716,
+     "desde": 1859.8999999761581
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1286.2999999523163,
+     "desde": 1870.6000000238419
+    },
+    {
+     "nombre": "rasante e industrias (ubicar)",
+     "ms": 446.5,
+     "desde": 3156.899999976158
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 3364.399999976158,
+     "desde": 1471.1000000238419
+    },
+    {
+     "nombre": "equipamientos (ubicar) y plazas",
+     "ms": 2589,
+     "desde": 3603.399999976158
+    },
+    {
+     "nombre": "vías",
+     "ms": 1207.2000000476837,
+     "desde": 6192.399999976158
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 303.5,
+     "desde": 7399.600000023842
+    },
+    {
+     "nombre": "cauces",
+     "ms": 4116.5,
+     "desde": 7703.100000023842
+    },
+    {
+     "nombre": "estructuras viales, puentes, señales, tráfico",
+     "ms": 568.6000000238419,
+     "desde": 11819.600000023842
+    },
+    {
+     "nombre": "industrias y equipamientos (modelos)",
+     "ms": 716.0999999046326,
+     "desde": 12388.200000047684
+    },
+    {
+     "nombre": "tanques, infraestructura, pines",
+     "ms": 96.10000002384186,
+     "desde": 13104.299999952316
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 2275.100000023842,
+     "desde": 13200.399999976158
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 1579.2999999523163,
+     "desde": 15475.5
+    },
+    {
+     "nombre": "jardines, cercas, piscinas, canchas",
+     "ms": 1404.7000000476837,
+     "desde": 17054.799999952316
+    },
+    {
+     "nombre": "árboles de jardín y de calle",
+     "ms": 2077.899999976158,
+     "desde": 18459.5
+    },
+    {
+     "nombre": "vegetación",
+     "ms": 1710.7000000476837,
+     "desde": 20537.399999976158
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 1179.3999999761581,
+     "desde": 22248.100000023842
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/rasante-49.json",
+     "inicio": 7.100000023841858,
+     "fin": 233.89999997615814,
+     "ms": 226.79999995231628,
+     "kb": 4931.9462890625
+    },
+    {
+     "archivo": "data/mapa3d/calzada-49.json",
+     "inicio": 7.899999976158142,
+     "fin": 168.89999997615814,
+     "ms": 161,
+     "kb": 3425.873046875
+    },
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 6.299999952316284,
+     "fin": 160.89999997615814,
+     "ms": 154.60000002384186,
+     "kb": 3350.1328125
+    },
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 23.299999952316284,
+     "fin": 166.89999997615814,
+     "ms": 143.60000002384186,
+     "kb": 1529.9130859375
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 22.699999928474426,
+     "fin": 135.69999992847443,
+     "ms": 113,
+     "kb": 6.7333984375
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 21.699999928474426,
+     "fin": 124.19999992847443,
+     "ms": 102.5,
+     "kb": 1.0712890625
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 20.100000023841858,
+     "fin": 113.79999995231628,
+     "ms": 93.69999992847443,
+     "kb": 11.4951171875
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 20.899999976158142,
+     "fin": 114.29999995231628,
+     "ms": 93.39999997615814,
+     "kb": 3.3291015625
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 19.199999928474426,
+     "fin": 108.69999992847443,
+     "ms": 89.5,
+     "kb": 7.5595703125
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 12.799999952316284,
+     "fin": 95.69999992847443,
+     "ms": 82.89999997615814,
+     "kb": 1788.7685546875
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 18.399999976158142,
+     "fin": 100,
+     "ms": 81.60000002384186,
+     "kb": 5.7587890625
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 17.600000023841858,
+     "fin": 98.89999997615814,
+     "ms": 81.29999995231628,
+     "kb": 4.0400390625
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 16.699999928474426,
+     "fin": 93.79999995231628,
+     "ms": 77.10000002384186,
+     "kb": 33.14453125
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 16,
+     "fin": 92.19999992847443,
+     "ms": 76.19999992847443,
+     "kb": 67.9736328125
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 15.100000023841858,
+     "fin": 87.60000002384186,
+     "ms": 72.5,
+     "kb": 5.783203125
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 13.600000023841858,
+     "fin": 84.60000002384186,
+     "ms": 71,
+     "kb": 774.076171875
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 14.399999976158142,
+     "fin": 80,
+     "ms": 65.60000002384186,
+     "kb": 165.4306640625
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 11.899999976158142,
+     "fin": 72,
+     "ms": 60.10000002384186,
+     "kb": 44.427734375
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 11.199999928474426,
+     "fin": 71.10000002384186,
+     "ms": 59.90000009536743,
+     "kb": 50.6162109375
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 10.199999928474426,
+     "fin": 67.39999997615814,
+     "ms": 57.200000047683716,
+     "kb": 77.08203125
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 9.5,
+     "fin": 61.199999928474426,
+     "ms": 51.699999928474426,
+     "kb": 18.654296875
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 8.699999928474426,
+     "fin": 53.199999928474426,
+     "ms": 44.5,
+     "kb": 94.734375
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 1.6999999284744263,
+     "fin": 31.899999976158142,
+     "ms": 30.200000047683716,
+     "kb": 863.4658203125
+    },
+    {
+     "archivo": "data/mapa3d/vias-estado-49.json",
+     "inicio": 5.399999976158142,
+     "fin": 27.399999976158142,
+     "ms": 22,
+     "kb": 165.3681640625
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 4.699999928474426,
+     "fin": 25.399999976158142,
+     "ms": 20.700000047683716,
+     "kb": 245.3017578125
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 3.5,
+     "fin": 19.699999928474426,
+     "ms": 16.199999928474426,
+     "kb": 7.060546875
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 2.5,
+     "fin": 17.899999976158142,
+     "ms": 15.399999976158142,
+     "kb": 180.9228515625
+    }
+   ],
+   "fuentes": {
+    "edad": 10.299999952316284,
+    "relieve": 104.89999997615814,
+    "muni": 108.60000002384186,
+    "vias": 111.29999995231628,
+    "terr": 112.29999995231628,
+    "viasEstado": 113.60000002384186,
+    "cauces": 206.69999992847443,
+    "industrias": 233.69999992847443,
+    "poblacion": 235,
+    "puntos": 235.89999997615814,
+    "zonasPlan": 236.69999992847443,
+    "jardines": 251,
+    "cercas": 260.2999999523163,
+    "cantera": 262.39999997615814,
+    "senales": 263,
+    "viasMeta": 263.6999999284744,
+    "piscinas": 264.1999999284744,
+    "canchas": 264.39999997615814,
+    "parcelas": 264.6999999284744,
+    "industriasCat": 265,
+    "infra": 265.10000002384186,
+    "instalaciones": 265.5,
+    "tanques": 265.6999999284744,
+    "ajustes": 265.89999997615814,
+    "foto": 266.1999999284744,
+    "edificios": 300,
+    "calzada": 341,
+    "rasante": 388.1999999284744
+   },
+   "hiloCalzada": {
+    "envio": 401.10000002384186,
+    "enviado": 428.89999997615814,
+    "respuesta": 10407.199999928474
+   },
+   "reloj_s": 25.4,
+   "vuelta": 3,
+   "estado": "frio",
+   "mbps": 0
+  },
+  {
+   "inicio": 896.8999999761581,
+   "datos": 1159.6000000238419,
+   "listo": 21024,
+   "primerCuadro": 3298,
+   "completo": 21376.399999976158,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 262.7000000476837,
+     "desde": 896.8999999761581
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 12,
+     "desde": 1159.6000000238419
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1082.7000000476837,
+     "desde": 1171.6000000238419
+    },
+    {
+     "nombre": "rasante e industrias (ubicar)",
+     "ms": 371.39999997615814,
+     "desde": 2254.3000000715256
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 2401.100000023842,
+     "desde": 896.8999999761581
+    },
+    {
+     "nombre": "equipamientos (ubicar) y plazas",
+     "ms": 2096,
+     "desde": 2625.7000000476837
+    },
+    {
+     "nombre": "vías",
+     "ms": 1169.6999999284744,
+     "desde": 4721.700000047684
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 277.60000002384186,
+     "desde": 5891.399999976158
+    },
+    {
+     "nombre": "cauces",
+     "ms": 4073.7000000476837,
+     "desde": 6169
+    },
+    {
+     "nombre": "estructuras viales, puentes, señales, tráfico",
+     "ms": 517.1999999284744,
+     "desde": 10242.700000047684
+    },
+    {
+     "nombre": "industrias y equipamientos (modelos)",
+     "ms": 448.5,
+     "desde": 10759.899999976158
+    },
+    {
+     "nombre": "tanques, infraestructura, pines",
+     "ms": 92.30000007152557,
+     "desde": 11208.399999976158
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 2129.100000023842,
+     "desde": 11300.700000047684
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 1665.5999999046326,
+     "desde": 13429.800000071526
+    },
+    {
+     "nombre": "jardines, cercas, piscinas, canchas",
+     "ms": 964.2000000476837,
+     "desde": 15095.399999976158
+    },
+    {
+     "nombre": "árboles de jardín y de calle",
+     "ms": 1997.7999999523163,
+     "desde": 16059.600000023842
+    },
+    {
+     "nombre": "vegetación",
+     "ms": 1663.5,
+     "desde": 18057.399999976158
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 1191.8000000715256,
+     "desde": 19720.899999976158
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/rasante-49.json",
+     "inicio": 7.200000047683716,
+     "fin": 135.40000009536743,
+     "ms": 128.20000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/calzada-49.json",
+     "inicio": 8,
+     "fin": 103.70000004768372,
+     "ms": 95.70000004768372,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 6.300000071525574,
+     "fin": 95.20000004768372,
+     "ms": 88.89999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 25.200000047683716,
+     "fin": 88.10000002384186,
+     "ms": 62.89999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 23.5,
+     "fin": 85.10000002384186,
+     "ms": 61.60000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 20.200000047683716,
+     "fin": 81.70000004768372,
+     "ms": 61.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 22.600000023841858,
+     "fin": 83.70000004768372,
+     "ms": 61.10000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 24.40000009536743,
+     "fin": 85.30000007152557,
+     "ms": 60.89999997615814,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 21.800000071525574,
+     "fin": 81.5,
+     "ms": 59.699999928474426,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 19.5,
+     "fin": 78.60000002384186,
+     "ms": 59.10000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 21.100000023841858,
+     "fin": 79.90000009536743,
+     "ms": 58.800000071525574,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 18.600000023841858,
+     "fin": 77.20000004768372,
+     "ms": 58.60000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 17.600000023841858,
+     "fin": 72.60000002384186,
+     "ms": 55,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 16.800000071525574,
+     "fin": 69.5,
+     "ms": 52.699999928474426,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 13.700000047683716,
+     "fin": 65.20000004768372,
+     "ms": 51.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 14.800000071525574,
+     "fin": 64.90000009536743,
+     "ms": 50.10000002384186,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 15.800000071525574,
+     "fin": 61.300000071525574,
+     "ms": 45.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 1.600000023841858,
+     "fin": 40.10000002384186,
+     "ms": 38.5,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 10.800000071525574,
+     "fin": 42.700000047683716,
+     "ms": 31.899999976158142,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 9,
+     "fin": 39.90000009536743,
+     "ms": 30.90000009536743,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 13,
+     "fin": 41.10000002384186,
+     "ms": 28.100000023841858,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-estado-49.json",
+     "inicio": 5.300000071525574,
+     "fin": 33,
+     "ms": 27.699999928474426,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 4.400000095367432,
+     "fin": 30.700000047683716,
+     "ms": 26.299999952316284,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 9.900000095367432,
+     "fin": 35.700000047683716,
+     "ms": 25.799999952316284,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 12.100000023841858,
+     "fin": 37.800000071525574,
+     "ms": 25.700000047683716,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 2.4000000953674316,
+     "fin": 16.5,
+     "ms": 14.099999904632568,
+     "kb": 0.29296875
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 3.4000000953674316,
+     "fin": 14,
+     "ms": 10.599999904632568,
+     "kb": 0.29296875
+    }
+   ],
+   "fuentes": {
+    "edad": 11,
+    "relieve": 52.60000002384186,
+    "muni": 55.800000071525574,
+    "terr": 56.60000002384186,
+    "vias": 59.200000047683716,
+    "viasEstado": 61,
+    "industrias": 69,
+    "cauces": 70.40000009536743,
+    "puntos": 71.60000002384186,
+    "poblacion": 73.10000002384186,
+    "zonasPlan": 74.20000004768372,
+    "cercas": 86.40000009536743,
+    "cantera": 96.20000004768372,
+    "senales": 103.90000009536743,
+    "viasMeta": 104.80000007152557,
+    "jardines": 116.90000009536743,
+    "piscinas": 121.10000002384186,
+    "canchas": 121.5,
+    "industriasCat": 122.10000002384186,
+    "infra": 125.80000007152557,
+    "parcelas": 126.5,
+    "instalaciones": 127.10000002384186,
+    "tanques": 127.30000007152557,
+    "ajustes": 127.70000004768372,
+    "foto": 128.10000002384186,
+    "edificios": 185.90000009536743,
+    "calzada": 214.90000009536743,
+    "rasante": 262.10000002384186
+   },
+   "hiloCalzada": {
+    "envio": 276.2000000476837,
+    "enviado": 303.7000000476837,
+    "respuesta": 9363
+   },
+   "reloj_s": 22.6,
+   "vuelta": 3,
+   "estado": "caliente",
+   "mbps": 0
+  }
+ ],
+ "sin_perf": {
+  "listo": 24081.199999928474,
+  "resumen": false,
+  "panel": false,
+  "reloj_s": 25.9
+ },
+ "consola": [
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-14T07:10:54.728Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-14T07:11:20.721Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-14T07:11:45.965Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-14T07:12:11.248Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-14T07:12:36.744Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-14T07:13:02.065Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."
+ ]
+}

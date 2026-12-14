@@ -1,0 +1,42 @@
+[
+ {
+  "salir_a_s": 3.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Ubicando colegios y plazas...42 %",
+   "primer": 7090.399999976158
+  },
+  "errores": []
+ },
+ {
+  "salir_a_s": 5.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Tendiendo las vías...48 %",
+   "primer": 5293.100000023842
+  },
+  "errores": []
+ },
+ {
+  "salir_a_s": 8.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Sembrando los árboles...94 %",
+   "primer": 5175.5
+  },
+  "errores": []
+ },
+ {
+  "salir_a_s": 12.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Pavimentando las calles...98 %",
+   "primer": 5342.100000023842
+  },
+  "errores": []
+ }
+]

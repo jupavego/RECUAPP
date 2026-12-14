@@ -1050,13 +1050,23 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
   host: { '[class.ctl-plegado]': '!controlesAbiertos() && !conduciendo() && !eligiendoSalida()', '[class.conduce]': 'conduciendo()' },
   imports: [DecimalPipe, RouterLink, CargadorComponent, FuentesLicenciasComponent],
   template: `
-    <div #lienzo class="lienzo" [class.eligiendo]="eligiendoSalida()"
+    <div #lienzo class="lienzo" [class.eligiendo]="eligiendoSalida()" [class.aparece]="vistaLista()"
          (mousedown)="alRatonAbajo($event)" (pointerdown)="capaInfo.set(null); alPulsar($event)" (pointerup)="alSoltar($event)"
          (pointerleave)="alSalir()" (contextmenu)="conduciendo() && $event.preventDefault()"></div>
     <div #tilt class="tilt" aria-hidden="true"></div>
     <div class="vineta" aria-hidden="true"></div>
 
-    @if (cargando()) { <div class="estado"><app-cargador tipo="mapa3d" [progreso]="progreso()" /></div> }
+    @if (cargando()) {
+      @if (!vistaLista()) { <div class="estado"><app-cargador tipo="mapa3d" [progreso]="progreso()" /></div> }
+      @else {
+        <!-- el relieve ya se ve: el resto llega encima y la cámara ya se puede mover; el aviso no tapa el mapa -->
+        <div class="carga-capas" role="status" aria-live="polite">
+          <span class="carga-capas__texto">{{ faseCarga() }}<span class="carga-capas__puntos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>
+          <span class="carga-capas__barra" role="progressbar" aria-label="Avance de la carga del mapa" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progreso()"><i [style.width.%]="progreso()"></i></span>
+          <b class="carga-capas__pct">{{ progreso() }} %</b>
+        </div>
+      }
+    }
     @if (error()) { <div class="estado error">{{ error() }}</div> }
     @if (contextoPerdido()) {
       <!-- el navegador cerró el contexto WebGL (casi siempre por falta de memoria): sin esto el mapa queda congelado en negro -->
@@ -1637,6 +1647,27 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
     .estado { position: absolute; inset: 0; display: grid; place-items: center; font: 600 1.1rem system-ui;
       color: #36556b; pointer-events: none; }
     .estado.error { color: #b91c1c; }
+    /* el primer cuadro (solo el relieve) entra con un fundido corto en vez de aparecer de golpe tras el cargador */
+    .lienzo.aparece canvas { animation: lienzo-entra .5s ease-out; }
+    @keyframes lienzo-entra { from { opacity: 0; } }
+    /* indicador discreto mientras llegan las capas sobre el relieve ya visible: bajo la barra de capas (abajo al centro lo
+       tapaba el aviso de privacidad de la primera visita), sin capturar el ratón */
+    .carga-capas { position: absolute; left: 50%; top: calc(12px + var(--alto-ley) + 10px); transform: translateX(-50%); z-index: 6; pointer-events: none;
+      display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.88); backdrop-filter: blur(6px); box-shadow: 0 2px 10px rgba(30,60,90,.22);
+      font: 600 .8rem/1.2 system-ui; color: #26425a; white-space: nowrap; animation: aviso-entra .25s ease-out; }
+    .carga-capas__texto { overflow: hidden; text-overflow: ellipsis; }
+    .carga-capas__puntos i { font-style: normal; opacity: .2; animation: carga-punto 1.4s infinite; }
+    .carga-capas__puntos i:nth-child(2) { animation-delay: .2s; } .carga-capas__puntos i:nth-child(3) { animation-delay: .4s; }
+    @keyframes carga-punto { 40% { opacity: 1; } }
+    .carga-capas__barra { flex: none; width: 72px; height: 4px; border-radius: 2px; overflow: hidden; background: rgba(46,134,193,.18); }
+    .carga-capas__barra i { display: block; height: 100%; border-radius: 2px; background: #2E86C1; transition: width .35s ease-out; }
+    .carga-capas__pct { flex: none; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; color: #2E86C1; }
+    :host-context(body.tema-oscuro) .carga-capas { background: rgba(22,34,28,.9); color: #eaf3e4; }
+    @media (prefers-reduced-motion: reduce) {
+      .lienzo.aparece canvas, .carga-capas { animation: none; }
+      .carga-capas__puntos i { animation: none; opacity: 1; }
+    }
     .tip-rio { position: absolute; z-index: 9; pointer-events: none; width: 250px; padding: 10px 12px 9px; border-radius: 14px;
       background: rgba(255,255,255,.96); color: #243746; border: 1px solid #bfe0f4; box-shadow: 0 8px 24px rgba(15,35,55,.28);
       transform: translate(14px, 14px); font: 600 12px/1.35 'Nunito', system-ui, sans-serif; }
@@ -2836,6 +2867,9 @@ export class Mapa3dComponent implements AfterViewInit {
           this.construir(relieve, muni.municipios, terr.v);
           this.avanzar(42);
           this.medir.hasta('terreno (construir) y envío al hilo de calzada');
+          // ya hay relieve: el mapa empieza a verse y lo demás llega encima (T10)
+          this.dibujable = true;
+          this.presentarCapas('Ubicando colegios y plazas', true);
           if (await this.ceder()) return;
           this.rasante = rasante?.v?.length ? new Rasante(rasante, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
           this.fabricas = this.ubicarIndustrias(industrias, vias, industriasCat);
@@ -2847,18 +2881,21 @@ export class Mapa3dComponent implements AfterViewInit {
           if (this.rasante) this.calzadaHilo?.alturas(this.rasante);          // después de nivelar: las plazas bajan la rasante
           this.avanzar(48);
           this.medir.hasta('equipamientos (ubicar) y plazas');
+          this.presentarCapas('Tendiendo las vías');
           if (await this.ceder()) return;
           this.viasMeta = viasMeta;
           this.catastroVias = edificios;
           if (vias?.v) { await this.construirVias(vias); if (this.destruido) return; this.holguraConduccion = this.medirVias(vias); }
           this.avanzar(56);
           this.medir.hasta('vías');
+          this.presentarCapas('Llenando ríos y quebradas', true);
           if (await this.ceder()) return;
           if (USAR_ESTADO_VIAL && viasEstado?.v) { await this.construirViasEstado(viasEstado); if (this.destruido) return; }
           this.medir.hasta('estado vial');
           if (cauces?.c) this.construirCauces(cauces);
           this.avanzar(62);
           this.medir.hasta('cauces');
+          this.presentarCapas('Poniendo puentes y señales', true);
           if (await this.ceder()) return;
           this.construirEstructurasViales();
           if (vias?.v && cauces?.c) this.construirPuentes(vias, cauces);
@@ -2867,11 +2904,13 @@ export class Mapa3dComponent implements AfterViewInit {
           if (vias?.v) this.construirTrafico(vias);
           this.avanzar(68);
           this.medir.hasta('estructuras viales, puentes, señales, tráfico');
+          this.presentarCapas('Levantando fábricas y equipamientos');
           if (await this.ceder()) return;
           this.construirIndustrias();
           this.construirEquipamientos();
           this.avanzar(72);
           this.medir.hasta('industrias y equipamientos (modelos)');
+          this.presentarCapas('Instalando tanques y redes');
           if (await this.ceder()) return;
           this.tanques = tanques;
           this.construirTanques();
@@ -2881,11 +2920,13 @@ export class Mapa3dComponent implements AfterViewInit {
           void this.construirBalizas();
           this.avanzar(76);
           this.medir.hasta('tanques, infraestructura, pines');
+          this.presentarCapas('Ordenando el catastro');
           if (await this.ceder()) return;
           this.edificiosBase = await this.sinIndustrias(edificios, vias);
           if (this.destruido) return;
           this.avanzar(80);
           this.medir.hasta('edificios: quitar industrias');
+          this.presentarCapas('Levantando los edificios');
           this.poblacion = poblacion;
           this.edad = edad;
           this.hayPoblacion.set(!!(edificios?.e && poblacion));
@@ -2893,6 +2934,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (dibujados?.e) await this.construirEdificiosEnTandas(dibujados);
           this.avanzar(90);
           this.medir.hasta('edificios (tandas)');
+          this.presentarCapas('Cercando jardines y canchas', true);
           if (await this.ceder()) return;
           await this.construirJardines(jardines);
           if (this.destruido) return;
@@ -2902,6 +2944,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.construirParcelas(parcelas);
           this.avanzar(94);
           this.medir.hasta('jardines, cercas, piscinas, canchas');
+          this.presentarCapas('Sembrando los árboles');
           if (await this.ceder()) return;
           const deJardin = await this.arbolesDeJardin(jardines);
           const deCalle = await this.arbolesDeCalle(vias);
@@ -2909,14 +2952,17 @@ export class Mapa3dComponent implements AfterViewInit {
           this.arbolesUrbanos = [...deJardin, ...deCalle];
           this.avanzar(98);
           this.medir.hasta('árboles de jardín y de calle');
+          this.presentarCapas('Sembrando la vegetación');
           if (await this.ceder()) return;
           this.construirVegetacion(vias, dibujados, cauces);
           this.medir.hasta('vegetación');
+          this.presentarCapas('Pavimentando las calles');
           await this.pintarCalzada?.();
           this.pintarCalzada = null;
           if (this.destruido) return;
           this.avanzar(100);
           this.medir.hasta('calzada (espera del hilo y mallas)');
+          this.presentarCapas();
           this.construido = true;
           this.abrirPuntoDeLaRuta();
           // dentro del recorrido la vista ya existe al volver del mapa 2D: el punto llega como un cambio de la dirección
@@ -2958,9 +3004,49 @@ export class Mapa3dComponent implements AfterViewInit {
     }
   }
 
-  /** la escena ya está completa: hasta entonces el bucle de dibujo no pinta (se construye por tandas) */
+  /** la escena ya está completa; hasta entonces se dibuja a pocos cuadros por segundo y no se atienden clics ni hover */
   private construido = false;
+  /**
+   * Ya está el terreno: el bucle empieza a dibujar mientras el resto se construye por tandas (T10). Antes no se veía nada
+   * hasta terminar (~24 s); ahora el relieve aparece a los pocos segundos y las capas llegan encima a medida que se arman.
+   */
+  private dibujable = false;
+  /** compilaciones de sombreadores en curso (compileAsync): mientras tanto el bucle no dibuja, para no congelarse */
+  private compilando = 0;
+  /** momento (rAF) en que la cámara se movió por última vez durante la construcción */
+  private movidoEnCarga = 0;
+  /** terminó una etapa (y sus sombreadores compilaron): durante la construcción se dibuja un cuadro para mostrarla */
+  private cuadroPendiente = false;
+  /** ya se dibujó un cuadro con la escena completa (marca «completo» de la medición) */
+  private vistaCompleta = false;
+  /** momento (rAF) del último cuadro dibujado durante la construcción */
+  private ultimoDibujo = 0;
+  /** ya se dibujó el primer cuadro: el cargador de pantalla completa da paso al indicador discreto */
+  readonly vistaLista = signal(false);
+  /** lo que se está armando ahora, para el indicador discreto («Levantando los edificios…») */
+  readonly faseCarga = signal('Ubicando colegios y plazas');
   private destruido = false;
+
+  /**
+   * Al terminar cada etapa de la construcción: compila en paralelo (KHR_parallel_shader_compile) los sombreadores de lo
+   * que llegó, para que el primer cuadro con esas capas no se detenga a compilarlos (antes eran ~2,5 s tras el cargador),
+   * `fase` es lo que sigue, para el indicador; con `dibujar`, al terminar de compilar se dibuja un cuadro (solo en los hitos que
+   * más se ven: terreno, vías, cauces, edificios; cada cuadro sube a la GPU lo nuevo y eso alargaba la carga).
+   * La sombra no se repinta aquí: desde la vista inicial solo el relieve proyecta
+   * sombra (edificios y árboles, solo de cerca) y repintar el mapa de 4096² en cada etapa alargaba la carga; si la cámara
+   * se mueve, actualizarSombras la repinta, y al terminar se repinta con todo durante 4 s.
+   */
+  private presentarCapas(fase?: string, dibujar = false): void {
+    if (fase) this.faseCarga.set(fase);
+    if (!this.dibujable || this.destruido || this.contextoPerdido()) return;
+    // compilar recorre toda la escena (miles de mallas): solo en los hitos que se dibujan y al terminar (sin `fase`)
+    if (!dibujar && fase) return;
+    this.compilando++;
+    // tope de 3 s: si el navegador no avisara que terminó, el bucle seguiría quieto (y compilaría al dibujar, como antes)
+    Promise.race([this.renderer.compileAsync(this.escena, this.camara), new Promise(r => setTimeout(r, 3000))])
+      .catch(() => undefined)
+      .finally(() => { this.compilando = Math.max(0, this.compilando - 1); if (dibujar) this.cuadroPendiente = true; });
+  }
 
   /**
    * Cede el hilo entre tandas de la construcción: levantar todo el territorio de una vez congelaba la página entera
@@ -10346,22 +10432,43 @@ export class Mapa3dComponent implements AfterViewInit {
       const bucle = (t: number) => {
         if (this.contextoPerdido()) return;
         this.animacion = requestAnimationFrame(bucle);
-        if (!this.lienzoVisible || !this.construido) return;
+        // se dibuja desde que está el terreno (T10); mientras se compilan los sombreadores de las capas nuevas se espera,
+        // para que el cuadro no se congele compilándolos
+        if (!this.lienzoVisible || !this.dibujable || this.compilando > 0) return;
         // durante los primeros segundos la escena aún se completa (capas que llegan después): sombra siempre fresca
-        if (!inicio) inicio = t;
-        const cargando = t - inicio < 4000;
+        if (!inicio && this.construido) inicio = t;
+        const cargando = !!inicio && t - inicio < 4000;
         if (cargando) this.sombraSucia = true;
         // ritmo: 60 cuadros por segundo como tope (en pantallas de 120–144 Hz no se dibuja de más) y 30 cuando nadie
         // toca el mapa desde hace un segundo; nubes, autos y gente se ven igual de fluidos y la GPU trabaja la mitad
         const camaraQuieta = this.camara.position.distanceToSquared(this.camaraRitmo) < 1e-4
           && this.controles.target.distanceToSquared(this.objetivoRitmo) < 1e-4;
-        if (!camaraQuieta || this.vuelo || this.conduciendo() || this.moverPendiente || cargando) this.ultimaActividad = t;
-        this.camaraRitmo.copy(this.camara.position);
-        this.objetivoRitmo.copy(this.controles.target);
-        const intervalo = t - this.ultimaActividad > 1000 ? 1000 / 30 : 1000 / 60;
-        if (t + 2 < this.proximoCuadro) return;           // 2 ms de holgura: los cuadros de 60 Hz no llegan exactos
-        this.proximoCuadro = t - this.proximoCuadro > intervalo ? t + intervalo : this.proximoCuadro + intervalo;
-        this.atenderMover();
+        let intervalo: number;
+        if (!this.construido) {
+          // mientras se construye el resto, el dibujo no debe quitarle tiempo: un solo cuadro al terminar cada etapa (las capas
+          // nuevas aparecen de una vez) y nada más, salvo si alguien mueve la cámara, que entonces responde a 30 por segundo.
+          // Con cuadros periódicos (2 por segundo) la carga se alargaba ~2 s.
+          const moviendo = !camaraQuieta || !!this.vuelo || !!this.pulsado || this.flechas.size > 0
+            || this.zoomPendiente !== 0 || this.giroPendiente !== 0 || this.inclinacionPendiente !== 0;
+          // (no se usa ultimaActividad: el hover del ratón la renueva y haría dibujar sin que la cámara se mueva)
+          if (moviendo) this.movidoEnCarga = t;
+          intervalo = 1000 / 30;
+          this.camaraRitmo.copy(this.camara.position);
+          this.objetivoRitmo.copy(this.controles.target);
+          if (!this.cuadroPendiente && t - this.movidoEnCarga >= 600) return;
+          if (t - this.ultimoDibujo + 2 < intervalo) return;
+          this.cuadroPendiente = false;
+          this.ultimoDibujo = this.proximoCuadro = t;
+        } else {
+          if (!camaraQuieta || this.vuelo || this.conduciendo() || this.moverPendiente || cargando) this.ultimaActividad = t;
+          intervalo = t - this.ultimaActividad > 1000 ? 1000 / 30 : 1000 / 60;
+          this.camaraRitmo.copy(this.camara.position);
+          this.objetivoRitmo.copy(this.controles.target);
+          if (t + 2 < this.proximoCuadro) return;           // 2 ms de holgura: los cuadros de 60 Hz no llegan exactos
+          this.proximoCuadro = t - this.proximoCuadro > intervalo ? t + intervalo : this.proximoCuadro + intervalo;
+        }
+        if (this.construido) this.atenderMover();
+        else this.moverPendiente = null;                   // a medio construir no hay hover: faltan capas que señalar
         const dt = Math.min(0.1, (t - anterior) / 1000);
         anterior = t;
         const t0 = this.perf ? performance.now() : 0;
@@ -10396,10 +10503,14 @@ export class Mapa3dComponent implements AfterViewInit {
         this.animarConfluencias();
         this.animarColorRio(dt);
         if (this.texturaRio) this.texturaRio.offset.y -= dt * VELOCIDAD_AGUA;   // la corriente avanza
-        this.ajustarResolucion(t, dt);
+        if (this.construido) this.ajustarResolucion(t, dt);   // a pocos cuadros por segundo creería que la GPU no da abasto
         const t1 = this.perf ? performance.now() : 0;
         this.renderizar();
-        this.medir.primerCuadro();
+        if (this.construido && !this.vistaCompleta) { this.vistaCompleta = true; this.medir.completo(); }
+        if (!this.vistaLista()) {
+          this.medir.primerCuadro();
+          this.zona.run(() => this.vistaLista.set(true));   // ya hay algo en el lienzo: el cargador se vuelve discreto
+        }
         if (this.perf) {
           this.perf.msActualizar += t1 - t0;
           this.perf.msRender += performance.now() - t1;
@@ -11852,6 +11963,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.pulsado = null;
     this.lienzo.nativeElement.style.cursor = 'grab';
     if (!p || Math.hypot(ev.clientX - p.x, ev.clientY - p.y) > 5) return;
+    if (!this.construido) return;                        // a medio construir solo se mueve la cámara: faltan capas que elegir
     if (this.eligiendoSalida()) {                        // eligiendo dónde conducir: el clic solo marca la salida
       const s = this.sueloBajoCursor(ev);
       if (s) { this.cancelarSalida(); this.empezarAConducir(s); }

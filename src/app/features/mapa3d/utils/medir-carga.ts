@@ -15,6 +15,8 @@ interface Recurso { archivo: string; inicio: number; fin: number; ms: number; kb
 export interface ResumenCarga {
   /** ms desde que se abrió la página (timeOrigin) */
   inicio: number; datos: number; listo: number; primerCuadro: number;
+  /** primer cuadro dibujado con la escena completa (T10: el primer cuadro llega antes, a medio construir) */
+  completo?: number;
   etapas: Etapa[];
   descargas: Recurso[];
   /** fuente → ms desde inicio() en que la app la tuvo lista (descargada y convertida) */
@@ -68,8 +70,18 @@ export class MedirCarga {
   primerCuadro(): void {
     if (this.t['primer cuadro'] !== undefined || this.t['inicio'] === undefined) return;
     this.marcar('primer cuadro');
-    this.medir('primer cuadro (tras construir)', this.anterior, 'primer cuadro');
+    // desde T10 el primer cuadro llega a mitad de la construcción (en cuanto está el terreno): se mide desde que se entra
+    // al mapa y no desde la etapa anterior, y no se suma a las etapas (el resumen lo excluye por empezar con «primer»)
+    this.medir('primer cuadro (desde entrar al mapa)', 'inicio', 'primer cuadro');
     if (this.t['listo'] !== undefined) this.informar();
+  }
+
+  /** Primer cuadro con la escena ya construida (desde T10 el primero llega antes). Solo marca: no es una etapa. */
+  completo(): void {
+    if (this.t['completo'] !== undefined || this.t['inicio'] === undefined) return;
+    this.marcar('completo');
+    const r = (window as unknown as { __cargaMapa3d?: ResumenCarga }).__cargaMapa3d;
+    if (r) r.completo = this.t['completo'];
   }
 
   private medir(nombre: string, a: string, b: string): void {
@@ -91,7 +103,7 @@ export class MedirCarga {
     const enviado = performance.getEntriesByName(P + 'calzada hilo: enviado').at(-1)?.startTime ?? NaN;
     const resp = performance.getEntriesByName(P + 'calzada hilo: respuesta').at(-1)?.startTime;
     return {
-      inicio: t0, datos: this.t['datos'], listo: this.t['listo'], primerCuadro: this.t['primer cuadro'],
+      inicio: t0, datos: this.t['datos'], listo: this.t['listo'], primerCuadro: this.t['primer cuadro'], completo: this.t['completo'],
       etapas: this.etapas, descargas, fuentes: this.fuentes,
       hiloCalzada: envio !== undefined && resp !== undefined ? { envio: envio - t0, enviado: enviado - t0, respuesta: resp - t0 } : null,
     };

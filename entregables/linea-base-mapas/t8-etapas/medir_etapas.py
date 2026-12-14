@@ -74,13 +74,15 @@ def cargar(pg, url, timeout_s, sin_perf=False):
     t0 = time.time()
     pg.goto(url, wait_until='domcontentloaded')
     pg.wait_for_function(SIN_PERF if sin_perf else RESUMEN, timeout=timeout_s * 1000, polling=250)
+    pg.wait_for_timeout(1500)   # T10: la marca «completo» (primer cuadro con todo construido) llega justo después de listo
     r = pg.evaluate(SIN_PERF if sin_perf else RESUMEN)
     r['reloj_s'] = round(time.time() - t0, 1)
     return r
 
 
 def breve(r):
-    return (f"listo {r['listo'] / 1000:.1f} s, primer cuadro {r['primerCuadro'] / 1000:.1f} s, "
+    completo = f", completo {r['completo'] / 1000:.1f} s" if r.get('completo') else ''
+    return (f"listo {r['listo'] / 1000:.1f} s, primer cuadro {r['primerCuadro'] / 1000:.1f} s{completo}, "
             f"descargas {(r['datos'] - r['inicio']) / 1000:.1f} s")
 
 
