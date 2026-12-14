@@ -11,10 +11,19 @@ const lineas = [
   '# Generado por scripts/generar_headers_cloudflare.mjs desde vercel.json. No editar a mano.',
 ];
 for (const regla of vercel.headers ?? []) {
-  // Vercel usa "/(.*)" para «todo»; Cloudflare usa "/*".
-  const ruta = regla.source === '/(.*)' ? '/*' : regla.source;
+  // Vercel usa "/(.*)" para «todo» (y "/data/(.*)" para una carpeta); Cloudflare usa "/*" y "/data/*".
+  const ruta = regla.source.replace(/\(\.\*\)$/, '*');
   if (ruta.includes('(')) {
     throw new Error(`Ruta de vercel.json sin traducción a Cloudflare: ${regla.source}`);
+  }
+  // Cloudflare Pages no puede condicionar por parámetros: solo se acepta la condición «?v=» de los datos versionados (T11).
+  // Allí la regla vale para toda la carpeta; la app pide siempre data/…?v=<huella> (src/app/core/datos/url-datos.ts) y el
+  // Worker de recuaapp.com (infra/cloudflare-worker/respaldo.js) quita la caché larga a lo que llegue sin ?v= desde Pages.
+  for (const c of regla.has ?? []) {
+    if (!(c.type === 'query' && c.key === 'v' && c.value === undefined && ruta === '/data/*')) {
+      throw new Error(`Condición «has» de vercel.json sin traducción a Cloudflare: ${regla.source} ${JSON.stringify(c)}`);
+    }
+    lineas.push('# en Vercel solo con ?v= (datos versionados, T11); Pages no distingue parámetros');
   }
   lineas.push(ruta);
   for (const { key, value } of regla.headers) {

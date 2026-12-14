@@ -20,6 +20,7 @@ import { CAPA_BAJO_VIAS, PRIMER_ROTULO, estiloBase } from '../../utils/estilo-ba
 import { decodeGeometria } from '../../utils/polyline';
 import { CATEGORIA, CATEGORIAS } from '../../utils/puntos';
 import { FuentesLicenciasComponent } from '../../../../shared/components/fuentes-licencias/fuentes-licencias.component';
+import { urlDatos } from '../../../../core/datos/url-datos';
 
 /** Municipio que se elige al abrir el mapa (mientras dure la etapa de pruebas). */
 const MUNICIPIO_INICIAL = 'Girardota';
@@ -312,7 +313,7 @@ export class MapaLibreComponent implements AfterViewInit, OnDestroy {
       try {
         this.mapa = new maplibregl.Map({
           container: this.lienzo.nativeElement,
-          style: estiloBase({ pmtiles: base + BASE_PMTILES, glifos: base + BASE_GLIFOS }),
+          style: estiloBase({ pmtiles: base + urlDatos(BASE_PMTILES), glifos: base + urlDatos(BASE_GLIFOS) }),
           center: [-75.5, 7.0], zoom: 6, minZoom: 5, maxZoom: ZOOM_MAX,
           attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
           // los rótulos del mapa base, en español y sin cargar tipografías del sistema
@@ -429,10 +430,10 @@ export class MapaLibreComponent implements AfterViewInit, OnDestroy {
     if (this.satelitePedido) return;
     this.satelitePedido = true;
     const base = new URL('.', document.baseURI).href;
-    (fetch(base + ORTOFOTO_RECUADRO).then(r => r.json()) as Promise<{ bbox: Caja }>).then(({ bbox: [o, s, e, n] }) => {
+    (fetch(base + urlDatos(ORTOFOTO_RECUADRO)).then(r => r.json()) as Promise<{ bbox: Caja }>).then(({ bbox: [o, s, e, n] }) => {
       if (!this.mapa || m.getSource('satelite')) return;
       m.addSource('satelite', {
-        type: 'image', url: base + ORTOFOTO,
+        type: 'image', url: base + urlDatos(ORTOFOTO),
         coordinates: [[o, n], [e, n], [e, s], [o, s]],
       });
       m.addLayer({
