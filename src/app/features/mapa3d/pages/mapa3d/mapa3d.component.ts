@@ -28,6 +28,7 @@ import { CalzadaEnHilo } from '../../utils/calzada-hilo';
 import { Cantera, DatosCantera } from '../../utils/cantera';
 import { CaucesPrecalculados, aplicarMovimientos, precalculoValido, techosDrapeado, topesAgua } from '../../utils/cauces-cintas';
 import { Brazo, contornoCruce, limpiarBrazos } from '../../utils/interseccion';
+import { Firma, SinIndustriasPrecalculado, VERSION_SIN_INDUSTRIAS, comprimirQuitar, expandirQuitar, precalculoSinIndustrias } from '../../utils/sin-industrias';
 import { COLORES_FOCO, Cruce, Semaforo, Senal, cebras, estadoSemaforo, estructurasElevadas, semaforos, senales as armarSenales, texturaCebra } from '../../utils/senalizacion';
 import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, modelarEquipamiento, unidadParque } from '../../utils/equipamientos';
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
@@ -651,6 +652,8 @@ interface Compacto {
   f?: number[];
   /** catastro (scripts/generar_catastro_3d.py): sótanos de cada construcción (NO_SOTANOS, hasta 2; 0 en el complemento) */
   s?: number[];
+  /** catastro ordenado (scripts/precalcular_sin_industrias.py, T38): qué construcciones quita sinIndustrias y la firma de lo que usó */
+  q?: SinIndustriasPrecalculado;
 }
 
 /** scripts/generar_jardines.py: contornos de patios y jardines del casco urbano (j) y puntos de árboles (a) y matas (m) de cada uno. */
@@ -7839,10 +7842,24 @@ export class Mapa3dComponent implements AfterViewInit {
     });
   }
 
+  /**
+   * Quita del catastro lo que queda bajo una fábrica, una subestación, un tanque o un equipamiento con modelo propio, y lo
+   * que pisa la calzada. El resultado viene precalculado en `e.q` (T38, utils/sin-industrias.ts): si la firma de las
+   * entradas casa, solo se filtra; si no, avisa en la consola y hace el cálculo completo (~2,3 s), que da lo mismo.
+   */
   private async sinIndustrias(e: Compacto | null, vias: Compacto | null): Promise<Compacto | null> {
     if (!e?.e) return e;
-    const k = e.k, holgura = this.holguraVias(vias, true);          // márgenes de 0 y MARGEN_VIA
     this.medirDensidad(e);
+    const sin = (quedan: boolean[]): Compacto => {
+      const f = <T>(a?: T[]) => a?.filter((_, n) => quedan[n]);
+      return { ...e, q: undefined, e: f(e.e), p: f(e.p), u: f(e.u), r: f(e.r), n: f(e.n), a: f(e.a), f: f(e.f), s: f(e.s) };
+    };
+    const precalcular = typeof location !== 'undefined' && new URLSearchParams(location.search).get('precalcular') === 'sin-industrias';
+    const firma = this.firmaSinIndustrias(e, vias);
+    const motivo = precalcular ? null : precalculoSinIndustrias(e.q, e.e.length, firma);
+    if (!precalcular && !motivo) return sin(expandirQuitar(e.q!.quitar, e.e.length));
+    if (motivo) console.warn(`[mapa3d] ${motivo}: el catastro se filtra completo (~2,3 s más)`);
+    const k = e.k, holgura = this.holguraVias(vias, true);          // márgenes de 0 y MARGEN_VIA
     const decidir = (b: number[], n: number): boolean => {
       const q = this.desdeDeltas(b, k, 1);
       const lon = q.reduce((m, p) => m + p[0], 0) / q.length, lat = q.reduce((m, p) => m + p[1], 0) / q.length;
@@ -7866,8 +7883,33 @@ export class Mapa3dComponent implements AfterViewInit {
       quedan.push(decidir(e.e[n], n));
       if (performance.now() - t0 > 25) { if (await this.ceder()) return e; t0 = performance.now(); }
     }
-    const sin = <T>(a?: T[]) => a?.filter((_, n) => quedan[n]);
-    return { ...e, e: sin(e.e), p: sin(e.p), u: sin(e.u), r: sin(e.r), n: sin(e.n), a: sin(e.a), f: sin(e.f), s: sin(e.s) };
+    if (precalcular) {                                // scripts/precalcular_sin_industrias.py lo lee y lo guarda en el catastro
+      const q: SinIndustriasPrecalculado = { v: VERSION_SIN_INDUSTRIAS, n: e.e.length, firma, quitar: comprimirQuitar(quedan) };
+      (window as unknown as { __sinIndustrias: SinIndustriasPrecalculado }).__sinIndustrias = q;
+      console.info(`[mapa3d] precálculo de industrias: ${e.e.length - quedan.filter(Boolean).length} de ${e.e.length} construcciones se quitan`);
+    }
+    return sin(quedan);
+  }
+
+  /** Firma de todo lo que decide sinIndustrias: si cambia una parte, el precálculo de `e.q` ya no sirve. */
+  private firmaSinIndustrias(e: Compacto, vias: Compacto | null): Record<string, string> {
+    const catastro = new Firma().num(e.k).lista(e.p);
+    for (const b of e.e!) catastro.lista(b);
+    const calzada = new Firma().num(this.rasante ? 1 : 0);
+    if (this.rasante) for (const t of this.rasante.tramos) calzada.lista(t.x).lista(t.z).lista(t.wa).lista(t.wb);
+    else { calzada.num(vias?.k).lista(ANCHO_VIA); for (const v of vias?.v ?? []) calzada.lista(v); }
+    const fabricas = new Firma().num(this.fabricas.length);
+    for (const f of this.fabricas) fabricas.num(f.x).num(f.z).num(f.r).num(f.yaw).lista(f.cat?.poly.flat());
+    const equipamientos = new Firma().num(this.equipamientos.length);
+    for (const q of this.equipamientos) equipamientos.num(q.x).num(q.z).num(q.r).num(q.yaw).lista(q.datos.modelo.huella);
+    const tanques = new Firma().num(this.tanques.length);
+    for (const t of this.tanques) tanques.lista(t);
+    const subestaciones = new Firma().num(this.huellasSub.length);
+    for (const h of this.huellasSub) subestaciones.lista(h.flat());
+    const proyeccion = new Firma().num(this.lon0 * 1e6).num(this.lat0 * 1e6).num(this.mLon).num(this.mLat).num(this.ancho).num(this.alto)
+      .num(MARGEN_VIA).num(CELDA_URBANA).num(MIN_URBANO);
+    return Object.fromEntries(Object.entries({ catastro, calzada, fabricas, equipamientos, tanques, subestaciones, proyeccion })
+      .map(([k, f]) => [k, f.texto()]));
   }
 
   /**
