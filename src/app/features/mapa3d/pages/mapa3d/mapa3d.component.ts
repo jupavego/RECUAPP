@@ -197,6 +197,28 @@ const TESELA_TERRENO = 64;
  */
 const DISTANCIA_ARBOL_SIMPLE = 3500;
 
+/**
+ * Modo ligero (T15) para teléfonos y equipos modestos: densidad de píxeles hasta LIGERO_RATIO_MAX, árboles siempre en la
+ * versión simple y uno de cada LIGERO_PASO_BOSQUE del bosque (los urbanos todos), sin cercas (ni se descargan), fachadas
+ * detalladas solo a menos de LIGERO_DISTANCIA_FACHADA (más lejos, la pared lisa con su color), la mitad de autos y de gente,
+ * y mapa de sombras de 2048.
+ * Nada de lo ubicado cambia de sitio.
+ */
+const LIGERO_RATIO_MAX = 1.5;
+const LIGERO_PASO_BOSQUE = 2;
+const LIGERO_FACTOR_TRAFICO = 2;
+const LIGERO_SOMBRA = 2048;
+const LIGERO_DISTANCIA_FACHADA = 400;
+/** Equipo modesto: `navigator.deviceMemory` ≤ 4 GB o puntero táctil. `?ligero=1` o `?ligero=0` lo fuerzan para probar. */
+function detectarLigero(): boolean {
+  if (typeof location === 'undefined' || typeof navigator === 'undefined') return false;
+  const pedido = new URLSearchParams(location.search).get('ligero');
+  if (pedido === '1') return true;
+  if (pedido === '0') return false;
+  const memoria = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  return (memoria !== undefined && memoria <= 4) || matchMedia('(pointer: coarse)').matches;
+}
+
 /** bloque de árboles lejanos: una malla simple con todas sus teselas, y la esfera que la contiene */
 type BloqueArboles = { lejos: THREE.InstancedMesh; centro: THREE.Vector3; radio: number };
 
@@ -2557,6 +2579,8 @@ export class Mapa3dComponent implements AfterViewInit {
    */
   ritmoPleno = typeof location !== 'undefined'
     && (['perf', 'capas'].some(k => new URLSearchParams(location.search).has(k)) || new URLSearchParams(location.search).get('ritmo') === 'pleno');
+  /** Modo ligero para teléfonos y equipos modestos (T15, ver detectarLigero); se decide una vez al abrir el mapa. */
+  readonly ligero = detectarLigero();
   private proximoCuadro = 0;
   private lienzoVisible = true;
   private camaraRitmo = new THREE.Vector3();
@@ -2941,7 +2965,8 @@ export class Mapa3dComponent implements AfterViewInit {
       puntos: this.mapa.puntos(ID_MUNICIPIO),
       zonasPlan: this.datos.obtener<ZonasPlan>(`data/plan/${CODIGO_DANE}-zonas.json`).pipe(catchError(() => of(null))),
       jardines: this.http.get<Jardines>(`data/mapa3d/jardines-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
-      cercas: this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      // en modo ligero no hay cercas: ni se descargan
+      cercas: this.ligero ? of(null) : this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       cantera: this.http.get<DatosCantera>(`data/mapa3d/cantera-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       senales: this.http.get<Senales>(`data/mapa3d/senales-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasMeta: this.http.get<ViasMeta>(`data/mapa3d/vias-meta-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
@@ -3401,7 +3426,7 @@ export class Mapa3dComponent implements AfterViewInit {
 
   private iniciarRender(): void {
     const el = this.lienzo.nativeElement;
-    this.ratioMax = Math.min(window.devicePixelRatio, 2);
+    this.ratioMax = Math.min(window.devicePixelRatio, this.ligero ? LIGERO_RATIO_MAX : 2);
     // con densidad ≥ 1,5 los píxeles ya son tan finos que el suavizado por hardware (MSAA) casi no se nota y
     // multiplica la memoria y el ancho de banda de cada cuadro; solo se pide en pantallas de densidad baja
     this.renderer = new THREE.WebGLRenderer({ antialias: this.ratioMax < 1.5, alpha: true });
@@ -6377,7 +6402,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const cam = this.camara.position;
     for (const f of this.mallasFachadas) {
       const dx = cam.x - f.centro.x, dz = cam.z - f.centro.z;
-      f.malla.visible = Math.hypot(dx, (cam.y - f.centro.y) * 0.5, dz) < DISTANCIA_FACHADA;
+      f.malla.visible = Math.hypot(dx, (cam.y - f.centro.y) * 0.5, dz) < (this.ligero ? LIGERO_DISTANCIA_FACHADA : DISTANCIA_FACHADA);
     }
   }
 
@@ -6747,7 +6772,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.enCapa('luces/hemisférica', this.hemi);
     const sol = new THREE.DirectionalLight('#fff6e8', 1.9);
     sol.castShadow = true;
-    sol.shadow.mapSize.set(4096, 4096);
+    sol.shadow.mapSize.setScalar(this.ligero ? LIGERO_SOMBRA : 4096);
     sol.shadow.camera.near = 1000;
     sol.shadow.camera.far = 40000;
     sol.shadow.bias = -0.0004;
@@ -7342,7 +7367,7 @@ export class Mapa3dComponent implements AfterViewInit {
       let veredales = 0;
       for (let i = 0; i < d.x.length; i += 4) if (this.esRural(d.x[i], d.z[i])) veredales++;
       const rural = veredales / Math.ceil(d.x.length / 4) > 0.7;
-      const n = Math.max(1, Math.round(d.largo / TRAFICO_ESPACIO));
+      const n = Math.max(1, Math.round(d.largo / (TRAFICO_ESPACIO * (this.ligero ? LIGERO_FACTOR_TRAFICO : 1))));
       for (let a = 0; a < n; a++) {
         const tipo = elegir(true, rural);
         this.autos.push({
@@ -7355,7 +7380,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.viasPermitidas = FLOTA.map((_, t) => this.aristas.flatMap((e, i) => this.admite(t, e) ? [i] : []));
     // en el pueblo, autos repartidos por las aristas según su largo
     const total = this.aristas.reduce((t, e) => t + e.largo, 0);
-    const nRed = Math.round(total / TRAFICO_ESPACIO_PUEBLO);
+    const nRed = Math.round(total / (TRAFICO_ESPACIO_PUEBLO * (this.ligero ? LIGERO_FACTOR_TRAFICO : 1)));
     const acumulado: number[] = [];
     this.aristas.reduce((t, e, i) => (acumulado[i] = t + e.largo), 0);
     for (let a = 0; a < nRed; a++) {
@@ -7413,7 +7438,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const acumulado: number[] = [];
     aceras.reduce((t, i, k) => (acumulado[k] = t + this.aristas[i].largo), 0);
     const porTipo = GENTE.map(() => 0);
-    for (let a = 0, n = Math.min(GENTE_MAX, Math.round(total / GENTE_ESPACIO)); a < n; a++) {
+    for (let a = 0, n = Math.min(GENTE_MAX, Math.round(total / (GENTE_ESPACIO * (this.ligero ? LIGERO_FACTOR_TRAFICO : 1)))); a < n; a++) {
       const q = rnd() * total;
       const arista = aceras[Math.max(0, acumulado.findIndex(c => c >= q))];
       const e = this.aristas[arista];
@@ -11528,6 +11553,7 @@ export class Mapa3dComponent implements AfterViewInit {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
     const lista: { x: number; y: number; z: number; sxz: number; sy: number; tono: number; id: number; peso: number; elev: number; especie: number; junto?: boolean; tinte?: [number, number, number] }[] = [];
+    let sembrados = 0;
     for (let zm = -this.alto / 2; zm < this.alto / 2; zm += PASO_ARBOLES) {
       for (let xm2 = -this.ancho / 2; xm2 < this.ancho / 2; xm2 += PASO_ARBOLES) {
         const x = xm2 + (azar() - 0.5) * PASO_ARBOLES * 0.9, z = zm + (azar() - 0.5) * PASO_ARBOLES * 0.9;
@@ -11540,6 +11566,7 @@ export class Mapa3dComponent implements AfterViewInit {
         if (!(g > r + 6 && g > b + 8)) continue;       // no es vegetación
         const lum = 0.3 * r + 0.59 * g + 0.11 * b;
         if (azar() > (lum < 78 ? 1 : lum < 120 ? 0.35 : 0.08)) continue;
+        if (this.ligero && ++sembrados % LIGERO_PASO_BOSQUE) continue;   // modo ligero: bosque más ralo
         const id = this.idEn(lon, lat);
         lista.push({
           x, z, y: this.alturaEn(lon, lat) - 1, sxz: 10 + azar() * 6, sy: 17 + azar() * 9, tono: azar(),
@@ -11663,7 +11690,9 @@ export class Mapa3dComponent implements AfterViewInit {
       const aZona = new Float32Array(grupo.length), aPeso = new Float32Array(grupo.length);
       const mat = grupo[0].junto ? sp.velado : sp.material;
       const matLejos = grupo[0].junto ? sp.veladoLejos : sp.matLejos;
-      const cerca = new THREE.InstancedMesh(compartirGeometria(sp.cerca), mat, grupo.length);
+      // modo ligero: también de cerca la versión simple (el árbol completo del catálogo pesa varias veces más)
+      const cerca = this.ligero ? new THREE.InstancedMesh(compartirGeometria(sp.lejos), matLejos, grupo.length)
+        : new THREE.InstancedMesh(compartirGeometria(sp.cerca), mat, grupo.length);
       grupo.forEach((a, i) => {
         // el pino conserva su escala; las demás especies se escalan parejo (con la variación de tamaño del pino)
         if (a.especie === 0) esc.set(a.sxz, a.sy, a.sxz); else esc.setScalar(a.sy / 21);
