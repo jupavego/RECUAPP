@@ -35,6 +35,7 @@ import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, m
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
+import { ConsentimientoService } from '../../../../core/services/consentimiento.service';
 import { MedirCarga } from '../../utils/medir-carga';
 import { urlDatos } from '../../../../core/datos/url-datos';
 import { TeselasCintas } from '../../utils/teselas-cintas';
@@ -2306,6 +2307,7 @@ export class Mapa3dComponent implements AfterViewInit {
   private readonly mapa = inject(MapaService);
   private readonly zona = inject(NgZone);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly consentimiento = inject(ConsentimientoService);
 
   readonly cargando = signal(true);
   /** avance de la carga, de 0 a 100: descarga de datos (hasta 30) y construcción de la escena por etapas */
@@ -2924,8 +2926,9 @@ export class Mapa3dComponent implements AfterViewInit {
         if (!e.isIntersecting) return;
         reloj = setTimeout(() => { obsTuto.disconnect(); if (!this.tutorialVisto()) this.abrirTutorial(); }, 600);
       }, { threshold: 0.6 });
-      obsTuto.observe(this.host.nativeElement);
-      this.destroyRef.onDestroy(() => { obsTuto.disconnect(); if (reloj) clearTimeout(reloj); });
+      // y después del aviso de privacidad de la primera visita: antes salían los dos a la vez, uno encima del otro
+      const cancelarEspera = this.consentimiento.alAceptar(() => obsTuto.observe(this.host.nativeElement));
+      this.destroyRef.onDestroy(() => { cancelarEspera(); obsTuto.disconnect(); if (reloj) clearTimeout(reloj); });
     }
 
     // La leyenda superior puede ocupar una o varias filas: los paneles se ubican debajo de su altura real.
