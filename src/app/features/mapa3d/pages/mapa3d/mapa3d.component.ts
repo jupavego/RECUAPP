@@ -32,6 +32,7 @@ import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, m
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
+import { MedirCarga } from '../../utils/medir-carga';
 
 /** Municipio de la prueba de concepto (mismo id que en public/data/mapa). */
 const ID_MUNICIPIO = 49;
@@ -2163,6 +2164,8 @@ export class Mapa3dComponent implements AfterViewInit {
   /** avance de la carga, de 0 a 100: descarga de datos (hasta 30) y construcción de la escena por etapas */
   readonly progreso = signal(0);
   private avanzar(p: number) { this.progreso.update(a => Math.max(a, Math.min(100, Math.round(p)))); }
+  /** Tiempos de cada etapa de la carga (T8): marcas de rendimiento; el resumen solo con ?perf */
+  private readonly medir = new MedirCarga();
   readonly error = signal('');
   /** el navegador cerró el contexto WebGL (webglcontextlost): el lienzo queda en negro y se ofrece volver a cargar */
   readonly contextoPerdido = signal(false);
@@ -2636,6 +2639,7 @@ export class Mapa3dComponent implements AfterViewInit {
   private vistaInicial = { pos: new THREE.Vector3(), objetivo: new THREE.Vector3() };
 
   ngAfterViewInit(): void {
+    this.medir.inicio();
     // la primera visita abre el tutorial (mientras el territorio termina de cargar); después queda en el ícono de ayuda
     let visto = false;
     try { visto = localStorage.getItem('mapa3d-tutorial-visto') === '1'; } catch { /* sin almacenamiento */ }
@@ -2706,15 +2710,17 @@ export class Mapa3dComponent implements AfterViewInit {
     let descargadas = 0;
     const total = Object.keys(fuentes).length;
     const contadas = Object.fromEntries(Object.entries(fuentes).map(([k, o]) =>
-      [k, (o as Observable<unknown>).pipe(tap({ complete: () => this.avanzar(++descargadas / total * 30) }))])) as unknown as typeof fuentes;
+      [k, (o as Observable<unknown>).pipe(tap({ complete: () => { this.medir.fuente(k); this.avanzar(++descargadas / total * 30); } }))])) as unknown as typeof fuentes;
     forkJoin(contadas).subscribe({
       next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, ajustes, industriasCat, tanques, infra, instalaciones }) => {
         if (this.destruido) return;   // se salió del mapa antes de que terminara la descarga
+        this.medir.datos();
         try {
           this.foto = foto;
           this.zonasPlan = zonasPlan;
           this.cantera = cantera ? new Cantera(cantera) : null;   // antes de construir(): alturaEn() ya cuenta el foso
           this.avanzar(32);
+          this.medir.hasta('preparar (foto, cantera)');
           // la calzada se va calculando en su propio hilo mientras se arma el resto
           this.proyectar(relieve.bbox);
           this.calzadaUnion = calzada && calzada.cortes?.length === rasante?.v?.length ? calzada : null;
@@ -2724,24 +2730,30 @@ export class Mapa3dComponent implements AfterViewInit {
           }
           this.construir(relieve, muni.municipios, terr.v);
           this.avanzar(42);
+          this.medir.hasta('terreno (construir) y envío al hilo de calzada');
           if (await this.ceder()) return;
           this.rasante = rasante?.v?.length ? new Rasante(rasante, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
           this.fabricas = this.ubicarIndustrias(industrias, vias, industriasCat);
           this.despejarFabricas(this.fabricas);
+          this.medir.hasta('rasante e industrias (ubicar)');
           this.equipamientos = await this.ubicarEquipamientos(puntos, vias, ajustes);
           if (this.destruido) return;
           this.nivelarPlazas();
           if (this.rasante) this.calzadaHilo?.alturas(this.rasante);          // después de nivelar: las plazas bajan la rasante
           this.avanzar(48);
+          this.medir.hasta('equipamientos (ubicar) y plazas');
           if (await this.ceder()) return;
           this.viasMeta = viasMeta;
           this.catastroVias = edificios;
           if (vias?.v) { await this.construirVias(vias); if (this.destruido) return; this.holguraConduccion = this.medirVias(vias); }
           this.avanzar(56);
+          this.medir.hasta('vías');
           if (await this.ceder()) return;
           if (USAR_ESTADO_VIAL && viasEstado?.v) { await this.construirViasEstado(viasEstado); if (this.destruido) return; }
+          this.medir.hasta('estado vial');
           if (cauces?.c) this.construirCauces(cauces);
           this.avanzar(62);
+          this.medir.hasta('cauces');
           if (await this.ceder()) return;
           this.construirEstructurasViales();
           if (vias?.v && cauces?.c) this.construirPuentes(vias, cauces);
@@ -2749,10 +2761,12 @@ export class Mapa3dComponent implements AfterViewInit {
           if (cauces?.c) this.construirPajaros(cauces);
           if (vias?.v) this.construirTrafico(vias);
           this.avanzar(68);
+          this.medir.hasta('estructuras viales, puentes, señales, tráfico');
           if (await this.ceder()) return;
           this.construirIndustrias();
           this.construirEquipamientos();
           this.avanzar(72);
+          this.medir.hasta('industrias y equipamientos (modelos)');
           if (await this.ceder()) return;
           this.tanques = tanques;
           this.construirTanques();
@@ -2761,16 +2775,19 @@ export class Mapa3dComponent implements AfterViewInit {
           this.construirPinesServicios();
           void this.construirBalizas();
           this.avanzar(76);
+          this.medir.hasta('tanques, infraestructura, pines');
           if (await this.ceder()) return;
           this.edificiosBase = await this.sinIndustrias(edificios, vias);
           if (this.destruido) return;
           this.avanzar(80);
+          this.medir.hasta('edificios: quitar industrias');
           this.poblacion = poblacion;
           this.edad = edad;
           this.hayPoblacion.set(!!(edificios?.e && poblacion));
           const dibujados = this.edificiosParaAnio(this.anio());
           if (dibujados?.e) await this.construirEdificiosEnTandas(dibujados);
           this.avanzar(90);
+          this.medir.hasta('edificios (tandas)');
           if (await this.ceder()) return;
           await this.construirJardines(jardines);
           if (this.destruido) return;
@@ -2779,18 +2796,22 @@ export class Mapa3dComponent implements AfterViewInit {
           this.construirCanchas(canchas);
           this.construirParcelas(parcelas);
           this.avanzar(94);
+          this.medir.hasta('jardines, cercas, piscinas, canchas');
           if (await this.ceder()) return;
           const deJardin = await this.arbolesDeJardin(jardines);
           const deCalle = await this.arbolesDeCalle(vias);
           if (this.destruido) return;
           this.arbolesUrbanos = [...deJardin, ...deCalle];
           this.avanzar(98);
+          this.medir.hasta('árboles de jardín y de calle');
           if (await this.ceder()) return;
           this.construirVegetacion(vias, dibujados, cauces);
+          this.medir.hasta('vegetación');
           await this.pintarCalzada?.();
           this.pintarCalzada = null;
           if (this.destruido) return;
           this.avanzar(100);
+          this.medir.hasta('calzada (espera del hilo y mallas)');
           this.construido = true;
           this.abrirPuntoDeLaRuta();
           // dentro del recorrido la vista ya existe al volver del mapa 2D: el punto llega como un cambio de la dirección
@@ -2806,6 +2827,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.error.set('No se pudo iniciar la vista 3D en este navegador.');
         }
         this.cargando.set(false);
+        this.medir.listo();
       },
       error: () => { this.error.set('No se pudieron cargar los datos del territorio.'); this.cargando.set(false); },
     });
@@ -10127,6 +10149,7 @@ export class Mapa3dComponent implements AfterViewInit {
         this.ajustarResolucion(t, dt);
         const t1 = this.perf ? performance.now() : 0;
         this.renderizar();
+        this.medir.primerCuadro();
         if (this.perf) {
           this.perf.msActualizar += t1 - t0;
           this.perf.msRender += performance.now() - t1;
