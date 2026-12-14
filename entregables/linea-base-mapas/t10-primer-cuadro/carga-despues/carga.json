@@ -25,111 +25,87 @@
    "primer": null
   },
   {
-   "archivo": "carga-008.0s.jpg",
-   "s": 8.0,
+   "archivo": "carga-006.2s.jpg",
+   "s": 6.2,
    "listo": false,
    "cargador": false,
-   "indicador": "Tendiendo las vías...48 %",
-   "primer": 6073.100000023842
+   "indicador": "Ubicando colegios y plazas...42 %",
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-009.0s.jpg",
-   "s": 9.0,
-   "listo": false,
-   "cargador": false,
-   "indicador": "Llenando ríos y quebradas...56 %",
-   "primer": 6073.100000023842
-  },
-  {
-   "archivo": "carga-018.6s.jpg",
-   "s": 18.6,
-   "listo": false,
-   "cargador": false,
-   "indicador": "Levantando los edificios...89 %",
-   "primer": 6073.100000023842
-  },
-  {
-   "archivo": "carga-019.6s.jpg",
-   "s": 19.6,
-   "listo": false,
-   "cargador": false,
-   "indicador": "Cercando jardines y canchas...90 %",
-   "primer": 6073.100000023842
-  },
-  {
-   "archivo": "carga-020.6s.jpg",
-   "s": 20.6,
+   "archivo": "carga-014.7s.jpg",
+   "s": 14.7,
    "listo": false,
    "cargador": false,
    "indicador": "Sembrando los árboles...94 %",
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-021.6s.jpg",
-   "s": 21.6,
+   "archivo": "carga-016.6s.jpg",
+   "s": 16.6,
    "listo": false,
    "cargador": false,
    "indicador": "Sembrando los árboles...94 %",
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-022.7s.jpg",
-   "s": 22.7,
+   "archivo": "carga-017.6s.jpg",
+   "s": 17.6,
    "listo": false,
    "cargador": false,
    "indicador": "Pavimentando las calles...98 %",
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-028.6s.jpg",
-   "s": 28.6,
+   "archivo": "carga-020.5s.jpg",
+   "s": 20.5,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-029.6s.jpg",
-   "s": 29.6,
+   "archivo": "carga-021.5s.jpg",
+   "s": 21.5,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-030.6s.jpg",
-   "s": 30.6,
+   "archivo": "carga-022.5s.jpg",
+   "s": 22.5,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-031.6s.jpg",
-   "s": 31.6,
+   "archivo": "carga-023.5s.jpg",
+   "s": 23.5,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   },
   {
-   "archivo": "carga-032.6s.jpg",
-   "s": 32.6,
+   "archivo": "carga-024.5s.jpg",
+   "s": 24.5,
    "listo": true,
    "cargador": false,
    "indicador": null,
-   "primer": 6073.100000023842
+   "primer": 5798.100000023842
   }
  ],
  "arrastre": {
-  "s": 9.0,
-  "foto": "arrastre-009.0s.jpg"
+  "s": 6.2,
+  "foto": "arrastre-006.2s.jpg"
  },
  "errores": [],
  "resumen": {
-  "inicio": 1561.3999999761581,
-  "datos": 1882.2000000476837,
-  "listo": 26125.5,
-  "primerCuadro": 6073.100000023842
+  "inicio": 1567.1000000238419,
+  "datos": 2265,
+  "listo": 19920.5,
+  "primerCuadro": 5798.100000023842
  }
 }
