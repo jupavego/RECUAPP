@@ -20,8 +20,9 @@ Todo en `mapa3d.component.ts` (constantes `LIGERO_*` y `detectarLigero()`, más 
   bosque sembrado desde la ortofoto queda uno de cada dos. Los árboles urbanos (jardín y calle, con los guayacanes del
   parque) quedan todos, en su sitio. El bosque es de relleno al azar: no hay árbol «ubicado» que se mueva.
 - **Cercas:** no se arman y **ni se descargan** (`cercas-49.json`).
-- **Fachadas lisas:** no se arma la malla de ventanas, puertas y balcones del atlas. Cada pared conserva el color de su
-  paleta. Los puntos de luz de las casas por la noche siguen.
+- **Fachadas a 400 m:** las ventanas, puertas y balcones del atlas se dibujan solo en las teselas a menos de 400 m de la
+  cámara (`LIGERO_DISTANCIA_FACHADA`; en escritorio, 900 m). Más lejos, cada pared conserva el color de su paleta, liso.
+  Se arman todas, como en escritorio, para que estén listas donde se acerque la cámara.
 - **Tráfico y gente:** la mitad de autos (autopista y red del pueblo) y la mitad de gente a pie. Los puntos de reunión
   (plaza de mercado, centrales veredales) y los camperos de las centrales no cambian.
 - **Mapa de sombras** de 2048 en vez de 4096 (de 64 a 16 MB en la GPU).
@@ -32,29 +33,31 @@ calzada (T9).
 
 ## Teléfono emulado: antes y después
 
-`movil-antes.json` y `movil-despues.json` son la segunda corrida (la de las capturas). La primera se cita donde la cifra es
-ruidosa.
+«Antes»: `movil-antes.json` es la segunda corrida (la de las capturas); la primera se cita donde la cifra es ruidosa.
+«Después»: `movil-despues.json`, con fachadas a 400 m (versión final). La columna «sin fachadas» es la primera versión
+de este modo, con las paredes siempre lisas (dos corridas). Se descartó a pedido del usuario: a nivel de calle el pueblo
+quedaba de cajas lisas.
 
-| | Antes | Después | Cambio |
+| | Antes | Después (fachadas a 400 m) | Sin fachadas (descartado) |
 |---|---:|---:|---:|
-| **Triángulos cargados** | 46,55 M | **13,24 M** | **−72 %** |
-| Memoria de geometría | 378 MB | 297 MB | −21 % |
-| **Triángulos dibujados**, vista general (3d-01) | 5,91 M | 5,51 M | −7 % |
-| · parque y catedral (3d-02) | 5,04 M | **2,12 M** | −58 % |
-| · peaje El Trapiche (3d-04) | 4,01 M | **1,68 M** | −58 % |
-| · cantera (3d-05) | 5,04 M | **2,04 M** | −60 % |
-| · calle del parque (3d-08) | 7,44 M | **3,19 M** | −57 % |
-| Llamadas de dibujo (general · parque · peaje · cantera · calle) | 345 · 221 · 237 · 202 · 335 | 348 · 195 · 220 · 190 · 310 | −0 a −12 % |
-| **Montón JS, pico durante la carga** (1.ª corrida · 2.ª) | 1.061 · 1.156 MB | **749 · 838 MB** | **−29 % · −28 %** |
-| Montón JS ya cargado (1.ª · 2.ª) | 861 · 984 MB | 748 · 744 MB | −13 % · −24 % |
-| Pico de los procesos de Chromium (1.ª · 2.ª) | 3.006 · 2.416 MB | 2.477 · 2.423 MB | −18 % · 0 % |
-| Primer cuadro (1.ª · 2.ª) | 12,4 · 9,4 s | 14,9 · 13,2 s | ruido |
-| Listo (1.ª · 2.ª) | 47,4 · 46,9 s | 39,5 · 45,2 s | −17 % · −4 % |
-| Completo (1.ª · 2.ª) | 48,1 · 47,8 s | 41,5 · 45,6 s | −14 % · −5 % |
-| fps moviendo la cámara, general (1.ª · 2.ª) | 31,6 · 33,8 | 33,6 · 29,8 | ruido (GPU del PC) |
-| fps moviendo la cámara, parque (1.ª · 2.ª) | 20,8 · 32,4 | 32,6 · 27,4 | ruido (GPU del PC) |
-| fps en reposo, 25–35 s sin gestos | 10 | 10 | igual (T16) |
-| Errores de consola | 0 | 0 | |
+| **Triángulos cargados** | 46,55 M | **13,90 M (−70 %)** | 13,24 M |
+| Memoria de geometría | 378 MB | 361 MB (−5 %) | 297 MB |
+| **Triángulos dibujados**, vista general (3d-01) | 5,91 M | 5,51 M (−7 %) | 5,51 M |
+| · parque y catedral (3d-02) | 5,04 M | **2,13 M (−58 %)** | 2,12 M |
+| · peaje El Trapiche (3d-04) | 4,01 M | **1,68 M (−58 %)** | 1,68 M |
+| · cantera (3d-05) | 5,04 M | **2,04 M (−60 %)** | 2,04 M |
+| · calle del parque (3d-08) | 7,44 M | **3,22 M (−57 %)** | 3,19 M |
+| Llamadas de dibujo (general · parque · peaje · cantera · calle) | 345 · 221 · 237 · 202 · 335 | 347 · 197 · 224 · 190 · 314 | 348 · 195 · 220 · 190 · 310 |
+| Montón JS, pico durante la carga | 1.061 · 1.156 MB | 1.070 MB (igual) | 749 · 838 MB (−28 %) |
+| Montón JS ya cargado | 861 · 984 MB | 908 MB | 748 · 744 MB |
+| Pico de los procesos de Chromium | 3.006 · 2.416 MB | 2.911 MB | 2.477 · 2.423 MB |
+| Primer cuadro | 12,4 · 9,4 s | 9,4 s | 14,9 · 13,2 s |
+| Listo | 47,4 · 46,9 s | 43,9 s | 39,5 · 45,2 s |
+| Completo | 48,1 · 47,8 s | 44,6 s | 41,5 · 45,6 s |
+| fps moviendo la cámara, general | 31,6 · 33,8 | 32,8 | 33,6 · 29,8 |
+| fps moviendo la cámara, parque | 20,8 · 32,4 | 27,0 | 32,6 · 27,4 |
+| fps en reposo, 25–35 s sin gestos | 10 | 10 | 10 |
+| Errores de consola | 0 | 0 | 0 |
 
 Por capa, en la calle del parque (3d-08): árboles de 3,83 M a 0,22 M triángulos dibujados y tráfico de 1,18 M a 0,63 M.
 En la vista general los árboles ya iban en versión simple (de 1,27 M a 0,87 M). Ahí dominan las cintas de aceras, calzada y
@@ -62,10 +65,16 @@ ríos, que el modo ligero no toca. Detalle por capa en los JSON (`vistas › cap
 
 **Lo que no bajó claramente:**
 
-- **Pico de los procesos de Chromium.** Bajó 18 % en una corrida y nada en la otra. Ese pico lo dominan el proceso de la
+- **Memoria, con las fachadas a 400 m.** Armar las fachadas (64 MB de geometría y sus listas en JS mientras se arman)
+  devuelve casi todo lo que el modo sin fachadas ahorraba en el montón JS: el pico vuelve a ~1,07 GB. Lo que se mantiene
+  es el trabajo de la GPU: −70 % de triángulos cargados, −57 a −60 % dibujados de cerca, −44 % de píxeles y sombras a un
+  cuarto. Si un teléfono se queda sin memoria (T17), lo siguiente sería armar las fachadas solo de las teselas cercanas, a
+  medida que la cámara llega, en vez de todas al cargar.
+- **Pico de los procesos de Chromium.** Sin fachadas bajó 18 % en una corrida y nada en la otra; con fachadas a 400 m,
+  2.911 MB, dentro del rango de «antes». Ese pico lo dominan el proceso de la
   GPU (texturas: ortofoto, cielo, atlas) y lo que el navegador reserva al parsear los JSON grandes de la carga, que el modo
-  ligero casi no cambia. Además, en este PC tiene ruido de cientos de MB entre corridas. El montón JS sí baja de forma
-  constante (−28 a −29 % en el pico).
+  ligero casi no cambia. Además, en este PC tiene ruido de cientos de MB entre corridas. Sin fachadas, el montón JS sí
+  bajaba de forma constante (−28 a −29 % en el pico).
 - **Primer cuadro.** Llega antes de que se armen árboles y fachadas, así que el modo ligero no lo adelanta. La
   diferencia está dentro del ruido.
 - **Cuadros por segundo moviendo.** Con la GPU de escritorio no son representativos. En un teléfono, donde la GPU y el
@@ -79,10 +88,9 @@ ríos, que el modo ligero no toca. Detalle por capa en los JSON (`vistas › cap
 - De lejos (general, peaje) el mapa se ve casi igual. El monte, con la mitad de árboles, se ve algo más ralo.
 - En el pueblo (parque y catedral) se reconocen el parque, la catedral, la plaza y las manzanas. Los tejados no cambian.
   Los árboles de patio son copas simples.
-- **A nivel de calle (3d-08) es donde más se nota:** los edificios quedan como cajas lisas, de tonos apagados, sin
-  ventanas ni balcones, y las copas del monte son simples. Es el compromiso de este modo. Si se quiere más detalle
-  en el teléfono, la opción más barata es armar fachadas solo a menos de ~400 m (hoy 900 m), lo que costaría parte de
-  la memoria de geometría ahorrada.
+- **A nivel de calle (3d-08):** los edificios a menos de 400 m llevan sus ventanas y balcones. Los de más atrás
+  quedan lisos con su color, y las copas del monte son simples. En la primera versión, sin fachadas, todo el pueblo
+  quedaba de cajas lisas: por eso se pasó a 400 m.
 
 ## Escritorio: sin cambios
 

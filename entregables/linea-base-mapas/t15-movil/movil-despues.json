@@ -1,16 +1,16 @@
 {
- "fecha": "2026-12-14 16:57",
+ "fecha": "2026-12-14 17:03",
  "dist": "dist/t15-despues/browser",
  "modo": "movil",
  "url": "http://127.0.0.1:4293/mapa3d?perf&capas",
  "freno_cpu": 4,
  "vistas": {
   "3d-01-general": {
-   "triangulosCargados": 13242719,
-   "trisAhora": 5511265,
-   "llamadasAhora": 348,
-   "mallas": 4659,
-   "geometriaMB": 296.8,
+   "triangulosCargados": 13900847,
+   "trisAhora": 5511263,
+   "llamadasAhora": 347,
+   "mallas": 5855,
+   "geometriaMB": 360.8,
    "infoTriangulos": 2,
    "infoLlamadas": 1,
    "capas": [
@@ -61,6 +61,14 @@
      "trisAhora": 249142,
      "llamadasAhora": 32,
      "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 64
     },
     {
      "capa": "tráfico",
@@ -138,8 +146,8 @@
      "capa": "avión",
      "mallas": 30,
      "triangulos": 25417,
-     "trisAhora": 25417,
-     "llamadasAhora": 30,
+     "trisAhora": 25415,
+     "llamadasAhora": 29,
      "geometriaMB": 0.7
     },
     {
@@ -249,11 +257,11 @@
    ]
   },
   "3d-02-parque-catedral": {
-   "triangulosCargados": 13322743,
-   "trisAhora": 2115274,
-   "llamadasAhora": 195,
-   "mallas": 4659,
-   "geometriaMB": 296.8,
+   "triangulosCargados": 13980871,
+   "trisAhora": 2128618,
+   "llamadasAhora": 197,
+   "mallas": 5855,
+   "geometriaMB": 360.8,
    "infoTriangulos": 2,
    "infoLlamadas": 1,
    "capas": [
@@ -304,6 +312,14 @@
      "trisAhora": 77110,
      "llamadasAhora": 11,
      "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 13344,
+     "llamadasAhora": 2,
+     "geometriaMB": 64
     },
     {
      "capa": "tráfico",
@@ -500,11 +516,11 @@
    ]
   },
   "3d-04-peaje-trapiche": {
-   "triangulosCargados": 13244327,
-   "trisAhora": 1681442,
-   "llamadasAhora": 220,
-   "mallas": 4659,
-   "geometriaMB": 296.8,
+   "triangulosCargados": 13902455,
+   "trisAhora": 1681998,
+   "llamadasAhora": 224,
+   "mallas": 5855,
+   "geometriaMB": 360.8,
    "infoTriangulos": 2,
    "infoLlamadas": 1,
    "capas": [
@@ -555,6 +571,14 @@
      "trisAhora": 93878,
      "llamadasAhora": 13,
      "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 556,
+     "llamadasAhora": 4,
+     "geometriaMB": 64
     },
     {
      "capa": "tráfico",
@@ -751,11 +775,11 @@
    ]
   },
   "3d-05-cantera": {
-   "triangulosCargados": 13242719,
+   "triangulosCargados": 13900847,
    "trisAhora": 2043014,
    "llamadasAhora": 190,
-   "mallas": 4659,
-   "geometriaMB": 296.8,
+   "mallas": 5855,
+   "geometriaMB": 360.8,
    "infoTriangulos": 2046236,
    "infoLlamadas": 187,
    "capas": [
@@ -806,6 +830,14 @@
      "trisAhora": 68918,
      "llamadasAhora": 10,
      "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 64
     },
     {
      "capa": "tráfico",
@@ -994,11 +1026,11 @@
    ]
   },
   "3d-08-calle-parque": {
-   "triangulosCargados": 13321007,
-   "trisAhora": 3189631,
-   "llamadasAhora": 310,
-   "mallas": 4659,
-   "geometriaMB": 296.8,
+   "triangulosCargados": 13979135,
+   "trisAhora": 3217977,
+   "llamadasAhora": 314,
+   "mallas": 5855,
+   "geometriaMB": 360.8,
    "infoTriangulos": 2,
    "infoLlamadas": 1,
    "capas": [
@@ -1049,6 +1081,14 @@
      "trisAhora": 135094,
      "llamadasAhora": 19,
      "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 28346,
+     "llamadasAhora": 4,
+     "geometriaMB": 64
     },
     {
      "capa": "tráfico",
@@ -1246,10 +1286,10 @@
   }
  },
  "carga_s": {
-  "primerCuadro": 13.23,
-  "listo": 45.16,
-  "completo": 45.64,
-  "reloj": 46.3
+  "primerCuadro": 9.4,
+  "listo": 43.93,
+  "completo": 44.55,
+  "reloj": 44.7
  },
  "estado": {
   "ligero": true,
@@ -1261,8 +1301,8 @@
   "deviceMemory": 4,
   "punteroGrueso": true,
   "sombra": 2048,
-  "heapMB": 743.9,
-  "heapPicoMB": 838.1,
+  "heapMB": 908.1,
+  "heapPicoMB": 1070.2,
   "geometrias": 319,
   "texturas": 33
  },
@@ -1276,34 +1316,34 @@
   "deviceMemory": 4,
   "punteroGrueso": true,
   "sombra": 2048,
-  "heapMB": 751.9,
-  "heapPicoMB": 838.1,
-  "geometrias": 1558,
-  "texturas": 34
+  "heapMB": 932.8,
+  "heapPicoMB": 1070.2,
+  "geometrias": 1568,
+  "texturas": 35
  },
  "fps": {
   "3d-01-general": {
    "moviendo": {
-    "fps": 29.8,
-    "msMediana": 34.5,
-    "msP95": 46.5
-   },
-   "reposo_25_35s": {
-    "fps": 10,
-    "msMediana": 99.9,
-    "msP95": 102.6
-   }
-  },
-  "3d-02-parque-catedral": {
-   "moviendo": {
-    "fps": 27.4,
-    "msMediana": 36.8,
-    "msP95": 46.9
+    "fps": 32.8,
+    "msMediana": 25.7,
+    "msP95": 51.1
    },
    "reposo_25_35s": {
     "fps": 10,
     "msMediana": 100,
-    "msP95": 105.6
+    "msP95": 103.2
+   }
+  },
+  "3d-02-parque-catedral": {
+   "moviendo": {
+    "fps": 27,
+    "msMediana": 29.4,
+    "msP95": 62.6
+   },
+   "reposo_25_35s": {
+    "fps": 10,
+    "msMediana": 99.8,
+    "msP95": 107.4
    }
   }
  },
@@ -1317,15 +1357,15 @@
   "deviceMemory": 4,
   "punteroGrueso": true,
   "sombra": 2048,
-  "heapMB": 566.3,
-  "heapPicoMB": 838.1,
-  "geometrias": 1769,
-  "texturas": 34
+  "heapMB": 648.8,
+  "heapPicoMB": 1070.2,
+  "geometrias": 1781,
+  "texturas": 35
  },
- "pico_chromium_mb": 2423,
+ "pico_chromium_mb": 2911,
  "guardian": {
-  "pico_chromium_mb": 2423,
-  "min_disponible_mb": 2285,
+  "pico_chromium_mb": 2911,
+  "min_disponible_mb": 1928,
   "abortado": null
  },
  "errores": []

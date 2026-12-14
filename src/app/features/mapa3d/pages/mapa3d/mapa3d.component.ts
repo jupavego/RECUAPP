@@ -199,13 +199,15 @@ const DISTANCIA_ARBOL_SIMPLE = 3500;
 /**
  * Modo ligero (T15) para teléfonos y equipos modestos: densidad de píxeles hasta LIGERO_RATIO_MAX, árboles siempre en la
  * versión simple y uno de cada LIGERO_PASO_BOSQUE del bosque (los urbanos todos), sin cercas (ni se descargan), fachadas
- * lisas (el color de la paleta, sin el atlas de ventanas), la mitad de autos y de gente, y mapa de sombras de 2048.
+ * detalladas solo a menos de LIGERO_DISTANCIA_FACHADA (más lejos, la pared lisa con su color), la mitad de autos y de gente,
+ * y mapa de sombras de 2048.
  * Nada de lo ubicado cambia de sitio.
  */
 const LIGERO_RATIO_MAX = 1.5;
 const LIGERO_PASO_BOSQUE = 2;
 const LIGERO_FACTOR_TRAFICO = 2;
 const LIGERO_SOMBRA = 2048;
+const LIGERO_DISTANCIA_FACHADA = 400;
 /** Equipo modesto: `navigator.deviceMemory` ≤ 4 GB o puntero táctil. `?ligero=1` o `?ligero=0` lo fuerzan para probar. */
 function detectarLigero(): boolean {
   if (typeof location === 'undefined' || typeof navigator === 'undefined') return false;
@@ -6211,9 +6213,7 @@ export class Mapa3dComponent implements AfterViewInit {
         this.capasEdificios.push(this.capas[this.capas.length - 1]);
       }
     }
-    // modo ligero: las paredes quedan lisas con el color de su paleta, sin el atlas de ventanas, puertas y balcones
-    if (!this.ligero) this.armarFachadasPorLotes(pendientes);
-    else if (this.ambiente.ventanas > 0) this.prepararLucesNoche();   // los puntos de luz de lejos sí (montarFachadas no corre)
+    this.armarFachadasPorLotes(pendientes);
   }
 
   /**
@@ -6400,7 +6400,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const cam = this.camara.position;
     for (const f of this.mallasFachadas) {
       const dx = cam.x - f.centro.x, dz = cam.z - f.centro.z;
-      f.malla.visible = Math.hypot(dx, (cam.y - f.centro.y) * 0.5, dz) < DISTANCIA_FACHADA;
+      f.malla.visible = Math.hypot(dx, (cam.y - f.centro.y) * 0.5, dz) < (this.ligero ? LIGERO_DISTANCIA_FACHADA : DISTANCIA_FACHADA);
     }
   }
 
