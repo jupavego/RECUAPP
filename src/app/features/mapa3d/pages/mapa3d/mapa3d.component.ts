@@ -956,12 +956,6 @@ interface Avion {
 }
 
 interface Pajaro {
-  grupo: THREE.Group;
-  /** ala completa (pivote en el hombro) y su tramo exterior (pivote en el codo) */
-  izq: THREE.Group;
-  der: THREE.Group;
-  codoIzq: THREE.Group;
-  codoDer: THREE.Group;
   /** posición respecto del guía: a un lado (ox), atrás hacia el sur (oz) y en altura (oy) */
   ox: number; oz: number; oy: number;
   y: number;
@@ -970,7 +964,8 @@ interface Pajaro {
 }
 
 interface Neblina {
-  sprite: THREE.Sprite;
+  /** cuál de las 4 texturas de bocanada usa */
+  tex: number;
   /** posición actual y punto de origen al que vuelve a nacer cuando se va muy lejos */
   x: number; y: number; z: number;
   x0: number; z0: number;
@@ -2467,6 +2462,8 @@ export class Mapa3dComponent implements AfterViewInit {
   private perf: { el: HTMLElement; acumulado: number; cuadros: number; sombras: number; msActualizar: number; msRender: number } | null = null;
   private nubes: Nube[] = [];
   private nieblas: Neblina[] = [];
+  /** toda la niebla es un solo cuadrado instanciado que mira a la cámara (una llamada de dibujo en vez de un sprite por banda) */
+  private nieblaInst: { malla: THREE.Mesh; pos: Float32Array; esc: Float32Array; op: Float32Array; tex: Float32Array; atributos: THREE.InstancedBufferAttribute[]; orden: number[]; prof: Float32Array } | null = null;
   private calzadas: Calzada[] = [];
   /** etiquetas de OSM de cada vía (vias-meta) */
   private viasMeta: ViasMeta | null = null;
@@ -2691,6 +2688,13 @@ export class Mapa3dComponent implements AfterViewInit {
   private tiempoPajaros = 0;
   private geosPajaros: THREE.BufferGeometry[] = [];
   private materialesPajaros: THREE.Material[] = [];
+  /** la bandada entera es una malla instanciada; `iAla` lleva los ángulos de hombro y codo de cada pájaro */
+  private mallaPajaros: THREE.InstancedMesh | null = null;
+  private alasPajaros: THREE.InstancedBufferAttribute | null = null;
+  private readonly matrizPajaro = new THREE.Matrix4();
+  private readonly posNiebla = new THREE.Vector3();
+  private readonly dirNiebla = new THREE.Vector3();
+  private readonly bandasNiebla: { x: number; y: number; z: number; ancho: number; op: number; tex: number }[] = [];
   private readonly vientoVista = new THREE.Vector3();
   private readonly posLuz = new THREE.Vector3();
   private disco: THREE.Sprite | null = null;
@@ -6849,19 +6853,78 @@ export class Mapa3dComponent implements AfterViewInit {
     const rnd = mulberry32(77);
     for (const c of elegidos) {
       for (let k = 0; k < 6; k++) {
-        const material = new THREE.SpriteMaterial({
-          map: this.texturasNubes[Math.floor(rnd() * 4)], color: '#f1f6fc', transparent: true, depthWrite: false, opacity: 0,
-        });
-        const sprite = new THREE.Sprite(material);
-        sprite.renderOrder = 9;
-        this.registrarSinLuz(material);
-        this.enCapa('cielo/niebla', sprite);
+        const tex = Math.floor(rnd() * 4);
         const x = c.x + (rnd() - 0.5) * 1400, z = c.z + (rnd() - 0.5) * 1400;
         const dy = 70 + rnd() * 110;
-        this.nieblas.push({ sprite, x, z, x0: x, z0: z, dy, y: altoEn(x, z) + dy, ancho: 2200 + rnd() * 1800, fase: rnd() * Math.PI * 2 });
+        this.nieblas.push({ tex, x, z, x0: x, z0: z, dy, y: altoEn(x, z) + dy, ancho: 2200 + rnd() * 1800, fase: rnd() * Math.PI * 2 });
       }
     }
+    this.crearNieblaInstanciada();
     this.animarNiebla(0);
+  }
+
+  /**
+   * Las bandas de niebla son instancias de un solo cuadrado que mira a la cámara, con el mismo dibujo que tenían como
+   * sprites: color #f1f6fc por su textura de bocanada y su opacidad, niebla de la escena, tono y espacio de color. Cada
+   * cuadro se ordenan de atrás hacia adelante, como el renderizador ordenaba los sprites.
+   */
+  private crearNieblaInstanciada(): void {
+    const n = this.nieblas.length;
+    if (!n) return;
+    const pos = new Float32Array(n * 3), esc = new Float32Array(n * 2), op = new Float32Array(n), tex = new Float32Array(n);
+    const geo = new THREE.InstancedBufferGeometry();
+    geo.copy(new THREE.PlaneGeometry(1, 1) as unknown as THREE.InstancedBufferGeometry);
+    geo.deleteAttribute('normal');
+    geo.instanceCount = n;
+    const atributos = [new THREE.InstancedBufferAttribute(pos, 3), new THREE.InstancedBufferAttribute(esc, 2),
+      new THREE.InstancedBufferAttribute(op, 1), new THREE.InstancedBufferAttribute(tex, 1)].map(a => a.setUsage(THREE.DynamicDrawUsage));
+    ['iPos', 'iEsc', 'iOp', 'iTex'].forEach((nombre, i) => geo.setAttribute(nombre, atributos[i]));
+    // para ordenarse con los demás transparentes (renderOrder 9) cuenta como si estuviera en el centro de sus bandas
+    const centro = new THREE.Vector3();
+    for (const b of this.nieblas) centro.add(new THREE.Vector3(b.x0, b.y, b.z0));
+    centro.divideScalar(n);
+    geo.boundingSphere = new THREE.Sphere(centro, 1);
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), diffuse: { value: new THREE.Color('#f1f6fc') }, uSinLuz: this.uSinLuz,
+        ...Object.fromEntries([0, 1, 2, 3].map(i => [`t${i}`, { value: this.texturasNubes[i] }])),
+      },
+      vertexShader: `
+        #include <common>
+        #include <fog_pars_vertex>
+        attribute vec3 iPos; attribute vec2 iEsc; attribute float iOp; attribute float iTex;
+        varying vec2 vUv; varying float vOp; varying float vTex;
+        void main() {
+          vec4 mvPosition = modelViewMatrix * vec4(iPos, 1.0);
+          mvPosition.xy += position.xy * iEsc;
+          gl_Position = projectionMatrix * mvPosition;
+          vUv = uv; vOp = iOp; vTex = iTex;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `
+        uniform vec3 diffuse;
+        uniform float uSinLuz;   // como el color de los sprites, que se atenuaba de noche (registrarSinLuz)
+        uniform sampler2D t0, t1, t2, t3;
+        #include <common>
+        #include <fog_pars_fragment>
+        varying vec2 vUv; varying float vOp; varying float vTex;
+        void main() {
+          // se leen las 4 y se elige una: leer dentro de una rama daría derivadas indefinidas (bordes mal filtrados)
+          vec4 a = texture2D(t0, vUv), b = texture2D(t1, vUv), c = texture2D(t2, vUv), d = texture2D(t3, vUv);
+          vec4 tx = a * step(vTex, 0.5) + b * step(0.5, vTex) * step(vTex, 1.5) + c * step(1.5, vTex) * step(vTex, 2.5) + d * step(2.5, vTex);
+          vec4 diffuseColor = vec4(diffuse * uSinLuz, vOp) * tx;
+          gl_FragColor = diffuseColor;
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          #include <fog_fragment>
+        }`,
+      transparent: true, depthWrite: false, fog: true,
+    });
+    const malla = new THREE.Mesh(geo, material);
+    malla.frustumCulled = false;
+    malla.renderOrder = 9;
+    this.enCapa('cielo/niebla', malla);
+    this.nieblaInst = { malla, pos, esc, op, tex, atributos, orden: this.nieblas.map((_, i) => i), prof: new Float32Array(n) };
   }
 
   /**
@@ -6877,7 +6940,12 @@ export class Mapa3dComponent implements AfterViewInit {
     const mitX = this.ancho / 2, mitZ = this.alto / 2;
     const alto = (x: number, z: number) => this.alturaEn(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat);
     const R = 700;
-    for (const n of this.nieblas) {
+    const ni = this.nieblaInst;
+    if (!ni) return;
+    const { pos, esc, op, tex, orden, prof } = ni;
+    const p = this.posNiebla, mira = cam ? this.camara.getWorldDirection(this.dirNiebla) : null;
+    const bandas: { x: number; y: number; z: number; ancho: number; op: number; tex: number }[] = this.bandasNiebla;
+    this.nieblas.forEach((n, i) => {
       const h = alto(n.x, n.z);
       const hE = alto(n.x + R, n.z), hO = alto(n.x - R, n.z), hS = alto(n.x, n.z + R), hN = alto(n.x, n.z - R);
       // hacia abajo del relieve (pendiente limitada) más una brisa lenta; en llano solo manda el viento
@@ -6887,17 +6955,29 @@ export class Mapa3dComponent implements AfterViewInit {
       const lejos = Math.hypot(n.x - n.x0, n.z - n.z0);
       const salio = Math.abs(n.x) > mitX || Math.abs(n.z) > mitZ;
       if (lejos > 3400 || salio) { n.x = n.x0; n.z = n.z0; }
-      n.sprite.position.set(n.x + Math.sin(t * 0.02 + n.fase) * 160, n.y += (h + n.dy - n.y) * Math.min(1, dt * 2) || 0, n.z + Math.cos(t * 0.017 + n.fase * 1.3) * 120);
-      n.sprite.scale.set(n.ancho, n.ancho * 0.34, 1);
+      p.set(n.x + Math.sin(t * 0.02 + n.fase) * 160, n.y += (h + n.dy - n.y) * Math.min(1, dt * 2) || 0, n.z + Math.cos(t * 0.017 + n.fase * 1.3) * 120);
       // más densa donde el terreno se hunde respecto de su entorno; casi nada sobre lomas
       const hondo = (hE + hO + hS + hN) / 4 - h;
       const valle = Math.min(1, Math.max(0, (hondo + 5) / 45));
       const ciclo = 1 - Math.min(1, Math.max(0, (lejos - 2300) / 1100));      // se funde antes de reiniciarse
       const nace = Math.min(1, lejos / 500);                                    // y se forma poco a poco
       const respira = 0.72 + 0.28 * Math.sin(t * 0.035 + n.fase * 2);
-      const cerca = cam ? Math.min(1, Math.max(0, (cam.distanceTo(n.sprite.position) - 1800) / 3500)) : 1;
-      (n.sprite.material as THREE.SpriteMaterial).opacity = NIEBLA_OPACIDAD * respira * cerca * (0.25 + 0.75 * valle) * ciclo * Math.max(nace, 0.35);
-    }
+      const cerca = cam ? Math.min(1, Math.max(0, (cam.distanceTo(p) - 1800) / 3500)) : 1;
+      const b = bandas[i] ??= { x: 0, y: 0, z: 0, ancho: 0, op: 0, tex: 0 };
+      b.x = p.x; b.y = p.y; b.z = p.z; b.ancho = n.ancho; b.tex = n.tex;
+      b.op = NIEBLA_OPACIDAD * respira * cerca * (0.25 + 0.75 * valle) * ciclo * Math.max(nace, 0.35);
+      // profundidad a lo largo de la mirada: se dibujan de la más lejana a la más cercana, como los sprites
+      prof[i] = cam && mira ? (p.x - cam.x) * mira.x + (p.y - cam.y) * mira.y + (p.z - cam.z) * mira.z : 0;
+    });
+    orden.sort((a, b) => prof[b] - prof[a]);
+    orden.forEach((k, j) => {
+      const b = bandas[k];
+      pos[j * 3] = b.x; pos[j * 3 + 1] = b.y; pos[j * 3 + 2] = b.z;
+      esc[j * 2] = b.ancho; esc[j * 2 + 1] = b.ancho * 0.34;
+      op[j] = b.op;
+      tex[j] = b.tex;
+    });
+    for (const a of ni.atributos) a.needsUpdate = true;
   }
 
   /**
@@ -9712,46 +9792,69 @@ export class Mapa3dComponent implements AfterViewInit {
 
     // Contorno de un ala en (x hacia afuera, z hacia atrás; el borde de ataque mira al norte, -z). El tramo interior (brazo)
     // llega hasta el codo; el exterior (mano) lleva las plumas primarias en el borde de fuga, escalonadas.
-    const plano = (pts: [number, number][], lado: number) => {
-      const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(lado * x, -z))));
-      g.rotateX(-Math.PI / 2);
-      this.geosPajaros.push(g);
-      return g;
-    };
+    const plano = (pts: [number, number][], lado: number) =>
+      new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(lado * x, -z)))).rotateX(-Math.PI / 2);
     const brazo: [number, number][] = [[0, -9], [6, -10.5], [13, -10], [20, -7.5], [20, -1], [14, 2.5], [7, 4.5], [0, 5]];
     const mano: [number, number][] = [[0, -7.5], [8, -9.5], [17, -9], [26, -6], [34, -1.5], [37, 1.5], [31, 1], [29, 4.5], [23, 2.5], [21, 6], [15, 3.5], [12, 6.5], [6, 4], [0, 0.5]];
-    const forma = (g: THREE.BufferGeometry, x = 0, y = 0, z = 0) => { g.translate(x, y, z); this.geosPajaros.push(g); return g; };
+    const forma = (g: THREE.BufferGeometry, x = 0, y = 0, z = 0) => g.translate(x, y, z);
     const cuerpo = forma(new THREE.SphereGeometry(1, 10, 8).scale(3.6, 3.2, 12));
     const cabeza = forma(new THREE.SphereGeometry(2.7, 9, 7), 0, 1.2, -12.5);
     const pico = forma(new THREE.ConeGeometry(1.1, 6.5, 6).rotateX(-Math.PI / 2), 0, 0.7, -18.6);
     const cola = forma(new THREE.ShapeGeometry(new THREE.Shape([[-2.5, 8], [-6.5, 21], [-3.5, 24], [0, 22], [3.5, 24], [6.5, 21], [2.5, 8]].map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2));
-    const blanco = new THREE.MeshLambertMaterial({ color: '#f6f8fa', emissive: '#7a8490', side: THREE.DoubleSide });
-    const plumas = new THREE.MeshLambertMaterial({ color: '#e7ecf1', emissive: '#6b7480', side: THREE.DoubleSide });
-    const amarillo = new THREE.MeshLambertMaterial({ color: '#f2a73b', emissive: '#6b4a14' });
+    // color y brillo propio de cada pieza (los de los tres materiales de antes: blanco, plumas y pico amarillo)
+    const blanco = ['#f6f8fa', '#7a8490'], plumas = ['#e7ecf1', '#6b7480'], amarillo = ['#f2a73b', '#6b4a14'];
+    // `parte`: 0 = fija al cuerpo; ±1 = brazo y ±2 = mano del ala izquierda (−) o derecha (+)
+    const piezas: [THREE.BufferGeometry, string[], number][] = [
+      [cuerpo, blanco, 0], [cabeza, blanco, 0], [pico, amarillo, 0], [cola, plumas, 0],
+      ...[-1, 1].flatMap(lado => [[plano(brazo, lado), blanco, lado], [plano(mano, lado), plumas, 2 * lado]] as [THREE.BufferGeometry, string[], number][]),
+    ];
+    for (const [g, [color, brillo], parte] of piezas) {
+      const n = g.getAttribute('position').count, c = new THREE.Color(color), e = new THREE.Color(brillo);
+      const col = new Float32Array(n * 3), emi = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { c.toArray(col, i * 3); e.toArray(emi, i * 3); }
+      g.deleteAttribute('uv');
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      g.setAttribute('brillo', new THREE.BufferAttribute(emi, 3));
+      g.setAttribute('parte', new THREE.BufferAttribute(new Float32Array(n).fill(parte), 1));
+    }
+    const geo = mergeGeometries(piezas.map(p => p[0]))!;
+    piezas.forEach(p => p[0].dispose());
+    this.geosPajaros.push(geo);
+    const alas = new THREE.InstancedBufferAttribute(new Float32Array(PAJAROS * 2), 2).setUsage(THREE.DynamicDrawUsage);
+    geo.setAttribute('iAla', alas);
+    // Lambert con el color y el brillo por vértice. El ala gira en el hombro (a un lado del cuerpo) y su tramo exterior
+    // en el codo (al final del brazo), con los dos ángulos de cada pájaro, como hacían los grupos anidados de antes.
+    const material = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#ffffff', vertexColors: true, side: THREE.DoubleSide });
+    material.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', `#include <common>
+          attribute float parte; attribute vec2 iAla; attribute vec3 brillo; varying vec3 vBrillo;
+          vec3 girarZ(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z); }
+          vec3 alaPajaro(vec3 p, float pivote) {
+            float lado = sign(parte), k = abs(parte);
+            if (k < 0.5) return p;
+            if (k > 1.5) p = vec3(lado * 20.0, 0.0, 0.0) * pivote + girarZ(p, -lado * iAla.y);
+            return vec3(lado * 2.5, 0.8, 0.0) * pivote + girarZ(p, -lado * iAla.x);
+          }`)
+        .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n objectNormal = alaPajaro(objectNormal, 0.0);')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = alaPajaro(transformed, 1.0); vBrillo = brillo;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vBrillo;')
+        .replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = emissive * vBrillo;');
+    };
+    material.customProgramCacheKey = () => 'pajaros-instanciados';
     // su brillo propio (que los deja blancos aun en sombra) se apaga de noche
-    this.registrarSinLuz([blanco, plumas, amarillo]);
-    this.materialesPajaros.push(blanco, plumas, amarillo);
-    const alaGeos = [-1, 1].map(lado => ({ brazo: plano(brazo, lado), mano: plano(mano, lado) }));
+    this.registrarSinLuz(material);
+    this.materialesPajaros.push(material);
+    const malla = new THREE.InstancedMesh(geo, material, PAJAROS);
+    malla.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.enCapa('pájaros/pájaro', malla);
+    this.mallaPajaros = malla;
+    this.alasPajaros = alas;
     const rnd = mulberry32(5150);
     for (let i = 0; i < PAJAROS; i++) {
       const fila = Math.ceil(i / 2), lado = i % 2 ? 1 : -1;
-      const grupo = new THREE.Group();
-      grupo.add(new THREE.Mesh(cuerpo, blanco), new THREE.Mesh(cabeza, blanco), new THREE.Mesh(pico, amarillo), new THREE.Mesh(cola, plumas));
-      // alas: el pivote del hombro está a un lado del cuerpo y el del codo al final del brazo
-      const [izq, der] = alaGeos.map((g, k) => {
-        const signo = k ? 1 : -1;
-        const hombro = new THREE.Group();
-        hombro.position.set(signo * 2.5, 0.8, 0);
-        const codo = new THREE.Group();
-        codo.position.set(signo * 20, 0, 0);
-        hombro.add(new THREE.Mesh(g.brazo, blanco), codo);
-        codo.add(new THREE.Mesh(g.mano, plumas));
-        grupo.add(hombro);
-        return { hombro, codo };
-      });
-      this.enCapa('pájaros/pájaro', grupo);
       this.pajaros.push({
-        grupo, izq: izq.hombro, der: der.hombro, codoIzq: izq.codo, codoDer: der.codo,
         ox: i ? lado * fila * 55 + (rnd() - 0.5) * 40 : 0, oz: i ? fila * 70 + (rnd() - 0.5) * 50 : 0, oy: (rnd() - 0.5) * 50,
         y: this.alturaXZ(punto.x, punto.z) + 330, fase: rnd() * Math.PI * 2, ritmo: 7 + rnd() * 3,
       });
@@ -9761,8 +9864,8 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   private animarPajaros(dt: number): void {
-    const ruta = this.rutaPajaros;
-    if (!ruta || !this.pajaros.length) return;
+    const ruta = this.rutaPajaros, malla = this.mallaPajaros, alas = this.alasPajaros;
+    if (!ruta || !malla || !alas || !this.pajaros.length) return;
     const t = performance.now() / 1000;
     this.tiempoPajaros += dt;
     const duracion = RECORRIDO_PAJAROS / VELOCIDAD_PAJAROS;
@@ -9772,21 +9875,21 @@ export class Mapa3dComponent implements AfterViewInit {
     const suave = (v: number) => { const u = Math.min(1, Math.max(0, v / 0.06)); return u * u * (3 - 2 * u); };
     const escala = suave(avance) * suave(1 - avance);
     const zGuia = ruta.z + RECORRIDO_PAJAROS / 2 - avance * RECORRIDO_PAJAROS;     // de sur (+z) a norte (-z)
-    for (const p of this.pajaros) {
-      p.grupo.visible = volando && escala > 0.01;
-      if (!p.grupo.visible) continue;
+    malla.visible = volando && escala > 0.01;
+    if (!malla.visible) return;
+    const m = this.matrizPajaro;
+    this.pajaros.forEach((p, i) => {
       const x = ruta.x + p.ox + Math.sin(t * 0.6 + p.fase) * 14, z = zGuia + p.oz;
       p.y += (this.alturaXZ(x, z) + 330 + p.oy + Math.sin(t * 1.1 + p.fase) * 8 - p.y) * Math.min(1, dt * 1.5);
-      p.grupo.position.set(x, p.y, z);
-      p.grupo.scale.setScalar(escala);
+      malla.setMatrixAt(i, m.makeScale(escala, escala, escala).setPosition(x, p.y, z));
       // el brazo sube y baja y la mano le sigue con un poco de retraso y más recorrido: el ala se curva en el codo
-      const a = Math.sin(t * p.ritmo + p.fase) * 0.55;
-      const mano = Math.sin(t * p.ritmo + p.fase - 0.9) * 0.55;
-      p.izq.rotation.z = a;
-      p.der.rotation.z = -a;
-      p.codoIzq.rotation.z = mano;
-      p.codoDer.rotation.z = -mano;
-    }
+      alas.setXY(i, Math.sin(t * p.ritmo + p.fase) * 0.55, Math.sin(t * p.ritmo + p.fase - 0.9) * 0.55);
+    });
+    malla.instanceMatrix.needsUpdate = true;
+    alas.needsUpdate = true;
+    // la esfera para el descarte por cámara sigue a la bandada; el margen cubre las alas giradas en el shader
+    malla.computeBoundingSphere();
+    malla.boundingSphere!.radius += 20 * escala;
   }
 
   /**
@@ -11417,7 +11520,8 @@ export class Mapa3dComponent implements AfterViewInit {
     this.texturasNubes.forEach(t => t.dispose());
     for (const n of this.nubes) for (const b of n.bocanadas) b.sprite.material.dispose();
     this.disco?.material.dispose();
-    for (const n of this.nieblas) n.sprite.material.dispose();
+    this.nieblaInst?.malla.geometry.dispose();
+    (this.nieblaInst?.malla.material as THREE.Material | undefined)?.dispose();
     this.geoIndustrias?.dispose();
     this.matIndustrias?.dispose();
     this.geoEquip?.dispose();
@@ -11436,6 +11540,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.texturasConfluencia.forEach(t => t.dispose());
     this.materialesConfluencia.forEach(m => m.dispose());
     this.geosPajaros.forEach(g => g.dispose());
+    this.mallaPajaros?.dispose();
     this.materialesPajaros.forEach(m => m.dispose());
     this.avion?.grupo.traverse(o => {
       if (o instanceof THREE.Mesh) { o.geometry.dispose(); (o.material as THREE.Material).dispose(); }
@@ -12081,7 +12186,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (activo) this.prepararMascara();
     this.uMascara.uMascOn.value = activo ? 1 : 0;
     // la neblina de las cañadas no pasa por la máscara: sobre la bruma clara se vería como manchas grises
-    for (const n of this.nieblas) n.sprite.visible = !activo;
+    if (this.nieblaInst) this.nieblaInst.malla.visible = !activo;
     this.descartarFuera(activo);
     this.bordeClaves = '';
     this.sombraSucia = true;
@@ -12107,12 +12212,12 @@ export class Mapa3dComponent implements AfterViewInit {
     for (const t of this.teselas) fijos.add(t.malla);
     for (const m of this.flota.flat()) fijos.add(m);
     for (const m of this.mallasGente) if (m) fijos.add(m);
-    for (const p of this.pajaros) todo(p.grupo);
+    todo(this.mallaPajaros);
     todo(this.avion?.grupo);
     todo(this.grupoBarrios);
     // nubes y disco solar cruzan todo el mapa; la neblina ya se apaga aparte. El humo de las chimeneas sí se descarta
     for (const nube of this.nubes) for (const b of nube.bocanadas) fijos.add(b.sprite);
-    for (const n of this.nieblas) fijos.add(n.sprite);
+    if (this.nieblaInst) fijos.add(this.nieblaInst.malla);
     if (this.disco) fijos.add(this.disco);
     const caja = new THREE.Box3();
     this.escena.updateMatrixWorld();
