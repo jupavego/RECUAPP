@@ -1,0 +1,52 @@
+[
+ {
+  "salir_a_s": 3.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Tendiendo las vías...48 %",
+   "primer": 5825.299999952316
+  },
+  "errores": []
+ },
+ {
+  "salir_a_s": 5.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Tendiendo las vías...48 %",
+   "primer": 5503.199999928474
+  },
+  "errores": []
+ },
+ {
+  "salir_a_s": 8.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Ordenando el catastro...76 %",
+   "primer": 4912.600000023842
+  },
+  "errores": []
+ },
+ {
+  "salir_a_s": 12.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Ordenando el catastro...76 %",
+   "primer": 4972.399999976158
+  },
+  "errores": []
+ },
+ {
+  "salir_a_s": 18.0,
+  "estado_al_salir": {
+   "listo": false,
+   "cargador": false,
+   "indicador": "Pavimentando las calles...98 %",
+   "primer": 5214.900000095367
+  },
+  "errores": []
+ }
+]

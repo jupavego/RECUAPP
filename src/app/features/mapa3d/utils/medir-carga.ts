@@ -68,7 +68,9 @@ export class MedirCarga {
   primerCuadro(): void {
     if (this.t['primer cuadro'] !== undefined || this.t['inicio'] === undefined) return;
     this.marcar('primer cuadro');
-    this.medir('primer cuadro (tras construir)', this.anterior, 'primer cuadro');
+    // desde T10 el primer cuadro llega a mitad de la construcción (en cuanto está el terreno): se mide desde que se entra
+    // al mapa y no desde la etapa anterior, y no se suma a las etapas (el resumen lo excluye por empezar con «primer»)
+    this.medir('primer cuadro (desde entrar al mapa)', 'inicio', 'primer cuadro');
     if (this.t['listo'] !== undefined) this.informar();
   }
 
