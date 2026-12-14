@@ -1,0 +1,23 @@
+{
+ "rasante": {
+  "json": 5050013,
+  "json_gzip6": 950933,
+  "json_brotli5": 922702,
+  "json_brotli11": 738870,
+  "bin": 585263
+ },
+ "calzada": {
+  "json": 3507794,
+  "json_gzip6": 1238856,
+  "json_brotli5": 1244490,
+  "json_brotli11": 1073141,
+  "bin": 1070693
+ },
+ "total": {
+  "json": 8557807,
+  "json_gzip6": 2189789,
+  "json_brotli5": 2167192,
+  "json_brotli11": 1812011,
+  "bin": 1655956
+ }
+}

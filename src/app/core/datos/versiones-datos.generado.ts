@@ -4,7 +4,7 @@
 // (huella del conjunto). La usa core/datos/url-datos.ts para pedir data/x?v=<huella> (caché immutable, T11).
 
 export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
-  "data/fuentes.json": '3fd038a9d2',
+  "data/fuentes.json": '12e97b03eb',
   "data/mapa/base/girardota.pmtiles": 'e6a95e549e',
   "data/mapa/base/glifos/Noto Sans Italic/0-255.pbf": '43edfca91c',
   "data/mapa/base/glifos/Noto Sans Italic/256-511.pbf": 'a6f9f6574c',
@@ -146,6 +146,7 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/mapa/territorio/99.json": '9af167c0dc',
   "data/mapa3d/barrios-49.geojson": '3c2ed0429a',
   "data/mapa3d/boeing-787.glb": 'cf70cce196',
+  "data/mapa3d/calzada-49.bin": 'adcc74a76c',
   "data/mapa3d/calzada-49.json": '0c08921b0d',
   "data/mapa3d/canchas-49.json": '4469a7ecb3',
   "data/mapa3d/cantera-49.json": '597975cbf0',
@@ -163,6 +164,7 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/mapa3d/ortofoto-49.jpg": '328d12a878',
   "data/mapa3d/parcelas-49.json": '9442df235e',
   "data/mapa3d/piscinas-49.json": '9c4b3f670e',
+  "data/mapa3d/rasante-49.bin": 'caae129310',
   "data/mapa3d/rasante-49.json": '716ba60734',
   "data/mapa3d/redes-agua-49.json": '37ff6e9823',
   "data/mapa3d/relieve-49.json": '09363fca8e',
@@ -179,7 +181,7 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/plan/05308.json": 'c5453dbdec',
   "data/plan/girardota-diorama.json": '35e37a7590',
   "data/poblacion/05308-edad.json": '5228ae25e9',
-  "data/": 'e9434d6e29',
+  "data/": 'e78620a288',
   "data/mapa/": '18cb28f9df',
   "data/mapa/base/": 'cdd591ccb1',
   "data/mapa/base/glifos/": '35c6c80eeb',
@@ -189,7 +191,7 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/mapa/poblacion/": 'f547398cd7',
   "data/mapa/puntos/": '07dfcfc07e',
   "data/mapa/territorio/": 'ab75c6a977',
-  "data/mapa3d/": 'ac74183446',
+  "data/mapa3d/": '5cdccdf51f',
   "data/plan/": '61e3dc69fc',
   "data/poblacion/": '4ec6a2ccc0',
 };

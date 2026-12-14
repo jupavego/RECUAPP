@@ -1,0 +1,35 @@
+{
+ "fecha": "2026-12-14T21:19:23.682Z",
+ "iguales": true,
+ "precalculos_al_dia": true,
+ "json": {
+  "rasante": "2101601:1mlr6o11u4pteg",
+  "huellaRasante": 4472.122,
+  "cortes": "7317:1dv7q3p17mnw3d",
+  "mallas": {
+   "principal": "163259 vértices · 1341434:1gm2odr1jirc3t",
+   "local": "819855 vértices · 6359771:kif7mfo072b5",
+   "acera": "1282736 vértices · 9396746:h1ejrk1la0rlg"
+  },
+  "caucesPrecalculo": "igual al de cauces-49.json",
+  "caucesValido": "válido",
+  "firmaCalzadaT38": "688341:1rswpmn1ykgq9u",
+  "firmaCalzadaGuardada": "688341:1rswpmn1ykgq9u",
+  "segundos": 11.727
+ },
+ "bin": {
+  "rasante": "2101601:1mlr6o11u4pteg",
+  "huellaRasante": 4472.122,
+  "cortes": "7317:1dv7q3p17mnw3d",
+  "mallas": {
+   "principal": "163259 vértices · 1341434:1gm2odr1jirc3t",
+   "local": "819855 vértices · 6359771:kif7mfo072b5",
+   "acera": "1282736 vértices · 9396746:h1ejrk1la0rlg"
+  },
+  "caucesPrecalculo": "igual al de cauces-49.json",
+  "caucesValido": "válido",
+  "firmaCalzadaT38": "688341:1rswpmn1ykgq9u",
+  "firmaCalzadaGuardada": "688341:1rswpmn1ykgq9u",
+  "segundos": 8.931
+ }
+}

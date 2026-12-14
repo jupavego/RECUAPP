@@ -11,7 +11,9 @@ queda byte a byte igual. Al cargar, el mapa rehace la firma (ms) y, si casa, sol
 ORDEN de los datos del catastro y la malla vial (el precálculo es el ÚLTIMO paso: depende de todos):
     (nivelar_plataformas) → asentar_vias_edificios → tallar_corredores → asentar_vias_edificios → red_vial_estado
     → ordenar_viviendas → generar_cercas → corregir_pisos_imposibles → aplicar_pisos_locales
-    → generar_calzada → precalcular_cauces.mjs → precalcular_sin_industrias.py (este)
+    → generar_calzada → binarizar_rasante_calzada.mjs → precalcular_cauces.mjs → precalcular_sin_industrias.py (este)
+El mapa lee la rasante y la calzada de los .bin (T9): si están viejos frente a los JSON, el precálculo saldría con la
+geometría vieja; por eso binarizar va antes (y el prebuild lo comprueba con --comprobar).
 Vuelve a correrlo también si cambian industrias-<id>.json, industrias-catastro-<id>.json, equipamientos-catastro-<id>.json,
 tanques-<id>.json, infraestructura-<id>.json (subestaciones), los puntos de interés o los modelos de utils/equipamientos.ts
 (cambian dónde quedan las piezas), y si cambia la regla de qué se quita (subir VERSION_SIN_INDUSTRIAS).

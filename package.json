@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "prebuild": "node scripts/comprobar_licencias.mjs && node scripts/generar_headers_cloudflare.mjs && node scripts/generar_versiones_datos.mjs",
+    "prebuild": "node scripts/comprobar_licencias.mjs && node scripts/generar_headers_cloudflare.mjs && node scripts/binarizar_rasante_calzada.mjs --comprobar && node scripts/generar_versiones_datos.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

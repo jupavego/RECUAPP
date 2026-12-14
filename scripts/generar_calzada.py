@@ -24,6 +24,8 @@ Salida:    public/data/mapa3d/calzada-<id>.json
 
 Uso:       python -I scripts/generar_calzada.py [id_municipio]   (por defecto 49 = Girardota)
            Corre después de asentar_vias_edificios.py y de ordenar_viviendas.py (cada vez que cambien vías o casas).
+           Después: node scripts/binarizar_rasante_calzada.mjs (el mapa lee calzada-<id>.bin y rasante-<id>.bin, T9) y los
+           precálculos (precalcular_cauces.mjs, precalcular_sin_industrias.py).
 Requiere:  pip install shapely numpy
 """
 import json, math, sys, time
