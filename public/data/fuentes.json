@@ -342,7 +342,7 @@
   {
    "archivo": "data/mapa3d/cauces-49.json",
    "capa": "Ríos, quebradas y lagos",
-   "script": "scripts/generar_cauces.py",
+   "script": "scripts/generar_cauces.py (+ precalcular_cauces.mjs, después de asentar_vias_edificios.py)",
    "fuentes": [
     {
      "nombre": "OpenStreetMap (Overpass API)",
@@ -381,11 +381,11 @@
      "licencia": "propia",
      "uso_comercial": true,
      "atribucion": "",
-     "nota": "Sin etiqueta width de OSM, ancho ≈ 1,2 + 1,8·√(área aportante)."
+     "nota": "Sin etiqueta width de OSM, ancho ≈ 1,2 + 1,8·√(área aportante). Clave «p» (T37): cruces del agua con la rasante de vías ya resueltos en planta (scripts/precalcular_cauces.mjs), para no calcularlos al cargar."
     }
    ],
    "usa": "mapa3d",
-   "fecha_archivo": "2026-10-28"
+   "fecha_archivo": "2026-12-13"
   },
   {
    "archivo": "data/mapa3d/catastro-49.json",
