@@ -135,6 +135,9 @@ const ESPECIES_BAJAS: { nombre: string; alto: number; copa: string }[] = [
 ];
 /** Margen (radianes) respecto de mirar justo desde arriba; y la cámara nunca baja del nivel horizontal del mapa. */
 const LIMITE_POLAR = 0.03;
+/** Sin gestos ni movimiento de cámara durante este tiempo (ms), el mapa se dibuja a REPOSO_FPS (T16: batería y CPU). */
+const REPOSO_MS = 20000;
+const REPOSO_FPS = 10;
 /** Inclinación (radianes desde la vertical) a partir de la cual se ocultan los nombres: ~77°. */
 const ANGULO_OCULTAR_NOMBRES = 1.35;
 /**
@@ -2456,8 +2459,16 @@ export class Mapa3dComponent implements AfterViewInit {
   private ratioMax = 1;
   private degradado = false;
   private ultimoMovimiento = 0;
-  // ritmo de cuadros: 60 por segundo mientras se usa el mapa, 30 en reposo y ninguno si el lienzo no se ve
+  // ritmo de cuadros: 60 por segundo mientras se usa el mapa, 30 tras un segundo quieto, 10 tras 20 s sin nadie (T16)
+  // y ninguno si el lienzo no se ve o la pestaña está oculta
   private ultimaActividad = 0;
+  /**
+   * Bandera explícita para no bajar nunca a 10 cuadros por segundo: grabaciones de pantalla, recorridos o mediciones que
+   * corren sin tocar el mapa. Se enciende con `?ritmo=pleno` (también la encienden `?perf` y `?capas`) o desde la consola.
+   * Los grabadores de video (video-alcaldes, video-territorio) detienen el bucle y dibujan solos: no la necesitan.
+   */
+  ritmoPleno = typeof location !== 'undefined'
+    && (['perf', 'capas'].some(k => new URLSearchParams(location.search).has(k)) || new URLSearchParams(location.search).get('ritmo') === 'pleno');
   private proximoCuadro = 0;
   private lienzoVisible = true;
   private camaraRitmo = new THREE.Vector3();
@@ -10541,12 +10552,24 @@ export class Mapa3dComponent implements AfterViewInit {
       const obs = new IntersectionObserver(([e]) => this.lienzoVisible = e.isIntersecting);
       obs.observe(this.lienzo.nativeElement);
       this.destroyRef.onDestroy(() => obs.disconnect());
+      // cualquier gesto en la página (también en los paneles: capas, buscador, botones, teclado) cuenta como uso del mapa.
+      // Va en captura, antes que los manejadores del mapa; si el mapa estaba en reposo (10 por segundo) el próximo cuadro
+      // sale en el siguiente refresco de pantalla, sin esperar el turno del ritmo lento
+      const gesto = () => {
+        const ahora = performance.now();
+        if (ahora - this.ultimaActividad > REPOSO_MS) this.proximoCuadro = 0;
+        this.ultimaActividad = ahora;
+      };
+      const gestos = ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart'] as const;
+      for (const k of gestos) document.addEventListener(k, gesto, { capture: true, passive: true });
+      this.destroyRef.onDestroy(() => { for (const k of gestos) document.removeEventListener(k, gesto, { capture: true }); });
       const bucle = (t: number) => {
         if (this.contextoPerdido()) return;
         this.animacion = requestAnimationFrame(bucle);
         // se dibuja desde que está el terreno (T10); mientras se compilan los sombreadores de las capas nuevas se espera,
-        // para que el cuadro no se congele compilándolos
-        if (!this.lienzoVisible || !this.dibujable || this.compilando > 0) return;
+        // para que el cuadro no se congele compilándolos. Con la pestaña oculta no se dibuja (los navegadores ya frenan
+        // requestAnimationFrame ahí, pero no todos ni en todo caso)
+        if (!this.lienzoVisible || !this.dibujable || this.compilando > 0 || document.hidden) return;
         // durante los primeros segundos la escena aún se completa (capas que llegan después): sombra siempre fresca
         if (!inicio && this.construido) inicio = t;
         const cargando = !!inicio && t - inicio < 4000;
@@ -10573,7 +10596,11 @@ export class Mapa3dComponent implements AfterViewInit {
           this.ultimoDibujo = this.proximoCuadro = t;
         } else {
           if (!camaraQuieta || this.vuelo || this.conduciendo() || this.moverPendiente || cargando) this.ultimaActividad = t;
-          intervalo = t - this.ultimaActividad > 1000 ? 1000 / 30 : 1000 / 60;
+          // tras 20 s sin nadie, 10 por segundo: agua, nubes, pájaros y niebla avanzan por tiempo y se ven igual de
+          // continuos, y la máquina descansa. No en modo fotografía (capturas y grabaciones de pantalla) ni con `ritmoPleno`
+          const quieto = t - this.ultimaActividad;
+          intervalo = quieto > REPOSO_MS && !this.ritmoPleno && !this.modoFoto() ? 1000 / REPOSO_FPS
+            : quieto > 1000 ? 1000 / 30 : 1000 / 60;
           this.camaraRitmo.copy(this.camara.position);
           this.objetivoRitmo.copy(this.controles.target);
           if (t + 2 < this.proximoCuadro) return;           // 2 ms de holgura: los cuadros de 60 Hz no llegan exactos
@@ -10581,7 +10608,8 @@ export class Mapa3dComponent implements AfterViewInit {
         }
         if (this.construido) this.atenderMover();
         else this.moverPendiente = null;                   // a medio construir no hay hover: faltan capas que señalar
-        const dt = Math.min(0.1, (t - anterior) / 1000);
+        // tope del paso: evita saltos al volver de una pausa; en reposo los cuadros llegan cada ~100–117 ms y no se recortan
+        const dt = Math.min(Math.max(0.1, 1.5 * intervalo / 1000), (t - anterior) / 1000);
         anterior = t;
         const t0 = this.perf ? performance.now() : 0;
         if (this.conduciendo()) this.conducirFotograma(dt);
