@@ -197,6 +197,23 @@ const TESELA_TERRENO = 64;
  * y la copa simple no se distingue del modelo completo.
  */
 const DISTANCIA_ARBOL_SIMPLE = 3500;
+/**
+ * Detalle según la distancia (T14). Entre DISTANCIA_ARBOL_MEDIO y DISTANCIA_ARBOL_SIMPLE, samán, yarumo, ceiba y guayacán
+ * se dibujan con el mismo modelo del catálogo armado con la mitad de lados (DETALLE_ARBOL_MEDIO: cúpulas de 8 en vez de 16,
+ * ramas de 3 en vez de 6), unas 3,5 veces menos triángulos. Medido al centro de la tesela de 750 m, el árbol más cercano en
+ * versión media queda a ~1.000 m, donde la copa mide ~25 píxeles y la diferencia de facetas no pasa de un píxel. El pino
+ * del bosque ya es liviano (~56 triángulos) y no tiene versión media.
+ * Las distancias de T14 son para un lienzo de 900 px de alto con el campo de visión normal (38°); `factorDetalle()` las
+ * ajusta al tamaño real en pantalla (más lejos en una pantalla alta, más cerca con el gran angular de la conducción).
+ */
+const DISTANCIA_ARBOL_MEDIO = 1400;
+const DETALLE_ARBOL_MEDIO = 0.5;
+/**
+ * Vehículos (T14): a menos de esto de la cámara, el modelo completo del catálogo; más lejos (un auto de 4,5 m mide menos
+ * de ~10 píxeles) una caja con sus medidas y el color de su carrocería. Los que caen fuera del cono de la cámara no se
+ * dibujan (antes se dibujaban todos: 1,18 M de triángulos en cualquier vista cercana).
+ */
+const DISTANCIA_VEHICULO_SIMPLE = 600;
 
 /**
  * Modo ligero (T15) para teléfonos y equipos modestos: densidad de píxeles hasta LIGERO_RATIO_MAX, árboles siempre en la
@@ -2790,6 +2807,16 @@ export class Mapa3dComponent implements AfterViewInit {
   private autosRed: AutoRed[] = [];
   /** por tipo de FLOTA: las mallas instanciadas de sus piezas (comparten las matrices) */
   private flota: THREE.InstancedMesh[][] = [];
+  /**
+   * Detalle según la distancia (T14), por tipo de FLOTA: la caja que se dibuja en vez del modelo a más de
+   * DISTANCIA_VEHICULO_SIMPLE; la pose de cada vehículo (matriz, en el orden de su `k`) antes de repartirlo entre el
+   * modelo completo y la caja; su color de carrocería (o null si el tipo no se pinta) y el radio para el cono de la cámara.
+   */
+  private flotaSimple: (THREE.InstancedMesh | null)[] = [];
+  private posesFlota: Float32Array[] = [];
+  private coloresFlota: (Float32Array | null)[] = [];
+  private radioFlota: number[] = [];
+  private readonly conoTrafico = { cono: new THREE.Frustum(), m: new THREE.Matrix4(), esfera: new THREE.Sphere() };
   /** por tipo de FLOTA: las aristas de la red del pueblo por donde puede circular */
   private viasPermitidas: number[][] = [];
   private geoAutos: THREE.BufferGeometry[] = [];
@@ -2862,7 +2889,7 @@ export class Mapa3dComponent implements AfterViewInit {
   /** vereda (índice) → población y viviendas del año elegido */
   private datosPorVereda = new Map<number, { pob: number; viv: number }>();
   /** un grupo por tesela: con detalle completo y con la versión simple que se usa de lejos */
-  private teselasArboles: { cerca: THREE.InstancedMesh; lejos: THREE.InstancedMesh; centro: THREE.Vector3; bloque?: BloqueArboles }[] = [];
+  private teselasArboles: { cerca: THREE.InstancedMesh; medio?: THREE.InstancedMesh; lejos: THREE.InstancedMesh; centro: THREE.Vector3; bloque?: BloqueArboles }[] = [];
   /** bloques de 3 × 3 km con la versión simple de todas sus teselas en una malla: se usan cuando ninguna está cerca */
   private bloquesArboles: BloqueArboles[] = [];
   private texturaRio: THREE.CanvasTexture | null = null;
@@ -7406,6 +7433,10 @@ export class Mapa3dComponent implements AfterViewInit {
     this.matAutos = [material];
     this.geoAutos = [];
     const color = new THREE.Color();
+    this.flotaSimple = [];
+    this.posesFlota = [];
+    this.coloresFlota = [];
+    this.radioFlota = [];
     this.flota = FLOTA.map((nombre, t) => {
       const cuenta = porTipo[t];
       if (!cuenta) return [];
@@ -7414,17 +7445,56 @@ export class Mapa3dComponent implements AfterViewInit {
       const paleta = t === FJ ? COLORES_RURALES : COLORES_AUTOS;
       const pintadas = tinta ? piezas.filter(p => p.color === tinta).map(p => ({ ...p, color: '#ffffff' })) : [];
       const fijas = tinta ? piezas.filter(p => p.color !== tinta) : piezas;
-      return [pintadas, fijas].flatMap(grupo => {
+      // color de la caja lejana (T14): el de la carrocería si se pinta; si no, el de la pieza más grande (furgón, bus, taxi)
+      let dominante = '#ffffff', mayor = -1;
+      if (!tinta) for (const p of fijas) {
+        p.g.computeBoundingBox();
+        const v = p.g.boundingBox!.getSize(this.tmpTrafico.pos);
+        if (v.x * v.y * v.z > mayor) { mayor = v.x * v.y * v.z; dominante = p.color; }
+      }
+      const caja = new THREE.Box3();
+      const mallas = [pintadas, fijas].flatMap(grupo => {
         const g = fusionarColoreado(grupo);
         if (!g) return [];
         this.geoAutos.push(g);
+        g.computeBoundingBox();
+        caja.union(g.boundingBox!);
         const malla = new THREE.InstancedMesh(g, material, cuenta);
         malla.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         malla.frustumCulled = false;
-        if (grupo === pintadas) for (let i = 0; i < cuenta; i++) malla.setColorAt(i, color.set(paleta[Math.floor(rnd() * paleta.length)]));
+        if (grupo === pintadas) {
+          for (let i = 0; i < cuenta; i++) malla.setColorAt(i, color.set(paleta[Math.floor(rnd() * paleta.length)]));
+          malla.instanceColor!.setUsage(THREE.DynamicDrawUsage);
+        }
         this.enCapa('tráfico/vehículos', malla);
         return [malla];
       });
+      // las piezas de un vehículo comparten sus matrices; el color de cada auto (la carrocería pintada es la primera malla)
+      // queda aparte, porque al repartirlos por distancia cambian de casilla
+      for (const m of mallas.slice(1)) m.instanceMatrix = mallas[0].instanceMatrix;
+      const colores = mallas[0]?.instanceColor ? (mallas[0].instanceColor.array as Float32Array).slice() : null;
+      const tam = caja.getSize(new THREE.Vector3()), centro = caja.getCenter(new THREE.Vector3());
+      const geo = new THREE.BoxGeometry(tam.x, tam.y, tam.z).translate(centro.x, centro.y, centro.z).toNonIndexed();
+      for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal') geo.deleteAttribute(k);
+      color.set(dominante);
+      const nv = geo.getAttribute('position').count, col = new Float32Array(nv * 3);
+      for (let i = 0; i < nv; i++) col.set([color.r, color.g, color.b], i * 3);
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      this.geoAutos.push(geo);
+      const simple = new THREE.InstancedMesh(geo, material, cuenta);
+      simple.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      simple.frustumCulled = false;
+      if (colores) {
+        simple.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cuenta * 3), 3);
+        simple.instanceColor.setUsage(THREE.DynamicDrawUsage);
+      }
+      simple.count = 0;
+      this.enCapa('tráfico/vehículos lejanos', simple);
+      this.flotaSimple[t] = simple;
+      this.posesFlota[t] = new Float32Array(cuenta * 16);
+      this.coloresFlota[t] = colores;
+      this.radioFlota[t] = caja.getBoundingSphere(new THREE.Sphere()).radius;
+      return mallas;
     });
     this.animarTrafico(0);
   }
@@ -7712,7 +7782,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const visible = this.conduciendo() || this.camara.position.distanceTo(this.controles.target) < TRAFICO_DISTANCIA_MAX;
     if (visible !== this.traficoVisible) {
       this.traficoVisible = visible;
-      for (const m of this.flota.flat()) m.visible = visible;
+      for (const m of [...this.flota.flat(), ...this.flotaSimple]) if (m) m.visible = visible;
     }
     if (!visible) return;
     const { m4, q, qz, arriba, lateral, pos, escala } = this.tmpTrafico;
@@ -7755,7 +7825,7 @@ export class Mapa3dComponent implements AfterViewInit {
       a.px = x; a.pz = z; a.yaw = yaw; a.vivo = true;
       q.setFromAxisAngle(arriba, yaw).multiply(qz.setFromAxisAngle(lateral, Math.atan(dir * (c.y[i + 1] - c.y[i]) / seg)));
       m4.compose(pos.set(x, oy, z), q, escala);
-      for (const malla of this.flota[tipo]) malla.setMatrixAt(n, m4);
+      m4.toArray(this.posesFlota[tipo], n * 16);
       return i;
     };
     /** Acelera o frena suavemente hacia la velocidad que pide el tramo. */
@@ -7833,7 +7903,61 @@ export class Mapa3dComponent implements AfterViewInit {
       // en las vías de doble sentido va por el carril derecho; en la doble calzada, en el que le tocó
       a.i = colocar(a, a.tipo, a.k, e, a.i, a.s, a.dir, e.unico ? a.carril : CARRIL_DERECHO);
     });
-    for (const mallas of this.flota) for (const malla of mallas) malla.instanceMatrix.needsUpdate = true;
+    this.repartirFlota();
+  }
+
+  /**
+   * Detalle según la distancia (T14): cada vehículo dentro del cono de la cámara va al modelo completo si está a menos de
+   * DISTANCIA_VEHICULO_SIMPLE (ajustada al tamaño en pantalla) y a la caja si está más lejos; los de fuera del cono no se
+   * dibujan. Las mallas se llenan desde la primera casilla y `count` dice cuántos van; su color de carrocería los sigue.
+   */
+  private repartirFlota(): void {
+    const cam = this.camara, { cono, m, esfera } = this.conoTrafico;
+    cam.updateMatrixWorld();
+    cono.setFromProjectionMatrix(m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const lim = DISTANCIA_VEHICULO_SIMPLE * this.factorDetalle(), lim2 = lim * lim;
+    const cx = cam.position.x, cy = cam.position.y, cz = cam.position.z;
+    const subir = (a: THREE.BufferAttribute | null | undefined, n: number, ancho: number) => {
+      if (!a || !n) return;
+      a.clearUpdateRanges();
+      a.addUpdateRange(0, n * ancho);
+      a.needsUpdate = true;
+    };
+    this.flota.forEach((mallas, t) => {
+      const simple = this.flotaSimple[t];
+      if (!mallas.length || !simple) return;
+      const poses = this.posesFlota[t], colores = this.coloresFlota[t], radio = this.radioFlota[t];
+      const matC = mallas[0].instanceMatrix.array as Float32Array, matS = simple.instanceMatrix.array as Float32Array;
+      const colC = colores ? mallas[0].instanceColor!.array as Float32Array : null;
+      const colS = colores ? simple.instanceColor!.array as Float32Array : null;
+      let nc = 0, ns = 0;
+      for (let k = 0, total = poses.length / 16; k < total; k++) {
+        const o = k * 16, x = poses[o + 12], y = poses[o + 13], z = poses[o + 14];
+        esfera.center.set(x, y, z);
+        esfera.radius = radio;
+        if (!cono.intersectsSphere(esfera)) continue;
+        const d2 = (x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2;
+        if (d2 < lim2) {
+          matC.set(poses.subarray(o, o + 16), nc * 16);
+          if (colC) colC.set(colores!.subarray(k * 3, k * 3 + 3), nc * 3);
+          nc++;
+        } else {
+          matS.set(poses.subarray(o, o + 16), ns * 16);
+          if (colS) colS.set(colores!.subarray(k * 3, k * 3 + 3), ns * 3);
+          ns++;
+        }
+      }
+      for (const malla of mallas) {
+        malla.count = nc;
+        malla.visible = nc > 0;
+      }
+      simple.count = ns;
+      simple.visible = ns > 0;
+      subir(mallas[0].instanceMatrix, nc, 16);
+      subir(mallas[0].instanceColor, colC ? nc : 0, 3);
+      subir(simple.instanceMatrix, ns, 16);
+      subir(simple.instanceColor, colS ? ns : 0, 3);
+    });
   }
 
   /**
@@ -10487,7 +10611,10 @@ export class Mapa3dComponent implements AfterViewInit {
     // los árboles y edificios solo proyectan sombra cuando se ven de cerca (ahorra mucho trabajo a la GPU)
     const cerca = dist < DISTANCIA_SOMBRAS;
     for (const m of this.mallasEdificios) m.castShadow = cerca;
-    for (const t of this.teselasArboles) t.cerca.castShadow = t.lejos.castShadow = cerca;
+    for (const t of this.teselasArboles) {
+      t.cerca.castShadow = t.lejos.castShadow = cerca;
+      if (t.medio) t.medio.castShadow = cerca;
+    }
     for (const b of this.bloquesArboles) b.lejos.castShadow = cerca;
     // el mapa de sombras solo se repinta si la luz se movió, cambió su alcance o algo que proyecta sombra se alzó
     const clave = `${centro.x}|${centro.y}|${centro.z}|${mitad}|${cerca}`;
@@ -10597,18 +10724,36 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /**
-   * De lejos cada tesela de árboles usa la versión simple; de cerca, la completa. Si ninguna tesela de un bloque puede
-   * estar cerca (su punto más próximo queda más allá del umbral), el bloque entero se dibuja con una sola malla.
+   * De lejos cada tesela de árboles usa la versión simple; a media distancia, la media (T14); de cerca, la completa. Si
+   * ninguna tesela de un bloque puede estar cerca (su punto más próximo queda más allá del umbral), el bloque entero se
+   * dibuja con una sola malla.
    */
   private actualizarArboles(): void {
     const cam = this.camara.position;
+    const medio = DISTANCIA_ARBOL_MEDIO * this.factorDetalle();
     for (const b of this.bloquesArboles) b.lejos.visible = cam.distanceTo(b.centro) - b.radio > DISTANCIA_ARBOL_SIMPLE;
     for (const t of this.teselasArboles) {
-      if (t.bloque?.lejos.visible) { t.cerca.visible = t.lejos.visible = false; continue; }
-      const lejos = cam.distanceTo(t.centro) > DISTANCIA_ARBOL_SIMPLE;
-      t.cerca.visible = !lejos;
+      if (t.bloque?.lejos.visible) {
+        t.cerca.visible = t.lejos.visible = false;
+        if (t.medio) t.medio.visible = false;
+        continue;
+      }
+      const d = cam.distanceTo(t.centro);
+      const lejos = d > DISTANCIA_ARBOL_SIMPLE, enMedio = !lejos && !!t.medio && d > medio;
+      t.cerca.visible = !lejos && !enMedio;
+      if (t.medio) t.medio.visible = enMedio;
       t.lejos.visible = lejos;
     }
+  }
+
+  /**
+   * Cuánto más grande (> 1) o más chico se ve un objeto en pantalla que con el lienzo de referencia de T14 (900 px de alto
+   * y 38° de campo vertical): las distancias de detalle se multiplican por esto, para cambiar de nivel al mismo tamaño en
+   * píxeles en cualquier ventana.
+   */
+  private factorDetalle(): number {
+    const alto = this.renderer?.domElement.clientHeight || 900;
+    return (alto / 900) * Math.tan(THREE.MathUtils.degToRad(19)) / Math.tan(THREE.MathUtils.degToRad(this.camara.fov / 2));
   }
 
   /**
@@ -10707,9 +10852,9 @@ export class Mapa3dComponent implements AfterViewInit {
     marcar('edificios', this.mallasEdificios);
     marcar('fachadas', this.mallasFachadas.map(f => f.malla));
     marcar('cercas', this.mallasCercas.map(f => f.malla));
-    marcar('árboles', [...this.teselasArboles.flatMap(t => [t.cerca, t.lejos]), ...this.bloquesArboles.map(b => b.lejos)]);
+    marcar('árboles', [...this.teselasArboles.flatMap(t => [t.cerca, t.medio, t.lejos]), ...this.bloquesArboles.map(b => b.lejos)]);
     marcar('gente', this.mallasGente);
-    marcar('tráfico', this.flota.flat());
+    marcar('tráfico', [...this.flota.flat(), ...this.flotaSimple]);
     const porCapa: Record<string, number> = {};
     const sinCapa: { tris: number; txt: string }[] = [];
     this.escena.traverseVisible(o => {
@@ -11646,13 +11791,13 @@ export class Mapa3dComponent implements AfterViewInit {
     // La versión lejana se dibuja por una sola cara: el cono del pino y la elipsoide de las demás especies son cerrados o
     // nunca se ven por dentro. Las copas cercanas del catálogo son medias esferas abiertas y siguen por las dos caras.
     const veladoUnaCara = velada(material);
-    const especies: { cerca: THREE.BufferGeometry; lejos: THREE.BufferGeometry; material: THREE.Material; velado: THREE.Material; matLejos: THREE.Material; veladoLejos: THREE.Material }[] = [
+    const especies: { cerca: THREE.BufferGeometry; medio?: THREE.BufferGeometry; lejos: THREE.BufferGeometry; material: THREE.Material; velado: THREE.Material; matLejos: THREE.Material; veladoLejos: THREE.Material }[] = [
       { cerca: arbol, lejos: simple, material, velado: veladoUnaCara, matLejos: material, veladoLejos: veladoUnaCara },
     ];
     const veladoBajas = velada(materialBajas);
-    for (const e of ESPECIES_BAJAS) {
-      const m = modelarEquipamiento('naturaleza', 'Vegetación', e.nombre, () => 0.5);
-      const partes = m.piezas.map(({ g, color }) => {
+    // el modelo del catálogo en una sola geometría con color por vértice (con `detalle` < 1, la versión media de T14)
+    const armar = (nombre: string, detalle: number) => {
+      const partes = modelarEquipamiento('naturaleza', 'Vegetación', nombre, () => 0.5, detalle).piezas.map(({ g, color }) => {
         const geo = g.index ? g.toNonIndexed() : g.clone();
         geo.deleteAttribute('uv');
         const c = new THREE.Color(color), cnt = geo.getAttribute('position').count;
@@ -11660,12 +11805,22 @@ export class Mapa3dComponent implements AfterViewInit {
         g.dispose();
         return geo;
       });
-      const completo = mergeGeometries(partes)!;
+      const geo = mergeGeometries(partes)!;
       partes.forEach(g => g.dispose());
+      return geo;
+    };
+    for (const e of ESPECIES_BAJAS) {
+      const completo = armar(e.nombre, 1);
       completo.computeBoundingBox();
       const caja = completo.boundingBox!, escala = e.alto / caja.max.y;
       completo.scale(escala, escala, escala);
       ocluirPorAltura(completo);
+      // versión media (T14): la misma escala y el mismo sombreado por altura que la completa, para que no salte al cambiar
+      const medio = this.ligero ? undefined : armar(e.nombre, DETALLE_ARBOL_MEDIO);
+      if (medio) {
+        medio.scale(escala, escala, escala);
+        ocluirPorAltura(medio, caja.min.y * escala, caja.max.y * escala);
+      }
       // versión lejana: una elipsoide baja con el color de la copa, sobre la parte alta del árbol
       const al = e.alto, ancho = (caja.max.x - caja.min.x) * escala;
       const copa = new THREE.SphereGeometry(0.5, 6, 4).scale(ancho * 0.9, al * 0.5, ancho * 0.9).translate(0, al * 0.65, 0).toNonIndexed();
@@ -11673,7 +11828,7 @@ export class Mapa3dComponent implements AfterViewInit {
       const cc = new THREE.Color(e.copa), n3 = copa.getAttribute('position').count;
       copa.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n3 }, () => [cc.r, cc.g, cc.b]).flat(), 3));
       ocluirPorAltura(copa, 0, al);
-      especies.push({ cerca: completo, lejos: copa, material: materialBajas, velado: veladoBajas, matLejos: material, veladoLejos: veladoUnaCara });
+      especies.push({ cerca: completo, medio, lejos: copa, material: materialBajas, velado: veladoBajas, matLejos: material, veladoLejos: veladoUnaCara });
     }
 
     // una malla instanciada por tesela, por especie y por nivel de detalle: la GPU descarta las que no se ven
@@ -11715,14 +11870,25 @@ export class Mapa3dComponent implements AfterViewInit {
       lejos.instanceColor = cerca.instanceColor;
       lejos.geometry.setAttribute('aZona', atributos[0]);
       lejos.geometry.setAttribute('aPeso', atributos[1]);
-      for (const m of [cerca, lejos]) {
+      // la versión media (T14), con el material de la completa y las mismas matrices, colores y atributos
+      let medio: THREE.InstancedMesh | undefined;
+      if (sp.medio) {
+        medio = new THREE.InstancedMesh(compartirGeometria(sp.medio), mat, grupo.length);
+        medio.instanceMatrix = cerca.instanceMatrix;
+        medio.instanceColor = cerca.instanceColor;
+        medio.geometry.setAttribute('aZona', atributos[0]);
+        medio.geometry.setAttribute('aPeso', atributos[1]);
+      }
+      for (const m of [cerca, medio, lejos]) {
+        if (!m) continue;
         m.receiveShadow = true;
         m.computeBoundingSphere();
         m.boundingSphere!.radius += ALZA_ELEGIDA + 30;
-        this.enCapa(m === cerca ? 'árboles/tesela cercana' : 'árboles/tesela lejana', m);
+        this.enCapa(m === cerca ? 'árboles/tesela cercana' : m === medio ? 'árboles/tesela media' : 'árboles/tesela lejana', m);
       }
       lejos.visible = false;
-      this.teselasArboles.push({ cerca, lejos, centro: cerca.boundingSphere!.center.clone() });
+      if (medio) medio.visible = false;
+      this.teselasArboles.push({ cerca, medio, lejos, centro: cerca.boundingSphere!.center.clone() });
       // la tesela cae entera dentro de un bloque (los dos parten del mismo borde y 3 km es múltiplo de 750 m)
       const tx = Math.floor((grupo[0].x + this.ancho / 2) / TESELA_ARBOL), tz = Math.floor((grupo[0].z + this.alto / 2) / TESELA_ARBOL);
       const claveBloque = ((Math.floor(tx / TESELAS_POR_BLOQUE) + Math.floor(tz / TESELAS_POR_BLOQUE) * 1000) * 8 + grupo[0].especie) * 2 + (grupo[0].junto ? 1 : 0);
@@ -12473,7 +12639,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const fijos = new Set<THREE.Object3D>();
     const todo = (o: THREE.Object3D | null | undefined) => o?.traverse(c => { fijos.add(c); });
     for (const t of this.teselas) fijos.add(t.malla);
-    for (const m of this.flota.flat()) fijos.add(m);
+    for (const m of [...this.flota.flat(), ...this.flotaSimple]) if (m) fijos.add(m);
     for (const m of this.mallasGente) if (m) fijos.add(m);
     todo(this.mallaPajaros);
     todo(this.avion?.grupo);
