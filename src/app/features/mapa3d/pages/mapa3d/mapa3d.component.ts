@@ -32,6 +32,12 @@ import { Brazo, contornoCruce, limpiarBrazos } from '../../utils/interseccion';
 import { Firma, SinIndustriasPrecalculado, VERSION_SIN_INDUSTRIAS, comprimirQuitar, expandirQuitar, precalculoSinIndustrias } from '../../utils/sin-industrias';
 import { COLORES_FOCO, Cruce, Semaforo, Senal, cebras, estadoSemaforo, estructurasElevadas, semaforos, senales as armarSenales, texturaCebra } from '../../utils/senalizacion';
 import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, modelarEquipamiento, unidadParque } from '../../utils/equipamientos';
+import { EntornoEspacio, mulberry32 } from '../../utils/espacio-publico/espacio';
+import { Piscinas } from '../../utils/espacio-publico/piscinas';
+import { Canchas } from '../../utils/espacio-publico/canchas';
+import { Parcelas } from '../../utils/espacio-publico/parcelas';
+import { DatosJardines, Jardines } from '../../utils/espacio-publico/jardines';
+import { AjusteCatastro, CajaEquipamiento, EdificiosPublicos, SitioEquipamiento } from '../../utils/espacio-publico/edificios-publicos';
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
@@ -175,8 +181,6 @@ const ZOCALO_MIN = 0.4;
 const SOTANO_MIN = 2.4;
 /** Cuánto puede quedar el piso de una casa sobre el punto más alto de su huella (m en pantalla; una acera con bordillo da ~0,4). */
 const TOPE_PISO_SOBRE_TERRENO = 1.5;
-/** Una piscina no se levanta más de esto sobre el punto más bajo de su contorno: antes iba al nivel del más alto y dejaba muros de 3 m de mediana. */
-const TOPE_PISCINA = 1.2;
 /** equipamientos sobre la calzada: holgura mínima (m) al borde, corrida máxima (m) y cuánto se pueden achicar (sitios fijos menos) */
 const DESPEJE = 0.3, DESPEJE_CORRIDA = 20, DESPEJE_MIN = 0.6, DESPEJE_MIN_FIJO = 0.8;
 const ALTO_PISO = 3;
@@ -319,13 +323,6 @@ interface Senales { k: number; s: number[][] }
 interface ViasMeta { n: string[]; h: string[]; v: number[][] }
 /** scripts/generar_cercas.py: linderos de los predios urbanos (u) y rurales (r), como líneas abiertas. */
 interface Cercas { k: number; u: number[][]; r: number[][] }
-/**
- * scripts/generar_catastro_3d.py: piscinas (NO_CONVENC 020) y canchas (077) del catastro, contorno en enteros = grados × k, primera
- * pareja absoluta y el resto diferencias. En las canchas, cada contorno va precedido de su tipo: 0 placa abierta, 1 cubierta, 2 grama.
- */
-interface Piscinas { k: number; e: number[][] }
-/** scripts/generar_equipamientos_catastro.py: terreno de un edificio institucional según su predio (centro, giro de la fachada hacia la vía, medidas y pisos). */
-interface AjusteCatastro { lon: number; lat: number; yaw: number; ancho: number; fondo: number; pisos: number; predio: string; conf: 'alta' | 'media' }
 interface TeselaCerca { pos: number[]; uv: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[]; sx: number; sz: number; k: number; urbano: boolean }
 /** lado (m) de las teselas de cercas y distancia de la cámara a la que se dibujan (urbanas y rurales) */
 const TESELA_CERCA = 500;
@@ -484,50 +481,6 @@ function fusionarColoreado(piezas: Modelo['piezas']): THREE.BufferGeometry | nul
     return g;
   });
   return mergeGeometries(gs, false);
-}
-
-/** Ladrillo a la vista (catedral): tamaño de cada ladrillo con su junta (m, un poco mayor que el real para que se lea a la distancia del mapa). */
-const LADRILLO_TAM = [0.62, 0.24];
-
-/**
- * Pinta ladrillo a la vista sobre los vértices con `aLadrillo` = 1: hiladas trabadas en coordenadas del mundo (sobre la cara, sin UV),
- * un tono distinto por ladrillo y la junta de mortero clara. De lejos el patrón se funde en el color liso para que no haga muaré.
- */
-function materialConLadrillo(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
-  m.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>
-        attribute float aLadrillo;
-        varying float vLadrillo;
-        varying vec3 vPosLad;
-        varying vec3 vNorLad;`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vLadrillo = aLadrillo;
-        vPosLad = (modelMatrix * vec4(transformed, 1.0)).xyz;
-        vNorLad = mat3(modelMatrix) * objectNormal;`);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>
-        varying float vLadrillo;
-        varying vec3 vPosLad;
-        varying vec3 vNorLad;`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-        if (vLadrillo > 0.5) {
-          vec3 n = normalize(vNorLad);
-          vec2 uv = abs(n.y) > 0.7 ? vPosLad.xz : vec2(dot(vPosLad.xz, normalize(vec2(-n.z, n.x))), vPosLad.y);
-          vec2 q = uv / vec2(${LADRILLO_TAM[0].toFixed(3)}, ${LADRILLO_TAM[1].toFixed(3)});
-          q.x += mod(floor(q.y), 2.0) * 0.5;                                // hiladas trabadas
-          vec2 celda = floor(q), f = fract(q), w = fwidth(q) + 1e-4;
-          vec2 borde = min(f, 1.0 - f);
-          vec2 junta = vec2(0.045, 0.1);
-          float ladr = smoothstep(junta.x - w.x, junta.x + w.x, borde.x) * smoothstep(junta.y - w.y, junta.y + w.y, borde.y);
-          float h = fract(sin(dot(celda, vec2(12.9898, 78.233))) * 43758.5453);
-          vec3 pieza = diffuseColor.rgb * (0.8 + 0.34 * h);
-          vec3 mortero = mix(diffuseColor.rgb, vec3(0.62, 0.56, 0.48), 0.75);
-          float cerca = 1.0 - smoothstep(0.18, 0.5, max(w.x, w.y));
-          diffuseColor.rgb = mix(diffuseColor.rgb, mix(mortero, pieza, ladr), cerca);
-        }`);
-  };
-  return m;
 }
 
 const VELOCIDAD_PAJAROS = 130;
@@ -699,14 +652,6 @@ interface Compacto {
   s?: number[];
   /** catastro ordenado (scripts/precalcular_sin_industrias.py, T38): qué construcciones quita sinIndustrias y la firma de lo que usó */
   q?: SinIndustriasPrecalculado;
-}
-
-/** scripts/generar_jardines.py: contornos de patios y jardines del casco urbano (j) y puntos de árboles (a) y matas (m) de cada uno. */
-interface Jardines {
-  k: number;
-  j: number[][];
-  a: number[][];
-  m: number[][];
 }
 
 interface GrupoCinta { pos: number[]; idx: number[]; ids: number[]; uv: number[]; pesos: number[]; }
@@ -1031,16 +976,6 @@ interface Nube {
   /** nivel de viento propio de este cúmulo (0–1) */
   nivel: number;
   bocanadas: Bocanada[];
-}
-
-function mulberry32(semilla: number): () => number {
-  let a = semilla;
-  return () => {
-    a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /** Municipio vecino que asoma en el borde del relieve: muestras (x, y, z) de su parte visible y su rótulo. */
@@ -2637,13 +2572,40 @@ export class Mapa3dComponent implements AfterViewInit {
   private anilloFabrica: THREE.Mesh | null = null;
   private fabricaElegida = -1;
   private fabricaHover = -1;
-  /** Puntos de interés (colegios, hospitales, canchas...) con el edificio que los representa. */
-  /** `pin`: dónde va el icono (y su altura sobre la losa) cuando el lugar es parte de un edificio compartido (PARTES), que se nombra en `sitio`. */
-  /** `cota`: altura de la plaza nivelada de lo que va sobre la vía (nivelarPlazas) */
-  private equipamientos: { x: number; z: number; lon: number; lat: number; n: string; r: number; yaw?: number; pin?: { x: number; z: number; alto: number; nivel?: [number, number]; base?: number }; sitio?: string; cota?: number; datos: { p: Punto; modelo: Modelo } }[] = [];
+  /** Puntos de interés (colegios, hospitales, canchas...) con el edificio que los representa (SitioEquipamiento). */
+  private equipamientos: SitioEquipamiento[] = [];
+  /**
+   * T19a · Espacio público, un módulo por tipo (utils/espacio-publico/), todos con cargar / construir / mostrar / liberar.
+   * El componente solo los orquesta: descarga sus datos, les presta el entorno y los construye en su turno.
+   */
+  private readonly edificiosPublicos = new EdificiosPublicos();
+  private readonly jardines = new Jardines();
+  private readonly piscinas = new Piscinas();
+  private readonly canchas = new Canchas();
+  private readonly parcelas = new Parcelas();
+  /** lo que los módulos de espacio público necesitan del componente */
+  private readonly entornoEspacio: EntornoEspacio = {
+    proyeccion: () => ({ lon0: this.lon0, lat0: this.lat0, mLon: this.mLon, mLat: this.mLat }),
+    aX: lon => this.aX(lon),
+    aZ: lat => this.aZ(lat),
+    alturaEn: (lon, lat) => this.alturaEn(lon, lat),
+    alturaSuelo: (lon, lat) => this.alturaSuelo(lon, lat),
+    alturaXZ: (x, z) => this.alturaXZ(x, z),
+    calzadaXZ: (x, z) => this.calzadaXZ(x, z),
+    distanciaVia: (x, z) => this.rasante?.consultar(x, z)?.d ?? 9,
+    idEn: (lon, lat) => this.idEn(lon, lat),
+    pesoBorde: (lon, lat, id) => this.pesoBorde(lon, lat, id),
+    desdeDeltas: (a, k, desde) => this.desdeDeltas(a, k, desde),
+    bajoEquipamiento: (x, z) => this.bajoEquipamiento(x, z),
+    bajoHuellaEquipamiento: (x, z) => this.bajoHuellaEquipamiento(x, z),
+    claveTesela: (x, z) => this.claveTesela(x, z),
+    acolchar: geo => this.acolchar(geo),
+    ceder: () => this.ceder(),
+    enCapa: (ruta, o) => this.enCapa(ruta, o),
+    teselar: m => this.teselar(m),
+    registrarCapa: (atributo, ids, pesos) => this.registrarCapa(atributo, ids, pesos),
+  };
   private mallaEquip: THREE.Mesh | null = null;
-  private geoEquip: THREE.BufferGeometry | null = null;
-  private matEquip: THREE.Material | null = null;
   private inicioEquip: number[] = [];
   /** neón en el círculo de cada equipamiento y su icono flotante */
   private auraEquip: Aura | null = null;
@@ -2875,7 +2837,7 @@ export class Mapa3dComponent implements AfterViewInit {
   /** Cajas de las viviendas por tesela y círculos de los equipamientos: la cámara no los atraviesa. */
   private cajasViv = new Map<number, { x0: number; x1: number; z0: number; z1: number; top: number; id: number; poli: number[] }[]>();
   private tanques: Tanque[] = [];
-  private cajasEquip: { x: number; z: number; r: number; top: number; id: number }[] = [];
+  private cajasEquip: CajaEquipamiento[] = [];
   // edificios dibujados según la población del año elegido
   private edificiosBase: Compacto | null = null;
   private readonly celdasUrbanas = new Map<number, number>();
@@ -2994,20 +2956,20 @@ export class Mapa3dComponent implements AfterViewInit {
       edad: this.datos.obtener<PoblacionEdad>(`data/poblacion/${CODIGO_DANE}-edad.json`).pipe(catchError(() => of(null))),
       puntos: this.mapa.puntos(ID_MUNICIPIO),
       zonasPlan: this.datos.obtener<ZonasPlan>(`data/plan/${CODIGO_DANE}-zonas.json`).pipe(catchError(() => of(null))),
-      jardines: this.http.get<Jardines>(`data/mapa3d/jardines-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      jardines: this.jardines.cargar(this.http, ID_MUNICIPIO),
       // en modo ligero no hay cercas: ni se descargan
       cercas: this.ligero ? of(null) : this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       cantera: this.http.get<DatosCantera>(`data/mapa3d/cantera-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       senales: this.http.get<Senales>(`data/mapa3d/senales-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasMeta: this.http.get<ViasMeta>(`data/mapa3d/vias-meta-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
-      piscinas: this.http.get<Piscinas>(`data/mapa3d/piscinas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
-      canchas: this.http.get<Piscinas>(`data/mapa3d/canchas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
-      parcelas: this.http.get<Piscinas>(`data/mapa3d/parcelas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      piscinas: this.piscinas.cargar(this.http, ID_MUNICIPIO),
+      canchas: this.canchas.cargar(this.http, ID_MUNICIPIO),
+      parcelas: this.parcelas.cargar(this.http, ID_MUNICIPIO),
       industriasCat: this.http.get<Record<string, AjusteIndustria>>(`data/mapa3d/industrias-catastro-${ID_MUNICIPIO}.json`).pipe(catchError(() => of({} as Record<string, AjusteIndustria>))),
       infra: this.http.get<Infraestructura | null>(`data/mapa3d/infraestructura-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       instalaciones: this.http.get<InstalacionAgua[]>(`data/mapa3d/instalaciones-agua-${ID_MUNICIPIO}.json`).pipe(catchError(() => of([] as InstalacionAgua[]))),
       tanques: this.http.get<Tanque[]>(`data/mapa3d/tanques-${ID_MUNICIPIO}.json`).pipe(catchError(() => of([] as Tanque[]))),
-      ajustes: this.http.get<Record<string, AjusteCatastro>>(`data/mapa3d/equipamientos-catastro-${ID_MUNICIPIO}.json`).pipe(catchError(() => of({} as Record<string, AjusteCatastro>))),
+      ajustes: this.edificiosPublicos.cargar(this.http, ID_MUNICIPIO),
     };
     // cada fuente que termina de descargarse suma al avance (los datos pesan hasta el 30 %)
     let descargadas = 0;
@@ -3103,12 +3065,12 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('edificios (tandas)');
           this.presentarCapas('Cercando jardines y canchas', true);
           if (await this.ceder()) return;
-          await this.construirJardines(jardines);
+          await this.jardines.construir(jardines, this.entornoEspacio);
           if (this.destruido) return;
           this.construirCercas(cercas);
-          this.construirPiscinas(piscinas);
-          this.construirCanchas(canchas);
-          this.construirParcelas(parcelas);
+          this.piscinas.construir(piscinas, this.entornoEspacio);
+          this.canchas.construir(canchas, this.entornoEspacio);
+          this.parcelas.construir(parcelas, this.entornoEspacio);
           this.avanzar(94);
           this.medir.hasta('jardines, cercas, piscinas, canchas');
           this.presentarCapas('Sembrando los árboles');
@@ -6548,72 +6510,6 @@ export class Mapa3dComponent implements AfterViewInit {
     }
   }
 
-  /** Patios y jardines de los predios urbanos: césped o patio a ras del terreno, con matas y flores repartidas. */
-  private async construirJardines(d: Jardines | null): Promise<void> {
-    if (!d?.j.length) return;
-    const CESPED = ['#6fb050', '#78b857', '#68a84b', '#82c061'].map(c => new THREE.Color(c));
-    const PATIO = ['#b9a98a', '#a8a79f', '#c2b59b'].map(c => new THREE.Color(c));
-    const VERDES = ['#2f7d32', '#3c8d40', '#4a9a45', '#2a7030'].map(c => new THREE.Color(c));
-    const FLORES = ['#e53935', '#ec407a', '#fdd835', '#ab47bc', '#ff7043', '#f5f5f5'].map(c => new THREE.Color(c));
-    const ALZA = 1.6;
-    type Tesela = { pos: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[] };
-    const teselas = new Map<number, Tesela>();
-    const unJardin = (c: (typeof d.j)[number], n: number): void => {
-      const ring = this.desdeDeltas(c, d.k, 0);
-      if (ring.length < 3) return;
-      const xs = ring.map(q => this.aX(q[0])), zs = ring.map(q => this.aZ(q[1]));
-      const cLon = ring.reduce((a, q) => a + q[0], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[1], 0) / ring.length;
-      if (this.bajoHuellaEquipamiento(this.aX(cLon), this.aZ(cLat))) return;      // el césped no cubre el modelo que reemplaza a esa parte de la manzana
-      const id = this.idEn(cLon, cLat), peso = id >= 0 ? this.pesoBorde(cLon, cLat, id) : 0;
-      const azar = (((n + 1) * 2654435761) >>> 0) % 1000 / 1000;
-      const patio = azar > 0.8;
-      const suelo = patio ? PATIO[n % PATIO.length] : CESPED[n % CESPED.length];
-      const clave = this.claveTesela(this.aX(cLon), this.aZ(cLat));
-      let t = teselas.get(clave);
-      if (!t) teselas.set(clave, t = { pos: [], col: [], idx: [], ids: [], pesos: [] });
-      const { pos, col, idx, ids, pesos } = t;
-      const poner = (x: number, y: number, z: number, k: THREE.Color) => {
-        pos.push(x, y, z); col.push(k.r, k.g, k.b); ids.push(id); pesos.push(peso);
-        return pos.length / 3 - 1;
-      };
-      const base = pos.length / 3;
-      ring.forEach(([lo, la], i) => poner(xs[i], this.alturaEn(lo, la) + ALZA, zs[i], suelo));
-      for (const [a, b, c2] of THREE.ShapeUtils.triangulateShape(ring.map((_, i) => new THREE.Vector2(xs[i], zs[i])), [])) idx.push(base + a, base + b, base + c2);
-      if (patio) return;
-      // matas: una pirámide baja y abierta por debajo; cerca de un tercio llevan flores
-      const m = d.m[n] ?? [];
-      for (let i = 0; i < m.length; i += 2) {
-        const lo = m[i] / d.k, la = m[i + 1] / d.k, x = this.aX(lo), z = this.aZ(la), y = this.alturaEn(lo, la) + ALZA;
-        const h = (((n * 31 + i) * 2654435761) >>> 0) % 1000 / 1000;
-        const flor = h > 0.66, r = flor ? 1.1 : 1.5 + h * 1.2, alto = flor ? 1.5 : 2.6 + h * 1.5;
-        const cima = flor ? FLORES[Math.floor(h * 100) % FLORES.length] : VERDES[Math.floor(h * 100) % VERDES.length];
-        const aro = VERDES[(n + i) % VERDES.length];
-        const v0 = poner(x, y + alto, z, cima);
-        const giro = h * Math.PI;
-        const anillo = [0, 1, 2, 3].map(q => poner(x + Math.cos(giro + q * Math.PI / 2) * r, y, z + Math.sin(giro + q * Math.PI / 2) * r, aro));
-        for (let q = 0; q < 4; q++) idx.push(v0, anillo[q], anillo[(q + 1) % 4]);
-      }
-    };
-    // por tandas de ~25 ms: son miles de predios y triangularlos de corrido congelaba la página varios segundos
-    let t0 = performance.now();
-    for (let n = 0; n < d.j.length; n++) {
-      unJardin(d.j[n], n);
-      if (performance.now() - t0 > 25) { if (await this.ceder()) return; t0 = performance.now(); }
-    }
-    const material = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1, side: THREE.DoubleSide });
-    for (const t of teselas.values()) {
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
-      geo.setAttribute('color', new THREE.Float32BufferAttribute(t.col, 3));
-      geo.setIndex(t.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(t.idx, 1) : new THREE.Uint16BufferAttribute(t.idx, 1));
-      this.acolchar(geo);
-      const malla = new THREE.Mesh(geo, material);
-      malla.receiveShadow = true;
-      this.enCapa('jardines/tesela', malla);
-      this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, t.ids, t.pesos);
-    }
-  }
-
   /** Si el punto cae dentro de la huella (rectángulo girado) de un equipamiento que reemplaza al catastro, como un parque o un parqueadero. */
   private bajoHuellaEquipamiento(x: number, z: number): boolean {
     return this.equipamientos.some(q => {
@@ -6625,7 +6521,7 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /** Árboles de los patios: puntos ya calculados con el catastro. */
-  private async arbolesDeJardin(d: Jardines | null): Promise<{ lon: number; lat: number; x: number; z: number }[]> {
+  private async arbolesDeJardin(d: DatosJardines | null): Promise<{ lon: number; lat: number; x: number; z: number }[]> {
     const res: { lon: number; lat: number; x: number; z: number }[] = [];
     let n = 0;
     for (const a of d?.a ?? []) {
@@ -8444,87 +8340,19 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /**
-   * Un edificio por punto de interés (insumos de la capa de puntos del mapa 2D), modelado según su categoría en
-   * utils/equipamientos.ts. Cada uno se asienta sobre una losa en la ladera, con una orientación fija por punto.
-   * Todo en una sola malla con color por vértice.
+   * Los edificios de los equipamientos (utils/espacio-publico/edificios-publicos.ts, con el modelo de cada categoría): una sola
+   * malla, su neón y sus iconos. Aquí solo se enganchan al resto del mapa: selección, cámara, pines y modo foto.
    */
   private construirEquipamientos(): void {
     if (!this.equipamientos.length) return;
-    const rnd = mulberry32(5150);
-    const geos: THREE.BufferGeometry[] = [], ids: number[] = [], pesos: number[] = [];
-    const giro = new THREE.Matrix4();
-    const losaColor = new THREE.Color('#9aa0a6');
-    const items: ItemAura[] = [];
-    const basesSitio = new Map<string, number>();
-
-    for (const q of this.equipamientos) {
-      this.inicioEquip.push(ids.length);
-      const { modelo } = q.datos;
-      const azar = rnd() * Math.PI * 2, yaw = q.yaw ?? azar, cos = Math.cos(yaw), sin = Math.sin(yaw);
-      const [lw, ld] = modelo.losa ?? [0, 0];
-      // cuadrícula de 5 × 5 sobre la losa (no solo el centro y las esquinas): una loma entre ellas la enterraría
-      const alturas: number[] = [];
-      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
-        const a = i / 2, b = j / 2;
-        alturas.push(this.alturaXZ(q.x + a * (lw / 2) * cos + b * (ld / 2) * sin, q.z - a * (lw / 2) * sin + b * (ld / 2) * cos));
-      }
-      // lo que va sobre la vía se apoya en la calzada (la más alta de las que cruzan su eje transversal), no en una losa en la ladera
-      const sobreVia = modelo.sobreVia
-        ? q.cota ?? Math.max(...[-ld / 4, -ld / 8, ld / 8, ld / 4].map(b => this.calzadaXZ(q.x + b * sin, q.z + b * cos))) + 0.05 : null;
-      const base = sobreVia ?? (modelo.losa ? Math.max(...alturas) : alturas[12]) + 1, minimo = Math.min(...alturas);
-      const id = this.idEn(q.lon, q.lat), peso = id >= 0 ? this.pesoBorde(q.lon, q.lat, id) : 0;
-      giro.makeRotationY(yaw);
-      const poner = (g: THREE.BufferGeometry, color: THREE.Color, ladrillo = false) => {
-        const geo = g.index ? g.toNonIndexed() : g.clone();
-        geo.applyMatrix4(giro);
-        geo.translate(q.x, base, q.z);
-        const cnt = geo.getAttribute('position').count, col = new Float32Array(cnt * 3);
-        for (let i = 0; i < cnt; i++) { col[i * 3] = color.r; col[i * 3 + 1] = color.g; col[i * 3 + 2] = color.b; }
-        geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-        geo.setAttribute('aLadrillo', new THREE.BufferAttribute(new Float32Array(cnt).fill(ladrillo ? 1 : 0), 1));
-        geo.deleteAttribute('uv');
-        geos.push(geo);
-        for (let i = 0; i < cnt; i++) { ids.push(id); pesos.push(peso); }
-      };
-      if (modelo.losa && sobreVia === null) {                     // losa que se asienta en la ladera
-        const prof = base - minimo + 2;
-        poner(new THREE.BoxGeometry(lw, prof, ld).translate(0, -prof / 2, 0), losaColor);
-      }
-      let alto = 0;
-      for (const p of modelo.piezas) {
-        poner(p.g, new THREE.Color(p.color), p.ladrillo);
-        p.g.computeBoundingBox();
-        alto = Math.max(alto, p.g.boundingBox!.max.y);
-      }
-      // una parte de un edificio compartido se apoya en la losa de su sitio (puesto antes) y su icono va sobre su ala, no en el centro
-      if (q.sitio === q.n) basesSitio.set(q.n, base);
-      const b = (q.sitio ? basesSitio.get(q.sitio) : undefined) ?? base, cima = q.pin ? b + q.pin.alto : base + alto;
-      if (q.pin) q.pin.base = b;
-      const parteSuelta = !!q.sitio && q.sitio !== q.n;
-      this.cajasEquip.push({ x: q.x, z: q.z, r: q.r, top: parteSuelta ? cima : base + alto, id });
-      const color = CATEGORIA.get(q.datos.p.c)?.color ?? '#ffffff';
-      items.push(q.pin && parteSuelta ? { x: q.x, y: b, z: q.z, radio: q.r + 2, alto: q.pin.alto * 1.15 + 4, color }
-        : { x: q.x, y: base, z: q.z, radio: q.r + 2, alto: alto * 1.15 + 4, color });
-      const icono = crearIcono(q.datos.p.c, color, q.pin?.x ?? q.x, cima, q.pin?.z ?? q.z);
-      icono.ref = { tipo: 'equip', i: items.length - 1 };
-      icono.zona = this.idEn(q.datos.p.lng ?? q.lon, q.datos.p.lat ?? q.lat);
-      this.iconosEquip.push(icono);
-    }
-
-    const geo = mergeGeometries(geos, false);
-    geos.forEach(g => g.dispose());
-    if (!geo) return;
-    this.geoEquip = geo;
-    this.matEquip = materialConLadrillo(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
-    const malla = new THREE.Mesh(geo, this.matEquip);
-    this.mallaEquip = malla;
-    malla.castShadow = true;
-    malla.receiveShadow = true;
-    this.enCapa('equipamientos/edificios públicos', malla);
-    this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
-    this.auraEquip = crearAuras(items);
-    this.auraEquip.resaltar(-1);
-    this.enCapa('auras/equipamientos', this.auraEquip.grupo);
+    const ep = this.edificiosPublicos;
+    ep.construir(this.equipamientos, this.entornoEspacio);
+    this.inicioEquip = ep.inicio;
+    this.cajasEquip = ep.cajas;
+    this.iconosEquip.push(...ep.iconos);
+    if (!ep.malla) return;
+    this.mallaEquip = ep.malla;
+    this.auraEquip = ep.aura;
     for (const ic of this.iconosEquip) this.enCapa('pines/equipamiento', ic.sprite);
     this.agrupadorIconos ??= crearAgrupador(this.iconosEquip, this.grupoCapa('pines'), this.pinVisible);
   }
@@ -8569,266 +8397,6 @@ export class Mapa3dComponent implements AfterViewInit {
     this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
   }
   private mallaTanques: THREE.Mesh | null = null;
-
-  /**
-   * Piscinas del catastro: lámina de agua nivelada un poco por encima del punto más alto de su contorno y un borde de concreto que
-   * baja hasta el terreno más bajo (en ladera, la piscina va sobre una terraza). Antes el catastro las traía como casas de 1 piso.
-   */
-  private construirPiscinas(d: Piscinas | null): void {
-    if (!d?.e.length) return;
-    const BORDE = new THREE.Color('#e4e0d6');
-    const agua = { pos: [] as number[], idx: [] as number[], ids: [] as number[], pesos: [] as number[] };
-    const muro = { pos: [] as number[], col: [] as number[], idx: [] as number[], ids: [] as number[], pesos: [] as number[] };
-    for (const e of d.e) {
-      const ring = this.desdeDeltas(e, d.k, 0);
-      if (ring.length < 3) continue;
-      const xs = ring.map(q => this.aX(q[0])), zs = ring.map(q => this.aZ(q[1]));
-      if (this.bajoEquipamiento(xs.reduce((a, v) => a + v, 0) / xs.length, zs.reduce((a, v) => a + v, 0) / zs.length)) continue;   // la piscina del INDER, por ejemplo
-      const hs = ring.map(q => this.alturaEn(q[0], q[1]));
-      const ordenadas = [...hs].sort((u, v) => u - v);
-      const nivel = Math.min(ordenadas[Math.floor(ordenadas.length / 2)] + 0.25, ordenadas[0] + TOPE_PISCINA), fondo = ordenadas[0] - 1, tope = nivel + 0.15;
-      const cLon = ring.reduce((a, q) => a + q[0], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[1], 0) / ring.length;
-      const id = this.idEn(cLon, cLat), peso = id >= 0 ? this.pesoBorde(cLon, cLat, id) : 0;
-      // lámina de agua
-      const base = agua.pos.length / 3;
-      ring.forEach((_, i) => { agua.pos.push(xs[i], nivel, zs[i]); agua.ids.push(id); agua.pesos.push(peso); });
-      const contorno = ring.map((_, i) => new THREE.Vector2(xs[i], zs[i]));
-      for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contorno, [])) agua.idx.push(base + a, base + c, base + b);
-      // borde: muro del contorno desde el terreno hasta un poco por encima del agua
-      for (let i = 0; i < ring.length; i++) {
-        const j = (i + 1) % ring.length, v = muro.pos.length / 3;
-        for (const [x, y, z] of [[xs[i], fondo, zs[i]], [xs[j], fondo, zs[j]], [xs[j], tope, zs[j]], [xs[i], tope, zs[i]]]) {
-          muro.pos.push(x, y, z); muro.col.push(BORDE.r, BORDE.g, BORDE.b); muro.ids.push(id); muro.pesos.push(peso);
-        }
-        muro.idx.push(v, v + 1, v + 2, v, v + 2, v + 3);
-      }
-    }
-    const geoAgua = new THREE.BufferGeometry();
-    geoAgua.setAttribute('position', new THREE.Float32BufferAttribute(agua.pos, 3));
-    geoAgua.setIndex(agua.idx);
-    geoAgua.computeVertexNormals();
-    const mallaAgua = new THREE.Mesh(geoAgua, new THREE.MeshStandardMaterial({ color: '#3fb4dc', emissive: '#0e4f6b', emissiveIntensity: 0.25, roughness: 0.12, metalness: 0.1, side: THREE.DoubleSide }));
-    mallaAgua.receiveShadow = true;
-    const geoMuro = new THREE.BufferGeometry();
-    geoMuro.setAttribute('position', new THREE.Float32BufferAttribute(muro.pos, 3));
-    geoMuro.setAttribute('color', new THREE.Float32BufferAttribute(muro.col, 3));
-    geoMuro.setIndex(muro.idx);
-    geoMuro.computeVertexNormals();
-    const mallaMuro = new THREE.Mesh(geoMuro, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }));
-    mallaMuro.castShadow = mallaMuro.receiveShadow = true;
-    this.enCapa('piscinas/agua', mallaAgua); this.enCapa('piscinas/muro', mallaMuro);
-    this.registrarCapa(geoAgua.getAttribute('position') as THREE.BufferAttribute, agua.ids, agua.pesos);
-    this.registrarCapa(geoMuro.getAttribute('position') as THREE.BufferAttribute, muro.ids, muro.pesos);
-  }
-
-  /**
-   * Lotes de las parcelaciones (catastro, TIPO L sin pisos). No son construcciones: se pintan como parte del paisaje, con el pasto o
-   * la tierra de cada lote desvanecido hacia el borde sobre el terreno, la misma luz que él y linderos de seto. Van en dos mallas.
-   */
-  private construirParcelas(d: Piscinas | null): void {
-    if (!d?.e.length) return;
-    const rnd = mulberry32(4242);
-    const TONOS = ['#8fb04e', '#a3ba58', '#b7b566', '#bda874', '#94ac52'].map(c => new THREE.Color(c));
-    const SETOS = ['#4c8a36', '#5d9a41', '#3f7a33', '#6aa347'].map(c => new THREE.Color(c));
-    const mata = new THREE.IcosahedronGeometry(1, 0);
-    const forma = mata.getAttribute('position');
-    const nueva = () => ({ pos: [] as number[], col: [] as number[], idx: [] as number[], ids: [] as number[], pesos: [] as number[] });
-    const suelo = nueva(), seto = nueva();
-    const proyeccion = { lon0: this.lon0, lat0: this.lat0, mLon: this.mLon, mLat: this.mLat };
-    const alSuelo = (x: number, z: number) => this.alturaSuelo(this.lon0 + x / this.mLon, this.lat0 - z / this.mLat);
-    const sembradas = new Set<string>();                     // los linderos compartidos se siembran una sola vez
-    for (const e of d.e) {
-      const ring = this.desdeDeltas(e, d.k, 0).map(q => [this.aX(q[0]), this.aZ(q[1]), q[0], q[1]]);
-      if (ring.length < 3) continue;
-      const cLon = ring.reduce((a, q) => a + q[2], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[3], 0) / ring.length;
-      const id = this.idEn(cLon, cLat), peso = id >= 0 ? this.pesoBorde(cLon, cLat, id) : 0;
-      const alBorde = (x: number, z: number) => ring.reduce((m, a, n) => {
-        const b = ring[(n + 1) % ring.length], dx = b[0] - a[0], dz = b[1] - a[1], ll = dx * dx + dz * dz;
-        const t = ll > 0 ? Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / ll)) : 0;
-        return Math.min(m, Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t));
-      }, Infinity);
-      // suelo del lote, partido en trozos de pocos metros para que siga la pendiente y se pueda desvanecer hacia el lindero
-      const x: number[] = [], z: number[] = [], base: number[] = [];
-      triangular([e], d.k, proyeccion, x, z, base);
-      const medios = new Map<string, number>();
-      const medio = (a: number, b: number) => {
-        const k = a < b ? `${a},${b}` : `${b},${a}`;
-        let m = medios.get(k);
-        if (m === undefined) { m = x.push((x[a] + x[b]) / 2) - 1; z.push((z[a] + z[b]) / 2); medios.set(k, m); }
-        return m;
-      };
-      let tris = base;
-      for (let vuelta = 0; vuelta < 2; vuelta++) {
-        const finos: number[] = [];
-        for (let t = 0; t < tris.length; t += 3) {
-          const [a, b, c] = [tris[t], tris[t + 1], tris[t + 2]], ab = medio(a, b), bc = medio(b, c), ca = medio(c, a);
-          finos.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca);
-        }
-        tris = finos;
-      }
-      const tono = TONOS[Math.floor(rnd() * TONOS.length)];
-      const ini = suelo.pos.length / 3;
-      for (let n = 0; n < x.length; n++) {
-        const f = Math.min(1, alBorde(x[n], z[n]) / 5), luz = 0.94 + rnd() * 0.12;
-        suelo.pos.push(x[n], alSuelo(x[n], z[n]) + 0.15, z[n]);
-        suelo.col.push(tono.r * luz, tono.g * luz, tono.b * luz, 0.28 + 0.6 * f * (2 - f));
-        suelo.ids.push(id); suelo.pesos.push(peso);
-      }
-      for (const n of tris) suelo.idx.push(ini + n);
-      // seto del lindero: matas bajas e irregulares, con claros, que no pisan las vías
-      for (let n = 0; n < ring.length; n++) {
-        const a = ring[n], b = ring[(n + 1) % ring.length], pasos = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.4));
-        for (let q = 0; q < pasos; q++) {
-          const px = a[0] + (b[0] - a[0]) * q / pasos + (rnd() - 0.5) * 0.7, pz = a[1] + (b[1] - a[1]) * q / pasos + (rnd() - 0.5) * 0.7;
-          const celda = `${Math.round(px / 2.2)},${Math.round(pz / 2.2)}`;
-          if (sembradas.has(celda) || rnd() < 0.12 || (this.rasante?.consultar(px, pz)?.d ?? 9) < 1.5) continue;
-          sembradas.add(celda);
-          const r = 0.7 + rnd() * 0.6, y = alSuelo(px, pz) + r * 0.45, giro = rnd() * Math.PI, c = SETOS[Math.floor(rnd() * SETOS.length)];
-          const cos = Math.cos(giro), sin = Math.sin(giro), desde = seto.pos.length / 3;
-          for (let v = 0; v < forma.count; v++) {
-            const fx = forma.getX(v), fy = forma.getY(v), fz = forma.getZ(v);
-            seto.pos.push(px + (fx * cos - fz * sin) * r, y + fy * r * 0.8, pz + (fx * sin + fz * cos) * r);
-            seto.col.push(c.r, c.g, c.b);
-            seto.ids.push(id); seto.pesos.push(peso);
-            seto.idx.push(desde + v);
-          }
-        }
-      }
-    }
-    mata.dispose();
-    const montar = (m: ReturnType<typeof nueva>, canales: number, material: THREE.Material) => {
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
-      geo.setAttribute('color', new THREE.Float32BufferAttribute(m.col, canales));
-      geo.setIndex(m.idx);
-      geo.computeVertexNormals();
-      this.enCapa('parcelas/cultivo', this.teselar(new THREE.Mesh(geo, material)));
-      this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, m.ids, m.pesos);
-    };
-    montar(suelo, 4, new THREE.MeshLambertMaterial({
-      vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-    }));
-    montar(seto, 3, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
-  }
-
-  /**
-   * Canchas y placas deportivas del catastro (NO_CONVENC 077): superficie con sus líneas sobre una terraza nivelada, a lo largo del
-   * lado mayor de su contorno; las cubiertas, además, con columnas y techo curvo de lámina. Antes eran bloques macizos de 1 piso.
-   */
-  private construirCanchas(d: Piscinas | null): void {
-    if (!d?.e.length) return;
-    const CONCRETO = new THREE.Color('#cfc9bc'), COLUMNA = new THREE.Color('#9aa1a6'), TECHO = new THREE.Color('#d9dde0');
-    const nueva = () => ({ pos: [] as number[], uv: [] as number[], col: [] as number[], idx: [] as number[], ids: [] as number[], pesos: [] as number[] });
-    const placa = nueva(), grama = nueva(), solido = nueva();
-    let id = -1, peso = 0;
-    const vert = (m: ReturnType<typeof nueva>, x: number, y: number, z: number, c?: THREE.Color, u = 0, v = 0) => {
-      m.pos.push(x, y, z); m.uv.push(u, v); m.ids.push(id); m.pesos.push(peso);
-      if (c) m.col.push(c.r, c.g, c.b);
-      return m.pos.length / 3 - 1;
-    };
-    const quad = (m: ReturnType<typeof nueva>, p: number[][], c: THREE.Color) => {
-      const [a, b, cc, dd] = p.map(q => vert(m, q[0], q[1], q[2], c));
-      m.idx.push(a, b, cc, a, cc, dd);
-    };
-    for (const e of d.e) {
-      const tipo = e[0], ring = this.desdeDeltas(e, d.k, 1);
-      if (ring.length < 3) continue;
-      const xs = ring.map(q => this.aX(q[0])), zs = ring.map(q => this.aZ(q[1]));
-      const cx = xs.reduce((a, v) => a + v, 0) / xs.length, cz = zs.reduce((a, v) => a + v, 0) / zs.length;
-      if (this.bajoEquipamiento(cx, cz)) continue;      // las del INDER o el Aurelio Mejía ya tienen su modelo
-      const cLon = ring.reduce((a, q) => a + q[0], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[1], 0) / ring.length;
-      id = this.idEn(cLon, cLat); peso = id >= 0 ? this.pesoBorde(cLon, cLat, id) : 0;
-      const hs = ring.map(q => this.alturaEn(q[0], q[1]));
-      const nivel = Math.max(...hs) + 0.1, fondo = Math.min(...hs) - 1;
-      // eje de la cancha: el lado más largo del contorno
-      let ang = 0, mejor = 0;
-      for (let i = 0; i < ring.length; i++) {
-        const j = (i + 1) % ring.length, l = Math.hypot(xs[j] - xs[i], zs[j] - zs[i]);
-        if (l > mejor) { mejor = l; ang = Math.atan2(zs[j] - zs[i], xs[j] - xs[i]); }
-      }
-      const ux = Math.cos(ang), uz = Math.sin(ang), vx = -uz, vz = ux;
-      const us = xs.map((x, i) => (x - cx) * ux + (zs[i] - cz) * uz), vs = xs.map((x, i) => (x - cx) * vx + (zs[i] - cz) * vz);
-      const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
-      const mundo = (u: number, v: number): [number, number] => [cx + u * ux + v * vx, cz + u * uz + v * vz];
-      // superficie con la textura de la cancha
-      const sup = tipo === 2 ? grama : placa, base = sup.pos.length / 3;
-      ring.forEach((_, i) => vert(sup, xs[i], nivel, zs[i], undefined, (us[i] - u0) / (u1 - u0 || 1), (vs[i] - v0) / (v1 - v0 || 1)));
-      const contorno = ring.map((_, i) => new THREE.Vector2(xs[i], zs[i]));
-      for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contorno, [])) sup.idx.push(base + a, base + c, base + b);
-      // terraza: muro del contorno desde el terreno más bajo hasta la superficie
-      for (let i = 0; i < ring.length; i++) {
-        const j = (i + 1) % ring.length;
-        quad(solido, [[xs[i], fondo, zs[i]], [xs[j], fondo, zs[j]], [xs[j], nivel, zs[j]], [xs[i], nivel, zs[i]]], CONCRETO);
-      }
-      if (tipo !== 1) continue;
-      // cubierta: columnas a lado y lado cada ~6 m y techo en bóveda sobre el ancho, a 7 m
-      const alto = 7, flecha = Math.min(3, (v1 - v0) * 0.15), r = 0.2;
-      const tramos = Math.max(2, Math.round((u1 - u0) / 6));
-      for (let t = 0; t <= tramos; t++) {
-        const u = u0 + (u1 - u0) * t / tramos;
-        for (const v of [v0, v1]) {
-          const esquinas = [[-r, -r], [r, -r], [r, r], [-r, r]].map(([a, b]) => mundo(u + a, v + b));
-          for (let k = 0; k < 4; k++) {
-            const p = esquinas[k], q = esquinas[(k + 1) % 4];
-            quad(solido, [[p[0], nivel, p[1]], [q[0], nivel, q[1]], [q[0], nivel + alto, q[1]], [p[0], nivel + alto, p[1]]], COLUMNA);
-          }
-        }
-      }
-      const S = 10;
-      for (let s = 0; s < S; s++) {
-        const va = v0 - 0.6 + (v1 - v0 + 1.2) * s / S, vb = v0 - 0.6 + (v1 - v0 + 1.2) * (s + 1) / S;
-        const ya = nivel + alto + flecha * Math.sin(Math.PI * s / S), yb = nivel + alto + flecha * Math.sin(Math.PI * (s + 1) / S);
-        const [ax, az] = mundo(u0 - 0.6, va), [bx, bz] = mundo(u1 + 0.6, va), [cx2, cz2] = mundo(u1 + 0.6, vb), [dx, dz] = mundo(u0 - 0.6, vb);
-        quad(solido, [[ax, ya, az], [bx, ya, bz], [cx2, yb, cz2], [dx, yb, dz]], TECHO);
-      }
-    }
-    const montar = (m: ReturnType<typeof nueva>, material: THREE.Material, colores: boolean) => {
-      if (!m.idx.length) return;
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
-      if (colores) geo.setAttribute('color', new THREE.Float32BufferAttribute(m.col, 3));
-      else geo.setAttribute('uv', new THREE.Float32BufferAttribute(m.uv, 2));
-      geo.setIndex(m.idx);
-      geo.computeVertexNormals();
-      const malla = new THREE.Mesh(geo, material);
-      malla.receiveShadow = true;
-      malla.castShadow = colores;
-      this.enCapa('canchas/cancha', malla);
-      this.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, m.ids, m.pesos);
-    };
-    montar(placa, new THREE.MeshStandardMaterial({ map: this.texturaCancha(false), roughness: 0.85, side: THREE.DoubleSide }), false);
-    montar(grama, new THREE.MeshStandardMaterial({ map: this.texturaCancha(true), roughness: 0.95, side: THREE.DoubleSide }), false);
-    montar(solido, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.1, side: THREE.DoubleSide }), true);
-  }
-
-  /** Textura de una cancha a lo largo (u) y ancho (v): placa polideportiva de concreto pintado o campo de grama, con líneas blancas. */
-  private texturaCancha(grama: boolean): THREE.CanvasTexture {
-    const W = 512, H = 288, c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    const g = c.getContext('2d')!;
-    if (grama) {
-      for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? '#5b9744' : '#4f8a3a'; g.fillRect(i * W / 12, 0, W / 12 + 1, H); }
-    } else {
-      g.fillStyle = '#8f9a8f'; g.fillRect(0, 0, W, H);
-      g.fillStyle = '#5f8a72'; g.fillRect(W * 0.06, H * 0.08, W * 0.88, H * 0.84);
-    }
-    g.strokeStyle = '#f4f4ef'; g.lineWidth = 4;
-    const x0 = W * 0.06, y0 = H * 0.08, w = W * 0.88, h = H * 0.84;
-    g.strokeRect(x0, y0, w, h);
-    g.beginPath(); g.moveTo(W / 2, y0); g.lineTo(W / 2, y0 + h); g.stroke();
-    g.beginPath(); g.arc(W / 2, H / 2, h * 0.18, 0, Math.PI * 2); g.stroke();
-    const aw = w * (grama ? 0.16 : 0.18), ah = h * (grama ? 0.55 : 0.45);
-    g.strokeRect(x0, H / 2 - ah / 2, aw, ah);
-    g.strokeRect(x0 + w - aw, H / 2 - ah / 2, aw, ah);
-    if (!grama) {                                   // tableros de baloncesto en las cabeceras
-      g.beginPath(); g.arc(x0 + aw, H / 2, ah / 2, -Math.PI / 2, Math.PI / 2); g.stroke();
-      g.beginPath(); g.arc(x0 + w - aw, H / 2, ah / 2, Math.PI / 2, Math.PI * 1.5); g.stroke();
-    }
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    return t;
-  }
 
   hayRedes = false;
 
@@ -11953,9 +11521,7 @@ export class Mapa3dComponent implements AfterViewInit {
     (this.nieblaInst?.malla.material as THREE.Material | undefined)?.dispose();
     this.geoIndustrias?.dispose();
     this.matIndustrias?.dispose();
-    this.geoEquip?.dispose();
-    this.matEquip?.dispose();
-    this.auraEquip?.dispose();
+    for (const ep of [this.edificiosPublicos, this.jardines, this.piscinas, this.canchas, this.parcelas]) ep.liberar();
     this.auraIndustrias?.dispose();
     this.iconosEquip.forEach(ic => ic.dispose());
     this.agrupadorIconos?.dispose();
