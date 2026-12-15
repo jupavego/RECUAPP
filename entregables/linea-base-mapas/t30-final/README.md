@@ -219,7 +219,10 @@ Después de desplegar, en recuaapp.com:
    no se publicó. La huella está en `src/app/core/datos/versiones-datos.generado.ts`.
 8. **Segunda visita.** Recargar con la caché activa: ninguna petición a `/data/` debe llegar al servidor (en DevTools
    salen «(memory cache)» o «(disk cache)»).
-9. **Worker de Cloudflare (`infra/cloudflare-worker/respaldo.js`, versión de T11).** Hay que pegarlo en Cloudflare →
+9. **Worker de Cloudflare (`infra/cloudflare-worker/respaldo.js`): DESPLEGADO el 15-dic** (versión `d658757b`). Comprobado
+   con curl: `.bin` sin `?v=` por Pages → `max-age=0, must-revalidate`; con `?v=` → `immutable`; `/girardota` 200 por Vercel
+   y por Pages; `/` → 307 a `/girardota`; `www` → 301. Lo que sigue es el texto original del paso.
+   Hay que pegarlo en Cloudflare →
    Workers → `recuaapp-frente` → Deploy. Hoy el Worker activo es el anterior. Comprobado el 15-dic:
    `curl -sI -H "x-recuapp-forzar: pages" https://recuaapp.com/data/mapa3d/rasante-49.bin` devuelve
    `max-age=31536000, immutable` **sin** `?v=`. Es justo el caso que el Worker nuevo corrige: debe dar
