@@ -1,0 +1,599 @@
+
+    <!-- T20: el lienzo es una aplicación con nombre y foco (las flechas lo desplazan); las fichas también se abren desde «Lista de lugares» -->
+    <div #lienzo class="lienzo" [class.eligiendo]="eligiendoSalida()" [class.aparece]="vistaLista()"
+         role="application" aria-label="Mapa 3D de Girardota" aria-describedby="lienzo-ayuda" tabindex="0"
+         (mousedown)="alRatonAbajo($event)" (pointerdown)="capaInfo.set(null); alPulsar($event)" (pointerup)="alSoltar($event)"
+         (pointerleave)="alSalir()" (contextmenu)="conduciendo() && $event.preventDefault()"></div>
+    <p id="lienzo-ayuda" class="solo-lector">Con el foco en el mapa, las flechas o W A S D lo desplazan y Shift va más rápido. Arrastra para girar y usa la rueda para acercar.
+      Para abrir la ficha de una vereda o de un lugar sin el ratón, usa el botón «Lista de lugares». Escape cierra la ficha abierta.</p>
+    <div #tilt class="tilt" aria-hidden="true"></div>
+    <div class="vineta" aria-hidden="true"></div>
+
+    @if (cargando()) {
+      @if (!vistaLista()) { <div class="estado"><app-cargador tipo="mapa3d" [progreso]="progreso()" /></div> }
+      @else {
+        <!-- el relieve ya se ve: el resto llega encima y la cámara ya se puede mover; el aviso no tapa el mapa -->
+        <div class="carga-capas" role="status" aria-live="polite">
+          <span class="carga-capas__texto">{{ faseCarga() }}<span class="carga-capas__puntos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>
+          <span class="carga-capas__barra" role="progressbar" aria-label="Avance de la carga del mapa" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progreso()"><i [style.width.%]="progreso()"></i></span>
+          <b class="carga-capas__pct">{{ progreso() }} %</b>
+        </div>
+      }
+    }
+    @if (error()) { <div class="estado error">{{ error() }}</div> }
+    @if (contextoPerdido()) {
+      <!-- el navegador cerró el contexto WebGL (casi siempre por falta de memoria): sin esto el mapa queda congelado en negro -->
+      <div class="contexto-perdido" role="alertdialog" aria-modal="false" aria-labelledby="ctx-perdido-t" aria-describedby="ctx-perdido-d">
+        <div class="aviso-salida">
+          <b id="ctx-perdido-t">El mapa se cerró por falta de memoria</b>
+          <span id="ctx-perdido-d">El navegador lo detuvo para liberar memoria. Cierra otras pestañas si puedes y vuelve a cargarlo.</span>
+          <span class="aviso-salida__acciones">
+            <button #btnRecargar type="button" (click)="recargarMapa()">Volver a cargar</button>
+          </span>
+        </div>
+      </div>
+    }
+
+    <div #rotulos class="rotulos" [hidden]="modoFoto() && !conduciendo()" [class.solo-zonas]="conduciendo()"></div>
+
+    <!-- tooltip de una fuente hídrica: aparece junto al cursor al pasar sobre un río o quebrada -->
+    @if (tipRio(); as t) {
+      <div class="tip-rio" role="tooltip" [class.izq]="t.izq" [class.arriba]="t.arriba" [style.left.px]="t.x" [style.top.px]="t.y">
+        <div class="tip-rio__cab">
+          <span class="tip-rio__gota" aria-hidden="true">💧</span>
+          <div><span class="tip-rio__tipo">{{ t.tipo }}</span><strong>{{ t.nombre }}</strong></div>
+        </div>
+        <dl>
+          @for (f of t.filas; track f.k) { <div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div> }
+        </dl>
+        @if (t.nota) { <p>{{ t.nota }}</p> }
+      </div>
+    }
+
+    <div #barraLey class="barra-ley" role="group" aria-label="Leyenda: tipos de edificio">
+      <div class="pista">
+        @for (l of leyenda; track l.id) {
+          <button type="button" class="ley" [class.activa]="capasActivas().has(l.id)" [attr.aria-pressed]="capasActivas().has(l.id)"
+                  [attr.aria-label]="l.nombre" [style.--c]="l.color" (click)="alternarCapa(l.id); mostrarCapa($event, l.id)">
+            <span class="medalla-ley" aria-hidden="true">{{ l.glifo }}</span>
+            <span class="ley-nombre" aria-hidden="true"><b>{{ l.nombre }}</b><i>{{ capasActivas().has(l.id) ? 'en el mapa · clic para ocultar' : 'oculto · clic para mostrar' }}</i></span>
+          </button>
+        }
+        <button type="button" class="ley" [class.activa]="sistemaHidrico()" [attr.aria-pressed]="sistemaHidrico()" style="--c:#ffb300"
+                aria-label="Ríos y quebradas" (click)="alternarSistemaHidrico(); mostrarCapa($event, 'rios')">
+          <span class="medalla-ley" aria-hidden="true">≈</span>
+          <span class="ley-nombre" aria-hidden="true"><b>Ríos y quebradas</b><i>ríos, quebradas, lagos y embalses</i></span>
+        </button>
+        <button type="button" class="ley" [class.activa]="nombresRios()" [attr.aria-pressed]="nombresRios()" style="--c:#2c88c8"
+                aria-label="Nombres de ríos" (click)="alternarNombresRios(); mostrarCapa($event, 'nombres-rios')">
+          <span class="medalla-ley" aria-hidden="true">🏷️</span>
+          <span class="ley-nombre" aria-hidden="true"><b>Nombres de ríos</b><i>{{ nombresRios() ? 'en el mapa · clic para ocultar' : 'oculto · clic para mostrar' }}</i></span>
+        </button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" class="ley" [class.activa]="serviciosActivos() === subtiposServicios.length" [attr.aria-pressed]="serviciosActivos() === subtiposServicios.length"
+                [attr.aria-label]="grupoServicios.nombre" [style.--c]="grupoServicios.color" (click)="alternarServicios(); mostrarCapa($event, 'servicios')">
+          <span class="medalla-ley" aria-hidden="true">{{ grupoServicios.glifo }}</span>
+          <span class="cuenta" aria-hidden="true">{{ serviciosActivos() }}</span>
+          <span class="ley-nombre" aria-hidden="true"><b>{{ grupoServicios.nombre }}</b><i>{{ serviciosActivos() }} de {{ subtiposServicios.length }} tipos en el mapa</i></span>
+        </button>
+        <span class="ley-hijos" role="group" aria-label="Tipos de servicios públicos">
+          @for (l of subtiposServicios; track l.id) {
+            <button type="button" class="ley hijo" [class.activa]="capasActivas().has(l.id)" [attr.aria-pressed]="capasActivas().has(l.id)"
+                    [attr.aria-label]="l.nombre" [style.--c]="l.color" (click)="alternarCapa(l.id); mostrarCapa($event, l.id)">
+              <span class="medalla-ley" aria-hidden="true">{{ l.glifo }}</span>
+              <span class="ley-nombre" aria-hidden="true"><b>{{ l.nombre }}</b><i>servicios públicos</i></span>
+            </button>
+          }
+        </span>
+        <span class="sep" aria-hidden="true"></span>
+        <!-- capas de contexto: vista subterránea, barrios del casco urbano y redes de servicios -->
+        <button type="button" class="ley" [class.activa]="subterraneo()" [class.cargando]="cargandoRedesAgua()" [attr.aria-pressed]="subterraneo()"
+                [disabled]="cargandoRedesAgua()" aria-label="Subterráneo" style="--c:#a1887f" (click)="alternarSubterraneo(); mostrarCapa($event, 'sub')">
+          <span class="medalla-ley" aria-hidden="true">🕳️</span>
+          <span class="ley-nombre" aria-hidden="true"><b>Subterráneo</b><i>{{ cargandoRedesAgua() ? 'cargando las redes…' : 'redes de EPM bajo el terreno' }}</i></span>
+        </button>
+        <button type="button" class="ley" [class.activa]="barriosVisibles()" [class.cargando]="cargandoBarrios()" [attr.aria-pressed]="barriosVisibles()"
+                [disabled]="cargandoBarrios()" aria-label="Barrios" style="--c:#ce93d8" (click)="alternarBarrios(); mostrarCapa($event, 'barrios')">
+          <span class="medalla-ley" aria-hidden="true">🏘️</span>
+          <span class="ley-nombre" aria-hidden="true"><b>Barrios</b><i>{{ cargandoBarrios() ? 'cargando los límites…' : 'límites del casco urbano' }}</i></span>
+        </button>
+        <button type="button" class="ley" [class.activa]="flujoVisible()" [class.cargando]="cargandoFlujo()" [attr.aria-pressed]="flujoVisible()"
+                [disabled]="cargandoFlujo()" aria-label="Tráfico estimado" style="--c:#ef6c00" (click)="alternarFlujo(); mostrarCapa($event, 'trafico')">
+          <span class="medalla-ley" aria-hidden="true">🚗</span>
+          <span class="ley-nombre" aria-hidden="true"><b>Tráfico estimado</b><i>{{ cargandoFlujo() ? 'calculando la red…' : 'vehículos por día en cada vía' }}</i></span>
+        </button>
+        @if (hayRedes) {
+          <button type="button" class="ley" [class.activa]="redesVisibles()" [attr.aria-pressed]="redesVisibles()"
+                  aria-label="Redes" style="--c:#4db6ac" (click)="alternarRedes(); mostrarCapa($event, 'redes')">
+            <span class="medalla-ley" aria-hidden="true">🔌</span>
+            <span class="ley-nombre" aria-hidden="true"><b>Redes</b><i>redes y servicios en superficie</i></span>
+          </button>
+        }
+      </div>
+    </div>
+    <!-- tarjeta de la capa tocada: qué contiene, cuántos hay, de qué tipos y de dónde salen los datos -->
+    @if (capaInfo(); as ci) {
+      @let rc = resumenCapa(ci.id);
+      <div class="capa-info" [style.--x.px]="ci.x" [style.--c]="rc.color" role="status">
+        <button type="button" class="capa-info__x" (click)="capaInfo.set(null)" aria-label="Cerrar">×</button>
+        <div class="capa-info__cab">
+          <span class="capa-info__glifo" aria-hidden="true">{{ rc.glifo }}</span>
+          <div>
+            <strong>{{ rc.nombre }}</strong>
+            <span class="capa-info__estado" [class.on]="rc.activa">{{ rc.activa ? 'Encendida en el mapa' : 'Apagada' }}</span>
+          </div>
+          @if (rc.total !== null) { <b class="capa-info__total">{{ rc.total | number:'1.0-0' }}<small>{{ rc.unidad }}</small></b> }
+        </div>
+        <p class="capa-info__txt">{{ rc.texto }}</p>
+        @if (rc.tipos.length) {
+          <ul class="capa-info__tipos">
+            @for (t of rc.tipos; track t.t) { <li><span>{{ t.t }}</span><b>{{ t.n }}</b></li> }
+          </ul>
+        }
+        <p class="capa-info__fuente"><b>Fuente:</b> {{ rc.fuentes.join(' · ') }}</p>
+      </div>
+    }
+
+    <!-- Ayuda: un solo ícono abre el tutorial del mapa (antes era un panel fijo con el texto de ayuda) -->
+    <button type="button" class="ayuda-btn" [class.nueva]="!tutorialVisto()" (click)="abrirTutorial()"
+            aria-label="Cómo se usa el mapa" title="Cómo se usa el mapa">
+      <span aria-hidden="true">?</span>
+    </button>
+
+    <!-- T20: lista de veredas y lugares para teclado y lector de pantalla; abre las mismas fichas que el clic en el 3D -->
+    <button #btnLista type="button" class="lista-btn" [class.activa]="listaAbierta()" (click)="alternarLista()"
+            [attr.aria-expanded]="listaAbierta()" aria-controls="lista-lugares" aria-label="Lista de lugares" title="Lista de lugares">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.500" cy="6" r="1.300" fill="currentColor" stroke="none"/><circle cx="4.500" cy="12" r="1.300" fill="currentColor" stroke="none"/><circle cx="4.500" cy="18" r="1.300" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    @if (listaAbierta()) {
+      <nav id="lista-lugares" class="lista-lugares" aria-labelledby="lista-lugares-t">
+        <div class="lista-lugares__cab">
+          <h2 id="lista-lugares-t">Lugares del mapa</h2>
+          <button type="button" class="lista-lugares__x" (click)="cerrarLista()" aria-label="Cerrar la lista de lugares">×</button>
+        </div>
+        <label class="lista-lugares__buscar">
+          <span>Buscar una vereda o un lugar</span>
+          <input #buscarLista type="search" [value]="filtroLista()" (input)="filtroLista.set($any($event.target).value)" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="solo-lector" role="status">{{ totalLista() }} {{ totalLista() === 1 ? 'resultado' : 'resultados' }}</p>
+        <div class="lista-lugares__grupos">
+          @for (g of gruposLista(); track g.id) {
+            <details [open]="!!filtroLista() || g.id === 'zonas'">
+              <summary><span class="medalla" [style.background]="g.color" aria-hidden="true">{{ g.glifo }}</span>{{ g.nombre }}<b>{{ g.items.length }}</b></summary>
+              <ul>
+                @for (it of g.items; track it.clave) {
+                  <li><button type="button" (click)="abrirDesdeLista(it)">{{ it.n }}@if (it.detalle) {<span class="solo-lector">, </span><small>{{ it.detalle }}</small> }</button></li>
+                }
+              </ul>
+            </details>
+          } @empty {
+            <p class="lista-lugares__vacio">{{ cargando() && !filtroLista() ? 'Los lugares aún se están cargando.' : 'Ningún lugar coincide con la búsqueda.' }}</p>
+          }
+        </div>
+      </nav>
+    }
+
+    <!-- Leyendas de las capas de redes: flotan bajo el ícono de ayuda mientras la capa está encendida -->
+    @if (hayRedes && redesVisibles() && !subterraneo()) {
+      <div class="ley-flot" role="group" aria-label="Redes y servicios">
+        <span class="ley-flot__t">🔌 Redes y servicios</span>
+        @for (l of leyendaRedes; track l.nombre) {
+          <span class="ley-flot__i"><i [style.background]="l.color"></i>{{ l.nombre }}<small>{{ l.nota }}</small></span>
+        }
+      </div>
+    }
+    @if (flujoVisible() && !subterraneo() && !(hayRedes && redesVisibles())) {
+      <div class="ley-flot" role="group" aria-label="Tráfico estimado">
+        <span class="ley-flot__t">🚗 Vehículos por día</span>
+        @for (l of leyendaFlujo; track l.nombre) {
+          <span class="ley-flot__i"><i [style.background]="l.color"></i>{{ l.nombre }}<small>{{ l.nota }}</small></span>
+        }
+        <span class="ley-flot__nota">Estimación de modelo calibrada con el peaje {{ nombrePeaje() }} ({{ flujoPeaje() | number:'1.0-0' }} veh/día). Sin motos. Toca una vía para ver su rango.</span>
+      </div>
+    }
+    @if (subterraneo()) {
+      <div class="ley-flot" role="group" aria-label="Redes subterráneas">
+        <span class="ley-flot__t">🕳️ Redes de EPM</span>
+        @for (l of leyendaSub; track l.nombre) {
+          <span class="ley-flot__i"><i [style.background]="l.color"></i>{{ l.nombre }}</span>
+        }
+      </div>
+    }
+
+    <!-- Fichas de lo seleccionado que no es una vereda con proyección: industria, red, río o zona sin datos -->
+    @if (fabricaSeleccion(); as f) {
+      <aside class="pin-panel fab-panel" style="--c:#6b7280" aria-label="Detalle de la industria" tabindex="-1">
+        <button type="button" class="cerrar" (click)="cerrarSeleccion()" aria-label="Cerrar detalle">×</button>
+        <section class="col col-cab">
+          <div class="pin-cab">
+            <span class="pin-glifo">🏭</span>
+            <div><span class="tipo">Industria · {{ f.sector }}</span><strong>{{ f.nombre }}</strong></div>
+          </div>
+          @if (f.direccion) { <p class="fab-dato">{{ f.direccion }}</p> }
+          <p class="fab-dato">{{ f.resumen }}</p>
+          <p class="pin-fuente">Inventario de emisiones atmosféricas · Corantioquia 2021</p>
+        </section>
+        <section class="col">
+          <dl>
+            <div><dt>Combustibles</dt><dd>{{ f.combustibles }}</dd></div>
+            <div><dt>Control de emisiones</dt><dd>{{ f.control }}</dd></div>
+            @if (f.flujos) { <div><dt>Medido en chimenea</dt><dd>{{ f.flujos }}</dd></div> }
+          </dl>
+        </section>
+        <section class="col">
+          <h3>Emisiones estimadas</h3>
+          @if (f.emisiones.length) {
+            <div class="fab-emis">
+              @for (e of f.emisiones; track e.k) { <div><span>{{ e.k }}</span><b>{{ e.v }}</b></div> }
+            </div>
+          } @else {
+            <p class="vacio">Sin emisiones estimadas en el inventario.</p>
+          }
+        </section>
+      </aside>
+    } @else if (redSeleccion() || rioSeleccion() || (seleccion() && !proyeccion(seleccion()!) && !pinFicha())) {
+      <aside class="sel-chip" aria-live="polite" aria-label="Lo seleccionado en el mapa" tabindex="-1">
+        @let rd = redSeleccion();
+        @let rio = rioSeleccion();
+        @let z = seleccion();
+        @if (rd) {
+          <span class="tipo">{{ rd.detalle }}</span><strong>{{ rd.nombre }}</strong>
+        } @else if (rio) {
+          <span class="tipo">{{ rio.detalle }}</span><strong>{{ rio.nombre }}</strong>
+        } @else if (z) {
+          <span class="tipo">{{ tipoDe(z) }}</span><strong>{{ z.n }}</strong>
+          @if (datosDe(z); as d) { <span class="dato">{{ d.pob | number:'1.0-0' }} personas · {{ d.viv | number:'1.0-0' }} viviendas ({{ anio() }})</span> }
+        }
+        <button type="button" class="cerrar" (click)="redSeleccion() || rioSeleccion() ? cerrarSeleccion() : cerrarZona()" aria-label="Cerrar">×</button>
+      </aside>
+    }
+
+    <!-- Tutorial al estilo de un juego: niveles, barra de progreso y controles dibujados -->
+    @if (tutorialAbierto()) {
+      @let paso = pasosTutorial[pasoTutorial()];
+      <div class="tuto" role="dialog" aria-modal="true" aria-labelledby="tuto-t" (keydown)="teclaTutorial($event)" (click)="cerrarTutorial()">
+        <div class="tuto__carta" [style.--c]="paso.color" (click)="$event.stopPropagation()" tabindex="-1" #cartaTuto>
+          <div class="tuto__barra" aria-hidden="true"><i [style.width.%]="(pasoTutorial() + 1) / pasosTutorial.length * 100"></i></div>
+          <div class="tuto__cab">
+            <span class="tuto__nivel">Nivel {{ pasoTutorial() + 1 }} de {{ pasosTutorial.length }}</span>
+            <span class="tuto__xp">+{{ (pasoTutorial() + 1) * 50 }} XP</span>
+            <button type="button" class="tuto__saltar" (click)="cerrarTutorial()">Saltar ✕</button>
+          </div>
+          @for (p of [paso]; track pasoTutorial()) {
+            <div class="tuto__cuerpo">
+              <span class="tuto__emblema" aria-hidden="true">{{ p.emblema }}</span>
+              <h2 id="tuto-t">{{ p.titulo }}</h2>
+              <p>{{ p.texto }}</p>
+              <ul class="tuto__controles">
+                @for (c of p.controles; track c.accion) {
+                  <li>
+                    <span class="tuto__teclas">@for (k of c.teclas; track $index) { <kbd>{{ k }}</kbd> }</span>
+                    <span>{{ c.accion }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+          <div class="tuto__pie">
+            <div class="tuto__puntos" aria-hidden="true">
+              @for (p of pasosTutorial; track $index; let i = $index) { <i [class.on]="i <= pasoTutorial()"></i> }
+            </div>
+            @if (pasoTutorial() > 0) { <button type="button" class="tuto__atras" (click)="moverTutorial(-1)">◀ Atrás</button> }
+            @if (pasoTutorial() < pasosTutorial.length - 1) {
+              <button type="button" class="tuto__sig" (click)="moverTutorial(1)">Siguiente ▶</button>
+            } @else {
+              <button type="button" class="tuto__sig tuto__sig--fin" (click)="cerrarTutorial()">¡A explorar! 🚀</button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (!pinFicha() && !fabricaSeleccion() && seleccion(); as z) {
+      @if (proyeccion(z); as pr) {
+        <aside class="pin-panel zona-panel" aria-label="Proyección de población de la vereda" tabindex="-1">
+          <button type="button" class="cerrar" (click)="cerrarZona()" aria-label="Cerrar detalle">×</button>
+          <header class="zona-tit">
+            <strong>{{ pr.nombre }}</strong><span class="tipo">{{ pr.tipo }} · proyección de población</span>
+          </header>
+          <!-- Acordeón horizontal: la categoría elegida se despliega a lo ancho; las demás quedan como pestañas -->
+          <div class="acc-fila">
+          @let ps = proyectosDe(z);
+          @for (s of seccionesDet; track s.id; let i = $index) {
+            <section class="acc" [class.abierta]="seccionDet() === i">
+              <button type="button" class="acc-tab" [attr.aria-expanded]="seccionDet() === i" [attr.aria-controls]="'acc-' + s.id"
+                      (click)="seccionDet.set(i)" [title]="s.nombre">
+                <span class="acc-ico" aria-hidden="true">{{ s.glifo }}</span>
+                <b class="acc-num">{{ i === 0 ? cifra(poblacionActual(pr.anios)) : i === 1 ? pr.infra.total : ps.length }}</b>
+                <span class="acc-t">{{ s.nombre }}</span>
+              </button>
+              @if (seccionDet() === i) {
+                <div class="acc-cuerpo" [id]="'acc-' + s.id">
+                  @switch (s.id) {
+                    @case ('pob') {
+          <div class="acc-dos" [class.con-piramide]="pr.piramide">
+          <div>
+          @if (pr.rango; as r) {
+            <label class="anio-desliza">
+              <span>Año <b>{{ anioVista() ?? anio() }}</b>@if ((anioVista() ?? anio()) > r.oficial) { <em class="extrap">extrapolación</em> }</span>
+              <input type="range" [min]="r.desde" [max]="r.hasta" step="1" [value]="anio()"
+                     [style.--oficial]="(r.oficial - r.desde) / (r.hasta - r.desde) * 100 + '%'"
+                     (input)="verAnio($any($event.target).value, false)" (change)="verAnio($any($event.target).value, true)"
+                     aria-label="Año de la proyección de población">
+              <span class="escala"><span>{{ r.desde }}</span><span>oficial hasta {{ r.oficial }}</span><span>{{ r.hasta }}</span></span>
+            </label>
+            <div class="anios-clave" role="group" aria-label="Ir a un año">
+              @for (a of aniosPoblacion; track a) {
+                <button type="button" class="anio-btn" [attr.aria-pressed]="a === (anioVista() ?? anio())" (click)="cambiarAnio(a)">{{ a }}{{ a > r.oficial ? '*' : '' }}</button>
+              }
+            </div>
+          }
+          <table>
+            <thead><tr><th>Año</th><th>Personas</th>@if (pr.anios[0].viv !== null) { <th>Viviendas</th> }</tr></thead>
+            <tbody>
+              @for (a of pr.anios; track a.anio) {
+                <tr [class.activa]="a.actual" [class.extrap]="a.extrapolado"><td>@if (pr.rango) { {{ a.anio }}{{ a.extrapolado ? '*' : '' }} } @else { <button type="button" class="anio-btn" [attr.aria-pressed]="a.actual" (click)="cambiarAnio(a.anio)" [title]="'Ver la población de ' + a.anio + ' en el mapa'">{{ a.anio }}</button> }</td><td>{{ cifra(a.pob) }}</td>@if (a.viv !== null) { <td>{{ cifra(a.viv) }}</td> }</tr>
+              }
+            </tbody>
+          </table>
+          @if (pr.rango) { <p class="variacion">{{ pr.variacion }}</p> }
+          </div>
+          @if (pr.piramide; as py) {
+            <section class="edades" [attr.aria-label]="'Población por grupo de edad en ' + py.anio">
+              <h4>Por grupo de edad · {{ py.anio }}{{ py.extrapolado ? '*' : '' }}</h4>
+              <p class="edades-sexo"><span class="h">■ Hombres {{ cifra(py.hombres) }}</span> <span class="m">■ Mujeres {{ cifra(py.mujeres) }}</span></p>
+              <ul>
+                @for (g of py.grupos; track g.nombre) {
+                  <li [title]="cifra(g.hombres) + ' hombres y ' + cifra(g.mujeres) + ' mujeres'">
+                    <b class="ge-nom">{{ g.nombre }}</b>
+                    <span class="ge-rango">{{ g.rango }}</span>
+                    <span class="ge-num"><b>{{ cifra(g.total) }}</b> · {{ cifra(g.peso) }} %</span>
+                    <span class="ge-barra"><i class="h" [style.width.%]="g.ah"></i><i class="m" [style.width.%]="g.am"></i><i class="b" [style.left.%]="g.base" [title]="'En ' + py.base"></i></span>
+                    @if (g.cambio !== null && py.anio !== py.base) {
+                      <span class="ge-cambio" [class.sube]="g.cambio >= 0">{{ g.cambio >= 0 ? '+' : '−' }}{{ cifra(g.cambio < 0 ? -g.cambio : g.cambio) }} % desde {{ py.base }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+          <div>
+          @if (pr.piramide; as py) {
+            <dl class="indic">
+              <div><dt>Edad mediana</dt><dd>{{ cifra(py.indicadores.edad_mediana) }} años<small>la mitad es menor de esa edad</small></dd></div>
+              <div><dt>Mayores de 65 por cada 100 niños</dt><dd>{{ cifra(py.indicadores.envejecimiento) }}<small>{{ py.indicadores.envejecimiento >= 100 ? 'ya hay más mayores que niños' : 'aún hay más niños que mayores' }}</small></dd></div>
+              <div><dt>Dependientes por cada 100 de 15 a 64</dt><dd>{{ cifra(py.indicadores.dependencia) }}<small>niños y mayores de 65</small></dd></div>
+            </dl>
+          }
+          @if (!pr.rango) { <p class="variacion">{{ pr.variacion }}</p> }
+          @if (!pr.piramide) { <p class="pin-fuente">Estimación: {{ pr.fuente }}</p> }
+          </div>
+          @if (pr.piramide; as py) {
+            <p class="pin-fuente pob-fuente">Estimación: {{ pr.fuente }} * extrapolación, no dato oficial. En las barras, la raya vertical marca el grupo en {{ py.base }}.</p>
+          }
+          </div>
+                    }
+                    @case ('infra') {
+          @if (pr.infra.grupos.length) {
+            <div class="acc-grupos">
+            @for (g of pr.infra.grupos; track g.id; let primero = $first) {
+              <details class="infra" [open]="primero">
+                <summary><span class="medalla" [style.background]="g.color">{{ g.glifo }}</span>{{ g.nombre }}<b>{{ g.items.length }}</b></summary>
+                <ul>
+                  @for (it of g.items; track it.ref.tipo + it.ref.i) {
+                    <li><button type="button" (click)="irAPin(it.ref)" title="Ir a este lugar en el mapa">{{ it.n }} <span aria-hidden="true">→</span></button></li>
+                  }
+                </ul>
+              </details>
+            }
+            </div>
+          } @else {
+            <p class="vacio">No hay infraestructura registrada en esta zona.</p>
+          }
+                    }
+                    @case ('proy') {
+          @if (ps.length) {
+            <ul class="proyectos">
+              @for (p of ps; track p.ip) {
+                <li>
+                  <details>
+                    <summary>
+                      <span class="proyectos__ind">{{ p.indicador }}</span>
+                      @if (p.pct !== null) { <b class="proyectos__pct" [class.bajo]="p.pct < 50" [class.alto]="p.pct >= 100" [title]="'Avance ' + p.anio_pct + ' según el informe'">{{ p.pct | number:'1.0-0' }} %</b> }
+                    </summary>
+                    @if (p.dep) { <p class="proyectos__resp">Responsable: <a [routerLink]="['/responsables', p.dep]">{{ p.dep_nombre }}</a></p> }
+                    @for (m of p.menciones; track m.anio) { <p class="proyectos__cita"><b>{{ m.anio }}</b> «…{{ m.texto }}…»</p> }
+                  </details>
+                </li>
+              }
+            </ul>
+            <p class="pin-fuente">Indicadores del plan cuyo informe de seguimiento nombra esta vereda. Es una mención en el texto, no la ubicación exacta de la obra.</p>
+          } @else {
+            <p class="vacio">Ningún informe de seguimiento nombra esta zona.</p>
+          }
+                    }
+                  }
+                </div>
+              }
+            </section>
+          }
+          </div>
+        </aside>
+      }
+    }
+
+    @if (pinFicha(); as p) {
+      <aside class="pin-panel lugar-panel" [style.--c]="p.color" aria-label="Detalle del lugar" tabindex="-1">
+        <button type="button" class="cerrar" (click)="cerrarPin()" aria-label="Cerrar detalle">×</button>
+        <section class="col col-cab">
+          @if (seleccion(); as z) {
+            <button type="button" class="volver-zona" (click)="cerrarPin()">← Volver a {{ z.n }}</button>
+          }
+          <div class="pin-cab">
+            <span class="pin-glifo">{{ p.glifo }}</span>
+            <div><span class="tipo">{{ p.categoria }}</span><strong>{{ p.titulo }}</strong></div>
+          </div>
+          @if (p.mapa2d; as q) {
+            <a class="pin-mapa" routerLink="/mapa" [queryParams]="q">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+              Ver en el mapa 2D
+            </a>
+          }
+          @if (p.aproximada) { <p class="pin-fuente">La ubicación de este punto es aproximada.</p> }
+          <p class="pin-fuente">{{ p.fuente }}</p>
+        </section>
+        <section class="col col-datos">
+          <dl>
+            @for (f of p.filas; track f.k) { <div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div> }
+          </dl>
+        </section>
+        @if (p.agenda; as ag) {
+          <section class="col col-agenda" aria-label="Actividades agendadas en este espacio">
+            <h3><span class="punto-agenda" aria-hidden="true"></span>Actividades agendadas <small>{{ ag.total }}</small></h3>
+            <ul>
+              @for (it of ag.items; track it.id) {
+                <li>
+                  <a [routerLink]="['/interactuemos/actividades', it.id]"><strong>{{ it.titulo }}</strong></a>
+                  <span>{{ it.cuando }} · {{ it.quien }}</span>
+                  @if (it.cupos) { <span>{{ it.cupos }}</span> }
+                </li>
+              }
+            </ul>
+            <a class="ver-agenda" routerLink="/interactuemos/espacios" [queryParams]="{ espacio: ag.espacio }">
+              Ver toda la agenda de este espacio <span aria-hidden="true">→</span>
+            </a>
+          </section>
+        }
+      </aside>
+    }
+
+    <!-- créditos: salen del manifiesto public/data/fuentes.json (scripts/generar_creditos.py) -->
+    <app-fuentes-licencias class="creditos" vista="mapa3d" />
+
+    <button type="button" class="foto" [class.activa]="modoFoto()" (click)="alternarFoto()"
+            [attr.aria-pressed]="modoFoto()" [attr.title]="modoFoto() ? 'Mostrar marcaciones e íconos' : 'Modo fotografía: ocultar marcaciones e íconos'"
+            [attr.aria-label]="modoFoto() ? 'Salir del modo fotografía' : 'Modo fotografía'">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M9 4l-1.5 2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.500L15 4H9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="12" cy="13" r="3.600" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </button>
+
+    <button type="button" class="momento" (click)="cambiarMomento()"
+            [attr.title]="'Luz: ' + nombreMomento[momento()] + ' (cambiar el momento del día)'"
+            [attr.aria-label]="'Momento del día: ' + nombreMomento[momento()] + '. Cambiar'">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        @switch (momento()) {
+          @case ('dia') {
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>
+          }
+          @case ('atardecer') {
+            <path d="M7 16a5 5 0 0 1 10 0"/><path d="M3 16h18M6 19.5h12M12 4v4M9.5 8L12 10.5 14.5 8M4.6 9.6l1.4 1.4M19.4 9.6L18 11"/>
+          }
+          @case ('noche') {
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>
+          }
+          @default {
+            <path d="M7 16a5 5 0 0 1 10 0"/><path d="M3 16h18M6 19.5h12M12 10.5V4.5M9.5 7L12 4.5 14.5 7M4.6 9.6l1.4 1.4M19.4 9.6L18 11"/>
+          }
+        }
+      </svg>
+    </button>
+
+    <button type="button" class="conducir volar" [class.activa]="(conduciendo() || eligiendoSalida()) && vehiculo() === 'avion'" (click)="alternarConduccion('avion')"
+            [attr.aria-pressed]="(conduciendo() || eligiendoSalida()) && vehiculo() === 'avion'"
+            [attr.title]="conduciendo() && vehiculo() === 'avion' ? 'Salir del vuelo (Esc)' : eligiendoSalida() && vehiculo() === 'avion' ? 'Cancelar (Esc)' : 'Volar: elige en el mapa dónde empezar'"
+            [attr.aria-label]="conduciendo() && vehiculo() === 'avion' ? 'Salir del vuelo' : 'Volar en avioneta'">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M21 15.500v-1.500l-8-5V4.500a1.500 1.500 0 0 0-3 0V9l-8 5v1.500l8-2.200V18l-2 1.500V21l3.500-1 3.500 1v-1.500L13 18v-4.700z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button type="button" class="conducir" [class.activa]="(conduciendo() || eligiendoSalida()) && vehiculo() === 'carro'" (click)="alternarConduccion('carro')"
+            [attr.aria-pressed]="(conduciendo() || eligiendoSalida()) && vehiculo() === 'carro'"
+            [attr.title]="conduciendo() && vehiculo() === 'carro' ? 'Salir de la conducción (Esc)' : eligiendoSalida() && vehiculo() === 'carro' ? 'Cancelar (Esc)' : 'Conducir: elige en el mapa dónde empezar'"
+            [attr.aria-label]="conduciendo() && vehiculo() === 'carro' ? 'Salir de la conducción' : eligiendoSalida() && vehiculo() === 'carro' ? 'Cancelar la conducción' : 'Conducir'">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M3 15.500v-3a1.600 1.600 0 0 1 1.200-1.500L7 10.200l1.900-3a1.600 1.600 0 0 1 1.400-.8h3.600a1.600 1.600 0 0 1 1.300.7l2.200 3.100 2.100.6a1.600 1.600 0 0 1 1.100 1.500v2.700h-2M5 15.500H3M16 15.500H9M7 10.200h10.500M12.200 6.200v4" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="7" cy="16.500" r="2" fill="none" stroke="currentColor" stroke-width="1.700"/>
+        <circle cx="18" cy="16.500" r="2" fill="none" stroke="currentColor" stroke-width="1.700"/>
+      </svg>
+    </button>
+
+    @if (eligiendoSalida()) {
+      <div class="aviso-salida" role="status">
+        <b>{{ vehiculo() === 'avion' ? '¿Dónde quieres volar?' : '¿Dónde quieres empezar a conducir?' }}</b>
+        <span>Haz clic en el mapa; {{ vehiculo() === 'avion' ? 'la avioneta aparece' : 'el carro aparece' }} en la vía más cercana. Puedes mover el mapa para buscar el sitio.</span>
+        <span class="aviso-salida__acciones">
+          <button type="button" (click)="cancelarSalida(); empezarEnCentro()">Empezar en el centro <kbd>Enter</kbd></button>
+          <button type="button" (click)="cancelarSalida()">Cancelar <kbd>Esc</kbd></button>
+        </span>
+      </div>
+    }
+
+    @if (conduciendo()) {
+      <div class="hud-conduccion">
+        <div class="velocimetro"><b #hudVelocidad>0</b> km/h@if (vehiculo() === 'avion') { · <b #hudAltura>0</b> m de altura}</div>
+        <div class="zona-hud" #hudZona></div>
+        @if (vehiculo() === 'avion') {
+          <p>W/S empuje · ↑/↓ morro abajo/arriba · A/D o ←/→ inclinar y virar · Shift turbo · Espacio freno · Arrastrar mirar · C o 5 recentrar · R reaparecer · Esc salir</p>
+        } @else {
+          <p>W A S D o flechas · Shift turbo · Espacio freno · Arrastrar mirar · Rueda distancia · C o 5 recentrar · R reaparecer · Esc salir</p>
+        }
+      </div>
+      @if (cayo()) {
+        <div class="caida"><strong>{{ vehiculo() === 'avion' ? 'Te estrellaste' : 'Caíste al vacío' }}</strong><button type="button" (click)="reaparecerCarro()">Reaparecer</button></div>
+      }
+      <!-- única salida mientras se conduce o vuela (todo lo demás se oculta) -->
+      <button type="button" class="salir-conduccion" (click)="alternarConduccion(vehiculo())"
+              [attr.aria-label]="vehiculo() === 'avion' ? 'Salir del vuelo' : 'Salir de la conducción'" title="Salir (Esc)">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Salir</span>
+      </button>
+      <!-- mando táctil: a la izquierda el giro; a la derecha, como en un control de consola, ✕ acelera y ○ frena -->
+      <div class="mando" aria-hidden="true" (contextmenu)="$event.preventDefault()">
+        <div class="giro">
+          <!-- brazo horizontal de una cruceta: dos teclas en punta hacia el centro, cada una con su triángulo -->
+          <button type="button" class="mando__giro" (pointerdown)="pulsarTecla('KeyA', true)" (pointerup)="pulsarTecla('KeyA', false)" (pointerleave)="pulsarTecla('KeyA', false)" (pointercancel)="pulsarTecla('KeyA', false)">
+            <svg viewBox="0 0 72 60" aria-hidden="true"><path class="tecla" d="M6 4h40l20 26-20 26H6z"/><path class="flecha" d="M18 30l13-9v18z"/></svg>
+          </button>
+          <span class="cruceta__centro" aria-hidden="true"></span>
+          <button type="button" class="mando__giro" (pointerdown)="pulsarTecla('KeyD', true)" (pointerup)="pulsarTecla('KeyD', false)" (pointerleave)="pulsarTecla('KeyD', false)" (pointercancel)="pulsarTecla('KeyD', false)">
+            <svg viewBox="0 0 72 60" aria-hidden="true" style="transform: scaleX(-1)"><path class="tecla" d="M6 4h40l20 26-20 26H6z"/><path class="flecha" d="M18 30l13-9v18z"/></svg>
+          </button>
+        </div>
+        <div class="pedales">
+          <button type="button" class="mando__frena" (pointerdown)="pulsarTecla('KeyS', true)" (pointerup)="pulsarTecla('KeyS', false)" (pointerleave)="pulsarTecla('KeyS', false)" (pointercancel)="pulsarTecla('KeyS', false)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+            <small>Frenar</small>
+          </button>
+          <button type="button" class="mando__acelera" (pointerdown)="pulsarTecla('KeyW', true)" (pointerup)="pulsarTecla('KeyW', false)" (pointerleave)="pulsarTecla('KeyW', false)" (pointercancel)="pulsarTecla('KeyW', false)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <small>{{ vehiculo() === 'avion' ? 'Empuje' : 'Acelerar' }}</small>
+          </button>
+        </div>
+      </div>
+    }
+
+    <div class="zoom">
+      <button type="button" class="zoom__casa" (click)="vistaGeneral()" aria-label="Vista general" title="Vista general: ver todo el municipio">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" (click)="acercar(0.75)" aria-label="Acercar">+</button>
+      <button type="button" (click)="acercar(1.33)" aria-label="Alejar">−</button>
+    </div>
+
+    <!-- solo en móvil: pliega o despliega la columna de controles y modos -->
+    <button type="button" class="ctl-toggle" [class.abierto]="controlesAbiertos()" (click)="controlesAbiertos.set(!controlesAbiertos())"
+            [attr.aria-expanded]="controlesAbiertos()" [attr.aria-label]="controlesAbiertos() ? 'Ocultar controles del mapa' : 'Mostrar controles del mapa'"
+            [attr.title]="controlesAbiertos() ? 'Ocultar controles' : 'Controles y modos del mapa'">
+      @if (controlesAbiertos()) {
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      } @else {
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h4M12 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      }
+    </button>
+  
