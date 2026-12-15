@@ -3,7 +3,8 @@ import { ESCALA_ACTIVOS } from '../escala';
 import { patrimonio } from './patrimonio';
 import { CONCRETO, Ensamble, type ModeladorCategoria, type Modelo, TEJA, VERDE, VIDRIO } from './ensamble';
 
-/* T19a · Turismo y sitios urbanos: peaje, catedral, parque principal, plaza de mercado, centro comercial, parqueaderos, central de transporte e iglesias. Los modelos son los de siempre, movidos sin cambios desde utils/equipamientos.ts. */
+/* T19a · Turismo y sitios urbanos: peaje, catedral, parque principal, plaza de mercado, centro comercial, parqueaderos, central de transporte e iglesias.
+ * T19b: los modelos de lugares singulares van en `especiales` y solo los lleva el punto al que se los pide sitios-<municipio>.json. Los modelos son los de siempre, movidos sin cambios desde utils/equipamientos.ts. */
 
 /**
  * Peaje El Trapiche (Autopista Norte, Ruta 62, km 25): plaza de cobro en las dos calzadas, con separador central. El eje x va a lo
@@ -59,14 +60,7 @@ function peaje(e: Ensamble): Modelo {
 
 /** Sitios de interés: iglesia, kiosco de parque, mirador, pabellón de mercado o cabaña con estanque, según de qué se trate. */
 function turismo(e: Ensamble, texto: string, rnd: () => number): Modelo {
-  if (/peaje/.test(texto)) return peaje(e);
-  if (/plaza de mercado/.test(texto)) return plazaMercado(e);
-  if (/centro comercial/.test(texto)) return centroComercial(e, [44, 36]);
-  if (/parqueadero santa ana/.test(texto)) return parqueaderoPublico(e, [56, 46], rnd);
-  if (/central de transporte|parqueadero de buses/.test(texto)) return centralVeredal(e, /parqueadero/.test(texto) ? [60, 44] : [40, 36], rnd);
   if (/arqueol|petrogl/.test(texto)) return patrimonio(e, 'sitio arqueológico', rnd);
-  if (/catedral/.test(texto)) return catedral(e);
-  if (/parque principal/.test(texto)) return parquePrincipal(e, rnd);
   if (/religios|se[ñn]or|iglesia/.test(texto)) {
     const mayor = /catedral/.test(texto);
     e.caja(14, 10, 30, '#efe6d6', 0, 0, 4)
@@ -94,7 +88,7 @@ function turismo(e: Ensamble, texto: string, rnd: () => number): Modelo {
       .arbol(-14, -4, 9).arbol(-12, 8, 8).arbol(18, -8, 9).arbol(8, -14, 8);
     return { piezas: e.piezas, radio: 24, losa: [34, 34] };
   }
-  if (/mercado|educaci[oó]n|innova/.test(texto)) {
+  if (/mercado|educaci[oó]n/.test(texto)) {
     const colores = ['#dc2626', '#f59e0b', '#16a34a', '#2563eb'];
     e.caja(30, 0.4, 18, CONCRETO, 0, 0, 0);
     for (const [x, z] of [[-14, -8], [14, -8], [-14, 8], [14, 8], [0, -8], [0, 8]]) e.cil(0.3, 0.3, 5, '#6b7280', x, 0.4, z, 6);
@@ -335,4 +329,13 @@ function parquePrincipal(e: Ensamble, rnd: () => number): Modelo {
 export const TURISMO: ModeladorCategoria = {
   categoria: 'turismo',
   modelar: (e, _tipo, t, rnd) => turismo(e, t, rnd),
+  especiales: {
+    'peaje': e => peaje(e),
+    'catedral': e => catedral(e),
+    'parque-principal': (e, _m, rnd) => parquePrincipal(e, rnd),
+    'plaza-mercado': e => plazaMercado(e),
+    'centro-comercial': (e, m) => centroComercial(e, m ?? [44, 36]),
+    'parqueadero-publico': (e, m, rnd) => parqueaderoPublico(e, m ?? [56, 46], rnd),
+    'central-veredal': (e, m, rnd) => centralVeredal(e, m ?? [40, 36], rnd),
+  },
 };

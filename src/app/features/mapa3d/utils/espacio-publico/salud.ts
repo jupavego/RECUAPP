@@ -1,6 +1,6 @@
-import { CIAN, CONCRETO, Ensamble, type ModeladorCategoria, type Modelo, VIDRIO } from './ensamble';
+import { type Ancla, CIAN, CONCRETO, Ensamble, type ModeladorCategoria, type Modelo, VIDRIO } from './ensamble';
 
-/* T19a · Salud: centros de salud, hospital y la sede de Comfama (piscina, salud y colegio en un edificio). Los modelos son los de siempre, movidos sin cambios desde utils/equipamientos.ts. */
+/* T19a · Salud: centros de salud, hospital y la sede integral (piscina, salud y colegio en un edificio; modelo especial «sede-integral», T19b). Los modelos son los de siempre, movidos sin cambios desde utils/equipamientos.ts. */
 
 /** Hospital o centro de salud: bloque blanco con franja cian, cruz roja en la fachada, marquesina de urgencias y helipuerto. */
 function salud(e: Ensamble, tipo: string): Modelo {
@@ -31,23 +31,23 @@ function salud(e: Ensamble, tipo: string): Modelo {
 }
 
 /**
- * Sede Comfama Girardota (carrera 18 # 5A-65): un bloque de 3 pisos con un servicio por piso — 1.º la piscina (vestuarios y acceso, con la
+ * Sede integral de caja de compensación (se hizo sobre la de Comfama en Girardota): un bloque de 3 pisos con un servicio por piso — 1.º la piscina (vestuarios y acceso, con la
  * lámina descubierta al lado del bloque), 2.º el centro integral de salud y 3.º el colegio — medido sobre el catastro (predios 0110-00013
  * y 0110-00014) y la imagen satelital. Ejes de la cuadrícula del casco: x a lo largo de la carrera 18 Bis (hacia el noreste) y el frente
  * (−z) sobre ella. Al noreste de la piscina, el edificio de atención de 2 pisos. Huella de 59 × 27 m, sin tocar las vías del mapa (que se
- * dibujan más anchas que las reales). En `PARTES_COMFAMA`, dónde va el icono de cada servicio y entre qué alturas queda su piso.
+ * dibujan más anchas que las reales). En `PARTES_SEDE_INTEGRAL`, dónde va el icono de cada servicio y entre qué alturas queda su piso.
  */
-const PISO_COMFAMA = 3.6;
+const PISO_SEDE = 3.6;
 
-export const PARTES_COMFAMA: Record<'piscina' | 'salud' | 'colegio', { x: number; z: number; alto: number; nivel: [number, number] }> = {
-  piscina: { x: 8, z: 3, alto: 1, nivel: [-5, 0.2 + PISO_COMFAMA] },
-  salud: { x: -22, z: -14, alto: 0.2 + PISO_COMFAMA * 1.5, nivel: [0.2 + PISO_COMFAMA, 0.2 + PISO_COMFAMA * 2] },
-  colegio: { x: -6, z: -14, alto: 0.2 + PISO_COMFAMA * 2.5, nivel: [0.2 + PISO_COMFAMA * 2, 30] },
+export const PARTES_SEDE_INTEGRAL: Record<'piscina' | 'salud' | 'colegio', Ancla & { nivel: [number, number] }> = {
+  piscina: { x: 8, z: 3, alto: 1, nivel: [-5, 0.2 + PISO_SEDE] },
+  salud: { x: -22, z: -14, alto: 0.2 + PISO_SEDE * 1.5, nivel: [0.2 + PISO_SEDE, 0.2 + PISO_SEDE * 2] },
+  colegio: { x: -6, z: -14, alto: 0.2 + PISO_SEDE * 2.5, nivel: [0.2 + PISO_SEDE * 2, 30] },
 };
 
-function sedeComfama(e: Ensamble): Modelo {
+function sedeIntegral(e: Ensamble): Modelo {
   const MAGENTA = '#d6197a', MURO = '#f1ece2', TECHO = '#b98a63', AGUA = '#38bdf8', BORDE = '#f1f5f9', LOSA = '#cfd3d8';
-  const P = PISO_COMFAMA, y1 = 0.2, y2 = y1 + P, y3 = y2 + P, cima = y3 + P;
+  const P = PISO_SEDE, y1 = 0.2, y2 = y1 + P, y3 = y2 + P, cima = y3 + P;
   const BX = -13.75, BW = 31.5, BZ = -2.25, BD = 22.5, frente = BZ - BD / 2, fondo = BZ + BD / 2;
   e.caja(59, 0.2, 27, '#d2d5d8', 0, 0, 0);
   // piso 1, piscina: vestuarios y acceso con fachada de vidrio hacia la lámina y franja cian
@@ -58,7 +58,7 @@ function sedeComfama(e: Ensamble): Modelo {
   e.caja(BW + 0.6, 0.35, BD + 0.6, LOSA, BX, y2, BZ).caja(BW, P - 0.35, BD, '#f7f8fa', BX, y2 + 0.35, BZ)
     .ventanas(BW - 4, 1.4, VIDRIO, BX, y2 + 1, frente, true).ventanas(BW - 4, 1.4, VIDRIO, BX, y2 + 1, fondo)
     .caja(1.1, 2.6, 0.3, '#d11f2e', BX - BW / 2 + 4, y2 + 0.5, frente - 0.3).caja(2.6, 1.1, 0.3, '#d11f2e', BX - BW / 2 + 4, y2 + 1.25, frente - 0.3);
-  // piso 3, colegio: paneles de colores (preescolar), cubierta y letrero Comfama
+  // piso 3, colegio: paneles de colores (preescolar), cubierta y letrero de la caja
   e.caja(BW + 0.6, 0.35, BD + 0.6, LOSA, BX, y3, BZ).caja(BW, P - 0.35, BD, MURO, BX, y3 + 0.35, BZ)
     .ventanas(BW - 4, 1.4, VIDRIO, BX, y3 + 1, frente, true).ventanas(BW - 4, 1.4, VIDRIO, BX, y3 + 1, fondo);
   ['#f59e0b', '#16a34a', MAGENTA, '#0ea5e9', '#f59e0b'].forEach((c, k) => e.caja(2.2, P - 0.6, 0.25, c, BX - 12 + k * 6, y3 + 0.4, frente - 0.25));
@@ -88,5 +88,6 @@ function sedeComfama(e: Ensamble): Modelo {
 
 export const SALUD: ModeladorCategoria = {
   categoria: 'salud',
-  modelar: (e, _tipo, t) => /comfama/.test(t) ? sedeComfama(e) : salud(e, t),
+  modelar: (e, _tipo, t) => salud(e, t),
+  especiales: { 'sede-integral': e => sedeIntegral(e) },
 };

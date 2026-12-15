@@ -2,22 +2,25 @@ import * as THREE from 'three';
 import { CategoriaPunto } from '../../mapa/services/mapa.service';
 import { TIPOLOGIAS, tipologia } from './tipologias';
 import { ESCALA_ACTIVOS, LARGO_REAL } from './escala';
-import { Ensamble, ModeladorCategoria, Modelo, VIDRIO } from './espacio-publico/ensamble';
+import { Ancla, ClaveModelo, Ensamble, ModeladorCategoria, Modelo, PedidoModelo, VIDRIO } from './espacio-publico/ensamble';
 import { CULTURA } from './espacio-publico/cultura';
 import { DEPORTE } from './espacio-publico/deporte';
 import { EDUCACION } from './espacio-publico/educacion';
 import { JUSTICIA } from './espacio-publico/justicia';
 import { PATRIMONIO } from './espacio-publico/patrimonio';
-import { SALUD } from './espacio-publico/salud';
+import { PARTES_SEDE_INTEGRAL, SALUD } from './espacio-publico/salud';
 import { TURISMO } from './espacio-publico/turismo';
 
-export type { Modelo } from './espacio-publico/ensamble';
-export { PARTES_COMFAMA } from './espacio-publico/salud';
+export type { Ancla, ClaveModelo, Modelo, PedidoModelo } from './espacio-publico/ensamble';
 export { COLORES_RURALES } from './espacio-publico/turismo';
 
 /** T19a · Un módulo por tipo de equipamiento (utils/espacio-publico/), todos con la misma interfaz. */
 const POR_CATEGORIA = new Map<CategoriaCatalogo, ModeladorCategoria>(
   [EDUCACION, CULTURA, SALUD, TURISMO, DEPORTE, JUSTICIA, PATRIMONIO].map(m => [m.categoria, m]));
+
+/** T19b · Partes de los modelos que son un edificio compartido (sitios-<municipio>.json, «partes»): dónde va el icono de cada una. */
+const ANCLAS: Partial<Record<ClaveModelo, Record<string, Ancla>>> = { 'sede-integral': PARTES_SEDE_INTEGRAL };
+export const anclaDeParte = (modelo: ClaveModelo | undefined, parte: string): Ancla | undefined => modelo ? ANCLAS[modelo]?.[parte] : undefined;
 
 /** Torre de celosía de cuatro patas (afinada hacia arriba) con dos pares de crucetas trianguladas y cadenas de aisladores colgantes. */
 function torreAltaTension(e: Ensamble): Modelo {
@@ -135,9 +138,14 @@ function vehiculo(e: Ensamble, t: string): Modelo {
   return aEscalaReal(auto(e), LARGO_REAL.auto);
 }
 
-/** El edificio que representa a un punto de interés según su categoría y su tipo de lugar. */
-export function modelarEquipamiento(c: CategoriaCatalogo, tipo: string, nombre: string, rnd: () => number, detalle = 1): Modelo {
+/**
+ * El edificio que representa a un punto de interés según su categoría y su tipo de lugar. `pedido` (T19b): el modelo especial que el
+ * archivo de sitios del municipio pide para ese punto (y sus medidas); si su categoría no lo tiene, se usa el de su tipo.
+ */
+export function modelarEquipamiento(c: CategoriaCatalogo, tipo: string, nombre: string, rnd: () => number, detalle = 1, pedido?: PedidoModelo): Modelo {
   const e = new Ensamble(detalle);
+  const especial = pedido && POR_CATEGORIA.get(c)?.especiales?.[pedido.modelo];
+  if (especial) return especial(e, pedido.medidas, rnd);
   const t = `${tipo} ${nombre}`.toLowerCase();
   switch (c) {
     case 'servicios': return servicio(e, t);
@@ -474,7 +482,7 @@ function arbol(e: Ensamble): Modelo {
 
 type Especie = 'saman' | 'guayacan' | 'yarumo' | 'ceiba';
 
-/** Árboles típicos de Girardota, a escala real y con la silueta que los distingue de lejos. */
+/** Árboles típicos de la región, a escala real y con la silueta que los distingue de lejos. */
 function arbolRegional(e: Ensamble, especie: Especie): Modelo {
   /** Rama: cilindro delgado de `a` a `b`. */
   const rama = (a: [number, number, number], b: [number, number, number], r0: number, r1: number, color: string) => {
@@ -750,8 +758,8 @@ function personaMuneco(e: Ensamble, t: string): Modelo {
 
 export type CategoriaCatalogo = CategoriaPunto | 'servicios' | 'industria' | 'vivienda' | 'vehiculos' | 'vias' | 'agua' | 'naturaleza' | 'gente';
 
-/** Un ejemplo de cada edificio distinto, con un punto real de Girardota como muestra, para el catálogo. */
-export interface Variante { categoria: CategoriaCatalogo; etiqueta: string; tipo: string; nombre: string; /** subtipo de servicio público (pin del mapa) */ srv?: string; }
+/** Un ejemplo de cada edificio distinto, para el catálogo. `modelo`: el modelo especial que se muestra (T19b), como lo pediría un archivo de sitios. */
+export interface Variante { categoria: CategoriaCatalogo; etiqueta: string; tipo: string; nombre: string; /** subtipo de servicio público (pin del mapa) */ srv?: string; modelo?: ClaveModelo; }
 export const VARIANTES: Variante[] = [
   { categoria: 'servicios', etiqueta: 'Subestación eléctrica (patio, caseta y transformadores)', tipo: 'Servicio', nombre: 'subestación', srv: 'srv-subestacion' },
   { categoria: 'servicios', etiqueta: 'Torre de alta tensión', tipo: 'Servicio', nombre: 'torre', srv: 'srv-subestacion' },
@@ -801,25 +809,25 @@ export const VARIANTES: Variante[] = [
   { categoria: 'gente', etiqueta: 'Mujer (muñeco)', tipo: 'Persona', nombre: 'Mujer muñeco' },
   { categoria: 'gente', etiqueta: 'Niño escolar (muñeco)', tipo: 'Persona', nombre: 'Niño escolar muñeco' },
   { categoria: 'gente', etiqueta: 'Campesino (muñeco)', tipo: 'Persona', nombre: 'Campesino muñeco' },
-  { categoria: 'educacion', etiqueta: 'Sede urbana', tipo: 'Sede educativa urbana', nombre: 'I. E. Colombia' },
-  { categoria: 'educacion', etiqueta: 'Sede rural', tipo: 'Sede educativa rural', nombre: 'E R La Manga' },
-  { categoria: 'cultura', etiqueta: 'Casa de la cultura', tipo: 'Casa de cultura', nombre: 'Pedrito Ruiz' },
+  { categoria: 'educacion', etiqueta: 'Sede urbana', tipo: 'Sede educativa urbana', nombre: 'Colegio urbano', modelo: 'colegio-urbano' },
+  { categoria: 'educacion', etiqueta: 'Sede rural', tipo: 'Sede educativa rural', nombre: 'Escuela rural' },
+  { categoria: 'cultura', etiqueta: 'Casa de la cultura', tipo: 'Casa de cultura', nombre: 'Casa de la cultura' },
   { categoria: 'cultura', etiqueta: 'Biblioteca', tipo: 'Biblioteca', nombre: 'Biblioteca pública' },
   { categoria: 'cultura', etiqueta: 'Escuela de música / escenario', tipo: 'Escuela de música', nombre: 'Escuela de música' },
-  { categoria: 'cultura', etiqueta: 'Emisora', tipo: 'Emisora comunitaria', nombre: 'Radio Alternativa' },
-  { categoria: 'salud', etiqueta: 'Hospital', tipo: 'Hospital / IPS pública', nombre: 'Hospital San Rafael' },
+  { categoria: 'cultura', etiqueta: 'Emisora', tipo: 'Emisora comunitaria', nombre: 'Emisora' },
+  { categoria: 'salud', etiqueta: 'Hospital', tipo: 'Hospital / IPS pública', nombre: 'Hospital' },
   { categoria: 'salud', etiqueta: 'Centro de salud', tipo: 'Optometría', nombre: 'Centro de salud' },
-  { categoria: 'salud', etiqueta: 'Sede Comfama (piscina, salud y colegio en 3 pisos)', tipo: 'Centro integral de salud / IPS', nombre: 'Comfama Girardota' },
-  { categoria: 'turismo', etiqueta: 'Iglesia', tipo: 'Patrimonio religioso / arquitectónico', nombre: 'Catedral' },
-  { categoria: 'turismo', etiqueta: 'Parque', tipo: 'Espacio público / encuentro ciudadano', nombre: 'Parque principal' },
+  { categoria: 'salud', etiqueta: 'Sede integral de caja de compensación (piscina, salud y colegio en 3 pisos)', tipo: 'Centro integral de salud / IPS', nombre: 'Sede integral', modelo: 'sede-integral' },
+  { categoria: 'turismo', etiqueta: 'Iglesia', tipo: 'Patrimonio religioso / arquitectónico', nombre: 'Catedral', modelo: 'catedral' },
+  { categoria: 'turismo', etiqueta: 'Parque', tipo: 'Espacio público / encuentro ciudadano', nombre: 'Parque principal', modelo: 'parque-principal' },
   { categoria: 'turismo', etiqueta: 'Mirador', tipo: 'Atractivo natural / ecoturismo', nombre: 'Cascada' },
-  { categoria: 'turismo', etiqueta: 'Mercado', tipo: 'Economía campesina / mercado local', nombre: 'Mercado agroverde' },
-  { categoria: 'turismo', etiqueta: 'Plaza de mercado', tipo: 'Economía campesina / mercado local', nombre: 'Plaza de Mercado' },
-  { categoria: 'turismo', etiqueta: 'Central de transporte veredal', tipo: 'Transporte público veredal', nombre: 'Central de transporte veredal' },
+  { categoria: 'turismo', etiqueta: 'Mercado', tipo: 'Economía campesina / mercado local', nombre: 'Mercado campesino' },
+  { categoria: 'turismo', etiqueta: 'Plaza de mercado', tipo: 'Economía campesina / mercado local', nombre: 'Plaza de mercado', modelo: 'plaza-mercado' },
+  { categoria: 'turismo', etiqueta: 'Central de transporte veredal', tipo: 'Transporte público veredal', nombre: 'Central de transporte veredal', modelo: 'central-veredal' },
   { categoria: 'turismo', etiqueta: 'Truchera', tipo: 'Turismo rural / pesca deportiva', nombre: 'Truchera' },
   { categoria: 'turismo', etiqueta: 'Petroglifos', tipo: 'Patrimonio arqueológico / cultural', nombre: 'Petroglifos' },
   { categoria: 'deporte', etiqueta: 'Cancha de fútbol', tipo: 'Cancha de fútbol', nombre: 'Cancha' },
-  { categoria: 'deporte', etiqueta: 'Coliseo', tipo: 'Coliseo', nombre: 'Coliseo Metropolitano' },
+  { categoria: 'deporte', etiqueta: 'Coliseo', tipo: 'Coliseo', nombre: 'Coliseo' },
   { categoria: 'deporte', etiqueta: 'Cancha sintética', tipo: 'Cancha sintética', nombre: 'Cancha' },
   { categoria: 'deporte', etiqueta: 'Placa polideportiva', tipo: 'Placa polideportiva', nombre: 'Placa' },
   { categoria: 'deporte', etiqueta: 'Pista de patinaje', tipo: 'Pista de patinaje', nombre: 'Pista' },

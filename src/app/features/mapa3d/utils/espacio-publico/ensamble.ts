@@ -92,4 +92,22 @@ export class Ensamble {
 export interface ModeladorCategoria {
   readonly categoria: CategoriaPunto;
   modelar(e: Ensamble, tipo: string, texto: string, rnd: () => number): Modelo;
+  /** T19b · Modelos hechos a la medida de un lugar concreto: solo los lleva el punto al que el archivo de sitios del municipio se los pide. */
+  readonly especiales?: Partial<Record<ClaveModelo, ModeloEspecial>>;
 }
+
+/**
+ * T19b · Modelos de lugares singulares (un peaje, la iglesia mayor, el parque principal, la plaza de mercado...). Ningún nombre de
+ * lugar los activa: los pide `modelo` en public/data/mapa3d/sitios-<municipio>.json, y sus medidas salen de la huella del sitio.
+ */
+export type ClaveModelo = 'peaje' | 'catedral' | 'parque-principal' | 'plaza-mercado' | 'centro-comercial' | 'parqueadero-publico'
+  | 'central-veredal' | 'colegio-urbano' | 'sede-integral';
+
+/** Lo que el archivo de sitios pide para un punto: qué modelo y, si el modelo las admite, a qué medidas [ancho, fondo] (m). */
+export interface PedidoModelo { modelo: ClaveModelo; medidas?: [number, number] }
+
+/** Arma un modelo especial; sin `medidas` usa las suyas de siempre (las del catálogo). */
+export type ModeloEspecial = (e: Ensamble, medidas: [number, number] | undefined, rnd: () => number) => Modelo;
+
+/** Dónde va el icono de un lugar que es parte de un edificio compartido, en los ejes del modelo, y entre qué alturas queda su piso. */
+export interface Ancla { x: number; z: number; alto: number; nivel?: [number, number] }

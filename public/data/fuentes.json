@@ -830,6 +830,47 @@
    "nota": "Hereda los puntos de data/mapa/puntos/49.json (ver esa capa)."
   },
   {
+   "archivo": "data/mapa3d/sitios-49.json",
+   "capa": "Sitios fijos del espacio público (centro, giro, huella y modelo de cada lugar asentado a mano)",
+   "script": "",
+   "fuentes": [
+    {
+     "nombre": "Ubicación, giro y huella de cada sitio",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Dato propio: conocimiento local del municipio leído sobre la ortofoto propia (Sentinel-2) y las huellas del catastro. Son las cifras que estaban en mapa3d.component.ts hasta T19b; no se movió ningún sitio."
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "entidad": "Área Metropolitana del Valle de Aburrá, con datos de la Alcaldía de Girardota (Catastro)",
+     "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
+     "fecha_datos": "2021 (versión editada que publica el AMVA)",
+     "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "El peaje se centró entre los tramos en que OSM corta las calzadas en las casetas (vias-49.json). ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+    }
+   ],
+   "usa": "mapa3d",
+   "supuesto": true,
+   "fecha_archivo": "2026-12-15",
+   "nota": "T19b: lo propio de Girardota que antes estaba en el código. Los nombres son los de data/mapa/puntos/49.json (ver esa capa)."
+  },
+  {
    "archivo": "data/mapa3d/industrias-49.json",
    "capa": "Industrias (fuentes fijas de emisiones)",
    "script": "(sin script en el repositorio: armado a mano el 2026-10-28 desde el inventario de Corantioquia)",
@@ -2111,7 +2152,9 @@
    "vistas": [
     "mapa3d"
    ],
-   "capas": [],
+   "capas": [
+    "data/mapa3d/sitios-49.json"
+   ],
    "medido": "La ubicación y el rumbo salen de la red vial (coinciden a 10 m con la coordenada de la ANI); los conteos de vehículos son de la ANI.",
    "supuesto": "Los 4 carriles de cobro por sentido, las casetas, la oficina y el largo de la plaza son supuestos: no se tomaron de un plano ni de una foto."
   },
@@ -2175,7 +2218,9 @@
     "mapa3d",
     "mapa"
    ],
-   "capas": [],
+   "capas": [
+    "data/mapa3d/sitios-49.json"
+   ],
    "medido": "Colegios, escenarios, centros de salud y demás salen de directorios oficiales con su coordenada.",
    "supuesto": "23 puntos se ubicaron por su dirección y pueden correrse unos cientos de metros (lo dice su ficha). 6 sitios sin registro oficial (Coliseo, Plaza de Mercado, central de transporte veredal, dos parqueaderos y un centro comercial) se ubicaron por conocimiento local."
   },

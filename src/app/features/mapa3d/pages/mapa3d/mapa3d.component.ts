@@ -31,13 +31,14 @@ import { CaucesPrecalculados, aplicarMovimientos, precalculoValido, techosDrapea
 import { Brazo, contornoCruce, limpiarBrazos } from '../../utils/interseccion';
 import { Firma, SinIndustriasPrecalculado, VERSION_SIN_INDUSTRIAS, comprimirQuitar, expandirQuitar, precalculoSinIndustrias } from '../../utils/sin-industrias';
 import { COLORES_FOCO, Cruce, Semaforo, Senal, cebras, estadoSemaforo, estructurasElevadas, semaforos, senales as armarSenales, texturaCebra } from '../../utils/senalizacion';
-import { COLORES_RURALES, Modelo, PARTES_COMFAMA, chimeneaParque, colorParque, modelarEquipamiento, unidadParque } from '../../utils/equipamientos';
+import { COLORES_RURALES, Modelo, chimeneaParque, colorParque, modelarEquipamiento, unidadParque } from '../../utils/equipamientos';
 import { EntornoEspacio, mulberry32 } from '../../utils/espacio-publico/espacio';
 import { Piscinas } from '../../utils/espacio-publico/piscinas';
 import { Canchas } from '../../utils/espacio-publico/canchas';
 import { Parcelas } from '../../utils/espacio-publico/parcelas';
 import { DatosJardines, Jardines } from '../../utils/espacio-publico/jardines';
 import { AjusteCatastro, CajaEquipamiento, EdificiosPublicos, SitioEquipamiento } from '../../utils/espacio-publico/edificios-publicos';
+import { SIN_SITIOS, SitiosMunicipio } from '../../utils/espacio-publico/sitios';
 import { coloresPorMunicipio, hex } from '../../../mapa/utils/paleta';
 import { Geometria, decodeGeometria } from '../../../mapa/utils/polyline';
 import { DatosJsonService } from '../../../../core/services/datos-json.service';
@@ -287,9 +288,8 @@ const LADOS_LIBRES_MAX = 3;
 /** muro libre sin puerta más corto que esto queda liso (la puerta va aunque su muro sea corto) */
 const LARGO_LIBRE_MIN = 3;
 const PALETAS_COLOR = PALETAS_ATLAS.map(p => new THREE.Color(p.pared));
-/** Alrededor del parque principal (m) las casas de 1 y 2 pisos son casonas coloniales: cal blanca y madera ocre. */
+/** Alrededor del centro histórico (m; «centroHistorico» de sitios-<municipio>.json) las casas de 1 y 2 pisos son casonas coloniales: cal blanca y madera ocre. */
 const RADIO_COLONIAL = 230;
-const PARQUE_LON = -75.446118, PARQUE_LAT = 6.377512;
 /**
  * Mezcla de familias de fachada por clase de construcción del catastro: [familia, peso]. Sale de lo que se ve en Girardota: en el
  * barrio, casas pintadas de colores con mucho ladrillo a la vista y algo de casa moderna; en el campo, casas de finca y ladrillo.
@@ -437,9 +437,8 @@ const MEZCLA_FLOTA: [number, number][] = [[CAMION, 0.1], [BUS, 0.04], [TAXI, 0.1
 const COLOR_CARROCERIA_AUTO = '#ff2d2d';
 /** Color de la carrocería del campero FJ en su modelo: toma uno de COLORES_RURALES (rojo con techo blanco, azul, verde...), distintos a los de los autos. */
 const COLOR_CARROCERIA_FJ = '#d8c9a0';
-/** Camperos de ruta que salen de cada central de transporte veredal, y personas que se concentran en la plaza de mercado y en las centrales. */
+/** Camperos de ruta que salen de cada central de transporte veredal (los sitios con «rutasVeredales» en sitios-<municipio>.json). */
 const CAMPEROS_POR_CENTRAL = 12;
-const FOCOS_GENTE: [string, number][] = [['Plaza de Mercado', 36], ['Central de transporte veredal (calle 5b)', 24], ['Parqueadero de buses veredal', 24]];
 /**
  * Gente a pie (modelos "Personas" del catálogo): camina por las aceras de la red del pueblo, a la misma escala exagerada de los
  * vehículos. Solo se dibuja la que está a menos de GENTE_RADIO metros del punto que se mira, y solo si la cámara está a menos
@@ -531,66 +530,6 @@ const TOLERANCIA_CAUCE_PX = 9;
 const VELO_VEREDA = 0.2;
 /** Ajuste de tono de la foto satelital: más clara, sin desenfoque. */
 const TONO_FOTO = 'brightness(1.4) contrast(0.95) saturate(1.1)';
-/** Giro (rad) de la cuadrícula del casco urbano de Girardota: el parque y la catedral siguen la dirección de sus calles. */
-const GIRO_CASCO = 0.6946;
-/**
- * Sitios cuya coordenada en la capa de puntos cae fuera de su lugar real (la catedral figura dentro del parque): se asientan donde
- * están en la realidad, con la orientación de las calles, sin buscar un hueco libre. El modelo reemplaza al catastro bajo su huella.
- */
-const SITIOS_FIJOS = new Map<string, { lat: number; lng: number; yaw: number; dim?: [number, number] }>([
-  ['Catedral Nuestra Señora del Rosario', { lat: 6.376837, lng: -75.445853, yaw: GIRO_CASCO }],
-  ['Parque principal', { lat: 6.377512, lng: -75.446118, yaw: GIRO_CASCO }],
-  // Unidad deportiva del INDER (carrera 14 con calle 12A). El estadio va en el centro de su óvalo vial (eje a 22,5°, 142 × 76 m) y las demás unidades
-  // a las distancias que da la imagen satelital desde él: centro, giro y huella [largo, ancho] en m.
-  ['Pista de patinaje', { lat: 6.373581, lng: -75.451523, yaw: 0.14, dim: [80, 46] }],
-  ['Cancha engramada Inder', { lat: 6.373735, lng: -75.450293, yaw: -0.39, dim: [96, 70] }],
-  ['Coliseo Metropolitano de Girardota', { lat: 6.373157, lng: -75.450519, yaw: -0.55, dim: [62, 44] }],
-  ['Cancha sintetica Inder', { lat: 6.372871, lng: -75.451405, yaw: -0.5, dim: [64, 56] }],
-  ['Piscina del inder', { lat: 6.374005, lng: -75.451497, yaw: 0.09, dim: [50, 34] }],
-  // Zona aledaña (hospital, casa de la cultura, Innova, estación de policía y las dos placas del INDER): posición respecto al estadio medida en la
-  // imagen satelital, con el giro de la cuadrícula del casco (~50°). Las placas van donde las da Mindeporte (techos verdes de la imagen).
-  ['E.S.E. Hospital San Rafael de Girardota', { lat: 6.374882, lng: -75.44929, yaw: -0.89, dim: [80, 42] }],
-  ['Pedrito Ruiz de Girardota', { lat: 6.374339, lng: -75.449742, yaw: -0.85, dim: [44, 29] }],
-  ['Parque educativo Innova', { lat: 6.374367, lng: -75.450465, yaw: 0.15, dim: [64, 34] }],
-  ['Estación Girardota', { lat: 6.3742, lng: -75.449181, yaw: -0.85, dim: [40, 48] }],
-  ['Placa Inder 1', { lat: 6.373247, lng: -75.44966, yaw: -0.6, dim: [34, 24] }],
-  ['Placa Inder 2', { lat: 6.373581, lng: -75.449489, yaw: -0.6, dim: [34, 24] }],
-  // Manzana de la plaza de mercado (carrera 16, calle 6 y calle 5B) y las centrales de transporte veredal, medidas sobre la imagen satelital con el
-  // pin de Google Maps; todas con el giro de la cuadrícula del casco. De las centrales salen los camperos de ruta hacia las veredas.
-  ['Plaza de Mercado', { lat: 6.3780336, lng: -75.4454482, yaw: GIRO_CASCO, dim: [62, 58] }],
-  ['Central de transporte veredal (calle 5b)', { lat: 6.378196, lng: -75.445186, yaw: GIRO_CASCO, dim: [40, 36] }],
-  ['Parqueadero de buses veredal', { lat: 6.37779, lng: -75.444644, yaw: GIRO_CASCO, dim: [60, 44] }],
-  // Manzana de las carreras 16 y 15 con la calle 7: su interior es el parqueadero Santa Ana (lote asfaltado con portón sobre la carrera 16).
-  ['Centro comercial (manzana del parque)', { lat: 6.37709, lng: -75.446718, yaw: GIRO_CASCO, dim: [44, 36] }],
-  // Barrio Aurelio Mejía: colegio sobre la calle 5 (ala larga de aulas) y, al otro lado de la calle, la placa cubierta y la cancha sintética con su costado
-  // de graderías hacia la placa. Posición y giro tomados de las huellas del catastro y de la imagen satelital.
-  ['I. E. COLOMBIA', { lat: 6.378315, lng: -75.443862, yaw: -1.171, dim: [68, 30] }],
-  ['Placa barrio Aurelio Mejia', { lat: 6.378671, lng: -75.443635, yaw: 2.175, dim: [32, 20] }],
-  ['Cancha sintetica Aurelio Mejia', { lat: 6.378833, lng: -75.443341, yaw: 2.15, dim: [56, 40] }],
-  ['Parqueadero Santa Ana', { lat: 6.376837, lng: -75.447134, yaw: GIRO_CASCO, dim: [56, 46] }],
-  // Colegio Nuestra Señora del Rosario: manzana de la carrera 14 con calle 9, ubicada con el pin de Google Maps y la cuadrícula del casco.
-  ['COLEGIO NUESTRA SEÑORA DEL ROSARIO (P)', { lat: 6.37558, lng: -75.446358, yaw: GIRO_CASCO, dim: [58, 46] }],
-  // Sede Comfama (carrera 18 Bis con calle 5AA): un solo edificio con el colegio, la piscina y el centro de salud; centro de los predios
-  // 0110-00013 y 0110-00014 del catastro. El modelo lo lleva el centro de salud y las otras dos partes van en PARTES.
-  ['Centro Integral de Salud Comfama Girardota', { lat: 6.3797616, lng: -75.4462567, yaw: GIRO_CASCO, dim: [59, 27] }],
-  // Peaje El Trapiche (Autopista Norte, km 25): centro entre los dos tramos de 12 m en que OSM corta las calzadas en las casetas
-  // (vías 3142 y 3143 de vias-49.json, alineados a lo ancho), que concuerda a 10 m con la coordenada de la ANI. Rumbo de la autopista
-  // 39° desde el este; calzadas a 15 m entre ejes. Va sobre la vía (modelo.sobreVia): no se corre.
-  ['Peaje El Trapiche', { lat: 6.399593, lng: -75.43296, yaw: 0.6807, dim: [96, 59.8] }],
-]);
-/** Puntos que son parte de otro sitio: no llevan edificio propio; su descripción se suma a la del sitio que los contiene. */
-const FUSIONES = new Map<string, string>([['Señor caído', 'Catedral Nuestra Señora del Rosario'], ['Mercado agroverde', 'Parque principal']]);
-/**
- * Lugares que comparten un mismo edificio y conservan cada uno su icono y su ficha: `sitio` es el punto de SITIOS_FIJOS que lleva el modelo
- * y (x, z, alto) dónde va el icono en los ejes del modelo; `nivel`, entre qué alturas sobre la losa queda su piso. Al tocar el edificio se abre
- * la parte del piso tocado o, si no hay pisos, la más cercana.
- */
-const PARTES = new Map<string, { sitio: string; x: number; z: number; alto: number; nivel?: [number, number] }>([
-  ['Centro Integral de Salud Comfama Girardota', { sitio: 'Centro Integral de Salud Comfama Girardota', ...PARTES_COMFAMA.salud }],
-  ['COLEGIO COMFAMA', { sitio: 'Centro Integral de Salud Comfama Girardota', ...PARTES_COMFAMA.colegio }],
-  ['Piscina de confama', { sitio: 'Centro Integral de Salud Comfama Girardota', ...PARTES_COMFAMA.piscina }],
-]);
-
 /** Cuánto se levanta (metros del modelo) una vereda al elegirla; al pasar el cursor solo se le dibuja el borde. */
 const ALZA_ELEGIDA = 170;
 
@@ -599,9 +538,9 @@ interface TraficoRed {
   anio: number; unidad: string; peaje: { obs: number };
   tramos: { id: string; t: string; vd: number; min: number; max: number; c: string; conf: string; dc: boolean; g: [number, number][] }[];
 }
-/** scripts/proyectar_trafico_trapiche.py: serie del peaje El Trapiche, su modelo y los escenarios a 2035. */
+/** scripts/proyectar_trafico_trapiche.py: serie del peaje de calibración (su nombre en `peaje`), su modelo y los escenarios a 2035. */
 interface TraficoPeaje {
-  lat: number; lon: number;
+  peaje: string; lat: number; lon: number;
   base: { anio: number; tpd: number; pesados_pct: number };
   modelo: { crec_tendencia: number; validacion: { mape: number } };
   escenarios: Record<string, Record<string, { tpd: number; crec: number }>>;
@@ -1220,7 +1159,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
         @for (l of leyendaFlujo; track l.nombre) {
           <span class="ley-flot__i"><i [style.background]="l.color"></i>{{ l.nombre }}<small>{{ l.nota }}</small></span>
         }
-        <span class="ley-flot__nota">Estimación de modelo calibrada con el peaje El Trapiche ({{ flujoPeaje() | number:'1.0-0' }} veh/día). Sin motos. Toca una vía para ver su rango.</span>
+        <span class="ley-flot__nota">Estimación de modelo calibrada con el peaje {{ nombrePeaje() }} ({{ flujoPeaje() | number:'1.0-0' }} veh/día). Sin motos. Toca una vía para ver su rango.</span>
       </div>
     }
     @if (subterraneo()) {
@@ -2579,6 +2518,8 @@ export class Mapa3dComponent implements AfterViewInit {
    * El componente solo los orquesta: descarga sus datos, les presta el entorno y los construye en su turno.
    */
   private readonly edificiosPublicos = new EdificiosPublicos();
+  /** T19b · Sitios fijos, fusiones y partes del municipio (public/data/mapa3d/sitios-<id>.json), llegan con los equipamientos. */
+  private sitios: SitiosMunicipio = SIN_SITIOS;
   private readonly jardines = new Jardines();
   private readonly piscinas = new Piscinas();
   private readonly canchas = new Canchas();
@@ -2718,13 +2659,13 @@ export class Mapa3dComponent implements AfterViewInit {
         return { nombre: 'Tráfico estimado', glifo: '🚗', color: '#ef6c00', activa: this.flujoVisible() || this.cargandoFlujo(),
           total: this.flujoPeaje() || null, unidad: 'veh/día en el peaje',
           texto: p && medio
-            ? `Vehículos por día en cada vía (sin motos), con un modelo calibrado con el conteo del peaje El Trapiche en ${p.base.anio}. `
+            ? `Vehículos por día en cada vía (sin motos), con un modelo calibrado con el conteo del peaje ${p.peaje} en ${p.base.anio}. `
               + `El peaje crece ${(p.modelo.crec_tendencia * 100).toFixed(1)} % al año; en el escenario medio llegaría a `
               + `${(Math.round(medio['2030'].tpd / 100) * 100).toLocaleString('en-US')} veh/día en 2030 y `
             + `${(Math.round(medio['2035'].tpd / 100) * 100).toLocaleString('en-US')} en 2035.`
-            : 'Vehículos por día en cada vía (sin motos), con un modelo calibrado con el conteo del peaje El Trapiche.',
+            : 'Vehículos por día en cada vía (sin motos), con un modelo calibrado con el conteo de un peaje.',
           tipos: this.datosFlujo ? contar(this.datosFlujo.red.tramos.map(t => `confianza ${t.conf}`)) : [],
-          fuentes: ['ANI · peaje El Trapiche', 'Catastro AMVA', 'DANE · proyección 2025', 'Modelo RECUAPP'] };
+          fuentes: [p ? `ANI · peaje ${p.peaje}` : 'ANI · peaje', 'Catastro AMVA', 'DANE · proyección 2025', 'Modelo RECUAPP'] };
       }
       default:
         return { nombre: 'Redes', glifo: '🔌', color: '#4db6ac', activa: this.redesVisibles(),
@@ -2969,7 +2910,7 @@ export class Mapa3dComponent implements AfterViewInit {
       infra: this.http.get<Infraestructura | null>(`data/mapa3d/infraestructura-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       instalaciones: this.http.get<InstalacionAgua[]>(`data/mapa3d/instalaciones-agua-${ID_MUNICIPIO}.json`).pipe(catchError(() => of([] as InstalacionAgua[]))),
       tanques: this.http.get<Tanque[]>(`data/mapa3d/tanques-${ID_MUNICIPIO}.json`).pipe(catchError(() => of([] as Tanque[]))),
-      ajustes: this.edificiosPublicos.cargar(this.http, ID_MUNICIPIO),
+      equipamientos: this.edificiosPublicos.cargar(this.http, ID_MUNICIPIO),
     };
     // cada fuente que termina de descargarse suma al avance (los datos pesan hasta el 30 %)
     let descargadas = 0;
@@ -2977,12 +2918,13 @@ export class Mapa3dComponent implements AfterViewInit {
     const contadas = Object.fromEntries(Object.entries(fuentes).map(([k, o]) =>
       [k, (o as Observable<unknown>).pipe(tap({ complete: () => { this.medir.fuente(k); this.avanzar(++descargadas / total * 30); } }))])) as unknown as typeof fuentes;
     forkJoin(contadas).subscribe({
-      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, ajustes, industriasCat, tanques, infra, instalaciones }) => {
+      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, equipamientos, industriasCat, tanques, infra, instalaciones }) => {
         if (this.destruido) return;   // se salió del mapa antes de que terminara la descarga
         this.medir.datos();
         try {
           this.foto = foto;
           this.zonasPlan = zonasPlan;
+          this.sitios = equipamientos.sitios;
           this.cantera = cantera ? new Cantera(cantera) : null;   // antes de construir(): alturaEn() ya cuenta el foso
           this.avanzar(32);
           this.medir.hasta('preparar (foto, cantera)');
@@ -3004,7 +2946,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.fabricas = this.ubicarIndustrias(industrias, vias, industriasCat);
           this.despejarFabricas(this.fabricas);
           this.medir.hasta('rasante e industrias (ubicar)');
-          this.equipamientos = await this.ubicarEquipamientos(puntos, vias, ajustes);
+          this.equipamientos = await this.ubicarEquipamientos(puntos, vias, equipamientos.ajustes);
           if (this.destruido) return;
           this.nivelarPlazas();
           if (this.rasante) this.calzadaHilo?.alturas(this.rasante);          // después de nivelar: las plazas bajan la rasante
@@ -5885,7 +5827,8 @@ export class Mapa3dComponent implements AfterViewInit {
         : mascara != null ? this.ladosLibres(xs, zs, mascara, muroPuerta) : this.ladosDeFachada(xs, zs);
       if (lados.length) {
         const pf = Math.max(1, real ? Math.round(e[0] / ALTO_PISO) || pisos : pisosEst);
-        const dParque = Math.hypot((cLon - PARQUE_LON) * this.mLon, (cLat - PARQUE_LAT) * this.mLat);
+        const centro = this.sitios.centroHistorico;
+        const dParque = centro ? Math.hypot((cLon - centro.lng) * this.mLon, (cLat - centro.lat) * this.mLat) : Infinity;
         const clase = origen === 1 ? (uso === 1 ? 'comercio' : 'rural')
           : !real || hilera ? (denso ? 'conjunto' : 'rural')
           : uso === 1 ? 'comercio'
@@ -7424,11 +7367,11 @@ export class Mapa3dComponent implements AfterViewInit {
         tipo, tinte: Math.floor(rnd() * TINTES_GENTE.length), fase: rnd() * Math.PI * 2,
       });
     }
-    // concentración de gente en la plaza de mercado y en las centrales de transporte: recorre las aceras vecinas sin alejarse de ellas
+    // concentración de gente en los sitios con «gente» (la plaza de mercado, las centrales de transporte): recorre las aceras vecinas sin alejarse de ellas
     const campesino = GENTE.indexOf('Campesino');
-    for (const [nombre, cuantos] of FOCOS_GENTE) {
-      const f = SITIOS_FIJOS.get(nombre);
-      if (!f) continue;
+    for (const f of this.sitios.fijos.values()) {
+      const cuantos = f.gente;
+      if (!cuantos) continue;
       const fx = this.aX(f.lng), fz = this.aZ(f.lat);
       const cerca: [number, number][] = [];
       for (const i of aceras) {
@@ -7626,11 +7569,11 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /**
-   * Camperos de ruta: salen de las centrales de transporte veredal (Calle 5B y el parqueadero de buses) hacia una vereda tras otra, por el
+   * Camperos de ruta: salen de las centrales de transporte veredal (los sitios con «rutasVeredales») hacia una vereda tras otra, por el
    * camino más corto de la red, y regresan. Cada vereda con vías es un destino; se reparten de a una por viaje.
    */
   private crearRutasVeredales(rnd: () => number, porTipo: number[]): void {
-    const sitios = ['Central de transporte veredal (calle 5b)', 'Parqueadero de buses veredal'].flatMap(n => { const f = SITIOS_FIJOS.get(n); return f ? [{ x: this.aX(f.lng), z: this.aZ(f.lat) }] : []; });
+    const sitios = [...this.sitios.fijos.values()].filter(f => f.rutasVeredales).map(f => ({ x: this.aX(f.lng), z: this.aZ(f.lat) }));
     if (!sitios.length || !this.aristas.length) return;
     const porVereda = new Map<number, string[]>();
     for (const e of this.aristas) {
@@ -7919,8 +7862,9 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   /**
-   * Puntos de interés de Girardota (colegios, salud, canchas, sitios arqueológicos...), cada uno con su edificio. Se corren
-   * hasta un sitio libre cerca de su coordenada: sin pisar una vía, una fábrica ni otro equipamiento.
+   * Puntos de interés del municipio (colegios, salud, canchas, sitios arqueológicos...), cada uno con su edificio. Se corren
+   * hasta un sitio libre cerca de su coordenada: sin pisar una vía, una fábrica ni otro equipamiento. Los sitios fijos, las
+   * fusiones y las partes de un edificio compartido salen de sitios-<municipio>.json (T19b).
    */
   private async ubicarEquipamientos(lista: Punto[], vias: Compacto | null, ajustes: Record<string, AjusteCatastro> = {}): Promise<typeof this.equipamientos> {
     const holgura = this.holguraVias(vias);
@@ -7934,11 +7878,12 @@ export class Mapa3dComponent implements AfterViewInit {
       this.fabricas.every(f => Math.hypot(f.x - x, f.z - z) > f.r + r + 4)
       && out.every(o => Math.hypot(o.x - x, o.z - z) > (o.r + r) * (deporte && o.datos.p.c === 'deporte' ? SOLAPE_DEPORTE : SOLAPE_EQUIPAMIENTOS));
     const conjuntos = this.conjuntosDeporte(lista, holgura);
-    // un punto que es parte de otro sitio (el Señor caído está en la catedral) no lleva edificio propio: su ficha se suma a la del sitio
+    const { fijos, fusiones, partes: partesDe } = this.sitios;
+    // un punto que es parte de otro sitio («fusiones») no lleva edificio propio: su ficha se suma a la del sitio
     const incluidos = new Map<string, Punto[]>();
     const ocupadas: { x: number; z: number; yaw: number; dim: [number, number] }[] = [];   // huellas de los sitios fijos ya puestos
-    for (const p of lista) { const sitio = FUSIONES.get(p.n); if (sitio) incluidos.set(sitio, [...(incluidos.get(sitio) ?? []), p]); }
-    // partes de un edificio compartido (Comfama): se ponen al final, sobre el modelo de su sitio, cada una con su icono
+    for (const p of lista) { const sitio = fusiones.get(p.n); if (sitio) incluidos.set(sitio, [...(incluidos.get(sitio) ?? []), p]); }
+    // partes de un edificio compartido («partes»): se ponen al final, sobre el modelo de su sitio, cada una con su icono
     const partes: Punto[] = [];
     const sitiosPuestos = new Map<string, { x: number; z: number; yaw: number; f: number }>();
     const enSitio = (s: { x: number; z: number; yaw: number; f: number }, lx: number, lz: number) => {
@@ -7946,16 +7891,17 @@ export class Mapa3dComponent implements AfterViewInit {
       return { x: s.x + (lx * c + lz * sn) * s.f, z: s.z + (-lx * sn + lz * c) * s.f };
     };
     const colocar = (p: Punto, i: number): void => {
-      if (p.lat == null || p.lng == null || FUSIONES.has(p.n)) return;
-      const parte = PARTES.get(p.n);
+      if (p.lat == null || p.lng == null || fusiones.has(p.n)) return;
+      const parte = partesDe.get(p.n);
       if (parte && parte.sitio !== p.n) { partes.push(p); return; }
       const c = conjuntos.get(p);
       if (c) {
         out.push({ x: c.x, z: c.z, lon: this.lon0 + c.x / this.mLon, lat: this.lat0 - c.z / this.mLat, n: p.n, r: c.modelo.radio, yaw: c.yaw, datos: { p, modelo: c.modelo } });
         return;
       }
-      const modelo = modelarEquipamiento(p.c, p.t, p.n, mulberry32(9100 + i));
-      const fijo = SITIOS_FIJOS.get(p.n);
+      const fijo = fijos.get(p.n);
+      // el modelo especial que pide el archivo de sitios, a la medida de su huella
+      const modelo = modelarEquipamiento(p.c, p.t, p.n, mulberry32(9100 + i), 1, fijo?.modelo ? { modelo: fijo.modelo, medidas: fijo.dim } : undefined);
       if (fijo) {
         let px = this.aX(fijo.lng), pz = this.aZ(fijo.lat);
         if (fijo.dim) {
@@ -7979,7 +7925,7 @@ export class Mapa3dComponent implements AfterViewInit {
           const desplazamientos: [number, number][] = [[0, 0]];
           for (const r of [8, 16, 24, 30]) for (let k = 0; k < 12; k++) desplazamientos.push([r * Math.cos(k * Math.PI / 6), r * Math.sin(k * Math.PI / 6)]);
           let ajuste = 1;
-          // lo que va sobre la vía (el peaje) se queda donde está: ocupar la calzada es su oficio
+          // lo que va sobre la vía (un peaje) se queda donde está: ocupar la calzada es su oficio
           for (; ajuste > 0.5 && !modelo.sobreVia; ajuste -= 0.05) {
             const d = desplazamientos.find(([ox, oz]) => libre(ajuste, ox, oz));
             if (d) { px += d[0]; pz += d[1]; break; }
@@ -8033,7 +7979,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.despejarDeVias(out, holgura);
     // sin edificio propio: el modelo del sitio ya las dibuja; van al final para que el clic sobre la malla no las confunda con el sitio
     for (const p of partes) {
-      const parte = PARTES.get(p.n)!, s = sitiosPuestos.get(parte.sitio);
+      const parte = partesDe.get(p.n)!, s = sitiosPuestos.get(parte.sitio);
       if (!s) continue;
       const { x, z } = enSitio(s, parte.x, parte.z);
       out.push({ x, z, lon: this.lon0 + x / this.mLon, lat: this.lat0 - z / this.mLat, n: p.n, r: 8, yaw: s.yaw, pin: { x, z, alto: parte.alto, nivel: parte.nivel }, sitio: parte.sitio,
@@ -8049,7 +7995,8 @@ export class Mapa3dComponent implements AfterViewInit {
    */
   private conjuntosDeporte(lista: Punto[], holgura: (x: number, z: number) => number): Map<Punto, { x: number; z: number; yaw: number; modelo: Modelo }> {
     const res = new Map<Punto, { x: number; z: number; yaw: number; modelo: Modelo }>();
-    const dep = lista.map((p, i) => ({ p, i })).filter(({ p }) => p.c === 'deporte' && p.lat != null && p.lng != null && !SITIOS_FIJOS.has(p.n) && !PARTES.has(p.n));
+    const { fijos, partes } = this.sitios;
+    const dep = lista.map((p, i) => ({ p, i })).filter(({ p }) => p.c === 'deporte' && p.lat != null && p.lng != null && !fijos.has(p.n) && !partes.has(p.n));
     const pos = (p: Punto) => [this.aX(p.lng!), this.aZ(p.lat!)];
     const visto = new Set<Punto>();
     for (const a of dep) {
@@ -8099,11 +8046,11 @@ export class Mapa3dComponent implements AfterViewInit {
    * Ningún equipamiento pisa la calzada: se revisa su huella girada (losa del modelo) contra la vía con la misma medida que dibuja
    * el mapa (Rasante.consultar, con puntas y codos redondos). Si la pisa, se corre hasta DESPEJE_CORRIDA m hacia donde quepa y, si
    * no basta, se achica de a 5 % hasta DESPEJE_MIN. Los sitios fijos (medidos en la realidad) no se corren: solo se achican sobre
-   * su centro, hasta DESPEJE_MIN_FIJO; los que comparten edificio con otros lugares (PARTES) no se tocan, para no mover sus pines.
+   * su centro, hasta DESPEJE_MIN_FIJO; los que comparten edificio con otros lugares («partes») no se tocan, para no mover sus pines.
    */
   private despejarDeVias(out: typeof this.equipamientos, holgura: (x: number, z: number) => number): void {
     const borde = (x: number, z: number) => this.rasante ? (this.rasante.consultar(x, z)?.d ?? 99) : holgura(x, z);
-    const conPartes = new Set([...PARTES.values()].map(p => p.sitio));
+    const conPartes = new Set([...this.sitios.partes.values()].map(p => p.sitio));
     const peor = (x: number, z: number, yaw: number, w: number, d: number) => {
       const cy = Math.cos(yaw), sn = Math.sin(yaw);
       let m = Infinity;
@@ -8122,7 +8069,7 @@ export class Mapa3dComponent implements AfterViewInit {
       if (!m.piezas.length || m.sobreVia || m.plaza || conPartes.has(o.n)) continue;
       const [w, d] = m.losa ?? m.huella ?? [m.radio * 2, m.radio * 2], yaw = o.yaw ?? 0;
       if (peor(o.x, o.z, yaw, w, d) >= DESPEJE) continue;
-      const fijo = SITIOS_FIJOS.has(o.n);
+      const fijo = this.sitios.fijos.has(o.n);
       let hecho: [number, number, number] | null = null;
       for (let f = 1; f >= (fijo ? DESPEJE_MIN_FIJO : DESPEJE_MIN) - 1e-6 && !hecho; f -= 0.05) {
         for (const [dx, dz] of fijo ? [[0, 0] as [number, number]] : corridas) {
@@ -8263,7 +8210,7 @@ export class Mapa3dComponent implements AfterViewInit {
     return this.equipamientos.some(q => {
       const h = q.datos.modelo.huella;
       if (!h) return Math.hypot(q.x - x, q.z - z) <= q.r + 3;
-      // con huella real (catedral, parque) solo se reemplaza lo que cae dentro de ese rectángulo girado, no lo que hay alrededor
+      // con huella real (los sitios fijos) solo se reemplaza lo que cae dentro de ese rectángulo girado, no lo que hay alrededor
       const dx = x - q.x, dz = z - q.z, yaw = q.yaw ?? 0;
       return Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) <= h[0] / 2 + 1 && Math.abs(dx * Math.sin(yaw) + dz * Math.cos(yaw)) <= h[1] / 2 + 1;
     });
@@ -8809,12 +8756,14 @@ export class Mapa3dComponent implements AfterViewInit {
 
   /**
    * Tráfico estimado (scripts/estimar_trafico_vias.py y proyectar_trafico_trapiche.py): vehículos por día en cada tramo,
-   * de un modelo gravitacional calibrado con el conteo del peaje El Trapiche (ANI). Una cinta sobre la calzada, más
+   * de un modelo gravitacional calibrado con el conteo de un peaje (ANI; su nombre viene en el archivo de la proyección). Una cinta sobre la calzada, más
    * gruesa y más roja cuanto más tráfico; al tocarla dice la cifra, su rango entre escenarios y su confianza.
    */
   readonly flujoVisible = signal(false);
   readonly cargandoFlujo = signal(false);
   readonly flujoPeaje = signal(0);
+  /** nombre del peaje con que se calibra el tráfico (trafico-trapiche-<id>.json, campo «peaje») */
+  readonly nombrePeaje = signal('');
   readonly leyendaFlujo = CLASES_TRAFICO.map(c => ({ nombre: c.nombre, color: c.color, nota: c.nota }));
   private grupoFlujo: THREE.Group | null = null;
   private elementosFlujo: ElementoRed[] = [];
@@ -8833,6 +8782,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.datosFlujo = d;
           this.construirFlujo(d.red, d.proy);
           this.flujoPeaje.set(d.proy.base.tpd);
+          this.nombrePeaje.set(d.proy.peaje);
           this.cargandoFlujo.set(false);
           this.flujoVisible.set(true);
         },
@@ -8869,7 +8819,7 @@ export class Mapa3dComponent implements AfterViewInit {
       this.elementosFlujo.push({
         nombre: `≈ ${fmt(t.vd)} vehículos por día`,
         detalle: t.conf === 'medida'
-          ? `Conteo del peaje El Trapiche · ANI ${d.anio} · ambas calzadas`
+          ? `Conteo del peaje ${p.peaje} · ANI ${d.anio} · ambas calzadas`
           : `Tráfico ${t.c} estimado · rango ${fmt(t.min)}–${fmt(t.max)} · confianza ${t.conf}${t.dc ? ' · suma de ambas calzadas' : ''}`,
         pts, radio: cl.radio,
       });
@@ -8889,7 +8839,7 @@ export class Mapa3dComponent implements AfterViewInit {
       malla.frustumCulled = false;
       grupo.add(malla);
     });
-    grupo.add(this.rotuloBarrio(`Peaje El Trapiche · ${fmt(p.base.tpd)} veh/día`, new THREE.Color('#d32f2f'), [p.lon, p.lat]));
+    grupo.add(this.rotuloBarrio(`Peaje ${p.peaje} · ${fmt(p.base.tpd)} veh/día`, new THREE.Color('#d32f2f'), [p.lon, p.lat]));
     grupo.visible = true;
     this.grupoFlujo = grupo;
     this.enCapa('flujo vehicular/flujo y peaje', grupo);
@@ -12370,7 +12320,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const v = hit.faceIndex * 3;
     let i = this.inicioEquip.length - 1;
     while (i > 0 && this.inicioEquip[i] > v) i--;
-    // edificio compartido (Comfama): se abre la parte del piso tocado; si ninguna lo cubre, la de icono más cercano
+    // edificio compartido («partes» de sitios-<municipio>.json): se abre la parte del piso tocado; si ninguna lo cubre, la de icono más cercano
     const sitio = this.equipamientos[i]?.sitio;
     if (sitio) {
       let d = Infinity;

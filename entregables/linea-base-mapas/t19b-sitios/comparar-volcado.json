@@ -1,0 +1,85 @@
+{
+ "iguales": true,
+ "sitios": [
+  124,
+  124
+ ],
+ "triangulos_espacio_publico": [
+  817138,
+  817138
+ ],
+ "por_capa": {
+  "auras": {
+   "mallas": [
+    4,
+    4
+   ],
+   "triangulos": [
+    191564,
+    191564
+   ]
+  },
+  "canchas": {
+   "mallas": [
+    3,
+    3
+   ],
+   "triangulos": [
+    999,
+    999
+   ]
+  },
+  "equipamientos": {
+   "mallas": [
+    1,
+    1
+   ],
+   "triangulos": [
+    67878,
+    67878
+   ]
+  },
+  "jardines": {
+   "mallas": [
+    49,
+    49
+   ],
+   "triangulos": [
+    213259,
+    213259
+   ]
+  },
+  "parcelas": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    331864,
+    331864
+   ]
+  },
+  "pines": {
+   "mallas": [
+    209,
+    209
+   ],
+   "triangulos": [
+    0,
+    0
+   ]
+  },
+  "piscinas": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    11574,
+    11574
+   ]
+  }
+ },
+ "diferencias": [],
+ "n_diferencias": 0
+}
