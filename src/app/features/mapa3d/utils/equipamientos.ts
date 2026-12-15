@@ -26,6 +26,14 @@ const VIDRIO = '#6aa6c9', CONCRETO = '#c9ced3', TEJA = '#b5532f';
 class Ensamble {
   readonly piezas: Modelo['piezas'] = [];
 
+  /** `detalle` < 1 arma el mismo modelo con menos lados en cilindros, conos, cúpulas y óvalos (versión para media distancia, T14). */
+  constructor(readonly detalle = 1) {}
+
+  /** Lados de una pieza redonda según el detalle (sin cambios con detalle 1). */
+  seg(n: number, min = 3): number {
+    return this.detalle === 1 ? n : Math.max(min, Math.round(n * this.detalle));
+  }
+
   private poner(g: THREE.BufferGeometry, color: string, x: number, y: number, z: number, ry = 0): this {
     if (ry) g.rotateY(ry);
     g.translate(x, y, z);
@@ -36,10 +44,10 @@ class Ensamble {
     return this.poner(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), color, x, y, z, ry);
   }
   cil(rArriba: number, rAbajo: number, h: number, color: string, x: number, y: number, z: number, seg = 14): this {
-    return this.poner(new THREE.CylinderGeometry(rArriba, rAbajo, h, seg).translate(0, h / 2, 0), color, x, y, z);
+    return this.poner(new THREE.CylinderGeometry(rArriba, rAbajo, h, this.seg(seg)).translate(0, h / 2, 0), color, x, y, z);
   }
   cono(r: number, h: number, color: string, x: number, y: number, z: number, seg = 14): this {
-    return this.poner(new THREE.ConeGeometry(r, h, seg).translate(0, h / 2, 0), color, x, y, z);
+    return this.poner(new THREE.ConeGeometry(r, h, this.seg(seg)).translate(0, h / 2, 0), color, x, y, z);
   }
   /** Techo a dos aguas: `w` es el ancho de la base, `d` el largo de la cumbrera (a lo largo de z; `ry` lo gira). */
   dosAguas(w: number, h: number, d: number, color: string, x: number, y: number, z: number, ry = 0): this {
@@ -52,7 +60,7 @@ class Ensamble {
   }
   /** Montículo de tierra: media esfera achatada. */
   monticulo(r: number, h: number, color: string, x: number, y: number, z: number): this {
-    return this.poner(new THREE.SphereGeometry(r, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, h / r, 1), color, x, y, z);
+    return this.poner(new THREE.SphereGeometry(r, this.seg(16), this.seg(6, 2), 0, Math.PI * 2, 0, Math.PI / 2).scale(1, h / r, 1), color, x, y, z);
   }
   /** Anillo plano (pista, estanque): óvalo de semiejes a × b, con hueco si `hueco` > 0 (fracción del tamaño). */
   oval(a: number, b: number, grosor: number, color: string, x: number, y: number, z: number, hueco = 0): this {
@@ -63,7 +71,7 @@ class Ensamble {
       h.absellipse(0, 0, a * hueco, b * hueco, 0, Math.PI * 2, true, 0);
       forma.holes.push(h);
     }
-    return this.poner(new THREE.ExtrudeGeometry(forma, { depth: grosor, bevelEnabled: false, curveSegments: 28 }).rotateX(-Math.PI / 2), color, x, y, z);
+    return this.poner(new THREE.ExtrudeGeometry(forma, { depth: grosor, bevelEnabled: false, curveSegments: this.seg(28) }).rotateX(-Math.PI / 2), color, x, y, z);
   }
   /** Franja de ventanas a lo largo de una fachada que da a +z (o -z con `atras`). */
   ventanas(ancho: number, alto: number, color: string, x: number, y: number, zFachada: number, atras = false): this {
@@ -885,8 +893,8 @@ function vehiculo(e: Ensamble, t: string): Modelo {
 }
 
 /** El edificio que representa a un punto de interés según su categoría y su tipo de lugar. */
-export function modelarEquipamiento(c: CategoriaCatalogo, tipo: string, nombre: string, rnd: () => number): Modelo {
-  const e = new Ensamble();
+export function modelarEquipamiento(c: CategoriaCatalogo, tipo: string, nombre: string, rnd: () => number, detalle = 1): Modelo {
+  const e = new Ensamble(detalle);
   const t = `${tipo} ${nombre}`.toLowerCase();
   switch (c) {
     case 'servicios': return servicio(e, t);
@@ -1233,7 +1241,7 @@ function arbolRegional(e: Ensamble, especie: Especie): Modelo {
   /** Rama: cilindro delgado de `a` a `b`. */
   const rama = (a: [number, number, number], b: [number, number, number], r0: number, r1: number, color: string) => {
     const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), largo = d.length();
-    const g = new THREE.CylinderGeometry(r1, r0, largo, 6).translate(0, largo / 2, 0)
+    const g = new THREE.CylinderGeometry(r1, r0, largo, e.seg(6)).translate(0, largo / 2, 0)
       .applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(...a);
     e.piezas.push({ g, color });
   };
