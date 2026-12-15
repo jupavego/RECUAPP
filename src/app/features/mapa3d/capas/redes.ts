@@ -132,7 +132,7 @@ export class CapaRedes {
     if (!this.c.haloRed) {
       this.c.haloRed = new THREE.Group();
       for (const [color, opacidad] of [['#fff2a6', 0.8], ['#ffb300', 0.95]] as const) {
-        const m = new THREE.Mesh(new THREE.BufferGeometry(), engrosar(new THREE.MeshBasicMaterial({ color, transparent: true, opacity: opacidad, depthWrite: false, side: THREE.DoubleSide }), 0.0028, 40));
+        const m = new THREE.Mesh(new THREE.BufferGeometry(), engrosar(new THREE.MeshBasicMaterial({ color, transparent: true, opacity: opacidad, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }), 0.0028, 40));
         m.renderOrder = 6;
         m.frustumCulled = false;
         this.c.haloRed.add(m);
@@ -383,7 +383,7 @@ export class CapaRedes {
       }
       const gc = new THREE.BufferGeometry();
       gc.setAttribute('position', new THREE.Float32BufferAttribute(cinta, 3));
-      const mc = new THREE.Mesh(gc, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
+      const mc = new THREE.Mesh(gc, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false }));
       mc.renderOrder = 3;
       grupo.add(mc);
       const gb = new THREE.BufferGeometry();

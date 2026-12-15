@@ -767,10 +767,14 @@ export class CapaEdificios {
 
   /** Las fachadas detalladas solo existen para la cámara que está cerca de la tesela. */
   actualizarFachadas(): void {
-    const cam = this.c.camara.position;
-    for (const f of this.c.mallasFachadas) {
-      const dx = cam.x - f.centro.x, dz = cam.z - f.centro.z;
-      f.malla.visible = Math.hypot(dx, (cam.y - f.centro.y) * 0.5, dz) < (this.c.ligero ? LIGERO_DISTANCIA_FACHADA : DISTANCIA_FACHADA);
+    // corre en cada cuadro: distancia al cuadrado y sin Math.hypot de 3 argumentos, que reservaba memoria en cada llamada
+    const cam = this.c.camara.position, cx = cam.x, cy = cam.y, cz = cam.z;
+    const lim = this.c.ligero ? LIGERO_DISTANCIA_FACHADA : DISTANCIA_FACHADA, lim2 = lim * lim;
+    const fachadas = this.c.mallasFachadas;
+    for (let i = 0; i < fachadas.length; i++) {
+      const f = fachadas[i], c = f.centro;
+      const dx = cx - c.x, dy = (cy - c.y) * 0.5, dz = cz - c.z;
+      f.malla.visible = dx * dx + dy * dy + dz * dz < lim2;
     }
   }
 
@@ -880,9 +884,13 @@ export class CapaEdificios {
 
   /** Las cercas de una tesela solo se dibujan con la cámara cerca. */
   actualizarCercas(): void {
-    const cam = this.c.camara.position;
-    for (const f of this.c.mallasCercas) {
-      f.malla.visible = Math.hypot(cam.x - f.centro.x, (cam.y - f.centro.y) * 0.5, cam.z - f.centro.z) < f.alcance;
+    // como actualizarFachadas: distancia al cuadrado, sin reservar memoria por cuadro
+    const cam = this.c.camara.position, cx = cam.x, cy = cam.y, cz = cam.z;
+    const cercas = this.c.mallasCercas;
+    for (let i = 0; i < cercas.length; i++) {
+      const f = cercas[i], c = f.centro;
+      const dx = cx - c.x, dy = (cy - c.y) * 0.5, dz = cz - c.z;
+      f.malla.visible = dx * dx + dy * dy + dz * dz < f.alcance * f.alcance;
     }
   }
 

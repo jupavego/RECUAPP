@@ -85,9 +85,12 @@ function ajustar(respuesta, url, origen) {
       // Location inválida: se deja como vino.
     }
   }
-  // T11: Pages no distingue «?v=» y marca toda /data/ como immutable; lo que llegue sin la huella no debe quedar
-  // guardado un año (en Vercel la regla ya exige ?v=). No toca nada fuera de /data/ (ni Supabase, que va por su dominio).
-  if (origen === 'pages' && url.pathname.startsWith('/data/') && !url.searchParams.has('v')) {
+  // T11: lo que llegue a /data/ sin la huella «?v=» se revalida siempre, venga de donde venga:
+  // - Pages no distingue «?v=» y marca toda /data/ como immutable (un año);
+  // - en Vercel la regla ya responde max-age=0, pero Cloudflare guarda en su caché los .jpg y .bin (extensiones
+  //   cacheables por defecto) y el «Browser Cache TTL» de la zona reescribía la cabecera a max-age=14400 (4 h).
+  // No toca nada fuera de /data/ (ni Supabase, que va por su dominio) ni lo que trae ?v= (immutable, correcto).
+  if (url.pathname.startsWith('/data/') && !url.searchParams.has('v')) {
     r.headers.set('cache-control', 'public, max-age=0, must-revalidate');
   }
   r.headers.set('x-recuapp-origen', origen);

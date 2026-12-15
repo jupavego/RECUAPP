@@ -45,7 +45,8 @@ export class AdminAportesComponent implements OnInit {
     && (!this.fTipo() || a.tipo === this.fTipo())));
 
   readonly porEstado = computed(() => {
-    const c: Record<string, number> = {};
+    // Partial: un estado sin aportes no tiene clave (la plantilla lo muestra como 0 con ?? 0)
+    const c: Partial<Record<string, number>> = {};
     for (const a of this.aportes()) c[a.estado] = (c[a.estado] ?? 0) + 1;
     return c;
   });

@@ -99,9 +99,13 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
   private animacion = 0;
   private aura: Aura | null = null;
   private icono: ReturnType<typeof crearIcono> | null = null;
-  private reloj = new THREE.Clock();
+  private reloj = new THREE.Timer();   // THREE.Clock está obsoleto desde r183
   private sol!: THREE.DirectionalLight;
   private triangulos = 0;
+  /** Descarga en curso del avión (.glb): se cancela al cambiar de modelo o cerrar el catálogo. */
+  private cargaAvion: THREE.LoadingManager | null = null;
+  /** La página se está descargando: lo que se corte entonces no es un fallo que avisar. */
+  private saliendo = false;
 
   /**
    * El bucle de dibujo y los controles del visor corren fuera de la zona de Angular: cada cuadro y cada movimiento del
@@ -158,6 +162,9 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     const vista = new IntersectionObserver(([e]) => visible = e.isIntersecting);
     vista.observe(el);
     this.destroyRef.onDestroy(() => vista.disconnect());
+    const alSalir = () => { this.saliendo = true; };
+    window.addEventListener('pagehide', alSalir);
+    this.destroyRef.onDestroy(() => window.removeEventListener('pagehide', alSalir));
     const bucle = () => {
       this.animacion = requestAnimationFrame(bucle);
       if (!visible) return;
@@ -165,6 +172,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
       this.animarAura();
       this.renderer.render(this.escena, this.camara);
     };
+    this.reloj.reset();   // el tiempo del neón arranca con el primer cuadro, como hacía Clock
     bucle();
 
     this.destroyRef.onDestroy(() => {
@@ -204,7 +212,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
 
   /** El neón pulsa y el icono flota sin tapar el edificio, con un tamaño que se lee igual a cualquier distancia. */
   private animarAura(): void {
-    const t = this.reloj.getElapsedTime();
+    const t = this.reloj.update().getElapsed();
     this.aura?.animar(t);
     if (this.icono) this.icono.animar(t, this.camara, tamanoIcono(Math.hypot(this.camara.position.x - this.icono.x, this.camara.position.y - this.icono.cima, this.camara.position.z - this.icono.z)), true);
   }
@@ -213,6 +221,8 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     this.aura?.dispose();
     this.icono?.dispose();
     this.aura = this.icono = null;
+    this.cargaAvion?.abort();
+    this.cargaAvion = null;
     if (!this.modelo) return;
     this.escena.remove(this.modelo);
     this.modelo.traverse(o => {
@@ -243,7 +253,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
       grupo.add(losa);
     }
     for (const p of m.piezas) {
-      const malla = new THREE.Mesh(p.g, new THREE.MeshStandardMaterial({ color: p.color, map: p.mapa, alphaTest: p.calado ? 0.5 : 0, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
+      const malla = new THREE.Mesh(p.g, new THREE.MeshStandardMaterial({ color: p.color, map: p.mapa ?? null, alphaTest: p.calado ? 0.5 : 0, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
       malla.castShadow = true;
       malla.receiveShadow = true;
       grupo.add(malla);
@@ -264,13 +274,20 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     this.modelo = grupo;
     this.encuadrar(tam);
     if (v.nombre === 'Avión') {
-      // el Boeing 787 es un modelo .glb: se carga aparte y se deja en el aire, sobre la plataforma
-      new GLTFLoader().load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => {
+      // el Boeing 787 es un modelo .glb: se carga aparte y se deja en el aire, sobre la plataforma. Si se cambia de modelo
+      // o se cierra el catálogo antes de que llegue, la descarga se cancela sin ruido; un fallo real queda como aviso.
+      const gestor = this.cargaAvion = new THREE.LoadingManager();
+      new GLTFLoader(gestor).load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => {
         if (this.modelo !== grupo) return;
+        this.cargaAvion = null;
         const caja = new THREE.Box3().setFromObject(gltf.scene);
         gltf.scene.position.y = 8 - caja.min.y;
         grupo.add(gltf.scene);
         this.encuadrar(caja.getSize(new THREE.Vector3()).setY(caja.getSize(new THREE.Vector3()).y + 8));
+      }, undefined, err => {
+        if (this.cargaAvion !== gestor || this.saliendo) return;
+        this.cargaAvion = null;
+        console.warn('[catálogo] no se pudo cargar el modelo del avión:', err);
       });
     }
   }

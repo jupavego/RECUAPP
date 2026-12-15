@@ -1,0 +1,1978 @@
+{
+ "fecha": "2026-12-15 02:29",
+ "modo": "vistas",
+ "dist": "dist/t30-dev/browser",
+ "plataforma": "movil",
+ "freno_cpu": 4,
+ "vistas": {
+  "3d-01-general": {
+   "triangulosCargados": 13900847,
+   "trisAhora": 5511263,
+   "llamadasAhora": 347,
+   "mallas": 5861,
+   "geometriaMB": 360.8,
+   "infoTriangulos": 2,
+   "infoLlamadas": 1,
+   "capas": [
+    {
+     "capa": "árboles",
+     "mallas": 3629,
+     "triangulos": 3325532,
+     "trisAhora": 871843,
+     "llamadasAhora": 111,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "ríos",
+     "mallas": 65,
+     "triangulos": 1997706,
+     "trisAhora": 746489,
+     "llamadasAhora": 25,
+     "geometriaMB": 52.4
+    },
+    {
+     "capa": "aceras",
+     "mallas": 2,
+     "triangulos": 1856018,
+     "trisAhora": 934565,
+     "llamadasAhora": 4,
+     "geometriaMB": 45.8
+    },
+    {
+     "capa": "calzada",
+     "mallas": 4,
+     "triangulos": 1600991,
+     "trisAhora": 811723,
+     "llamadasAhora": 8,
+     "geometriaMB": 37.2
+    },
+    {
+     "capa": "edificios",
+     "mallas": 215,
+     "triangulos": 1259552,
+     "trisAhora": 790736,
+     "llamadasAhora": 70,
+     "geometriaMB": 65.5
+    },
+    {
+     "capa": "terreno",
+     "mallas": 91,
+     "triangulos": 828414,
+     "trisAhora": 249142,
+     "llamadasAhora": 32,
+     "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 64
+    },
+    {
+     "capa": "tráfico",
+     "mallas": 14,
+     "triangulos": 625696,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.1
+    },
+    {
+     "capa": "parcelas",
+     "mallas": 2,
+     "triangulos": 331864,
+     "trisAhora": 331864,
+     "llamadasAhora": 2,
+     "geometriaMB": 15.7
+    },
+    {
+     "capa": "franjas",
+     "mallas": 2,
+     "triangulos": 329400,
+     "trisAhora": 149974,
+     "llamadasAhora": 4,
+     "geometriaMB": 9.9
+    },
+    {
+     "capa": "cantera",
+     "mallas": 3,
+     "triangulos": 249608,
+     "trisAhora": 124808,
+     "llamadasAhora": 2,
+     "geometriaMB": 4.1
+    },
+    {
+     "capa": "jardines",
+     "mallas": 49,
+     "triangulos": 213259,
+     "trisAhora": 164222,
+     "llamadasAhora": 26,
+     "geometriaMB": 6.9
+    },
+    {
+     "capa": "auras",
+     "mallas": 4,
+     "triangulos": 191564,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "vías",
+     "mallas": 9,
+     "triangulos": 156106,
+     "trisAhora": 156106,
+     "llamadasAhora": 9,
+     "geometriaMB": 3.9
+    },
+    {
+     "capa": "redes",
+     "mallas": 295,
+     "triangulos": 96224,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "equipamientos",
+     "mallas": 1,
+     "triangulos": 67878,
+     "trisAhora": 67878,
+     "llamadasAhora": 1,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "avión",
+     "mallas": 30,
+     "triangulos": 25417,
+     "trisAhora": 25415,
+     "llamadasAhora": 29,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "estructuras viales",
+     "mallas": 1,
+     "triangulos": 23954,
+     "trisAhora": 23954,
+     "llamadasAhora": 1,
+     "geometriaMB": 2.2
+    },
+    {
+     "capa": "puentes",
+     "mallas": 3,
+     "triangulos": 19152,
+     "trisAhora": 19152,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.8
+    },
+    {
+     "capa": "industrias",
+     "mallas": 1,
+     "triangulos": 14760,
+     "trisAhora": 14760,
+     "llamadasAhora": 1,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "piscinas",
+     "mallas": 2,
+     "triangulos": 11574,
+     "trisAhora": 11574,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "tanques",
+     "mallas": 1,
+     "triangulos": 11200,
+     "trisAhora": 11200,
+     "llamadasAhora": 1,
+     "geometriaMB": 1.2
+    },
+    {
+     "capa": "pájaros",
+     "mallas": 1,
+     "triangulos": 3311,
+     "trisAhora": 3311,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "señalización",
+     "mallas": 11,
+     "triangulos": 1548,
+     "trisAhora": 1544,
+     "llamadasAhora": 10,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "canchas",
+     "mallas": 3,
+     "triangulos": 999,
+     "trisAhora": 999,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "borde municipal",
+     "mallas": 2,
+     "triangulos": 454,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "pines",
+     "mallas": 209,
+     "triangulos": 418,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "halos de ríos",
+     "mallas": 9,
+     "triangulos": 114,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 5.7
+    },
+    {
+     "capa": "cielo",
+     "mallas": 2,
+     "triangulos": 4,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "humo",
+     "mallas": 1,
+     "triangulos": 2,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    }
+   ],
+   "cuadro": {
+    "msMediana": 29.7,
+    "msP90": 32.8,
+    "msMin": 27,
+    "gpuTriangulos": 5948695,
+    "gpuLlamadas": 351
+   },
+   "niveles": {
+    "arbolesCompletos": 0,
+    "arbolesMedios": 0,
+    "arbolesSimples": 64,
+    "bloquesSimples": 166,
+    "teselasArboles": 1730,
+    "vehiculosCompletos": 0,
+    "vehiculosSimples": 0,
+    "vehiculosTotal": 456
+   }
+  },
+  "3d-02-parque-catedral": {
+   "triangulosCargados": 13356483,
+   "trisAhora": 1504230,
+   "llamadasAhora": 194,
+   "mallas": 5861,
+   "geometriaMB": 360.8,
+   "infoTriangulos": 2,
+   "infoLlamadas": 1,
+   "capas": [
+    {
+     "capa": "árboles",
+     "mallas": 3629,
+     "triangulos": 3325532,
+     "trisAhora": 146160,
+     "llamadasAhora": 96,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "ríos",
+     "mallas": 65,
+     "triangulos": 1997706,
+     "trisAhora": 27424,
+     "llamadasAhora": 7,
+     "geometriaMB": 52.4
+    },
+    {
+     "capa": "aceras",
+     "mallas": 2,
+     "triangulos": 1856018,
+     "trisAhora": 117999,
+     "llamadasAhora": 3,
+     "geometriaMB": 45.8
+    },
+    {
+     "capa": "calzada",
+     "mallas": 4,
+     "triangulos": 1600991,
+     "trisAhora": 137378,
+     "llamadasAhora": 5,
+     "geometriaMB": 37.2
+    },
+    {
+     "capa": "edificios",
+     "mallas": 215,
+     "triangulos": 1259552,
+     "trisAhora": 411591,
+     "llamadasAhora": 16,
+     "geometriaMB": 65.5
+    },
+    {
+     "capa": "terreno",
+     "mallas": 91,
+     "triangulos": 828414,
+     "trisAhora": 77110,
+     "llamadasAhora": 11,
+     "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 13344,
+     "llamadasAhora": 2,
+     "geometriaMB": 64
+    },
+    {
+     "capa": "parcelas",
+     "mallas": 2,
+     "triangulos": 331864,
+     "trisAhora": 0,
+     "llamadasAhora": 2,
+     "geometriaMB": 15.7
+    },
+    {
+     "capa": "franjas",
+     "mallas": 2,
+     "triangulos": 329400,
+     "trisAhora": 5947,
+     "llamadasAhora": 3,
+     "geometriaMB": 9.9
+    },
+    {
+     "capa": "cantera",
+     "mallas": 3,
+     "triangulos": 249608,
+     "trisAhora": 124800,
+     "llamadasAhora": 1,
+     "geometriaMB": 4.1
+    },
+    {
+     "capa": "jardines",
+     "mallas": 49,
+     "triangulos": 213259,
+     "trisAhora": 65174,
+     "llamadasAhora": 7,
+     "geometriaMB": 6.9
+    },
+    {
+     "capa": "auras",
+     "mallas": 4,
+     "triangulos": 191564,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "vías",
+     "mallas": 9,
+     "triangulos": 156106,
+     "trisAhora": 156106,
+     "llamadasAhora": 9,
+     "geometriaMB": 3.9
+    },
+    {
+     "capa": "redes",
+     "mallas": 295,
+     "triangulos": 96224,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "gente",
+     "mallas": 4,
+     "triangulos": 80024,
+     "trisAhora": 80024,
+     "llamadasAhora": 4,
+     "geometriaMB": 0.4
+    },
+    {
+     "capa": "equipamientos",
+     "mallas": 1,
+     "triangulos": 67878,
+     "trisAhora": 67878,
+     "llamadasAhora": 1,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "avión",
+     "mallas": 30,
+     "triangulos": 25417,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "estructuras viales",
+     "mallas": 1,
+     "triangulos": 23954,
+     "trisAhora": 23954,
+     "llamadasAhora": 1,
+     "geometriaMB": 2.2
+    },
+    {
+     "capa": "puentes",
+     "mallas": 3,
+     "triangulos": 19152,
+     "trisAhora": 19152,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.8
+    },
+    {
+     "capa": "industrias",
+     "mallas": 1,
+     "triangulos": 14760,
+     "trisAhora": 14760,
+     "llamadasAhora": 1,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "piscinas",
+     "mallas": 2,
+     "triangulos": 11574,
+     "trisAhora": 11574,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "tanques",
+     "mallas": 1,
+     "triangulos": 11200,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.2
+    },
+    {
+     "capa": "pájaros",
+     "mallas": 1,
+     "triangulos": 3311,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "señalización",
+     "mallas": 11,
+     "triangulos": 1548,
+     "trisAhora": 1544,
+     "llamadasAhora": 10,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "tráfico",
+     "mallas": 14,
+     "triangulos": 1308,
+     "trisAhora": 1308,
+     "llamadasAhora": 5,
+     "geometriaMB": 1.1
+    },
+    {
+     "capa": "canchas",
+     "mallas": 3,
+     "triangulos": 999,
+     "trisAhora": 997,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "borde municipal",
+     "mallas": 2,
+     "triangulos": 454,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "pines",
+     "mallas": 209,
+     "triangulos": 418,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "halos de ríos",
+     "mallas": 9,
+     "triangulos": 114,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 5.7
+    },
+    {
+     "capa": "cielo",
+     "mallas": 2,
+     "triangulos": 4,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "humo",
+     "mallas": 1,
+     "triangulos": 2,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    }
+   ],
+   "cuadro": {
+    "msMediana": 25.9,
+    "msP90": 27.5,
+    "msMin": 20.7,
+    "gpuTriangulos": 1671994,
+    "gpuLlamadas": 195
+   },
+   "niveles": {
+    "arbolesCompletos": 493,
+    "arbolesMedios": 0,
+    "arbolesSimples": 710,
+    "bloquesSimples": 81,
+    "teselasArboles": 1730,
+    "vehiculosCompletos": 1,
+    "vehiculosSimples": 23,
+    "vehiculosTotal": 456
+   }
+  },
+  "3d-03-la-holanda": {
+   "triangulosCargados": 13275151,
+   "trisAhora": 574719,
+   "llamadasAhora": 108,
+   "mallas": 5861,
+   "geometriaMB": 360.8,
+   "infoTriangulos": 2,
+   "infoLlamadas": 1,
+   "capas": [
+    {
+     "capa": "árboles",
+     "mallas": 3629,
+     "triangulos": 3325532,
+     "trisAhora": 17836,
+     "llamadasAhora": 45,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "ríos",
+     "mallas": 65,
+     "triangulos": 1997706,
+     "trisAhora": 121850,
+     "llamadasAhora": 3,
+     "geometriaMB": 52.4
+    },
+    {
+     "capa": "aceras",
+     "mallas": 2,
+     "triangulos": 1856018,
+     "trisAhora": 30181,
+     "llamadasAhora": 2,
+     "geometriaMB": 45.8
+    },
+    {
+     "capa": "calzada",
+     "mallas": 4,
+     "triangulos": 1600991,
+     "trisAhora": 24693,
+     "llamadasAhora": 4,
+     "geometriaMB": 37.2
+    },
+    {
+     "capa": "edificios",
+     "mallas": 215,
+     "triangulos": 1259552,
+     "trisAhora": 10886,
+     "llamadasAhora": 14,
+     "geometriaMB": 65.5
+    },
+    {
+     "capa": "terreno",
+     "mallas": 91,
+     "triangulos": 828414,
+     "trisAhora": 61974,
+     "llamadasAhora": 9,
+     "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 64
+    },
+    {
+     "capa": "parcelas",
+     "mallas": 2,
+     "triangulos": 331864,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 15.7
+    },
+    {
+     "capa": "franjas",
+     "mallas": 2,
+     "triangulos": 329400,
+     "trisAhora": 6476,
+     "llamadasAhora": 2,
+     "geometriaMB": 9.9
+    },
+    {
+     "capa": "cantera",
+     "mallas": 3,
+     "triangulos": 249608,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 4.1
+    },
+    {
+     "capa": "jardines",
+     "mallas": 49,
+     "triangulos": 213259,
+     "trisAhora": 4996,
+     "llamadasAhora": 4,
+     "geometriaMB": 6.9
+    },
+    {
+     "capa": "auras",
+     "mallas": 4,
+     "triangulos": 191564,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "vías",
+     "mallas": 9,
+     "triangulos": 156106,
+     "trisAhora": 156106,
+     "llamadasAhora": 9,
+     "geometriaMB": 3.9
+    },
+    {
+     "capa": "redes",
+     "mallas": 295,
+     "triangulos": 96224,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "equipamientos",
+     "mallas": 1,
+     "triangulos": 67878,
+     "trisAhora": 67878,
+     "llamadasAhora": 1,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "avión",
+     "mallas": 30,
+     "triangulos": 25417,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "estructuras viales",
+     "mallas": 1,
+     "triangulos": 23954,
+     "trisAhora": 23954,
+     "llamadasAhora": 1,
+     "geometriaMB": 2.2
+    },
+    {
+     "capa": "puentes",
+     "mallas": 3,
+     "triangulos": 19152,
+     "trisAhora": 19152,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.8
+    },
+    {
+     "capa": "industrias",
+     "mallas": 1,
+     "triangulos": 14760,
+     "trisAhora": 14760,
+     "llamadasAhora": 1,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "piscinas",
+     "mallas": 2,
+     "triangulos": 11574,
+     "trisAhora": 11574,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "tanques",
+     "mallas": 1,
+     "triangulos": 11200,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.2
+    },
+    {
+     "capa": "pájaros",
+     "mallas": 1,
+     "triangulos": 3311,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "señalización",
+     "mallas": 11,
+     "triangulos": 1548,
+     "trisAhora": 1400,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "canchas",
+     "mallas": 3,
+     "triangulos": 999,
+     "trisAhora": 997,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "borde municipal",
+     "mallas": 2,
+     "triangulos": 454,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "pines",
+     "mallas": 209,
+     "triangulos": 418,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "halos de ríos",
+     "mallas": 9,
+     "triangulos": 114,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 5.7
+    },
+    {
+     "capa": "cielo",
+     "mallas": 2,
+     "triangulos": 4,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "humo",
+     "mallas": 1,
+     "triangulos": 2,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    }
+   ],
+   "cuadro": {
+    "msMediana": 19.6,
+    "msP90": 20.6,
+    "msMin": 17,
+    "gpuTriangulos": 577903,
+    "gpuLlamadas": 105
+   },
+   "niveles": {
+    "arbolesCompletos": 346,
+    "arbolesMedios": 0,
+    "arbolesSimples": 479,
+    "bloquesSimples": 101,
+    "teselasArboles": 1730,
+    "vehiculosCompletos": 0,
+    "vehiculosSimples": 0,
+    "vehiculosTotal": 456
+   }
+  },
+  "3d-04-peaje-trapiche": {
+   "triangulosCargados": 13277863,
+   "trisAhora": 1057406,
+   "llamadasAhora": 221,
+   "mallas": 5861,
+   "geometriaMB": 360.8,
+   "infoTriangulos": 1061144,
+   "infoLlamadas": 220,
+   "capas": [
+    {
+     "capa": "árboles",
+     "mallas": 3629,
+     "triangulos": 3325532,
+     "trisAhora": 102982,
+     "llamadasAhora": 117,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "ríos",
+     "mallas": 65,
+     "triangulos": 1997706,
+     "trisAhora": 137993,
+     "llamadasAhora": 7,
+     "geometriaMB": 52.4
+    },
+    {
+     "capa": "aceras",
+     "mallas": 2,
+     "triangulos": 1856018,
+     "trisAhora": 105603,
+     "llamadasAhora": 4,
+     "geometriaMB": 45.8
+    },
+    {
+     "capa": "calzada",
+     "mallas": 4,
+     "triangulos": 1600991,
+     "trisAhora": 79897,
+     "llamadasAhora": 7,
+     "geometriaMB": 37.2
+    },
+    {
+     "capa": "edificios",
+     "mallas": 215,
+     "triangulos": 1259552,
+     "trisAhora": 177302,
+     "llamadasAhora": 28,
+     "geometriaMB": 65.5
+    },
+    {
+     "capa": "terreno",
+     "mallas": 91,
+     "triangulos": 828414,
+     "trisAhora": 93878,
+     "llamadasAhora": 13,
+     "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 556,
+     "llamadasAhora": 4,
+     "geometriaMB": 64
+    },
+    {
+     "capa": "parcelas",
+     "mallas": 2,
+     "triangulos": 331864,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 15.7
+    },
+    {
+     "capa": "franjas",
+     "mallas": 2,
+     "triangulos": 329400,
+     "trisAhora": 30935,
+     "llamadasAhora": 4,
+     "geometriaMB": 9.9
+    },
+    {
+     "capa": "cantera",
+     "mallas": 3,
+     "triangulos": 249608,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 4.1
+    },
+    {
+     "capa": "jardines",
+     "mallas": 49,
+     "triangulos": 213259,
+     "trisAhora": 29721,
+     "llamadasAhora": 5,
+     "geometriaMB": 6.9
+    },
+    {
+     "capa": "auras",
+     "mallas": 4,
+     "triangulos": 191564,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "vías",
+     "mallas": 9,
+     "triangulos": 156106,
+     "trisAhora": 156106,
+     "llamadasAhora": 9,
+     "geometriaMB": 3.9
+    },
+    {
+     "capa": "redes",
+     "mallas": 295,
+     "triangulos": 96224,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "equipamientos",
+     "mallas": 1,
+     "triangulos": 67878,
+     "trisAhora": 67878,
+     "llamadasAhora": 1,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "avión",
+     "mallas": 30,
+     "triangulos": 25417,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "estructuras viales",
+     "mallas": 1,
+     "triangulos": 23954,
+     "trisAhora": 23954,
+     "llamadasAhora": 1,
+     "geometriaMB": 2.2
+    },
+    {
+     "capa": "puentes",
+     "mallas": 3,
+     "triangulos": 19152,
+     "trisAhora": 19152,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.8
+    },
+    {
+     "capa": "industrias",
+     "mallas": 1,
+     "triangulos": 14760,
+     "trisAhora": 14760,
+     "llamadasAhora": 1,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "piscinas",
+     "mallas": 2,
+     "triangulos": 11574,
+     "trisAhora": 11574,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "tanques",
+     "mallas": 1,
+     "triangulos": 11200,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.2
+    },
+    {
+     "capa": "pájaros",
+     "mallas": 1,
+     "triangulos": 3311,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "gente",
+     "mallas": 4,
+     "triangulos": 1608,
+     "trisAhora": 1608,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.4
+    },
+    {
+     "capa": "señalización",
+     "mallas": 11,
+     "triangulos": 1548,
+     "trisAhora": 1400,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "tráfico",
+     "mallas": 14,
+     "triangulos": 1104,
+     "trisAhora": 1104,
+     "llamadasAhora": 5,
+     "geometriaMB": 1.1
+    },
+    {
+     "capa": "canchas",
+     "mallas": 3,
+     "triangulos": 999,
+     "trisAhora": 997,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "borde municipal",
+     "mallas": 2,
+     "triangulos": 454,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "pines",
+     "mallas": 209,
+     "triangulos": 418,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "halos de ríos",
+     "mallas": 9,
+     "triangulos": 114,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 5.7
+    },
+    {
+     "capa": "cielo",
+     "mallas": 2,
+     "triangulos": 4,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "humo",
+     "mallas": 1,
+     "triangulos": 2,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    }
+   ],
+   "cuadro": {
+    "msMediana": 25.9,
+    "msP90": 28.5,
+    "msMin": 23.2,
+    "gpuTriangulos": 1061146,
+    "gpuLlamadas": 221
+   },
+   "niveles": {
+    "arbolesCompletos": 461,
+    "arbolesMedios": 0,
+    "arbolesSimples": 704,
+    "bloquesSimples": 77,
+    "teselasArboles": 1730,
+    "vehiculosCompletos": 1,
+    "vehiculosSimples": 6,
+    "vehiculosTotal": 456
+   }
+  },
+  "3d-05-cantera": {
+   "triangulosCargados": 13275379,
+   "trisAhora": 1417546,
+   "llamadasAhora": 186,
+   "mallas": 5861,
+   "geometriaMB": 360.8,
+   "infoTriangulos": 1420768,
+   "infoLlamadas": 183,
+   "capas": [
+    {
+     "capa": "árboles",
+     "mallas": 3629,
+     "triangulos": 3325532,
+     "trisAhora": 111348,
+     "llamadasAhora": 99,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "ríos",
+     "mallas": 65,
+     "triangulos": 1997706,
+     "trisAhora": 58624,
+     "llamadasAhora": 7,
+     "geometriaMB": 52.4
+    },
+    {
+     "capa": "aceras",
+     "mallas": 2,
+     "triangulos": 1856018,
+     "trisAhora": 114446,
+     "llamadasAhora": 3,
+     "geometriaMB": 45.8
+    },
+    {
+     "capa": "calzada",
+     "mallas": 4,
+     "triangulos": 1600991,
+     "trisAhora": 132796,
+     "llamadasAhora": 5,
+     "geometriaMB": 37.2
+    },
+    {
+     "capa": "edificios",
+     "mallas": 215,
+     "triangulos": 1259552,
+     "trisAhora": 420079,
+     "llamadasAhora": 17,
+     "geometriaMB": 65.5
+    },
+    {
+     "capa": "terreno",
+     "mallas": 91,
+     "triangulos": 828414,
+     "trisAhora": 68918,
+     "llamadasAhora": 10,
+     "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 64
+    },
+    {
+     "capa": "parcelas",
+     "mallas": 2,
+     "triangulos": 331864,
+     "trisAhora": 0,
+     "llamadasAhora": 2,
+     "geometriaMB": 15.7
+    },
+    {
+     "capa": "franjas",
+     "mallas": 2,
+     "triangulos": 329400,
+     "trisAhora": 13855,
+     "llamadasAhora": 2,
+     "geometriaMB": 9.9
+    },
+    {
+     "capa": "cantera",
+     "mallas": 3,
+     "triangulos": 249608,
+     "trisAhora": 124808,
+     "llamadasAhora": 2,
+     "geometriaMB": 4.1
+    },
+    {
+     "capa": "jardines",
+     "mallas": 49,
+     "triangulos": 213259,
+     "trisAhora": 76617,
+     "llamadasAhora": 10,
+     "geometriaMB": 6.9
+    },
+    {
+     "capa": "auras",
+     "mallas": 4,
+     "triangulos": 191564,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "vías",
+     "mallas": 9,
+     "triangulos": 156106,
+     "trisAhora": 156106,
+     "llamadasAhora": 9,
+     "geometriaMB": 3.9
+    },
+    {
+     "capa": "redes",
+     "mallas": 295,
+     "triangulos": 96224,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "equipamientos",
+     "mallas": 1,
+     "triangulos": 67878,
+     "trisAhora": 67878,
+     "llamadasAhora": 1,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "avión",
+     "mallas": 30,
+     "triangulos": 25417,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "estructuras viales",
+     "mallas": 1,
+     "triangulos": 23954,
+     "trisAhora": 23954,
+     "llamadasAhora": 1,
+     "geometriaMB": 2.2
+    },
+    {
+     "capa": "puentes",
+     "mallas": 3,
+     "triangulos": 19152,
+     "trisAhora": 19152,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.8
+    },
+    {
+     "capa": "industrias",
+     "mallas": 1,
+     "triangulos": 14760,
+     "trisAhora": 14760,
+     "llamadasAhora": 1,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "piscinas",
+     "mallas": 2,
+     "triangulos": 11574,
+     "trisAhora": 11574,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "tanques",
+     "mallas": 1,
+     "triangulos": 11200,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.2
+    },
+    {
+     "capa": "pájaros",
+     "mallas": 1,
+     "triangulos": 3311,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "señalización",
+     "mallas": 11,
+     "triangulos": 1548,
+     "trisAhora": 1400,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "canchas",
+     "mallas": 3,
+     "triangulos": 999,
+     "trisAhora": 997,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "borde municipal",
+     "mallas": 2,
+     "triangulos": 454,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "pines",
+     "mallas": 209,
+     "triangulos": 418,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "tráfico",
+     "mallas": 14,
+     "triangulos": 228,
+     "trisAhora": 228,
+     "llamadasAhora": 4,
+     "geometriaMB": 1.1
+    },
+    {
+     "capa": "halos de ríos",
+     "mallas": 9,
+     "triangulos": 114,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 5.7
+    },
+    {
+     "capa": "cielo",
+     "mallas": 2,
+     "triangulos": 4,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "humo",
+     "mallas": 1,
+     "triangulos": 2,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    }
+   ],
+   "cuadro": {
+    "msMediana": 23,
+    "msP90": 25.3,
+    "msMin": 17.4,
+    "gpuTriangulos": 1420772,
+    "gpuLlamadas": 185
+   },
+   "niveles": {
+    "arbolesCompletos": 477,
+    "arbolesMedios": 0,
+    "arbolesSimples": 772,
+    "bloquesSimples": 78,
+    "teselasArboles": 1730,
+    "vehiculosCompletos": 0,
+    "vehiculosSimples": 19,
+    "vehiculosTotal": 456
+   }
+  },
+  "3d-06-vereda-alta-el-yarumo": {
+   "triangulosCargados": 13275151,
+   "trisAhora": 664871,
+   "llamadasAhora": 141,
+   "mallas": 5861,
+   "geometriaMB": 360.8,
+   "infoTriangulos": 668049,
+   "infoLlamadas": 137,
+   "capas": [
+    {
+     "capa": "árboles",
+     "mallas": 3629,
+     "triangulos": 3325532,
+     "trisAhora": 27727,
+     "llamadasAhora": 73,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "ríos",
+     "mallas": 65,
+     "triangulos": 1997706,
+     "trisAhora": 84497,
+     "llamadasAhora": 5,
+     "geometriaMB": 52.4
+    },
+    {
+     "capa": "aceras",
+     "mallas": 2,
+     "triangulos": 1856018,
+     "trisAhora": 90033,
+     "llamadasAhora": 2,
+     "geometriaMB": 45.8
+    },
+    {
+     "capa": "calzada",
+     "mallas": 4,
+     "triangulos": 1600991,
+     "trisAhora": 59022,
+     "llamadasAhora": 4,
+     "geometriaMB": 37.2
+    },
+    {
+     "capa": "edificios",
+     "mallas": 215,
+     "triangulos": 1259552,
+     "trisAhora": 32479,
+     "llamadasAhora": 16,
+     "geometriaMB": 65.5
+    },
+    {
+     "capa": "terreno",
+     "mallas": 91,
+     "triangulos": 828414,
+     "trisAhora": 61974,
+     "llamadasAhora": 9,
+     "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 64
+    },
+    {
+     "capa": "parcelas",
+     "mallas": 2,
+     "triangulos": 331864,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 15.7
+    },
+    {
+     "capa": "franjas",
+     "mallas": 2,
+     "triangulos": 329400,
+     "trisAhora": 13978,
+     "llamadasAhora": 2,
+     "geometriaMB": 9.9
+    },
+    {
+     "capa": "cantera",
+     "mallas": 3,
+     "triangulos": 249608,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 4.1
+    },
+    {
+     "capa": "jardines",
+     "mallas": 49,
+     "triangulos": 213259,
+     "trisAhora": 14094,
+     "llamadasAhora": 6,
+     "geometriaMB": 6.9
+    },
+    {
+     "capa": "auras",
+     "mallas": 4,
+     "triangulos": 191564,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "vías",
+     "mallas": 9,
+     "triangulos": 156106,
+     "trisAhora": 156106,
+     "llamadasAhora": 9,
+     "geometriaMB": 3.9
+    },
+    {
+     "capa": "redes",
+     "mallas": 295,
+     "triangulos": 96224,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "equipamientos",
+     "mallas": 1,
+     "triangulos": 67878,
+     "trisAhora": 67878,
+     "llamadasAhora": 1,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "avión",
+     "mallas": 30,
+     "triangulos": 25417,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "estructuras viales",
+     "mallas": 1,
+     "triangulos": 23954,
+     "trisAhora": 23954,
+     "llamadasAhora": 1,
+     "geometriaMB": 2.2
+    },
+    {
+     "capa": "puentes",
+     "mallas": 3,
+     "triangulos": 19152,
+     "trisAhora": 19152,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.8
+    },
+    {
+     "capa": "industrias",
+     "mallas": 1,
+     "triangulos": 14760,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "piscinas",
+     "mallas": 2,
+     "triangulos": 11574,
+     "trisAhora": 11574,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "tanques",
+     "mallas": 1,
+     "triangulos": 11200,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.2
+    },
+    {
+     "capa": "pájaros",
+     "mallas": 1,
+     "triangulos": 3311,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "señalización",
+     "mallas": 11,
+     "triangulos": 1548,
+     "trisAhora": 1400,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "canchas",
+     "mallas": 3,
+     "triangulos": 999,
+     "trisAhora": 997,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "borde municipal",
+     "mallas": 2,
+     "triangulos": 454,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "pines",
+     "mallas": 209,
+     "triangulos": 418,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "halos de ríos",
+     "mallas": 9,
+     "triangulos": 114,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 5.7
+    },
+    {
+     "capa": "cielo",
+     "mallas": 2,
+     "triangulos": 4,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "humo",
+     "mallas": 1,
+     "triangulos": 2,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    }
+   ],
+   "cuadro": {
+    "msMediana": 20.4,
+    "msP90": 23,
+    "msMin": 18.2,
+    "gpuTriangulos": 832607,
+    "gpuLlamadas": 141
+   },
+   "niveles": {
+    "arbolesCompletos": 376,
+    "arbolesMedios": 0,
+    "arbolesSimples": 436,
+    "bloquesSimples": 105,
+    "teselasArboles": 1730,
+    "vehiculosCompletos": 0,
+    "vehiculosSimples": 0,
+    "vehiculosTotal": 456
+   }
+  },
+  "3d-08-calle-parque": {
+   "triangulosCargados": 13356407,
+   "trisAhora": 2598560,
+   "llamadasAhora": 314,
+   "mallas": 5861,
+   "geometriaMB": 360.8,
+   "infoTriangulos": 2,
+   "infoLlamadas": 1,
+   "capas": [
+    {
+     "capa": "árboles",
+     "mallas": 3629,
+     "triangulos": 3325532,
+     "trisAhora": 224173,
+     "llamadasAhora": 181,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "ríos",
+     "mallas": 65,
+     "triangulos": 1997706,
+     "trisAhora": 221717,
+     "llamadasAhora": 5,
+     "geometriaMB": 52.4
+    },
+    {
+     "capa": "aceras",
+     "mallas": 2,
+     "triangulos": 1856018,
+     "trisAhora": 418328,
+     "llamadasAhora": 4,
+     "geometriaMB": 45.8
+    },
+    {
+     "capa": "calzada",
+     "mallas": 4,
+     "triangulos": 1600991,
+     "trisAhora": 361230,
+     "llamadasAhora": 6,
+     "geometriaMB": 37.2
+    },
+    {
+     "capa": "edificios",
+     "mallas": 215,
+     "triangulos": 1259552,
+     "trisAhora": 552892,
+     "llamadasAhora": 40,
+     "geometriaMB": 65.5
+    },
+    {
+     "capa": "terreno",
+     "mallas": 91,
+     "triangulos": 828414,
+     "trisAhora": 135094,
+     "llamadasAhora": 19,
+     "geometriaMB": 23.7
+    },
+    {
+     "capa": "fachadas",
+     "mallas": 1196,
+     "triangulos": 658128,
+     "trisAhora": 28346,
+     "llamadasAhora": 4,
+     "geometriaMB": 64
+    },
+    {
+     "capa": "parcelas",
+     "mallas": 2,
+     "triangulos": 331864,
+     "trisAhora": 12877,
+     "llamadasAhora": 2,
+     "geometriaMB": 15.7
+    },
+    {
+     "capa": "franjas",
+     "mallas": 2,
+     "triangulos": 329400,
+     "trisAhora": 66235,
+     "llamadasAhora": 4,
+     "geometriaMB": 9.9
+    },
+    {
+     "capa": "cantera",
+     "mallas": 3,
+     "triangulos": 249608,
+     "trisAhora": 124800,
+     "llamadasAhora": 1,
+     "geometriaMB": 4.1
+    },
+    {
+     "capa": "jardines",
+     "mallas": 49,
+     "triangulos": 213259,
+     "trisAhora": 72468,
+     "llamadasAhora": 9,
+     "geometriaMB": 6.9
+    },
+    {
+     "capa": "auras",
+     "mallas": 4,
+     "triangulos": 191564,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "vías",
+     "mallas": 9,
+     "triangulos": 156106,
+     "trisAhora": 156106,
+     "llamadasAhora": 9,
+     "geometriaMB": 3.9
+    },
+    {
+     "capa": "redes",
+     "mallas": 295,
+     "triangulos": 96224,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "gente",
+     "mallas": 4,
+     "triangulos": 78288,
+     "trisAhora": 78288,
+     "llamadasAhora": 4,
+     "geometriaMB": 0.4
+    },
+    {
+     "capa": "equipamientos",
+     "mallas": 1,
+     "triangulos": 67878,
+     "trisAhora": 67878,
+     "llamadasAhora": 1,
+     "geometriaMB": 7.8
+    },
+    {
+     "capa": "avión",
+     "mallas": 30,
+     "triangulos": 25417,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "estructuras viales",
+     "mallas": 1,
+     "triangulos": 23954,
+     "trisAhora": 23954,
+     "llamadasAhora": 1,
+     "geometriaMB": 2.2
+    },
+    {
+     "capa": "puentes",
+     "mallas": 3,
+     "triangulos": 19152,
+     "trisAhora": 19152,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.8
+    },
+    {
+     "capa": "industrias",
+     "mallas": 1,
+     "triangulos": 14760,
+     "trisAhora": 14760,
+     "llamadasAhora": 1,
+     "geometriaMB": 1.5
+    },
+    {
+     "capa": "piscinas",
+     "mallas": 2,
+     "triangulos": 11574,
+     "trisAhora": 11574,
+     "llamadasAhora": 2,
+     "geometriaMB": 0.7
+    },
+    {
+     "capa": "tanques",
+     "mallas": 1,
+     "triangulos": 11200,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 1.2
+    },
+    {
+     "capa": "pájaros",
+     "mallas": 1,
+     "triangulos": 3311,
+     "trisAhora": 3311,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "tráfico",
+     "mallas": 14,
+     "triangulos": 2968,
+     "trisAhora": 2968,
+     "llamadasAhora": 7,
+     "geometriaMB": 1.1
+    },
+    {
+     "capa": "señalización",
+     "mallas": 11,
+     "triangulos": 1548,
+     "trisAhora": 1404,
+     "llamadasAhora": 4,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "canchas",
+     "mallas": 3,
+     "triangulos": 999,
+     "trisAhora": 999,
+     "llamadasAhora": 3,
+     "geometriaMB": 0.1
+    },
+    {
+     "capa": "borde municipal",
+     "mallas": 2,
+     "triangulos": 454,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "pines",
+     "mallas": 209,
+     "triangulos": 418,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "halos de ríos",
+     "mallas": 9,
+     "triangulos": 114,
+     "trisAhora": 0,
+     "llamadasAhora": 0,
+     "geometriaMB": 5.7
+    },
+    {
+     "capa": "cielo",
+     "mallas": 2,
+     "triangulos": 4,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    },
+    {
+     "capa": "humo",
+     "mallas": 1,
+     "triangulos": 2,
+     "trisAhora": 2,
+     "llamadasAhora": 1,
+     "geometriaMB": 0
+    }
+   ],
+   "cuadro": {
+    "msMediana": 20.7,
+    "msP90": 24.5,
+    "msMin": 12,
+    "gpuTriangulos": 2774876,
+    "gpuLlamadas": 321
+   },
+   "niveles": {
+    "arbolesCompletos": 483,
+    "arbolesMedios": 0,
+    "arbolesSimples": 703,
+    "bloquesSimples": 84,
+    "teselasArboles": 1730,
+    "vehiculosCompletos": 3,
+    "vehiculosSimples": 44,
+    "vehiculosTotal": 456
+   }
+  }
+ },
+ "carga_s": {
+  "primerCuadro": 8.76,
+  "listo": 53.28,
+  "completo": 53.91,
+  "reloj": 54.1
+ },
+ "estado": {
+  "ligero": true,
+  "ratio": 1.5,
+  "lienzo": [
+   585,
+   1176
+  ],
+  "deviceMemory": 4,
+  "punteroGrueso": true,
+  "sombra": 2048,
+  "heapMB": 949.1,
+  "heapPicoMB": 952,
+  "geometrias": 319,
+  "texturas": 33
+ },
+ "heap_tras_gc_mb": 642.3,
+ "estado_tras_vistas": {
+  "ligero": true,
+  "ratio": 1.5,
+  "lienzo": [
+   585,
+   1176
+  ],
+  "deviceMemory": 4,
+  "punteroGrueso": true,
+  "sombra": 2048,
+  "heapMB": 646.8,
+  "heapPicoMB": 952,
+  "geometrias": 2143,
+  "texturas": 35
+ },
+ "fps": {
+  "3d-01-general": {
+   "moviendo": {
+    "fps": 20,
+    "msMediana": 48.9,
+    "msP95": 64.6
+   },
+   "reposo_25_35s": {
+    "fps": 10,
+    "msMediana": 99.9,
+    "msP95": 105.7
+   }
+  },
+  "3d-02-parque-catedral": {
+   "moviendo": {
+    "fps": 22.6,
+    "msMediana": 44,
+    "msP95": 57.1
+   },
+   "reposo_25_35s": {
+    "fps": 10,
+    "msMediana": 100,
+    "msP95": 106.8
+   }
+  }
+ },
+ "estado_final": {
+  "ligero": true,
+  "ratio": 1.5,
+  "lienzo": [
+   585,
+   1176
+  ],
+  "deviceMemory": 4,
+  "punteroGrueso": true,
+  "sombra": 2048,
+  "heapMB": 644.5,
+  "heapPicoMB": 952,
+  "geometrias": 2313,
+  "texturas": 35
+ },
+ "pico_chromium_mb": 2139,
+ "guardian": {
+  "pico_chromium_mb": 2139,
+  "min_disponible_mb": 4841,
+  "abortado": null
+ },
+ "errores": []
+}

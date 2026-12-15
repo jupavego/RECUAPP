@@ -470,7 +470,7 @@ export class PuebloComponent implements AfterViewInit {
   private readonly camara = new THREE.PerspectiveCamera(30, 1, 5, 7000);
   private controles!: OrbitControls;
   private sol!: THREE.DirectionalLight;
-  private readonly reloj = new THREE.Clock();
+  private readonly reloj = new THREE.Timer();   // THREE.Clock está obsoleto desde r183
   private readonly matCache = new Map<string, THREE.MeshStandardMaterial>();
   private readonly desechables: { dispose(): void }[] = [];
   private edificios: Edificio[] = [];
@@ -650,19 +650,20 @@ export class PuebloComponent implements AfterViewInit {
 
     // con el pueblo fuera de la pantalla (página desplazada a otra sección) no se dibuja: ahorra CPU y batería
     let visible = true;
-    const vista = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) this.reloj.getDelta(); });
+    const vista = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) this.reloj.update(); });
     vista.observe(el);
     this.destroyRef.onDestroy(() => vista.disconnect());
     const bucle = () => {
       this.animacion = requestAnimationFrame(bucle);
       if (!visible) return;
-      const dt = Math.min(this.reloj.getDelta(), 0.1);
-      this.animar(dt, this.reloj.elapsedTime);
+      const dt = Math.min(this.reloj.update().getDelta(), 0.1);
+      this.animar(dt, this.reloj.getElapsed());
       this.aplicarGiroYZoom();
       this.controles.update();
       this.mantenerEnElMapa();
       this.renderer.render(this.escena, this.camara);
     };
+    this.reloj.reset();   // el tiempo de la maqueta arranca con el primer cuadro, como hacía Clock
     bucle();
 
     this.destroyRef.onDestroy(() => {
@@ -1889,7 +1890,7 @@ export class PuebloComponent implements AfterViewInit {
   }
 
   private animarNiebla(dt: number, dia: number): void {
-    const t = this.reloj.elapsedTime, cam = this.camara.position;
+    const t = this.reloj.getElapsed(), cam = this.camara.position;
     const color = new THREE.Color('#f1f6fc').lerp(new THREE.Color('#5a6f93'), 1 - dia);
     for (const n of this.nieblas) {
       n.x += 2.6 * dt; n.z += 0.9 * dt;

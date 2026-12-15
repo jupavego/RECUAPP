@@ -12,10 +12,9 @@ export class SupabaseService {
       environment.supabaseAnonKey,
       {
         auth: {
-          // Desactiva el lock de navegador que causa el error
-          // "lock was released because another request stole it"
-          // LockFunc recibe (name, acquireTimeout, fn) => fn()
-          lock: (_name, _acquireTimeout, fn) => fn(),
+          // Sin opción `lock`: desde auth-js 2.107 el cliente coordina la renovación del token sin
+          // navigator.locks (ya no sale "lock was released because another request stole it"),
+          // y la opción quedó obsoleta: avisaba en consola y desaparece en v3.
           persistSession:     true,
           detectSessionInUrl: true,
         },

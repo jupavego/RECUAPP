@@ -1,0 +1,2029 @@
+{
+ "fecha": "2026-12-15 02:17",
+ "modo": "carga",
+ "dist": "dist/recuapp/browser",
+ "plataforma": "escritorio",
+ "freno_cpu": 1,
+ "corridas": [
+  {
+   "primerCuadro": 6.48,
+   "listo": 21.45,
+   "completo": 21.86,
+   "reloj_s": 22.1,
+   "heap_pico_carga_mb": 974.9,
+   "heap_reposo_20s_mb": 971.6,
+   "heap_pico_mb": 977.4,
+   "respuestas": [
+    {
+     "url": "http://127.0.0.1:4301/mapa3d?perf",
+     "tipo": "text/html",
+     "bytes": 20699
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-C2QN2OKN.js",
+     "tipo": "text/javascript",
+     "bytes": 2419
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4CUVSRS3.js",
+     "tipo": "text/javascript",
+     "bytes": 3527
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4NUAPYBN.js",
+     "tipo": "text/javascript",
+     "bytes": 3184
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-L3CO6VZG.js",
+     "tipo": "text/javascript",
+     "bytes": 805
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-W7WU6ENR.js",
+     "tipo": "text/javascript",
+     "bytes": 3114
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CFRCKOMP.js",
+     "tipo": "text/javascript",
+     "bytes": 10263
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-5MWDVEVG.js",
+     "tipo": "text/javascript",
+     "bytes": 1428
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ZIJGKI2T.js",
+     "tipo": "text/javascript",
+     "bytes": 831
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4PJ6OTSO.js",
+     "tipo": "text/javascript",
+     "bytes": 6066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-E27DFTB2.js",
+     "tipo": "text/javascript",
+     "bytes": 1017
+    },
+    {
+     "url": "http://127.0.0.1:4301/styles-D7KO6GRD.css",
+     "tipo": "text/css",
+     "bytes": 11890
+    },
+    {
+     "url": "http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js",
+     "tipo": "text/javascript",
+     "bytes": 34823
+    },
+    {
+     "url": "http://127.0.0.1:4301/main-Y2PA4KSD.js",
+     "tipo": "text/javascript",
+     "bytes": 247979
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-SJBCKMEO.js",
+     "tipo": "text/javascript",
+     "bytes": 520
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVRS6PCR.js",
+     "tipo": "text/javascript",
+     "bytes": 2386
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4SK54KQS.js",
+     "tipo": "text/javascript",
+     "bytes": 9367
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MIYBCGOY.js",
+     "tipo": "text/javascript",
+     "bytes": 1066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PDX4JFCG.js",
+     "tipo": "text/javascript",
+     "bytes": 22750
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ED4XHQ2M.js",
+     "tipo": "text/javascript",
+     "bytes": 235974
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-OPPO77ZI.js",
+     "tipo": "text/javascript",
+     "bytes": 107422
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4ECRE4PS.js",
+     "tipo": "text/javascript",
+     "bytes": 162232
+    },
+    {
+     "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+     "tipo": "image/svg+xml",
+     "bytes": 0
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/footer-fondo.webp",
+     "tipo": "application/octet-stream",
+     "bytes": 115796
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-JSVPOKAX.js",
+     "tipo": "text/javascript",
+     "bytes": 38740
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-EFGVE4IX.js",
+     "tipo": "text/javascript",
+     "bytes": 691
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-63EMH263.js",
+     "tipo": "text/javascript",
+     "bytes": 13250
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/poblacion/05308-edad.json?v=5228ae25e9",
+     "tipo": "application/json",
+     "bytes": 158880
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/instituciones.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 570994
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/industrias.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 558222
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/zonas.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 499620
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/agua.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 572802
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-TMBPKAMU.js",
+     "tipo": "text/javascript",
+     "bytes": 506838
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PCV3YV46.js",
+     "tipo": "text/javascript",
+     "bytes": 813
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVJNG5O3.js",
+     "tipo": "text/javascript",
+     "bytes": 45970
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-VBSD7673.js",
+     "tipo": "text/javascript",
+     "bytes": 936
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-NZVHZ2UT.js",
+     "tipo": "text/javascript",
+     "bytes": 10024
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MUMMYEIW.js",
+     "tipo": "text/javascript",
+     "bytes": 22146
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CGRFOXHA.js",
+     "tipo": "text/javascript",
+     "bytes": 758004
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-49.json?v=ce2d248933",
+     "tipo": "application/json",
+     "bytes": 251129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-estado-49.json?v=8f1b507631",
+     "tipo": "application/json",
+     "bytes": 169277
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/territorio/49.json?v=26cd548834",
+     "tipo": "application/json",
+     "bytes": 7168
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/municipios.json?v=52c3555a8f",
+     "tipo": "application/json",
+     "bytes": 185205
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+     "tipo": "application/json",
+     "bytes": 3433628
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/relieve-49.json?v=09363fca8e",
+     "tipo": "application/json",
+     "bytes": 884129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/rasante-49.bin?v=caae129310",
+     "tipo": "application/octet-stream",
+     "bytes": 585511
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+     "tipo": "font/woff2",
+     "bytes": 48917
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+     "tipo": "font/woff2",
+     "bytes": 39264
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/calzada-49.bin?v=adcc74a76c",
+     "tipo": "application/octet-stream",
+     "bytes": 1070942
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-49.json?v=9e8276434d",
+     "tipo": "application/json",
+     "bytes": 19041
+    },
+    {
+     "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+     "tipo": "application/javascript",
+     "bytes": 28313
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cauces-49.json?v=a5958373c8",
+     "tipo": "application/json",
+     "bytes": 734944
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+     "tipo": "application/octet-stream",
+     "bytes": 78879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/puntos/49.json?v=40bceed630",
+     "tipo": "application/json",
+     "bytes": 51770
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/plan/05308-zonas.json?v=3d4ece8e2a",
+     "tipo": "application/json",
+     "bytes": 45433
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/jardines-49.json?v=029437b774",
+     "tipo": "application/json",
+     "bytes": 1831640
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cercas-49.json?v=e32119fc46",
+     "tipo": "application/json",
+     "bytes": 792594
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cantera-49.json?v=597975cbf0",
+     "tipo": "application/json",
+     "bytes": 169341
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/senales-49.json?v=75a510aba3",
+     "tipo": "application/json",
+     "bytes": 5860
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+     "tipo": "application/json",
+     "bytes": 69544
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+     "tipo": "application/json",
+     "bytes": 33879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+     "tipo": "application/json",
+     "bytes": 4075
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/parcelas-49.json?v=9442df235e",
+     "tipo": "application/json",
+     "bytes": 5835
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+     "tipo": "application/json",
+     "bytes": 7679
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+     "tipo": "application/json",
+     "bytes": 11710
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/tanques-49.json?v=0eff881f57",
+     "tipo": "application/json",
+     "bytes": 1034
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+     "tipo": "application/json",
+     "bytes": 3347
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/sitios-49.json?v=c522210000",
+     "tipo": "application/json",
+     "bytes": 7505
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+     "tipo": "application/json",
+     "bytes": 6833
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+     "tipo": "image/jpeg",
+     "bytes": 1566566
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "application/json",
+     "bytes": 601
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/boeing-787.glb?v=cf70cce196",
+     "tipo": "application/octet-stream",
+     "bytes": 779812
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "application/json",
+     "bytes": 725
+    }
+   ],
+   "vuelta": 1,
+   "pico_chromium_mb": 2385,
+   "guardian": {
+    "pico_chromium_mb": 2385,
+    "min_disponible_mb": 4588,
+    "abortado": null
+   },
+   "consola": [
+    "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:13:47.195Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   ]
+  },
+  {
+   "primerCuadro": 4.99,
+   "listo": 19.42,
+   "completo": 19.98,
+   "reloj_s": 20.6,
+   "heap_pico_carga_mb": 960.4,
+   "heap_reposo_20s_mb": 963.1,
+   "heap_pico_mb": 963.8,
+   "respuestas": [
+    {
+     "url": "http://127.0.0.1:4301/mapa3d?perf",
+     "tipo": "text/html",
+     "bytes": 20699
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-C2QN2OKN.js",
+     "tipo": "text/javascript",
+     "bytes": 2419
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4CUVSRS3.js",
+     "tipo": "text/javascript",
+     "bytes": 3527
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4NUAPYBN.js",
+     "tipo": "text/javascript",
+     "bytes": 3184
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-W7WU6ENR.js",
+     "tipo": "text/javascript",
+     "bytes": 3114
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-L3CO6VZG.js",
+     "tipo": "text/javascript",
+     "bytes": 805
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CFRCKOMP.js",
+     "tipo": "text/javascript",
+     "bytes": 10263
+    },
+    {
+     "url": "http://127.0.0.1:4301/styles-D7KO6GRD.css",
+     "tipo": "text/css",
+     "bytes": 11890
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-5MWDVEVG.js",
+     "tipo": "text/javascript",
+     "bytes": 1428
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ZIJGKI2T.js",
+     "tipo": "text/javascript",
+     "bytes": 831
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4PJ6OTSO.js",
+     "tipo": "text/javascript",
+     "bytes": 6066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-E27DFTB2.js",
+     "tipo": "text/javascript",
+     "bytes": 1017
+    },
+    {
+     "url": "http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js",
+     "tipo": "text/javascript",
+     "bytes": 34823
+    },
+    {
+     "url": "http://127.0.0.1:4301/main-Y2PA4KSD.js",
+     "tipo": "text/javascript",
+     "bytes": 247979
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVRS6PCR.js",
+     "tipo": "text/javascript",
+     "bytes": 2386
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4SK54KQS.js",
+     "tipo": "text/javascript",
+     "bytes": 9367
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-SJBCKMEO.js",
+     "tipo": "text/javascript",
+     "bytes": 520
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MIYBCGOY.js",
+     "tipo": "text/javascript",
+     "bytes": 1066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ED4XHQ2M.js",
+     "tipo": "text/javascript",
+     "bytes": 235974
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PDX4JFCG.js",
+     "tipo": "text/javascript",
+     "bytes": 22750
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-OPPO77ZI.js",
+     "tipo": "text/javascript",
+     "bytes": 107422
+    },
+    {
+     "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+     "tipo": "application/javascript",
+     "bytes": 28313
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+     "tipo": "font/woff2",
+     "bytes": 48917
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4ECRE4PS.js",
+     "tipo": "text/javascript",
+     "bytes": 162232
+    },
+    {
+     "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+     "tipo": "image/svg+xml",
+     "bytes": 0
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/footer-fondo.webp",
+     "tipo": "application/octet-stream",
+     "bytes": 115796
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-JSVPOKAX.js",
+     "tipo": "text/javascript",
+     "bytes": 38740
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-EFGVE4IX.js",
+     "tipo": "text/javascript",
+     "bytes": 691
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-63EMH263.js",
+     "tipo": "text/javascript",
+     "bytes": 13250
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/poblacion/05308-edad.json?v=5228ae25e9",
+     "tipo": "application/json",
+     "bytes": 158880
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/instituciones.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 570994
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+     "tipo": "font/woff2",
+     "bytes": 39264
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "application/json",
+     "bytes": 579
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/zonas.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 499620
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/agua.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 572802
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/industrias.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 558222
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-TMBPKAMU.js",
+     "tipo": "text/javascript",
+     "bytes": 506838
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVJNG5O3.js",
+     "tipo": "text/javascript",
+     "bytes": 45970
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-NZVHZ2UT.js",
+     "tipo": "text/javascript",
+     "bytes": 10024
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-VBSD7673.js",
+     "tipo": "text/javascript",
+     "bytes": 936
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MUMMYEIW.js",
+     "tipo": "text/javascript",
+     "bytes": 22146
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PCV3YV46.js",
+     "tipo": "text/javascript",
+     "bytes": 813
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CGRFOXHA.js",
+     "tipo": "text/javascript",
+     "bytes": 758004
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/relieve-49.json?v=09363fca8e",
+     "tipo": "application/json",
+     "bytes": 884129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/municipios.json?v=52c3555a8f",
+     "tipo": "application/json",
+     "bytes": 185205
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/territorio/49.json?v=26cd548834",
+     "tipo": "application/json",
+     "bytes": 7168
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-49.json?v=ce2d248933",
+     "tipo": "application/json",
+     "bytes": 251129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-estado-49.json?v=8f1b507631",
+     "tipo": "application/json",
+     "bytes": 169277
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+     "tipo": "application/json",
+     "bytes": 3433628
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-49.json?v=9e8276434d",
+     "tipo": "application/json",
+     "bytes": 19041
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cauces-49.json?v=a5958373c8",
+     "tipo": "application/json",
+     "bytes": 734944
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/calzada-49.bin?v=adcc74a76c",
+     "tipo": "application/octet-stream",
+     "bytes": 1070942
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/rasante-49.bin?v=caae129310",
+     "tipo": "application/octet-stream",
+     "bytes": 585511
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+     "tipo": "application/octet-stream",
+     "bytes": 78879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/puntos/49.json?v=40bceed630",
+     "tipo": "application/json",
+     "bytes": 51770
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/plan/05308-zonas.json?v=3d4ece8e2a",
+     "tipo": "application/json",
+     "bytes": 45433
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/jardines-49.json?v=029437b774",
+     "tipo": "application/json",
+     "bytes": 1831640
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cantera-49.json?v=597975cbf0",
+     "tipo": "application/json",
+     "bytes": 169341
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cercas-49.json?v=e32119fc46",
+     "tipo": "application/json",
+     "bytes": 792594
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+     "tipo": "image/jpeg",
+     "bytes": 1566566
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/senales-49.json?v=75a510aba3",
+     "tipo": "application/json",
+     "bytes": 5860
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+     "tipo": "application/json",
+     "bytes": 69544
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+     "tipo": "application/json",
+     "bytes": 33879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+     "tipo": "application/json",
+     "bytes": 4075
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/parcelas-49.json?v=9442df235e",
+     "tipo": "application/json",
+     "bytes": 5835
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+     "tipo": "application/json",
+     "bytes": 7679
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+     "tipo": "application/json",
+     "bytes": 11710
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+     "tipo": "application/json",
+     "bytes": 3347
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/tanques-49.json?v=0eff881f57",
+     "tipo": "application/json",
+     "bytes": 1034
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+     "tipo": "application/json",
+     "bytes": 6833
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/sitios-49.json?v=c522210000",
+     "tipo": "application/json",
+     "bytes": 7505
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/boeing-787.glb?v=cf70cce196",
+     "tipo": "application/octet-stream",
+     "bytes": 779812
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "application/json",
+     "bytes": 726
+    }
+   ],
+   "vuelta": 2,
+   "pico_chromium_mb": 2393,
+   "guardian": {
+    "pico_chromium_mb": 2393,
+    "min_disponible_mb": 4663,
+    "abortado": null
+   },
+   "consola": [
+    "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:14:30.182Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   ]
+  },
+  {
+   "primerCuadro": 4.18,
+   "listo": 18.25,
+   "completo": 18.86,
+   "reloj_s": 19.0,
+   "heap_pico_carga_mb": 1108.4,
+   "heap_reposo_20s_mb": 934.5,
+   "heap_pico_mb": 1108.4,
+   "respuestas": [
+    {
+     "url": "http://127.0.0.1:4301/mapa3d?perf",
+     "tipo": "text/html",
+     "bytes": 20699
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-C2QN2OKN.js",
+     "tipo": "text/javascript",
+     "bytes": 2419
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4CUVSRS3.js",
+     "tipo": "text/javascript",
+     "bytes": 3527
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4NUAPYBN.js",
+     "tipo": "text/javascript",
+     "bytes": 3184
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-W7WU6ENR.js",
+     "tipo": "text/javascript",
+     "bytes": 3114
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CFRCKOMP.js",
+     "tipo": "text/javascript",
+     "bytes": 10263
+    },
+    {
+     "url": "http://127.0.0.1:4301/styles-D7KO6GRD.css",
+     "tipo": "text/css",
+     "bytes": 11890
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-L3CO6VZG.js",
+     "tipo": "text/javascript",
+     "bytes": 805
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-5MWDVEVG.js",
+     "tipo": "text/javascript",
+     "bytes": 1428
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ZIJGKI2T.js",
+     "tipo": "text/javascript",
+     "bytes": 831
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-E27DFTB2.js",
+     "tipo": "text/javascript",
+     "bytes": 1017
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4PJ6OTSO.js",
+     "tipo": "text/javascript",
+     "bytes": 6066
+    },
+    {
+     "url": "http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js",
+     "tipo": "text/javascript",
+     "bytes": 34823
+    },
+    {
+     "url": "http://127.0.0.1:4301/main-Y2PA4KSD.js",
+     "tipo": "text/javascript",
+     "bytes": 247979
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVRS6PCR.js",
+     "tipo": "text/javascript",
+     "bytes": 2386
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-SJBCKMEO.js",
+     "tipo": "text/javascript",
+     "bytes": 520
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4SK54KQS.js",
+     "tipo": "text/javascript",
+     "bytes": 9367
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MIYBCGOY.js",
+     "tipo": "text/javascript",
+     "bytes": 1066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ED4XHQ2M.js",
+     "tipo": "text/javascript",
+     "bytes": 235974
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PDX4JFCG.js",
+     "tipo": "text/javascript",
+     "bytes": 22750
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-OPPO77ZI.js",
+     "tipo": "text/javascript",
+     "bytes": 107422
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4ECRE4PS.js",
+     "tipo": "text/javascript",
+     "bytes": 162232
+    },
+    {
+     "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+     "tipo": "image/svg+xml",
+     "bytes": 0
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/footer-fondo.webp",
+     "tipo": "application/octet-stream",
+     "bytes": 115796
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-JSVPOKAX.js",
+     "tipo": "text/javascript",
+     "bytes": 38740
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+     "tipo": "font/woff2",
+     "bytes": 48917
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-63EMH263.js",
+     "tipo": "text/javascript",
+     "bytes": 13250
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-EFGVE4IX.js",
+     "tipo": "text/javascript",
+     "bytes": 691
+    },
+    {
+     "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+     "tipo": "application/javascript",
+     "bytes": 28371
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/poblacion/05308-edad.json?v=5228ae25e9",
+     "tipo": "application/json",
+     "bytes": 158880
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/instituciones.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 570994
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+     "tipo": "font/woff2",
+     "bytes": 39264
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "application/json",
+     "bytes": 578
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/zonas.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 499620
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/agua.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 572802
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/industrias.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 558222
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-TMBPKAMU.js",
+     "tipo": "text/javascript",
+     "bytes": 506838
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PCV3YV46.js",
+     "tipo": "text/javascript",
+     "bytes": 813
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-VBSD7673.js",
+     "tipo": "text/javascript",
+     "bytes": 936
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MUMMYEIW.js",
+     "tipo": "text/javascript",
+     "bytes": 22146
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-NZVHZ2UT.js",
+     "tipo": "text/javascript",
+     "bytes": 10024
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVJNG5O3.js",
+     "tipo": "text/javascript",
+     "bytes": 45970
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CGRFOXHA.js",
+     "tipo": "text/javascript",
+     "bytes": 758004
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+     "tipo": "image/jpeg",
+     "bytes": 1566566
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/municipios.json?v=52c3555a8f",
+     "tipo": "application/json",
+     "bytes": 185205
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/relieve-49.json?v=09363fca8e",
+     "tipo": "application/json",
+     "bytes": 884129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/territorio/49.json?v=26cd548834",
+     "tipo": "application/json",
+     "bytes": 7168
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-estado-49.json?v=8f1b507631",
+     "tipo": "application/json",
+     "bytes": 169277
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+     "tipo": "application/json",
+     "bytes": 3433628
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-49.json?v=ce2d248933",
+     "tipo": "application/json",
+     "bytes": 251129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/rasante-49.bin?v=caae129310",
+     "tipo": "application/octet-stream",
+     "bytes": 585511
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/calzada-49.bin?v=adcc74a76c",
+     "tipo": "application/octet-stream",
+     "bytes": 1070942
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cauces-49.json?v=a5958373c8",
+     "tipo": "application/json",
+     "bytes": 734944
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-49.json?v=9e8276434d",
+     "tipo": "application/json",
+     "bytes": 19041
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+     "tipo": "application/octet-stream",
+     "bytes": 78879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/plan/05308-zonas.json?v=3d4ece8e2a",
+     "tipo": "application/json",
+     "bytes": 45433
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/puntos/49.json?v=40bceed630",
+     "tipo": "application/json",
+     "bytes": 51770
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/jardines-49.json?v=029437b774",
+     "tipo": "application/json",
+     "bytes": 1831640
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cercas-49.json?v=e32119fc46",
+     "tipo": "application/json",
+     "bytes": 792594
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/senales-49.json?v=75a510aba3",
+     "tipo": "application/json",
+     "bytes": 5860
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cantera-49.json?v=597975cbf0",
+     "tipo": "application/json",
+     "bytes": 169341
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+     "tipo": "application/json",
+     "bytes": 69544
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+     "tipo": "application/json",
+     "bytes": 33879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+     "tipo": "application/json",
+     "bytes": 4075
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/parcelas-49.json?v=9442df235e",
+     "tipo": "application/json",
+     "bytes": 5835
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+     "tipo": "application/json",
+     "bytes": 7679
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+     "tipo": "application/json",
+     "bytes": 11710
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+     "tipo": "application/json",
+     "bytes": 3347
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/tanques-49.json?v=0eff881f57",
+     "tipo": "application/json",
+     "bytes": 1034
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+     "tipo": "application/json",
+     "bytes": 6833
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/sitios-49.json?v=c522210000",
+     "tipo": "application/json",
+     "bytes": 7505
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/boeing-787.glb?v=cf70cce196",
+     "tipo": "application/octet-stream",
+     "bytes": 779812
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "application/json",
+     "bytes": 728
+    }
+   ],
+   "vuelta": 3,
+   "pico_chromium_mb": 2456,
+   "guardian": {
+    "pico_chromium_mb": 2456,
+    "min_disponible_mb": 4604,
+    "abortado": null
+   },
+   "consola": [
+    "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:15:11.071Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   ]
+  },
+  {
+   "primerCuadro": 4.56,
+   "listo": 18.53,
+   "completo": 18.96,
+   "reloj_s": 19.1,
+   "heap_pico_carga_mb": 1101.3,
+   "heap_reposo_20s_mb": 959.9,
+   "heap_pico_mb": 1101.3,
+   "respuestas": [
+    {
+     "url": "http://127.0.0.1:4301/mapa3d?perf",
+     "tipo": "text/html",
+     "bytes": 20699
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-C2QN2OKN.js",
+     "tipo": "text/javascript",
+     "bytes": 2419
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4CUVSRS3.js",
+     "tipo": "text/javascript",
+     "bytes": 3527
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4NUAPYBN.js",
+     "tipo": "text/javascript",
+     "bytes": 3184
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-W7WU6ENR.js",
+     "tipo": "text/javascript",
+     "bytes": 3114
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-L3CO6VZG.js",
+     "tipo": "text/javascript",
+     "bytes": 805
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CFRCKOMP.js",
+     "tipo": "text/javascript",
+     "bytes": 10263
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-5MWDVEVG.js",
+     "tipo": "text/javascript",
+     "bytes": 1428
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ZIJGKI2T.js",
+     "tipo": "text/javascript",
+     "bytes": 831
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4PJ6OTSO.js",
+     "tipo": "text/javascript",
+     "bytes": 6066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-E27DFTB2.js",
+     "tipo": "text/javascript",
+     "bytes": 1017
+    },
+    {
+     "url": "http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js",
+     "tipo": "text/javascript",
+     "bytes": 34823
+    },
+    {
+     "url": "http://127.0.0.1:4301/main-Y2PA4KSD.js",
+     "tipo": "text/javascript",
+     "bytes": 247979
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVRS6PCR.js",
+     "tipo": "text/javascript",
+     "bytes": 2386
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-SJBCKMEO.js",
+     "tipo": "text/javascript",
+     "bytes": 520
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4SK54KQS.js",
+     "tipo": "text/javascript",
+     "bytes": 9367
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MIYBCGOY.js",
+     "tipo": "text/javascript",
+     "bytes": 1066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ED4XHQ2M.js",
+     "tipo": "text/javascript",
+     "bytes": 235974
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-OPPO77ZI.js",
+     "tipo": "text/javascript",
+     "bytes": 107422
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PDX4JFCG.js",
+     "tipo": "text/javascript",
+     "bytes": 22750
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4ECRE4PS.js",
+     "tipo": "text/javascript",
+     "bytes": 162232
+    },
+    {
+     "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+     "tipo": "image/svg+xml",
+     "bytes": 0
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/footer-fondo.webp",
+     "tipo": "application/octet-stream",
+     "bytes": 115796
+    },
+    {
+     "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+     "tipo": "application/javascript",
+     "bytes": 28313
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-JSVPOKAX.js",
+     "tipo": "text/javascript",
+     "bytes": 38740
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+     "tipo": "font/woff2",
+     "bytes": 48917
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-EFGVE4IX.js",
+     "tipo": "text/javascript",
+     "bytes": 691
+    },
+    {
+     "url": "http://127.0.0.1:4301/styles-D7KO6GRD.css",
+     "tipo": "text/css",
+     "bytes": 11890
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-63EMH263.js",
+     "tipo": "text/javascript",
+     "bytes": 13250
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/poblacion/05308-edad.json?v=5228ae25e9",
+     "tipo": "application/json",
+     "bytes": 158880
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/instituciones.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 570994
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+     "tipo": "font/woff2",
+     "bytes": 39264
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "application/json",
+     "bytes": 580
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/industrias.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 558222
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/zonas.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 499620
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/agua.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 572802
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-TMBPKAMU.js",
+     "tipo": "text/javascript",
+     "bytes": 506838
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-NZVHZ2UT.js",
+     "tipo": "text/javascript",
+     "bytes": 10024
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVJNG5O3.js",
+     "tipo": "text/javascript",
+     "bytes": 45970
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PCV3YV46.js",
+     "tipo": "text/javascript",
+     "bytes": 813
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-VBSD7673.js",
+     "tipo": "text/javascript",
+     "bytes": 936
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MUMMYEIW.js",
+     "tipo": "text/javascript",
+     "bytes": 22146
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CGRFOXHA.js",
+     "tipo": "text/javascript",
+     "bytes": 758004
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+     "tipo": "image/jpeg",
+     "bytes": 1566566
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/relieve-49.json?v=09363fca8e",
+     "tipo": "application/json",
+     "bytes": 884129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/municipios.json?v=52c3555a8f",
+     "tipo": "application/json",
+     "bytes": 185205
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/territorio/49.json?v=26cd548834",
+     "tipo": "application/json",
+     "bytes": 7168
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-estado-49.json?v=8f1b507631",
+     "tipo": "application/json",
+     "bytes": 169277
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-49.json?v=ce2d248933",
+     "tipo": "application/json",
+     "bytes": 251129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+     "tipo": "application/json",
+     "bytes": 3433628
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/rasante-49.bin?v=caae129310",
+     "tipo": "application/octet-stream",
+     "bytes": 585511
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cauces-49.json?v=a5958373c8",
+     "tipo": "application/json",
+     "bytes": 734944
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/calzada-49.bin?v=adcc74a76c",
+     "tipo": "application/octet-stream",
+     "bytes": 1070942
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-49.json?v=9e8276434d",
+     "tipo": "application/json",
+     "bytes": 19041
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+     "tipo": "application/octet-stream",
+     "bytes": 78879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/puntos/49.json?v=40bceed630",
+     "tipo": "application/json",
+     "bytes": 51770
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/jardines-49.json?v=029437b774",
+     "tipo": "application/json",
+     "bytes": 1831640
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/plan/05308-zonas.json?v=3d4ece8e2a",
+     "tipo": "application/json",
+     "bytes": 45433
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/senales-49.json?v=75a510aba3",
+     "tipo": "application/json",
+     "bytes": 5860
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cantera-49.json?v=597975cbf0",
+     "tipo": "application/json",
+     "bytes": 169341
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cercas-49.json?v=e32119fc46",
+     "tipo": "application/json",
+     "bytes": 792594
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+     "tipo": "application/json",
+     "bytes": 69544
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+     "tipo": "application/json",
+     "bytes": 4075
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+     "tipo": "application/json",
+     "bytes": 33879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/parcelas-49.json?v=9442df235e",
+     "tipo": "application/json",
+     "bytes": 5835
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+     "tipo": "application/json",
+     "bytes": 11710
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+     "tipo": "application/json",
+     "bytes": 7679
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+     "tipo": "application/json",
+     "bytes": 3347
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+     "tipo": "application/json",
+     "bytes": 6833
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/tanques-49.json?v=0eff881f57",
+     "tipo": "application/json",
+     "bytes": 1034
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/sitios-49.json?v=c522210000",
+     "tipo": "application/json",
+     "bytes": 7505
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/boeing-787.glb?v=cf70cce196",
+     "tipo": "application/octet-stream",
+     "bytes": 779812
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "application/json",
+     "bytes": 726
+    }
+   ],
+   "vuelta": 4,
+   "pico_chromium_mb": 2482,
+   "guardian": {
+    "pico_chromium_mb": 2482,
+    "min_disponible_mb": 4538,
+    "abortado": null
+   },
+   "consola": [
+    "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:15:50.850Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   ]
+  },
+  {
+   "primerCuadro": 4.71,
+   "listo": 18.66,
+   "completo": 19.31,
+   "reloj_s": 19.5,
+   "heap_pico_carga_mb": 1117.3,
+   "heap_reposo_20s_mb": 856.0,
+   "heap_pico_mb": 1117.3,
+   "respuestas": [
+    {
+     "url": "http://127.0.0.1:4301/mapa3d?perf",
+     "tipo": "text/html",
+     "bytes": 20699
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-C2QN2OKN.js",
+     "tipo": "text/javascript",
+     "bytes": 2419
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4CUVSRS3.js",
+     "tipo": "text/javascript",
+     "bytes": 3527
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-W7WU6ENR.js",
+     "tipo": "text/javascript",
+     "bytes": 3114
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4NUAPYBN.js",
+     "tipo": "text/javascript",
+     "bytes": 3184
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CFRCKOMP.js",
+     "tipo": "text/javascript",
+     "bytes": 10263
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-L3CO6VZG.js",
+     "tipo": "text/javascript",
+     "bytes": 805
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-5MWDVEVG.js",
+     "tipo": "text/javascript",
+     "bytes": 1428
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ZIJGKI2T.js",
+     "tipo": "text/javascript",
+     "bytes": 831
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-E27DFTB2.js",
+     "tipo": "text/javascript",
+     "bytes": 1017
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4PJ6OTSO.js",
+     "tipo": "text/javascript",
+     "bytes": 6066
+    },
+    {
+     "url": "http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js",
+     "tipo": "text/javascript",
+     "bytes": 34823
+    },
+    {
+     "url": "http://127.0.0.1:4301/styles-D7KO6GRD.css",
+     "tipo": "text/css",
+     "bytes": 11890
+    },
+    {
+     "url": "http://127.0.0.1:4301/main-Y2PA4KSD.js",
+     "tipo": "text/javascript",
+     "bytes": 247979
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVRS6PCR.js",
+     "tipo": "text/javascript",
+     "bytes": 2386
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4SK54KQS.js",
+     "tipo": "text/javascript",
+     "bytes": 9367
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-ED4XHQ2M.js",
+     "tipo": "text/javascript",
+     "bytes": 235974
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MIYBCGOY.js",
+     "tipo": "text/javascript",
+     "bytes": 1066
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-SJBCKMEO.js",
+     "tipo": "text/javascript",
+     "bytes": 520
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PDX4JFCG.js",
+     "tipo": "text/javascript",
+     "bytes": 22750
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-OPPO77ZI.js",
+     "tipo": "text/javascript",
+     "bytes": 107422
+    },
+    {
+     "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+     "tipo": "application/javascript",
+     "bytes": 28371
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+     "tipo": "font/woff2",
+     "bytes": 48917
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-4ECRE4PS.js",
+     "tipo": "text/javascript",
+     "bytes": 162232
+    },
+    {
+     "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+     "tipo": "image/svg+xml",
+     "bytes": 0
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/footer-fondo.webp",
+     "tipo": "application/octet-stream",
+     "bytes": 115796
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-JSVPOKAX.js",
+     "tipo": "text/javascript",
+     "bytes": 38740
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-63EMH263.js",
+     "tipo": "text/javascript",
+     "bytes": 13250
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-EFGVE4IX.js",
+     "tipo": "text/javascript",
+     "bytes": 691
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/poblacion/05308-edad.json?v=5228ae25e9",
+     "tipo": "application/json",
+     "bytes": 158880
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/instituciones.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 570994
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+     "tipo": "font/woff2",
+     "bytes": 39264
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+     "tipo": "application/json",
+     "bytes": 603
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/zonas.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 499620
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/agua.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 572802
+    },
+    {
+     "url": "http://127.0.0.1:4301/img/portada/industrias.jpg",
+     "tipo": "image/jpeg",
+     "bytes": 558222
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-TMBPKAMU.js",
+     "tipo": "text/javascript",
+     "bytes": 506838
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-VBSD7673.js",
+     "tipo": "text/javascript",
+     "bytes": 936
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-PCV3YV46.js",
+     "tipo": "text/javascript",
+     "bytes": 813
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-NZVHZ2UT.js",
+     "tipo": "text/javascript",
+     "bytes": 10024
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-UVJNG5O3.js",
+     "tipo": "text/javascript",
+     "bytes": 45970
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-CGRFOXHA.js",
+     "tipo": "text/javascript",
+     "bytes": 758004
+    },
+    {
+     "url": "http://127.0.0.1:4301/chunk-MUMMYEIW.js",
+     "tipo": "text/javascript",
+     "bytes": 22146
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/relieve-49.json?v=09363fca8e",
+     "tipo": "application/json",
+     "bytes": 884129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+     "tipo": "image/jpeg",
+     "bytes": 1566566
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/municipios.json?v=52c3555a8f",
+     "tipo": "application/json",
+     "bytes": 185205
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/territorio/49.json?v=26cd548834",
+     "tipo": "application/json",
+     "bytes": 7168
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-49.json?v=ce2d248933",
+     "tipo": "application/json",
+     "bytes": 251129
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-estado-49.json?v=8f1b507631",
+     "tipo": "application/json",
+     "bytes": 169277
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+     "tipo": "application/json",
+     "bytes": 3433628
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/rasante-49.bin?v=caae129310",
+     "tipo": "application/octet-stream",
+     "bytes": 585511
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/calzada-49.bin?v=adcc74a76c",
+     "tipo": "application/octet-stream",
+     "bytes": 1070942
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-49.json?v=9e8276434d",
+     "tipo": "application/json",
+     "bytes": 19041
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cauces-49.json?v=a5958373c8",
+     "tipo": "application/json",
+     "bytes": 734944
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+     "tipo": "application/octet-stream",
+     "bytes": 78879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa/puntos/49.json?v=40bceed630",
+     "tipo": "application/json",
+     "bytes": 51770
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/plan/05308-zonas.json?v=3d4ece8e2a",
+     "tipo": "application/json",
+     "bytes": 45433
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/jardines-49.json?v=029437b774",
+     "tipo": "application/json",
+     "bytes": 1831640
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cercas-49.json?v=e32119fc46",
+     "tipo": "application/json",
+     "bytes": 792594
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/cantera-49.json?v=597975cbf0",
+     "tipo": "application/json",
+     "bytes": 169341
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/senales-49.json?v=75a510aba3",
+     "tipo": "application/json",
+     "bytes": 5860
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+     "tipo": "application/json",
+     "bytes": 69544
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+     "tipo": "application/json",
+     "bytes": 33879
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/parcelas-49.json?v=9442df235e",
+     "tipo": "application/json",
+     "bytes": 5835
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+     "tipo": "application/json",
+     "bytes": 4075
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+     "tipo": "application/json",
+     "bytes": 7679
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+     "tipo": "application/json",
+     "bytes": 11710
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+     "tipo": "application/json",
+     "bytes": 3347
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/tanques-49.json?v=0eff881f57",
+     "tipo": "application/json",
+     "bytes": 1034
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+     "tipo": "application/json",
+     "bytes": 6833
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/sitios-49.json?v=c522210000",
+     "tipo": "application/json",
+     "bytes": 7505
+    },
+    {
+     "url": "http://127.0.0.1:4301/data/mapa3d/boeing-787.glb?v=cf70cce196",
+     "tipo": "application/octet-stream",
+     "bytes": 779812
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "",
+     "bytes": 0
+    },
+    {
+     "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+     "tipo": "application/json",
+     "bytes": 722
+    }
+   ],
+   "vuelta": 5,
+   "pico_chromium_mb": 2367,
+   "guardian": {
+    "pico_chromium_mb": 2367,
+    "min_disponible_mb": 4732,
+    "abortado": null
+   },
+   "consola": [
+    "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:16:31.340Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   ]
+  }
+ ],
+ "medianas": {
+  "primerCuadro": 4.71,
+  "listo": 18.66,
+  "completo": 19.31,
+  "heap_pico_mb": 1101.3,
+  "heap_reposo_20s_mb": 959.9,
+  "pico_chromium_mb": 2393
+ },
+ "consola_sin_perf": [
+  {
+   "ruta": "/",
+   "tipo": "warning",
+   "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:17:11.055Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+  },
+  {
+   "ruta": "/mapa",
+   "tipo": "warning",
+   "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:17:19.196Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+  },
+  {
+   "ruta": "/mapa",
+   "tipo": "warning",
+   "texto": "As of February 21st, 2024, google.maps.Marker is deprecated. Please use google.maps.marker.AdvancedMarkerElement instead. At this time, google.maps.Marker is not scheduled to be discontinued, but google.maps.marker.AdvancedMarkerElement is recommended over google.maps.Marker. While google.maps.Marker will continue to receive bug fixes for any major regressions, existing bugs in google.maps.Marker "
+  },
+  {
+   "ruta": "/mapa",
+   "tipo": "error",
+   "texto": "Google Maps JavaScript API error: RefererNotAllowedMapError\nhttps://developers.google.com/maps/documentation/javascript/error-messages#referer-not-allowed-map-error\nYour site URL to be authorized: http://127.0.0.1:4301/mapa"
+  },
+  {
+   "ruta": "/mapa3d",
+   "tipo": "error",
+   "texto": "TypeError: Failed to fetch\n    at http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js:2:3143\n    at e.<computed> (http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js:1:14181)\n    at Lc.load (http://127.0.0.1:4301/chunk-CGRFOXHA.js:5:28051)\n    at Lt.load (http://127.0.0.1:4301/chunk-UVJNG5O3.js:1:2617)\n    at http://127.0.0.1:4301/chunk-TMBPKAMU.js:417:2402\n    at P.<computed> (http://127.0.0.1:4301/polyfills-Y2Z"
+  },
+  {
+   "ruta": "/mapa3d",
+   "tipo": "warning",
+   "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:17:27.907Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+  }
+ ]
+}

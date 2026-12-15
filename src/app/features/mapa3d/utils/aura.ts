@@ -128,7 +128,7 @@ export function crearAuras(items: ItemAura[]): Aura {
     ctx.fillRect(0, 0, n, n);
   });
   const mat = (map: THREE.Texture) => new THREE.MeshBasicMaterial({
-    map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true,
     toneMapped: false,   // los halos conservan su color exacto aunque el mapa use tone mapping
   });
   const matAro = mat(texAro), matCortina = mat(texCortina);
@@ -262,7 +262,8 @@ export function crearAgrupador(iconos: Icono[], escena: THREE.Object3D, visible:
       let usados = 0;
       for (const ic of activos) {
         const solo = celdas.get(clave.get(ic)!)!.length === 1;
-        ic.animar(t, camara, tamanoIcono(Math.hypot(cam.x - ic.x, cam.y - ic.cima, cam.z - ic.z)), solo);
+        const ex = cam.x - ic.x, ey = cam.y - ic.cima, ez = cam.z - ic.z;   // sin Math.hypot: corre en cada cuadro
+        ic.animar(t, camara, tamanoIcono(Math.sqrt(ex * ex + ey * ey + ez * ez)), solo);
       }
       for (const g of celdas.values()) {
         if (g.length < 2) continue;
@@ -271,11 +272,14 @@ export function crearAgrupador(iconos: Icono[], escena: THREE.Object3D, visible:
         x /= g.length; z /= g.length;
         const s = sprite(usados++);
         const mat = s.material as THREE.SpriteMaterial;
-        mat.map = textura(g[0].cat, g[0].color, g.length);
-        mat.needsUpdate = true;
+        // needsUpdate solo si cambia la textura: marcarlo en cada cuadro hacía que three recalculara el programa del
+        // material en cada dibujo (la mayor fuente de basura con el mapa quieto)
+        const tex = textura(g[0].cat, g[0].color, g.length);
+        if (mat.map !== tex) { mat.map = tex; mat.needsUpdate = true; }
         s.visible = true;
         miembros[usados - 1] = g;
-        colocar(s, x, cima, z, tamanoIcono(Math.hypot(cam.x - x, cam.y - cima, cam.z - z)) * 1.15, t, cam);
+        const ex = cam.x - x, ey = cam.y - cima, ez = cam.z - z;
+        colocar(s, x, cima, z, tamanoIcono(Math.sqrt(ex * ex + ey * ey + ez * ez)) * 1.15, t, cam);
       }
       for (let i = usados; i < grupos.length; i++) grupos[i].visible = false;
     },

@@ -1,0 +1,578 @@
+{
+ "carga_escritorio": {
+  "cargas": 5,
+  "fallidas": 0,
+  "primerCuadro": {
+   "mediana": 4.71,
+   "rango": [
+    4.18,
+    6.48
+   ]
+  },
+  "listo": {
+   "mediana": 18.66,
+   "rango": [
+    18.25,
+    21.45
+   ]
+  },
+  "completo": {
+   "mediana": 19.31,
+   "rango": [
+    18.86,
+    21.86
+   ]
+  },
+  "heap_pico_mb": {
+   "mediana": 1101.3,
+   "rango": [
+    963.8,
+    1117.3
+   ]
+  },
+  "heap_reposo_20s_mb": {
+   "mediana": 959.9,
+   "rango": [
+    856.0,
+    971.6
+   ]
+  },
+  "pico_chromium_mb": {
+   "mediana": 2393,
+   "rango": [
+    2367,
+    2482
+   ]
+  },
+  "red": {
+   "peticiones": 74,
+   "crudo": 17577798,
+   "comprimido": 10001513,
+   "data_peticiones": 30,
+   "data_crudo": 12973190,
+   "data_comprimido": 7012212,
+   "externas": [
+    "challenges.cloudflare.com",
+    "fonts.gstatic.com",
+    "fqgpfeyrjrgxknbpjkvf.supabase.co"
+   ]
+  },
+  "consola": [
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:13:47.195Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:14:30.182Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:15:11.071Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:15:50.850Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:16:31.340Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+  ],
+  "consola_sin_perf": [
+   {
+    "ruta": "/",
+    "tipo": "warning",
+    "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:17:11.055Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   },
+   {
+    "ruta": "/mapa",
+    "tipo": "warning",
+    "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:17:19.196Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   },
+   {
+    "ruta": "/mapa",
+    "tipo": "warning",
+    "texto": "As of February 21st, 2024, google.maps.Marker is deprecated. Please use google.maps.marker.AdvancedMarkerElement instead. At this time, google.maps.Marker is not scheduled to be discontinued, but google.maps.marker.AdvancedMarkerElement is recommended over google.maps.Marker. While google.maps.Marker will continue to receive bug fixes for any major regressions, existing bugs in google.maps.Marker "
+   },
+   {
+    "ruta": "/mapa",
+    "tipo": "error",
+    "texto": "Google Maps JavaScript API error: RefererNotAllowedMapError\nhttps://developers.google.com/maps/documentation/javascript/error-messages#referer-not-allowed-map-error\nYour site URL to be authorized: http://127.0.0.1:4301/mapa"
+   },
+   {
+    "ruta": "/mapa3d",
+    "tipo": "error",
+    "texto": "TypeError: Failed to fetch\n    at http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js:2:3143\n    at e.<computed> (http://127.0.0.1:4301/polyfills-Y2ZPEAG3.js:1:14181)\n    at Lc.load (http://127.0.0.1:4301/chunk-CGRFOXHA.js:5:28051)\n    at Lt.load (http://127.0.0.1:4301/chunk-UVJNG5O3.js:1:2617)\n    at http://127.0.0.1:4301/chunk-TMBPKAMU.js:417:2402\n    at P.<computed> (http://127.0.0.1:4301/polyfills-Y2Z"
+   },
+   {
+    "ruta": "/mapa3d",
+    "tipo": "warning",
+    "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:17:27.907Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+   }
+  ]
+ },
+ "carga_movil": {
+  "cargas": 3,
+  "fallidas": 0,
+  "primerCuadro": {
+   "mediana": 9.94,
+   "rango": [
+    8.98,
+    10.14
+   ]
+  },
+  "listo": {
+   "mediana": 52.71,
+   "rango": [
+    50.43,
+    53.28
+   ]
+  },
+  "completo": {
+   "mediana": 53.39,
+   "rango": [
+    51.2,
+    53.94
+   ]
+  },
+  "heap_pico_mb": {
+   "mediana": 949.5,
+   "rango": [
+    879.8,
+    1053.4
+   ]
+  },
+  "heap_reposo_20s_mb": {
+   "mediana": 818.7,
+   "rango": [
+    813.1,
+    941.2
+   ]
+  },
+  "pico_chromium_mb": {
+   "mediana": 2165,
+   "rango": [
+    2137,
+    2252
+   ]
+  },
+  "red": {
+   "peticiones": 73,
+   "crudo": 16785204,
+   "comprimido": 9718534,
+   "data_peticiones": 29,
+   "data_crudo": 12180596,
+   "data_comprimido": 6729233,
+   "externas": [
+    "challenges.cloudflare.com",
+    "fonts.gstatic.com",
+    "fqgpfeyrjrgxknbpjkvf.supabase.co"
+   ]
+  },
+  "consola": [
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:17:59.146Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:19:11.095Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "[warning] GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:20:26.036Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+  ]
+ },
+ "vistas_escritorio": {
+  "corridas": 2,
+  "vistas": {
+   "3d-01-general": {
+    "triangulos_dibujados_M": 8.19,
+    "llamadas": 546.0,
+    "gpu_triangulos_M": 8.46,
+    "gpu_llamadas": 551.5,
+    "cuadro_ms": 26.9,
+    "cuadro_ms_corridas": [
+     26.5,
+     27.3
+    ]
+   },
+   "3d-02-parque-catedral": {
+    "triangulos_dibujados_M": 3.95,
+    "llamadas": 287.0,
+    "gpu_triangulos_M": 4.04,
+    "gpu_llamadas": 290.0,
+    "cuadro_ms": 21.65,
+    "cuadro_ms_corridas": [
+     21.6,
+     21.7
+    ]
+   },
+   "3d-03-la-holanda": {
+    "triangulos_dibujados_M": 0.87,
+    "llamadas": 148.0,
+    "gpu_triangulos_M": 0.96,
+    "gpu_llamadas": 145.5,
+    "cuadro_ms": 10.15,
+    "cuadro_ms_corridas": [
+     10.2,
+     10.1
+    ]
+   },
+   "3d-04-peaje-trapiche": {
+    "triangulos_dibujados_M": 3.16,
+    "llamadas": 320.0,
+    "gpu_triangulos_M": 3.25,
+    "gpu_llamadas": 324.5,
+    "cuadro_ms": 18.1,
+    "cuadro_ms_corridas": [
+     17.8,
+     18.4
+    ]
+   },
+   "3d-05-cantera": {
+    "triangulos_dibujados_M": 3.7,
+    "llamadas": 282.0,
+    "gpu_triangulos_M": 3.71,
+    "gpu_llamadas": 282.5,
+    "cuadro_ms": 19.6,
+    "cuadro_ms_corridas": [
+     19.4,
+     19.8
+    ]
+   },
+   "3d-06-vereda-alta-el-yarumo": {
+    "triangulos_dibujados_M": 1.29,
+    "llamadas": 197.0,
+    "gpu_triangulos_M": 1.38,
+    "gpu_llamadas": 198.0,
+    "cuadro_ms": 11.95,
+    "cuadro_ms_corridas": [
+     11.8,
+     12.1
+    ]
+   },
+   "3d-08-calle-parque": {
+    "triangulos_dibujados_M": 6.15,
+    "llamadas": 517.0,
+    "gpu_triangulos_M": 6.25,
+    "gpu_llamadas": 522.5,
+    "cuadro_ms": 27.25,
+    "cuadro_ms_corridas": [
+     27.1,
+     27.4
+    ]
+   }
+  },
+  "triangulos_cargados_M": 58.18,
+  "geometria_MB": 378.4,
+  "heap_pico_MB": 1016.95,
+  "heap_cargado_MB": 979.5,
+  "heap_tras_gc_MB": 675.05,
+  "pico_chromium_mb": 2603.5,
+  "carga_s": {
+   "primerCuadro": 5.16,
+   "listo": 19.55,
+   "completo": 20.17
+  },
+  "fps": {
+   "3d-01-general": {
+    "moviendo": {
+     "fps": 43.8,
+     "ms_mediana": 22.15
+    },
+    "reposo_25_35s": {
+     "fps": 10.0,
+     "ms_mediana": 100.05
+    }
+   },
+   "3d-02-parque-catedral": {
+    "moviendo": {
+     "fps": 59.9,
+     "ms_mediana": 16.75
+    },
+    "reposo_25_35s": {
+     "fps": 10.0,
+     "ms_mediana": 99.95
+    }
+   }
+  },
+  "estado": {
+   "ligero": false,
+   "ratio": 1,
+   "lienzo": [
+    1336,
+    900
+   ],
+   "deviceMemory": 8,
+   "punteroGrueso": false,
+   "sombra": 4096,
+   "heapMB": 986.8,
+   "heapPicoMB": 1062,
+   "geometrias": 522,
+   "texturas": 34
+  },
+  "errores": []
+ },
+ "vistas_movil": {
+  "corridas": 2,
+  "vistas": {
+   "3d-01-general": {
+    "triangulos_dibujados_M": 5.51,
+    "llamadas": 346.0,
+    "gpu_triangulos_M": 5.87,
+    "gpu_llamadas": 351.5,
+    "cuadro_ms": 30.0,
+    "cuadro_ms_corridas": [
+     29.7,
+     30.3
+    ]
+   },
+   "3d-02-parque-catedral": {
+    "triangulos_dibujados_M": 1.5,
+    "llamadas": 194.0,
+    "gpu_triangulos_M": 1.59,
+    "gpu_llamadas": 193.0,
+    "cuadro_ms": 26.1,
+    "cuadro_ms_corridas": [
+     25.9,
+     26.3
+    ]
+   },
+   "3d-03-la-holanda": {
+    "triangulos_dibujados_M": 0.57,
+    "llamadas": 108.0,
+    "gpu_triangulos_M": 0.66,
+    "gpu_llamadas": 105.5,
+    "cuadro_ms": 20.15,
+    "cuadro_ms_corridas": [
+     19.6,
+     20.7
+    ]
+   },
+   "3d-04-peaje-trapiche": {
+    "triangulos_dibujados_M": 1.06,
+    "llamadas": 221.0,
+    "gpu_triangulos_M": 1.06,
+    "gpu_llamadas": 221.5,
+    "cuadro_ms": 24.45,
+    "cuadro_ms_corridas": [
+     25.9,
+     23
+    ]
+   },
+   "3d-05-cantera": {
+    "triangulos_dibujados_M": 1.42,
+    "llamadas": 186.0,
+    "gpu_triangulos_M": 1.42,
+    "gpu_llamadas": 184.5,
+    "cuadro_ms": 24.25,
+    "cuadro_ms_corridas": [
+     23,
+     25.5
+    ]
+   },
+   "3d-06-vereda-alta-el-yarumo": {
+    "triangulos_dibujados_M": 0.66,
+    "llamadas": 141.0,
+    "gpu_triangulos_M": 0.83,
+    "gpu_llamadas": 141.0,
+    "cuadro_ms": 21.35,
+    "cuadro_ms_corridas": [
+     20.4,
+     22.3
+    ]
+   },
+   "3d-08-calle-parque": {
+    "triangulos_dibujados_M": 2.6,
+    "llamadas": 313.5,
+    "gpu_triangulos_M": 2.86,
+    "gpu_llamadas": 321.5,
+    "cuadro_ms": 25.75,
+    "cuadro_ms_corridas": [
+     20.7,
+     30.8
+    ]
+   }
+  },
+  "triangulos_cargados_M": 13.9,
+  "geometria_MB": 360.8,
+  "heap_pico_MB": 952.1,
+  "heap_cargado_MB": 950.0,
+  "heap_tras_gc_MB": 642.0,
+  "pico_chromium_mb": 2140.5,
+  "carga_s": {
+   "primerCuadro": 9.45,
+   "listo": 53.05,
+   "completo": 53.71
+  },
+  "fps": {
+   "3d-01-general": {
+    "moviendo": {
+     "fps": 20.9,
+     "ms_mediana": 48.2
+    },
+    "reposo_25_35s": {
+     "fps": 10.0,
+     "ms_mediana": 100.15
+    }
+   },
+   "3d-02-parque-catedral": {
+    "moviendo": {
+     "fps": 22.0,
+     "ms_mediana": 44.7
+    },
+    "reposo_25_35s": {
+     "fps": 10.0,
+     "ms_mediana": 100.0
+    }
+   }
+  },
+  "estado": {
+   "ligero": true,
+   "ratio": 1.5,
+   "lienzo": [
+    585,
+    1176
+   ],
+   "deviceMemory": 4,
+   "punteroGrueso": true,
+   "sombra": 2048,
+   "heapMB": 949.1,
+   "heapPicoMB": 952,
+   "geometrias": 319,
+   "texturas": 33
+  },
+  "errores": []
+ },
+ "frio_dev_capturas-hoy": {
+  "cargas": 8,
+  "escena_construida_s": {
+   "mediana": 18.5,
+   "rango": [
+    18.1,
+    19.0
+   ]
+  },
+  "ultima_descarga_s": 10.35,
+  "peticiones": 76.0,
+  "bytes_MB": 21.37,
+  "peticiones_google": 3.0,
+  "pico_chromium_mb": {
+   "mediana": 2373.5,
+   "max": 2542
+  }
+ },
+ "frio_dev_base-hoy": {
+  "cargas": 8,
+  "escena_construida_s": {
+   "mediana": 24.3,
+   "rango": [
+    24.0,
+    26.1
+   ]
+  },
+  "ultima_descarga_s": 11.85,
+  "peticiones": 72.0,
+  "bytes_MB": 27.48,
+  "peticiones_google": 3.0,
+  "pico_chromium_mb": {
+   "mediana": 2435.0,
+   "max": 2476
+  }
+ },
+ "memoria_f2": {
+  "reposo_mb": 151.0,
+  "reposo_sin_gc_mb": 348.9,
+  "reposo_chromium_mb": 2385,
+  "fuga_por_vuelta_mb": [
+   11.1,
+   0.7,
+   0.0
+  ],
+  "fuga_chromium_por_vuelta_mb": [
+   67,
+   33,
+   6
+  ],
+  "pico_chromium_mb": 3301
+ },
+ "cache": {
+  "fecha": "2026-12-15 02:45",
+  "cabeceras": "vercel",
+  "ruta": "/mapa3d?perf",
+  "visitas": {
+   "primera": {
+    "listo_s": 18.8,
+    "reloj_s": 26.8,
+    "peticiones_data": 30,
+    "descarga": 30,
+    "revalida": 0,
+    "otras": [],
+    "sin_version": [],
+    "rutas": [
+     "200 /data/mapa/municipios.json?v=52c3555a8f",
+     "200 /data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+     "200 /data/mapa/puntos/49.json?v=40bceed630",
+     "200 /data/mapa/territorio/49.json?v=26cd548834",
+     "200 /data/mapa3d/boeing-787.glb?v=cf70cce196",
+     "200 /data/mapa3d/calzada-49.bin?v=adcc74a76c",
+     "200 /data/mapa3d/canchas-49.json?v=4469a7ecb3",
+     "200 /data/mapa3d/cantera-49.json?v=597975cbf0",
+     "200 /data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+     "200 /data/mapa3d/cauces-49.json?v=a5958373c8",
+     "200 /data/mapa3d/cercas-49.json?v=e32119fc46",
+     "200 /data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+     "200 /data/mapa3d/industrias-49.json?v=9e8276434d",
+     "200 /data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+     "200 /data/mapa3d/infraestructura-49.json?v=559d6f014f",
+     "200 /data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+     "200 /data/mapa3d/jardines-49.json?v=029437b774",
+     "200 /data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+     "200 /data/mapa3d/parcelas-49.json?v=9442df235e",
+     "200 /data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+     "200 /data/mapa3d/rasante-49.bin?v=caae129310",
+     "200 /data/mapa3d/relieve-49.json?v=09363fca8e",
+     "200 /data/mapa3d/senales-49.json?v=75a510aba3",
+     "200 /data/mapa3d/sitios-49.json?v=c522210000",
+     "200 /data/mapa3d/tanques-49.json?v=0eff881f57",
+     "200 /data/mapa3d/vias-49.json?v=ce2d248933",
+     "200 /data/mapa3d/vias-estado-49.json?v=8f1b507631",
+     "200 /data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+     "200 /data/plan/05308-zonas.json?v=3d4ece8e2a",
+     "200 /data/poblacion/05308-edad.json?v=5228ae25e9"
+    ]
+   },
+   "segunda": {
+    "listo_s": 18.2,
+    "reloj_s": 24.6,
+    "peticiones_data": 0,
+    "descarga": 0,
+    "revalida": 0,
+    "otras": [],
+    "sin_version": [],
+    "rutas": []
+   },
+   "recarga": {
+    "listo_s": 17.1,
+    "reloj_s": 23.7,
+    "peticiones_data": 0,
+    "descarga": 0,
+    "revalida": 0,
+    "otras": [],
+    "sin_version": [],
+    "rutas": []
+   }
+  },
+  "consola": [
+   "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:44:30.823Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:44:57.620Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+   "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:45:22.235Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+  ]
+ },
+ "cifras_portada": [
+  {
+   "nombre": "primer cuadro (producción)",
+   "hoy": "4,7 s",
+   "antes": "22,3 s"
+  },
+  {
+   "nombre": "escena construida, misma franja",
+   "hoy": "18,5 s",
+   "antes": "24,3 s"
+  },
+  {
+   "nombre": "triángulos, calle del parque",
+   "hoy": "6,2 M",
+   "antes": "14,0 M"
+  },
+  {
+   "nombre": "cuadros/s sin tocarlo",
+   "hoy": "10",
+   "antes": "30"
+  },
+  {
+   "nombre": "peticiones al volver",
+   "hoy": "0",
+   "antes": "29"
+  }
+ ]
+}

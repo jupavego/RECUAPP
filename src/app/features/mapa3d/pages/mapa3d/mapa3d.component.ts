@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Observable, catchError, forkJoin, of, tap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { CieloVolumetrico } from '../../utils/cielo-volumetrico';
@@ -780,7 +781,8 @@ export class Mapa3dComponent implements AfterViewInit {
     const total = Object.keys(fuentes).length;
     const contadas = Object.fromEntries(Object.entries(fuentes).map(([k, o]) =>
       [k, (o as Observable<unknown>).pipe(tap({ complete: () => { this.medir.fuente(k); this.avanzar(++descargadas / total * 30); } }))])) as unknown as typeof fuentes;
-    forkJoin(contadas).subscribe({
+    // al salir del mapa a media carga, las descargas pendientes se cancelan (antes seguían bajando datos que ya no se usan)
+    forkJoin(contadas).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, equipamientos, industriasCat, tanques, infra, instalaciones }) => {
         if (this.destruido) return;   // se salió del mapa antes de que terminara la descarga
         this.medir.datos();
@@ -1009,6 +1011,8 @@ export class Mapa3dComponent implements AfterViewInit {
       img.onload = () => { obs.next(img); obs.complete(); };
       img.onerror = () => { obs.next(null); obs.complete(); };
       img.src = url;
+      // al cancelar (se salió del mapa) se corta la descarga de la ortofoto
+      return () => { img.onload = img.onerror = null; if (!img.complete) img.src = ''; };
     });
   }
 
@@ -1577,7 +1581,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (!this.grupoBarrios) {
       if (this.cargandoBarrios()) return;
       this.cargandoBarrios.set(true);
-      this.http.get<Barrios>(`data/mapa3d/barrios-${ID_MUNICIPIO}.geojson`).subscribe({
+      this.http.get<Barrios>(`data/mapa3d/barrios-${ID_MUNICIPIO}.geojson`).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
         next: d => { if (this.destruido) return; this.capaRedes.construirBarrios(d); this.cargandoBarrios.set(false); this.barriosVisibles.set(true); },
         error: () => this.cargandoBarrios.set(false),
       });
@@ -1609,7 +1613,7 @@ export class Mapa3dComponent implements AfterViewInit {
       forkJoin({
         red: this.http.get<TraficoRed>(`data/mapa3d/trafico-${ID_MUNICIPIO}.json`),
         proy: this.http.get<TraficoPeaje>(`data/mapa3d/trafico-trapiche-${ID_MUNICIPIO}.json`),
-      }).subscribe({
+      }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
         next: d => {
           if (this.destruido) return;
           this.datosFlujo = d;
@@ -1633,7 +1637,7 @@ export class Mapa3dComponent implements AfterViewInit {
     if (activar && !this.grupoSub) {
       if (this.cargandoRedesAgua()) return;
       this.cargandoRedesAgua.set(true);
-      this.http.get<RedesAgua>(`data/mapa3d/redes-agua-${ID_MUNICIPIO}.json`).subscribe({
+      this.http.get<RedesAgua>(`data/mapa3d/redes-agua-${ID_MUNICIPIO}.json`).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
         next: d => { if (this.destruido) return; this.capaRedes.construirRedesAgua(d); this.cargandoRedesAgua.set(false); this.capaRedes.aplicarSubterraneo(true); },
         error: () => this.cargandoRedesAgua.set(false),
       });

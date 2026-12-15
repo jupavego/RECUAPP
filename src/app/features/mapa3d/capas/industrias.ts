@@ -306,7 +306,7 @@ export class CapaIndustrias {
     const suave = (a: number, b: number, v: number) => { const u = Math.min(1, Math.max(0, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
     const { pos, esc, col, op, rotAcum } = h0;
     for (const h of this.humos) {
-      const dist = Math.hypot(h.x - cam.x, h.y - cam.y, h.z - cam.z);
+      const ex = h.x - cam.x, ey = h.y - cam.y, ez = h.z - cam.z, dist = Math.sqrt(ex * ex + ey * ey + ez * ez);   // sin Math.hypot: por cuadro
       const lejos = dist > 18000;
       const cerca = Math.min(1, Math.max(0, (dist - 250) / 900));
       h.puffs.forEach((p, k) => {
@@ -425,7 +425,7 @@ export class CapaIndustrias {
     if (!this.c.anilloHover) {
       this.c.anilloHover = new THREE.Mesh(
         new THREE.RingGeometry(RADIO_FABRICA - 3, RADIO_FABRICA, 48).rotateX(-Math.PI / 2),
-        new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }),
+        new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false }),
       );
       this.c.anilloHover.renderOrder = 11;
       this.c.enCapa('marcaciones/anillo bajo el cursor', this.c.anilloHover);
@@ -472,7 +472,7 @@ export class CapaIndustrias {
     if (!this.c.anilloFabrica) {
       this.c.anilloFabrica = new THREE.Mesh(
         new THREE.RingGeometry(RADIO_FABRICA - 4, RADIO_FABRICA, 48).rotateX(-Math.PI / 2),
-        new THREE.MeshBasicMaterial({ color: '#ffb81f', transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }),
+        new THREE.MeshBasicMaterial({ color: '#ffb81f', transparent: true, opacity: 0.9, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false }),
       );
       this.c.anilloFabrica.renderOrder = 12;
       this.c.enCapa('marcaciones/anillo de fábrica', this.c.anilloFabrica);
