@@ -32,11 +32,17 @@ function recorrer(carpeta) {
 }
 
 const huella = buf => createHash('sha256').update(buf).digest('hex').slice(0, LARGO);
+// Los archivos de texto se leen con saltos LF: con core.autocrlf=true, Windows los deja
+// en CRLF y la huella cambiaría según la carpeta aunque el contenido sea el mismo.
+const TEXTO = /\.(json|geojson|csv|txt|svg|xml|md|html|css|js|mjs)$/i;
+const leer = ruta => TEXTO.test(ruta)
+  ? Buffer.from(readFileSync(ruta, 'latin1').replace(/\r\n/g, '\n'), 'latin1')
+  : readFileSync(ruta);
 const archivos = new Map(); // 'data/…' → huella
 for (const ruta of recorrer(join(publico, 'data'))) {
   const rel = relative(publico, ruta).split(sep).join('/');
   if (ignorar.some(r => r.test(rel))) continue;
-  archivos.set(rel, huella(readFileSync(ruta)));
+  archivos.set(rel, huella(leer(ruta)));
 }
 const claves = [...archivos.keys()].sort();
 
