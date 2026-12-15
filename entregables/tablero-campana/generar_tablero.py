@@ -8,7 +8,7 @@ Estados: Reunión agendada, Respondido, Radicado, Datos enviados, Rebote parcial
 Borrador, Sin propuesta. Un borrador puede llevar `fecha_prevista` (AAAA-MM-DD) para estimar sus
 plazos; una reunión va en `reunion` como "AAAA-MM-DD HH:MM" y sale en Próximas fechas.
 
-El mapa usa croquis-antioquia.json (siluetas municipales, ver generar_croquis.py); los nombres que
+El mapa usa croquis.json (Antioquia, Santander, Boyacá, Cundinamarca, Caldas, Risaralda y Quindío, ver generar_croquis.py y generar_croquis_santander.py); los nombres que
 allí van distinto se cruzan con ALIAS.
 
 Uso:  python -I generar_tablero.py [--corte "3 de diciembre de 2026"]
@@ -26,6 +26,10 @@ FESTIVOS = {dt.date(*f) for f in [
 # Nombres de la campaña que en la capa del croquis van distinto.
 ALIAS = {'Carolina del Príncipe': 'Carolina', 'San Andrés de Cuerquia': 'San Andrés', 'El Peñol': 'Peñol',
          'San Pedro de los Milagros': 'San Pedro', 'El Retiro': 'Retiro'}
+
+
+# Código DANE de cada departamento fuera de Antioquia: sus siluetas van en croquis.json como «DANE:NOMBRE».
+DANE_DEPTO = {'Santander': '68', 'Boyacá': '15', 'Cundinamarca': '25', 'Caldas': '17', 'Risaralda': '66', 'Quindío': '63'}
 
 
 # Estados en los que la alcaldía ya respondió: no se cuentan plazos de llamada ni de vencimiento.
@@ -61,12 +65,18 @@ def main():
         meses = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
         corte = f'{hoy.day} de {meses[hoy.month - 1]} de {hoy.year}'
     # Mapa: cada renglón se cruza con su silueta en croquis-antioquia.json (ver generar_croquis.py).
-    croquis = json.loads((aqui / 'croquis-antioquia.json').read_text(encoding='utf-8'))
+    # croquis.json = Antioquia + Santander (generar_croquis_santander.py); si falta, solo Antioquia.
+    fuente = aqui / 'croquis.json' if (aqui / 'croquis.json').exists() else aqui / 'croquis-antioquia.json'
+    croquis = json.loads(fuente.read_text(encoding='utf-8'))
     sys.path.insert(0, str(aqui))
     from generar_croquis import clave
     sin_silueta = []
     for r in rows:
-        k = clave(ALIAS.get(r['municipio'], r['municipio']))
+        dep = r.get('departamento', 'Antioquia')
+        if dep in DANE_DEPTO:
+            k = DANE_DEPTO[dep] + ':' + clave(r['municipio'].replace(f' ({dep})', ''))
+        else:
+            k = clave(ALIAS.get(r['municipio'], r['municipio']))
         if k in croquis['municipios']:
             croquis['municipios'][k]['campana'] = r['municipio']
         else:
@@ -76,6 +86,10 @@ def main():
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = (aqui / 'plantilla.html').read_text(encoding='utf-8')
     html = html.replace('__DATOS__', js(rows), 1).replace('__CROQUIS__', js(croquis), 1).replace('__CORTE__', corte, 1)
+    html = html.replace('__FESTIVOS__', js(sorted(f.isoformat() for f in FESTIVOS)), 1)
+    # Pestaña «Mapa 3D»: plan de mejora salido de la auditoría (entregables/auditoria-mapa3d/informe.md).
+    plan = aqui / 'plan-mapa3d.json'
+    html = html.replace('__PLAN__', js(json.loads(plan.read_text(encoding='utf-8'))) if plan.exists() else 'null', 1)
     (aqui / 'tablero.html').write_text(html, encoding='utf-8')
     from collections import Counter
     print('tablero.html:', len(rows), 'municipios ·', dict(Counter(r['estado'] for r in rows)))

@@ -164,25 +164,21 @@ def correos(sub):
 
 # ---------------------------------------------------------------- gmail
 def gmail(sub):
-    """Escribe gmail.js (plantilla RCT + función RCA + datos RC, para la primera vez) y gmail-datos.js
-    (solo RC). RCT y RCA quedan en el localStorage de Gmail entre subregiones: si ya están, basta
-    pegar gmail-datos.js. Luego eval('('+localStorage.RCA+')')(i) abre el borrador i ya lleno."""
+    """Escribe gmail.js (plantilla RCT + datos RC) y gmail-datos.js (solo RC), para el localStorage de
+    Gmail. RCT queda allí entre subregiones: si ya está al día, basta pegar gmail-datos.js. Los
+    borradores se abren con los dos fragmentos de la skill campana-alcaldias: la URL no puede llevar
+    body= (Gmail no pondría la firma) y Gmail bloquea eval, así que no se guardan funciones."""
     cfg = config(sub); cc = contactos(sub)
     plantilla = cuerpo('{muni}', '{pags}', '{alcalde}', False, '{sub}').replace('Señor Alcalde', '{tit}')
     datos = [[x['municipio'], x['paginas'], x['alcalde'], int(x['fem']), ','.join(x['para']),
               ','.join(c for c in cc.get(x['municipio'], []) if c not in x['para'])] for x in activos(cfg)]
     rc = 'localStorage.RC=JSON.stringify(' + json.dumps({'sub': cfg['subregion'], 'd': datos}, ensure_ascii=False) + ');JSON.parse(localStorage.RC).d.length'
-    rca = ("localStorage.RCA=String(function(i){const R=JSON.parse(localStorage.RC);const[m,p,a,f,to,cc]=R.d[i];"
-           "const b=localStorage.RCT.replace('{tit}',f?'Señora Alcaldesa':'Señor Alcalde').replaceAll('{muni}',m).replaceAll('{pags}',p)"
-           ".replaceAll('{alcalde}',a).replaceAll('{sub}',R.sub);location.href='https://mail.google.com/mail/u/0/?view=cm&fs=1&tf=1&to='"
-           "+encodeURIComponent(to)+'&cc='+encodeURIComponent(cc)+'&su='+encodeURIComponent(m+' en un mapa 3D: su plan de desarrollo, explicado para todos')"
-           "+'&body='+encodeURIComponent(b);return m});")
     d = carpeta(sub)
-    (d / 'gmail.js').write_text('localStorage.RCT=' + json.dumps(plantilla, ensure_ascii=False) + ';' + rca + rc, encoding='utf-8')
+    (d / 'gmail.js').write_text('localStorage.RCT=' + json.dumps(plantilla, ensure_ascii=False) + ';' + rc, encoding='utf-8')
     (d / 'gmail-datos.js').write_text(rc, encoding='utf-8')
     for i, x in enumerate(datos):
         print(i, x[0], '→', d / 'municipios' / f'RECUAPP-propuesta-{slug(x[0])}.pdf')
-    print('gmail-datos.js', len(rc), 'caracteres (pegar solo esto si RCT y RCA ya están en Gmail)')
+    print('gmail-datos.js', len(rc), 'caracteres (pegar solo esto si RCT ya está en Gmail y cuerpo.txt no cambió)')
 
 
 # ---------------------------------------------------------------- tablero

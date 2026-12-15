@@ -11,6 +11,7 @@ import { SessionService } from './session.service';
 // desplazarse o teclear): así no suman los rastreadores ni los antivirus que abren los enlaces del correo.
 const CLAVE_ID      = 'recuapp_visitante';
 const CLAVE_EXCLUIR = 'recuapp_no_contar';
+const CLAVE_NUMERO  = 'recuapp_numero';
 
 export interface ResumenVisitas {
   hoy: number;
@@ -28,8 +29,15 @@ export class ContadorVisitasService {
   private iniciado = false;
   private pedido = false;
 
-  /** Número de visitante de este navegador; quien no cuenta ve el último entregado. null hasta que responde la base. */
-  readonly numero = signal<number | null>(null);
+  /** Número de visitante de este navegador; quien no cuenta ve el último entregado. Arranca con el último
+   *  que recibió este navegador (así la bienvenida no espera a la base); null si nunca ha recibido uno. */
+  readonly numero = signal<number | null>(numeroGuardado());
+
+  private fijar(n: number): void {
+    if (!Number.isFinite(n) || n <= 0) return;
+    this.numero.set(n);
+    guardar(CLAVE_NUMERO, String(n));
+  }
 
   iniciar(): void {
     if (this.iniciado) return;
@@ -83,7 +91,7 @@ export class ContadorVisitasService {
 
     if (this.excluido || esLocal()) {
       this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
-        if (!error && data != null) this.numero.set(Number(data));
+        if (!error && data != null) this.fijar(Number(data));
       });
       return;
     }
@@ -91,7 +99,7 @@ export class ContadorVisitasService {
     // Robots declarados o navegadores automatizados: ven el número, no suman.
     if (esRobot()) {
       this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
-        if (!error && data != null) this.numero.set(Number(data));
+        if (!error && data != null) this.fijar(Number(data));
       });
       return;
     }
@@ -102,7 +110,7 @@ export class ContadorVisitasService {
     // Navegador nuevo: los rastreadores y los antivirus de correo cargan la página sin tocarla.
     // Mientras no haya un gesto de persona se muestra el número que le tocaría; al primer gesto se registra.
     this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
-      if (!error && data != null && leer(CLAVE_ID) == null) this.numero.set(Number(data) + 1);
+      if (!error && data != null && leer(CLAVE_ID) == null) this.fijar(Number(data) + 1);
     });
     // sin 'scroll': también lo dispara el desplazamiento que hace la propia página al cargar
     const gestos = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'] as const;
@@ -119,7 +127,7 @@ export class ContadorVisitasService {
     if (!id) { id = crypto.randomUUID(); guardar(CLAVE_ID, id); }
 
     this.supabase.rpc('registrar_visita', { p_visitante: id }).then(({ data, error }) => {
-      if (!error && data != null) this.numero.set(Number(data));
+      if (!error && data != null) this.fijar(Number(data));
     });
   }
 }
@@ -146,4 +154,8 @@ function guardar(clave: string, valor: string): void {
 }
 function borrar(clave: string): void {
   try { localStorage.removeItem(clave); } catch { /* idem */ }
+}
+function numeroGuardado(): number | null {
+  const n = Number(leer(CLAVE_NUMERO));
+  return Number.isFinite(n) && n > 0 ? n : null;
 }

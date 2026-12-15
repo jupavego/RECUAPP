@@ -48,7 +48,7 @@
       }
     </span>
     <span aria-hidden="true">
-      @if (numeroFallo() || contador.numero() === 0) { ¡Bienvenido a RECUAPP! }
+      @if (numeroFallo() || !contador.numero()) { ¡Bienvenido a RECUAPP! }
       @else { ¡Bienvenido! Eres el visitante número <b class="bienvenida__n">{{ cuentaTexto() }}</b> }
     </span>
   </p>

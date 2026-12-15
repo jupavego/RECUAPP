@@ -128,7 +128,8 @@ export class InicioComponent implements OnInit, AfterViewInit {
   readonly contador = inject(ContadorVisitasService);
   /** número que se ve mientras sube hasta el del visitante */
   readonly cuenta = signal(0);
-  readonly cuentaTexto = computed(() => this.contador.numero() == null ? '…' : this.cuenta().toLocaleString('es-CO'));
+  readonly cuentaTexto = computed(() => this.cuenta().toLocaleString('es-CO'));
+  private confetiHecho = false;
   /** sin respuesta de la base en 8 s, la cápsula solo da la bienvenida */
   readonly numeroFallo = signal(false);
   readonly bienvenidaTexto = computed(() => {
@@ -144,12 +145,14 @@ export class InicioComponent implements OnInit, AfterViewInit {
     if (!n) return;
     this.numeroFallo.set(false);
     if (this.poco || typeof requestAnimationFrame === 'undefined') { this.cuenta.set(n); return; }
-    const t0 = performance.now(), dur = 1600;
+    // sube desde donde va: si primero llegó el número guardado y luego el de la base, no vuelve a 0
+    const desde = untracked(() => this.cuenta());
+    const t0 = performance.now(), dur = desde ? 600 : 1600;
     const paso = (t: number) => {
       const k = Math.min(1, (t - t0) / dur);
-      this.cuenta.set(Math.round(n * (1 - Math.pow(1 - k, 3))));
+      this.cuenta.set(Math.round(desde + (n - desde) * (1 - Math.pow(1 - k, 3))));
       if (k < 1) requestAnimationFrame(paso);
-      else this.lanzarConfeti();
+      else if (!this.confetiHecho) { this.confetiHecho = true; this.lanzarConfeti(); }
     };
     requestAnimationFrame(paso);
   });

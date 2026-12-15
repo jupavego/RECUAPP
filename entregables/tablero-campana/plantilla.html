@@ -82,6 +82,26 @@
   .cifra .detalle { font-size: .875rem; color: var(--muted); }
   .cifra .marca { width: 10px; height: 10px; border-radius: 3px; flex: none; }
 
+  /* Plazos: una línea de tiempo por subregión, todas sobre el mismo calendario */
+  .plazos { margin: 0; padding: 0; list-style: none; display: grid; }
+  .plazos li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 10rem; gap: 4px 24px; align-items: center; border-top: 1px solid var(--line); min-height: 60px; }
+  .plazos li.eje { border-top: 0; min-height: 24px; align-items: end; }
+  .plazos .quien { display: grid; justify-items: start; }
+  .plazos .quien button { all: unset; cursor: pointer; font-weight: 600; color: var(--accent); }
+  .plazos .quien button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .plazos .quien button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+  .plazos .linea { position: relative; align-self: stretch; margin: 0 24px; }
+  .plazos .tramo { position: absolute; top: calc(50% - 7px); height: 14px; border-radius: 4px; background: var(--fuera); overflow: hidden; }
+  .plazos .tramo i { display: block; height: 100%; background: var(--e4); }
+  .plazos li.pronto .tramo i { background: var(--aviso); }
+  .plazos li.vencido .tramo i { background: var(--falta); }
+  .plazos .llamada { position: absolute; top: calc(50% - 6px); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--surf); border: 3px solid var(--ink); }
+  .plazos .hoy-linea { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+  .plazos .rotulo { position: absolute; bottom: 4px; transform: translateX(-50%); font-size: .75rem; color: var(--muted); white-space: nowrap; }
+  .plazos .rotulo.es-hoy { color: var(--ink); font-weight: 600; }
+  .plazos .falta { display: grid; }
+  .plazos .falta b { font: 600 1.5rem/1.15 var(--body); font-variant-numeric: tabular-nums; }
+
   /* Filas de dos columnas */
   .fila { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
   .panel { background: var(--surf); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sombra); padding: 24px; display: grid; gap: 16px; }
@@ -111,6 +131,21 @@
   .mapa text { pointer-events: none; paint-order: stroke; stroke: var(--surf); stroke-linejoin: round; }
   .mapa text.subreg { font: 700 19px var(--display); fill: var(--muted); text-anchor: middle; stroke-width: 5px; }
   .mapa text.mun { font: 600 16px var(--body); fill: var(--ink); stroke-width: 4px; }
+  /* Contorno de cada departamento: halo suave y línea oscura por encima de los municipios. */
+  .mapa path.dep-halo { fill: none; stroke: var(--ink); stroke-width: 7; stroke-opacity: .12; stroke-linejoin: round; pointer-events: none; }
+  .mapa path.dep { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-opacity: .85; stroke-linejoin: round; pointer-events: none; }
+  /* Cada departamento con su color; «sinapsis»: pulsos de luz que recorren el contorno (pathLength = 1000). */
+  .mapa path.dep-halo, .mapa path.dep, .mapa path.dep-pulso { stroke: var(--dc); }
+  .mapa path.dep-halo { stroke-opacity: .25; stroke-width: 12; }
+  .mapa path.dep-pulso { fill: none; stroke-width: 12; stroke-linecap: round; stroke-dasharray: 7 118; pointer-events: none;
+    filter: url(#brillo); animation: sinapsis var(--vel, 14s) linear infinite, chispa 1.6s ease-in-out infinite alternate; }
+  .mapa path.dep-pulso.b { stroke-dasharray: 3 82; stroke-width: 8; animation-direction: reverse, alternate; animation-duration: calc(var(--vel, 14s) * 1.4), 1.1s; }
+  @keyframes sinapsis { to { stroke-dashoffset: -1000; } }
+  @keyframes chispa { from { stroke-opacity: .55; } to { stroke-opacity: 1; } }
+  .deps { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .8125rem; color: var(--muted); }
+  .deps li { display: inline-flex; align-items: center; gap: 6px; }
+  .deps i { width: 18px; height: 3px; border-radius: 2px; background: var(--dc); box-shadow: 0 0 6px var(--dc); }
+  @media (prefers-reduced-motion: reduce) { .mapa path.dep-pulso { animation: none; display: none; } }
   .mapa circle { fill: var(--ink); stroke: var(--surf); stroke-width: 2; }
 
   /* Panel lateral: próximas fechas o ficha del municipio (mismo hueco, no mueve nada más) */
@@ -214,6 +249,12 @@
     .panel { padding: 16px; }
     .items li { grid-template-columns: minmax(0, 1fr); }
     .barras li { grid-template-columns: minmax(0, 1fr); }
+    .plazos li { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0 0; }
+    .plazos .falta { text-align: right; }
+    .plazos .linea { grid-column: 1 / -1; grid-row: 2; height: 32px; }
+    .plazos li.eje { padding: 0; }
+    .plazos li.eje > span { display: none; }
+    .plazos li.eje .linea { grid-row: 1; height: 24px; }
     .filtros { position: static; }
     .filtros form { gap: 12px; }
     .campo { flex: 1 1 calc(50% - 6px); }
@@ -224,13 +265,67 @@
     tr.detalle dl, .ficha dl { grid-template-columns: minmax(0, 1fr); gap: 0 0; }
     tr.detalle dd, .ficha dd { margin-bottom: 8px; }
   }
-  @media (forced-colors: active) { .muestra, .estado i, .embudo span, .barras .barra span, .cifra .marca { forced-color-adjust: none; border: 1px solid CanvasText; } }
+  @media (forced-colors: active) { .muestra, .estado i, .embudo span, .barras .barra span, .cifra .marca, .plazos .tramo, .plazos .tramo i, .plazos .llamada, .plazos .hoy-linea { forced-color-adjust: none; border: 1px solid CanvasText; } }
+
+  /* Pestañas del tablero */
+  .pestanas { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: -24px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .pestanas[hidden] { display: none; }
+  .pestanas [role="tab"] { min-height: 44px; padding: 0 16px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; cursor: pointer; color: var(--muted); font-weight: 600; white-space: nowrap; transition: color var(--t) ease-out, border-color var(--t) ease-out; }
+  .pestanas [role="tab"]:hover { color: var(--ink); }
+  .pestanas [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .pestanas [role="tab"]:focus-visible { outline-offset: -2px; }
+  .pestana { display: grid; gap: 48px; min-width: 0; }
+  .pestana > * { min-width: 0; }
+  .pestana[hidden] { display: none; }
+
+  /* Plan del mapa 3D: métricas de rendimiento */
+  .metricas { margin: 0; padding: 0; list-style: none; display: grid; }
+  .metricas li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 11rem; gap: 4px 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .metricas li:first-child { border-top: 0; }
+  .metricas .nombre { font-weight: 600; font-size: .875rem; }
+  .metricas .pista { position: relative; height: 16px; }
+  .metricas .base { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 4px; background: var(--fuera); }
+  .metricas .actual { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--e4); }
+  .metricas .raya { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); }
+  .metricas .cifra-m { font-size: .875rem; font-variant-numeric: tabular-nums; text-align: right; }
+  .metricas .cifra-m b { display: block; font-size: 1rem; }
+  .metricas li.lograda .cifra-m b { color: var(--e5); }
+
+  /* Plan del mapa 3D: tareas */
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+  .etiquetas .estado { font-size: .75rem; color: var(--muted); }
+  .items li.hecha .titulo-t { text-decoration: line-through; text-decoration-color: var(--line2); }
+  /* Tareas hechas: chulo grande y fondo verde suave, para verlas de un vistazo */
+  .items li.hecha { background: color-mix(in srgb, var(--e4) 9%, transparent); box-shadow: inset 4px 0 0 var(--e4); border-radius: 8px; }
+  .chulo { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; flex: none;
+    background: var(--e4); color: var(--on-e4); font-size: 18px; font-weight: 800; line-height: 1; margin-right: 10px; vertical-align: middle;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--e4) 25%, transparent); }
+  .quien-fila { display: flex; align-items: center; }
+  .fase-ok { color: var(--e5); font-weight: 700; }
+  .titulo-t { font-weight: 600; font-size: 1rem; }
+  .decide { font-size: .75rem; font-weight: 600; color: var(--on-aviso); background: var(--aviso); border-radius: 4px; padding: 0 6px; justify-self: start; }
+  .btn[aria-pressed="true"] { background: var(--surf2); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  @media (max-width: 767.98px) {
+    .pestana { gap: 32px; }
+    .pestanas { margin-bottom: -16px; }
+    .pestanas [role="tab"] { padding: 0 10px; font-size: .875rem; }
+    .metricas li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .metricas .cifra-m { text-align: left; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .metricas .cifra-m b { display: inline; }
+  }
+  @media (forced-colors: active) { .metricas .base, .metricas .actual, .metricas .raya, .decide { forced-color-adjust: none; border: 1px solid CanvasText; } }
 </style>
 </head>
 <body>
 <main>
+  <div class="pestanas" role="tablist" aria-label="Secciones del tablero" id="pestanas">
+    <button type="button" role="tab" id="tab-campana" aria-controls="p-campana" aria-selected="true">Campaña a alcaldías</button>
+    <button type="button" role="tab" id="tab-mapa3d" aria-controls="p-mapa3d" aria-selected="false" tabindex="-1">Plan del mapa 3D</button>
+  </div>
+
+  <div class="pestana" id="p-campana" role="tabpanel" aria-labelledby="tab-campana">
   <header class="cabeza">
-    <h1>Campaña RECUAPP a las alcaldías de Antioquia</h1>
+    <h1>Campaña RECUAPP a las alcaldías de Antioquia, Santander y Boyacá</h1>
     <p class="resumen" id="resumen"></p>
     <p class="corte">Cada correo va como derecho de petición (Ley 1755 de 2015), con la propuesta en PDF. La alcaldía tiene 15 días hábiles para responder. Datos de recuaapp@gmail.com, corte del <span id="corte"></span>.</p>
   </header>
@@ -245,6 +340,14 @@
   </section>
 
   <section class="cifras" id="cifras" aria-label="Cifras de la campaña"></section>
+
+  <section class="panel" aria-labelledby="t-plazos">
+    <header>
+      <h2 id="t-plazos">Cuánto falta para que venza el plazo</h2>
+      <p class="sec">Cada barra va del envío al vencimiento (15 días hábiles) y se llena con el tiempo que ya pasó. El círculo marca el día de llamar por el radicado y la línea vertical es hoy. No cuentan las alcaldías que ya respondieron.</p>
+    </header>
+    <ul class="plazos" id="plazos"></ul>
+  </section>
 
   <div class="fila mapa-agenda">
     <section class="panel" aria-labelledby="t-mapa">
@@ -291,6 +394,38 @@
   </section>
 
   <footer>Generado con <code>generar_tablero.py</code> desde <code>envios.json</code>. Para actualizarlo, edite envios.json (o pídale a Claude que relea el correo) y vuelva a correr el script.</footer>
+  </div>
+
+  <div class="pestana" id="p-mapa3d" role="tabpanel" aria-labelledby="tab-mapa3d" hidden>
+    <header class="cabeza">
+      <h1 id="plan-titulo">Plan de mejora del mapa 3D</h1>
+      <p class="resumen" id="plan-resumen"></p>
+      <p class="corte" id="plan-nota"></p>
+    </header>
+
+    <section class="cifras" id="plan-cifras" aria-label="Avance del plan"></section>
+
+    <section class="panel" aria-labelledby="t-rend">
+      <header>
+        <h2 id="t-rend">Rendimiento: de dónde partimos y a dónde vamos</h2>
+        <p class="sec">Cada barra es la línea base de la auditoría; la raya vertical es la meta. Cuando una tarea se cierra, se mide de nuevo y la barra verde muestra el valor actual. En todas, menos es mejor.</p>
+      </header>
+      <ul class="metricas" id="plan-metricas"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="t-tareas">
+      <header class="con-accion">
+        <div style="display:grid;gap:4px">
+          <h2 id="t-tareas">Tareas por fase</h2>
+          <p class="sec">En el orden sugerido. Las que dicen «Decide usted» esperan una decisión suya antes de empezar.</p>
+        </div>
+        <button type="button" class="btn" id="solo-rend" aria-pressed="false">Solo rendimiento</button>
+      </header>
+      <div class="grupos" id="plan-fases"></div>
+    </section>
+
+    <footer>Generado con <code>generar_tablero.py</code> desde <code>plan-mapa3d.json</code>. Al cerrar una tarea, cambie su <code>estado</code> (Pendiente, En curso, Hecho); al medir de nuevo, anote el valor en <code>actual</code> de la métrica y vuelva a correr el script.</footer>
+  </div>
 </main>
 <div id="tip" role="presentation"></div>
 
@@ -298,16 +433,19 @@
 const DATOS = __DATOS__;
 const CROQUIS = __CROQUIS__;
 const CORTE = "__CORTE__";
+const FESTIVOS = new Set(__FESTIVOS__);
 
 // ---------- Estados: avance (ordinal, un solo verde) y problemas (estados reservados) ----------
 const ETAPAS = ['Borrador', 'Enviado', 'Datos enviados', 'Radicado', 'Respondido', 'Reunión agendada'];
 const PROBLEMAS = ['Rebote parcial', 'Sin propuesta'];
 const VAR = { 'Borrador': 'e1', 'Enviado': 'e2', 'Datos enviados': 'e3', 'Radicado': 'e4', 'Respondido': 'e5', 'Reunión agendada': 'e6', 'Rebote parcial': 'aviso', 'Sin propuesta': 'falta' };
-const color = (e) => `var(--${VAR[e] || 'fuera'})`;
+// Borrador (aún sin enviar): fondo blanco con rayas verdes, en el mapa (patrón SVG) y en leyenda, barras y marcas (CSS).
+const RAYAS = 'repeating-linear-gradient(135deg, #fff 0 3px, var(--e2) 3px 5px)';
+const color = (e) => e === 'Borrador' ? RAYAS : `var(--${VAR[e] || 'fuera'})`;
 const tinta = (e) => `var(--on-${VAR[e] || 'e1'})`;
 // Avance para ordenar: más avanzado primero. Un rebote parcial sí llegó a la alcaldía.
 const AVANCE = { 'Reunión agendada': 7, 'Respondido': 6, 'Radicado': 5, 'Datos enviados': 4, 'Rebote parcial': 3, 'Enviado': 2, 'Borrador': 1, 'Sin propuesta': 0 };
-const SUBREG = { 'BAJO CAUCA': 'Bajo Cauca', 'MAGDALENA MEDIO': 'Magdalena Medio', 'NORDESTE': 'Nordeste', 'NORTE': 'Norte', 'OCCIDENTE': 'Occidente', 'ORIENTE': 'Oriente', 'SUROESTE': 'Suroeste', 'URABA': 'Urabá', 'VALLE DE ABURRA': 'Valle de Aburrá' };
+const SUBREG = { 'BAJO CAUCA': 'Bajo Cauca', 'MAGDALENA MEDIO': 'Magdalena Medio', 'NORDESTE': 'Nordeste', 'NORTE': 'Norte', 'OCCIDENTE': 'Occidente', 'ORIENTE': 'Oriente', 'SUROESTE': 'Suroeste', 'URABA': 'Urabá', 'VALLE DE ABURRA': 'Valle de Aburrá', 'SANTANDER': 'Santander', 'BOYACA': 'Boyacá', 'CUNDINAMARCA': 'Cundinamarca', 'CALDAS': 'Caldas', 'RISARALDA': 'Risaralda', 'QUINDIO': 'Quindío' };
 
 // ---------- Utilidades ----------
 const $ = (id) => document.getElementById(id);
@@ -362,12 +500,15 @@ new IntersectionObserver(([e]) => $('filtros').classList.toggle('pegado', e.inte
 
 // ---------- Mapa (se arma una vez; pintar() solo cambia clases) ----------
 const svg = $('mapa'); svg.setAttribute('viewBox', CROQUIS.viewBox);
+{ const defs = sv('defs'), pat = sv('pattern', { id: 'rayas-borrador', patternUnits: 'userSpaceOnUse', width: 7, height: 7, patternTransform: 'rotate(45)' });
+  const raya = sv('line', { x1: 1.5, y1: 0, x2: 1.5, y2: 7, 'stroke-width': 3 }); raya.style.stroke = 'var(--e2)';
+  pat.append(sv('rect', { width: 7, height: 7, fill: '#fff' }), raya); defs.append(pat); svg.append(defs); }
 const caminos = [];
 const gMun = sv('g'), gSub = sv('g'), gNom = sv('g');
 Object.values(CROQUIS.municipios).forEach((m) => {
   const r = m.campana ? porNombre.get(m.campana) : null;
   const p = sv('path', { d: m.d });
-  p.style.fill = r ? color(r.estado) : 'var(--fuera)';
+  p.style.fill = r ? (r.estado === 'Borrador' ? 'url(#rayas-borrador)' : color(r.estado)) : 'var(--fuera)';
   if (r) {
     p.classList.add('en');
     p.addEventListener('click', () => seleccionar(r.municipio));
@@ -389,7 +530,24 @@ conRespuesta.forEach(({ r, m }) => {
   const t = sv('text', { x: +m.x + (izq ? -8 : 8), y: +m.y + 5, class: 'mun' }); t.style.textAnchor = izq ? 'end' : 'start'; t.textContent = r.municipio;
   gNom.append(sv('circle', { cx: m.x, cy: m.y, r: 4 }), t);
 });
-svg.append(gMun, gSub, gNom);
+const gDep = sv('g');
+const DEP_COLOR = { 'Antioquia': '#1971C2', 'Santander': '#9C36B5', 'Boyacá': '#E8590C', 'Cundinamarca': '#0B7285',
+  'Caldas': '#D6336C', 'Risaralda': '#E6A700', 'Quindío': '#15AABF' };
+{ // Brillo de los pulsos: desenfoque sumado al trazo.
+  const f = sv('filter', { id: 'brillo', x: '-20%', y: '-20%', width: '140%', height: '140%' });
+  const m = sv('feMerge'); m.append(sv('feMergeNode', { in: 'b' }), sv('feMergeNode', { in: 'SourceGraphic' }));
+  f.append(sv('feGaussianBlur', { stdDeviation: 7, result: 'b' }), m); svg.querySelector('defs').append(f); }
+const leyDep = el('ul', 'deps'); leyDep.setAttribute('aria-label', 'Contorno de cada departamento');
+Object.entries(CROQUIS.departamentos || {}).forEach(([nom, d], i) => {
+  const c = DEP_COLOR[nom] || 'var(--ink)';
+  [sv('path', { d, class: 'dep-halo' }), sv('path', { d, class: 'dep' }),
+   sv('path', { d, class: 'dep-pulso', pathLength: 1000 }), sv('path', { d, class: 'dep-pulso b', pathLength: 1000 })].forEach((p) => {
+    p.style.setProperty('--dc', c); p.style.setProperty('--vel', (11 + (i * 2.3) % 7).toFixed(1) + 's');
+    p.style.animationDelay = `-${(i * 1.7).toFixed(1)}s`; gDep.append(p); });
+  const li = el('li'); const k = el('i'); k.style.setProperty('--dc', c); li.append(k, el('span', null, nom)); leyDep.append(li);
+});
+svg.parentNode.after(leyDep);
+svg.append(gMun, gDep, gSub, gNom);
 const fuera = caminos.filter(({ r }) => !r).length;
 
 // Abrir una ficha desde un botón lleva el foco a su título; cerrarla lo devuelve a ese botón.
@@ -414,7 +572,7 @@ function pintar() {
   const hayFiltro = !!(V.sub || V.est || V.q);
   $('limpiar').hidden = !hayFiltro;
   $('conteo').textContent = hayFiltro ? `${plural(filas.length, 'municipio', 'municipios')} de ${DATOS.length}` : `${DATOS.length} municipios en la campaña`;
-  pintarResumen(filas); pintarCifras(filas); pintarEmbudo(filas); pintarMapa(filas); pintarLado(filas); pintarAtencion(filas); pintarBarras(filas); pintarTabla(filas);
+  pintarResumen(filas); pintarCifras(filas); pintarPlazos(filas); pintarEmbudo(filas); pintarMapa(filas); pintarLado(filas); pintarAtencion(filas); pintarBarras(filas); pintarTabla(filas);
 }
 
 function pintarResumen() {
@@ -445,6 +603,67 @@ function pintarCifras(filas) {
     const c = el('div', 'cifra'); const vv = el('span', 'valor'); const mk = el('i', 'marca'); mk.style.background = `var(--${v})`; vv.append(mk, String(val));
     c.append(el('span', 'nombre', nom), vv, el('span', 'detalle', det)); return c;
   }));
+}
+
+// Fechas como número de día (UTC), para ubicarlas sobre el calendario y contar los hábiles que faltan.
+const nDia = (s) => { const [y, m, d] = partes(s); return Date.UTC(y, m - 1, d) / 864e5; };
+const habilesHasta = (fin) => {
+  let n = 0;
+  for (let d = nDia(hoy) + 1; d <= nDia(fin); d++) {
+    const f = new Date(d * 864e5);
+    if (f.getUTCDay() % 6 && !FESTIVOS.has(f.toISOString().slice(0, 10))) n++;
+  }
+  return n;
+};
+
+function pintarPlazos(filas) {
+  const box = $('plazos'); box.replaceChildren();
+  // Un renglón por subregión y fecha de envío: si un municipio sale otro día, aparece aparte.
+  const grupos = new Map();
+  filas.filter((r) => r.vence && r.fecha_envio).forEach((r) => {
+    const k = r.subregion + '|' + r.fecha_envio;
+    const g = grupos.get(k) || { sub: r.subregion, envio: r.fecha_envio, llamar: r.llamar, vence: r.vence, n: 0 };
+    g.n++; grupos.set(k, g);
+  });
+  const lista = [...grupos.values()].sort((a, b) => a.vence.localeCompare(b.vence) || a.envio.localeCompare(b.envio) || a.sub.localeCompare(b.sub, 'es'));
+  if (!lista.length) { box.append(el('li', 'sec', 'Ningún plazo corriendo con estos filtros.')); return; }
+  const ini = Math.min(...lista.map((g) => nDia(g.envio))), fin = Math.max(...lista.map((g) => nDia(g.vence)), nDia(hoy));
+  const x = (d) => 100 * (d - ini) / Math.max(1, fin - ini);
+  const en = (cls, izq, txt) => { const e = el('span', cls, txt); e.style.left = izq + '%'; return e; };
+  const xHoy = x(nDia(hoy)), verHoy = xHoy >= 0;
+
+  // Eje: los lunes, menos los que se montarían sobre el rótulo de hoy.
+  const eje = el('li', 'eje'); eje.setAttribute('aria-hidden', 'true'); const marcas = el('div', 'linea');
+  for (let d = ini; d <= fin; d++) {
+    const f = new Date(d * 864e5);
+    if (f.getUTCDay() === 1 && !(verHoy && Math.abs(x(d) - xHoy) < 9)) marcas.append(en('rotulo', x(d), fecha(f.toISOString().slice(0, 10))));
+  }
+  if (verHoy) marcas.append(en('rotulo es-hoy', xHoy, 'hoy'));
+  eje.append(el('span'), marcas, el('span', 'meta', 'Días hábiles que faltan')); box.append(eje);
+
+  lista.forEach((g) => {
+    const quedan = habilesHasta(g.vence), vencido = g.vence < hoy;
+    const li = el('li', vencido ? 'vencido' : quedan <= 5 ? 'pronto' : null);
+    const q = el('div', 'quien'); const b = el('button', null, g.sub); b.type = 'button';
+    b.setAttribute('aria-pressed', String(V.sub === g.sub));
+    b.addEventListener('click', () => { V.sub = V.sub === g.sub ? '' : g.sub; fSub.value = V.sub; pintar(); });
+    q.append(b, el('span', 'meta', `${plural(g.n, 'municipio', 'municipios')} · enviado el ${fecha(g.envio)}`));
+
+    const linea = el('div', 'linea'); linea.setAttribute('role', 'img');
+    linea.setAttribute('aria-label', `${g.sub}: enviado el ${fecha(g.envio)}, llamar el ${fecha(g.llamar)}, vence el ${fecha(g.vence)}`);
+    const largo = nDia(g.vence) - nDia(g.envio);
+    const tramo = en('tramo', x(nDia(g.envio))); tramo.style.width = (x(nDia(g.vence)) - x(nDia(g.envio))) + '%';
+    const pasado = el('i'); pasado.style.width = Math.max(0, Math.min(100, 100 * (nDia(hoy) - nDia(g.envio)) / largo)) + '%'; tramo.append(pasado);
+    linea.append(tramo, en('llamada', x(nDia(g.llamar))));
+    if (verHoy) linea.append(en('hoy-linea', xHoy));
+    linea.addEventListener('pointermove', (ev) => mostrarTip(ev, g.sub, [`Enviado: ${diaSemana(g.envio)} ${fecha(g.envio)}`, `Llamar: ${diaSemana(g.llamar)} ${fecha(g.llamar)}`, `Vence: ${diaSemana(g.vence)} ${fecha(g.vence)}`, vencido ? '' : `Faltan ${plural(nDia(g.vence) - nDia(hoy), 'día', 'días')} calendario`]));
+    linea.addEventListener('pointerleave', ocultarTip);
+
+    const falta = el('div', 'falta');
+    falta.append(el('b', null, vencido ? 'Vencido' : g.vence === hoy ? 'Hoy' : String(quedan)),
+      el('span', 'meta', `${vencido ? 'venció' : 'vence'} el ${diaSemana(g.vence).slice(0, 3)} ${fecha(g.vence)}`));
+    li.append(q, linea, falta); box.append(li);
+  });
 }
 
 function pintarEmbudo(filas) {
@@ -480,7 +699,7 @@ function pintarMapa(filas) {
   const vis = new Set(filas.map((r) => r.municipio));
   const filtrado = vis.size !== DATOS.length;
   caminos.forEach(({ p, r }) => p.classList.toggle('apagado', filtrado && (!r || !vis.has(r.municipio))));
-  svg.setAttribute('aria-label', `Mapa de Antioquia: ${DATOS.length} municipios en la campaña y ${fuera} fuera de ella. La tabla de abajo tiene los mismos datos.`);
+  svg.setAttribute('aria-label', `Mapa de Antioquia, Santander, Boyacá, Cundinamarca, Caldas, Risaralda y Quindío: ${DATOS.length} municipios en la campaña y ${fuera} fuera de ella. La tabla de abajo tiene los mismos datos.`);
 }
 
 function pintarLado(filas = DATOS.filter(pasa)) {
@@ -681,6 +900,116 @@ function pintarTabla(filas) {
       td.append(dl); d.append(td); tb.append(d);
     }
   });
+}
+
+// ---------- Pestaña «Mapa 3D: plan de mejora» (plan-mapa3d.json) ----------
+const PLAN = __PLAN__;
+const num = (n) => n == null ? '—' : n.toLocaleString('es-CO', { maximumFractionDigits: 1 });
+const ESTADO_T = { 'Pendiente': 'fuera', 'En curso': 'aviso', 'Hecho': 'e4' };
+const GRAVEDAD = { 'Alta': 'falta', 'Media': 'aviso', 'Baja': 'fuera' };
+const marca = (txt, v) => { const s = el('span', 'estado'); const i = el('i'); i.style.background = `var(--${v})`; s.append(i, txt); return s; };
+const vPlan = { soloRend: false };
+
+function pintarPlan() {
+  const T = PLAN.tareas, M = PLAN.metricas;
+  const hechas = T.filter((t) => t.estado === 'Hecho').length, enCurso = T.filter((t) => t.estado === 'En curso').length;
+  const esperan = T.filter((t) => t.decide === 'Usuario' && t.estado !== 'Hecho').length;
+  const logradas = M.filter((m) => m.actual != null && m.actual <= m.meta).length;
+  const rend = T.filter((t) => t.metricas.some((id) => id !== 'cerradas')).length;
+  $('plan-titulo').textContent = PLAN.titulo;
+  $('plan-resumen').textContent = `${plural(T.length, 'tarea', 'tareas')} en ${PLAN.fases.length} fases, salidas de la auditoría del ${fecha(PLAN.auditoria)}: ${hechas} hechas, ${enCurso} en curso. ${rend} atacan el rendimiento; ${logradas} de ${M.length} métricas ya están en su meta.`;
+  $('plan-nota').textContent = PLAN.nota_medicion + ' Informe completo: ' + PLAN.informe + '.';
+
+  const box = $('plan-cifras'); box.replaceChildren();
+  [['Tareas', T.length, `${hechas} hechas · ${enCurso} en curso`, null],
+   ['Hechas', hechas, `${Math.round(100 * hechas / T.length)} % del plan`, 'e4'],
+   ['De rendimiento', rend, 'con una métrica que mover', null],
+   ['Métricas en meta', `${logradas} de ${M.length}`, M.some((m) => m.actual != null) ? 'según la última medición' : 'aún sin medir de nuevo', null],
+   ['Esperan su decisión', esperan, esperan ? 'licencia, teléfonos y analítica' : 'nada pendiente', esperan ? 'aviso' : null],
+  ].forEach(([n, v, d, c]) => {
+    const f = el('div', 'cifra'); f.append(el('span', 'nombre', n));
+    const val = el('span', 'valor'); if (c) { const m = el('i', 'marca'); m.style.background = `var(--${c})`; val.append(m); } val.append(String(v));
+    f.append(val, el('span', 'detalle', d)); box.append(f);
+  });
+
+  const ul = $('plan-metricas'); ul.replaceChildren();
+  M.forEach((m) => {
+    const actual = m.actual, lograda = actual != null && actual <= m.meta;
+    const li = el('li', lograda ? 'lograda' : null);
+    const q = el('div'); q.append(el('div', 'nombre', m.nombre), el('div', 'meta', `${m.donde} · ${m.como}`));
+    const pista = el('div', 'pista'); pista.setAttribute('role', 'img');
+    pista.setAttribute('aria-label', `${m.nombre}: línea base ${num(m.antes)} ${m.unidad}, meta ${num(m.meta)}${actual != null ? `, actual ${num(actual)}` : ', sin medir de nuevo'}.`);
+    const tope = Math.max(m.antes, actual ?? 0) || 1;
+    pista.append(el('span', 'base'));
+    if (actual != null) { const a = el('span', 'actual'); a.style.width = (100 * actual / tope) + '%'; pista.append(a); }
+    const r = el('span', 'raya'); r.style.left = (100 * m.meta / tope) + '%'; pista.append(r);
+    const c = el('div', 'cifra-m');
+    c.append(el('b', null, actual != null ? `${num(actual)} ${m.unidad}` : `${num(m.antes)} ${m.unidad}`),
+      el('span', 'meta', actual != null ? `antes ${num(m.antes)} · meta ${num(m.meta)} ${m.unidad}` : `meta ${num(m.meta)} ${m.unidad} · sin medir de nuevo`));
+    li.append(q, pista, c); ul.append(li);
+  });
+
+  const nombreM = Object.fromEntries(M.map((m) => [m.id, m.nombre.charAt(0).toLowerCase() + m.nombre.slice(1)]));
+  const fases = $('plan-fases'); fases.replaceChildren();
+  PLAN.fases.forEach((f) => {
+    const ts = T.filter((t) => t.fase === f.id && (!vPlan.soloRend || t.metricas.some((id) => id !== 'cerradas')));
+    if (!ts.length) return;
+    const todas = T.filter((t) => t.fase === f.id);
+    const g = el('section', 'grupo'); g.setAttribute('aria-labelledby', 'fase-' + f.id);
+    const h = el('h3', null, `${f.id} · ${f.nombre}`); h.id = 'fase-' + f.id;
+    const nh = todas.filter((t) => t.estado === 'Hecho').length;
+    h.append(el('span', 'k' + (nh === todas.length ? ' fase-ok' : ''), (nh === todas.length ? '✓ ' : '') + `${nh} de ${todas.length} hechas`));
+    g.append(h, el('p', 'sec', f.objetivo));
+    const items = el('ul', 'items');
+    ts.forEach((t) => {
+      const li = el('li', t.estado === 'Hecho' ? 'hecha' : null);
+      const quien = el('div', 'quien');
+      if (t.estado === 'Hecho') {
+        const fila = el('div', 'quien-fila'); const ch = el('span', 'chulo', '✓'); ch.setAttribute('aria-hidden', 'true');
+        fila.append(ch, el('span', 'titulo-t', `${t.id}. ${t.titulo}`), el('span', 'sr', ' (hecha)')); quien.append(fila);
+      } else quien.append(el('span', 'titulo-t', `${t.id}. ${t.titulo}`));
+      if (t.decide === 'Usuario' && t.estado !== 'Hecho') quien.append(el('span', 'decide', 'Decide usted'));
+      const que = el('div', 'que');
+      que.append(el('p', null, t.que));
+      const como = el('p', 'paso'); como.append(el('b', null, 'Cómo: '), t.como); que.append(como);
+      if (t.listo) { const l = el('p', 'paso'); l.append(el('b', null, 'Listo cuando: '), t.listo); que.append(l); }
+      if (t.metricas.length) { const p = el('p', 'paso'); p.append(el('b', null, 'Mueve: '), t.metricas.map((id) => nombreM[id]).join('; ')); que.append(p); }
+      const et = el('div', 'etiquetas');
+      et.append(marca(t.estado, ESTADO_T[t.estado] || 'fuera'), marca(`Gravedad ${t.gravedad.toLowerCase()}`, GRAVEDAD[t.gravedad] || 'fuera'), el('span', 'meta', `Esfuerzo ${t.esfuerzo.toLowerCase()}`));
+      if (t.depende.length) et.append(el('span', 'meta', `Después de ${t.depende.join(', ')}`));
+      if (t.hallazgos.length) et.append(el('span', 'meta', `Hallazgo${t.hallazgos.length > 1 ? 's' : ''} ${t.hallazgos.join(', ')} del informe`));
+      que.append(et);
+      li.append(quien, que); items.append(li);
+    });
+    g.append(items); fases.append(g);
+  });
+}
+
+// ---------- Pestañas ----------
+const PESTANAS = [['campana', 'tab-campana', 'p-campana'], ['mapa3d', 'tab-mapa3d', 'p-mapa3d']];
+function verPestana(clave, foco) {
+  PESTANAS.forEach(([k, tab, panel]) => {
+    const sel = k === clave;
+    $(tab).setAttribute('aria-selected', String(sel)); $(tab).tabIndex = sel ? 0 : -1; $(panel).hidden = !sel;
+    if (sel && foco) $(tab).focus();
+  });
+  history.replaceState(null, '', clave === 'mapa3d' ? '#mapa3d' : location.pathname + location.search);
+}
+if (PLAN) {
+  pintarPlan();
+  $('solo-rend').addEventListener('click', (e) => { vPlan.soloRend = !vPlan.soloRend; e.currentTarget.setAttribute('aria-pressed', String(vPlan.soloRend)); pintarPlan(); });
+  PESTANAS.forEach(([k, tab], i) => {
+    $(tab).addEventListener('click', () => verPestana(k));
+    $(tab).addEventListener('keydown', (e) => {
+      const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key] ?? (e.key === 'Home' ? -i : e.key === 'End' ? PESTANAS.length - 1 - i : 0);
+      if (!paso) return;
+      e.preventDefault(); verPestana(PESTANAS[(i + paso + PESTANAS.length) % PESTANAS.length][0], true);
+    });
+  });
+  if (location.hash === '#mapa3d') verPestana('mapa3d');
+  addEventListener('hashchange', () => verPestana(location.hash === '#mapa3d' ? 'mapa3d' : 'campana'));
+} else {
+  $('pestanas').hidden = true;
 }
 
 pintarCabecera();
