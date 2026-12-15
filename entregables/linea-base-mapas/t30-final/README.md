@@ -225,12 +225,19 @@ Después de desplegar, en recuaapp.com:
    `max-age=31536000, immutable` **sin** `?v=`. Es justo el caso que el Worker nuevo corrige: debe dar
    `max-age=0, must-revalidate`. Con `?v=` debe seguir en `immutable`. Pruebe también que el respaldo responda:
    `curl -sI https://recuaapp.com/girardota -H "x-recuapp-forzar: pages"` debe dar 200 y `x-recuapp-origen: pages`.
-10. **Cabecera sin `?v=` en Vercel.** Hoy responde `public, max-age=14400, must-revalidate`. El README de T11 esperaba
-    `max-age=0`. Lo más probable es el «Browser Cache TTL» de 4 h de la zona de Cloudflare. No afecta a la app, que pide
-    todo con `?v=`. Si quiere el comportamiento de T11, en Cloudflare → Caching → Browser Cache TTL elija «Respect existing
-    headers».
+10. **Cabecera sin `?v=` en Vercel (Browser Cache TTL de Cloudflare).** Revisado el 15-dic: Vercel responde
+    `max-age=0, must-revalidate` para todo `/data/` sin `?v=`, pero por recuaapp.com los `.jpg` y `.bin` llegan con
+    `max-age=14400` (`CF-Cache-Status: REVALIDATED`). Son extensiones que Cloudflare guarda en caché por defecto, y el
+    «Browser Cache TTL» de 4 h de la zona reescribe la cabecera. Los `.json`, `.geojson` y `.glb` salen bien (`DYNAMIC`).
+    No afecta a la app, que pide todo con `?v=`.
+    - **Arreglo definitivo (panel, lo hace usted):** Cloudflare → recuaapp.com → Caching → Configuration →
+      Browser Cache TTL → «Respect Existing Headers».
+    - **Refuerzo en el Worker:** la versión actual de `respaldo.js` ya pone `max-age=0, must-revalidate` a todo `/data/`
+      sin `?v=`, venga de Vercel o de Pages (antes solo de Pages). Se pega con el paso 9.
+    - **Comprobar:** `curl -sI https://recuaapp.com/data/mapa3d/ortofoto-49.jpg` debe dar `max-age=0, must-revalidate`;
+      con `?v=<huella>`, `max-age=31536000, immutable`.
 11. **Consola en recuaapp.com.** En `/girardota`, `/girardota/mapa3d` y `/girardota/mapa` no debe quedar ningún error
-    rojo. Avisos esperables: el de GoTrue y el de `google.maps.Marker`.
+    rojo. Aviso esperable: el de `google.maps.Marker` (el de GoTrue `lock` se quitó el 15-dic).
 12. **Teléfono.** Abrir el mapa 3D en un teléfono: debe entrar en modo ligero, sin cercas y con la sombra más chica. Es el
     primer paso de T17.
 
