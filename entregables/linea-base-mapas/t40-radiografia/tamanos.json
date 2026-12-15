@@ -1,0 +1,333 @@
+{
+ "chunk-4CUVSRS3.js": {
+  "bytes": 3290,
+  "gzip": 1723,
+  "brotli": 1534
+ },
+ "chunk-4ECRE4PS.js": {
+  "bytes": 161993,
+  "gzip": 54507,
+  "brotli": 48028
+ },
+ "chunk-4PJ6OTSO.js": {
+  "bytes": 5829,
+  "gzip": 2058,
+  "brotli": 1826
+ },
+ "chunk-4SK54KQS.js": {
+  "bytes": 9130,
+  "gzip": 2679,
+  "brotli": 2233
+ },
+ "chunk-63EMH263.js": {
+  "bytes": 13012,
+  "gzip": 3962,
+  "brotli": 3563
+ },
+ "chunk-7NWT3N6M.js": {
+  "bytes": 10025,
+  "gzip": 3973,
+  "brotli": 3606
+ },
+ "chunk-CNELLOEG.js": {
+  "bytes": 2182,
+  "gzip": 1133,
+  "brotli": 1003
+ },
+ "chunk-E27DFTB2.js": {
+  "bytes": 781,
+  "gzip": 486,
+  "brotli": 406
+ },
+ "chunk-EPOUIFSX.js": {
+  "bytes": 1186,
+  "gzip": 596,
+  "brotli": 522
+ },
+ "chunk-ESZUFUBT.js": {
+  "bytes": 700,
+  "gzip": 374,
+  "brotli": 341
+ },
+ "chunk-F6LRCETV.js": {
+  "bytes": 508291,
+  "gzip": 166436,
+  "brotli": 137213
+ },
+ "chunk-HCROPM7P.js": {
+  "bytes": 2149,
+  "gzip": 928,
+  "brotli": 832
+ },
+ "chunk-IIQWPQPX.js": {
+  "bytes": 2877,
+  "gzip": 1355,
+  "brotli": 1253
+ },
+ "chunk-L3CO6VZG.js": {
+  "bytes": 569,
+  "gzip": 358,
+  "brotli": 319
+ },
+ "chunk-MIYBCGOY.js": {
+  "bytes": 830,
+  "gzip": 487,
+  "brotli": 442
+ },
+ "chunk-MUMMYEIW.js": {
+  "bytes": 21908,
+  "gzip": 5418,
+  "brotli": 4933
+ },
+ "chunk-NOE6M4TL.js": {
+  "bytes": 45732,
+  "gzip": 13683,
+  "brotli": 12302
+ },
+ "chunk-NZVHZ2UT.js": {
+  "bytes": 9787,
+  "gzip": 3803,
+  "brotli": 3405
+ },
+ "chunk-O2S2ASJF.js": {
+  "bytes": 758410,
+  "gzip": 200366,
+  "brotli": 166078
+ },
+ "chunk-PCV3YV46.js": {
+  "bytes": 577,
+  "gzip": 314,
+  "brotli": 266
+ },
+ "chunk-PDX4JFCG.js": {
+  "bytes": 22512,
+  "gzip": 7472,
+  "brotli": 6790
+ },
+ "chunk-SJBCKMEO.js": {
+  "bytes": 284,
+  "gzip": 251,
+  "brotli": 219
+ },
+ "chunk-VIXZUBX7.js": {
+  "bytes": 107206,
+  "gzip": 30553,
+  "brotli": 27414
+ },
+ "chunk-WPNGMWK6.js": {
+  "bytes": 38502,
+  "gzip": 11592,
+  "brotli": 10253
+ },
+ "chunk-YBPUT3WU.js": {
+  "bytes": 2947,
+  "gzip": 1127,
+  "brotli": 986
+ },
+ "chunk-YWRKZWG7.js": {
+  "bytes": 235717,
+  "gzip": 60332,
+  "brotli": 50834
+ },
+ "chunk-ZIJGKI2T.js": {
+  "bytes": 595,
+  "gzip": 345,
+  "brotli": 296
+ },
+ "chunk-ZXCDGUIQ.js": {
+  "bytes": 455,
+  "gzip": 328,
+  "brotli": 287
+ },
+ "data/mapa/municipios.json": {
+  "bytes": 184965,
+  "gzip": 121850,
+  "brotli": 107083
+ },
+ "data/mapa/poblacion/veredas-05308.geojson": {
+  "bytes": 78632,
+  "gzip": 17042,
+  "brotli": 11520
+ },
+ "data/mapa/puntos/49.json": {
+  "bytes": 51531,
+  "gzip": 8166,
+  "brotli": 6780
+ },
+ "data/mapa/territorio/49.json": {
+  "bytes": 6930,
+  "gzip": 3915,
+  "brotli": 3569
+ },
+ "data/mapa3d/boeing-787.glb": {
+  "bytes": 779564,
+  "gzip": 779564,
+  "brotli": 779564
+ },
+ "data/mapa3d/calzada-49.bin": {
+  "bytes": 1070693,
+  "gzip": 1071031,
+  "brotli": 1070698
+ },
+ "data/mapa3d/canchas-49.json": {
+  "bytes": 3837,
+  "gzip": 1544,
+  "brotli": 1393
+ },
+ "data/mapa3d/cantera-49.json": {
+  "bytes": 169101,
+  "gzip": 23273,
+  "brotli": 18068
+ },
+ "data/mapa3d/catastro-ordenado-49.json": {
+  "bytes": 3433387,
+  "gzip": 913215,
+  "brotli": 780186
+ },
+ "data/mapa3d/cauces-49.json": {
+  "bytes": 734704,
+  "gzip": 120916,
+  "brotli": 96782
+ },
+ "data/mapa3d/cercas-49.json": {
+  "bytes": 792354,
+  "gzip": 279997,
+  "brotli": 249731
+ },
+ "data/mapa3d/equipamientos-catastro-49.json": {
+  "bytes": 6595,
+  "gzip": 2016,
+  "brotli": 1620
+ },
+ "data/mapa3d/industrias-49.json": {
+  "bytes": 18802,
+  "gzip": 4199,
+  "brotli": 3451
+ },
+ "data/mapa3d/industrias-catastro-49.json": {
+  "bytes": 7441,
+  "gzip": 2277,
+  "brotli": 1878
+ },
+ "data/mapa3d/infraestructura-49.json": {
+  "bytes": 11471,
+  "gzip": 3973,
+  "brotli": 2917
+ },
+ "data/mapa3d/instalaciones-agua-49.json": {
+  "bytes": 3109,
+  "gzip": 680,
+  "brotli": 514
+ },
+ "data/mapa3d/jardines-49.json": {
+  "bytes": 1831399,
+  "gzip": 653554,
+  "brotli": 532591
+ },
+ "data/mapa3d/ortofoto-49.jpg": {
+  "bytes": 1566331,
+  "gzip": 1566331,
+  "brotli": 1566331
+ },
+ "data/mapa3d/parcelas-49.json": {
+  "bytes": 5597,
+  "gzip": 2322,
+  "brotli": 2011
+ },
+ "data/mapa3d/piscinas-49.json": {
+  "bytes": 33640,
+  "gzip": 12623,
+  "brotli": 11493
+ },
+ "data/mapa3d/rasante-49.bin": {
+  "bytes": 585263,
+  "gzip": 585461,
+  "brotli": 585268
+ },
+ "data/mapa3d/relieve-49.json": {
+  "bytes": 883889,
+  "gzip": 610177,
+  "brotli": 560652
+ },
+ "data/mapa3d/senales-49.json": {
+  "bytes": 5622,
+  "gzip": 1595,
+  "brotli": 1245
+ },
+ "data/mapa3d/sitios-49.json": {
+  "bytes": 7267,
+  "gzip": 2703,
+  "brotli": 2366
+ },
+ "data/mapa3d/tanques-49.json": {
+  "bytes": 797,
+  "gzip": 250,
+  "brotli": 218
+ },
+ "data/mapa3d/vias-49.json": {
+  "bytes": 250889,
+  "gzip": 87756,
+  "brotli": 79616
+ },
+ "data/mapa3d/vias-estado-49.json": {
+  "bytes": 169037,
+  "gzip": 41545,
+  "brotli": 35230
+ },
+ "data/mapa3d/vias-meta-49.json": {
+  "bytes": 69305,
+  "gzip": 4599,
+  "brotli": 3733
+ },
+ "data/plan/05308-zonas.json": {
+  "bytes": 45194,
+  "gzip": 5972,
+  "brotli": 5150
+ },
+ "data/poblacion/05308-edad.json": {
+  "bytes": 158640,
+  "gzip": 37403,
+  "brotli": 24653
+ },
+ "img/footer-fondo.webp": {
+  "bytes": 115548,
+  "gzip": 115548,
+  "brotli": 115548
+ },
+ "img/portada/agua.jpg": {
+  "bytes": 572568,
+  "gzip": 572568,
+  "brotli": 572568
+ },
+ "img/portada/industrias.jpg": {
+  "bytes": 557988,
+  "gzip": 557988,
+  "brotli": 557988
+ },
+ "img/portada/instituciones.jpg": {
+  "bytes": 570760,
+  "gzip": 570760,
+  "brotli": 570760
+ },
+ "img/portada/zonas.jpg": {
+  "bytes": 499386,
+  "gzip": 499386,
+  "brotli": 499386
+ },
+ "main-YNSTGBQ3.js": {
+  "bytes": 78374,
+  "gzip": 21850,
+  "brotli": 18404
+ },
+ "mapa3d": null,
+ "polyfills-Y2ZPEAG3.js": {
+  "bytes": 34585,
+  "gzip": 12470,
+  "brotli": 11334
+ },
+ "styles-D7KO6GRD.css": {
+  "bytes": 11659,
+  "gzip": 3233,
+  "brotli": 2741
+ }
+}

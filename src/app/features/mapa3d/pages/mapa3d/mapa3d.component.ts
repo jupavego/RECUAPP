@@ -707,6 +707,8 @@ export class Mapa3dComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.medir.inicio();
+    // T40: con ?perf, los scripts de medición leen el componente en la compilación de producción (sin ng.getComponent)
+    if (this.medir.activo) (window as unknown as { __mapa3d?: unknown }).__mapa3d = this;
     // la primera visita abre el tutorial (mientras el territorio termina de cargar); después queda en el ícono de ayuda
     let visto = false;
     try { visto = localStorage.getItem('mapa3d-tutorial-visto') === '1'; } catch { /* sin almacenamiento */ }
@@ -808,15 +810,17 @@ export class Mapa3dComponent implements AfterViewInit {
           this.presentarCapas('Ubicando colegios y plazas', true);
           if (await this.ceder()) return;
           this.rasante = rasante?.datos.v?.length ? new Rasante(rasante.datos, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
+          this.medir.hasta('rasante');
           this.fabricas = this.capaIndustrias.ubicarIndustrias(industrias, vias, industriasCat);
           this.capaIndustrias.despejarFabricas(this.fabricas);
-          this.medir.hasta('rasante e industrias (ubicar)');
+          this.medir.hasta('industrias (ubicar)');
           this.equipamientos = await this.capaEquipamientos.ubicarEquipamientos(puntos, vias, equipamientos.ajustes);
           if (this.destruido) return;
+          this.medir.hasta('equipamientos (ubicar)');
           this.capaVias.nivelarPlazas();
           if (this.rasante) this.calzadaHilo?.alturas(this.rasante);          // después de nivelar: las plazas bajan la rasante
           this.avanzar(48);
-          this.medir.hasta('equipamientos (ubicar) y plazas');
+          this.medir.hasta('plazas (nivelar)');
           this.presentarCapas('Tendiendo las vías');
           if (await this.ceder()) return;
           this.viasMeta = viasMeta;
@@ -834,28 +838,35 @@ export class Mapa3dComponent implements AfterViewInit {
           this.presentarCapas('Poniendo puentes y señales', true);
           if (await this.ceder()) return;
           this.capaVias.construirEstructurasViales();
+          this.medir.hasta('estructuras viales');
           if (vias?.v && cauces?.c) this.capaVias.construirPuentes(vias, cauces);
+          this.medir.hasta('puentes');
           this.capaSenalizacion.construirSenalizacion(senales);
+          this.medir.hasta('señales');
           if (cauces?.c) this.capaCielo.construirPajaros(cauces);
+          this.medir.hasta('pájaros');
           if (vias?.v) this.capaTrafico.construirTrafico(vias);
           this.avanzar(68);
-          this.medir.hasta('estructuras viales, puentes, señales, tráfico');
+          this.medir.hasta('tráfico');
           this.presentarCapas('Levantando fábricas y equipamientos');
           if (await this.ceder()) return;
           this.capaIndustrias.construirIndustrias();
+          this.medir.hasta('industrias (modelos)');
           this.capaEquipamientos.construirEquipamientos();
           this.avanzar(72);
-          this.medir.hasta('industrias y equipamientos (modelos)');
+          this.medir.hasta('equipamientos (modelos)');
           this.presentarCapas('Instalando tanques y redes');
           if (await this.ceder()) return;
           this.tanques = tanques;
           this.capaRedes.construirTanques();
+          this.medir.hasta('tanques');
           this.capaRedes.construirInfraestructura(infra);
           this.capaRedes.construirInstalacionesAgua(instalaciones);
+          this.medir.hasta('infraestructura e instalaciones de agua');
           this.capaRedes.construirPinesServicios();
           void this.capaFichas.construirBalizas();
           this.avanzar(76);
-          this.medir.hasta('tanques, infraestructura, pines');
+          this.medir.hasta('pines y balizas');
           this.presentarCapas('Ordenando el catastro');
           if (await this.ceder()) return;
           this.edificiosBase = await this.capaEdificios.sinIndustrias(edificios, vias);
@@ -874,20 +885,24 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           await this.jardines.construir(jardines, this.entornoEspacio);
           if (this.destruido) return;
+          this.medir.hasta('jardines');
           this.capaEdificios.construirCercas(cercas);
           this.piscinas.construir(piscinas, this.entornoEspacio);
+          this.medir.hasta('piscinas (y cercas: solo programar)');
           this.canchas.construir(canchas, this.entornoEspacio);
+          this.medir.hasta('canchas');
           this.parcelas.construir(parcelas, this.entornoEspacio);
           this.avanzar(94);
-          this.medir.hasta('jardines, cercas, piscinas, canchas');
+          this.medir.hasta('parcelas');
           this.presentarCapas('Sembrando los árboles');
           if (await this.ceder()) return;
           const deJardin = await this.capaVegetacion.arbolesDeJardin(jardines);
+          this.medir.hasta('árboles de jardín (ubicar)');
           const deCalle = await this.capaVegetacion.arbolesDeCalle(vias);
           if (this.destruido) return;
           this.arbolesUrbanos = [...deJardin, ...deCalle];
           this.avanzar(98);
-          this.medir.hasta('árboles de jardín y de calle');
+          this.medir.hasta('árboles de calle (ubicar)');
           this.presentarCapas('Sembrando la vegetación');
           if (await this.ceder()) return;
           this.capaVegetacion.construirVegetacion(vias, dibujados, cauces);
