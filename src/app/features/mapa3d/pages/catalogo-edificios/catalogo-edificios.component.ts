@@ -99,7 +99,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
   private animacion = 0;
   private aura: Aura | null = null;
   private icono: ReturnType<typeof crearIcono> | null = null;
-  private reloj = new THREE.Clock();
+  private reloj = new THREE.Timer();   // THREE.Clock está obsoleto desde r183
   private sol!: THREE.DirectionalLight;
   private triangulos = 0;
   /** Descarga en curso del avión (.glb): se cancela al cambiar de modelo o cerrar el catálogo. */
@@ -172,6 +172,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
       this.animarAura();
       this.renderer.render(this.escena, this.camara);
     };
+    this.reloj.reset();   // el tiempo del neón arranca con el primer cuadro, como hacía Clock
     bucle();
 
     this.destroyRef.onDestroy(() => {
@@ -211,7 +212,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
 
   /** El neón pulsa y el icono flota sin tapar el edificio, con un tamaño que se lee igual a cualquier distancia. */
   private animarAura(): void {
-    const t = this.reloj.getElapsedTime();
+    const t = this.reloj.update().getElapsed();
     this.aura?.animar(t);
     if (this.icono) this.icono.animar(t, this.camara, tamanoIcono(Math.hypot(this.camara.position.x - this.icono.x, this.camara.position.y - this.icono.cima, this.camara.position.z - this.icono.z)), true);
   }
