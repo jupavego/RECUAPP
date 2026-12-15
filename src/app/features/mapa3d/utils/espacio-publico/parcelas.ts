@@ -96,7 +96,7 @@ export class Parcelas extends MallasEspacio implements EspacioPublico<Contornos>
       en.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, m.ids, m.pesos);
     };
     montar(suelo, 4, new THREE.MeshLambertMaterial({
-      vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
     }));
     montar(seto, 3, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
   }

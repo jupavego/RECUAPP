@@ -218,7 +218,7 @@ export class CapaAgua {
       geoH.setAttribute('position', new THREE.Float32BufferAttribute(posH, 3));
       geoH.setIndex(idx);
       const h = new THREE.Mesh(geoH, new THREE.MeshBasicMaterial({
-        color: '#ffb300', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide,
+        color: '#ffb300', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true,
         polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
       }));
       h.renderOrder = 1;
@@ -257,7 +257,7 @@ export class CapaAgua {
       g.setAttribute('position', atributo);
       g.setIndex([]);
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
-        color, transparent: true, opacity: opacidad, depthWrite: false, side: THREE.DoubleSide,
+        color, transparent: true, opacity: opacidad, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true,
         polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
       }));
       m.renderOrder = orden;

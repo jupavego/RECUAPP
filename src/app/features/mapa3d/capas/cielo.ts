@@ -362,7 +362,7 @@ export class CapaCielo {
       const gx = Math.max(-0.6, Math.min(0.6, (hE - hO) / (2 * R))), gz = Math.max(-0.6, Math.min(0.6, (hS - hN) / (2 * R)));
       n.x += (dx * VELOCIDAD_NIEBLA - gx * 70) * dt;
       n.z += (dz * VELOCIDAD_NIEBLA - gz * 70) * dt;
-      const lejos = Math.hypot(n.x - n.x0, n.z - n.z0);
+      const lejos = Math.sqrt((n.x - n.x0) ** 2 + (n.z - n.z0) ** 2);
       const salio = Math.abs(n.x) > mitX || Math.abs(n.z) > mitZ;
       if (lejos > 3400 || salio) { n.x = n.x0; n.z = n.z0; }
       p.set(n.x + Math.sin(t * 0.02 + n.fase) * 160, n.y += (h + n.dy - n.y) * Math.min(1, dt * 2) || 0, n.z + Math.cos(t * 0.017 + n.fase * 1.3) * 120);
@@ -689,12 +689,12 @@ export class CapaCielo {
       p.x += vx;
       p.z += vz;
       // de lejos se agranda como el avión, para que la estela siga leyéndose
-      const d = Math.hypot(p.x - cam.x, p.y - cam.y, p.z - cam.z);
+      const ex = p.x - cam.x, ey = p.y - cam.y, ez = p.z - cam.z, d = Math.sqrt(ex * ex + ey * ey + ez * ez);   // sin Math.hypot: por cuadro
       const f = TAMANO_AVION * Math.min(ESCALA_MAX_AVION, Math.max(1, d / DISTANCIA_REAL_AVION));
       const tam = p.base * (1 + 4 * u) * f;
       let op = ESTELA_OPACIDAD * (1 - u) * Math.min(1, p.edad / 1.2);
       if (nube) {
-        const k = Math.min(1, Math.max(0, (NUBE_AVION_RADIO * 1.1 - Math.hypot(p.x - nube.x, p.z - nube.z)) / (NUBE_AVION_RADIO * 0.7)));
+        const k = Math.min(1, Math.max(0, (NUBE_AVION_RADIO * 1.1 - Math.sqrt((p.x - nube.x) ** 2 + (p.z - nube.z) ** 2)) / (NUBE_AVION_RADIO * 0.7)));
         op *= 1 - 0.92 * k * k * (3 - 2 * k);
       }
       this.estelaPosTam!.setXYZW(p.i, p.x, p.y, p.z, tam);
@@ -814,7 +814,7 @@ export class CapaCielo {
       // en calma las nubes cercanas se acercan hasta rozarse
       for (const o of this.c.nubes) {
         if (o === n) continue;
-        const ex = o.x - n.x, ez = o.z - n.z, d = Math.hypot(ex, ez);
+        const ex = o.x - n.x, ez = o.z - n.z, d = Math.sqrt(ex * ex + ez * ez);
         const holgura = (n.radio + o.radio) * 2.4;
         if (d < holgura) {                                  // no se amontonan: se apartan si se acercan demasiado
           n.x -= ex / d * (1 - d / holgura) * 40 * dt;

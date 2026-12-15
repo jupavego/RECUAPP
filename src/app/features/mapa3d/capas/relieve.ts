@@ -482,6 +482,8 @@ export class CapaRelieve {
     gp.setIndex(tris.flat());
     gp.computeVertexNormals();
     const agua = new THREE.Mesh(gp, new THREE.MeshStandardMaterial({ color: '#3d9c8c', roughness: 0.25, metalness: 0, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+    // sin forceSinglePass (a diferencia de las cintas y halos): recibe sombra, y en una sola pasada la normal de la cara
+    // de atrás no se invierte en el vértice, lo que corre la sombra (normalBias) y oscurece la orilla del lago
     agua.receiveShadow = true;
     this.c.enCapa('cantera/lago', agua);
   }
@@ -591,7 +593,7 @@ export class CapaRelieve {
     g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
     const muro = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
       color: new THREE.Color().setHSL((((tono % 360) + 360) % 360) / 360, 0.65, 0.5),
-      transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false, toneMapped: false,
+      transparent: true, opacity: 0.28, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false, toneMapped: false,
     }));
     this.c.enCapa('borde municipal/muro', muro);
     const lg = new THREE.BufferGeometry();
@@ -689,7 +691,7 @@ export class CapaRelieve {
       g = new THREE.Group();
       const m = new THREE.BufferGeometry();
       m.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-      g.add(new THREE.Mesh(m, new THREE.MeshBasicMaterial({ color: '#5b6b7c', transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false })));
+      g.add(new THREE.Mesh(m, new THREE.MeshBasicMaterial({ color: '#5b6b7c', transparent: true, opacity: 0.34, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false })));
       const l = new THREE.BufferGeometry();
       l.setAttribute('position', new THREE.Float32BufferAttribute(linea, 3));
       g.add(new THREE.LineSegments(l, new THREE.LineBasicMaterial({ color: '#ffffff' })));
@@ -718,7 +720,7 @@ export class CapaRelieve {
       g = new THREE.Group();
       const m = new THREE.BufferGeometry();
       m.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-      g.add(new THREE.Mesh(m, new THREE.MeshBasicMaterial({ color: pieza.color, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false })));
+      g.add(new THREE.Mesh(m, new THREE.MeshBasicMaterial({ color: pieza.color, transparent: true, opacity: 0.32, side: THREE.DoubleSide, forceSinglePass: true, depthWrite: false })));
       const l = new THREE.BufferGeometry();
       l.setAttribute('position', new THREE.Float32BufferAttribute(linea, 3));
       g.add(new THREE.LineSegments(l, new THREE.LineBasicMaterial({ color: '#ffffff' })));

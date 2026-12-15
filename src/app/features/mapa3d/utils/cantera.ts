@@ -48,7 +48,8 @@ export class Cantera {
 
   /** Desnivel (m reales, bilineal) en un punto: 0 fuera del rectángulo. */
   desnivel(lon: number, lat: number): number {
-    const [o, s, e, n] = this.bbox;
+    // sin desestructurar: se consulta en cada cuadro (niebla, alturaEn) y la desestructuración reservaba memoria
+    const bb = this.bbox, o = bb[0], s = bb[1], e = bb[2], n = bb[3];
     if (lon < o || lon > e || lat < s || lat > n) return 0;
     const fx = (lon - o) / (e - o) * (this.nx - 1), fy = (n - lat) / (n - s) * (this.ny - 1);
     const x0 = Math.min(Math.floor(fx), this.nx - 2), y0 = Math.min(Math.floor(fy), this.ny - 2);
