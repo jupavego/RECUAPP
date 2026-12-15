@@ -556,8 +556,21 @@ export class CapaCielo {
     this.tiempoAvion = (tCentro - t0) / VELOCIDAD_AVION - 20;
 
     // el avión tarda ~20 s en llegar: su modelo (3,6 MB) se pide cuando ya terminó de bajar el resto de la escena
-    const pedir = setTimeout(() => new GLTFLoader().load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => grupo.add(gltf.scene)), 5000);
-    this.c.destroyRef.onDestroy(() => clearTimeout(pedir));
+    // Al salir del mapa (o de la página) antes de que llegue, la descarga se cancela sin ruido en consola (antes salía
+    // «Failed to fetch»); si falla de verdad, el mapa sigue sin el modelo: quedan las luces de navegación y la estela.
+    const gestor = new THREE.LoadingManager();
+    let cerrado = false;
+    const alSalir = () => { cerrado = true; };
+    window.addEventListener('pagehide', alSalir);
+    const pedir = setTimeout(() => new GLTFLoader(gestor).load(
+      urlDatos('data/mapa3d/boeing-787.glb'),
+      gltf => { if (!cerrado) grupo.add(gltf.scene); },
+      undefined,
+      err => { if (!cerrado) console.warn('[mapa3d] no se pudo cargar el modelo del avión:', err); },
+    ), 5000);
+    this.c.destroyRef.onDestroy(() => {
+      cerrado = true; clearTimeout(pedir); gestor.abort(); window.removeEventListener('pagehide', alSalir);
+    });
     this.construirEstela(tCentro + 1800);
   }
 
