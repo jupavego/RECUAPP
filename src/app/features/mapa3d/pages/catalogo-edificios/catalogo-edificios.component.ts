@@ -252,7 +252,7 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
       grupo.add(losa);
     }
     for (const p of m.piezas) {
-      const malla = new THREE.Mesh(p.g, new THREE.MeshStandardMaterial({ color: p.color, map: p.mapa, alphaTest: p.calado ? 0.5 : 0, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
+      const malla = new THREE.Mesh(p.g, new THREE.MeshStandardMaterial({ color: p.color, map: p.mapa ?? null, alphaTest: p.calado ? 0.5 : 0, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
       malla.castShadow = true;
       malla.receiveShadow = true;
       grupo.add(malla);
