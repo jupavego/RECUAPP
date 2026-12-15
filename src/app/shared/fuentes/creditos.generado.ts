@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:545cd5fa72ce2300e4e7455ade60813bc2e9a6ade17e3b438c2d1c9f75dcfaef
+// huella del manifiesto: sha256:a3a8d347ec0a02016053efbce23bd70a2a58cc5e8ec921846ca39642ef4e0aa9
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -331,6 +331,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Construcciones ordenadas (puertas, fachadas, garajes)",
         "Cercas (linderos de predios)",
         "Equipamientos institucionales sobre su predio",
+        "Sitios fijos del espacio público (centro, giro, huella y modelo de cada lugar asentado a mano)",
         "Industrias ancladas a su bodega del catastro",
         "Infraestructura eléctrica y de agua (líneas, subestaciones, plantas)",
         "Tráfico diario estimado por tramo",
@@ -380,6 +381,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Jardines y patios (con árboles y matas)",
         "Barrios del casco urbano",
         "Equipamientos institucionales sobre su predio",
+        "Sitios fijos del espacio público (centro, giro, huella y modelo de cada lugar asentado a mano)",
         "Industrias ancladas a su bodega del catastro",
         "Tráfico diario estimado por tramo"
       ]
@@ -484,6 +486,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Construcciones ordenadas (puertas, fachadas, garajes)",
         "Jardines y patios (con árboles y matas)",
         "Equipamientos institucionales sobre su predio",
+        "Sitios fijos del espacio público (centro, giro, huella y modelo de cada lugar asentado a mano)",
         "Tráfico diario estimado por tramo",
         "Tráfico proyectado del peaje El Trapiche",
         "Población por sexo y edad, por zona (2018-2050)",

@@ -1,5 +1,5 @@
 import type { HttpClient } from '@angular/common/http';
-import { Observable, catchError, of } from 'rxjs';
+import { Observable, catchError, forkJoin, of } from 'rxjs';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Punto } from '../../../mapa/services/mapa.service';
@@ -7,14 +7,18 @@ import { CATEGORIA } from '../../../mapa/utils/puntos';
 import { Aura, Icono, ItemAura, crearAuras, crearIcono } from '../aura';
 import type { Modelo } from './ensamble';
 import { EntornoEspacio, EspacioPublico, mulberry32 } from './espacio';
+import { SitiosMunicipio, cargarSitios } from './sitios';
 
 /** scripts/generar_equipamientos_catastro.py: terreno de un edificio institucional según su predio (centro, giro de la fachada hacia la vía, medidas y pisos). */
 export interface AjusteCatastro { lon: number; lat: number; yaw: number; ancho: number; fondo: number; pisos: number; predio: string; conf: 'alta' | 'media' }
 
+/** Lo que descarga `EdificiosPublicos.cargar`: el terreno de cada edificio en el catastro y las reglas del municipio (T19b, sitios-<id>.json). */
+export interface DatosEquipamientos { ajustes: Record<string, AjusteCatastro>; sitios: SitiosMunicipio }
+
 /**
  * Un punto de interés ya ubicado en la escena, con el edificio que lo representa (utils/equipamientos.ts y los módulos de
  * cada categoría). `pin`: dónde va el icono (y su altura sobre la losa) cuando el lugar es parte de un edificio compartido
- * (PARTES), que se nombra en `sitio`. `cota`: altura de la plaza nivelada de lo que va sobre la vía (nivelarPlazas).
+ * (partes de sitios-<municipio>.json), que se nombra en `sitio`. `cota`: altura de la plaza nivelada de lo que va sobre la vía (nivelarPlazas).
  */
 export interface SitioEquipamiento {
   x: number; z: number; lon: number; lat: number; n: string; r: number; yaw?: number;
@@ -76,10 +80,10 @@ function materialConLadrillo(m: THREE.MeshStandardMaterial): THREE.MeshStandardM
  * (o, si no la tiene, la que sale de mulberry32(5150) en el orden de los puntos, como siempre). Todo en una sola malla con
  * color por vértice; además, el neón de cada uno (auras) y su icono flotante.
  *
- * `cargar` trae los ajustes del catastro (terreno de cada edificio institucional); la ubicación de los puntos (corrimientos,
- * sitios fijos y conjuntos deportivos) la hace el componente y llega a `construir` ya resuelta.
+ * `cargar` trae los ajustes del catastro (terreno de cada edificio institucional) y los sitios del municipio (T19b); la ubicación de
+ * los puntos (corrimientos, sitios fijos y conjuntos deportivos) la hace el componente y llega a `construir` ya resuelta.
  */
-export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Record<string, AjusteCatastro>> {
+export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], DatosEquipamientos> {
   readonly capa = 'equipamientos';
   malla: THREE.Mesh | null = null;
   private geo: THREE.BufferGeometry | null = null;
@@ -91,8 +95,11 @@ export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Re
   /** iconos de los sitios, en su orden; el componente los suma a los demás pines y los cuelga de su capa */
   readonly iconos: Icono[] = [];
 
-  cargar(http: HttpClient, municipio: number): Observable<Record<string, AjusteCatastro>> {
-    return http.get<Record<string, AjusteCatastro>>(`data/mapa3d/equipamientos-catastro-${municipio}.json`).pipe(catchError(() => of({} as Record<string, AjusteCatastro>)));
+  cargar(http: HttpClient, municipio: number): Observable<DatosEquipamientos> {
+    return forkJoin({
+      ajustes: http.get<Record<string, AjusteCatastro>>(`data/mapa3d/equipamientos-catastro-${municipio}.json`).pipe(catchError(() => of({} as Record<string, AjusteCatastro>))),
+      sitios: cargarSitios(http, municipio),
+    });
   }
 
   construir(sitios: SitioEquipamiento[] | null, en: EntornoEspacio): void {

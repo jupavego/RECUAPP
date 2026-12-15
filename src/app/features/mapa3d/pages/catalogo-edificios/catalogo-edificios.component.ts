@@ -230,7 +230,8 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
   private mostrar(v: Variante): void {
     this.quitar();
     let semilla = 7 + this.variacion() * 7919;
-    const m = modelarEquipamiento(v.categoria, v.tipo, v.nombre, () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647));
+    const m = modelarEquipamiento(v.categoria, v.tipo, v.nombre, () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647), 1,
+      v.modelo ? { modelo: v.modelo } : undefined);
     const grupo = new THREE.Group();
     const r = m.radio + (m.radio < 4 ? 1.2 : 8);
     const plataforma = new THREE.Mesh(new THREE.CylinderGeometry(r, r + 1.5, 1.2, 64).translate(0, -0.6, 0), new THREE.MeshStandardMaterial({ color: '#7fa468', roughness: 1 }));

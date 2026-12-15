@@ -1,6 +1,6 @@
 import { AZUL, CONCRETO, Ensamble, type ModeladorCategoria, type Modelo, TEJA, VIDRIO } from './ensamble';
 
-/* T19a · Educación: escuela rural o urbana y el colegio I. E. Colombia. Los modelos son los de siempre, movidos sin cambios desde utils/equipamientos.ts. */
+/* T19a · Educación: escuela rural o urbana y el colegio urbano a la medida de su manzana (modelo especial «colegio-urbano», T19b). Los modelos son los de siempre, movidos sin cambios desde utils/equipamientos.ts. */
 
 /** Escuela o colegio: urbano en L de dos pisos con patio y bandera; rural de un piso con techo a dos aguas. */
 function escuela(e: Ensamble, rural: boolean): Modelo {
@@ -33,8 +33,9 @@ function escuela(e: Ensamble, rural: boolean): Modelo {
 }
 
 /**
- * I. E. Colombia: ala larga de aulas de dos pisos con techo de teja a lo largo de la calle 5 (+z), una segunda ala
- * perpendicular en un extremo, y entre ambas el patio de concreto con cancha pintada, mástil y árboles. Frente hacia −z.
+ * Colegio urbano a la medida de su manzana [W, D] (se hizo sobre la I. E. Colombia de Girardota): ala larga de aulas de dos pisos con
+ * techo de teja a lo largo de la calle (+z), una segunda ala perpendicular en un extremo, y entre ambas el patio de concreto con cancha
+ * pintada, mástil y árboles. Frente hacia −z.
  */
 function colegioUrbano(e: Ensamble, [W, D]: [number, number]): Modelo {
   const MURO = '#efe2c6', LADRILLO = '#a8553a';
@@ -53,5 +54,6 @@ function colegioUrbano(e: Ensamble, [W, D]: [number, number]): Modelo {
 
 export const EDUCACION: ModeladorCategoria = {
   categoria: 'educacion',
-  modelar: (e, tipo, t) => /i\. e\. colombia/.test(t) ? colegioUrbano(e, [68, 30]) : escuela(e, /rural/i.test(tipo)),
+  modelar: (e, tipo) => escuela(e, /rural/i.test(tipo)),
+  especiales: { 'colegio-urbano': (e, medidas) => colegioUrbano(e, medidas ?? [68, 30]) },
 };

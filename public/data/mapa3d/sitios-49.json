@@ -1,0 +1,59 @@
+{
+  "municipio": 49,
+  "descripcion": "T19b · Lugares de Girardota que el mapa 3D asienta a mano: dónde va cada uno (centro, giro y huella), qué modelo especial lleva, qué puntos se suman a otro y cuáles comparten un edificio. Las cifras son las que estaban en mapa3d.component.ts (SITIOS_FIJOS, FUSIONES, PARTES, FOCOS_GENTE) y en las reglas por nombre de los modelos: no se movió nada. Otro municipio solo necesita su propio sitios-<id>.json.",
+  "campos": {
+    "giros": "giros con nombre (rad) que los sitios usan como «yaw»: «casco» es el de la cuadrícula del casco urbano; el parque y la catedral siguen la dirección de sus calles",
+    "centroHistorico": "sitio alrededor del cual las casas de 1 y 2 pisos son casonas coloniales (radio en el código, RADIO_COLONIAL)",
+    "sitios": "puntos cuya coordenada en la capa de puntos (data/mapa/puntos/<id>.json) cae fuera de su lugar real: se asientan en lat/lng con el giro «yaw» (rad, o el nombre de un giro), sin buscar un hueco libre. «dim» [largo, ancho] (m): huella real; el modelo se lleva a esa medida y reemplaza al catastro bajo ella. «modelo»: modelo especial (utils/espacio-publico, ClaveModelo); los que admiten medidas se arman a la de «dim». «gente»: personas que se concentran en las aceras vecinas. «rutasVeredales»: de aquí salen los camperos de ruta hacia las veredas. El orden cuenta (gente y rutas se reparten en este orden)",
+    "fusiones": "puntos que son parte de otro sitio: no llevan edificio propio y su descripción se suma a la del sitio",
+    "partes": "lugares que comparten el edificio de un sitio y conservan su icono y su ficha; «parte» es el ancla del modelo del sitio (dónde va el icono y qué piso ocupa)"
+  },
+  "giros": { "casco": 0.6946 },
+  "centroHistorico": "Parque principal",
+  "sitios": [
+    { "nombre": "Catedral Nuestra Señora del Rosario", "lat": 6.376837, "lng": -75.445853, "yaw": "casco", "modelo": "catedral",
+      "nota": "La capa de puntos la pone dentro del parque. Fachada y torre del reloj hacia el parque." },
+    { "nombre": "Parque principal", "lat": 6.377512, "lng": -75.446118, "yaw": "casco", "modelo": "parque-principal",
+      "nota": "Manzana entre las calles 6 y 7 y las carreras 16 y 15." },
+    { "nombre": "Pista de patinaje", "lat": 6.373581, "lng": -75.451523, "yaw": 0.14, "dim": [80, 46],
+      "nota": "Unidad deportiva del INDER (carrera 14 con calle 12A). El estadio va en el centro de su óvalo vial (eje a 22,5°, 142 × 76 m) y las demás unidades a las distancias que da la imagen satelital desde él." },
+    { "nombre": "Cancha engramada Inder", "lat": 6.373735, "lng": -75.450293, "yaw": -0.39, "dim": [96, 70] },
+    { "nombre": "Coliseo Metropolitano de Girardota", "lat": 6.373157, "lng": -75.450519, "yaw": -0.55, "dim": [62, 44] },
+    { "nombre": "Cancha sintetica Inder", "lat": 6.372871, "lng": -75.451405, "yaw": -0.5, "dim": [64, 56] },
+    { "nombre": "Piscina del inder", "lat": 6.374005, "lng": -75.451497, "yaw": 0.09, "dim": [50, 34] },
+    { "nombre": "E.S.E. Hospital San Rafael de Girardota", "lat": 6.374882, "lng": -75.44929, "yaw": -0.89, "dim": [80, 42],
+      "nota": "Zona aledaña al INDER (hospital, casa de la cultura, Innova, estación de policía y las dos placas): posición respecto al estadio medida en la imagen satelital, con el giro de la cuadrícula del casco (~50°). Las placas van donde las da Mindeporte." },
+    { "nombre": "Pedrito Ruiz de Girardota", "lat": 6.374339, "lng": -75.449742, "yaw": -0.85, "dim": [44, 29] },
+    { "nombre": "Parque educativo Innova", "lat": 6.374367, "lng": -75.450465, "yaw": 0.15, "dim": [64, 34] },
+    { "nombre": "Estación Girardota", "lat": 6.3742, "lng": -75.449181, "yaw": -0.85, "dim": [40, 48] },
+    { "nombre": "Placa Inder 1", "lat": 6.373247, "lng": -75.44966, "yaw": -0.6, "dim": [34, 24] },
+    { "nombre": "Placa Inder 2", "lat": 6.373581, "lng": -75.449489, "yaw": -0.6, "dim": [34, 24] },
+    { "nombre": "Plaza de Mercado", "lat": 6.3780336, "lng": -75.4454482, "yaw": "casco", "dim": [62, 58], "modelo": "plaza-mercado", "gente": 36,
+      "nota": "Manzana de la carrera 16, la calle 6 y la calle 5B; con las centrales de transporte veredal, medidas sobre la imagen satelital." },
+    { "nombre": "Central de transporte veredal (calle 5b)", "lat": 6.378196, "lng": -75.445186, "yaw": "casco", "dim": [40, 36], "modelo": "central-veredal", "gente": 24, "rutasVeredales": true },
+    { "nombre": "Parqueadero de buses veredal", "lat": 6.37779, "lng": -75.444644, "yaw": "casco", "dim": [60, 44], "modelo": "central-veredal", "gente": 24, "rutasVeredales": true },
+    { "nombre": "Centro comercial (manzana del parque)", "lat": 6.37709, "lng": -75.446718, "yaw": "casco", "dim": [44, 36], "modelo": "centro-comercial",
+      "nota": "Manzana de las carreras 16 y 15 con la calle 7; su interior es el parqueadero Santa Ana." },
+    { "nombre": "I. E. COLOMBIA", "lat": 6.378315, "lng": -75.443862, "yaw": -1.171, "dim": [68, 30], "modelo": "colegio-urbano",
+      "nota": "Barrio Aurelio Mejía: colegio sobre la calle 5 y, al otro lado, la placa cubierta y la cancha sintética. Posición y giro de las huellas del catastro y de la imagen satelital." },
+    { "nombre": "Placa barrio Aurelio Mejia", "lat": 6.378671, "lng": -75.443635, "yaw": 2.175, "dim": [32, 20] },
+    { "nombre": "Cancha sintetica Aurelio Mejia", "lat": 6.378833, "lng": -75.443341, "yaw": 2.15, "dim": [56, 40] },
+    { "nombre": "Parqueadero Santa Ana", "lat": 6.376837, "lng": -75.447134, "yaw": "casco", "dim": [56, 46], "modelo": "parqueadero-publico",
+      "nota": "Lote asfaltado con portón sobre la carrera 16." },
+    { "nombre": "COLEGIO NUESTRA SEÑORA DEL ROSARIO (P)", "lat": 6.37558, "lng": -75.446358, "yaw": "casco", "dim": [58, 46],
+      "nota": "Manzana de la carrera 14 con calle 9." },
+    { "nombre": "Centro Integral de Salud Comfama Girardota", "lat": 6.3797616, "lng": -75.4462567, "yaw": "casco", "dim": [59, 27], "modelo": "sede-integral",
+      "nota": "Carrera 18 Bis con calle 5AA: un solo edificio con el colegio, la piscina y el centro de salud; centro de los predios 0110-00013 y 0110-00014 del catastro. Las otras dos partes van en «partes»." },
+    { "nombre": "Peaje El Trapiche", "lat": 6.399593, "lng": -75.43296, "yaw": 0.6807, "dim": [96, 59.8], "modelo": "peaje",
+      "nota": "Autopista Norte, km 25: centro entre los dos tramos de 12 m en que OSM corta las calzadas en las casetas (vías 3142 y 3143 de vias-49.json), que concuerda a 10 m con la coordenada de la ANI. Rumbo de la autopista 39° desde el este; calzadas a 15 m entre ejes. Va sobre la vía: no se corre." }
+  ],
+  "fusiones": [
+    { "punto": "Señor caído", "sitio": "Catedral Nuestra Señora del Rosario" },
+    { "punto": "Mercado agroverde", "sitio": "Parque principal" }
+  ],
+  "partes": [
+    { "punto": "Centro Integral de Salud Comfama Girardota", "sitio": "Centro Integral de Salud Comfama Girardota", "parte": "salud" },
+    { "punto": "COLEGIO COMFAMA", "sitio": "Centro Integral de Salud Comfama Girardota", "parte": "colegio" },
+    { "punto": "Piscina de confama", "sitio": "Centro Integral de Salud Comfama Girardota", "parte": "piscina" }
+  ]
+}
