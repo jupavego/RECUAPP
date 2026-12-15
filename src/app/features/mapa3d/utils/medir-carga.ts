@@ -10,7 +10,7 @@
  */
 const P = 'mapa3d:';
 
-interface Etapa { nombre: string; ms: number; desde: number }
+interface Etapa { nombre: string; ms: number; desde: number; heapMB?: number }
 interface Recurso { archivo: string; inicio: number; fin: number; ms: number; kb: number }
 export interface ResumenCarga {
   /** ms desde que se abrió la página (timeOrigin) */
@@ -25,8 +25,33 @@ export interface ResumenCarga {
   hiloCalzada: { envio: number; enviado: number; respuesta: number } | null;
 }
 
+const ACTIVO = typeof location !== 'undefined' && new URLSearchParams(location.search).has('perf');
+/** T40 · `?perf&gcetapas` (solo en mediciones, con Chromium lanzado con --js-flags=--expose-gc): recolecta al cerrar
+ * cada etapa para anotar la memoria que de verdad retiene. Altera los tiempos: va en una corrida aparte. */
+const GC_ETAPAS = ACTIVO && new URLSearchParams(location.search).has('gcetapas');
+function heapMB(): number | undefined {
+  if (!ACTIVO) return undefined;
+  if (GC_ETAPAS) (window as unknown as { gc?: () => void }).gc?.();
+  const m = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
+  return m ? Math.round(m.usedJSHeapSize / 2 ** 20 * 10) / 10 : undefined;
+}
+
+export interface SumaCarga { ms: number; veces: number; primera: number; ultima: number; /** [inicio, fin, inicio, fin…] de cada lote */ tramos: number[] }
+/**
+ * T40 · Trabajo que corre fuera de las etapas (fachadas y cercas por lotes entre cuadros): solo con `?perf` suma su tiempo
+ * de hilo principal por nombre en `window.__sumasMapa3d`. `t0` es el performance.now() del comienzo del lote.
+ */
+export function sumarCarga(nombre: string, t0: number): void {
+  if (!ACTIVO) return;
+  const w = window as unknown as { __sumasMapa3d?: Record<string, SumaCarga> };
+  const sumas = w.__sumasMapa3d ??= {};
+  const ahora = performance.now();
+  const s = sumas[nombre] ??= { ms: 0, veces: 0, primera: t0, ultima: ahora, tramos: [] };
+  s.ms += ahora - t0; s.veces++; s.ultima = ahora; s.tramos.push(t0, ahora);
+}
+
 export class MedirCarga {
-  readonly activo = typeof location !== 'undefined' && new URLSearchParams(location.search).has('perf');
+  readonly activo = ACTIVO;
   private nombres: string[] = [];
   private anterior = '';
   private t: Record<string, number> = {};
@@ -86,7 +111,7 @@ export class MedirCarga {
 
   private medir(nombre: string, a: string, b: string): void {
     const ms = this.t[b] - this.t[a];
-    this.etapas.push({ nombre, ms, desde: this.t[a] });
+    this.etapas.push({ nombre, ms, desde: this.t[a], heapMB: heapMB() });
     const m = P + nombre;
     this.nombres.push(m);
     try { performance.measure(m, P + a, P + b); } catch { /* marcas borradas por otra visita */ }

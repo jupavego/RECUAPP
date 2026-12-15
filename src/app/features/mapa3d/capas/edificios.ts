@@ -10,6 +10,7 @@ import type { CapaEquipamientos } from './equipamientos';
 import type { CapaAmbiente } from './ambiente';
 import type { CapaFichas } from './fichas';
 import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
+import { sumarCarga } from '../utils/medir-carga';
 
 /** Oclusión ambiental horneada al pie de los muros (factor de color a ras del suelo; 1 = sin oscurecer); en los edificios altos, menor. */
 const AO_PIE = 0.66, AO_PIE_ALTO = 0.78;
@@ -603,8 +604,8 @@ export class CapaEdificios {
         if (Number.isNaN(p.b.suelo)) p.b.suelo = Math.min(this.c.alturaEn(p.a[0], p.a[1]), this.c.alturaEn(p.c[0], p.c[1])) - 0.3;
         this.agregarFachada(mapa, p.lado, p.b);
       }
-      if (i < pendientes.length) setTimeout(paso, 0);
-      else this.montarFachadas(mapa);
+      if (i < pendientes.length) { sumarCarga('fachadas (lotes)', t0); setTimeout(paso, 0); }
+      else { this.montarFachadas(mapa); sumarCarga('fachadas (lotes)', t0); }
     };
     setTimeout(paso, 0);
   }
@@ -799,8 +800,8 @@ export class CapaEdificios {
         const w = trabajos[i++];
         this.agregarCerca(mapa, cache, this.c.desdeDeltas(w.l, d.k, 0), w.urbano, w.n);
       }
-      if (i < trabajos.length) setTimeout(paso, 0);
-      else this.montarCercas(mapa);
+      if (i < trabajos.length) { sumarCarga('cercas (lotes)', t0); setTimeout(paso, 0); }
+      else { this.montarCercas(mapa); sumarCarga('cercas (lotes)', t0); }
     };
     setTimeout(paso, 0);
   }

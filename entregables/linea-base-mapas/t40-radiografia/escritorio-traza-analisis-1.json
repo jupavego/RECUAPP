@@ -1,0 +1,469 @@
+{
+ "medicion": "escritorio-traza.json",
+ "vuelta": 1,
+ "plataforma": "escritorio",
+ "carga_s": {
+  "inicio": 1.6,
+  "primerCuadro": 4.99,
+  "listo": 20.86,
+  "completo": 21.51
+ },
+ "tramos": {
+  "antes de entrar al mapa (abrir la página, Angular, portada)": {
+   "pared_ms": 1597.7,
+   "armado": 308.1,
+   "gc (dentro de lo anterior)": 104.1,
+   "arranque": 17.1,
+   "lectura": 90.1,
+   "dibujo": 137.9,
+   "libre": 1044.5
+  },
+  "entrar al mapa → listo": {
+   "pared_ms": 19261.6,
+   "lectura": 162.7,
+   "armado": 13751.4,
+   "gc (dentro de lo anterior)": 5080.9,
+   "dibujo": 2810.9,
+   "decodificar imagen": 175.4,
+   "ratos libres": 433.4,
+   "fachadas (lotes)": 929.6,
+   "cercas (lotes)": 214.5,
+   "libre": 783.6
+  },
+  "listo → completo": {
+   "pared_ms": 648.4,
+   "armado": 47.3,
+   "gc (dentro de lo anterior)": 12.0,
+   "dibujo": 600.8,
+   "libre": 0.3
+  },
+  "completo → fin de los lotes (+3 s)": {
+   "pared_ms": 9550.8,
+   "dibujo": 5579.5,
+   "gc (dentro de lo anterior)": 48.2,
+   "armado": 131.2,
+   "libre": 3840.1
+  }
+ },
+ "etapas": [
+  {
+   "etapa": "descargas",
+   "desde_s": 0.0,
+   "pared_ms": 793.7,
+   "lectura": 162.7,
+   "armado": 98.6,
+   "gc (dentro de lo anterior)": 1.9,
+   "dibujo": 214.9,
+   "decodificar imagen": 1.4,
+   "libre": 316.0
+  },
+  {
+   "etapa": "preparar (foto, cantera)",
+   "desde_s": 0.79,
+   "pared_ms": 20.1,
+   "decodificar imagen": 1.3,
+   "lectura": 0.0,
+   "armado": 18.8,
+   "gc (dentro de lo anterior)": 4.8,
+   "libre": 0.0
+  },
+  {
+   "etapa": "terreno (construir) y envío al hilo de calzada",
+   "desde_s": 0.81,
+   "pared_ms": 1369.8,
+   "decodificar imagen": 87.8,
+   "lectura": 0.0,
+   "armado": 1282.0,
+   "gc (dentro de lo anterior)": 325.1,
+   "libre": 0.0
+  },
+  {
+   "etapa": "rasante",
+   "desde_s": 2.18,
+   "pared_ms": 471.7,
+   "decodificar imagen": 3.0,
+   "lectura": 0.0,
+   "armado": 233.2,
+   "gc (dentro de lo anterior)": 145.9,
+   "dibujo": 235.0,
+   "libre": 0.5
+  },
+  {
+   "etapa": "industrias (ubicar)",
+   "desde_s": 2.66,
+   "pared_ms": 103,
+   "armado": 103.0,
+   "gc (dentro de lo anterior)": 77.5,
+   "libre": 0.0
+  },
+  {
+   "etapa": "equipamientos (ubicar)",
+   "desde_s": 2.76,
+   "pared_ms": 1991.8,
+   "armado": 1303.8,
+   "gc (dentro de lo anterior)": 312.0,
+   "dibujo": 604.6,
+   "ratos libres": 69.7,
+   "libre": 13.7
+  },
+  {
+   "etapa": "plazas (nivelar)",
+   "desde_s": 4.75,
+   "pared_ms": 213.4,
+   "armado": 213.4,
+   "gc (dentro de lo anterior)": 28.3,
+   "libre": 0.0
+  },
+  {
+   "etapa": "vías",
+   "desde_s": 4.96,
+   "pared_ms": 1680.2,
+   "armado": 1471.5,
+   "gc (dentro de lo anterior)": 888.4,
+   "dibujo": 204.2,
+   "ratos libres": 0.4,
+   "libre": 4.1
+  },
+  {
+   "etapa": "estado vial",
+   "desde_s": 6.64,
+   "pared_ms": 226.2,
+   "armado": 193.2,
+   "gc (dentro de lo anterior)": 77.6,
+   "dibujo": 7.6,
+   "ratos libres": 0.1,
+   "libre": 25.3
+  },
+  {
+   "etapa": "cauces",
+   "desde_s": 6.87,
+   "pared_ms": 1198.8,
+   "armado": 1198.8,
+   "gc (dentro de lo anterior)": 213.6,
+   "libre": 0.0
+  },
+  {
+   "etapa": "estructuras viales",
+   "desde_s": 8.07,
+   "pared_ms": 135.1,
+   "armado": 117.2,
+   "gc (dentro de lo anterior)": 34.0,
+   "dibujo": 17.4,
+   "ratos libres": 0.1,
+   "libre": 0.4
+  },
+  {
+   "etapa": "puentes",
+   "desde_s": 8.2,
+   "pared_ms": 58,
+   "armado": 58.0,
+   "gc (dentro de lo anterior)": 21.4,
+   "libre": 0.0
+  },
+  {
+   "etapa": "señales",
+   "desde_s": 8.26,
+   "pared_ms": 18.6,
+   "armado": 18.6,
+   "gc (dentro de lo anterior)": 6.9,
+   "libre": 0.0
+  },
+  {
+   "etapa": "pájaros",
+   "desde_s": 8.28,
+   "pared_ms": 3.5,
+   "armado": 3.5,
+   "gc (dentro de lo anterior)": 1.3,
+   "libre": 0.0
+  },
+  {
+   "etapa": "tráfico",
+   "desde_s": 8.28,
+   "pared_ms": 402.1,
+   "armado": 402.1,
+   "gc (dentro de lo anterior)": 148.6,
+   "libre": 0.0
+  },
+  {
+   "etapa": "industrias (modelos)",
+   "desde_s": 8.69,
+   "pared_ms": 670.2,
+   "armado": 101.8,
+   "gc (dentro de lo anterior)": 34.4,
+   "dibujo": 568.1,
+   "ratos libres": 0.1,
+   "libre": 0.3
+  },
+  {
+   "etapa": "equipamientos (modelos)",
+   "desde_s": 9.36,
+   "pared_ms": 234.8,
+   "armado": 234.8,
+   "gc (dentro de lo anterior)": 72.2,
+   "libre": 0.0
+  },
+  {
+   "etapa": "tanques",
+   "desde_s": 9.59,
+   "pared_ms": 39.5,
+   "armado": 34.3,
+   "gc (dentro de lo anterior)": 8.4,
+   "dibujo": 5.0,
+   "ratos libres": 0.1,
+   "libre": 0.2
+  },
+  {
+   "etapa": "infraestructura e instalaciones de agua",
+   "desde_s": 9.63,
+   "pared_ms": 46.6,
+   "armado": 46.6,
+   "gc (dentro de lo anterior)": 11.7,
+   "libre": 0.0
+  },
+  {
+   "etapa": "pines y balizas",
+   "desde_s": 9.68,
+   "pared_ms": 8.6,
+   "armado": 8.6,
+   "gc (dentro de lo anterior)": 2.2,
+   "libre": 0.0
+  },
+  {
+   "etapa": "edificios: quitar industrias",
+   "desde_s": 9.69,
+   "pared_ms": 89.6,
+   "armado": 77.3,
+   "gc (dentro de lo anterior)": 25.2,
+   "dibujo": 11.6,
+   "libre": 0.8
+  },
+  {
+   "etapa": "edificios (tandas)",
+   "desde_s": 9.78,
+   "pared_ms": 1916.7,
+   "armado": 1659.0,
+   "gc (dentro de lo anterior)": 946.8,
+   "dibujo": 253.2,
+   "ratos libres": 0.5,
+   "libre": 4.0
+  },
+  {
+   "etapa": "jardines",
+   "desde_s": 11.69,
+   "pared_ms": 1067.9,
+   "armado": 596.2,
+   "gc (dentro de lo anterior)": 528.7,
+   "dibujo": 384.4,
+   "ratos libres": 16.9,
+   "fachadas (lotes)": 68.7,
+   "libre": 1.8
+  },
+  {
+   "etapa": "piscinas (y cercas: solo programar)",
+   "desde_s": 12.76,
+   "pared_ms": 34.8,
+   "armado": 34.8,
+   "gc (dentro de lo anterior)": 7.3,
+   "libre": 0.0
+  },
+  {
+   "etapa": "canchas",
+   "desde_s": 12.79,
+   "pared_ms": 5.8,
+   "armado": 5.8,
+   "gc (dentro de lo anterior)": 1.2,
+   "libre": 0.0
+  },
+  {
+   "etapa": "parcelas",
+   "desde_s": 12.8,
+   "pared_ms": 526.5,
+   "armado": 526.5,
+   "gc (dentro de lo anterior)": 110.2,
+   "libre": 0.0
+  },
+  {
+   "etapa": "árboles de jardín (ubicar)",
+   "desde_s": 13.33,
+   "pared_ms": 1515.2,
+   "armado": 202.6,
+   "gc (dentro de lo anterior)": 293.4,
+   "dibujo": 113.3,
+   "fachadas (lotes)": 861.0,
+   "cercas (lotes)": 214.5,
+   "ratos libres": 108.3,
+   "libre": 15.5
+  },
+  {
+   "etapa": "árboles de calle (ubicar)",
+   "desde_s": 14.84,
+   "pared_ms": 1047.9,
+   "armado": 234.7,
+   "gc (dentro de lo anterior)": 59.2,
+   "dibujo": 179.6,
+   "ratos libres": 237.4,
+   "libre": 396.1
+  },
+  {
+   "etapa": "vegetación",
+   "desde_s": 15.89,
+   "pared_ms": 1913.1,
+   "armado": 1828.6,
+   "gc (dentro de lo anterior)": 276.4,
+   "decodificar imagen": 80.0,
+   "libre": 4.5
+  },
+  {
+   "etapa": "calzada (espera del hilo y mallas)",
+   "desde_s": 17.8,
+   "pared_ms": 1207.2,
+   "decodificar imagen": 1.9,
+   "armado": 1193.1,
+   "gc (dentro de lo anterior)": 361.6,
+   "dibujo": 11.8,
+   "libre": 0.4
+  }
+ ],
+ "lectura_por_archivo": {
+  "data/poblacion/05308-edad.json": {
+   "ms": 74.4,
+   "veces": 2
+  },
+  "data/mapa3d/relieve-49.json": {
+   "ms": 69.2,
+   "veces": 6
+  },
+  "data/mapa3d/catastro-ordenado-49.json": {
+   "ms": 22.5,
+   "veces": 2
+  },
+  "data/mapa3d/jardines-49.json": {
+   "ms": 17.3,
+   "veces": 2
+  },
+  "data/mapa3d/cauces-49.json": {
+   "ms": 12.4,
+   "veces": 4
+  },
+  "data/mapa3d/calzada-49.bin": {
+   "ms": 10.1,
+   "veces": 5
+  },
+  "data/mapa3d/cercas-49.json": {
+   "ms": 8.2,
+   "veces": 1
+  },
+  "data/mapa/poblacion/veredas-05308.geojson": {
+   "ms": 6.6,
+   "veces": 2
+  },
+  "data/mapa3d/rasante-49.bin": {
+   "ms": 5.1,
+   "veces": 4
+  },
+  "data/mapa3d/infraestructura-49.json": {
+   "ms": 4.9,
+   "veces": 1
+  },
+  "data/mapa3d/vias-49.json": {
+   "ms": 3.4,
+   "veces": 2
+  },
+  "data/mapa3d/cantera-49.json": {
+   "ms": 2.1,
+   "veces": 1
+  },
+  "data/mapa/municipios.json": {
+   "ms": 2.0,
+   "veces": 1
+  },
+  "data/mapa/puntos/49.json": {
+   "ms": 1.9,
+   "veces": 2
+  },
+  "data/mapa3d/vias-estado-49.json": {
+   "ms": 1.8,
+   "veces": 1
+  },
+  "data/plan/05308-zonas.json": {
+   "ms": 1.7,
+   "veces": 2
+  },
+  "data/mapa3d/vias-meta-49.json": {
+   "ms": 1.7,
+   "veces": 1
+  },
+  "data/mapa/territorio/49.json": {
+   "ms": 1.5,
+   "veces": 1
+  },
+  "data/mapa3d/industrias-49.json": {
+   "ms": 1.1,
+   "veces": 3
+  },
+  "data/mapa3d/sitios-49.json": {
+   "ms": 1.0,
+   "veces": 1
+  },
+  "data/mapa3d/piscinas-49.json": {
+   "ms": 1.0,
+   "veces": 1
+  },
+  "data/mapa3d/industrias-catastro-49.json": {
+   "ms": 0.7,
+   "veces": 1
+  },
+  "data/mapa3d/senales-49.json": {
+   "ms": 0.6,
+   "veces": 1
+  },
+  "data/mapa3d/tanques-49.json": {
+   "ms": 0.6,
+   "veces": 1
+  },
+  "data/mapa3d/equipamientos-catastro-49.json": {
+   "ms": 0.6,
+   "veces": 1
+  },
+  "data/mapa3d/instalaciones-agua-49.json": {
+   "ms": 0.6,
+   "veces": 1
+  },
+  "data/mapa3d/parcelas-49.json": {
+   "ms": 0.6,
+   "veces": 1
+  },
+  "data/mapa3d/canchas-49.json": {
+   "ms": 0.6,
+   "veces": 1
+  }
+ },
+ "otros_hilos": {
+  "CrGpuMain (16664:11540)": {
+   "antes de entrar al mapa (abrir la página, Angular, portada)": 1749.7,
+   "entrar al mapa → listo": 6112.9,
+   "listo → completo": 740.6,
+   "completo → fin de los lotes (+3 s)": 8188.2
+  },
+  "DedicatedWorker thread (14048:21212)": {
+   "antes de entrar al mapa (abrir la página, Angular, portada)": 0.0,
+   "entrar al mapa → listo": 14642.1,
+   "listo → completo": 0.0,
+   "completo → fin de los lotes (+3 s)": 0.0
+  }
+ },
+ "lotes": {
+  "fachadas (lotes)": {
+   "ms": 930.4,
+   "veces": 72,
+   "desde_s": 11.83,
+   "hasta_s": 14.81
+  },
+  "cercas (lotes)": {
+   "ms": 215.0,
+   "veces": 26,
+   "desde_s": 13.34,
+   "hasta_s": 13.82
+  }
+ }
+}
