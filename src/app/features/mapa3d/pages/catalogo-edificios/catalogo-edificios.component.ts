@@ -102,6 +102,10 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
   private reloj = new THREE.Clock();
   private sol!: THREE.DirectionalLight;
   private triangulos = 0;
+  /** Descarga en curso del avión (.glb): se cancela al cambiar de modelo o cerrar el catálogo. */
+  private cargaAvion: THREE.LoadingManager | null = null;
+  /** La página se está descargando: lo que se corte entonces no es un fallo que avisar. */
+  private saliendo = false;
 
   /**
    * El bucle de dibujo y los controles del visor corren fuera de la zona de Angular: cada cuadro y cada movimiento del
@@ -158,6 +162,9 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     const vista = new IntersectionObserver(([e]) => visible = e.isIntersecting);
     vista.observe(el);
     this.destroyRef.onDestroy(() => vista.disconnect());
+    const alSalir = () => { this.saliendo = true; };
+    window.addEventListener('pagehide', alSalir);
+    this.destroyRef.onDestroy(() => window.removeEventListener('pagehide', alSalir));
     const bucle = () => {
       this.animacion = requestAnimationFrame(bucle);
       if (!visible) return;
@@ -213,6 +220,8 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     this.aura?.dispose();
     this.icono?.dispose();
     this.aura = this.icono = null;
+    this.cargaAvion?.abort();
+    this.cargaAvion = null;
     if (!this.modelo) return;
     this.escena.remove(this.modelo);
     this.modelo.traverse(o => {
@@ -264,13 +273,20 @@ export class CatalogoEdificiosComponent implements AfterViewInit {
     this.modelo = grupo;
     this.encuadrar(tam);
     if (v.nombre === 'Avión') {
-      // el Boeing 787 es un modelo .glb: se carga aparte y se deja en el aire, sobre la plataforma
-      new GLTFLoader().load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => {
+      // el Boeing 787 es un modelo .glb: se carga aparte y se deja en el aire, sobre la plataforma. Si se cambia de modelo
+      // o se cierra el catálogo antes de que llegue, la descarga se cancela sin ruido; un fallo real queda como aviso.
+      const gestor = this.cargaAvion = new THREE.LoadingManager();
+      new GLTFLoader(gestor).load(urlDatos('data/mapa3d/boeing-787.glb'), gltf => {
         if (this.modelo !== grupo) return;
+        this.cargaAvion = null;
         const caja = new THREE.Box3().setFromObject(gltf.scene);
         gltf.scene.position.y = 8 - caja.min.y;
         grupo.add(gltf.scene);
         this.encuadrar(caja.getSize(new THREE.Vector3()).setY(caja.getSize(new THREE.Vector3()).y + 8));
+      }, undefined, err => {
+        if (this.cargaAvion !== gestor || this.saliendo) return;
+        this.cargaAvion = null;
+        console.warn('[catálogo] no se pudo cargar el modelo del avión:', err);
       });
     }
   }
