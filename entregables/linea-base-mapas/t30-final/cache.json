@@ -1,0 +1,73 @@
+{
+ "fecha": "2026-12-15 02:45",
+ "cabeceras": "vercel",
+ "ruta": "/mapa3d?perf",
+ "visitas": {
+  "primera": {
+   "listo_s": 18.8,
+   "reloj_s": 26.8,
+   "peticiones_data": 30,
+   "descarga": 30,
+   "revalida": 0,
+   "otras": [],
+   "sin_version": [],
+   "rutas": [
+    "200 /data/mapa/municipios.json?v=52c3555a8f",
+    "200 /data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+    "200 /data/mapa/puntos/49.json?v=40bceed630",
+    "200 /data/mapa/territorio/49.json?v=26cd548834",
+    "200 /data/mapa3d/boeing-787.glb?v=cf70cce196",
+    "200 /data/mapa3d/calzada-49.bin?v=adcc74a76c",
+    "200 /data/mapa3d/canchas-49.json?v=4469a7ecb3",
+    "200 /data/mapa3d/cantera-49.json?v=597975cbf0",
+    "200 /data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+    "200 /data/mapa3d/cauces-49.json?v=a5958373c8",
+    "200 /data/mapa3d/cercas-49.json?v=e32119fc46",
+    "200 /data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+    "200 /data/mapa3d/industrias-49.json?v=9e8276434d",
+    "200 /data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+    "200 /data/mapa3d/infraestructura-49.json?v=559d6f014f",
+    "200 /data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+    "200 /data/mapa3d/jardines-49.json?v=029437b774",
+    "200 /data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+    "200 /data/mapa3d/parcelas-49.json?v=9442df235e",
+    "200 /data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+    "200 /data/mapa3d/rasante-49.bin?v=caae129310",
+    "200 /data/mapa3d/relieve-49.json?v=09363fca8e",
+    "200 /data/mapa3d/senales-49.json?v=75a510aba3",
+    "200 /data/mapa3d/sitios-49.json?v=c522210000",
+    "200 /data/mapa3d/tanques-49.json?v=0eff881f57",
+    "200 /data/mapa3d/vias-49.json?v=ce2d248933",
+    "200 /data/mapa3d/vias-estado-49.json?v=8f1b507631",
+    "200 /data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+    "200 /data/plan/05308-zonas.json?v=3d4ece8e2a",
+    "200 /data/poblacion/05308-edad.json?v=5228ae25e9"
+   ]
+  },
+  "segunda": {
+   "listo_s": 18.2,
+   "reloj_s": 24.6,
+   "peticiones_data": 0,
+   "descarga": 0,
+   "revalida": 0,
+   "otras": [],
+   "sin_version": [],
+   "rutas": []
+  },
+  "recarga": {
+   "listo_s": 17.1,
+   "reloj_s": 23.7,
+   "peticiones_data": 0,
+   "descarga": 0,
+   "revalida": 0,
+   "otras": [],
+   "sin_version": [],
+   "rutas": []
+  }
+ },
+ "consola": [
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:44:30.823Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:44:57.620Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md",
+  "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:45:22.235Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md"
+ ]
+}

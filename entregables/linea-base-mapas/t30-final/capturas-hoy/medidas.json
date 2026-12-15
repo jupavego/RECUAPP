@@ -1,0 +1,413 @@
+{
+  "fecha": "2026-12-15T02:29:41",
+  "servidor": "http://127.0.0.1:4302",
+  "condiciones": "Chromium 1148 sin interfaz (Playwright 1.49.1), caché desactivada, una vista a la vez. Los tiempos dependen de la carga del equipo y de cómo se lanzó (ver «lanzado» en cada mapa): compárense solo con corridas hechas igual.",
+  "ortofoto": {
+    "ruta": "public/data/mapa3d/ortofoto-49.jpg",
+    "bytes": 1566331,
+    "megabytes": 1.57,
+    "ancho_px": 3072,
+    "alto_px": 3872,
+    "recuadro_m": [
+      12800,
+      16133
+    ],
+    "metros_por_pixel": [
+      4.17,
+      4.17
+    ]
+  },
+  "camaras_resueltas": {
+    "3d-01-general": {
+      "posicion": [
+        -7948.86,
+        5884.51,
+        -71.87
+      ],
+      "objetivo": [
+        16.59,
+        169.06,
+        -71.87
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-02-parque-catedral": {
+      "posicion": [
+        -315.3,
+        495.73,
+        171.39
+      ],
+      "objetivo": [
+        -2.88,
+        178.63,
+        -147.06
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-03-la-holanda": {
+      "posicion": [
+        -2196.03,
+        1776.19,
+        -3941.96
+      ],
+      "objetivo": [
+        -3744.87,
+        2240.53,
+        -5434.71
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-04-peaje-trapiche": {
+      "posicion": [
+        1122.91,
+        223.85,
+        -2172.78
+      ],
+      "objetivo": [
+        1459.23,
+        64.8,
+        -2570.07
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-05-cantera": {
+      "posicion": [
+        138.29,
+        1115.84,
+        259.85
+      ],
+      "objetivo": [
+        138.29,
+        66.5,
+        -1044.92
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-06-vereda-alta-el-yarumo": {
+      "posicion": [
+        2339.85,
+        1782.09,
+        2073.26
+      ],
+      "objetivo": [
+        4286.08,
+        1511.32,
+        2067.73
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-07-noche-cabecera": {
+      "posicion": [
+        -1532.24,
+        1093.1,
+        259.85
+      ],
+      "objetivo": [
+        -27.66,
+        168.5,
+        -127.16
+      ],
+      "momento": "noche",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    },
+    "3d-08-calle-parque": {
+      "posicion": [
+        60.85,
+        171.67,
+        -215.62
+      ],
+      "objetivo": [
+        -2.88,
+        182.63,
+        -147.06
+      ],
+      "momento": "dia",
+      "foto": true,
+      "lienzo": [
+        1336,
+        900
+      ]
+    }
+  },
+  "mapa3d": {
+    "lanzado": "cola de TRADINGBOT, prioridad IDLE",
+    "cargas": [
+      {
+        "vista": "3d-01-general",
+        "url": "http://127.0.0.1:4302/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 18.5,
+        "segundos_hasta_ultima_descarga": 10.4,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365844,
+        "peticiones_google": 3,
+        "bytes_google": 89546,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2288,
+        "min_disponible_mb": 4767,
+        "abortado": null
+      },
+      {
+        "vista": "3d-02-parque-catedral",
+        "url": "http://127.0.0.1:4302/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 18.6,
+        "segundos_hasta_ultima_descarga": 10.1,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365763,
+        "peticiones_google": 3,
+        "bytes_google": 89545,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2542,
+        "min_disponible_mb": 4326,
+        "abortado": null
+      },
+      {
+        "vista": "3d-03-la-holanda",
+        "url": "http://127.0.0.1:4302/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 18.4,
+        "segundos_hasta_ultima_descarga": 10.3,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365764,
+        "peticiones_google": 3,
+        "bytes_google": 89546,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2270,
+        "min_disponible_mb": 4617,
+        "abortado": null
+      },
+      {
+        "vista": "3d-04-peaje-trapiche",
+        "url": "http://127.0.0.1:4302/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 18.3,
+        "segundos_hasta_ultima_descarga": 12.0,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365761,
+        "peticiones_google": 3,
+        "bytes_google": 89546,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2355,
+        "min_disponible_mb": 4497,
+        "abortado": null
+      },
+      {
+        "vista": "3d-05-cantera",
+        "url": "http://127.0.0.1:4302/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 18.1,
+        "segundos_hasta_ultima_descarga": 10.0,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365762,
+        "peticiones_google": 3,
+        "bytes_google": 89544,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2463,
+        "min_disponible_mb": 4391,
+        "abortado": null
+      },
+      {
+        "vista": "3d-06-vereda-alta-el-yarumo",
+        "url": "http://127.0.0.1:4302/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 18.9,
+        "segundos_hasta_ultima_descarga": 12.9,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365763,
+        "peticiones_google": 3,
+        "bytes_google": 89544,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2250,
+        "min_disponible_mb": 4555,
+        "abortado": null
+      },
+      {
+        "vista": "3d-07-noche-cabecera",
+        "url": "http://127.0.0.1:4302/mapa3d?hora=noche",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 19.0,
+        "segundos_hasta_ultima_descarga": 10.6,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365785,
+        "peticiones_google": 3,
+        "bytes_google": 89544,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2501,
+        "min_disponible_mb": 4354,
+        "abortado": null
+      },
+      {
+        "vista": "3d-08-calle-parque",
+        "url": "http://127.0.0.1:4302/mapa3d",
+        "ventana": [
+          1600,
+          900
+        ],
+        "segundos_hasta_escena_construida": 18.5,
+        "segundos_hasta_ultima_descarga": 10.3,
+        "red_quieta": true,
+        "peticiones": 76,
+        "bytes": 21365762,
+        "peticiones_google": 3,
+        "bytes_google": 89546,
+        "google_por_host": {
+          "fonts.gstatic.com": 2,
+          "fonts.googleapis.com": 1
+        },
+        "info": {
+          "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "lon0": -75.44615,
+          "lat0": 6.37635,
+          "mLon": 110631.35728915183,
+          "mLat": 110574,
+          "fov": 38
+        },
+        "pico_chromium_mb": 2392,
+        "min_disponible_mb": 4561,
+        "abortado": null
+      }
+    ],
+    "pico_chromium_mb": 2542,
+    "min_disponible_mb": 4326
+  }
+}

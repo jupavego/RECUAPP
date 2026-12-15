@@ -1,0 +1,88 @@
+{
+ "directo": {
+  "eventos": [
+   {
+    "ruta": "/mapa3d",
+    "tipo": "warning",
+    "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:21:45.461Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packa",
+    "donde": {
+     "url": "http://127.0.0.1:4304/chunk-ED4XHQ2M.js",
+     "lineNumber": 27,
+     "columnNumber": 14923
+    }
+   }
+  ],
+  "pendientes_al_cerrar": []
+ },
+ "recorrido": {
+  "eventos": [
+   {
+    "ruta": "/",
+    "tipo": "warning",
+    "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:22:12.325Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packa",
+    "donde": {
+     "url": "http://127.0.0.1:4304/chunk-ED4XHQ2M.js",
+     "lineNumber": 27,
+     "columnNumber": 14923
+    }
+   },
+   {
+    "ruta": "/mapa",
+    "tipo": "warning",
+    "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:22:20.468Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packa",
+    "donde": {
+     "url": "http://127.0.0.1:4304/chunk-ED4XHQ2M.js",
+     "lineNumber": 27,
+     "columnNumber": 14923
+    }
+   },
+   {
+    "ruta": "/mapa",
+    "tipo": "warning",
+    "texto": "As of February 21st, 2024, google.maps.Marker is deprecated. Please use google.maps.marker.AdvancedMarkerElement instead. At this time, google.maps.Marker is not scheduled to be discontinued, but google.maps.marker.AdvancedMarkerElement is recommended over google.maps.Marker. While google.maps.Marke",
+    "donde": {
+     "url": "https://maps.googleapis.com/maps-api-v3/api/js/67/4d/intl/es_419/main.js",
+     "lineNumber": 423,
+     "columnNumber": 207
+    }
+   },
+   {
+    "ruta": "/mapa",
+    "tipo": "error",
+    "texto": "Google Maps JavaScript API error: RefererNotAllowedMapError\nhttps://developers.google.com/maps/documentation/javascript/error-messages#referer-not-allowed-map-error\nYour site URL to be authorized: http://127.0.0.1:4304/mapa",
+    "donde": {
+     "url": "https://maps.googleapis.com/maps-api-v3/api/js/67/4d/intl/es_419/main.js",
+     "lineNumber": 190,
+     "columnNumber": 67
+    }
+   },
+   {
+    "ruta": "/mapa3d",
+    "tipo": "requestfailed",
+    "texto": "http://127.0.0.1:4304/data/mapa3d/boeing-787.glb?v=cf70cce196",
+    "falla": "net::ERR_ABORTED"
+   },
+   {
+    "ruta": "/mapa3d",
+    "tipo": "error",
+    "texto": "TypeError: Failed to fetch\n    at http://127.0.0.1:4304/polyfills-Y2ZPEAG3.js:2:3143\n    at e.<computed> (http://127.0.0.1:4304/polyfills-Y2ZPEAG3.js:1:14181)\n    at Lc.load (http://127.0.0.1:4304/chunk-CGRFOXHA.js:5:28051)\n    at Lt.load (http://127.0.0.1:4304/chunk-UVJNG5O3.js:1:2617)\n    at http:",
+    "donde": {
+     "url": "http://127.0.0.1:4304/chunk-UVJNG5O3.js",
+     "lineNumber": 0,
+     "columnNumber": 2349
+    }
+   },
+   {
+    "ruta": "/mapa3d",
+    "tipo": "warning",
+    "texto": "GoTrueClient@sb-fqgpfeyrjrgxknbpjkvf-auth-token:0 (2.119.2) 2026-12-15T07:22:29.162Z The \"lock\" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packa",
+    "donde": {
+     "url": "http://127.0.0.1:4304/chunk-ED4XHQ2M.js",
+     "lineNumber": 27,
+     "columnNumber": 14923
+    }
+   }
+  ],
+  "pendientes_al_cerrar": []
+ }
+}
