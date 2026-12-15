@@ -230,8 +230,9 @@ Después de desplegar, en recuaapp.com:
     `max-age=14400` (`CF-Cache-Status: REVALIDATED`). Son extensiones que Cloudflare guarda en caché por defecto, y el
     «Browser Cache TTL» de 4 h de la zona reescribe la cabecera. Los `.json`, `.geojson` y `.glb` salen bien (`DYNAMIC`).
     No afecta a la app, que pide todo con `?v=`.
-    - **Arreglo definitivo (panel, lo hace usted):** Cloudflare → recuaapp.com → Caching → Configuration →
-      Browser Cache TTL → «Respect Existing Headers».
+    - **Arreglo definitivo (panel): HECHO el 15-dic.** Cloudflare → recuaapp.com → Caching → Configuration →
+      Browser Cache TTL → «Respect Existing Headers». Comprobado con curl ese día: `ortofoto-49.jpg`, `calzada-49.bin` y
+      `rasante-49.bin` sin `?v=` dan `max-age=0, must-revalidate`; con `?v=`, `immutable`.
     - **Refuerzo en el Worker:** la versión actual de `respaldo.js` ya pone `max-age=0, must-revalidate` a todo `/data/`
       sin `?v=`, venga de Vercel o de Pages (antes solo de Pages). Se pega con el paso 9.
     - **Comprobar:** `curl -sI https://recuaapp.com/data/mapa3d/ortofoto-49.jpg` debe dar `max-age=0, must-revalidate`;
