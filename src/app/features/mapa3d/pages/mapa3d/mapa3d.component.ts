@@ -58,6 +58,7 @@ import { CapaInteraccion } from '../../capas/interaccion';
 import { CapaAislamiento } from '../../capas/aislamiento';
 import { CapaFichas } from '../../capas/fichas';
 import { CapaRendimiento } from '../../capas/rendimiento';
+import { CapaTeselas3d } from '../../capas/teselas3d';
 
 /** Municipio de la prueba de concepto (mismo id que en public/data/mapa). */
 const ID_MUNICIPIO = 49;
@@ -708,7 +709,7 @@ export class Mapa3dComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.medir.inicio();
     // T40: con ?perf, los scripts de medición leen el componente en la compilación de producción (sin ng.getComponent)
-    if (this.medir.activo) (window as unknown as { __mapa3d?: unknown }).__mapa3d = this;
+    if (this.medir.activo || new URLSearchParams(location.search).has('tiles')) (window as unknown as { __mapa3d?: unknown }).__mapa3d = this;
     // la primera visita abre el tutorial (mientras el territorio termina de cargar); después queda en el ícono de ayuda
     let visto = false;
     try { visto = localStorage.getItem('mapa3d-tutorial-visto') === '1'; } catch { /* sin almacenamiento */ }
@@ -915,6 +916,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('calzada (espera del hilo y mallas)');
           this.presentarCapas();
           this.construido = true;
+          void this.capaTeselas3d.iniciar();   // T50: solo con ?tiles=poc
           this.capaFichas.abrirPuntoDeLaRuta();
           // dentro del recorrido la vista ya existe al volver del mapa 2D: el punto llega como un cambio de la dirección
           let primera = true;
@@ -948,7 +950,7 @@ export class Mapa3dComponent implements AfterViewInit {
    * funciones flecha se quedan; los números y banderas (destruido) también.
    */
   private soltarReferencias(): void {
-    const capas = new Set<unknown>([this.capaRelieve, this.capaVias, this.capaSenalizacion, this.capaAgua, this.capaEdificios, this.capaIndustrias, this.capaEquipamientos, this.capaVegetacion, this.capaTrafico, this.capaAmbiente, this.capaCielo, this.capaCamara, this.capaConduccion, this.capaRedes, this.capaRotulos, this.capaInteraccion, this.capaAislamiento, this.capaFichas, this.capaRendimiento]);
+    const capas = new Set<unknown>([this.capaRelieve, this.capaVias, this.capaSenalizacion, this.capaAgua, this.capaEdificios, this.capaIndustrias, this.capaEquipamientos, this.capaVegetacion, this.capaTrafico, this.capaAmbiente, this.capaCielo, this.capaCamara, this.capaConduccion, this.capaRedes, this.capaRotulos, this.capaInteraccion, this.capaAislamiento, this.capaFichas, this.capaRendimiento, this.capaTeselas3d]);
     const soltar = (o: object, salvo: Set<unknown>) => {
       const r = o as Record<string, unknown>;
       for (const k of Object.keys(r)) {
@@ -1852,6 +1854,7 @@ export class Mapa3dComponent implements AfterViewInit {
         if (this.texturaRio) this.texturaRio.offset.y -= dt * VELOCIDAD_AGUA;   // la corriente avanza
         if (this.construido) this.capaRendimiento.ajustarResolucion(t, dt);   // a pocos cuadros por segundo creería que la GPU no da abasto
         const t1 = this.perf ? performance.now() : 0;
+        this.capaTeselas3d.actualizar();   // T50: solo con ?tiles=poc
         this.renderizar();
         if (this.construido && !this.vistaCompleta) { this.vistaCompleta = true; this.medir.completo(); }
         if (!this.vistaLista()) {
@@ -1930,6 +1933,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.texturaColor?.dispose();
     this.texturaResalte?.dispose();
     this.escena.clear();
+    this.capaTeselas3d.liberar();
     this.renderer?.dispose();
     // el contexto WebGL no se suelta hasta que el recolector pase por el lienzo; forzarlo devuelve ya la memoria de la GPU
     this.renderer?.forceContextLoss();
@@ -2015,4 +2019,5 @@ export class Mapa3dComponent implements AfterViewInit {
   readonly capaAislamiento: CapaAislamiento = new CapaAislamiento(this);
   readonly capaFichas: CapaFichas = new CapaFichas(this);
   readonly capaRendimiento: CapaRendimiento = new CapaRendimiento(this);
+  readonly capaTeselas3d: CapaTeselas3d = new CapaTeselas3d(this);
 }

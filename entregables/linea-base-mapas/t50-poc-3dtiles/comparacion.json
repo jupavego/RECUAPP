@@ -1,0 +1,26 @@
+{
+ "parque": {
+  "pixeles_distintos_pct": 0.6,
+  "diferencia_media": 0.59
+ },
+ "calle": {
+  "pixeles_distintos_pct": 1.46,
+  "diferencia_media": 1.63
+ },
+ "borde-este": {
+  "pixeles_distintos_pct": 1.01,
+  "diferencia_media": 1.14
+ },
+ "cenital": {
+  "pixeles_distintos_pct": 0.55,
+  "diferencia_media": 0.6
+ },
+ "general": {
+  "pixeles_distintos_pct": 4.96,
+  "diferencia_media": 5.95
+ },
+ "parque-noche": {
+  "pixeles_distintos_pct": 0.26,
+  "diferencia_media": 0.18
+ }
+}

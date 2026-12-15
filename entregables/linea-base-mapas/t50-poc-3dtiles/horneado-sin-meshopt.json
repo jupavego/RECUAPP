@@ -1,0 +1,60 @@
+{
+ "meshopt": false,
+ "cuantizado": false,
+ "volcado": {
+  "mallas": 37,
+  "bytes": 7423460
+ },
+ "archivos": [
+  {
+   "archivo": "raiz.glb",
+   "bytes": 5715784,
+   "gzip": 1237323,
+   "brotli": 793822,
+   "triangulos": 94258,
+   "vertices": 135978,
+   "primitivas": 8
+  },
+  {
+   "archivo": "t0.glb",
+   "bytes": 1745560,
+   "gzip": 417807,
+   "brotli": 271171,
+   "triangulos": 30599,
+   "vertices": 41351,
+   "primitivas": 8
+  },
+  {
+   "archivo": "t1.glb",
+   "bytes": 1723460,
+   "gzip": 356309,
+   "brotli": 232582,
+   "triangulos": 25534,
+   "vertices": 38910,
+   "primitivas": 8
+  },
+  {
+   "archivo": "t2.glb",
+   "bytes": 1992696,
+   "gzip": 407572,
+   "brotli": 262948,
+   "triangulos": 29251,
+   "vertices": 44124,
+   "primitivas": 8
+  },
+  {
+   "archivo": "t3.glb",
+   "bytes": 1376760,
+   "gzip": 271031,
+   "brotli": 175148,
+   "triangulos": 18790,
+   "vertices": 30602,
+   "primitivas": 8
+  }
+ ],
+ "total": {
+  "bytes": 12554260,
+  "gzip": 2690042,
+  "brotli": 1735671
+ }
+}

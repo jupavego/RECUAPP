@@ -25,7 +25,7 @@ const CONJUNTO_DEPORTE = 60, ORILLA_DEPORTE = 4, SEPARACION_DEPORTE = 4;
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoEquipamientos = Pick<Mapa3dComponent,
   'aX' | 'aZ' | 'agrupadorIconos' | 'alto' | 'alturaXZ' | 'ancho' | 'auraIndustrias' | 'balizas' | 'cajasEquip' | 
-  'camara' | 'capaAislamiento' | 'capaVias' | 'ceder' | 'contenedorRotulos' | 'edificiosPublicos' | 'enCapa' | 
+  'camara' | 'capaAislamiento' | 'capaTeselas3d' | 'capaVias' | 'ceder' | 'contenedorRotulos' | 'edificiosPublicos' | 'enCapa' | 
   'entornoEspacio' | 'equipHover' | 'equipamientos' | 'fabricas' | 'grupoCapa' | 'iconosEquip' | 'inicioEquip' | 'lat0' | 
   'lon0' | 'mLat' | 'mLon' | 'marcaciones' | 'modoFoto' | 'pinVisible' | 'rasante' | 'raycaster' | 'renderer' | 
   'rotuloEquip' | 'servicioHover' | 'servicios' | 'sitios'>;
@@ -339,18 +339,25 @@ export class CapaEquipamientos {
     const r = this.c.renderer.domElement.getBoundingClientRect();
     this.c.raycaster.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), this.c.camara);
     const hit = this.c.raycaster.intersectObject(malla)[0];
-    if (!hit || hit.faceIndex == null) return -1;
-    const v = hit.faceIndex * 3;
-    let i = this.c.inicioEquip.length - 1;
-    while (i > 0 && this.c.inicioEquip[i] > v) i--;
+    // T50 (?tiles=poc): dentro de la zona horneada el edificio llega en una tesela, con su rasgo (_FEATURE_ID_0) por vértice
+    const enTesela = this.c.capaTeselas3d.equipEnTeselas(this.c.raycaster);
+    let i: number, punto: THREE.Vector3;
+    if (enTesela && (!hit || enTesela.distancia < hit.distance)) { i = enTesela.i; punto = enTesela.punto; }
+    else {
+      if (!hit || hit.faceIndex == null) return -1;
+      const v = hit.faceIndex * 3;
+      i = this.c.inicioEquip.length - 1;
+      while (i > 0 && this.c.inicioEquip[i] > v) i--;
+      punto = hit.point;
+    }
     // edificio compartido («partes» de sitios-<municipio>.json): se abre la parte del piso tocado; si ninguna lo cubre, la de icono más cercano
     const sitio = this.c.equipamientos[i]?.sitio;
     if (sitio) {
       let d = Infinity;
       this.c.equipamientos.forEach((e, k) => {
         if (e.sitio !== sitio || !e.pin) return;
-        const h = hit.point.y - (e.pin.base ?? hit.point.y), enPiso = e.pin.nivel && h >= e.pin.nivel[0] && h < e.pin.nivel[1];
-        const dk = Math.hypot(e.pin.x - hit.point.x, e.pin.z - hit.point.z) - (enPiso ? 1e4 : 0);
+        const h = punto.y - (e.pin.base ?? punto.y), enPiso = e.pin.nivel && h >= e.pin.nivel[0] && h < e.pin.nivel[1];
+        const dk = Math.hypot(e.pin.x - punto.x, e.pin.z - punto.z) - (enPiso ? 1e4 : 0);
         if (dk < d) { d = dk; i = k; }
       });
     }
