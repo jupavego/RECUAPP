@@ -1,0 +1,362 @@
+{
+ "iguales": true,
+ "capas": 33,
+ "mallas": [
+  7774,
+  7774
+ ],
+ "triangulos": [
+  58180124,
+  58180124
+ ],
+ "fuera_de_capas": [
+  0,
+  0
+ ],
+ "sitios": [
+  124,
+  124
+ ],
+ "campos_animados_ignorados": 51,
+ "capas_con_animacion": [
+  "avión",
+  "cielo",
+  "humo",
+  "pájaros",
+  "ríos"
+ ],
+ "por_capa": {
+  "aceras": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    1856018,
+    1856018
+   ]
+  },
+  "auras": {
+   "mallas": [
+    4,
+    4
+   ],
+   "triangulos": [
+    191564,
+    191564
+   ]
+  },
+  "avión": {
+   "mallas": [
+    30,
+    30
+   ],
+   "triangulos": [
+    25387,
+    25387
+   ]
+  },
+  "borde municipal": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    454,
+    454
+   ]
+  },
+  "calzada": {
+   "mallas": [
+    4,
+    4
+   ],
+   "triangulos": [
+    1600991,
+    1600991
+   ]
+  },
+  "canchas": {
+   "mallas": [
+    3,
+    3
+   ],
+   "triangulos": [
+    999,
+    999
+   ]
+  },
+  "cantera": {
+   "mallas": [
+    3,
+    3
+   ],
+   "triangulos": [
+    249608,
+    249608
+   ]
+  },
+  "cercas": {
+   "mallas": [
+    430,
+    430
+   ],
+   "triangulos": [
+    275954,
+    275954
+   ]
+  },
+  "cielo": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    2,
+    2
+   ]
+  },
+  "edificios": {
+   "mallas": [
+    215,
+    215
+   ],
+   "triangulos": [
+    1259552,
+    1259552
+   ]
+  },
+  "equipamientos": {
+   "mallas": [
+    1,
+    1
+   ],
+   "triangulos": [
+    67878,
+    67878
+   ]
+  },
+  "estructuras viales": {
+   "mallas": [
+    1,
+    1
+   ],
+   "triangulos": [
+    23954,
+    23954
+   ]
+  },
+  "fachadas": {
+   "mallas": [
+    1196,
+    1196
+   ],
+   "triangulos": [
+    658128,
+    658128
+   ]
+  },
+  "franjas": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    329400,
+    329400
+   ]
+  },
+  "gente": {
+   "mallas": [
+    4,
+    4
+   ],
+   "triangulos": [
+    0,
+    0
+   ]
+  },
+  "halos de ríos": {
+   "mallas": [
+    9,
+    9
+   ],
+   "triangulos": [
+    114,
+    114
+   ]
+  },
+  "humo": {
+   "mallas": [
+    1,
+    1
+   ],
+   "triangulos": [
+    2,
+    2
+   ]
+  },
+  "industrias": {
+   "mallas": [
+    1,
+    1
+   ],
+   "triangulos": [
+    14760,
+    14760
+   ]
+  },
+  "jardines": {
+   "mallas": [
+    49,
+    49
+   ],
+   "triangulos": [
+    213259,
+    213259
+   ]
+  },
+  "luces": {
+   "mallas": [
+    0,
+    0
+   ],
+   "triangulos": [
+    0,
+    0
+   ]
+  },
+  "parcelas": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    331864,
+    331864
+   ]
+  },
+  "pines": {
+   "mallas": [
+    209,
+    209
+   ],
+   "triangulos": [
+    0,
+    0
+   ]
+  },
+  "piscinas": {
+   "mallas": [
+    2,
+    2
+   ],
+   "triangulos": [
+    11574,
+    11574
+   ]
+  },
+  "puentes": {
+   "mallas": [
+    3,
+    3
+   ],
+   "triangulos": [
+    19152,
+    19152
+   ]
+  },
+  "pájaros": {
+   "mallas": [
+    1,
+    1
+   ],
+   "triangulos": [
+    3311,
+    3311
+   ]
+  },
+  "redes": {
+   "mallas": [
+    295,
+    295
+   ],
+   "triangulos": [
+    96224,
+    96224
+   ]
+  },
+  "ríos": {
+   "mallas": [
+    65,
+    65
+   ],
+   "triangulos": [
+    1997706,
+    1997706
+   ]
+  },
+  "señalización": {
+   "mallas": [
+    11,
+    11
+   ],
+   "triangulos": [
+    1548,
+    1548
+   ]
+  },
+  "tanques": {
+   "mallas": [
+    1,
+    1
+   ],
+   "triangulos": [
+    11200,
+    11200
+   ]
+  },
+  "terreno": {
+   "mallas": [
+    91,
+    91
+   ],
+   "triangulos": [
+    828414,
+    828414
+   ]
+  },
+  "tráfico": {
+   "mallas": [
+    14,
+    14
+   ],
+   "triangulos": [
+    1182520,
+    1182520
+   ]
+  },
+  "vías": {
+   "mallas": [
+    9,
+    9
+   ],
+   "triangulos": [
+    156106,
+    156106
+   ]
+  },
+  "árboles": {
+   "mallas": [
+    5112,
+    5112
+   ],
+   "triangulos": [
+    46772481,
+    46772481
+   ]
+  }
+ },
+ "diferencias": [],
+ "n_diferencias": 0
+}

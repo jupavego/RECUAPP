@@ -3,7 +3,7 @@
 // en equipamientos.ts, mapa3d.component.ts y los módulos de utils/espacio-publico. Solo cuenta el código: los comentarios se
 // quitan antes de buscar (allí se cuenta, como documentación, sobre qué lugar se hizo un modelo).
 // Uso: node entregables/linea-base-mapas/t19b-sitios/comprobar_nombres.mjs   (sale con 1 si encuentra algo en el código)
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +25,9 @@ const GENERICOS = new Set(['pista de patinaje', 'pista de bicicros', 'petroglifo
 const FUERA = { 'san esteban': 'vereda (la niebla de mapa3d.component)', 'trapiche': 'nombre del archivo trafico-trapiche-<id>.json' };
 
 const archivos = ['src/app/features/mapa3d/utils/equipamientos.ts', 'src/app/features/mapa3d/pages/mapa3d/mapa3d.component.ts',
-  ...readdirSync(join(raiz, 'src/app/features/mapa3d/utils/espacio-publico')).map(f => `src/app/features/mapa3d/utils/espacio-publico/${f}`)];
+  ...readdirSync(join(raiz, 'src/app/features/mapa3d/utils/espacio-publico')).map(f => `src/app/features/mapa3d/utils/espacio-publico/${f}`),
+  // T19: lo que era del componente ahora está repartido en capas/
+  ...(existsSync(join(raiz, 'src/app/features/mapa3d/capas')) ? readdirSync(join(raiz, 'src/app/features/mapa3d/capas')).map(f => `src/app/features/mapa3d/capas/${f}`) : [])];
 // sin comentarios /* */ ni // (cuidando no cortar las URL de las cadenas)
 const sinComentarios = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
 
