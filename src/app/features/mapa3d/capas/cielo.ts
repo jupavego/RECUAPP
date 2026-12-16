@@ -97,7 +97,7 @@ interface PuffEstela {
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoCielo = Pick<Mapa3dComponent,
   'aX' | 'aZ' | 'alto' | 'alturaEn' | 'alturaXZ' | 'ambiente' | 'ancho' | 'avion' | 'brilloLuz' | 'camara' | 
-  'capaAmbiente' | 'capaCamara' | 'cielo' | 'cumulos' | 'desdeDeltas' | 'destroyRef' | 'disco' | 'enCapa' | 
+  'capaAmbiente' | 'capaCamara' | 'capaTeselas3d' | 'cielo' | 'cumulos' | 'desdeDeltas' | 'destroyRef' | 'disco' | 'enCapa' | 
   'estelaMalla' | 'geosPajaros' | 'lat0' | 'lon0' | 'mLat' | 'mLon' | 'mallaPajaros' | 'materialesPajaros' | 
   'nieblaInst' | 'nieblas' | 'nubeAvion' | 'nubes' | 'pajaros' | 'relieve' | 'renderer' | 'rtNubes' | 'rutaPajaros' | 
   'sombraTerreno' | 'texturasNubes' | 'tiempoPajaros' | 'uSinLuz'>;
@@ -111,6 +111,9 @@ export class CapaCielo {
   private pasoNubes!: { escena: THREE.Scene; camara: THREE.OrthographicCamera };
   private cuadroNubes = 0;
   private tiempoAvion = 0;
+  /** T42 · con teselas, el modelo del avión se pide la primera vez que el avión entra en pantalla (antes: a los 5 s) */
+  private pedirModeloAvion: (() => void) | null = null;
+  private readonly ndcAvion = new THREE.Vector3();
   private estela: PuffEstela[] = [];
   private estelaPosTam?: THREE.InstancedBufferAttribute;
   private estelaOpGiroTex?: THREE.InstancedBufferAttribute;
@@ -562,14 +565,17 @@ export class CapaCielo {
     let cerrado = false;
     const alSalir = () => { cerrado = true; };
     window.addEventListener('pagehide', alSalir);
-    const pedir = setTimeout(() => new GLTFLoader(gestor).load(
+    const cargar = () => new GLTFLoader(gestor).load(
       urlDatos('data/mapa3d/boeing-787.glb'),
       gltf => { if (!cerrado) grupo.add(gltf.scene); },
       undefined,
       err => { if (!cerrado) console.warn('[mapa3d] no se pudo cargar el modelo del avión:', err); },
-    ), 5000);
+    );
+    // T42: con teselas, cuando el avión entra en pantalla (animarAvion); con ?tiles=0, a los 5 s como antes
+    const pedir = this.c.capaTeselas3d.activa ? null : setTimeout(cargar, 5000);
+    if (this.c.capaTeselas3d.activa) this.pedirModeloAvion = () => { this.pedirModeloAvion = null; if (!cerrado) cargar(); };
     this.c.destroyRef.onDestroy(() => {
-      cerrado = true; clearTimeout(pedir); gestor.abort(); window.removeEventListener('pagehide', alSalir);
+      cerrado = true; if (pedir) clearTimeout(pedir); this.pedirModeloAvion = null; gestor.abort(); window.removeEventListener('pagehide', alSalir);
     });
     this.construirEstela(tCentro + 1800);
   }
@@ -747,6 +753,10 @@ export class CapaCielo {
     const escala = TAMANO_AVION * Math.min(ESCALA_MAX_AVION, Math.max(1, a.grupo.position.distanceTo(p) / DISTANCIA_REAL_AVION));
     a.grupo.scale.setScalar(escala);
     a.grupo.updateMatrixWorld();
+    if (this.pedirModeloAvion) {
+      const v = this.ndcAvion.copy(a.grupo.position).project(this.c.camara);
+      if (v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1) this.pedirModeloAvion();
+    }
     this.emitirEstela(a);
 
     // luces discretas: navegación fija, destello blanco doble cada 1,4 s y baliza roja cada 1,2 s (como en un avión real)

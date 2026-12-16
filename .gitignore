@@ -102,3 +102,4 @@ __pycache__/
 # T41: volcado del mapa 3D para hornear teselas (se rehace con scripts/t41_volcar.py)
 entregables/linea-base-mapas/t41-generador/volcado/
 entregables/linea-base-mapas/t41-generador/capturas/png/
+entregables/linea-base-mapas/t42-cargador/capturas/png/

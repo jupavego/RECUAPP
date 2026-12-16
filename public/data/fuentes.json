@@ -430,10 +430,10 @@
   {
    "archivo": "data/mapa3d/teselas/*",
    "capa": "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
-   "script": "scripts/hornear_teselas.mjs (desde el volcado de ?tiles=volcar que hace scripts/t41_volcar.py, capas/teselas3d.ts)",
-   "usa": "prueba (solo con ?tiles=1 en el mapa 3D hasta T42; por eso no entra a los créditos en pantalla)",
+   "script": "scripts/hornear_teselas.mjs (desde el volcado de ?tiles=volcar que hace scripts/t41_volcar.py, capas/teselas3d.ts) y scripts/precalcular_anios.py (anios.json)",
+   "usa": "mapa3d",
    "fecha_archivo": "2026-12-16",
-   "nota": "Geometría horneada de lo que ya arma el navegador con las capas de arriba (calzada, vías, catastro ordenado y asentado, jardines y árboles): mismas fuentes, sin datos nuevos. Los niveles gruesos son simplificaciones (volúmenes de edificios, cintas simplificadas, árboles reducidos). edificios.json guarda la altura del techo de cada construcción para colisiones y luces de noche.",
+   "nota": "Geometría horneada de lo que ya arma el navegador con las capas de arriba (calzada, vías, catastro ordenado y asentado, jardines y árboles): mismas fuentes, sin datos nuevos. Los niveles gruesos son simplificaciones (volúmenes de edificios, cintas simplificadas, árboles reducidos). edificios.json guarda la altura del techo de cada construcción para colisiones y luces de noche, y anios.json qué construcciones se dibujan en cada año.",
    "fuentes": [
     {
      "nombre": "OpenStreetMap (Overpass API)",

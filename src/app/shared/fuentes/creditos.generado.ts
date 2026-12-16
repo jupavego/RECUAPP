@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:e9235c79fe620d9f96f07d6eb2f5e831a8b89b79002acd7399ea3fa4156854f0
+// huella del manifiesto: sha256:d0840c713abccb48e4e966932fa933ccdb326931fcff55ed84a8f3bf438a367e
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -343,6 +343,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Ríos, quebradas y lagos",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)",
@@ -358,6 +359,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
     {
       "id": "overture",
       "capas": [
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Construcciones del catastro (huellas y pisos)",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)",
@@ -375,6 +377,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
     {
       "id": "ani",
       "capas": [
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Tráfico diario estimado por tramo",
         "Tráfico proyectado del peaje El Trapiche",
         "Puntos de interés de Girardota"
@@ -388,6 +391,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Construcciones del catastro (huellas y pisos)",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)",
@@ -410,6 +414,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Cantera de Girardota (parche fino con bancos)",
         "Rasante de vías (ancho y altura por punto)",
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Ríos, quebradas y lagos",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)"
@@ -437,6 +442,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
     {
       "id": "pbot",
       "capas": [
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Barrios del casco urbano",
         "Instalaciones de agua (bocatomas, PTAR)",
         "Puntos de interés de Girardota"
@@ -477,6 +483,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
     {
       "id": "directorios",
       "capas": [
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Puntos de interés de Girardota"
       ]
     },
@@ -497,6 +504,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
         "Ríos, quebradas y lagos",
         "Construcciones del catastro (huellas y pisos)",
         "Construcciones asentadas en la acera",
@@ -508,6 +516,12 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Tráfico proyectado del peaje El Trapiche",
         "Población por sexo y edad, por zona (2018-2050)",
         "Puntos de interés de Girardota"
+      ]
+    },
+    {
+      "id": "teselas3d",
+      "capas": [
+        "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle"
       ]
     }
   ],
