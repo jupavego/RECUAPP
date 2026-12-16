@@ -188,9 +188,17 @@ No hizo falta parar a preguntar: el costo es bajo (un índice por malla en memor
    que estas cuatro. El clic de edificios públicos ya funcionó por rasgo en T50.
 4. **Árboles entre 900 y 1.400 m:** hoy usan la versión cercana hasta 1.400 m; en las teselas, la media desde 900 m.
    Si se nota, pasar el nivel 3 a la cercana (sube el peso del nivel 3).
-5. **Peso del repositorio:** el tileset son ~1.190 archivos y 209 MB que cambian enteros en cada horneado. Antes de
-   unirlo a `main` conviene decidir si va en git, en Git LFS o en un almacenamiento aparte (R2 / Supabase Storage)
-   publicado con el despliegue.
+5. **Despliegue con Git LFS.** Los GLB del tileset van en **Git LFS** (`.gitattributes`: `public/data/mapa3d/teselas/*.glb`;
+   `tileset.json` y `edificios.json` siguen en git normal). Así el repositorio guarda solo punteros y cada horneado no
+   engorda la historia en ~200 MB. Antes de unir a `main`:
+   - **Vercel:** activar *Settings › Git › Git LFS* en el proyecto; si no, la compilación recibe punteros de texto.
+   - **Cloudflare Pages (copia de contingencia):** comprobar que su compilación baje los objetos LFS; si no, ahí
+     `?tiles=1` no cargará (el resto del sitio sí).
+   - **Cupo de LFS en GitHub:** cada horneado sube ~209 MB nuevos y cada compilación los descarga; revisar el cupo de
+     almacenamiento y de ancho de banda de LFS de la cuenta.
+   - `scripts/comprobar_teselas_lfs.mjs` (en el `prebuild`) avisa si las teselas llegaron como punteros, sin hacer
+     fallar la compilación.
+   - En una copia local: `git lfs install` una vez; si los GLB aparecen como texto, `git lfs pull`.
 6. **Integrar sin parámetro:** decidir el corte (¿todos los dispositivos?, ¿móvil?), medir en el teléfono emulado de T40
    y quitar el camino viejo de las capas horneadas.
 
@@ -199,6 +207,7 @@ No hizo falta parar a preguntar: el costo es bajo (un índice por malla en memor
 | Archivo | Qué es |
 |---|---|
 | `scripts/hornear_teselas.mjs` | el generador y su validación |
+| `scripts/comprobar_teselas_lfs.mjs` | aviso del `prebuild` si los GLB llegaron como punteros de Git LFS |
 | `scripts/t41_volcar.py` | volcado de la escena con Playwright (por la cola) |
 | `src/app/features/mapa3d/capas/teselas3d.ts` | la capa: volcado, carga, reconexión, año, cajas |
 | `public/data/mapa3d/teselas/` | `tileset.json`, `edificios.json` y los GLB |
