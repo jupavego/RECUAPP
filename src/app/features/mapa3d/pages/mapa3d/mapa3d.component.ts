@@ -869,7 +869,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (cauces?.c) this.capaCielo.construirPajaros(cauces);
           this.medir.hasta('pájaros');
           // T42: con teselas, el tráfico se arma cuando la cámara se acerca (desde la vista inicial no se ve)
-          if (vias?.v && !teselas) this.capaTrafico.construirTrafico(vias);
+          if (vias?.v && !teselas) void this.capaTrafico.construirTrafico(vias);
           this.avanzar(68);
           this.medir.hasta('tráfico');
           this.presentarCapas('Levantando fábricas y equipamientos');
@@ -959,11 +959,11 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('piscinas (y cercas: solo programar)');
           this.canchas.construir(canchas, this.entornoEspacio);
           this.medir.hasta('canchas');
-          if (!teselas) this.parcelas.construir(parcelas, this.entornoEspacio);
+          if (!teselas) void this.parcelas.construir(parcelas, this.entornoEspacio);
           // T42: lo que solo se ve de cerca llega cuando la cámara se acerca (capas/teselas3d.ts › alAcercarse)
           if (teselas) {
-            this.capaTeselas3d.alAcercarse('tráfico', () => { if (vias?.v) this.capaTrafico.construirTrafico(vias); });
-            this.capaTeselas3d.alAcercarse('parcelas', () => this.parcelas.construir(parcelas, this.entornoEspacio));
+            this.capaTeselas3d.alAcercarse('tráfico', () => (vias?.v ? this.capaTrafico.construirTrafico(vias, () => this.ceder()) : undefined));
+            this.capaTeselas3d.alAcercarse('parcelas', () => this.parcelas.construir(parcelas, this.entornoEspacio, true));
             if (!this.ligero) {
               this.capaTeselas3d.alAcercarse('cercas', () => firstValueFrom(pedirCercas()).then(c => { if (!this.destruido) this.capaEdificios.construirCercas(c); }));
             }

@@ -63,6 +63,8 @@ const GENTE_RADIO = 350;
 const GENTE_DISTANCIA_MAX = 1000;
 /** con la cámara más lejos que esto del centro de la vista, los autos (de menos de un píxel) ni se mueven ni se dibujan */
 const TRAFICO_DISTANCIA_MAX = 4000;
+/** T42 · duración de cada tanda al armar el tráfico con el mapa ya en pantalla */
+const TANDA_MS = 12;
 const GENTE_VELOCIDAD = [1.3, 2.1].map(v => v * ESCALA_ACTIVOS);
    // paso real de 4,7 a 7,5 km/h
 /** Distancia de la acera al eje de la vía (justo fuera de su calzada, de ANCHO_VIA / 2): en vías principales y en calles locales. */
@@ -143,8 +145,20 @@ export class CapaTrafico {
    * Los vehículos son los modelos del catálogo (auto, taxi, campero FJ, bus y camión con tráiler), repartidos entre los autos
    * de siempre: el camión solo va por vías principales, el FJ solo por veredas y el resto por cualquier vía. Cada tipo va en
    * mallas instanciadas propias.
+   *
+   * T42 · Con `ceder` (se arma con el mapa ya en pantalla, al acercarse) va por tandas de pocos milisegundos para que la cámara
+   * no se quede quieta; sin él no suelta el hilo (modo ?tiles=0, detrás del cargador). Los animadores no ven nada a medias:
+   * el tráfico espera a `flota` y la gente se llena de una sola vez en construirGente.
    */
-  construirTrafico(vias: Compacto): void {
+  async construirTrafico(vias: Compacto, ceder?: () => Promise<boolean>): Promise<void> {
+    let desde = performance.now();
+    /** suelta el hilo si la tanda ya duró; true: el mapa se cerró entretanto */
+    const pausa = async (): Promise<boolean> => {
+      if (performance.now() - desde < TANDA_MS) return false;
+      const cerrado = await ceder!();
+      desde = performance.now();
+      return cerrado;
+    };
     type Muestra = { x: number; z: number; tx: number; tz: number; p: number };
     const polis: [number, number][][] = [];
     const locales: [number, number][][] = [];
@@ -240,6 +254,7 @@ export class CapaTrafico {
     for (const r of red) for (const q of r.l) uso.set(llave(q), (uso.get(llave(q)) ?? 0) + 1);
     // cada vía se parte en los vértices que comparten con otra (los cruces) y en sus extremos
     for (const r of red) {
+      if (ceder && await pausa()) return;
       let desde = 0;
       for (let i = 1; i < r.l.length; i++) {
         if (i < r.l.length - 1 && (uso.get(llave(r.l[i])) ?? 0) < 2) continue;
@@ -256,7 +271,9 @@ export class CapaTrafico {
       }
     }
 
+    if (ceder && await pausa()) return;
     this.construirGente();
+    if (ceder && await pausa()) return;
 
     // ── autos ──
     const rnd = mulberry32(900);
@@ -274,6 +291,7 @@ export class CapaTrafico {
     // fuera del pueblo, las calzadas dobles dan vueltas por su propio tramo (todas son vías principales)
     const enRed = new Set(red.filter(r => r.poli >= 0).map(r => r.poli));
     for (const p of dobles) {
+      if (ceder && await pausa()) return;
       if (enRed.has(p)) continue;
       const d = densificar(polis[p], capaDe.get(polis[p]) ?? 0);
       if (d.largo < 150) continue;
@@ -309,7 +327,8 @@ export class CapaTrafico {
         tipo, k: porTipo[tipo]++,
       });
     }
-    this.crearRutasVeredales(rnd, porTipo);
+    if (await this.crearRutasVeredales(rnd, porTipo, ceder && pausa)) return;
+    if (ceder && await pausa()) return;
     if (!this.c.autos.length && !this.c.autosRed.length) return;
 
     // un juego de mallas instanciadas por tipo de vehículo, con los modelos del catálogo (color por vértice); en el auto,
@@ -618,9 +637,9 @@ export class CapaTrafico {
    * Camperos de ruta: salen de las centrales de transporte veredal (los sitios con «rutasVeredales») hacia una vereda tras otra, por el
    * camino más corto de la red, y regresan. Cada vereda con vías es un destino; se reparten de a una por viaje.
    */
-  private crearRutasVeredales(rnd: () => number, porTipo: number[]): void {
+  private async crearRutasVeredales(rnd: () => number, porTipo: number[], pausa?: () => Promise<boolean>): Promise<boolean> {
     const sitios = [...this.c.sitios.fijos.values()].filter(f => f.rutasVeredales).map(f => ({ x: this.c.aX(f.lng), z: this.c.aZ(f.lat) }));
-    if (!sitios.length || !this.aristas.length) return;
+    if (!sitios.length || !this.aristas.length) return false;
     const porVereda = new Map<number, string[]>();
     for (const e of this.aristas) {
       if (!e.rural || e.largo < 40) continue;
@@ -632,9 +651,10 @@ export class CapaTrafico {
     this.destinosVeredales = destinos;
     this.centrales = sitios.map(c => ({ ...c, nodo: this.cruceCerca(c.x, c.z) }));
     let salieron = 0;
-    this.centrales.forEach((c, central) => {
+    for (const [central, c] of this.centrales.entries()) {
       const salidas = (this.nodos.get(c.nodo) ?? []).filter(j => this.aristas[j].ini === c.nodo || !this.aristas[j].unico);
       for (let n = 0; salidas.length && n < CAMPEROS_POR_CENTRAL; n++) {
+        if (pausa && await pausa()) return true;
         const j = salidas[n % salidas.length], o = this.aristas[j], dir: 1 | -1 = o.ini === c.nodo ? 1 : -1;
         const t = 6 + rnd() * Math.min(o.largo * 0.7, 70);
         const ruta = this.rutaEntre(dir > 0 ? o.fin : o.ini, destinos[this.proximoDestino++ % Math.max(1, destinos.length)] ?? c.nodo);
@@ -646,8 +666,9 @@ export class CapaTrafico {
         });
         salieron++;
       }
-    });
+    }
     if (isDevMode()) console.info(`[mapa3d] camperos de ruta: ${salieron} en ${this.centrales.length} centrales, ${destinos.length} veredas de destino`);
+    return false;
   }
 
   /** Si un vehículo de ese tipo puede circular por la vía: el camión solo en principales y el FJ solo en veredas. */

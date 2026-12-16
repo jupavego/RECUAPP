@@ -15,7 +15,9 @@ export class Parcelas extends MallasEspacio implements EspacioPublico<Contornos>
     return cargarJson<Contornos>(http, 'parcelas', municipio);
   }
 
-  construir(d: Contornos | null, en: EntornoEspacio): void {
+  /** T42 · `porTandas`: con el mapa ya en pantalla (al acercarse) suelta el hilo cada pocos milisegundos. */
+  async construir(d: Contornos | null, en: EntornoEspacio, porTandas = false): Promise<void> {
+    let desde = performance.now();
     if (!d?.e.length) return;
     const rnd = mulberry32(4242);
     const TONOS = ['#8fb04e', '#a3ba58', '#b7b566', '#bda874', '#94ac52'].map(c => new THREE.Color(c));
@@ -28,6 +30,10 @@ export class Parcelas extends MallasEspacio implements EspacioPublico<Contornos>
     const alSuelo = (x: number, z: number) => en.alturaSuelo(proyeccion.lon0 + x / proyeccion.mLon, proyeccion.lat0 - z / proyeccion.mLat);
     const sembradas = new Set<string>();                     // los linderos compartidos se siembran una sola vez
     for (const e of d.e) {
+      if (porTandas && performance.now() - desde >= 12) {
+        if (await en.ceder()) { mata.dispose(); return; }
+        desde = performance.now();
+      }
       const ring = en.desdeDeltas(e, d.k, 0).map(q => [en.aX(q[0]), en.aZ(q[1]), q[0], q[1]]);
       if (ring.length < 3) continue;
       const cLon = ring.reduce((a, q) => a + q[2], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[3], 0) / ring.length;
@@ -98,6 +104,7 @@ export class Parcelas extends MallasEspacio implements EspacioPublico<Contornos>
     montar(suelo, 4, new THREE.MeshLambertMaterial({
       vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
     }));
+    if (porTandas && await en.ceder()) return;
     montar(seto, 3, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
   }
 }
