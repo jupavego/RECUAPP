@@ -61,6 +61,14 @@ nuevo y perfil vacío. El teléfono es emulado (390 × 844, CPU ×4, red «Fast 
 De cerca se ve igual. **De lejos se nota la simplificación de T41** (1 de cada 8 árboles, más grandes; techos sin
 muros; sin aceras), y con T42 es lo que ve todo el mundo al abrir.
 
+## Ajuste tras la revisión: atasco al acercarse
+
+- Al cruzar los 3 km, tráfico, parcelas y catastro se armaban en el mismo instante: la pantalla quedaba quieta **1,2 s**.
+  Ahora van por tandas y una cosa tras otra; la pausa más larga medida al acercarse quedó en **0,15 a 0,37 s** (según la
+  tanda que se mida: el catastro y el primer dibujo de lo nuevo siguen siendo tareas enteras).
+- Una tesela cuya descarga fallaba no se volvía a pedir y dejaba un hueco hasta recargar. Ahora se reintenta a los 2, 5,
+  15, 30 y 60 s, y al volver la conexión. Probado cortando la red a propósito: las 20 que fallaron llegaron.
+
 ## Sin comprobar
 
 - Un teléfono real.

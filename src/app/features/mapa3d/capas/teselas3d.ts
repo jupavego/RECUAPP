@@ -30,7 +30,7 @@ export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edifici
 type Modo = 'teselas' | 'volcar' | null;
 
 export type EntornoTeselas3d = Pick<Mapa3dComponent,
-  'ambiente' | 'camara' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'conduciendo' | 'construido' |
+  'ambiente' | 'camara' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
   'controles' | 'destruido' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'ligero' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
 
 /**
@@ -52,6 +52,12 @@ export const PRESUPUESTO_TESELAS = {
  * la vista de la cantera (~1,5 km) y la de noche (~1,7 km) ya lo piden. 3 km da margen: el nivel 3 entra a ~1,8 km.
  */
 export const DISTANCIA_CERCA = 3000;
+
+/**
+ * T42 · Esperas (ms) antes de volver a pedir las teselas que fallaron (red caída un momento). El cargador las da por
+ * perdidas y no insiste solo: sin esto quedaba un hueco en el mapa hasta recargar la página.
+ */
+const REINTENTOS_MS = [2000, 5000, 15000, 30000, 60000];
 
 /** Cómo se dibuja una malla horneada: lo que hace falta para rehacer el material de la app (nodo › extras.material). */
 export interface DescripcionMaterial {
@@ -102,6 +108,11 @@ export class CapaTeselas3d {
   private cajasPedidas = false;
   /** lo que se arma cuando la cámara se acerca por primera vez (T42), por nombre */
   private readonly deCerca = new Map<string, () => unknown>();
+  private reintento = 0;          // temporizador pendiente
+  private fallidosSeguidos = 0;
+  /** teselas cuya descarga falló, por volver a pedir */
+  private readonly fallidas = new Set<object>();
+  private readonly alVolverLaRed = () => { this.fallidosSeguidos = 0; this.reintentar(); };
   /** nombre y momento (ms desde iniciar) de lo que ya se pidió al acercarse, para ?perf */
   readonly pedidosDeCerca: { nombre: string; ms: number }[] = [];
   cifras: CifrasTeselas | null = null;
@@ -150,6 +161,7 @@ export class CapaTeselas3d {
       const k = this.cifras!;
       k.reconectarMs += performance.now() - r0;
       k.teselas++;
+      this.fallidosSeguidos = 0;
       if (!k.primeraTesela) k.primeraTesela = performance.now() - t0;
       this.pedirCuadro();
     });
@@ -158,8 +170,34 @@ export class CapaTeselas3d {
       this.cifras!.todas = performance.now() - t0;
       this.pedirCuadro();
     });
+    tiles.addEventListener('load-error', (e: { tile: object | null }) => {
+      if (e.tile) this.fallidas.add(e.tile);
+      this.programarReintento();
+    });
+    window.addEventListener('online', this.alVolverLaRed);
     this.c.enCapa('teselas 3d/municipio', tiles.group);
     this.tiles = tiles;
+    this.pedirCuadro();
+  }
+
+  private programarReintento(): void {
+    const espera = REINTENTOS_MS[this.fallidosSeguidos];
+    if (this.reintento || espera === undefined) return;
+    this.fallidosSeguidos++;
+    this.reintento = window.setTimeout(() => this.reintentar(), espera);
+  }
+
+  private reintentar(): void {
+    window.clearTimeout(this.reintento);
+    this.reintento = 0;
+    if (!this.tiles) return;
+    // las fallidas siguen en la caché, y lo que está en la caché no se vuelve a pedir: hay que sacarlas
+    for (const t of this.fallidas) this.tiles.lruCache.remove(t);
+    this.fallidas.clear();
+    // con el contador en cero, resetFailedTiles solo repone la raíz (tileset.json): su recorrido de las demás se rompe en las
+    // ramas aún sin preparar (3d-tiles-renderer)
+    (this.tiles as unknown as { stats: { failed: number } }).stats.failed = 0;
+    this.tiles.resetFailedTiles();
     this.pedirCuadro();
   }
 
@@ -177,8 +215,21 @@ export class CapaTeselas3d {
     if (!this.cajasPedidas && (acercandose || this.c.ambiente.ventanas > 0)) this.pedirCajas();
     if (acercandose && this.deCerca.size) {
       const ms = Math.round(performance.now() - (this.cifras?.inicio ?? 0));
-      for (const [nombre, armar] of this.deCerca) { this.pedidosDeCerca.push({ nombre, ms }); void armar(); }
+      const tareas = [...this.deCerca];
       this.deCerca.clear();
+      for (const [nombre] of tareas) this.pedidosDeCerca.push({ nombre, ms });
+      void this.armarDeCerca(tareas.map(([, armar]) => armar));
+    }
+  }
+
+  /**
+   * T42 · Lo de cerca se arma una cosa después de otra y soltando el hilo entre ellas: todo en el mismo cuadro dejaba la
+   * cámara quieta más de un segundo justo al acercarse.
+   */
+  private async armarDeCerca(tareas: (() => unknown)[]): Promise<void> {
+    for (const armar of tareas) {
+      if (await this.c.ceder()) return;
+      await armar();
       this.pedirCuadro();
     }
   }
@@ -226,7 +277,8 @@ export class CapaTeselas3d {
   private async armarCajas(): Promise<void> {
     if (!this.indicesAnio) return;
     const [datos] = await Promise.all([this.cargarDatosEdificios(), this.c.cargarCatastro()]);
-    if (!datos || !this.indicesAnio || this.c.destruido) return;
+    // en otra tanda que la de leer el catastro, para no dejar la cámara quieta
+    if (await this.c.ceder() || !datos || !this.indicesAnio) return;
     const base = this.c.edificiosBase?.e?.length ?? 0;
     if (datos.base !== base) console.warn(`[teselas3d] el catastro tiene ${base} construcciones y las teselas ${datos.base}: hay que volver a hornear`);
     this.c.capaEdificios.cajasDesdeTechos(this.indicesAnio, datos.techos);
@@ -417,6 +469,9 @@ export class CapaTeselas3d {
 
   /** Al salir del mapa (T6): el cargador suelta todas las teselas (geometrías, materiales, instancias) y las descargas. */
   liberar(): void {
+    window.clearTimeout(this.reintento);
+    window.removeEventListener('online', this.alVolverLaRed);
+    this.fallidas.clear();
     this.tiles?.dispose();
     this.tiles = null;
     this.sombraDeCerca.clear();
