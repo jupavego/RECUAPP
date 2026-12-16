@@ -42,6 +42,9 @@ const archivos = new Map(); // 'data/…' → huella
 for (const ruta of recorrer(join(publico, 'data'))) {
   const rel = relative(publico, ruta).split(sep).join('/');
   if (ignorar.some(r => r.test(rel))) continue;
+  // T41: los GLB de las teselas ya llevan la huella de su contenido en el nombre y se piden con la del tileset
+  // (capas/teselas3d.ts): no entran al manifiesto, que va en el paquete principal (serían cientos de líneas)
+  if (/^data\/mapa3d\/teselas\/.*\.glb$/.test(rel)) continue;
   archivos.set(rel, huella(leer(ruta)));
 }
 const claves = [...archivos.keys()].sort();

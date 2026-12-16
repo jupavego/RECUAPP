@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:4aa0964a9fefb70ce89287766e7b5793389831b81ae594ef87829af7ba5d0a23
+// huella del manifiesto: sha256:e9235c79fe620d9f96f07d6eb2f5e831a8b89b79002acd7399ea3fa4156854f0
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 

@@ -749,7 +749,8 @@ export class Mapa3dComponent implements AfterViewInit {
       terr: this.mapa.territorio(ID_MUNICIPIO),
       foto: this.cargarImagen(urlDatos(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`)),
       vias: this.http.get<Compacto>(`data/mapa3d/vias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
-      viasEstado: this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      // T41 (?tiles=1): el repintado por estado vial viene horneado en las teselas
+      viasEstado: this.capaTeselas3d.activa ? of(null) : this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       // el catastro ordenado (sin duplicados, con muros libres y la puerta de cada casa) sale del asentado, que trae las casas
       // alineadas con su calle y el piso al nivel de la acera; si faltan, el crudo
       edificios: this.http.get<Compacto>(`data/mapa3d/catastro-ordenado-${ID_MUNICIPIO}.json`).pipe(
@@ -757,7 +758,8 @@ export class Mapa3dComponent implements AfterViewInit {
         catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-${ID_MUNICIPIO}.json`)), catchError(() => of(null))),
       // T9: .bin (utils/vias-binario.ts) o, si falta, el JSON
       rasante: cargarRasante(this.http, ID_MUNICIPIO),
-      calzada: cargarCalzada(this.http, ID_MUNICIPIO),
+      // T41 (?tiles=1): la calzada viene horneada en las teselas; su unión no se baja
+      calzada: this.capaTeselas3d.activa ? of(null) : cargarCalzada(this.http, ID_MUNICIPIO),
       cauces: this.http.get<Cauces>(`data/mapa3d/cauces-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       industrias: this.http.get<Industria[]>(`data/mapa3d/industrias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of([] as Industria[]))),
       poblacion: this.http.get<PoblacionVeredas>(`data/mapa/poblacion/veredas-${CODIGO_DANE}.geojson`).pipe(catchError(() => of(null))),
@@ -799,7 +801,8 @@ export class Mapa3dComponent implements AfterViewInit {
           // la calzada se va calculando en su propio hilo mientras se arma el resto
           this.proyectar(relieve.bbox);
           this.calzadaUnion = calzada && calzada.cortes?.length === rasante?.datos.v?.length ? calzada : null;
-          if (calzada && this.calzadaUnion && rasante) {
+          // T41 (?tiles=1): la calzada llega horneada en las teselas; su hilo ni arranca
+          if (calzada && this.calzadaUnion && rasante && !this.capaTeselas3d.activa) {
             const { lon0, lat0, mLon, mLat } = this;
             this.calzadaHilo = new CalzadaEnHilo(calzada, rasante, { lon0, lat0, mLon, mLat }, EXAGERACION);
           }
@@ -808,6 +811,8 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('terreno (construir) y envío al hilo de calzada');
           // ya hay relieve: el mapa empieza a verse y lo demás llega encima (T10)
           this.dibujable = true;
+          // T41 (?tiles=1): las teselas empiezan a bajar ya, mientras se arma lo demás
+          void this.capaTeselas3d.iniciar();
           this.presentarCapas('Ubicando colegios y plazas', true);
           if (await this.ceder()) return;
           this.rasante = rasante?.datos.v?.length ? new Rasante(rasante.datos, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
@@ -826,12 +831,16 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           this.viasMeta = viasMeta;
           this.catastroVias = edificios;
-          if (vias?.v) { await this.capaVias.construirVias(vias); if (this.destruido) return; this.holguraConduccion = this.capaVias.medirVias(vias); }
+          const teselas = this.capaTeselas3d.activa;   // T41: lo horneado no se arma
+          if (vias?.v) {
+            if (!teselas) { await this.capaVias.construirVias(vias); if (this.destruido) return; }
+            this.holguraConduccion = this.capaVias.medirVias(vias);
+          }
           this.avanzar(56);
           this.medir.hasta('vías');
           this.presentarCapas('Llenando ríos y quebradas', true);
           if (await this.ceder()) return;
-          if (USAR_ESTADO_VIAL && viasEstado?.v) { await this.capaVias.construirViasEstado(viasEstado); if (this.destruido) return; }
+          if (USAR_ESTADO_VIAL && viasEstado?.v && !teselas) { await this.capaVias.construirViasEstado(viasEstado); if (this.destruido) return; }
           this.medir.hasta('estado vial');
           if (cauces?.c) this.capaAgua.construirCauces(cauces);
           this.avanzar(62);
@@ -878,8 +887,26 @@ export class Mapa3dComponent implements AfterViewInit {
           this.poblacion = poblacion;
           this.edad = edad;
           this.hayPoblacion.set(!!(edificios?.e && poblacion));
-          const dibujados = this.capaEdificios.edificiosParaAnio(this.anio());
-          if (dibujados?.e) await this.capaEdificios.construirEdificiosEnTandas(dibujados);
+          let dibujados: Compacto | null;
+          if (teselas) {
+            // T41: las construcciones llegan en las teselas; aquí solo qué se ve en el año y las cajas de cada una
+            dibujados = null;
+            await this.capaTeselas3d.edificios(this.capaEdificios.indicesParaAnio(this.anio()));
+            if (this.destruido) return;
+            this.capaEdificios.materialFachadas();
+            if (this.ambiente.ventanas > 0) this.capaAmbiente.prepararLucesNoche();
+          } else if (this.capaTeselas3d.volcando && this.edificiosBase?.e) {
+            // T41 (?tiles=volcar): las de todos los años, con las del año inicial primero y en su orden (así cada una lleva el
+            // mismo índice que hoy, del que salen sus colores y fachadas); las demás detrás, en el orden del catastro
+            const inicial = this.capaEdificios.indicesParaAnio(this.anio())!, ya = new Set(inicial), resto = new Set<number>();
+            for (const a of edad?.metadata.anios ?? []) for (const n of this.capaEdificios.indicesParaAnio(a)!) if (!ya.has(n)) resto.add(n);
+            dibujados = this.capaEdificios.edificiosParaAnio(this.anio());          // deja los datos de las veredas en el año inicial
+            this.capaEdificios.volcado = { techos: new Float32Array(this.edificiosBase.e.length).fill(NaN) };
+            await this.capaEdificios.construirEdificiosEnTandas(this.capaEdificios.compactoDe([...inicial, ...[...resto].sort((x, y) => x - y)]));
+          } else {
+            dibujados = this.capaEdificios.edificiosParaAnio(this.anio());
+            if (dibujados?.e) await this.capaEdificios.construirEdificiosEnTandas(dibujados);
+          }
           this.avanzar(90);
           this.medir.hasta('edificios (tandas)');
           this.presentarCapas('Cercando jardines y canchas', true);
@@ -895,6 +922,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.parcelas.construir(parcelas, this.entornoEspacio);
           this.avanzar(94);
           this.medir.hasta('parcelas');
+          if (!teselas) {
           this.presentarCapas('Sembrando los árboles');
           if (await this.ceder()) return;
           const deJardin = await this.capaVegetacion.arbolesDeJardin(jardines);
@@ -908,6 +936,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           this.capaVegetacion.construirVegetacion(vias, dibujados, cauces);
           this.medir.hasta('vegetación');
+          }
           this.presentarCapas('Pavimentando las calles');
           await this.pintarCalzada?.();
           this.pintarCalzada = null;
@@ -916,7 +945,6 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('calzada (espera del hilo y mallas)');
           this.presentarCapas();
           this.construido = true;
-          void this.capaTeselas3d.iniciar();   // T50: solo con ?tiles=poc
           this.capaFichas.abrirPuntoDeLaRuta();
           // dentro del recorrido la vista ya existe al volver del mapa 2D: el punto llega como un cambio de la dirección
           let primera = true;
@@ -1511,6 +1539,8 @@ export class Mapa3dComponent implements AfterViewInit {
   cambiarAnio(anio: number): void {
     if (anio === this.anio() || !this.escena) return;
     this.anio.set(anio);
+    // T41 (?tiles=1): no se rehace nada; las teselas dejan de dibujar las construcciones que no están en el año
+    if (this.capaTeselas3d.activa) { void this.capaTeselas3d.cambiarAnio(this.capaEdificios.indicesParaAnio(anio)); return; }
     const nuevos = this.capaEdificios.edificiosParaAnio(anio);
     if (!nuevos?.e) return;
     if (this.mallasEdificios.length) {
@@ -1854,7 +1884,7 @@ export class Mapa3dComponent implements AfterViewInit {
         if (this.texturaRio) this.texturaRio.offset.y -= dt * VELOCIDAD_AGUA;   // la corriente avanza
         if (this.construido) this.capaRendimiento.ajustarResolucion(t, dt);   // a pocos cuadros por segundo creería que la GPU no da abasto
         const t1 = this.perf ? performance.now() : 0;
-        this.capaTeselas3d.actualizar();   // T50: solo con ?tiles=poc
+        this.capaTeselas3d.actualizar();   // T41: solo con ?tiles=1
         this.renderizar();
         if (this.construido && !this.vistaCompleta) { this.vistaCompleta = true; this.medir.completo(); }
         if (!this.vistaLista()) {

@@ -94,9 +94,9 @@ const CERCA_BLANCO = new THREE.Color('#ffffff');
 const CERCA_COLORES = ['#ffffff', '#f6e3b0', '#bcd7e6', '#cfe3c0', '#f0c9b8', '#d8d2c8'].map(c => new THREE.Color(c));
 /** metros de techo que cubre una repetición de la textura de teja */
 const ESCALA_TEJA = 3;
-interface TeselaTeja { pos: number[]; uv: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[] }
-interface PendienteFachada { lado: LadoFachada; a: [number, number]; c: [number, number]; b: { n: number; hash: number; pisos: number; uso: number; pal: number; vari: number; garaje: number; puerta: number; suelo: number; techo: number; id: number; peso: number } }
-interface TeselaFachada { pos: number[]; uv: number[]; nor: number[]; col: number[]; luz: number[]; idx: number[]; ids: number[]; pesos: number[]; sx: number; sz: number; k: number }
+interface TeselaTeja { pos: number[]; uv: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[]; ras: number[] }
+interface PendienteFachada { lado: LadoFachada; a: [number, number]; c: [number, number]; b: { n: number; hash: number; pisos: number; uso: number; pal: number; vari: number; garaje: number; puerta: number; suelo: number; techo: number; id: number; peso: number; rasgo: number } }
+interface TeselaFachada { pos: number[]; uv: number[]; nor: number[]; col: number[]; luz: number[]; idx: number[]; ids: number[]; pesos: number[]; ras: number[]; sx: number; sz: number; k: number }
 /** Tejido urbano (se contrasta con la foto satelital): celdas de CELDA_URBANA m y mínimo de edificios en la celda y sus 8 vecinas. */
 const CELDA_URBANA = 40, MIN_URBANO = 20;
 
@@ -118,6 +118,12 @@ export class CapaEdificios {
 
   private trabajoFachadas = 0;
   private readonly celdasUrbanas = new Map<number, number>();
+  /**
+   * T41 · Solo con ?tiles=volcar: cada vértice de edificios, tejados y fachadas lleva el índice de su construcción en
+   * `edificiosBase` (atributo `_rasgo`, el rasgo de las teselas) y se anota el techo de cada una (las cajas de la cámara y
+   * de las luces de noche se rehacen con él sin armar mallas). Sin volcado es null y nada cambia.
+   */
+  volcado: { techos: Float32Array } | null = null;
 
   /**
    * Deja en cada vereda tantas viviendas como le corresponden por población: las viviendas del Censo 2018 llevadas
@@ -173,6 +179,48 @@ export class CapaEdificios {
     return { ...base, e: sin(base.e), p: sin(base.p), u: sin(base.u), r: sin(base.r), n: sin(base.n), a: sin(base.a), f: sin(base.f), s: sin(base.s) };
   }
 
+  /** T41 · Índices en `edificiosBase` de las construcciones que se dibujan en el año (en orden), o null sin catastro. */
+  indicesParaAnio(anio: number): number[] | null {
+    const base = this.c.edificiosBase;
+    if (!base?.e) return null;
+    if (!this.c.poblacion) return base.e.map((_, n) => n);
+    const quitar = this.ajustarAPoblacion(base.e, base.k, this.c.poblacion, anio, base.r);
+    return base.e.flatMap((_, n) => (quitar.has(n) ? [] : [n]));
+  }
+
+  /**
+   * T41 · Las construcciones de `edificiosBase` en el orden pedido, con su índice de origen en `b`. Con el orden del año
+   * inicial primero, el índice de cada una (del que salen sus colores y su fachada) es el mismo que hoy en ese año.
+   */
+  compactoDe(indices: number[]): Compacto & { b: number[] } {
+    const base = this.c.edificiosBase!;
+    const tomar = <T>(a?: T[]) => a && indices.map(n => a[n]);
+    return { ...base, e: tomar(base.e), p: tomar(base.p), u: tomar(base.u), r: tomar(base.r), n: tomar(base.n), a: tomar(base.a), f: tomar(base.f), s: tomar(base.s), b: indices };
+  }
+
+  /**
+   * T41 (?tiles=1) · Las cajas de las construcciones del año (choque de la cámara y del carro, luces de noche) sin armar
+   * mallas: el contorno sale de los datos y el techo, del que anotó el generador de teselas (el mismo que calcula
+   * `edificiosPorTandas`). `techos` va por índice en `edificiosBase`.
+   */
+  cajasDesdeTechos(indices: number[], techos: ArrayLike<number | null>): void {
+    const base = this.c.edificiosBase;
+    this.c.cajasViv.clear();
+    if (!base?.e) return;
+    for (const b of indices) {
+      const techo = techos[b];
+      if (techo == null) continue;
+      const ring = this.c.desdeDeltas(base.e[b], base.k, 1);
+      if (ring.length < 3) continue;
+      const xs = ring.map(q => this.c.aX(q[0])), zs = ring.map(q => this.c.aZ(q[1]));
+      const cLon = ring.reduce((a, q) => a + q[0], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[1], 0) / ring.length;
+      const clave = this.c.claveTesela(this.c.aX(cLon), this.c.aZ(cLat));
+      (this.c.cajasViv.get(clave) ?? this.c.cajasViv.set(clave, []).get(clave)!).push({
+        x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), top: techo, id: this.c.idEn(cLon, cLat), poli: xs.flatMap((x, i) => [x, zs[i]]),
+      });
+    }
+  }
+
   /** Huellas extruidas. Las alturas casi nunca vienen en los datos: se estiman entre 4,5 y 8,5 m. */
   construirEdificios(d: Compacto): void {
     for (const _ of this.edificiosPorTandas(d)) { /* de corrido: así se rehace al cambiar de año */ }
@@ -198,7 +246,7 @@ export class CapaEdificios {
     const CUBIERTAS = ['#7f878e', '#aab2b8', '#8e9aa4', '#dfe3e6', '#b9c0c6'].map(c => new THREE.Color(c));    // lámina galvanizada, gris y blanca como en los parques reales
     const COMERCIALES = ['#f3e3c3', '#e9d8b8', '#d9e4ea', '#f1d9c4'].map(c => new THREE.Color(c));
     // una malla por tesela: así la GPU descarta las que quedan fuera de cámara y solo proyectan sombra las del recuadro de la luz
-    type Tesela = { pos: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[] };
+    type Tesela = { pos: number[]; col: number[]; idx: number[]; ids: number[]; pesos: number[]; ras: number[] };
     const teselas = new Map<number, Tesela>();
     const pendientes: PendienteFachada[] = [];
     const tejas = new Map<number, TeselaTeja>();
@@ -208,6 +256,7 @@ export class CapaEdificios {
       const ring = this.c.desdeDeltas(e, d.k, 1);
       if (ring.length < 3) return;
       const hash = (((n + 1) * 2654435761) >>> 0) % 1000 / 1000;
+      const rasgo = (d as { b?: number[] }).b?.[n] ?? n;
       const xs = ring.map(q => this.c.aX(q[0])), zs = ring.map(q => this.c.aZ(q[1]));
       const cLon = ring.reduce((a, q) => a + q[0], 0) / ring.length, cLat = ring.reduce((a, q) => a + q[1], 0) / ring.length;
       const id = this.c.idEn(cLon, cLat);
@@ -280,24 +329,27 @@ export class CapaEdificios {
           const esAcceso = lado.i === muroPuerta;
           const puerta = !conAcceso ? NaN : esAcceso ? Math.floor(acc / 10) % 100 / 100 : -1;
           const gar = !conAcceso ? garaje : esAcceso && acc % 10 === 1 ? Math.max(garaje, 0.25) : 0;
-          pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q, hash: (hash + q * 0.37) % 1, pisos: pf, uso, pal, vari: (vari + q * 0.29) % 1, garaje: gar, puerta, suelo: pisoFijo ? piso : NaN, techo, id, peso } });
+          pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q, hash: (hash + q * 0.37) % 1, pisos: pf, uso, pal, vari: (vari + q * 0.29) % 1, garaje: gar, puerta, suelo: pisoFijo ? piso : NaN, techo, id, peso, rasgo } });
           // sótano: un piso más con ventanas bajo el piso de la casa (cubre el zócalo), sin puerta ni garaje; donde el terreno
           // está más alto, queda enterrado
-          if (sotanos > 0) pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q + 7, hash: (hash + q * 0.37) % 1, pisos: sotanos, uso: 0, pal, vari: (vari + q * 0.29) % 1, garaje: 0, puerta: -1, suelo: piso - sotanos * ALTO_PISO, techo: piso, id, peso } });
+          if (sotanos > 0) pendientes.push({ lado, a: ring[lado.i], c: ring[lado.j], b: { n: n + q + 7, hash: (hash + q * 0.37) % 1, pisos: sotanos, uso: 0, pal, vari: (vari + q * 0.29) % 1, garaje: 0, puerta: -1, suelo: piso - sotanos * ALTO_PISO, techo: piso, id, peso, rasgo } });
         });
       }
       const clave = this.c.claveTesela(this.c.aX(cLon), this.c.aZ(cLat));
       let t = teselas.get(clave);
-      if (!t) teselas.set(clave, t = { pos: [], col: [], idx: [], ids: [], pesos: [] });
+      if (!t) teselas.set(clave, t = { pos: [], col: [], idx: [], ids: [], pesos: [], ras: [] });
+      if (this.volcado) this.volcado.techos[rasgo] = techo;
       (this.c.cajasViv.get(clave) ?? this.c.cajasViv.set(clave, []).get(clave)!).push({
         x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), top: techo, id, poli: xs.flatMap((x, i) => [x, zs[i]]),
       });
-      const { pos, col, idx, ids, pesos } = t;
+      const { pos, col, idx, ids, pesos, ras } = t;
+      const volcando = !!this.volcado;
       const poner = (x: number, y: number, z: number, c: THREE.Color, k = 1) => {
         pos.push(x, y, z);
         col.push(c.r * k, c.g * k, c.b * k);
         ids.push(id);
         pesos.push(peso);
+        if (volcando) ras.push(rasgo);
         return pos.length / 3 - 1;
       };
       // techos marrones (teja de barro): van en una malla aparte, con la textura de tejas; el tinte varía un poco por edificio
@@ -305,11 +357,12 @@ export class CapaEdificios {
       let tp: TeselaTeja | undefined;
       if (conTeja) {
         tp = tejas.get(clave);
-        if (!tp) tejas.set(clave, tp = { pos: [], uv: [], col: [], idx: [], ids: [], pesos: [] });
+        if (!tp) tejas.set(clave, tp = { pos: [], uv: [], col: [], idx: [], ids: [], pesos: [], ras: [] });
       }
       const tinte = 0.8 + hash * 0.3;
       const ponerTeja = (x: number, y: number, z: number, u: number, v: number) => {
         tp!.pos.push(x, y, z); tp!.uv.push(u, v); tp!.col.push(tinte, tinte * 0.97, tinte * 0.95); tp!.ids.push(id); tp!.pesos.push(peso);
+        if (volcando) tp!.ras.push(rasgo);
         return tp!.pos.length / 3 - 1;
       };
       const tejaIdx = tp?.idx ?? [];
@@ -548,15 +601,14 @@ export class CapaEdificios {
       unEdificio(d.e![n], n);
       if (performance.now() - t0 > 25) { yield; t0 = performance.now(); }
     }
-    const material = new THREE.MeshStandardMaterial({
-      vertexColors: true, flatShading: true, roughness: 1, side: THREE.DoubleSide,
-    });
+    const material = this.materialEdificios();
     this.c.mallasEdificios = [];
     this.c.capasEdificios = [];
     for (const t of teselas.values()) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(t.col, 3));
+      if (this.volcado) geo.setAttribute('_rasgo', new THREE.Float32BufferAttribute(t.ras, 1));
       geo.setIndex(t.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(t.idx, 1) : new THREE.Uint16BufferAttribute(t.idx, 1));
       this.c.acolchar(geo);
       const malla = new THREE.Mesh(geo, material);
@@ -567,13 +619,14 @@ export class CapaEdificios {
       this.c.capasEdificios.push(this.c.capas[this.c.capas.length - 1]);
     }
     if (tejas.size) {
-      this.c.matTejado ??= new THREE.MeshStandardMaterial({ map: crearTexturaTeja(), vertexColors: true, flatShading: true, roughness: 0.95, side: THREE.DoubleSide });
+      this.materialTejado();
       for (const t of tejas.values()) {
         if (!t.pos.length) continue;
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(t.uv, 2));
         geo.setAttribute('color', new THREE.Float32BufferAttribute(t.col, 3));
+        if (this.volcado) geo.setAttribute('_rasgo', new THREE.Float32BufferAttribute(t.ras, 1));
         geo.setIndex(t.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(t.idx, 1) : new THREE.Uint16BufferAttribute(t.idx, 1));
         this.c.acolchar(geo);
         const malla = new THREE.Mesh(geo, this.c.matTejado);
@@ -651,11 +704,11 @@ export class CapaEdificios {
    * Pone los cuadros de fachada de un edificio: un cuadro por hueco y por piso, con la celda del atlas que le toca. La planta baja
    * de un local comercial es un solo frente con letrero; la de una casa lleva puerta al centro y ventanas con reja.
    */
-  private agregarFachada(mapa: Map<number, TeselaFachada>, l: LadoFachada, b: { n: number; hash: number; pisos: number; uso: number; pal: number; vari: number; garaje: number; puerta: number; suelo: number; techo: number; id: number; peso: number }): void {
+  private agregarFachada(mapa: Map<number, TeselaFachada>, l: LadoFachada, b: PendienteFachada['b']): void {
     const cx = l.x0 + l.dx * l.largo / 2, cz = l.z0 + l.dz * l.largo / 2;
     const clave = Math.floor((cx + this.c.ancho / 2) / TESELA_FACHADA) + Math.floor((cz + this.c.alto / 2) / TESELA_FACHADA) * 1000;
     let t = mapa.get(clave);
-    if (!t) mapa.set(clave, t = { pos: [], uv: [], nor: [], col: [], luz: [], idx: [], ids: [], pesos: [], sx: 0, sz: 0, k: 0 });
+    if (!t) mapa.set(clave, t = { pos: [], uv: [], nor: [], col: [], luz: [], idx: [], ids: [], pesos: [], ras: [], sx: 0, sz: 0, k: 0 });
     t.sx += cx; t.sz += cz; t.k++;
     const pisos = Math.max(1, b.pisos), alto = (b.techo - b.suelo) / pisos, eps = 0.4;
     const nb = Math.max(1, Math.round(l.largo / ANCHO_BAHIA)), w = l.largo / nb;
@@ -686,7 +739,7 @@ export class CapaEdificios {
       const azar = semillaLuz / 233280, encendida = local && y0 <= b.suelo + 0.1 ? azar < 0.9 : azar < 0.55;
       const luz = encendida ? 0.55 + 0.45 * ((azar * 7.7) % 1) : 0;
       t!.luz.push(luz, luz, luz, luz);
-      for (let q = 0; q < 4; q++) { t!.nor.push(l.nx, 0, l.nz); t!.ids.push(b.id); t!.pesos.push(b.peso); }
+      for (let q = 0; q < 4; q++) { t!.nor.push(l.nx, 0, l.nz); t!.ids.push(b.id); t!.pesos.push(b.peso); if (this.volcado) t!.ras.push(b.rasgo); }
       t!.idx.push(v, v + 2, v + 1, v, v + 3, v + 2);
     };
     for (let f = 0; f < pisos; f++) {
@@ -711,10 +764,8 @@ export class CapaEdificios {
     }
   }
 
-  /** Una malla de fachadas por tesela: solo se dibuja cuando la cámara está cerca. */
-  private montarFachadas(mapa: Map<number, TeselaFachada>): void {
-    this.c.mallasFachadas = [];
-    if (!mapa.size) return;
+  /** Material de las fachadas (atlas de día y ventanas encendidas de noche); uno para todas, también para las teselas (T41). */
+  materialFachadas(): THREE.MeshStandardMaterial {
     this.c.atlasFachadas ??= crearAtlasFachadas();
     if (!this.c.matFachadas) {
       this.c.matFachadas = new THREE.MeshStandardMaterial({ map: this.c.atlasFachadas, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
@@ -730,6 +781,24 @@ export class CapaEdificios {
           .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif (uVentanas > 0.0) totalEmissiveRadiance += texture2D(uAtlasNoche, vMapUv).rgb * vLuz * uVentanas * 1.6;');
       };
     }
+    return this.c.matFachadas!;
+  }
+
+  /** Material de las construcciones (color por vértice, caras planas); las teselas de T41 usan el mismo. */
+  materialEdificios(): THREE.MeshStandardMaterial {
+    return new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1, side: THREE.DoubleSide });
+  }
+
+  /** Material de los tejados de teja de barro (textura de tejas, tinte por vértice). */
+  materialTejado(): THREE.MeshStandardMaterial {
+    return this.c.matTejado ??= new THREE.MeshStandardMaterial({ map: crearTexturaTeja(), vertexColors: true, flatShading: true, roughness: 0.95, side: THREE.DoubleSide });
+  }
+
+  /** Una malla de fachadas por tesela: solo se dibuja cuando la cámara está cerca. */
+  private montarFachadas(mapa: Map<number, TeselaFachada>): void {
+    this.c.mallasFachadas = [];
+    if (!mapa.size) return;
+    this.materialFachadas();
     for (const t of mapa.values()) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(t.pos, 3));
@@ -737,6 +806,7 @@ export class CapaEdificios {
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(t.nor, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(t.col, 3));
       geo.setAttribute('aLuz', new THREE.Float32BufferAttribute(t.luz, 1));
+      if (this.volcado) geo.setAttribute('_rasgo', new THREE.Float32BufferAttribute(t.ras, 1));
       geo.setIndex(t.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(t.idx, 1) : new THREE.Uint16BufferAttribute(t.idx, 1));
       this.c.acolchar(geo);
       const malla = new THREE.Mesh(geo, this.c.matFachadas);

@@ -1,6 +1,9 @@
 // T50 · Hornea la zona de prueba del mapa 3D (parque principal y manzanas alrededor) a OGC 3D Tiles 1.1 + glTF (GLB con
 // meshopt), en coordenadas locales de la escena (no ECEF). Semilla del generador de T41.
 //
+// HISTÓRICO: lo reemplaza scripts/hornear_teselas.mjs (T41), que hornea todo el municipio; la app ya no tiene ?tiles=poc
+// ni produce este formato de volcado. Se deja como referencia del README de T50.
+//
 // Entrada: el volcado que deja el mapa con ?tiles=volcar (capas/teselas3d.ts → scripts/t50_recibir_volcado.py):
 //   volcado.json  manifiesto: zona, rasgos (edificios públicos con identidad) y una entrada por malla × tesela
 //   volcado.bin   Float32 por atributo y Uint32 por índice, sin alzado (la Y de base del componente)

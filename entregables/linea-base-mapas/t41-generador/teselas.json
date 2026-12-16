@@ -1,0 +1,7159 @@
+[
+ {
+  "variante": "teselas",
+  "consulta": "/mapa3d?perf&tiles=1",
+  "reloj_completo_s": 12.8,
+  "cpu_completo": {
+   "TaskDuration": 7.626,
+   "ScriptDuration": 6.513,
+   "LayoutDuration": 0.255,
+   "RecalcStyleDuration": 0.102,
+   "JSHeapUsedSize": 277685300
+  },
+  "teselas_quietas_s": 3.2,
+  "reloj_vista_inicial_s": 16.0,
+  "cpu_vista_inicial": {
+   "TaskDuration": 9.48,
+   "ScriptDuration": 7.983,
+   "LayoutDuration": 0.311,
+   "RecalcStyleDuration": 0.168,
+   "JSHeapUsedSize": 149415084
+  },
+  "carga": {
+   "inicio": 2196.5,
+   "datos": 3315.7000000029802,
+   "listo": 12408.70000000298,
+   "primerCuadro": 5847.30000000447,
+   "completo": 12615.10000000149,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 1119.2000000029802,
+     "desde": 2196.5,
+     "heapMB": 32.3
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 10.700000002980232,
+     "desde": 3315.7000000029802,
+     "heapMB": 35.4
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1268.8999999985099,
+     "desde": 3326.4000000059605,
+     "heapMB": 150.2
+    },
+    {
+     "nombre": "rasante",
+     "ms": 384.69999999552965,
+     "desde": 4595.30000000447,
+     "heapMB": 117.1
+    },
+    {
+     "nombre": "industrias (ubicar)",
+     "ms": 166.20000000298023,
+     "desde": 4980,
+     "heapMB": 138.6
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 3650.8000000044703,
+     "desde": 2196.5,
+     "heapMB": 171.3
+    },
+    {
+     "nombre": "equipamientos (ubicar)",
+     "ms": 1951.2000000029802,
+     "desde": 5146.20000000298,
+     "heapMB": 181.2
+    },
+    {
+     "nombre": "plazas (nivelar)",
+     "ms": 172.59999999403954,
+     "desde": 7097.4000000059605,
+     "heapMB": 177.2
+    },
+    {
+     "nombre": "vías",
+     "ms": 38.400000005960464,
+     "desde": 7270,
+     "heapMB": 195.7
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 41.099999994039536,
+     "desde": 7308.4000000059605,
+     "heapMB": 192.3
+    },
+    {
+     "nombre": "cauces",
+     "ms": 926.4000000059605,
+     "desde": 7349.5,
+     "heapMB": 345.2
+    },
+    {
+     "nombre": "estructuras viales",
+     "ms": 133.79999999701977,
+     "desde": 8275.90000000596,
+     "heapMB": 351.1
+    },
+    {
+     "nombre": "puentes",
+     "ms": 51.5,
+     "desde": 8409.70000000298,
+     "heapMB": 360.3
+    },
+    {
+     "nombre": "señales",
+     "ms": 21.799999997019768,
+     "desde": 8461.20000000298,
+     "heapMB": 359.5
+    },
+    {
+     "nombre": "pájaros",
+     "ms": 3.600000001490116,
+     "desde": 8483,
+     "heapMB": 360.5
+    },
+    {
+     "nombre": "tráfico",
+     "ms": 373.8999999985099,
+     "desde": 8486.60000000149,
+     "heapMB": 373.6
+    },
+    {
+     "nombre": "industrias (modelos)",
+     "ms": 647,
+     "desde": 8860.5,
+     "heapMB": 385.7
+    },
+    {
+     "nombre": "equipamientos (modelos)",
+     "ms": 232.70000000298023,
+     "desde": 9507.5,
+     "heapMB": 256.1
+    },
+    {
+     "nombre": "tanques",
+     "ms": 154.70000000298023,
+     "desde": 9740.20000000298,
+     "heapMB": 255.4
+    },
+    {
+     "nombre": "infraestructura e instalaciones de agua",
+     "ms": 40,
+     "desde": 9894.90000000596,
+     "heapMB": 264.8
+    },
+    {
+     "nombre": "pines y balizas",
+     "ms": 8.699999995529652,
+     "desde": 9934.90000000596,
+     "heapMB": 257.7
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 120.89999999850988,
+     "desde": 9943.60000000149,
+     "heapMB": 280
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 190.60000000149012,
+     "desde": 10064.5,
+     "heapMB": 250.6
+    },
+    {
+     "nombre": "jardines",
+     "ms": 1356,
+     "desde": 10255.10000000149,
+     "heapMB": 349.2
+    },
+    {
+     "nombre": "piscinas (y cercas: solo programar)",
+     "ms": 39.100000001490116,
+     "desde": 11611.10000000149,
+     "heapMB": 347.1
+    },
+    {
+     "nombre": "canchas",
+     "ms": 4.799999997019768,
+     "desde": 11650.20000000298,
+     "heapMB": 349.4
+    },
+    {
+     "nombre": "parcelas",
+     "ms": 730.4000000059605,
+     "desde": 11655,
+     "heapMB": 451.6
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 0.09999999403953552,
+     "desde": 12385.40000000596,
+     "heapMB": 451.6
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 9.100000001490116,
+     "fin": 1084.3000000044703,
+     "ms": 1075.2000000029802,
+     "kb": 908.716796875
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 19.5,
+     "fin": 1004.4000000059605,
+     "ms": 984.9000000059605,
+     "kb": 649.44921875
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 20.400000005960464,
+     "fin": 717.8000000044703,
+     "ms": 697.3999999985099,
+     "kb": 276.6396484375
+    },
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 41.80000000447035,
+     "fin": 659.6000000014901,
+     "ms": 617.7999999970198,
+     "kb": 1529.9130859375
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 39,
+     "fin": 638.6000000014901,
+     "ms": 599.6000000014901,
+     "kb": 0.541015625
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 40.100000001490116,
+     "fin": 638.9000000059605,
+     "ms": 598.8000000044703,
+     "kb": 2.271484375
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 27.900000005960464,
+     "fin": 626.5,
+     "ms": 598.5999999940395,
+     "kb": 2.5263671875
+    },
+    {
+     "archivo": "data/mapa3d/sitios-49.json",
+     "inicio": 41.20000000298023,
+     "fin": 639.4000000059605,
+     "ms": 598.2000000029802,
+     "kb": 2.931640625
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 36.80000000447035,
+     "fin": 627.5,
+     "ms": 590.6999999955297,
+     "kb": 4.3837890625
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 37.900000005960464,
+     "fin": 625.9000000059605,
+     "ms": 588,
+     "kb": 0.9638671875
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 24.400000005960464,
+     "fin": 612.2000000029802,
+     "ms": 587.7999999970198,
+     "kb": 12.8779296875
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 25.700000002980232,
+     "fin": 612.2000000029802,
+     "ms": 586.5,
+     "kb": 1.8564453125
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 26.900000005960464,
+     "fin": 612,
+     "ms": 585.0999999940395,
+     "kb": 2.6181640625
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 21.400000005960464,
+     "fin": 574.4000000059605,
+     "ms": 553,
+     "kb": 23.25390625
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 22.400000005960464,
+     "fin": 573.3000000044703,
+     "ms": 550.8999999985099,
+     "kb": 1.9072265625
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 23.30000000447035,
+     "fin": 573.9000000059605,
+     "ms": 550.6000000014901,
+     "kb": 4.837890625
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 11.700000002980232,
+     "fin": 504.90000000596046,
+     "ms": 493.20000000298023,
+     "kb": 120.0966796875
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 14.100000001490116,
+     "fin": 475.1000000014901,
+     "ms": 461,
+     "kb": 4.4306640625
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 16.600000001490116,
+     "fin": 475,
+     "ms": 458.3999999985099,
+     "kb": 8.2744140625
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 18.30000000447035,
+     "fin": 474.80000000447035,
+     "ms": 456.5,
+     "kb": 6.169921875
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 3.7000000029802322,
+     "fin": 342.1000000014901,
+     "ms": 338.3999999985099,
+     "kb": 604.009765625
+    },
+    {
+     "archivo": "data/mapa3d/rasante-49.bin",
+     "inicio": 10.400000005960464,
+     "fin": 341.80000000447035,
+     "ms": 331.3999999985099,
+     "kb": 572.0322265625
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 15.400000005960464,
+     "fin": 327.20000000298023,
+     "ms": 311.79999999701977,
+     "kb": 17.0380859375
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 7.600000001490116,
+     "fin": 271.40000000596046,
+     "ms": 263.80000000447035,
+     "kb": 87.7802734375
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 4.9000000059604645,
+     "fin": 262.30000000447035,
+     "ms": 257.3999999985099,
+     "kb": 120.978515625
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 6.200000002980232,
+     "fin": 253.80000000447035,
+     "ms": 247.60000000149012,
+     "kb": 4.162109375
+    }
+   ],
+   "fuentes": {
+    "viasEstado": 7.9000000059604645,
+    "calzada": 10.5,
+    "edad": 15.5,
+    "terr": 328.80000000447035,
+    "muni": 346.1000000014901,
+    "vias": 358.70000000298023,
+    "relieve": 371.40000000596046,
+    "poblacion": 376.40000000596046,
+    "rasante": 431.5,
+    "zonasPlan": 505.70000000298023,
+    "puntos": 509.70000000298023,
+    "industrias": 511.30000000447035,
+    "cauces": 523.1000000014901,
+    "senales": 575.3000000044703,
+    "viasMeta": 613.1000000014901,
+    "cantera": 614.5,
+    "piscinas": 629.4000000059605,
+    "parcelas": 630.7000000029802,
+    "canchas": 638.9000000059605,
+    "instalaciones": 642.7000000029802,
+    "industriasCat": 643.1000000014901,
+    "infra": 655.4000000059605,
+    "tanques": 656,
+    "equipamientos": 657.6000000014901,
+    "foto": 664.3000000044703,
+    "cercas": 726.2000000029802,
+    "jardines": 1020.3000000044703,
+    "edificios": 1118.3000000044703
+   },
+   "hiloCalzada": null
+  },
+  "camara_inicial": {
+   "posicion": [
+    -7892.6,
+    5196,
+    -54.3
+   ],
+   "objetivo": [
+    163.8,
+    161.8,
+    -54.3
+   ],
+   "fov": 38,
+   "lienzo": [
+    1336,
+    900
+   ],
+   "ligero": false,
+   "foto": false
+  },
+  "render_inicial": {
+   "llamadas": 455,
+   "triangulos": 3216162,
+   "geometrias": 410
+  },
+  "teselas_inicial": {
+   "teselas": {
+    "inicio": 4595.60000000149,
+    "tileset": 1321.1000000014901,
+    "primeraTesela": 5260.80000000447,
+    "todas": 4283.80000000447,
+    "teselas": 20,
+    "bytes": 1087090,
+    "peticiones": 22,
+    "triangulos": 344159,
+    "instancias": 9303,
+    "llamadas": 235,
+    "geometriaMB": 4.55,
+    "reconectarMs": 81.50000001490116,
+    "filtrarMs": 4.399999998509884
+   },
+   "render": {
+    "llamadas": 1,
+    "triangulos": 2,
+    "geometrias": 410,
+    "texturas": 28
+   }
+  },
+  "respuestas_inicial": [
+   {
+    "url": "http://127.0.0.1:4262/mapa3d?perf&tiles=1",
+    "t0": 38195.144955,
+    "tipo": "text/html",
+    "tresp": 38195.435584,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 20467,
+    "bytes": 3277,
+    "t1": 38195.435188
+   },
+   {
+    "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+    "t0": 38198.126426,
+    "tipo": "application/javascript",
+    "tresp": 38198.233904,
+    "estado": 200,
+    "cod": "br",
+    "decod": 87070,
+    "bytes": 28371,
+    "t1": 38198.230662
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-77INQURG.js",
+    "t0": 38195.439341,
+    "tipo": "text/javascript",
+    "tresp": 38195.473794,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2215,
+    "bytes": 1359,
+    "t1": 38195.459564
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BIR7E4RZ.js",
+    "t0": 38195.439441,
+    "tipo": "text/javascript",
+    "tresp": 38195.670602,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3289,
+    "bytes": 1912,
+    "t1": 38195.658481
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-IHE7LAN4.js",
+    "t0": 38195.439534,
+    "tipo": "text/javascript",
+    "tresp": 38195.641838,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2980,
+    "bytes": 1359,
+    "t1": 38195.600458
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6EP6Z5VR.js",
+    "t0": 38195.439633,
+    "tipo": "text/javascript",
+    "tresp": 38195.720287,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5828,
+    "bytes": 2266,
+    "t1": 38195.707167
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-E27DFTB2.js",
+    "t0": 38195.439721,
+    "tipo": "text/javascript",
+    "tresp": 38195.874828,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 781,
+    "bytes": 701,
+    "t1": 38195.873579
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6VVX76OJ.js",
+    "t0": 38195.439808,
+    "tipo": "text/javascript",
+    "tresp": 38195.892836,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2910,
+    "bytes": 1583,
+    "t1": 38195.892115
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ITJJFCST.js",
+    "t0": 38195.43989,
+    "tipo": "text/javascript",
+    "tresp": 38195.492692,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 10058,
+    "bytes": 4198,
+    "t1": 38195.491476
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-3ZRMBSXD.js",
+    "t0": 38195.439982,
+    "tipo": "text/javascript",
+    "tresp": 38195.503844,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2182,
+    "bytes": 1157,
+    "t1": 38195.501959
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-RPLO2HUB.js",
+    "t0": 38195.440058,
+    "tipo": "text/javascript",
+    "tresp": 38195.508144,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 569,
+    "bytes": 576,
+    "t1": 38195.507381
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-S25TZDRY.js",
+    "t0": 38195.440135,
+    "tipo": "text/javascript",
+    "tresp": 38195.656299,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 235750,
+    "bytes": 60497,
+    "t1": 38195.602672
+   },
+   {
+    "url": "http://127.0.0.1:4262/polyfills-Y2ZPEAG3.js",
+    "t0": 38195.440214,
+    "tipo": "text/javascript",
+    "tresp": 38195.670364,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 34585,
+    "bytes": 12623,
+    "t1": 38195.652981
+   },
+   {
+    "url": "http://127.0.0.1:4262/main-TIMLBKGD.js",
+    "t0": 38195.440307,
+    "tipo": "text/javascript",
+    "tresp": 38195.670789,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78404,
+    "bytes": 21974,
+    "t1": 38195.653266
+   },
+   {
+    "url": "http://127.0.0.1:4262/styles-D7KO6GRD.css",
+    "t0": 38195.45315,
+    "tipo": "text/css",
+    "tresp": 38195.669687,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11659,
+    "bytes": 3431,
+    "t1": 38195.66817
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "t0": 38195.473105,
+    "tipo": "font/woff2",
+    "tresp": 38198.150695,
+    "estado": 200,
+    "cod": null,
+    "decod": 48368,
+    "bytes": 48504,
+    "t1": 38198.136335
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-SJBCKMEO.js",
+    "t0": 38195.702853,
+    "tipo": "text/javascript",
+    "tresp": 38195.821101,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 284,
+    "bytes": 465,
+    "t1": 38195.719464
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TLO7WWQE.js",
+    "t0": 38195.703026,
+    "tipo": "text/javascript",
+    "tresp": 38195.822429,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1186,
+    "bytes": 810,
+    "t1": 38195.71989
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZIJGKI2T.js",
+    "t0": 38195.70312,
+    "tipo": "text/javascript",
+    "tresp": 38195.846381,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 595,
+    "bytes": 558,
+    "t1": 38195.721849
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-2MPUACDB.js",
+    "t0": 38195.703237,
+    "tipo": "text/javascript",
+    "tresp": 38195.823273,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 830,
+    "bytes": 701,
+    "t1": 38195.721531
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZP5P2GZ.js",
+    "t0": 38195.703319,
+    "tipo": "text/javascript",
+    "tresp": 38195.855127,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 107235,
+    "bytes": 30808,
+    "t1": 38195.811734
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZE67TZ3R.js",
+    "t0": 38195.703389,
+    "tipo": "text/javascript",
+    "tresp": 38195.852739,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22545,
+    "bytes": 7686,
+    "t1": 38195.811112
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-H4YD6FUF.js",
+    "t0": 38195.703463,
+    "tipo": "text/javascript",
+    "tresp": 38195.851769,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9266,
+    "bytes": 2984,
+    "t1": 38195.809888
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZESLTTS.js",
+    "t0": 38195.703537,
+    "tipo": "text/javascript",
+    "tresp": 38195.88252,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 160636,
+    "bytes": 54215,
+    "t1": 38195.871829
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NAIKXHWT.js",
+    "t0": 38195.70361,
+    "tipo": "text/javascript",
+    "tresp": 38195.854896,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1360,
+    "bytes": 883,
+    "t1": 38195.819936
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38195.968919,
+    "tipo": "",
+    "tresp": 38198.385706,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38198.385758
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4PHCWR7H.js",
+    "t0": 38195.959252,
+    "tipo": "text/javascript",
+    "tresp": 38196.081961,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 38527,
+    "bytes": 11711,
+    "t1": 38196.076445
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38195.966649,
+    "tipo": "application/json",
+    "tresp": 38199.886745,
+    "estado": 200,
+    "cod": null,
+    "decod": 3,
+    "bytes": 602,
+    "t1": 38199.313465
+   },
+   {
+    "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+    "t0": 38195.97314,
+    "tipo": "image/svg+xml",
+    "tresp": 38195.973229,
+    "estado": 200,
+    "cod": null,
+    "decod": 603,
+    "bytes": 0,
+    "t1": 38195.973242
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/footer-fondo.webp",
+    "t0": 38195.973412,
+    "tipo": "application/octet-stream",
+    "tresp": 38196.074434,
+    "estado": 200,
+    "cod": null,
+    "decod": 115548,
+    "bytes": 115750,
+    "t1": 38196.076675
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-LMKCBCRR.js",
+    "t0": 38196.082483,
+    "tipo": "text/javascript",
+    "tresp": 38196.143524,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 13011,
+    "bytes": 4157,
+    "t1": 38196.142012
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TKDBI6SV.js",
+    "t0": 38196.082597,
+    "tipo": "text/javascript",
+    "tresp": 38196.12533,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 455,
+    "bytes": 541,
+    "t1": 38196.10194
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/poblacion/05308-edad.json?v=5228ae25e9",
+    "t0": 38196.158836,
+    "tipo": "application/json",
+    "tresp": 38196.361725,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 158640,
+    "bytes": 37922,
+    "t1": 38196.374881
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+    "t0": 38196.171083,
+    "tipo": "font/woff2",
+    "tresp": 38198.131308,
+    "estado": 200,
+    "cod": null,
+    "decod": 39128,
+    "bytes": 39679,
+    "t1": 38198.125276
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/instituciones.jpg",
+    "t0": 38196.320031,
+    "tipo": "image/jpeg",
+    "tresp": 38196.478505,
+    "estado": 200,
+    "cod": null,
+    "decod": 570760,
+    "bytes": 570948,
+    "t1": 38196.493151
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/industrias.jpg",
+    "t0": 38196.706643,
+    "tipo": "image/jpeg",
+    "tresp": 38197.120072,
+    "estado": 200,
+    "cod": null,
+    "decod": 557988,
+    "bytes": 558176,
+    "t1": 38197.114858
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/agua.jpg",
+    "t0": 38196.706785,
+    "tipo": "image/jpeg",
+    "tresp": 38197.032286,
+    "estado": 200,
+    "cod": null,
+    "decod": 572568,
+    "bytes": 572756,
+    "t1": 38197.038272
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/zonas.jpg",
+    "t0": 38196.706867,
+    "tipo": "image/jpeg",
+    "tresp": 38197.025832,
+    "estado": 200,
+    "cod": null,
+    "decod": 499386,
+    "bytes": 499574,
+    "t1": 38197.02684
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NKVR3M25.js",
+    "t0": 38196.709264,
+    "tipo": "text/javascript",
+    "tresp": 38196.944753,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 522315,
+    "bytes": 170924,
+    "t1": 38196.913019
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-K3YHV6FK.js",
+    "t0": 38196.946056,
+    "tipo": "text/javascript",
+    "tresp": 38197.139572,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9818,
+    "bytes": 4014,
+    "t1": 38197.049405
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZNKAIYF.js",
+    "t0": 38196.94617,
+    "tipo": "text/javascript",
+    "tresp": 38197.134256,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22306,
+    "bytes": 5794,
+    "t1": 38197.062989
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-YLCLEAA5.js",
+    "t0": 38196.946277,
+    "tipo": "text/javascript",
+    "tresp": 38197.133418,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 695,
+    "bytes": 580,
+    "t1": 38197.048233
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-PCV3YV46.js",
+    "t0": 38196.946363,
+    "tipo": "text/javascript",
+    "tresp": 38197.133058,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 577,
+    "bytes": 527,
+    "t1": 38197.047848
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-B633Z6A7.js",
+    "t0": 38196.94643,
+    "tipo": "text/javascript",
+    "tresp": 38197.293212,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45734,
+    "bytes": 13895,
+    "t1": 38197.272957
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-XBTKCSB7.js",
+    "t0": 38196.946503,
+    "tipo": "text/javascript",
+    "tresp": 38197.29532,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 127405,
+    "bytes": 40471,
+    "t1": 38197.276593
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-GVJA4BOB.js",
+    "t0": 38196.946593,
+    "tipo": "text/javascript",
+    "tresp": 38197.310454,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 632615,
+    "bytes": 159994,
+    "t1": 38197.281462
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/relieve-49.json?v=09363fca8e",
+    "t0": 38197.341151,
+    "tipo": "application/json",
+    "tresp": 38197.594944,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 883889,
+    "bytes": 618424,
+    "t1": 38197.680854
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/municipios.json?v=52c3555a8f",
+    "t0": 38197.342955,
+    "tipo": "application/json",
+    "tresp": 38197.591635,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 184965,
+    "bytes": 123800,
+    "t1": 38197.601139
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/territorio/49.json?v=26cd548834",
+    "t0": 38197.344237,
+    "tipo": "application/json",
+    "tresp": 38197.584135,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6930,
+    "bytes": 4178,
+    "t1": 38197.592602
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-49.json?v=ce2d248933",
+    "t0": 38197.345613,
+    "tipo": "application/json",
+    "tresp": 38197.582249,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 250889,
+    "bytes": 89804,
+    "t1": 38197.610227
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+    "t0": 38197.347004,
+    "tipo": "application/json",
+    "tresp": 38198.409948,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3433387,
+    "bytes": 930444,
+    "t1": 38198.423107
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/rasante-49.bin?v=caae129310",
+    "t0": 38197.34839,
+    "tipo": "application/octet-stream",
+    "tresp": 38197.596878,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 585263,
+    "bytes": 585687,
+    "t1": 38197.680613
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cauces-49.json?v=a5958373c8",
+    "t0": 38197.349681,
+    "tipo": "application/json",
+    "tresp": 38197.814823,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 734704,
+    "bytes": 122897,
+    "t1": 38197.843667
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-49.json?v=9e8276434d",
+    "t0": 38197.352057,
+    "tipo": "application/json",
+    "tresp": 38197.812246,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 18802,
+    "bytes": 4453,
+    "t1": 38197.813957
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+    "t0": 38197.353422,
+    "tipo": "application/octet-stream",
+    "tresp": 38197.713901,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78632,
+    "bytes": 17372,
+    "t1": 38197.665975
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/puntos/49.json?v=40bceed630",
+    "t0": 38197.354539,
+    "tipo": "application/json",
+    "tresp": 38197.810897,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 51531,
+    "bytes": 8389,
+    "t1": 38197.813798
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/plan/05308-zonas.json?v=3d4ece8e2a",
+    "t0": 38197.356164,
+    "tipo": "application/json",
+    "tresp": 38197.794966,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45194,
+    "bytes": 6234,
+    "t1": 38197.813545
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/jardines-49.json?v=029437b774",
+    "t0": 38197.357462,
+    "tipo": "application/json",
+    "tresp": 38198.330399,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1831399,
+    "bytes": 664954,
+    "t1": 38198.343214
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cercas-49.json?v=e32119fc46",
+    "t0": 38197.358459,
+    "tipo": "application/json",
+    "tresp": 38198.050177,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 792354,
+    "bytes": 283197,
+    "t1": 38198.056521
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cantera-49.json?v=597975cbf0",
+    "t0": 38197.359406,
+    "tipo": "application/json",
+    "tresp": 38197.912887,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 169101,
+    "bytes": 23729,
+    "t1": 38197.913147
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/senales-49.json?v=75a510aba3",
+    "t0": 38197.360451,
+    "tipo": "application/json",
+    "tresp": 38197.912389,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5622,
+    "bytes": 1869,
+    "t1": 38197.912152
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+    "t0": 38197.361409,
+    "tipo": "application/json",
+    "tresp": 38197.911573,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 69305,
+    "bytes": 4870,
+    "t1": 38197.912618
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+    "t0": 38197.362408,
+    "tipo": "application/json",
+    "tresp": 38197.954284,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 33640,
+    "bytes": 13104,
+    "t1": 38197.951038
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+    "t0": 38197.363667,
+    "tipo": "application/json",
+    "tresp": 38197.955074,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3837,
+    "bytes": 1817,
+    "t1": 38197.950937
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/parcelas-49.json?v=9442df235e",
+    "t0": 38197.364825,
+    "tipo": "application/json",
+    "tresp": 38197.954878,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5597,
+    "bytes": 2597,
+    "t1": 38197.9508
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+    "t0": 38197.365933,
+    "tipo": "application/json",
+    "tresp": 38197.979405,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7441,
+    "bytes": 2503,
+    "t1": 38197.965355
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+    "t0": 38197.374802,
+    "tipo": "application/json",
+    "tresp": 38197.980141,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11471,
+    "bytes": 4405,
+    "t1": 38197.966323
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+    "t0": 38197.376004,
+    "tipo": "application/json",
+    "tresp": 38197.978208,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3109,
+    "bytes": 902,
+    "t1": 38197.964685
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/tanques-49.json?v=0eff881f57",
+    "t0": 38197.377001,
+    "tipo": "application/json",
+    "tresp": 38197.980674,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 797,
+    "bytes": 469,
+    "t1": 38197.977379
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+    "t0": 38197.378087,
+    "tipo": "application/json",
+    "tresp": 38197.980856,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6595,
+    "bytes": 2242,
+    "t1": 38197.977723
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/sitios-49.json?v=c522210000",
+    "t0": 38197.379248,
+    "tipo": "application/json",
+    "tresp": 38197.981048,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7267,
+    "bytes": 2918,
+    "t1": 38197.978127
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+    "t0": 38197.380556,
+    "tipo": "image/jpeg",
+    "tresp": 38197.995414,
+    "estado": 200,
+    "cod": null,
+    "decod": 1566331,
+    "bytes": 1566520,
+    "t1": 38197.998346
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-U6BDBKSU.js",
+    "t0": 38199.738165,
+    "tipo": "text/javascript",
+    "tresp": 38200.389617,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 109197,
+    "bytes": 31925,
+    "t1": 38200.310479
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4K4YRPVG.js",
+    "t0": 38199.740032,
+    "tipo": "text/javascript",
+    "tresp": 38200.38913,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 116,
+    "bytes": 315,
+    "t1": 38200.305795
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BSZCRPYZ.js",
+    "t0": 38199.740372,
+    "tipo": "text/javascript",
+    "tresp": 38200.38939,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 26519,
+    "bytes": 7418,
+    "t1": 38200.30592
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/tileset.json?v=a50a46be61",
+    "t0": 38200.487447,
+    "tipo": "application/json",
+    "tresp": 38201.010278,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 180558,
+    "bytes": 42625,
+    "t1": 38200.542477
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-1.1ca880a453.glb?v=a50a46be61",
+    "t0": 38202.481378,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436667,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 150304,
+    "bytes": 76821,
+    "t1": 38202.750584
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-2.9fe1f0d810.glb?v=a50a46be61",
+    "t0": 38202.481866,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436401,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 200144,
+    "bytes": 100927,
+    "t1": 38202.878135
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-3.7e10477e94.glb?v=a50a46be61",
+    "t0": 38202.48219,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.435796,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 149364,
+    "bytes": 75630,
+    "t1": 38202.711658
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-0.056e4c9224.glb?v=a50a46be61",
+    "t0": 38202.482445,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436198,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 56056,
+    "bytes": 26713,
+    "t1": 38202.681529
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-1.0113044f6b.glb?v=a50a46be61",
+    "t0": 38202.482678,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436905,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165776,
+    "bytes": 90818,
+    "t1": 38202.751055
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-2.076bb3edbb.glb?v=a50a46be61",
+    "t0": 38202.482907,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.437073,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 315220,
+    "bytes": 173563,
+    "t1": 38203.930116
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-3.0bd3a9237c.glb?v=a50a46be61",
+    "t0": 38202.483185,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898846,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 114532,
+    "bytes": 56809,
+    "t1": 38204.000987
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-0.5528a1836d.glb?v=a50a46be61",
+    "t0": 38202.483446,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.897401,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 84340,
+    "bytes": 36792,
+    "t1": 38203.697177
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-4.50b7476623.glb?v=a50a46be61",
+    "t0": 38202.483656,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898671,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 27208,
+    "bytes": 10972,
+    "t1": 38203.999843
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-4.395ee5f4c2.glb?v=a50a46be61",
+    "t0": 38202.483881,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.8985,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30096,
+    "bytes": 13976,
+    "t1": 38203.999663
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-2.0319a31f0d.glb?v=a50a46be61",
+    "t0": 38202.4841,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898323,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 101332,
+    "bytes": 48539,
+    "t1": 38204.000695
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-1.cba39b8dae.glb?v=a50a46be61",
+    "t0": 38202.484331,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898144,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165144,
+    "bytes": 84566,
+    "t1": 38204.001306
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-3.e179542aa6.glb?v=a50a46be61",
+    "t0": 38202.484539,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.897901,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 94364,
+    "bytes": 43852,
+    "t1": 38204.000327
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-0.05ddaf1b0c.glb?v=a50a46be61",
+    "t0": 38202.484729,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.899214,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 96256,
+    "bytes": 44176,
+    "t1": 38204.086496
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-4.45f310c6c5.glb?v=a50a46be61",
+    "t0": 38202.484929,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.900097,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 23152,
+    "bytes": 9723,
+    "t1": 38204.086992
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-2.bc1280cf87.glb?v=a50a46be61",
+    "t0": 38202.485117,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.899951,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 24088,
+    "bytes": 9984,
+    "t1": 38204.086786
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-1.75f7823fa2.glb?v=a50a46be61",
+    "t0": 38202.485477,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.900519,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 52040,
+    "bytes": 23496,
+    "t1": 38204.167906
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-3.31a5c5746f.glb?v=a50a46be61",
+    "t0": 38202.486233,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.899775,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 28768,
+    "bytes": 12395,
+    "t1": 38204.08667
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-0.58cb8da022.glb?v=a50a46be61",
+    "t0": 38202.486783,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.89946,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30272,
+    "bytes": 11730,
+    "t1": 38204.08625
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-4.cb225af3a7.glb?v=a50a46be61",
+    "t0": 38202.487049,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.900355,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 8196,
+    "bytes": 2934,
+    "t1": 38204.166925
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/boeing-787.glb?v=cf70cce196",
+    "t0": 38204.903738,
+    "tipo": "application/octet-stream",
+    "tresp": 38205.140498,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 779564,
+    "bytes": 254527,
+    "t1": 38205.070488
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38205.087915,
+    "tipo": "",
+    "tresp": 38205.353831,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38205.353355
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38205.086798,
+    "tipo": "application/json",
+    "tresp": 38206.39926,
+    "estado": 200,
+    "cod": null,
+    "decod": 2,
+    "bytes": 727,
+    "t1": 38206.243939
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/edificios.json?v=f65834a770",
+    "t0": 38205.255053,
+    "tipo": "application/json",
+    "tresp": 38206.39855,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 260742,
+    "bytes": 94982,
+    "t1": 38205.855532
+   }
+  ],
+  "reloj_estable_s": 22.1,
+  "cpu_estable": {
+   "TaskDuration": 11.536,
+   "ScriptDuration": 9.267,
+   "LayoutDuration": 0.401,
+   "RecalcStyleDuration": 0.301,
+   "JSHeapUsedSize": 150502944
+  },
+  "heap_tras_gc_mb": 315.9,
+  "pico_chromium_mb": 1335,
+  "capturas": {
+   "inicial": "teselas-inicial.png",
+   "3d-01-general": "teselas-3d-01-general.png",
+   "3d-02-parque-catedral": "teselas-3d-02-parque-catedral.png",
+   "3d-04-peaje-trapiche": "teselas-3d-04-peaje-trapiche.png",
+   "3d-05-cantera": "teselas-3d-05-cantera.png",
+   "3d-08-calle-parque": "teselas-3d-08-calle-parque.png"
+  },
+  "render_vistas": {
+   "3d-01-general": {
+    "llamadas": 448,
+    "triangulos": 3044431,
+    "geometrias": 412
+   },
+   "3d-02-parque-catedral": {
+    "llamadas": 285,
+    "triangulos": 2479701,
+    "geometrias": 749
+   },
+   "3d-04-peaje-trapiche": {
+    "llamadas": 320,
+    "triangulos": 2492122,
+    "geometrias": 1109
+   },
+   "3d-05-cantera": {
+    "llamadas": 299,
+    "triangulos": 3294253,
+    "geometrias": 1210
+   },
+   "3d-08-calle-parque": {
+    "llamadas": 525,
+    "triangulos": 5818900,
+    "geometrias": 1599
+   }
+  },
+  "teselas_vistas": {
+   "3d-01-general": {
+    "teselas": {
+     "inicio": 4595.60000000149,
+     "tileset": 1321.1000000014901,
+     "primeraTesela": 5260.80000000447,
+     "todas": 4283.80000000447,
+     "teselas": 20,
+     "bytes": 1087090,
+     "peticiones": 22,
+     "triangulos": 344159,
+     "instancias": 9303,
+     "llamadas": 235,
+     "geometriaMB": 4.55,
+     "reconectarMs": 81.50000001490116,
+     "filtrarMs": 4.399999998509884
+    },
+    "render": {
+     "llamadas": 448,
+     "triangulos": 3044431,
+     "geometrias": 412,
+     "texturas": 28
+    },
+    "espera_s": 3.1
+   },
+   "3d-02-parque-catedral": {
+    "teselas": {
+     "inicio": 4595.60000000149,
+     "tileset": 1321.1000000014901,
+     "primeraTesela": 5260.80000000447,
+     "todas": 32942.30000000447,
+     "teselas": 56,
+     "bytes": 10412785,
+     "peticiones": 58,
+     "triangulos": 1872011,
+     "instancias": 2301,
+     "llamadas": 201,
+     "geometriaMB": 22.26,
+     "reconectarMs": 125.30000001192093,
+     "filtrarMs": 4.399999998509884
+    },
+    "render": {
+     "llamadas": 285,
+     "triangulos": 2479701,
+     "geometrias": 749,
+     "texturas": 36
+    },
+    "espera_s": 3.2
+   },
+   "3d-04-peaje-trapiche": {
+    "teselas": {
+     "inicio": 4595.60000000149,
+     "tileset": 1321.1000000014901,
+     "primeraTesela": 5260.80000000447,
+     "todas": 44743.60000000149,
+     "teselas": 92,
+     "bytes": 15246176,
+     "peticiones": 94,
+     "triangulos": 1912373,
+     "instancias": 6006,
+     "llamadas": 239,
+     "geometriaMB": 8.35,
+     "reconectarMs": 142.00000001490116,
+     "filtrarMs": 4.399999998509884
+    },
+    "render": {
+     "llamadas": 1,
+     "triangulos": 2,
+     "geometrias": 1109,
+     "texturas": 36
+    },
+    "espera_s": 3.1
+   },
+   "3d-05-cantera": {
+    "teselas": {
+     "inicio": 4595.60000000149,
+     "tileset": 1321.1000000014901,
+     "primeraTesela": 5260.80000000447,
+     "todas": 55687.10000000149,
+     "teselas": 100,
+     "bytes": 16528802,
+     "peticiones": 102,
+     "triangulos": 2767572,
+     "instancias": 6698,
+     "llamadas": 229,
+     "geometriaMB": 19.76,
+     "reconectarMs": 147.2000000178814,
+     "filtrarMs": 4.399999998509884
+    },
+    "render": {
+     "llamadas": 299,
+     "triangulos": 3294253,
+     "geometrias": 1210,
+     "texturas": 36
+    },
+    "espera_s": 3.1
+   },
+   "3d-08-calle-parque": {
+    "teselas": {
+     "inicio": 4595.60000000149,
+     "tileset": 1321.1000000014901,
+     "primeraTesela": 5260.80000000447,
+     "todas": 66882.20000000298,
+     "teselas": 124,
+     "bytes": 20699389,
+     "peticiones": 126,
+     "triangulos": 4757947,
+     "instancias": 12069,
+     "llamadas": 416,
+     "geometriaMB": 33.54,
+     "reconectarMs": 162.8000000193715,
+     "filtrarMs": 4.399999998509884
+    },
+    "render": {
+     "llamadas": 1,
+     "triangulos": 2,
+     "geometrias": 1599,
+     "texturas": 36
+    },
+    "espera_s": 3.2
+   }
+  },
+  "clic": {
+   "rayos": 5,
+   "indice": 6214,
+   "punto": [
+    18.6,
+    158.1,
+    -187.4
+   ],
+   "dentroDeLaHuella": true,
+   "distanciaAlContornoM": 2.33,
+   "pisos": 1
+  },
+  "anio": [
+   {
+    "anio": 2018,
+    "pide": 39945,
+    "dibujadas": 39945,
+    "dibujadasQueNoPide": 0,
+    "mallas": 242,
+    "cajas": 39945
+   },
+   {
+    "anio": 2050,
+    "pide": 41073,
+    "dibujadas": 41073,
+    "dibujadasQueNoPide": 0,
+    "mallas": 242,
+    "cajas": 41073
+   },
+   {
+    "anio": 2025,
+    "pide": 40667,
+    "dibujadas": 40667,
+    "dibujadasQueNoPide": 0,
+    "mallas": 242,
+    "cajas": 40667
+   }
+  ],
+  "respuestas_total": [
+   {
+    "url": "http://127.0.0.1:4262/mapa3d?perf&tiles=1",
+    "t0": 38195.144955,
+    "tipo": "text/html",
+    "tresp": 38195.435584,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 20467,
+    "bytes": 3277,
+    "t1": 38195.435188
+   },
+   {
+    "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+    "t0": 38198.126426,
+    "tipo": "application/javascript",
+    "tresp": 38198.233904,
+    "estado": 200,
+    "cod": "br",
+    "decod": 87070,
+    "bytes": 28371,
+    "t1": 38198.230662
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-77INQURG.js",
+    "t0": 38195.439341,
+    "tipo": "text/javascript",
+    "tresp": 38195.473794,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2215,
+    "bytes": 1359,
+    "t1": 38195.459564
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BIR7E4RZ.js",
+    "t0": 38195.439441,
+    "tipo": "text/javascript",
+    "tresp": 38195.670602,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3289,
+    "bytes": 1912,
+    "t1": 38195.658481
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-IHE7LAN4.js",
+    "t0": 38195.439534,
+    "tipo": "text/javascript",
+    "tresp": 38195.641838,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2980,
+    "bytes": 1359,
+    "t1": 38195.600458
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6EP6Z5VR.js",
+    "t0": 38195.439633,
+    "tipo": "text/javascript",
+    "tresp": 38195.720287,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5828,
+    "bytes": 2266,
+    "t1": 38195.707167
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-E27DFTB2.js",
+    "t0": 38195.439721,
+    "tipo": "text/javascript",
+    "tresp": 38195.874828,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 781,
+    "bytes": 701,
+    "t1": 38195.873579
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6VVX76OJ.js",
+    "t0": 38195.439808,
+    "tipo": "text/javascript",
+    "tresp": 38195.892836,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2910,
+    "bytes": 1583,
+    "t1": 38195.892115
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ITJJFCST.js",
+    "t0": 38195.43989,
+    "tipo": "text/javascript",
+    "tresp": 38195.492692,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 10058,
+    "bytes": 4198,
+    "t1": 38195.491476
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-3ZRMBSXD.js",
+    "t0": 38195.439982,
+    "tipo": "text/javascript",
+    "tresp": 38195.503844,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2182,
+    "bytes": 1157,
+    "t1": 38195.501959
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-RPLO2HUB.js",
+    "t0": 38195.440058,
+    "tipo": "text/javascript",
+    "tresp": 38195.508144,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 569,
+    "bytes": 576,
+    "t1": 38195.507381
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-S25TZDRY.js",
+    "t0": 38195.440135,
+    "tipo": "text/javascript",
+    "tresp": 38195.656299,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 235750,
+    "bytes": 60497,
+    "t1": 38195.602672
+   },
+   {
+    "url": "http://127.0.0.1:4262/polyfills-Y2ZPEAG3.js",
+    "t0": 38195.440214,
+    "tipo": "text/javascript",
+    "tresp": 38195.670364,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 34585,
+    "bytes": 12623,
+    "t1": 38195.652981
+   },
+   {
+    "url": "http://127.0.0.1:4262/main-TIMLBKGD.js",
+    "t0": 38195.440307,
+    "tipo": "text/javascript",
+    "tresp": 38195.670789,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78404,
+    "bytes": 21974,
+    "t1": 38195.653266
+   },
+   {
+    "url": "http://127.0.0.1:4262/styles-D7KO6GRD.css",
+    "t0": 38195.45315,
+    "tipo": "text/css",
+    "tresp": 38195.669687,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11659,
+    "bytes": 3431,
+    "t1": 38195.66817
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "t0": 38195.473105,
+    "tipo": "font/woff2",
+    "tresp": 38198.150695,
+    "estado": 200,
+    "cod": null,
+    "decod": 48368,
+    "bytes": 48504,
+    "t1": 38198.136335
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-SJBCKMEO.js",
+    "t0": 38195.702853,
+    "tipo": "text/javascript",
+    "tresp": 38195.821101,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 284,
+    "bytes": 465,
+    "t1": 38195.719464
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TLO7WWQE.js",
+    "t0": 38195.703026,
+    "tipo": "text/javascript",
+    "tresp": 38195.822429,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1186,
+    "bytes": 810,
+    "t1": 38195.71989
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZIJGKI2T.js",
+    "t0": 38195.70312,
+    "tipo": "text/javascript",
+    "tresp": 38195.846381,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 595,
+    "bytes": 558,
+    "t1": 38195.721849
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-2MPUACDB.js",
+    "t0": 38195.703237,
+    "tipo": "text/javascript",
+    "tresp": 38195.823273,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 830,
+    "bytes": 701,
+    "t1": 38195.721531
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZP5P2GZ.js",
+    "t0": 38195.703319,
+    "tipo": "text/javascript",
+    "tresp": 38195.855127,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 107235,
+    "bytes": 30808,
+    "t1": 38195.811734
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZE67TZ3R.js",
+    "t0": 38195.703389,
+    "tipo": "text/javascript",
+    "tresp": 38195.852739,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22545,
+    "bytes": 7686,
+    "t1": 38195.811112
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-H4YD6FUF.js",
+    "t0": 38195.703463,
+    "tipo": "text/javascript",
+    "tresp": 38195.851769,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9266,
+    "bytes": 2984,
+    "t1": 38195.809888
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZESLTTS.js",
+    "t0": 38195.703537,
+    "tipo": "text/javascript",
+    "tresp": 38195.88252,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 160636,
+    "bytes": 54215,
+    "t1": 38195.871829
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NAIKXHWT.js",
+    "t0": 38195.70361,
+    "tipo": "text/javascript",
+    "tresp": 38195.854896,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1360,
+    "bytes": 883,
+    "t1": 38195.819936
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38195.968919,
+    "tipo": "",
+    "tresp": 38198.385706,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38198.385758
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4PHCWR7H.js",
+    "t0": 38195.959252,
+    "tipo": "text/javascript",
+    "tresp": 38196.081961,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 38527,
+    "bytes": 11711,
+    "t1": 38196.076445
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38195.966649,
+    "tipo": "application/json",
+    "tresp": 38199.886745,
+    "estado": 200,
+    "cod": null,
+    "decod": 3,
+    "bytes": 602,
+    "t1": 38199.313465
+   },
+   {
+    "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+    "t0": 38195.97314,
+    "tipo": "image/svg+xml",
+    "tresp": 38195.973229,
+    "estado": 200,
+    "cod": null,
+    "decod": 603,
+    "bytes": 0,
+    "t1": 38195.973242
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/footer-fondo.webp",
+    "t0": 38195.973412,
+    "tipo": "application/octet-stream",
+    "tresp": 38196.074434,
+    "estado": 200,
+    "cod": null,
+    "decod": 115548,
+    "bytes": 115750,
+    "t1": 38196.076675
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-LMKCBCRR.js",
+    "t0": 38196.082483,
+    "tipo": "text/javascript",
+    "tresp": 38196.143524,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 13011,
+    "bytes": 4157,
+    "t1": 38196.142012
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TKDBI6SV.js",
+    "t0": 38196.082597,
+    "tipo": "text/javascript",
+    "tresp": 38196.12533,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 455,
+    "bytes": 541,
+    "t1": 38196.10194
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/poblacion/05308-edad.json?v=5228ae25e9",
+    "t0": 38196.158836,
+    "tipo": "application/json",
+    "tresp": 38196.361725,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 158640,
+    "bytes": 37922,
+    "t1": 38196.374881
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+    "t0": 38196.171083,
+    "tipo": "font/woff2",
+    "tresp": 38198.131308,
+    "estado": 200,
+    "cod": null,
+    "decod": 39128,
+    "bytes": 39679,
+    "t1": 38198.125276
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/instituciones.jpg",
+    "t0": 38196.320031,
+    "tipo": "image/jpeg",
+    "tresp": 38196.478505,
+    "estado": 200,
+    "cod": null,
+    "decod": 570760,
+    "bytes": 570948,
+    "t1": 38196.493151
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/industrias.jpg",
+    "t0": 38196.706643,
+    "tipo": "image/jpeg",
+    "tresp": 38197.120072,
+    "estado": 200,
+    "cod": null,
+    "decod": 557988,
+    "bytes": 558176,
+    "t1": 38197.114858
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/agua.jpg",
+    "t0": 38196.706785,
+    "tipo": "image/jpeg",
+    "tresp": 38197.032286,
+    "estado": 200,
+    "cod": null,
+    "decod": 572568,
+    "bytes": 572756,
+    "t1": 38197.038272
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/zonas.jpg",
+    "t0": 38196.706867,
+    "tipo": "image/jpeg",
+    "tresp": 38197.025832,
+    "estado": 200,
+    "cod": null,
+    "decod": 499386,
+    "bytes": 499574,
+    "t1": 38197.02684
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NKVR3M25.js",
+    "t0": 38196.709264,
+    "tipo": "text/javascript",
+    "tresp": 38196.944753,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 522315,
+    "bytes": 170924,
+    "t1": 38196.913019
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-K3YHV6FK.js",
+    "t0": 38196.946056,
+    "tipo": "text/javascript",
+    "tresp": 38197.139572,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9818,
+    "bytes": 4014,
+    "t1": 38197.049405
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZNKAIYF.js",
+    "t0": 38196.94617,
+    "tipo": "text/javascript",
+    "tresp": 38197.134256,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22306,
+    "bytes": 5794,
+    "t1": 38197.062989
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-YLCLEAA5.js",
+    "t0": 38196.946277,
+    "tipo": "text/javascript",
+    "tresp": 38197.133418,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 695,
+    "bytes": 580,
+    "t1": 38197.048233
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-PCV3YV46.js",
+    "t0": 38196.946363,
+    "tipo": "text/javascript",
+    "tresp": 38197.133058,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 577,
+    "bytes": 527,
+    "t1": 38197.047848
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-B633Z6A7.js",
+    "t0": 38196.94643,
+    "tipo": "text/javascript",
+    "tresp": 38197.293212,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45734,
+    "bytes": 13895,
+    "t1": 38197.272957
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-XBTKCSB7.js",
+    "t0": 38196.946503,
+    "tipo": "text/javascript",
+    "tresp": 38197.29532,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 127405,
+    "bytes": 40471,
+    "t1": 38197.276593
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-GVJA4BOB.js",
+    "t0": 38196.946593,
+    "tipo": "text/javascript",
+    "tresp": 38197.310454,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 632615,
+    "bytes": 159994,
+    "t1": 38197.281462
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/relieve-49.json?v=09363fca8e",
+    "t0": 38197.341151,
+    "tipo": "application/json",
+    "tresp": 38197.594944,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 883889,
+    "bytes": 618424,
+    "t1": 38197.680854
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/municipios.json?v=52c3555a8f",
+    "t0": 38197.342955,
+    "tipo": "application/json",
+    "tresp": 38197.591635,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 184965,
+    "bytes": 123800,
+    "t1": 38197.601139
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/territorio/49.json?v=26cd548834",
+    "t0": 38197.344237,
+    "tipo": "application/json",
+    "tresp": 38197.584135,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6930,
+    "bytes": 4178,
+    "t1": 38197.592602
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-49.json?v=ce2d248933",
+    "t0": 38197.345613,
+    "tipo": "application/json",
+    "tresp": 38197.582249,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 250889,
+    "bytes": 89804,
+    "t1": 38197.610227
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+    "t0": 38197.347004,
+    "tipo": "application/json",
+    "tresp": 38198.409948,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3433387,
+    "bytes": 930444,
+    "t1": 38198.423107
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/rasante-49.bin?v=caae129310",
+    "t0": 38197.34839,
+    "tipo": "application/octet-stream",
+    "tresp": 38197.596878,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 585263,
+    "bytes": 585687,
+    "t1": 38197.680613
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cauces-49.json?v=a5958373c8",
+    "t0": 38197.349681,
+    "tipo": "application/json",
+    "tresp": 38197.814823,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 734704,
+    "bytes": 122897,
+    "t1": 38197.843667
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-49.json?v=9e8276434d",
+    "t0": 38197.352057,
+    "tipo": "application/json",
+    "tresp": 38197.812246,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 18802,
+    "bytes": 4453,
+    "t1": 38197.813957
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+    "t0": 38197.353422,
+    "tipo": "application/octet-stream",
+    "tresp": 38197.713901,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78632,
+    "bytes": 17372,
+    "t1": 38197.665975
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/puntos/49.json?v=40bceed630",
+    "t0": 38197.354539,
+    "tipo": "application/json",
+    "tresp": 38197.810897,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 51531,
+    "bytes": 8389,
+    "t1": 38197.813798
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/plan/05308-zonas.json?v=3d4ece8e2a",
+    "t0": 38197.356164,
+    "tipo": "application/json",
+    "tresp": 38197.794966,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45194,
+    "bytes": 6234,
+    "t1": 38197.813545
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/jardines-49.json?v=029437b774",
+    "t0": 38197.357462,
+    "tipo": "application/json",
+    "tresp": 38198.330399,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1831399,
+    "bytes": 664954,
+    "t1": 38198.343214
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cercas-49.json?v=e32119fc46",
+    "t0": 38197.358459,
+    "tipo": "application/json",
+    "tresp": 38198.050177,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 792354,
+    "bytes": 283197,
+    "t1": 38198.056521
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cantera-49.json?v=597975cbf0",
+    "t0": 38197.359406,
+    "tipo": "application/json",
+    "tresp": 38197.912887,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 169101,
+    "bytes": 23729,
+    "t1": 38197.913147
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/senales-49.json?v=75a510aba3",
+    "t0": 38197.360451,
+    "tipo": "application/json",
+    "tresp": 38197.912389,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5622,
+    "bytes": 1869,
+    "t1": 38197.912152
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+    "t0": 38197.361409,
+    "tipo": "application/json",
+    "tresp": 38197.911573,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 69305,
+    "bytes": 4870,
+    "t1": 38197.912618
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+    "t0": 38197.362408,
+    "tipo": "application/json",
+    "tresp": 38197.954284,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 33640,
+    "bytes": 13104,
+    "t1": 38197.951038
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+    "t0": 38197.363667,
+    "tipo": "application/json",
+    "tresp": 38197.955074,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3837,
+    "bytes": 1817,
+    "t1": 38197.950937
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/parcelas-49.json?v=9442df235e",
+    "t0": 38197.364825,
+    "tipo": "application/json",
+    "tresp": 38197.954878,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5597,
+    "bytes": 2597,
+    "t1": 38197.9508
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+    "t0": 38197.365933,
+    "tipo": "application/json",
+    "tresp": 38197.979405,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7441,
+    "bytes": 2503,
+    "t1": 38197.965355
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+    "t0": 38197.374802,
+    "tipo": "application/json",
+    "tresp": 38197.980141,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11471,
+    "bytes": 4405,
+    "t1": 38197.966323
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+    "t0": 38197.376004,
+    "tipo": "application/json",
+    "tresp": 38197.978208,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3109,
+    "bytes": 902,
+    "t1": 38197.964685
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/tanques-49.json?v=0eff881f57",
+    "t0": 38197.377001,
+    "tipo": "application/json",
+    "tresp": 38197.980674,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 797,
+    "bytes": 469,
+    "t1": 38197.977379
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+    "t0": 38197.378087,
+    "tipo": "application/json",
+    "tresp": 38197.980856,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6595,
+    "bytes": 2242,
+    "t1": 38197.977723
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/sitios-49.json?v=c522210000",
+    "t0": 38197.379248,
+    "tipo": "application/json",
+    "tresp": 38197.981048,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7267,
+    "bytes": 2918,
+    "t1": 38197.978127
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+    "t0": 38197.380556,
+    "tipo": "image/jpeg",
+    "tresp": 38197.995414,
+    "estado": 200,
+    "cod": null,
+    "decod": 1566331,
+    "bytes": 1566520,
+    "t1": 38197.998346
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-U6BDBKSU.js",
+    "t0": 38199.738165,
+    "tipo": "text/javascript",
+    "tresp": 38200.389617,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 109197,
+    "bytes": 31925,
+    "t1": 38200.310479
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4K4YRPVG.js",
+    "t0": 38199.740032,
+    "tipo": "text/javascript",
+    "tresp": 38200.38913,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 116,
+    "bytes": 315,
+    "t1": 38200.305795
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BSZCRPYZ.js",
+    "t0": 38199.740372,
+    "tipo": "text/javascript",
+    "tresp": 38200.38939,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 26519,
+    "bytes": 7418,
+    "t1": 38200.30592
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/tileset.json?v=a50a46be61",
+    "t0": 38200.487447,
+    "tipo": "application/json",
+    "tresp": 38201.010278,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 180558,
+    "bytes": 42625,
+    "t1": 38200.542477
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-1.1ca880a453.glb?v=a50a46be61",
+    "t0": 38202.481378,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436667,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 150304,
+    "bytes": 76821,
+    "t1": 38202.750584
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-2.9fe1f0d810.glb?v=a50a46be61",
+    "t0": 38202.481866,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436401,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 200144,
+    "bytes": 100927,
+    "t1": 38202.878135
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-3.7e10477e94.glb?v=a50a46be61",
+    "t0": 38202.48219,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.435796,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 149364,
+    "bytes": 75630,
+    "t1": 38202.711658
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-0.056e4c9224.glb?v=a50a46be61",
+    "t0": 38202.482445,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436198,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 56056,
+    "bytes": 26713,
+    "t1": 38202.681529
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-1.0113044f6b.glb?v=a50a46be61",
+    "t0": 38202.482678,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.436905,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165776,
+    "bytes": 90818,
+    "t1": 38202.751055
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-2.076bb3edbb.glb?v=a50a46be61",
+    "t0": 38202.482907,
+    "tipo": "application/octet-stream",
+    "tresp": 38203.437073,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 315220,
+    "bytes": 173563,
+    "t1": 38203.930116
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-3.0bd3a9237c.glb?v=a50a46be61",
+    "t0": 38202.483185,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898846,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 114532,
+    "bytes": 56809,
+    "t1": 38204.000987
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-0.5528a1836d.glb?v=a50a46be61",
+    "t0": 38202.483446,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.897401,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 84340,
+    "bytes": 36792,
+    "t1": 38203.697177
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-4.50b7476623.glb?v=a50a46be61",
+    "t0": 38202.483656,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898671,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 27208,
+    "bytes": 10972,
+    "t1": 38203.999843
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-4.395ee5f4c2.glb?v=a50a46be61",
+    "t0": 38202.483881,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.8985,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30096,
+    "bytes": 13976,
+    "t1": 38203.999663
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-2.0319a31f0d.glb?v=a50a46be61",
+    "t0": 38202.4841,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898323,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 101332,
+    "bytes": 48539,
+    "t1": 38204.000695
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-1.cba39b8dae.glb?v=a50a46be61",
+    "t0": 38202.484331,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.898144,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165144,
+    "bytes": 84566,
+    "t1": 38204.001306
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-3.e179542aa6.glb?v=a50a46be61",
+    "t0": 38202.484539,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.897901,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 94364,
+    "bytes": 43852,
+    "t1": 38204.000327
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-0.05ddaf1b0c.glb?v=a50a46be61",
+    "t0": 38202.484729,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.899214,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 96256,
+    "bytes": 44176,
+    "t1": 38204.086496
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-4.45f310c6c5.glb?v=a50a46be61",
+    "t0": 38202.484929,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.900097,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 23152,
+    "bytes": 9723,
+    "t1": 38204.086992
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-2.bc1280cf87.glb?v=a50a46be61",
+    "t0": 38202.485117,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.899951,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 24088,
+    "bytes": 9984,
+    "t1": 38204.086786
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-1.75f7823fa2.glb?v=a50a46be61",
+    "t0": 38202.485477,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.900519,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 52040,
+    "bytes": 23496,
+    "t1": 38204.167906
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-3.31a5c5746f.glb?v=a50a46be61",
+    "t0": 38202.486233,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.899775,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 28768,
+    "bytes": 12395,
+    "t1": 38204.08667
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-0.58cb8da022.glb?v=a50a46be61",
+    "t0": 38202.486783,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.89946,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30272,
+    "bytes": 11730,
+    "t1": 38204.08625
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-4.cb225af3a7.glb?v=a50a46be61",
+    "t0": 38202.487049,
+    "tipo": "application/octet-stream",
+    "tresp": 38204.900355,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 8196,
+    "bytes": 2934,
+    "t1": 38204.166925
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/boeing-787.glb?v=cf70cce196",
+    "t0": 38204.903738,
+    "tipo": "application/octet-stream",
+    "tresp": 38205.140498,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 779564,
+    "bytes": 254527,
+    "t1": 38205.070488
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38205.087915,
+    "tipo": "",
+    "tresp": 38205.353831,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38205.353355
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38205.086798,
+    "tipo": "application/json",
+    "tresp": 38206.39926,
+    "estado": 200,
+    "cod": null,
+    "decod": 2,
+    "bytes": 727,
+    "t1": 38206.243939
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/edificios.json?v=f65834a770",
+    "t0": 38205.255053,
+    "tipo": "application/json",
+    "tresp": 38206.39855,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 260742,
+    "bytes": 94982,
+    "t1": 38205.855532
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-4.2a2a1e0840.glb?v=a50a46be61",
+    "t0": 38232.646696,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.613664,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1017964,
+    "bytes": 465506,
+    "t1": 38233.425907
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-4.fd52e0022d.glb?v=a50a46be61",
+    "t0": 38232.647216,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.796635,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 420416,
+    "bytes": 200969,
+    "t1": 38232.816298
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-8.d97ecd4d4c.glb?v=a50a46be61",
+    "t0": 38232.647491,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.889308,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2726764,
+    "bytes": 1220498,
+    "t1": 38234.223617
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-3.327d0a1218.glb?v=a50a46be61",
+    "t0": 38232.648662,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.81531,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 310540,
+    "bytes": 151678,
+    "t1": 38232.810524
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-3.7d22edf8f4.glb?v=a50a46be61",
+    "t0": 38232.649014,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.799071,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 316632,
+    "bytes": 163585,
+    "t1": 38232.808386
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-9.219f0eaa28.glb?v=a50a46be61",
+    "t0": 38232.649258,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.796906,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 477236,
+    "bytes": 222774,
+    "t1": 38232.81737
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-5.85a7ee74dc.glb?v=a50a46be61",
+    "t0": 38232.649481,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.920715,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 316488,
+    "bytes": 161839,
+    "t1": 38232.920052
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-5.5e3177dbab.glb?v=a50a46be61",
+    "t0": 38232.64971,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.92053,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 255228,
+    "bytes": 135323,
+    "t1": 38232.919267
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-7.01d2c722a8.glb?v=a50a46be61",
+    "t0": 38232.649992,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.920219,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 333192,
+    "bytes": 177438,
+    "t1": 38232.921132
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-8.65c8b89ef0.glb?v=a50a46be61",
+    "t0": 38232.650231,
+    "tipo": "application/octet-stream",
+    "tresp": 38232.923282,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 522616,
+    "bytes": 268396,
+    "t1": 38232.931876
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-9.6be05caf91.glb?v=a50a46be61",
+    "t0": 38232.650455,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.097544,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 438064,
+    "bytes": 215773,
+    "t1": 38233.096093
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-4.4bc5c16d88.glb?v=a50a46be61",
+    "t0": 38232.65067,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.09717,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 247780,
+    "bytes": 119381,
+    "t1": 38233.087301
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-7.db535961a8.glb?v=a50a46be61",
+    "t0": 38232.650872,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.125804,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 306572,
+    "bytes": 149837,
+    "t1": 38233.179503
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-5.c138241591.glb?v=a50a46be61",
+    "t0": 38232.651234,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.097395,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 184524,
+    "bytes": 94946,
+    "t1": 38233.086776
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-2.90af09b97a.glb?v=a50a46be61",
+    "t0": 38232.651653,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.198004,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 301464,
+    "bytes": 152876,
+    "t1": 38233.18145
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-2.8990230f19.glb?v=a50a46be61",
+    "t0": 38232.651937,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.198294,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 223552,
+    "bytes": 121342,
+    "t1": 38233.180074
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-6.57633174b3.glb?v=a50a46be61",
+    "t0": 38232.652197,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.198563,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 235616,
+    "bytes": 122291,
+    "t1": 38233.180302
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-8-8.60738393cf.glb?v=a50a46be61",
+    "t0": 38232.652398,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.614247,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 216268,
+    "bytes": 109084,
+    "t1": 38233.387466
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-8-9.154a4f7e24.glb?v=a50a46be61",
+    "t0": 38232.652601,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.613944,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 157164,
+    "bytes": 71088,
+    "t1": 38233.386003
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-6.2da1e12dc8.glb?v=a50a46be61",
+    "t0": 38232.652804,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.614393,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 246828,
+    "bytes": 121355,
+    "t1": 38233.387672
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-4.ab66662abc.glb?v=a50a46be61",
+    "t0": 38232.653011,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.614104,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 213696,
+    "bytes": 96067,
+    "t1": 38233.387163
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-5.2608e94e9c.glb?v=a50a46be61",
+    "t0": 38232.653215,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.615289,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 179736,
+    "bytes": 80933,
+    "t1": 38233.518777
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-9-8.6b04ff4c55.glb?v=a50a46be61",
+    "t0": 38232.65342,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.615152,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 269672,
+    "bytes": 139567,
+    "t1": 38233.60376
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-9-9.65d49479be.glb?v=a50a46be61",
+    "t0": 38232.653627,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.615012,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 198620,
+    "bytes": 95491,
+    "t1": 38233.517795
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-12-17.76f7d584bc.glb?v=a50a46be61",
+    "t0": 38232.653836,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.614849,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1182124,
+    "bytes": 579747,
+    "t1": 38233.62287
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-12-16.0fc8a48f50.glb?v=a50a46be61",
+    "t0": 38232.667942,
+    "tipo": "application/octet-stream",
+    "tresp": 38234.240733,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2028120,
+    "bytes": 951696,
+    "t1": 38234.226656
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-13-17.4a18f00f10.glb?v=a50a46be61",
+    "t0": 38232.668265,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.889079,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 952508,
+    "bytes": 451323,
+    "t1": 38233.951431
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-13-16.8ca5f8947e.glb?v=a50a46be61",
+    "t0": 38232.668492,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.938887,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1777320,
+    "bytes": 842216,
+    "t1": 38234.10982
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-12-15.a5a2181301.glb?v=a50a46be61",
+    "t0": 38232.668715,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.888933,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 522884,
+    "bytes": 310220,
+    "t1": 38233.839911
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-13-15.4bd8fc2df7.glb?v=a50a46be61",
+    "t0": 38232.668936,
+    "tipo": "application/octet-stream",
+    "tresp": 38233.88865,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 232232,
+    "bytes": 121393,
+    "t1": 38233.818071
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-14-17.74409e123e.glb?v=a50a46be61",
+    "t0": 38232.66937,
+    "tipo": "application/octet-stream",
+    "tresp": 38234.070904,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 765524,
+    "bytes": 398410,
+    "t1": 38234.054003
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-14-16.64274cf163.glb?v=a50a46be61",
+    "t0": 38232.670184,
+    "tipo": "application/octet-stream",
+    "tresp": 38234.014899,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 435232,
+    "bytes": 239289,
+    "t1": 38233.969496
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-12-14.c2aa1ae545.glb?v=a50a46be61",
+    "t0": 38232.670472,
+    "tipo": "application/octet-stream",
+    "tresp": 38234.274615,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 317188,
+    "bytes": 181560,
+    "t1": 38234.069705
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-13-14.67f7372f03.glb?v=a50a46be61",
+    "t0": 38232.670698,
+    "tipo": "application/octet-stream",
+    "tresp": 38234.274311,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165664,
+    "bytes": 87098,
+    "t1": 38234.043189
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-15-17.782a928098.glb?v=a50a46be61",
+    "t0": 38232.670951,
+    "tipo": "application/octet-stream",
+    "tresp": 38234.275018,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 306284,
+    "bytes": 158929,
+    "t1": 38234.111893
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-15-16.8c2287e316.glb?v=a50a46be61",
+    "t0": 38232.671173,
+    "tipo": "application/octet-stream",
+    "tresp": 38234.275184,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 300000,
+    "bytes": 153908,
+    "t1": 38234.121124
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-3.23f3c5fa1e.glb?v=a50a46be61",
+    "t0": 38244.285631,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.439317,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 345444,
+    "bytes": 156804,
+    "t1": 38244.44733
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-2.d82b338333.glb?v=a50a46be61",
+    "t0": 38244.285992,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.437035,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 355964,
+    "bytes": 165575,
+    "t1": 38244.446642
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-5.275c21b8a9.glb?v=a50a46be61",
+    "t0": 38244.286241,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.639869,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 362560,
+    "bytes": 168001,
+    "t1": 38244.613666
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-8-6.74fe6819b1.glb?v=a50a46be61",
+    "t0": 38244.286473,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.434638,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 191044,
+    "bytes": 92470,
+    "t1": 38244.440158
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-8-5.272ad65caf.glb?v=a50a46be61",
+    "t0": 38244.28668,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.431062,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 270356,
+    "bytes": 132950,
+    "t1": 38244.441448
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-5.edff990641.glb?v=a50a46be61",
+    "t0": 38244.28689,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.516286,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 299240,
+    "bytes": 160459,
+    "t1": 38244.501329
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-8-7.f465fef25b.glb?v=a50a46be61",
+    "t0": 38244.287094,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.544847,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 344092,
+    "bytes": 163570,
+    "t1": 38244.548398
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-1.604802afdb.glb?v=a50a46be61",
+    "t0": 38244.287307,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.544716,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 261860,
+    "bytes": 125380,
+    "t1": 38244.543019
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-2.a82efd9d03.glb?v=a50a46be61",
+    "t0": 38244.287517,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.544112,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 311520,
+    "bytes": 138457,
+    "t1": 38244.54698
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-3.f56e6abb9d.glb?v=a50a46be61",
+    "t0": 38244.287717,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.560894,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 254640,
+    "bytes": 129631,
+    "t1": 38244.544377
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-4.02c12c9899.glb?v=a50a46be61",
+    "t0": 38244.287917,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.544567,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 215932,
+    "bytes": 106943,
+    "t1": 38244.542817
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-9-6.3c73dece76.glb?v=a50a46be61",
+    "t0": 38244.288112,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.669845,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 293640,
+    "bytes": 156931,
+    "t1": 38244.659573
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-8-4.f6f64ecb92.glb?v=a50a46be61",
+    "t0": 38244.288307,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.670115,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 278432,
+    "bytes": 137498,
+    "t1": 38244.658964
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-9-5.c665e36f7b.glb?v=a50a46be61",
+    "t0": 38244.288528,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.669696,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 226720,
+    "bytes": 106323,
+    "t1": 38244.658149
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-4.a282589f45.glb?v=a50a46be61",
+    "t0": 38244.288728,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.670244,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 221804,
+    "bytes": 109071,
+    "t1": 38244.656864
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-9-7.b7d354ae75.glb?v=a50a46be61",
+    "t0": 38244.289011,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.669982,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 309532,
+    "bytes": 161934,
+    "t1": 38244.659809
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-1.940224a7a6.glb?v=a50a46be61",
+    "t0": 38244.289263,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.66947,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 233384,
+    "bytes": 104714,
+    "t1": 38244.657054
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-9-4.8c5c0106eb.glb?v=a50a46be61",
+    "t0": 38244.289485,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.91885,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 376420,
+    "bytes": 198013,
+    "t1": 38244.764104
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-0.de5dabf45d.glb?v=a50a46be61",
+    "t0": 38244.289685,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.903349,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 77892,
+    "bytes": 43639,
+    "t1": 38244.749828
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-0.7bbd3ffa9f.glb?v=a50a46be61",
+    "t0": 38244.289894,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.918015,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 68712,
+    "bytes": 39359,
+    "t1": 38244.752107
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-15-12.49958a71f9.glb?v=a50a46be61",
+    "t0": 38244.290099,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.931942,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 315676,
+    "bytes": 169789,
+    "t1": 38244.763673
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-14-12.9ad218cef0.glb?v=a50a46be61",
+    "t0": 38244.290295,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.931289,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 353548,
+    "bytes": 190302,
+    "t1": 38244.764388
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-15-13.6c5d9a20be.glb?v=a50a46be61",
+    "t0": 38244.290491,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.971839,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 175372,
+    "bytes": 93605,
+    "t1": 38244.819278
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-14-13.ea70f2af0e.glb?v=a50a46be61",
+    "t0": 38244.29068,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.972071,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 252772,
+    "bytes": 125609,
+    "t1": 38244.821657
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-15-11.d03c584cb5.glb?v=a50a46be61",
+    "t0": 38244.290881,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.981463,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 369680,
+    "bytes": 179750,
+    "t1": 38244.914423
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-14-11.34de50f733.glb?v=a50a46be61",
+    "t0": 38244.473184,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.981756,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 365228,
+    "bytes": 186232,
+    "t1": 38244.924999
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-16-12.c9f2996565.glb?v=a50a46be61",
+    "t0": 38244.473684,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.980912,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 184196,
+    "bytes": 93623,
+    "t1": 38244.820362
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-16-13.12913da1de.glb?v=a50a46be61",
+    "t0": 38244.473979,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.980675,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 147964,
+    "bytes": 68689,
+    "t1": 38244.816884
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-16-11.660daa8f61.glb?v=a50a46be61",
+    "t0": 38244.474296,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.981917,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 329568,
+    "bytes": 176674,
+    "t1": 38244.932941
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-14-10.48bd4893a3.glb?v=a50a46be61",
+    "t0": 38244.47455,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.98207,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 328100,
+    "bytes": 169419,
+    "t1": 38244.934267
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-15-10.0c2aebfe8e.glb?v=a50a46be61",
+    "t0": 38244.474779,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.982343,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 262776,
+    "bytes": 122511,
+    "t1": 38244.933279
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-16-10.d3b17a1e8e.glb?v=a50a46be61",
+    "t0": 38244.47502,
+    "tipo": "application/octet-stream",
+    "tresp": 38244.98252,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 350104,
+    "bytes": 181658,
+    "t1": 38244.947621
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-17-13.685c8ed424.glb?v=a50a46be61",
+    "t0": 38244.475236,
+    "tipo": "application/octet-stream",
+    "tresp": 38245.010037,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 341664,
+    "bytes": 173096,
+    "t1": 38244.967896
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-17-12.48c4e970b7.glb?v=a50a46be61",
+    "t0": 38244.475447,
+    "tipo": "application/octet-stream",
+    "tresp": 38245.009725,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 214400,
+    "bytes": 104973,
+    "t1": 38244.96684
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-17-11.632dd6a74d.glb?v=a50a46be61",
+    "t0": 38244.475651,
+    "tipo": "application/octet-stream",
+    "tresp": 38245.01036,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 88496,
+    "bytes": 40534,
+    "t1": 38244.966396
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-17-10.34aafa1eca.glb?v=a50a46be61",
+    "t0": 38244.475864,
+    "tipo": "application/octet-stream",
+    "tresp": 38245.010605,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 311140,
+    "bytes": 167334,
+    "t1": 38244.981488
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-9.a2d3d29fcc.glb?v=a50a46be61",
+    "t0": 38255.413223,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.531009,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 484160,
+    "bytes": 232544,
+    "t1": 38255.566528
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-8.e3bd2c2952.glb?v=a50a46be61",
+    "t0": 38255.413557,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.548637,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 517776,
+    "bytes": 253864,
+    "t1": 38255.567344
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-7.a73e33c1ce.glb?v=a50a46be61",
+    "t0": 38255.413784,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.533113,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 326076,
+    "bytes": 143110,
+    "t1": 38255.558084
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-9.1231a38de6.glb?v=a50a46be61",
+    "t0": 38255.414004,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.534894,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 283332,
+    "bytes": 142347,
+    "t1": 38255.553696
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-8.8b232dd79b.glb?v=a50a46be61",
+    "t0": 38255.414221,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.56411,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 200580,
+    "bytes": 95439,
+    "t1": 38255.55328
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-6.e6f82cee7b.glb?v=a50a46be61",
+    "t0": 38255.414441,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.536914,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 285540,
+    "bytes": 142211,
+    "t1": 38255.554053
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-7.c36d02d771.glb?v=a50a46be61",
+    "t0": 38255.414664,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.632758,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 264128,
+    "bytes": 116095,
+    "t1": 38255.615203
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-6.386a91a705.glb?v=a50a46be61",
+    "t0": 38255.414876,
+    "tipo": "application/octet-stream",
+    "tresp": 38255.63304,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 317736,
+    "bytes": 158823,
+    "t1": 38255.617248
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-1-4.cbed9d2de9.glb?v=a50a46be61",
+    "t0": 38266.605532,
+    "tipo": "application/octet-stream",
+    "tresp": 38266.734957,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 261276,
+    "bytes": 120973,
+    "t1": 38266.736876
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-1-5.3b48bf530d.glb?v=a50a46be61",
+    "t0": 38266.606036,
+    "tipo": "application/octet-stream",
+    "tresp": 38266.732558,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 270396,
+    "bytes": 124900,
+    "t1": 38266.73669
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-10.8fbfab53fc.glb?v=a50a46be61",
+    "t0": 38266.606333,
+    "tipo": "application/octet-stream",
+    "tresp": 38266.71991,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 259368,
+    "bytes": 124830,
+    "t1": 38266.738013
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-10.2da630c6e4.glb?v=a50a46be61",
+    "t0": 38266.606574,
+    "tipo": "application/octet-stream",
+    "tresp": 38266.717565,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 319832,
+    "bytes": 165886,
+    "t1": 38266.739079
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-10.d315265f02.glb?v=a50a46be61",
+    "t0": 38266.606868,
+    "tipo": "application/octet-stream",
+    "tresp": 38266.923541,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 468660,
+    "bytes": 224471,
+    "t1": 38266.771799
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-0-4.4897e2ff0f.glb?v=a50a46be61",
+    "t0": 38266.607128,
+    "tipo": "application/octet-stream",
+    "tresp": 38266.819627,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 367688,
+    "bytes": 168977,
+    "t1": 38266.768017
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-10.96b66ecb77.glb?v=a50a46be61",
+    "t0": 38266.607476,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.001336,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 281348,
+    "bytes": 140435,
+    "t1": 38266.820089
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-0-5.6ea7c2071e.glb?v=a50a46be61",
+    "t0": 38266.607815,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.003121,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 500040,
+    "bytes": 223581,
+    "t1": 38266.905231
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-11.eab6cad174.glb?v=a50a46be61",
+    "t0": 38266.608072,
+    "tipo": "application/octet-stream",
+    "tresp": 38266.998785,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 178668,
+    "bytes": 79989,
+    "t1": 38266.770832
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-11.3bcd0d5114.glb?v=a50a46be61",
+    "t0": 38266.608424,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.318774,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 133092,
+    "bytes": 61488,
+    "t1": 38267.083505
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-11.1b5b00e2a9.glb?v=a50a46be61",
+    "t0": 38266.608675,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.003339,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 249836,
+    "bytes": 132100,
+    "t1": 38266.903433
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-11.e675b22f03.glb?v=a50a46be61",
+    "t0": 38266.608906,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.001578,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 162624,
+    "bytes": 77652,
+    "t1": 38266.816464
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-16.7fb20ea169.glb?v=a50a46be61",
+    "t0": 38266.609125,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.094015,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 553976,
+    "bytes": 289145,
+    "t1": 38267.089139
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-17.32a948e0ac.glb?v=a50a46be61",
+    "t0": 38266.609338,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.094283,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 533612,
+    "bytes": 286520,
+    "t1": 38267.092366
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-13-18.27d4f4805b.glb?v=a50a46be61",
+    "t0": 38266.609616,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.094145,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 610960,
+    "bytes": 302284,
+    "t1": 38267.272051
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-12-18.f276ca833f.glb?v=a50a46be61",
+    "t0": 38266.609855,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.093866,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 638736,
+    "bytes": 311113,
+    "t1": 38267.242194
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-18.6d71185844.glb?v=a50a46be61",
+    "t0": 38266.610074,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.093629,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 446340,
+    "bytes": 206339,
+    "t1": 38267.083292
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-16.13a98bf196.glb?v=a50a46be61",
+    "t0": 38266.61028,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.350924,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 290660,
+    "bytes": 139024,
+    "t1": 38267.317479
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-17.afb41c23a2.glb?v=a50a46be61",
+    "t0": 38266.610505,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.351105,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 299328,
+    "bytes": 144826,
+    "t1": 38267.320255
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-13-19.969cd9a004.glb?v=a50a46be61",
+    "t0": 38266.610717,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.35076,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 256272,
+    "bytes": 131001,
+    "t1": 38267.307456
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-12-19.a25ff5ab9a.glb?v=a50a46be61",
+    "t0": 38266.611637,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.350531,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 237544,
+    "bytes": 117223,
+    "t1": 38267.30873
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-18.6a1dd4eef0.glb?v=a50a46be61",
+    "t0": 38266.612201,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.351301,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 393948,
+    "bytes": 177829,
+    "t1": 38267.32406
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-19.473fed34ee.glb?v=a50a46be61",
+    "t0": 38266.612484,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.351502,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 398900,
+    "bytes": 201569,
+    "t1": 38267.325265
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-19.b6d5c610fe.glb?v=a50a46be61",
+    "t0": 38266.612723,
+    "tipo": "application/octet-stream",
+    "tresp": 38267.3801,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 456220,
+    "bytes": 223853,
+    "t1": 38267.36026
+   }
+  ],
+  "consola": []
+ },
+ {
+  "variante": "teselas",
+  "consulta": "/mapa3d?perf&tiles=1&hora=noche",
+  "reloj_completo_s": 10.8,
+  "cpu_completo": {
+   "TaskDuration": 7.42,
+   "ScriptDuration": 5.399,
+   "LayoutDuration": 0.208,
+   "RecalcStyleDuration": 0.088,
+   "JSHeapUsedSize": 156974724
+  },
+  "teselas_quietas_s": 3.2,
+  "reloj_vista_inicial_s": 14.0,
+  "cpu_vista_inicial": {
+   "TaskDuration": 9.257,
+   "ScriptDuration": 6.832,
+   "LayoutDuration": 0.265,
+   "RecalcStyleDuration": 0.16,
+   "JSHeapUsedSize": 188436912
+  },
+  "carga": {
+   "inicio": 971.8999999985099,
+   "datos": 1499.2000000029802,
+   "listo": 10509.79999999702,
+   "primerCuadro": 4047.89999999851,
+   "completo": 10698.60000000149,
+   "etapas": [
+    {
+     "nombre": "descargas",
+     "ms": 527.3000000044703,
+     "desde": 971.8999999985099,
+     "heapMB": 40.6
+    },
+    {
+     "nombre": "preparar (foto, cantera)",
+     "ms": 10.199999995529652,
+     "desde": 1499.2000000029802,
+     "heapMB": 43.8
+    },
+    {
+     "nombre": "terreno (construir) y envío al hilo de calzada",
+     "ms": 1338.8000000044703,
+     "desde": 1509.3999999985099,
+     "heapMB": 136.2
+    },
+    {
+     "nombre": "rasante",
+     "ms": 451.3999999985099,
+     "desde": 2848.2000000029802,
+     "heapMB": 110.5
+    },
+    {
+     "nombre": "industrias (ubicar)",
+     "ms": 124.29999999701977,
+     "desde": 3299.60000000149,
+     "heapMB": 139.4
+    },
+    {
+     "nombre": "primer cuadro (desde entrar al mapa)",
+     "ms": 3076,
+     "desde": 971.8999999985099,
+     "heapMB": 169.4
+    },
+    {
+     "nombre": "equipamientos (ubicar)",
+     "ms": 1946.8999999985099,
+     "desde": 3423.89999999851,
+     "heapMB": 180.7
+    },
+    {
+     "nombre": "plazas (nivelar)",
+     "ms": 169.40000000596046,
+     "desde": 5370.79999999702,
+     "heapMB": 183.2
+    },
+    {
+     "nombre": "vías",
+     "ms": 31.19999999552965,
+     "desde": 5540.20000000298,
+     "heapMB": 194.9
+    },
+    {
+     "nombre": "estado vial",
+     "ms": 29.899999998509884,
+     "desde": 5571.39999999851,
+     "heapMB": 190.5
+    },
+    {
+     "nombre": "cauces",
+     "ms": 880.4000000059605,
+     "desde": 5601.29999999702,
+     "heapMB": 348.7
+    },
+    {
+     "nombre": "estructuras viales",
+     "ms": 155,
+     "desde": 6481.70000000298,
+     "heapMB": 354.5
+    },
+    {
+     "nombre": "puentes",
+     "ms": 50.399999998509884,
+     "desde": 6636.70000000298,
+     "heapMB": 356.4
+    },
+    {
+     "nombre": "señales",
+     "ms": 18.799999997019768,
+     "desde": 6687.10000000149,
+     "heapMB": 362.5
+    },
+    {
+     "nombre": "pájaros",
+     "ms": 4.800000004470348,
+     "desde": 6705.89999999851,
+     "heapMB": 355.2
+    },
+    {
+     "nombre": "tráfico",
+     "ms": 349.3999999985099,
+     "desde": 6710.70000000298,
+     "heapMB": 377.1
+    },
+    {
+     "nombre": "industrias (modelos)",
+     "ms": 601.6999999955297,
+     "desde": 7060.10000000149,
+     "heapMB": 382.9
+    },
+    {
+     "nombre": "equipamientos (modelos)",
+     "ms": 218.10000000149012,
+     "desde": 7661.79999999702,
+     "heapMB": 249.8
+    },
+    {
+     "nombre": "tanques",
+     "ms": 62.100000001490116,
+     "desde": 7879.89999999851,
+     "heapMB": 258.4
+    },
+    {
+     "nombre": "infraestructura e instalaciones de agua",
+     "ms": 46.29999999701977,
+     "desde": 7942,
+     "heapMB": 260.2
+    },
+    {
+     "nombre": "pines y balizas",
+     "ms": 6.100000001490116,
+     "desde": 7988.29999999702,
+     "heapMB": 260.5
+    },
+    {
+     "nombre": "edificios: quitar industrias",
+     "ms": 152.39999999850988,
+     "desde": 7994.39999999851,
+     "heapMB": 271.3
+    },
+    {
+     "nombre": "edificios (tandas)",
+     "ms": 389.40000000596046,
+     "desde": 8146.79999999702,
+     "heapMB": 255.8
+    },
+    {
+     "nombre": "jardines",
+     "ms": 1230.2999999970198,
+     "desde": 8536.20000000298,
+     "heapMB": 343.2
+    },
+    {
+     "nombre": "piscinas (y cercas: solo programar)",
+     "ms": 34.29999999701977,
+     "desde": 9766.5,
+     "heapMB": 348.4
+    },
+    {
+     "nombre": "canchas",
+     "ms": 6,
+     "desde": 9800.79999999702,
+     "heapMB": 342.5
+    },
+    {
+     "nombre": "parcelas",
+     "ms": 677.9000000059605,
+     "desde": 9806.79999999702,
+     "heapMB": 338.9
+    },
+    {
+     "nombre": "calzada (espera del hilo y mallas)",
+     "ms": 0.6999999955296516,
+     "desde": 10484.70000000298,
+     "heapMB": 338.9
+    }
+   ],
+   "descargas": [
+    {
+     "archivo": "data/mapa3d/catastro-ordenado-49.json",
+     "inicio": 10.899999998509884,
+     "fin": 343.80000000447035,
+     "ms": 332.90000000596046,
+     "kb": 908.716796875
+    },
+    {
+     "archivo": "data/mapa3d/jardines-49.json",
+     "inicio": 25.80000000447035,
+     "fin": 312.30000000447035,
+     "ms": 286.5,
+     "kb": 649.44921875
+    },
+    {
+     "archivo": "data/mapa3d/ortofoto-49.jpg",
+     "inicio": 42.5,
+     "fin": 313.80000000447035,
+     "ms": 271.30000000447035,
+     "kb": 1529.9130859375
+    },
+    {
+     "archivo": "data/mapa3d/cercas-49.json",
+     "inicio": 27.30000000447035,
+     "fin": 281.8999999985099,
+     "ms": 254.59999999403954,
+     "kb": 276.6396484375
+    },
+    {
+     "archivo": "data/mapa3d/sitios-49.json",
+     "inicio": 41.899999998509884,
+     "fin": 292.20000000298023,
+     "ms": 250.30000000447035,
+     "kb": 2.931640625
+    },
+    {
+     "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+     "inicio": 40.80000000447035,
+     "fin": 291.1000000014901,
+     "ms": 250.29999999701977,
+     "kb": 2.271484375
+    },
+    {
+     "archivo": "data/mapa3d/tanques-49.json",
+     "inicio": 39.70000000298023,
+     "fin": 284.20000000298023,
+     "ms": 244.5,
+     "kb": 0.541015625
+    },
+    {
+     "archivo": "data/mapa3d/infraestructura-49.json",
+     "inicio": 37.70000000298023,
+     "fin": 274.6000000014901,
+     "ms": 236.89999999850988,
+     "kb": 4.3837890625
+    },
+    {
+     "archivo": "data/mapa3d/industrias-catastro-49.json",
+     "inicio": 36.399999998509884,
+     "fin": 266.3999999985099,
+     "ms": 230,
+     "kb": 2.5263671875
+    },
+    {
+     "archivo": "data/mapa3d/instalaciones-agua-49.json",
+     "inicio": 38.70000000298023,
+     "fin": 267.80000000447035,
+     "ms": 229.10000000149012,
+     "kb": 0.9638671875
+    },
+    {
+     "archivo": "data/mapa3d/piscinas-49.json",
+     "inicio": 31.80000000447035,
+     "fin": 260.8999999985099,
+     "ms": 229.09999999403954,
+     "kb": 12.8779296875
+    },
+    {
+     "archivo": "data/mapa3d/parcelas-49.json",
+     "inicio": 34,
+     "fin": 260.20000000298023,
+     "ms": 226.20000000298023,
+     "kb": 2.6181640625
+    },
+    {
+     "archivo": "data/mapa3d/canchas-49.json",
+     "inicio": 32.899999998509884,
+     "fin": 258.5,
+     "ms": 225.60000000149012,
+     "kb": 1.8564453125
+    },
+    {
+     "archivo": "data/mapa3d/relieve-49.json",
+     "inicio": 5.399999998509884,
+     "fin": 230.80000000447035,
+     "ms": 225.40000000596046,
+     "kb": 604.009765625
+    },
+    {
+     "archivo": "data/mapa3d/rasante-49.bin",
+     "inicio": 12,
+     "fin": 230.30000000447035,
+     "ms": 218.30000000447035,
+     "kb": 572.0322265625
+    },
+    {
+     "archivo": "data/mapa3d/vias-meta-49.json",
+     "inicio": 30.600000001490116,
+     "fin": 247.80000000447035,
+     "ms": 217.20000000298023,
+     "kb": 4.837890625
+    },
+    {
+     "archivo": "data/mapa3d/cauces-49.json",
+     "inicio": 13.100000001490116,
+     "fin": 229.80000000447035,
+     "ms": 216.70000000298023,
+     "kb": 120.0966796875
+    },
+    {
+     "archivo": "data/mapa3d/cantera-49.json",
+     "inicio": 28.399999998509884,
+     "fin": 245.10000000149012,
+     "ms": 216.70000000298023,
+     "kb": 23.25390625
+    },
+    {
+     "archivo": "data/mapa3d/senales-49.json",
+     "inicio": 29.5,
+     "fin": 244.5,
+     "ms": 215,
+     "kb": 1.9072265625
+    },
+    {
+     "archivo": "data/plan/05308-zonas.json",
+     "inicio": 21.600000001490116,
+     "fin": 210.20000000298023,
+     "ms": 188.60000000149012,
+     "kb": 6.169921875
+    },
+    {
+     "archivo": "data/mapa/puntos/49.json",
+     "inicio": 20.200000002980232,
+     "fin": 208.70000000298023,
+     "ms": 188.5,
+     "kb": 8.2744140625
+    },
+    {
+     "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+     "inicio": 16,
+     "fin": 195.10000000149012,
+     "ms": 179.10000000149012,
+     "kb": 17.0380859375
+    },
+    {
+     "archivo": "data/mapa3d/industrias-49.json",
+     "inicio": 14.600000001490116,
+     "fin": 192.80000000447035,
+     "ms": 178.20000000298023,
+     "kb": 4.4306640625
+    },
+    {
+     "archivo": "data/mapa/municipios.json",
+     "inicio": 6.600000001490116,
+     "fin": 177.20000000298023,
+     "ms": 170.60000000149012,
+     "kb": 120.978515625
+    },
+    {
+     "archivo": "data/mapa3d/vias-49.json",
+     "inicio": 9.300000004470348,
+     "fin": 178.89999999850988,
+     "ms": 169.59999999403954,
+     "kb": 87.7802734375
+    },
+    {
+     "archivo": "data/mapa/territorio/49.json",
+     "inicio": 8,
+     "fin": 109.80000000447035,
+     "ms": 101.80000000447035,
+     "kb": 4.162109375
+    }
+   ],
+   "fuentes": {
+    "viasEstado": 9.399999998509884,
+    "calzada": 12.100000001490116,
+    "edad": 16.100000001490116,
+    "terr": 186.20000000298023,
+    "muni": 215.30000000447035,
+    "vias": 234.39999999850988,
+    "cercas": 349.1000000014901,
+    "cauces": 358.3999999985099,
+    "relieve": 363.80000000447035,
+    "cantera": 367.80000000447035,
+    "senales": 369.5,
+    "viasMeta": 371,
+    "industrias": 372.5,
+    "canchas": 373,
+    "piscinas": 373.70000000298023,
+    "parcelas": 374.3999999985099,
+    "poblacion": 375.5,
+    "industriasCat": 376.30000000447035,
+    "infra": 376.8999999985099,
+    "instalaciones": 377.70000000298023,
+    "tanques": 378.3999999985099,
+    "equipamientos": 380.70000000298023,
+    "puntos": 382,
+    "zonasPlan": 383,
+    "foto": 396.30000000447035,
+    "jardines": 415.20000000298023,
+    "edificios": 473.3999999985099,
+    "rasante": 526.7000000029802
+   },
+   "hiloCalzada": null
+  },
+  "camara_inicial": {
+   "posicion": [
+    -7892.6,
+    5196,
+    -54.3
+   ],
+   "objetivo": [
+    163.8,
+    161.8,
+    -54.3
+   ],
+   "fov": 38,
+   "lienzo": [
+    1336,
+    900
+   ],
+   "ligero": false,
+   "foto": false
+  },
+  "render_inicial": {
+   "llamadas": 458,
+   "triangulos": 3216166,
+   "geometrias": 411
+  },
+  "teselas_inicial": {
+   "teselas": {
+    "inicio": 2848.39999999851,
+    "tileset": 1345,
+    "primeraTesela": 5217.39999999851,
+    "todas": 4226,
+    "teselas": 20,
+    "bytes": 1087090,
+    "peticiones": 22,
+    "triangulos": 344159,
+    "instancias": 9303,
+    "llamadas": 235,
+    "geometriaMB": 4.55,
+    "reconectarMs": 39.8999999910593,
+    "filtrarMs": 3.3000000044703484
+   },
+   "render": {
+    "llamadas": 1,
+    "triangulos": 2,
+    "geometrias": 411,
+    "texturas": 28
+   }
+  },
+  "respuestas_inicial": [
+   {
+    "url": "http://127.0.0.1:4262/mapa3d?perf&tiles=1&hora=noche",
+    "t0": 38283.484676,
+    "tipo": "text/html",
+    "tresp": 38283.492267,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 20467,
+    "bytes": 3277,
+    "t1": 38283.491883
+   },
+   {
+    "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+    "t0": 38283.833047,
+    "tipo": "application/javascript",
+    "tresp": 38284.434158,
+    "estado": 200,
+    "cod": "br",
+    "decod": 87070,
+    "bytes": 28394,
+    "t1": 38284.427085
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-77INQURG.js",
+    "t0": 38283.495868,
+    "tipo": "text/javascript",
+    "tresp": 38283.50767,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2215,
+    "bytes": 1359,
+    "t1": 38283.505208
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BIR7E4RZ.js",
+    "t0": 38283.495964,
+    "tipo": "text/javascript",
+    "tresp": 38283.528181,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3289,
+    "bytes": 1912,
+    "t1": 38283.517594
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-IHE7LAN4.js",
+    "t0": 38283.49606,
+    "tipo": "text/javascript",
+    "tresp": 38283.516331,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2980,
+    "bytes": 1359,
+    "t1": 38283.515564
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6EP6Z5VR.js",
+    "t0": 38283.49616,
+    "tipo": "text/javascript",
+    "tresp": 38283.511479,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5828,
+    "bytes": 2266,
+    "t1": 38283.510649
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-E27DFTB2.js",
+    "t0": 38283.496307,
+    "tipo": "text/javascript",
+    "tresp": 38283.536828,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 781,
+    "bytes": 701,
+    "t1": 38283.526101
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6VVX76OJ.js",
+    "t0": 38283.496415,
+    "tipo": "text/javascript",
+    "tresp": 38283.569308,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2910,
+    "bytes": 1583,
+    "t1": 38283.547282
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ITJJFCST.js",
+    "t0": 38283.496505,
+    "tipo": "text/javascript",
+    "tresp": 38283.512818,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 10058,
+    "bytes": 4198,
+    "t1": 38283.51196
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-3ZRMBSXD.js",
+    "t0": 38283.496615,
+    "tipo": "text/javascript",
+    "tresp": 38283.53251,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2182,
+    "bytes": 1157,
+    "t1": 38283.517854
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-RPLO2HUB.js",
+    "t0": 38283.49669,
+    "tipo": "text/javascript",
+    "tresp": 38283.527285,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 569,
+    "bytes": 576,
+    "t1": 38283.517114
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-S25TZDRY.js",
+    "t0": 38283.496774,
+    "tipo": "text/javascript",
+    "tresp": 38283.567019,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 235750,
+    "bytes": 60497,
+    "t1": 38283.524237
+   },
+   {
+    "url": "http://127.0.0.1:4262/polyfills-Y2ZPEAG3.js",
+    "t0": 38283.496855,
+    "tipo": "text/javascript",
+    "tresp": 38283.536485,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 34585,
+    "bytes": 12623,
+    "t1": 38283.525485
+   },
+   {
+    "url": "http://127.0.0.1:4262/main-TIMLBKGD.js",
+    "t0": 38283.496944,
+    "tipo": "text/javascript",
+    "tresp": 38283.537111,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78404,
+    "bytes": 21974,
+    "t1": 38283.525885
+   },
+   {
+    "url": "http://127.0.0.1:4262/styles-D7KO6GRD.css",
+    "t0": 38283.502786,
+    "tipo": "text/css",
+    "tresp": 38283.533451,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11659,
+    "bytes": 3431,
+    "t1": 38283.525001
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "t0": 38283.526613,
+    "tipo": "font/woff2",
+    "tresp": 38283.849922,
+    "estado": 200,
+    "cod": null,
+    "decod": 48368,
+    "bytes": 48919,
+    "t1": 38283.730769
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-SJBCKMEO.js",
+    "t0": 38283.56828,
+    "tipo": "text/javascript",
+    "tresp": 38283.578018,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 284,
+    "bytes": 465,
+    "t1": 38283.575102
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TLO7WWQE.js",
+    "t0": 38283.568403,
+    "tipo": "text/javascript",
+    "tresp": 38283.580098,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1186,
+    "bytes": 810,
+    "t1": 38283.577363
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZIJGKI2T.js",
+    "t0": 38283.568498,
+    "tipo": "text/javascript",
+    "tresp": 38283.579868,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 595,
+    "bytes": 558,
+    "t1": 38283.577217
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-2MPUACDB.js",
+    "t0": 38283.568578,
+    "tipo": "text/javascript",
+    "tresp": 38283.578446,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 830,
+    "bytes": 701,
+    "t1": 38283.575298
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZP5P2GZ.js",
+    "t0": 38283.568654,
+    "tipo": "text/javascript",
+    "tresp": 38283.590794,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 107235,
+    "bytes": 30808,
+    "t1": 38283.583433
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZE67TZ3R.js",
+    "t0": 38283.568723,
+    "tipo": "text/javascript",
+    "tresp": 38283.580294,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22545,
+    "bytes": 7686,
+    "t1": 38283.577489
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-H4YD6FUF.js",
+    "t0": 38283.568809,
+    "tipo": "text/javascript",
+    "tresp": 38283.585274,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9266,
+    "bytes": 2984,
+    "t1": 38283.582511
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZESLTTS.js",
+    "t0": 38283.568884,
+    "tipo": "text/javascript",
+    "tresp": 38283.595119,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 160636,
+    "bytes": 54215,
+    "t1": 38283.584209
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NAIKXHWT.js",
+    "t0": 38283.568953,
+    "tipo": "text/javascript",
+    "tresp": 38283.591724,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1360,
+    "bytes": 883,
+    "t1": 38283.584382
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38283.666863,
+    "tipo": "",
+    "tresp": 38284.033071,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38284.031902
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4PHCWR7H.js",
+    "t0": 38283.659121,
+    "tipo": "text/javascript",
+    "tresp": 38283.722614,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 38527,
+    "bytes": 11711,
+    "t1": 38283.665762
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38283.665873,
+    "tipo": "application/json",
+    "tresp": 38284.827865,
+    "estado": 200,
+    "cod": null,
+    "decod": 3,
+    "bytes": 581,
+    "t1": 38284.703858
+   },
+   {
+    "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+    "t0": 38283.674059,
+    "tipo": "image/svg+xml",
+    "tresp": 38283.674157,
+    "estado": 200,
+    "cod": null,
+    "decod": 603,
+    "bytes": 0,
+    "t1": 38283.67417
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/footer-fondo.webp",
+    "t0": 38283.674358,
+    "tipo": "application/octet-stream",
+    "tresp": 38283.71999,
+    "estado": 200,
+    "cod": null,
+    "decod": 115548,
+    "bytes": 115750,
+    "t1": 38283.67776
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-LMKCBCRR.js",
+    "t0": 38283.723791,
+    "tipo": "text/javascript",
+    "tresp": 38283.732257,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 13011,
+    "bytes": 4157,
+    "t1": 38283.731232
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TKDBI6SV.js",
+    "t0": 38283.723909,
+    "tipo": "text/javascript",
+    "tresp": 38283.733882,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 455,
+    "bytes": 541,
+    "t1": 38283.733314
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/poblacion/05308-edad.json?v=5228ae25e9",
+    "t0": 38283.748175,
+    "tipo": "application/json",
+    "tresp": 38283.828196,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 158640,
+    "bytes": 37922,
+    "t1": 38283.767162
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+    "t0": 38283.761851,
+    "tipo": "font/woff2",
+    "tresp": 38284.389667,
+    "estado": 200,
+    "cod": null,
+    "decod": 39128,
+    "bytes": 39264,
+    "t1": 38284.370973
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/instituciones.jpg",
+    "t0": 38283.810131,
+    "tipo": "image/jpeg",
+    "tresp": 38283.824963,
+    "estado": 200,
+    "cod": null,
+    "decod": 570760,
+    "bytes": 570948,
+    "t1": 38283.816062
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/industrias.jpg",
+    "t0": 38283.824376,
+    "tipo": "image/jpeg",
+    "tresp": 38283.842996,
+    "estado": 200,
+    "cod": null,
+    "decod": 557988,
+    "bytes": 558176,
+    "t1": 38283.847127
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/agua.jpg",
+    "t0": 38283.824541,
+    "tipo": "image/jpeg",
+    "tresp": 38283.852926,
+    "estado": 200,
+    "cod": null,
+    "decod": 572568,
+    "bytes": 572756,
+    "t1": 38283.861414
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/zonas.jpg",
+    "t0": 38283.824647,
+    "tipo": "image/jpeg",
+    "tresp": 38283.86265,
+    "estado": 200,
+    "cod": null,
+    "decod": 499386,
+    "bytes": 499574,
+    "t1": 38283.861792
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NKVR3M25.js",
+    "t0": 38283.835549,
+    "tipo": "text/javascript",
+    "tresp": 38283.912079,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 522315,
+    "bytes": 170924,
+    "t1": 38283.86467
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-K3YHV6FK.js",
+    "t0": 38283.913598,
+    "tipo": "text/javascript",
+    "tresp": 38283.949842,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9818,
+    "bytes": 4014,
+    "t1": 38283.932916
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZNKAIYF.js",
+    "t0": 38283.913712,
+    "tipo": "text/javascript",
+    "tresp": 38283.949196,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22306,
+    "bytes": 5794,
+    "t1": 38283.93373
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-YLCLEAA5.js",
+    "t0": 38283.91379,
+    "tipo": "text/javascript",
+    "tresp": 38283.937008,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 695,
+    "bytes": 580,
+    "t1": 38283.932575
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-PCV3YV46.js",
+    "t0": 38283.913868,
+    "tipo": "text/javascript",
+    "tresp": 38283.930204,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 577,
+    "bytes": 527,
+    "t1": 38283.929153
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-B633Z6A7.js",
+    "t0": 38283.913943,
+    "tipo": "text/javascript",
+    "tresp": 38283.927956,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45734,
+    "bytes": 13895,
+    "t1": 38283.924592
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-XBTKCSB7.js",
+    "t0": 38283.914017,
+    "tipo": "text/javascript",
+    "tresp": 38283.9254,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 127405,
+    "bytes": 40471,
+    "t1": 38283.919735
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-GVJA4BOB.js",
+    "t0": 38283.914127,
+    "tipo": "text/javascript",
+    "tresp": 38284.272712,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 632615,
+    "bytes": 159994,
+    "t1": 38283.93642
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/relieve-49.json?v=09363fca8e",
+    "t0": 38284.460178,
+    "tipo": "application/json",
+    "tresp": 38284.654542,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 883889,
+    "bytes": 618424,
+    "t1": 38284.687171
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/municipios.json?v=52c3555a8f",
+    "t0": 38284.462183,
+    "tipo": "application/json",
+    "tresp": 38284.651828,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 184965,
+    "bytes": 123800,
+    "t1": 38284.633665
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/territorio/49.json?v=26cd548834",
+    "t0": 38284.463376,
+    "tipo": "application/json",
+    "tresp": 38284.64075,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6930,
+    "bytes": 4178,
+    "t1": 38284.566214
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-49.json?v=ce2d248933",
+    "t0": 38284.464904,
+    "tipo": "application/json",
+    "tresp": 38284.649117,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 250889,
+    "bytes": 89804,
+    "t1": 38284.635296
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+    "t0": 38284.466195,
+    "tipo": "application/json",
+    "tresp": 38284.652571,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3433387,
+    "bytes": 930444,
+    "t1": 38284.800194
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/rasante-49.bin?v=caae129310",
+    "t0": 38284.46759,
+    "tipo": "application/octet-stream",
+    "tresp": 38284.656494,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 585263,
+    "bytes": 585687,
+    "t1": 38284.686769
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cauces-49.json?v=a5958373c8",
+    "t0": 38284.468784,
+    "tipo": "application/json",
+    "tresp": 38284.664992,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 734704,
+    "bytes": 122897,
+    "t1": 38284.686101
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-49.json?v=9e8276434d",
+    "t0": 38284.470033,
+    "tipo": "application/json",
+    "tresp": 38284.706937,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 18802,
+    "bytes": 4453,
+    "t1": 38284.649192
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+    "t0": 38284.471575,
+    "tipo": "application/octet-stream",
+    "tresp": 38284.716848,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78632,
+    "bytes": 17372,
+    "t1": 38284.651411
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/puntos/49.json?v=40bceed630",
+    "t0": 38284.472804,
+    "tipo": "application/json",
+    "tresp": 38284.757479,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 51531,
+    "bytes": 8389,
+    "t1": 38284.665147
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/plan/05308-zonas.json?v=3d4ece8e2a",
+    "t0": 38284.477035,
+    "tipo": "application/json",
+    "tresp": 38284.762201,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45194,
+    "bytes": 6234,
+    "t1": 38284.666607
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/jardines-49.json?v=029437b774",
+    "t0": 38284.478233,
+    "tipo": "application/json",
+    "tresp": 38284.791356,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1831399,
+    "bytes": 664954,
+    "t1": 38284.768697
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cercas-49.json?v=e32119fc46",
+    "t0": 38284.482542,
+    "tipo": "application/json",
+    "tresp": 38284.799132,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 792354,
+    "bytes": 283197,
+    "t1": 38284.738332
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cantera-49.json?v=597975cbf0",
+    "t0": 38284.483931,
+    "tipo": "application/json",
+    "tresp": 38284.82306,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 169101,
+    "bytes": 23729,
+    "t1": 38284.701495
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/senales-49.json?v=75a510aba3",
+    "t0": 38284.485093,
+    "tipo": "application/json",
+    "tresp": 38284.82472,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5622,
+    "bytes": 1869,
+    "t1": 38284.70094
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+    "t0": 38284.48621,
+    "tipo": "application/json",
+    "tresp": 38284.826336,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 69305,
+    "bytes": 4870,
+    "t1": 38284.704253
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+    "t0": 38284.487246,
+    "tipo": "application/json",
+    "tresp": 38284.829571,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 33640,
+    "bytes": 13104,
+    "t1": 38284.717324
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+    "t0": 38284.488509,
+    "tipo": "application/json",
+    "tresp": 38284.829068,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3837,
+    "bytes": 1817,
+    "t1": 38284.71489
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/parcelas-49.json?v=9442df235e",
+    "t0": 38284.4896,
+    "tipo": "application/json",
+    "tresp": 38284.830405,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5597,
+    "bytes": 2597,
+    "t1": 38284.716544
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+    "t0": 38284.491743,
+    "tipo": "application/json",
+    "tresp": 38284.832324,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7441,
+    "bytes": 2503,
+    "t1": 38284.722797
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+    "t0": 38284.493148,
+    "tipo": "application/json",
+    "tresp": 38284.832959,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11471,
+    "bytes": 4405,
+    "t1": 38284.731001
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+    "t0": 38284.49438,
+    "tipo": "application/json",
+    "tresp": 38284.83377,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3109,
+    "bytes": 902,
+    "t1": 38284.724192
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/tanques-49.json?v=0eff881f57",
+    "t0": 38284.495344,
+    "tipo": "application/json",
+    "tresp": 38284.834517,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 797,
+    "bytes": 469,
+    "t1": 38284.740631
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+    "t0": 38284.496419,
+    "tipo": "application/json",
+    "tresp": 38284.83548,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6595,
+    "bytes": 2242,
+    "t1": 38284.747472
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/sitios-49.json?v=c522210000",
+    "t0": 38284.497478,
+    "tipo": "application/json",
+    "tresp": 38284.836227,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7267,
+    "bytes": 2918,
+    "t1": 38284.748654
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+    "t0": 38284.498883,
+    "tipo": "image/jpeg",
+    "tresp": 38284.787276,
+    "estado": 200,
+    "cod": null,
+    "decod": 1566331,
+    "bytes": 1566520,
+    "t1": 38284.770222
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-U6BDBKSU.js",
+    "t0": 38286.333136,
+    "tipo": "text/javascript",
+    "tresp": 38286.434345,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 109197,
+    "bytes": 31925,
+    "t1": 38286.338154
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4K4YRPVG.js",
+    "t0": 38286.33444,
+    "tipo": "text/javascript",
+    "tresp": 38286.433858,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 116,
+    "bytes": 315,
+    "t1": 38286.338755
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BSZCRPYZ.js",
+    "t0": 38286.334718,
+    "tipo": "text/javascript",
+    "tresp": 38286.434115,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 26519,
+    "bytes": 7418,
+    "t1": 38286.339684
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/tileset.json?v=a50a46be61",
+    "t0": 38287.573392,
+    "tipo": "application/json",
+    "tresp": 38287.594703,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 180558,
+    "bytes": 42625,
+    "t1": 38287.629465
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-1.1ca880a453.glb?v=a50a46be61",
+    "t0": 38290.027595,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551834,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 150304,
+    "bytes": 76821,
+    "t1": 38290.140701
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-2.9fe1f0d810.glb?v=a50a46be61",
+    "t0": 38290.027951,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551507,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 200144,
+    "bytes": 100927,
+    "t1": 38290.140957
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-3.7e10477e94.glb?v=a50a46be61",
+    "t0": 38290.028165,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.5525,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 149364,
+    "bytes": 75630,
+    "t1": 38290.163806
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-0.056e4c9224.glb?v=a50a46be61",
+    "t0": 38290.028385,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551273,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 56056,
+    "bytes": 26713,
+    "t1": 38290.115224
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-1.0113044f6b.glb?v=a50a46be61",
+    "t0": 38290.028586,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.550763,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165776,
+    "bytes": 90818,
+    "t1": 38290.05883
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-2.076bb3edbb.glb?v=a50a46be61",
+    "t0": 38290.029116,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551669,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 315220,
+    "bytes": 173563,
+    "t1": 38290.161973
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-3.0bd3a9237c.glb?v=a50a46be61",
+    "t0": 38290.029386,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552159,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 114532,
+    "bytes": 56809,
+    "t1": 38290.140047
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-0.5528a1836d.glb?v=a50a46be61",
+    "t0": 38290.030103,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552007,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 84340,
+    "bytes": 36792,
+    "t1": 38290.138668
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-4.50b7476623.glb?v=a50a46be61",
+    "t0": 38290.030326,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.55267,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 27208,
+    "bytes": 10972,
+    "t1": 38290.157737
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-4.395ee5f4c2.glb?v=a50a46be61",
+    "t0": 38290.030546,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552816,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30096,
+    "bytes": 13976,
+    "t1": 38290.157947
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-2.0319a31f0d.glb?v=a50a46be61",
+    "t0": 38290.030756,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552983,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 101332,
+    "bytes": 48539,
+    "t1": 38290.166877
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-1.cba39b8dae.glb?v=a50a46be61",
+    "t0": 38290.031088,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.555087,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165144,
+    "bytes": 84566,
+    "t1": 38290.237903
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-3.e179542aa6.glb?v=a50a46be61",
+    "t0": 38290.03131,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.553271,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 94364,
+    "bytes": 43852,
+    "t1": 38290.190195
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-0.05ddaf1b0c.glb?v=a50a46be61",
+    "t0": 38290.031522,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.553593,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 96256,
+    "bytes": 44176,
+    "t1": 38290.192077
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-4.45f310c6c5.glb?v=a50a46be61",
+    "t0": 38290.031716,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.553943,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 23152,
+    "bytes": 9723,
+    "t1": 38290.190699
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-2.bc1280cf87.glb?v=a50a46be61",
+    "t0": 38290.032338,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.55415,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 24088,
+    "bytes": 9984,
+    "t1": 38290.19165
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-1.75f7823fa2.glb?v=a50a46be61",
+    "t0": 38290.032529,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.554332,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 52040,
+    "bytes": 23496,
+    "t1": 38290.207866
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-3.31a5c5746f.glb?v=a50a46be61",
+    "t0": 38290.032708,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.55458,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 28768,
+    "bytes": 12395,
+    "t1": 38290.22382
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-0.58cb8da022.glb?v=a50a46be61",
+    "t0": 38290.032891,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.554736,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30272,
+    "bytes": 11730,
+    "t1": 38290.22485
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-4.cb225af3a7.glb?v=a50a46be61",
+    "t0": 38290.033065,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.554928,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 8196,
+    "bytes": 2934,
+    "t1": 38290.225847
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/boeing-787.glb?v=cf70cce196",
+    "t0": 38291.397521,
+    "tipo": "application/octet-stream",
+    "tresp": 38291.558283,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 779564,
+    "bytes": 254527,
+    "t1": 38291.460203
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38291.481363,
+    "tipo": "",
+    "tresp": 38291.596852,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38291.596952
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38291.480039,
+    "tipo": "application/json",
+    "tresp": 38292.1799,
+    "estado": 200,
+    "cod": null,
+    "decod": 2,
+    "bytes": 725,
+    "t1": 38291.87794
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/edificios.json?v=f65834a770",
+    "t0": 38291.674068,
+    "tipo": "application/json",
+    "tresp": 38292.179425,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 260742,
+    "bytes": 94982,
+    "t1": 38291.71325
+   }
+  ],
+  "reloj_estable_s": 20.3,
+  "cpu_estable": {
+   "TaskDuration": 11.362,
+   "ScriptDuration": 8.173,
+   "LayoutDuration": 0.35,
+   "RecalcStyleDuration": 0.293,
+   "JSHeapUsedSize": 189713164
+  },
+  "heap_tras_gc_mb": 316.7,
+  "pico_chromium_mb": 1335,
+  "capturas": {
+   "3d-07-noche-cabecera-noche": "teselas-3d-07-noche-cabecera-noche.png"
+  },
+  "render_vistas": {
+   "3d-07-noche-cabecera-noche": {
+    "llamadas": 399,
+    "triangulos": 5164982,
+    "geometrias": 820
+   }
+  },
+  "teselas_vistas": {
+   "3d-07-noche-cabecera-noche": {
+    "teselas": {
+     "inicio": 2848.39999999851,
+     "tileset": 1345,
+     "primeraTesela": 5217.39999999851,
+     "todas": 19286.89999999851,
+     "teselas": 60,
+     "bytes": 9064865,
+     "peticiones": 62,
+     "triangulos": 4109632,
+     "instancias": 12014,
+     "llamadas": 298,
+     "geometriaMB": 24.1,
+     "reconectarMs": 85.19999999552965,
+     "filtrarMs": 3.3000000044703484
+    },
+    "render": {
+     "llamadas": 1,
+     "triangulos": 2,
+     "geometrias": 820,
+     "texturas": 37
+    },
+    "espera_s": 3.3
+   }
+  },
+  "respuestas_total": [
+   {
+    "url": "http://127.0.0.1:4262/mapa3d?perf&tiles=1&hora=noche",
+    "t0": 38283.484676,
+    "tipo": "text/html",
+    "tresp": 38283.492267,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 20467,
+    "bytes": 3277,
+    "t1": 38283.491883
+   },
+   {
+    "url": "https://challenges.cloudflare.com/turnstile/v0/b/9bc446e81c12/api.js",
+    "t0": 38283.833047,
+    "tipo": "application/javascript",
+    "tresp": 38284.434158,
+    "estado": 200,
+    "cod": "br",
+    "decod": 87070,
+    "bytes": 28394,
+    "t1": 38284.427085
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-77INQURG.js",
+    "t0": 38283.495868,
+    "tipo": "text/javascript",
+    "tresp": 38283.50767,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2215,
+    "bytes": 1359,
+    "t1": 38283.505208
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BIR7E4RZ.js",
+    "t0": 38283.495964,
+    "tipo": "text/javascript",
+    "tresp": 38283.528181,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3289,
+    "bytes": 1912,
+    "t1": 38283.517594
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-IHE7LAN4.js",
+    "t0": 38283.49606,
+    "tipo": "text/javascript",
+    "tresp": 38283.516331,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2980,
+    "bytes": 1359,
+    "t1": 38283.515564
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6EP6Z5VR.js",
+    "t0": 38283.49616,
+    "tipo": "text/javascript",
+    "tresp": 38283.511479,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5828,
+    "bytes": 2266,
+    "t1": 38283.510649
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-E27DFTB2.js",
+    "t0": 38283.496307,
+    "tipo": "text/javascript",
+    "tresp": 38283.536828,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 781,
+    "bytes": 701,
+    "t1": 38283.526101
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6VVX76OJ.js",
+    "t0": 38283.496415,
+    "tipo": "text/javascript",
+    "tresp": 38283.569308,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2910,
+    "bytes": 1583,
+    "t1": 38283.547282
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ITJJFCST.js",
+    "t0": 38283.496505,
+    "tipo": "text/javascript",
+    "tresp": 38283.512818,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 10058,
+    "bytes": 4198,
+    "t1": 38283.51196
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-3ZRMBSXD.js",
+    "t0": 38283.496615,
+    "tipo": "text/javascript",
+    "tresp": 38283.53251,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2182,
+    "bytes": 1157,
+    "t1": 38283.517854
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-RPLO2HUB.js",
+    "t0": 38283.49669,
+    "tipo": "text/javascript",
+    "tresp": 38283.527285,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 569,
+    "bytes": 576,
+    "t1": 38283.517114
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-S25TZDRY.js",
+    "t0": 38283.496774,
+    "tipo": "text/javascript",
+    "tresp": 38283.567019,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 235750,
+    "bytes": 60497,
+    "t1": 38283.524237
+   },
+   {
+    "url": "http://127.0.0.1:4262/polyfills-Y2ZPEAG3.js",
+    "t0": 38283.496855,
+    "tipo": "text/javascript",
+    "tresp": 38283.536485,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 34585,
+    "bytes": 12623,
+    "t1": 38283.525485
+   },
+   {
+    "url": "http://127.0.0.1:4262/main-TIMLBKGD.js",
+    "t0": 38283.496944,
+    "tipo": "text/javascript",
+    "tresp": 38283.537111,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78404,
+    "bytes": 21974,
+    "t1": 38283.525885
+   },
+   {
+    "url": "http://127.0.0.1:4262/styles-D7KO6GRD.css",
+    "t0": 38283.502786,
+    "tipo": "text/css",
+    "tresp": 38283.533451,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11659,
+    "bytes": 3431,
+    "t1": 38283.525001
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "t0": 38283.526613,
+    "tipo": "font/woff2",
+    "tresp": 38283.849922,
+    "estado": 200,
+    "cod": null,
+    "decod": 48368,
+    "bytes": 48919,
+    "t1": 38283.730769
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-SJBCKMEO.js",
+    "t0": 38283.56828,
+    "tipo": "text/javascript",
+    "tresp": 38283.578018,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 284,
+    "bytes": 465,
+    "t1": 38283.575102
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TLO7WWQE.js",
+    "t0": 38283.568403,
+    "tipo": "text/javascript",
+    "tresp": 38283.580098,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1186,
+    "bytes": 810,
+    "t1": 38283.577363
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZIJGKI2T.js",
+    "t0": 38283.568498,
+    "tipo": "text/javascript",
+    "tresp": 38283.579868,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 595,
+    "bytes": 558,
+    "t1": 38283.577217
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-2MPUACDB.js",
+    "t0": 38283.568578,
+    "tipo": "text/javascript",
+    "tresp": 38283.578446,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 830,
+    "bytes": 701,
+    "t1": 38283.575298
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZP5P2GZ.js",
+    "t0": 38283.568654,
+    "tipo": "text/javascript",
+    "tresp": 38283.590794,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 107235,
+    "bytes": 30808,
+    "t1": 38283.583433
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-ZE67TZ3R.js",
+    "t0": 38283.568723,
+    "tipo": "text/javascript",
+    "tresp": 38283.580294,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22545,
+    "bytes": 7686,
+    "t1": 38283.577489
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-H4YD6FUF.js",
+    "t0": 38283.568809,
+    "tipo": "text/javascript",
+    "tresp": 38283.585274,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9266,
+    "bytes": 2984,
+    "t1": 38283.582511
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZESLTTS.js",
+    "t0": 38283.568884,
+    "tipo": "text/javascript",
+    "tresp": 38283.595119,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 160636,
+    "bytes": 54215,
+    "t1": 38283.584209
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NAIKXHWT.js",
+    "t0": 38283.568953,
+    "tipo": "text/javascript",
+    "tresp": 38283.591724,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1360,
+    "bytes": 883,
+    "t1": 38283.584382
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38283.666863,
+    "tipo": "",
+    "tresp": 38284.033071,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38284.031902
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4PHCWR7H.js",
+    "t0": 38283.659121,
+    "tipo": "text/javascript",
+    "tresp": 38283.722614,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 38527,
+    "bytes": 11711,
+    "t1": 38283.665762
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/contar_visitantes",
+    "t0": 38283.665873,
+    "tipo": "application/json",
+    "tresp": 38284.827865,
+    "estado": 200,
+    "cod": null,
+    "decod": 3,
+    "bytes": 581,
+    "t1": 38284.703858
+   },
+   {
+    "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 210' fill='none' stroke='%2366AA33' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M120 210C118 160 104 120 70 86'/%3E%3Cpath d='M70 86c-22 2-38-10-44-30 22-4 38 8 44 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M98 132c4-22 22-34 44-32-2 22-20 34-44 32z' fill='%2366AA33' fill-opacity='.10'/%3E%3Cpath d='M112 168c-18-6-28-22-24-42 18 6 28 22 24 42z' fill='%23E0B33A' fill-opacity='.14' stroke='%23E0B33A'/%3E%3Cpath d='M150 210c0-30 4-52 14-70'/%3E%3Cpath d='M164 140c-14-4-20-16-18-30 14 4 20 16 18 30z' fill='%2366AA33' fill-opacity='.10'/%3E%3C/svg%3E",
+    "t0": 38283.674059,
+    "tipo": "image/svg+xml",
+    "tresp": 38283.674157,
+    "estado": 200,
+    "cod": null,
+    "decod": 603,
+    "bytes": 0,
+    "t1": 38283.67417
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/footer-fondo.webp",
+    "t0": 38283.674358,
+    "tipo": "application/octet-stream",
+    "tresp": 38283.71999,
+    "estado": 200,
+    "cod": null,
+    "decod": 115548,
+    "bytes": 115750,
+    "t1": 38283.67776
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-LMKCBCRR.js",
+    "t0": 38283.723791,
+    "tipo": "text/javascript",
+    "tresp": 38283.732257,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 13011,
+    "bytes": 4157,
+    "t1": 38283.731232
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-TKDBI6SV.js",
+    "t0": 38283.723909,
+    "tipo": "text/javascript",
+    "tresp": 38283.733882,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 455,
+    "bytes": 541,
+    "t1": 38283.733314
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/poblacion/05308-edad.json?v=5228ae25e9",
+    "t0": 38283.748175,
+    "tipo": "application/json",
+    "tresp": 38283.828196,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 158640,
+    "bytes": 37922,
+    "t1": 38283.767162
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaB.woff2",
+    "t0": 38283.761851,
+    "tipo": "font/woff2",
+    "tresp": 38284.389667,
+    "estado": 200,
+    "cod": null,
+    "decod": 39128,
+    "bytes": 39264,
+    "t1": 38284.370973
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/instituciones.jpg",
+    "t0": 38283.810131,
+    "tipo": "image/jpeg",
+    "tresp": 38283.824963,
+    "estado": 200,
+    "cod": null,
+    "decod": 570760,
+    "bytes": 570948,
+    "t1": 38283.816062
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/industrias.jpg",
+    "t0": 38283.824376,
+    "tipo": "image/jpeg",
+    "tresp": 38283.842996,
+    "estado": 200,
+    "cod": null,
+    "decod": 557988,
+    "bytes": 558176,
+    "t1": 38283.847127
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/agua.jpg",
+    "t0": 38283.824541,
+    "tipo": "image/jpeg",
+    "tresp": 38283.852926,
+    "estado": 200,
+    "cod": null,
+    "decod": 572568,
+    "bytes": 572756,
+    "t1": 38283.861414
+   },
+   {
+    "url": "http://127.0.0.1:4262/img/portada/zonas.jpg",
+    "t0": 38283.824647,
+    "tipo": "image/jpeg",
+    "tresp": 38283.86265,
+    "estado": 200,
+    "cod": null,
+    "decod": 499386,
+    "bytes": 499574,
+    "t1": 38283.861792
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-NKVR3M25.js",
+    "t0": 38283.835549,
+    "tipo": "text/javascript",
+    "tresp": 38283.912079,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 522315,
+    "bytes": 170924,
+    "t1": 38283.86467
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-K3YHV6FK.js",
+    "t0": 38283.913598,
+    "tipo": "text/javascript",
+    "tresp": 38283.949842,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 9818,
+    "bytes": 4014,
+    "t1": 38283.932916
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-6ZNKAIYF.js",
+    "t0": 38283.913712,
+    "tipo": "text/javascript",
+    "tresp": 38283.949196,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 22306,
+    "bytes": 5794,
+    "t1": 38283.93373
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-YLCLEAA5.js",
+    "t0": 38283.91379,
+    "tipo": "text/javascript",
+    "tresp": 38283.937008,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 695,
+    "bytes": 580,
+    "t1": 38283.932575
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-PCV3YV46.js",
+    "t0": 38283.913868,
+    "tipo": "text/javascript",
+    "tresp": 38283.930204,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 577,
+    "bytes": 527,
+    "t1": 38283.929153
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-B633Z6A7.js",
+    "t0": 38283.913943,
+    "tipo": "text/javascript",
+    "tresp": 38283.927956,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45734,
+    "bytes": 13895,
+    "t1": 38283.924592
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-XBTKCSB7.js",
+    "t0": 38283.914017,
+    "tipo": "text/javascript",
+    "tresp": 38283.9254,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 127405,
+    "bytes": 40471,
+    "t1": 38283.919735
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-GVJA4BOB.js",
+    "t0": 38283.914127,
+    "tipo": "text/javascript",
+    "tresp": 38284.272712,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 632615,
+    "bytes": 159994,
+    "t1": 38283.93642
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/relieve-49.json?v=09363fca8e",
+    "t0": 38284.460178,
+    "tipo": "application/json",
+    "tresp": 38284.654542,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 883889,
+    "bytes": 618424,
+    "t1": 38284.687171
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/municipios.json?v=52c3555a8f",
+    "t0": 38284.462183,
+    "tipo": "application/json",
+    "tresp": 38284.651828,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 184965,
+    "bytes": 123800,
+    "t1": 38284.633665
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/territorio/49.json?v=26cd548834",
+    "t0": 38284.463376,
+    "tipo": "application/json",
+    "tresp": 38284.64075,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6930,
+    "bytes": 4178,
+    "t1": 38284.566214
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-49.json?v=ce2d248933",
+    "t0": 38284.464904,
+    "tipo": "application/json",
+    "tresp": 38284.649117,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 250889,
+    "bytes": 89804,
+    "t1": 38284.635296
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/catastro-ordenado-49.json?v=b512127076",
+    "t0": 38284.466195,
+    "tipo": "application/json",
+    "tresp": 38284.652571,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3433387,
+    "bytes": 930444,
+    "t1": 38284.800194
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/rasante-49.bin?v=caae129310",
+    "t0": 38284.46759,
+    "tipo": "application/octet-stream",
+    "tresp": 38284.656494,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 585263,
+    "bytes": 585687,
+    "t1": 38284.686769
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cauces-49.json?v=a5958373c8",
+    "t0": 38284.468784,
+    "tipo": "application/json",
+    "tresp": 38284.664992,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 734704,
+    "bytes": 122897,
+    "t1": 38284.686101
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-49.json?v=9e8276434d",
+    "t0": 38284.470033,
+    "tipo": "application/json",
+    "tresp": 38284.706937,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 18802,
+    "bytes": 4453,
+    "t1": 38284.649192
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/poblacion/veredas-05308.geojson?v=434ecc481d",
+    "t0": 38284.471575,
+    "tipo": "application/octet-stream",
+    "tresp": 38284.716848,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 78632,
+    "bytes": 17372,
+    "t1": 38284.651411
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa/puntos/49.json?v=40bceed630",
+    "t0": 38284.472804,
+    "tipo": "application/json",
+    "tresp": 38284.757479,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 51531,
+    "bytes": 8389,
+    "t1": 38284.665147
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/plan/05308-zonas.json?v=3d4ece8e2a",
+    "t0": 38284.477035,
+    "tipo": "application/json",
+    "tresp": 38284.762201,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 45194,
+    "bytes": 6234,
+    "t1": 38284.666607
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/jardines-49.json?v=029437b774",
+    "t0": 38284.478233,
+    "tipo": "application/json",
+    "tresp": 38284.791356,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1831399,
+    "bytes": 664954,
+    "t1": 38284.768697
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cercas-49.json?v=e32119fc46",
+    "t0": 38284.482542,
+    "tipo": "application/json",
+    "tresp": 38284.799132,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 792354,
+    "bytes": 283197,
+    "t1": 38284.738332
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/cantera-49.json?v=597975cbf0",
+    "t0": 38284.483931,
+    "tipo": "application/json",
+    "tresp": 38284.82306,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 169101,
+    "bytes": 23729,
+    "t1": 38284.701495
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/senales-49.json?v=75a510aba3",
+    "t0": 38284.485093,
+    "tipo": "application/json",
+    "tresp": 38284.82472,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5622,
+    "bytes": 1869,
+    "t1": 38284.70094
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/vias-meta-49.json?v=5ba34f5e1a",
+    "t0": 38284.48621,
+    "tipo": "application/json",
+    "tresp": 38284.826336,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 69305,
+    "bytes": 4870,
+    "t1": 38284.704253
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/piscinas-49.json?v=9c4b3f670e",
+    "t0": 38284.487246,
+    "tipo": "application/json",
+    "tresp": 38284.829571,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 33640,
+    "bytes": 13104,
+    "t1": 38284.717324
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/canchas-49.json?v=4469a7ecb3",
+    "t0": 38284.488509,
+    "tipo": "application/json",
+    "tresp": 38284.829068,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3837,
+    "bytes": 1817,
+    "t1": 38284.71489
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/parcelas-49.json?v=9442df235e",
+    "t0": 38284.4896,
+    "tipo": "application/json",
+    "tresp": 38284.830405,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 5597,
+    "bytes": 2597,
+    "t1": 38284.716544
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/industrias-catastro-49.json?v=82fcc4a0c2",
+    "t0": 38284.491743,
+    "tipo": "application/json",
+    "tresp": 38284.832324,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7441,
+    "bytes": 2503,
+    "t1": 38284.722797
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/infraestructura-49.json?v=559d6f014f",
+    "t0": 38284.493148,
+    "tipo": "application/json",
+    "tresp": 38284.832959,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 11471,
+    "bytes": 4405,
+    "t1": 38284.731001
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/instalaciones-agua-49.json?v=68edf8ea94",
+    "t0": 38284.49438,
+    "tipo": "application/json",
+    "tresp": 38284.83377,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 3109,
+    "bytes": 902,
+    "t1": 38284.724192
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/tanques-49.json?v=0eff881f57",
+    "t0": 38284.495344,
+    "tipo": "application/json",
+    "tresp": 38284.834517,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 797,
+    "bytes": 469,
+    "t1": 38284.740631
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/equipamientos-catastro-49.json?v=ad543bc2c5",
+    "t0": 38284.496419,
+    "tipo": "application/json",
+    "tresp": 38284.83548,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 6595,
+    "bytes": 2242,
+    "t1": 38284.747472
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/sitios-49.json?v=c522210000",
+    "t0": 38284.497478,
+    "tipo": "application/json",
+    "tresp": 38284.836227,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 7267,
+    "bytes": 2918,
+    "t1": 38284.748654
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/ortofoto-49.jpg?v=328d12a878",
+    "t0": 38284.498883,
+    "tipo": "image/jpeg",
+    "tresp": 38284.787276,
+    "estado": 200,
+    "cod": null,
+    "decod": 1566331,
+    "bytes": 1566520,
+    "t1": 38284.770222
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-U6BDBKSU.js",
+    "t0": 38286.333136,
+    "tipo": "text/javascript",
+    "tresp": 38286.434345,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 109197,
+    "bytes": 31925,
+    "t1": 38286.338154
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-4K4YRPVG.js",
+    "t0": 38286.33444,
+    "tipo": "text/javascript",
+    "tresp": 38286.433858,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 116,
+    "bytes": 315,
+    "t1": 38286.338755
+   },
+   {
+    "url": "http://127.0.0.1:4262/chunk-BSZCRPYZ.js",
+    "t0": 38286.334718,
+    "tipo": "text/javascript",
+    "tresp": 38286.434115,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 26519,
+    "bytes": 7418,
+    "t1": 38286.339684
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/tileset.json?v=a50a46be61",
+    "t0": 38287.573392,
+    "tipo": "application/json",
+    "tresp": 38287.594703,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 180558,
+    "bytes": 42625,
+    "t1": 38287.629465
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-1.1ca880a453.glb?v=a50a46be61",
+    "t0": 38290.027595,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551834,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 150304,
+    "bytes": 76821,
+    "t1": 38290.140701
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-2.9fe1f0d810.glb?v=a50a46be61",
+    "t0": 38290.027951,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551507,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 200144,
+    "bytes": 100927,
+    "t1": 38290.140957
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-3.7e10477e94.glb?v=a50a46be61",
+    "t0": 38290.028165,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.5525,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 149364,
+    "bytes": 75630,
+    "t1": 38290.163806
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-0.056e4c9224.glb?v=a50a46be61",
+    "t0": 38290.028385,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551273,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 56056,
+    "bytes": 26713,
+    "t1": 38290.115224
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-1.0113044f6b.glb?v=a50a46be61",
+    "t0": 38290.028586,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.550763,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165776,
+    "bytes": 90818,
+    "t1": 38290.05883
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-2.076bb3edbb.glb?v=a50a46be61",
+    "t0": 38290.029116,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.551669,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 315220,
+    "bytes": 173563,
+    "t1": 38290.161973
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-3.0bd3a9237c.glb?v=a50a46be61",
+    "t0": 38290.029386,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552159,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 114532,
+    "bytes": 56809,
+    "t1": 38290.140047
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-0.5528a1836d.glb?v=a50a46be61",
+    "t0": 38290.030103,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552007,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 84340,
+    "bytes": 36792,
+    "t1": 38290.138668
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-0-4.50b7476623.glb?v=a50a46be61",
+    "t0": 38290.030326,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.55267,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 27208,
+    "bytes": 10972,
+    "t1": 38290.157737
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-1-4.395ee5f4c2.glb?v=a50a46be61",
+    "t0": 38290.030546,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552816,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30096,
+    "bytes": 13976,
+    "t1": 38290.157947
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-2.0319a31f0d.glb?v=a50a46be61",
+    "t0": 38290.030756,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.552983,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 101332,
+    "bytes": 48539,
+    "t1": 38290.166877
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-1.cba39b8dae.glb?v=a50a46be61",
+    "t0": 38290.031088,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.555087,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 165144,
+    "bytes": 84566,
+    "t1": 38290.237903
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-3.e179542aa6.glb?v=a50a46be61",
+    "t0": 38290.03131,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.553271,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 94364,
+    "bytes": 43852,
+    "t1": 38290.190195
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-0.05ddaf1b0c.glb?v=a50a46be61",
+    "t0": 38290.031522,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.553593,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 96256,
+    "bytes": 44176,
+    "t1": 38290.192077
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-2-4.45f310c6c5.glb?v=a50a46be61",
+    "t0": 38290.031716,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.553943,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 23152,
+    "bytes": 9723,
+    "t1": 38290.190699
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-2.bc1280cf87.glb?v=a50a46be61",
+    "t0": 38290.032338,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.55415,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 24088,
+    "bytes": 9984,
+    "t1": 38290.19165
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-1.75f7823fa2.glb?v=a50a46be61",
+    "t0": 38290.032529,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.554332,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 52040,
+    "bytes": 23496,
+    "t1": 38290.207866
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-3.31a5c5746f.glb?v=a50a46be61",
+    "t0": 38290.032708,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.55458,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 28768,
+    "bytes": 12395,
+    "t1": 38290.22382
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-0.58cb8da022.glb?v=a50a46be61",
+    "t0": 38290.032891,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.554736,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 30272,
+    "bytes": 11730,
+    "t1": 38290.22485
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n1-3-4.cb225af3a7.glb?v=a50a46be61",
+    "t0": 38290.033065,
+    "tipo": "application/octet-stream",
+    "tresp": 38290.554928,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 8196,
+    "bytes": 2934,
+    "t1": 38290.225847
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/boeing-787.glb?v=cf70cce196",
+    "t0": 38291.397521,
+    "tipo": "application/octet-stream",
+    "tresp": 38291.558283,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 779564,
+    "bytes": 254527,
+    "t1": 38291.460203
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38291.481363,
+    "tipo": "",
+    "tresp": 38291.596852,
+    "estado": 200,
+    "cod": null,
+    "bytes": 0,
+    "t1": 38291.596952
+   },
+   {
+    "url": "https://fqgpfeyrjrgxknbpjkvf.supabase.co/rest/v1/rpc/agenda_por_espacio",
+    "t0": 38291.480039,
+    "tipo": "application/json",
+    "tresp": 38292.1799,
+    "estado": 200,
+    "cod": null,
+    "decod": 2,
+    "bytes": 725,
+    "t1": 38291.87794
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/edificios.json?v=f65834a770",
+    "t0": 38291.674068,
+    "tipo": "application/json",
+    "tresp": 38292.179425,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 260742,
+    "bytes": 94982,
+    "t1": 38291.71325
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-4.fd52e0022d.glb?v=a50a46be61",
+    "t0": 38305.563762,
+    "tipo": "application/octet-stream",
+    "tresp": 38305.895846,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 420416,
+    "bytes": 200969,
+    "t1": 38305.930766
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-3.7d22edf8f4.glb?v=a50a46be61",
+    "t0": 38305.564118,
+    "tipo": "application/octet-stream",
+    "tresp": 38305.8819,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 316632,
+    "bytes": 163585,
+    "t1": 38305.917225
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-4.2a2a1e0840.glb?v=a50a46be61",
+    "t0": 38305.564386,
+    "tipo": "application/octet-stream",
+    "tresp": 38305.863957,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 1017964,
+    "bytes": 465506,
+    "t1": 38305.939773
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-9.a2d3d29fcc.glb?v=a50a46be61",
+    "t0": 38305.565629,
+    "tipo": "application/octet-stream",
+    "tresp": 38305.868578,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 484160,
+    "bytes": 232544,
+    "t1": 38305.931413
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-5.85a7ee74dc.glb?v=a50a46be61",
+    "t0": 38305.566542,
+    "tipo": "application/octet-stream",
+    "tresp": 38305.861463,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 316488,
+    "bytes": 161839,
+    "t1": 38305.915032
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-3.327d0a1218.glb?v=a50a46be61",
+    "t0": 38305.566803,
+    "tipo": "application/octet-stream",
+    "tresp": 38305.846865,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 310540,
+    "bytes": 151678,
+    "t1": 38305.914748
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-9.1231a38de6.glb?v=a50a46be61",
+    "t0": 38305.567034,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.295696,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 283332,
+    "bytes": 142347,
+    "t1": 38306.365461
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-8.e3bd2c2952.glb?v=a50a46be61",
+    "t0": 38305.56725,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.282482,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 517776,
+    "bytes": 253864,
+    "t1": 38306.412914
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-5.5e3177dbab.glb?v=a50a46be61",
+    "t0": 38305.567469,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.278602,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 255228,
+    "bytes": 135323,
+    "t1": 38306.364618
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-8.8b232dd79b.glb?v=a50a46be61",
+    "t0": 38305.56768,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.26466,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 200580,
+    "bytes": 95439,
+    "t1": 38306.296128
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-7.a73e33c1ce.glb?v=a50a46be61",
+    "t0": 38305.567903,
+    "tipo": "application/octet-stream",
+    "tresp": 38305.988113,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 326076,
+    "bytes": 143110,
+    "t1": 38306.366711
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-7.c36d02d771.glb?v=a50a46be61",
+    "t0": 38305.568117,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.219039,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 264128,
+    "bytes": 116095,
+    "t1": 38306.312093
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-9.219f0eaa28.glb?v=a50a46be61",
+    "t0": 38305.568327,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.53,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 477236,
+    "bytes": 222774,
+    "t1": 38306.450039
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-8.d97ecd4d4c.glb?v=a50a46be61",
+    "t0": 38305.568545,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.845917,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 2726764,
+    "bytes": 1220498,
+    "t1": 38306.881862
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-2-2.8990230f19.glb?v=a50a46be61",
+    "t0": 38305.568749,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.845759,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 223552,
+    "bytes": 121342,
+    "t1": 38306.432654
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-3-2.90af09b97a.glb?v=a50a46be61",
+    "t0": 38305.568982,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.846111,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 301464,
+    "bytes": 152876,
+    "t1": 38306.448149
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-4.4bc5c16d88.glb?v=a50a46be61",
+    "t0": 38305.56919,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.845479,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 247780,
+    "bytes": 119381,
+    "t1": 38306.431659
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-7.01d2c722a8.glb?v=a50a46be61",
+    "t0": 38305.569381,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.846425,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 333192,
+    "bytes": 177438,
+    "t1": 38306.530429
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-3.23f3c5fa1e.glb?v=a50a46be61",
+    "t0": 38305.56957,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.84666,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 345444,
+    "bytes": 156804,
+    "t1": 38306.532941
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-5.c138241591.glb?v=a50a46be61",
+    "t0": 38305.56976,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.846835,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 184524,
+    "bytes": 94946,
+    "t1": 38306.527894
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-5-6.e6f82cee7b.glb?v=a50a46be61",
+    "t0": 38305.569953,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.847012,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 285540,
+    "bytes": 142211,
+    "t1": 38306.563553
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-4-6.386a91a705.glb?v=a50a46be61",
+    "t0": 38305.570142,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.847156,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 317736,
+    "bytes": 158823,
+    "t1": 38306.577168
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-4-2.d82b338333.glb?v=a50a46be61",
+    "t0": 38305.570336,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.847401,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 355964,
+    "bytes": 165575,
+    "t1": 38306.609814
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-6-6.57633174b3.glb?v=a50a46be61",
+    "t0": 38305.570527,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.847643,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 235616,
+    "bytes": 122291,
+    "t1": 38306.598935
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-9.6be05caf91.glb?v=a50a46be61",
+    "t0": 38305.570735,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.847822,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 438064,
+    "bytes": 215773,
+    "t1": 38306.617044
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-8.65c8b89ef0.glb?v=a50a46be61",
+    "t0": 38305.589279,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.848078,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 522616,
+    "bytes": 268396,
+    "t1": 38306.625384
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-7.db535961a8.glb?v=a50a46be61",
+    "t0": 38305.589611,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.848833,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 306572,
+    "bytes": 149837,
+    "t1": 38306.678228
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-4.ab66662abc.glb?v=a50a46be61",
+    "t0": 38305.589843,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.848708,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 213696,
+    "bytes": 96067,
+    "t1": 38306.664893
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-3.f56e6abb9d.glb?v=a50a46be61",
+    "t0": 38305.590063,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.84857,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 254640,
+    "bytes": 129631,
+    "t1": 38306.675575
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-5.2608e94e9c.glb?v=a50a46be61",
+    "t0": 38305.590463,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.84843,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 179736,
+    "bytes": 80933,
+    "t1": 38306.660886
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n3-7-6.2da1e12dc8.glb?v=a50a46be61",
+    "t0": 38305.590818,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.848996,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 246828,
+    "bytes": 121355,
+    "t1": 38306.676811
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n2-5-2.a82efd9d03.glb?v=a50a46be61",
+    "t0": 38305.591074,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.849257,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 311520,
+    "bytes": 138457,
+    "t1": 38306.725667
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-18.6a1dd4eef0.glb?v=a50a46be61",
+    "t0": 38305.591454,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.849454,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 393948,
+    "bytes": 177829,
+    "t1": 38306.746521
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-17.afb41c23a2.glb?v=a50a46be61",
+    "t0": 38305.591704,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.849882,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 299328,
+    "bytes": 144826,
+    "t1": 38306.734469
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-18.6d71185844.glb?v=a50a46be61",
+    "t0": 38305.591917,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.849753,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 446340,
+    "bytes": 206339,
+    "t1": 38306.748531
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-16.13a98bf196.glb?v=a50a46be61",
+    "t0": 38305.592141,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.849598,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 290660,
+    "bytes": 139024,
+    "t1": 38306.733325
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-10-19.b6d5c610fe.glb?v=a50a46be61",
+    "t0": 38305.592382,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.85073,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 456220,
+    "bytes": 223853,
+    "t1": 38306.777158
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-17.32a948e0ac.glb?v=a50a46be61",
+    "t0": 38305.592598,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.850194,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 533612,
+    "bytes": 286520,
+    "t1": 38306.774065
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-16.7fb20ea169.glb?v=a50a46be61",
+    "t0": 38305.592804,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.850335,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 553976,
+    "bytes": 289145,
+    "t1": 38306.776009
+   },
+   {
+    "url": "http://127.0.0.1:4262/data/mapa3d/teselas/n4-11-19.473fed34ee.glb?v=a50a46be61",
+    "t0": 38305.59302,
+    "tipo": "application/octet-stream",
+    "tresp": 38306.850524,
+    "estado": 200,
+    "cod": "gzip",
+    "decod": 398900,
+    "bytes": 201569,
+    "t1": 38306.773424
+   }
+  ],
+  "consola": []
+ }
+]

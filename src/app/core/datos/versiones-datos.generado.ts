@@ -4,7 +4,7 @@
 // (huella del conjunto). La usa core/datos/url-datos.ts para pedir data/x?v=<huella> (caché immutable, T11).
 
 export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
-  "data/fuentes.json": '4aa0964a9f',
+  "data/fuentes.json": 'e9235c79fe',
   "data/mapa/base/girardota.pmtiles": 'e6a95e549e',
   "data/mapa/base/glifos/Noto Sans Italic/0-255.pbf": '43edfca91c',
   "data/mapa/base/glifos/Noto Sans Italic/256-511.pbf": 'a6f9f6574c',
@@ -171,12 +171,8 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/mapa3d/senales-49.json": '75a510aba3',
   "data/mapa3d/sitios-49.json": 'c522210000',
   "data/mapa3d/tanques-49.json": '0eff881f57',
-  "data/mapa3d/teselas-poc/raiz.glb": '8b7e541b03',
-  "data/mapa3d/teselas-poc/t0.glb": 'fbc025b445',
-  "data/mapa3d/teselas-poc/t1.glb": '5f8e220ccc',
-  "data/mapa3d/teselas-poc/t2.glb": '33c7925103',
-  "data/mapa3d/teselas-poc/t3.glb": 'c44b7cee4b',
-  "data/mapa3d/teselas-poc/tileset.json": '80eb371b99',
+  "data/mapa3d/teselas/edificios.json": 'f65834a770',
+  "data/mapa3d/teselas/tileset.json": 'a50a46be61',
   "data/mapa3d/trafico-49.json": '851f15f37b',
   "data/mapa3d/trafico-trapiche-49.json": '02b468c400',
   "data/mapa3d/vias-49.json": 'ce2d248933',
@@ -188,7 +184,7 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/plan/05308.json": 'c5453dbdec',
   "data/plan/girardota-diorama.json": '35e37a7590',
   "data/poblacion/05308-edad.json": '5228ae25e9',
-  "data/": '681dade5ef',
+  "data/": 'b9ed9b3760',
   "data/mapa/": '3caf7891ee',
   "data/mapa/base/": 'c8ad4858b9',
   "data/mapa/base/glifos/": 'a7ef62b89e',
@@ -198,8 +194,8 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/mapa/poblacion/": 'f547398cd7',
   "data/mapa/puntos/": '07dfcfc07e',
   "data/mapa/territorio/": 'ab75c6a977',
-  "data/mapa3d/": '1f5d8d5762',
-  "data/mapa3d/teselas-poc/": '5cf7e64b60',
+  "data/mapa3d/": 'c8ff4a1702',
+  "data/mapa3d/teselas/": 'fbf5dff1de',
   "data/plan/": '61e3dc69fc',
   "data/poblacion/": '4ec6a2ccc0',
 };
