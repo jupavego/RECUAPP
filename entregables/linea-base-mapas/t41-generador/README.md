@@ -191,7 +191,7 @@ No hizo falta parar a preguntar: el costo es bajo (un índice por malla en memor
 5. **Despliegue con Git LFS.** Los GLB del tileset van en **Git LFS** (`.gitattributes`: `public/data/mapa3d/teselas/*.glb`;
    `tileset.json` y `edificios.json` siguen en git normal). Así el repositorio guarda solo punteros y cada horneado no
    engorda la historia en ~200 MB. Antes de unir a `main`:
-   - **Vercel:** activar *Settings › Git › Git LFS* en el proyecto; si no, la compilación recibe punteros de texto.
+   - **Vercel:** *Settings › Git › Git LFS* ya está activado en el proyecto (16-dic-2026).
    - **Cloudflare Pages (copia de contingencia):** comprobar que su compilación baje los objetos LFS; si no, ahí
      `?tiles=1` no cargará (el resto del sitio sí).
    - **Cupo de LFS en GitHub:** cada horneado sube ~209 MB nuevos y cada compilación los descarga; revisar el cupo de
