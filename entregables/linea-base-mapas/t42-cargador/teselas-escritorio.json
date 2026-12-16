@@ -1,0 +1,1403 @@
+{
+ "variante": "teselas",
+ "plataforma": "escritorio",
+ "consulta": "/mapa3d?perf",
+ "reloj_completo_s": 11.3,
+ "cpu_completo": {
+  "TaskDuration": 6.315,
+  "ScriptDuration": 5.442,
+  "LayoutDuration": 0.235,
+  "RecalcStyleDuration": 0.112,
+  "JSHeapUsedSize": 132775752
+ },
+ "teselas_quietas_s": 3.2,
+ "reloj_vista_inicial_s": 20.7,
+ "cpu_vista_inicial": {
+  "TaskDuration": 9.924,
+  "ScriptDuration": 7.954,
+  "LayoutDuration": 0.368,
+  "RecalcStyleDuration": 0.316,
+  "JSHeapUsedSize": 132790792
+ },
+ "carga": {
+  "inicio": 1944.5,
+  "datos": 2865.7999999970198,
+  "listo": 10588.10000000894,
+  "primerCuadro": 5448,
+  "completo": 11249,
+  "etapas": [
+   {
+    "nombre": "descargas",
+    "ms": 921.2999999970198,
+    "desde": 1944.5,
+    "heapMB": 29.5
+   },
+   {
+    "nombre": "preparar (foto, cantera)",
+    "ms": 9.400000005960464,
+    "desde": 2865.7999999970198,
+    "heapMB": 28.6
+   },
+   {
+    "nombre": "terreno (construir) y envío al hilo de calzada",
+    "ms": 1324.0999999940395,
+    "desde": 2875.2000000029802,
+    "heapMB": 131.2
+   },
+   {
+    "nombre": "rasante",
+    "ms": 472.5,
+    "desde": 4199.29999999702,
+    "heapMB": 108.2
+   },
+   {
+    "nombre": "industrias (ubicar)",
+    "ms": 111.1000000089407,
+    "desde": 4671.79999999702,
+    "heapMB": 138
+   },
+   {
+    "nombre": "primer cuadro (desde entrar al mapa)",
+    "ms": 3503.5,
+    "desde": 1944.5,
+    "heapMB": 166
+   },
+   {
+    "nombre": "equipamientos (ubicar)",
+    "ms": 2046.3999999910593,
+    "desde": 4782.9000000059605,
+    "heapMB": 181.8
+   },
+   {
+    "nombre": "plazas (nivelar)",
+    "ms": 159.1000000089407,
+    "desde": 6829.29999999702,
+    "heapMB": 182.1
+   },
+   {
+    "nombre": "vías",
+    "ms": 167.09999999403954,
+    "desde": 6988.4000000059605,
+    "heapMB": 192.7
+   },
+   {
+    "nombre": "estado vial",
+    "ms": 41,
+    "desde": 7155.5,
+    "heapMB": 189.6
+   },
+   {
+    "nombre": "cauces",
+    "ms": 1030.1000000089407,
+    "desde": 7196.5,
+    "heapMB": 333.9
+   },
+   {
+    "nombre": "estructuras viales",
+    "ms": 127.3999999910593,
+    "desde": 8226.60000000894,
+    "heapMB": 346.5
+   },
+   {
+    "nombre": "puentes",
+    "ms": 70.20000000298023,
+    "desde": 8354,
+    "heapMB": 350.7
+   },
+   {
+    "nombre": "señales",
+    "ms": 16.099999994039536,
+    "desde": 8424.20000000298,
+    "heapMB": 356.9
+   },
+   {
+    "nombre": "pájaros",
+    "ms": 3.300000011920929,
+    "desde": 8440.29999999702,
+    "heapMB": 357.8
+   },
+   {
+    "nombre": "tráfico",
+    "ms": 0.09999999403953552,
+    "desde": 8443.60000000894,
+    "heapMB": 357.8
+   },
+   {
+    "nombre": "industrias (modelos)",
+    "ms": 600.4000000059605,
+    "desde": 8443.70000000298,
+    "heapMB": 361.8
+   },
+   {
+    "nombre": "equipamientos (modelos)",
+    "ms": 411.09999999403954,
+    "desde": 9044.10000000894,
+    "heapMB": 244.6
+   },
+   {
+    "nombre": "tanques",
+    "ms": 49.79999999701977,
+    "desde": 9455.20000000298,
+    "heapMB": 249.1
+   },
+   {
+    "nombre": "infraestructura e instalaciones de agua",
+    "ms": 45.70000000298023,
+    "desde": 9505,
+    "heapMB": 251.1
+   },
+   {
+    "nombre": "pines y balizas",
+    "ms": 7.200000002980232,
+    "desde": 9550.70000000298,
+    "heapMB": 251.4
+   },
+   {
+    "nombre": "edificios: quitar industrias",
+    "ms": 289.5,
+    "desde": 9557.90000000596,
+    "heapMB": 260.1
+   },
+   {
+    "nombre": "edificios (tandas)",
+    "ms": 145,
+    "desde": 9847.40000000596,
+    "heapMB": 236.8
+   },
+   {
+    "nombre": "jardines",
+    "ms": 544.5999999940395,
+    "desde": 9992.40000000596,
+    "heapMB": 303.4
+   },
+   {
+    "nombre": "piscinas (y cercas: solo programar)",
+    "ms": 26.700000002980232,
+    "desde": 10537,
+    "heapMB": 304.3
+   },
+   {
+    "nombre": "canchas",
+    "ms": 5.4000000059604645,
+    "desde": 10563.70000000298,
+    "heapMB": 298.6
+   },
+   {
+    "nombre": "parcelas",
+    "ms": 0.09999999403953552,
+    "desde": 10569.10000000894,
+    "heapMB": 298.6
+   },
+   {
+    "nombre": "calzada (espera del hilo y mallas)",
+    "ms": 0,
+    "desde": 10569.20000000298,
+    "heapMB": 298.6
+   }
+  ],
+  "descargas": [
+   {
+    "archivo": "data/mapa3d/jardines-49.json",
+    "inicio": 16.700000002980232,
+    "fin": 900.4000000059605,
+    "ms": 883.7000000029802,
+    "kb": 649.44921875
+   },
+   {
+    "archivo": "data/mapa3d/ortofoto-49.jpg",
+    "inicio": 30.700000002980232,
+    "fin": 492.29999999701977,
+    "ms": 461.59999999403954,
+    "kb": 1529.9130859375
+   },
+   {
+    "archivo": "data/mapa3d/canchas-49.json",
+    "inicio": 22.900000005960464,
+    "fin": 477.79999999701977,
+    "ms": 454.8999999910593,
+    "kb": 1.8564453125
+   },
+   {
+    "archivo": "data/mapa3d/equipamientos-catastro-49.json",
+    "inicio": 29.200000002980232,
+    "fin": 482.70000000298023,
+    "ms": 453.5,
+    "kb": 2.271484375
+   },
+   {
+    "archivo": "data/mapa3d/sitios-49.json",
+    "inicio": 30.299999997019768,
+    "fin": 482.5,
+    "ms": 452.20000000298023,
+    "kb": 2.931640625
+   },
+   {
+    "archivo": "data/mapa3d/infraestructura-49.json",
+    "inicio": 26.299999997019768,
+    "fin": 477.5,
+    "ms": 451.20000000298023,
+    "kb": 4.3837890625
+   },
+   {
+    "archivo": "data/mapa3d/industrias-catastro-49.json",
+    "inicio": 25.200000002980232,
+    "fin": 473.5,
+    "ms": 448.29999999701977,
+    "kb": 2.5263671875
+   },
+   {
+    "archivo": "data/mapa3d/instalaciones-agua-49.json",
+    "inicio": 27.299999997019768,
+    "fin": 474.79999999701977,
+    "ms": 447.5,
+    "kb": 0.9638671875
+   },
+   {
+    "archivo": "data/mapa3d/tanques-49.json",
+    "inicio": 28.299999997019768,
+    "fin": 474.29999999701977,
+    "ms": 446,
+    "kb": 0.541015625
+   },
+   {
+    "archivo": "data/mapa3d/relieve-49.json",
+    "inicio": 3.1000000089406967,
+    "fin": 383.79999999701977,
+    "ms": 380.69999998807907,
+    "kb": 604.009765625
+   },
+   {
+    "archivo": "data/mapa3d/vias-meta-49.json",
+    "inicio": 20.5,
+    "fin": 384.1000000089407,
+    "ms": 363.6000000089407,
+    "kb": 4.837890625
+   },
+   {
+    "archivo": "data/mapa3d/piscinas-49.json",
+    "inicio": 21.799999997019768,
+    "fin": 384.20000000298023,
+    "ms": 362.40000000596046,
+    "kb": 12.8779296875
+   },
+   {
+    "archivo": "data/mapa3d/parcelas-49.json",
+    "inicio": 24,
+    "fin": 382.79999999701977,
+    "ms": 358.79999999701977,
+    "kb": 2.6181640625
+   },
+   {
+    "archivo": "data/mapa3d/vias-49.json",
+    "inicio": 7,
+    "fin": 282,
+    "ms": 275,
+    "kb": 87.7802734375
+   },
+   {
+    "archivo": "data/mapa3d/cauces-49.json",
+    "inicio": 11,
+    "fin": 262.70000000298023,
+    "ms": 251.70000000298023,
+    "kb": 120.0966796875
+   },
+   {
+    "archivo": "data/mapa3d/cantera-49.json",
+    "inicio": 17.700000002980232,
+    "fin": 262,
+    "ms": 244.29999999701977,
+    "kb": 23.25390625
+   },
+   {
+    "archivo": "data/mapa3d/senales-49.json",
+    "inicio": 18.900000005960464,
+    "fin": 261.79999999701977,
+    "ms": 242.8999999910593,
+    "kb": 1.9072265625
+   },
+   {
+    "archivo": "data/plan/05308-zonas.json",
+    "inicio": 15.700000002980232,
+    "fin": 235.20000000298023,
+    "ms": 219.5,
+    "kb": 6.169921875
+   },
+   {
+    "archivo": "data/mapa/puntos/49.json",
+    "inicio": 14.600000008940697,
+    "fin": 229.70000000298023,
+    "ms": 215.09999999403954,
+    "kb": 8.2744140625
+   },
+   {
+    "archivo": "data/mapa/poblacion/veredas-05308.geojson",
+    "inicio": 13.5,
+    "fin": 228.40000000596046,
+    "ms": 214.90000000596046,
+    "kb": 17.0380859375
+   },
+   {
+    "archivo": "data/mapa3d/teselas/anios.json",
+    "inicio": 8.5,
+    "fin": 137.6000000089407,
+    "ms": 129.1000000089407,
+    "kb": 70.650390625
+   },
+   {
+    "archivo": "data/mapa/municipios.json",
+    "inicio": 4.4000000059604645,
+    "fin": 132.6000000089407,
+    "ms": 128.20000000298023,
+    "kb": 120.978515625
+   },
+   {
+    "archivo": "data/mapa3d/industrias-49.json",
+    "inicio": 12.299999997019768,
+    "fin": 128.5,
+    "ms": 116.20000000298023,
+    "kb": 4.4306640625
+   },
+   {
+    "archivo": "data/mapa3d/rasante-49.bin",
+    "inicio": 9.799999997019768,
+    "fin": 60.6000000089407,
+    "ms": 50.80000001192093,
+    "kb": 572.0322265625
+   },
+   {
+    "archivo": "data/mapa/territorio/49.json",
+    "inicio": 5.600000008940697,
+    "fin": 24.799999997019768,
+    "ms": 19.19999998807907,
+    "kb": 4.162109375
+   }
+  ],
+  "fuentes": {
+   "viasEstado": 7.200000002980232,
+   "edificios": 7.299999997019768,
+   "calzada": 10,
+   "edad": 13.600000008940697,
+   "cercas": 16.700000002980232,
+   "terr": 136.5,
+   "industrias": 144,
+   "rasante": 225.70000000298023,
+   "muni": 264,
+   "anios": 381,
+   "zonasPlan": 392.90000000596046,
+   "relieve": 397.40000000596046,
+   "vias": 402.90000000596046,
+   "cantera": 406.1000000089407,
+   "poblacion": 408.5,
+   "cauces": 417.5,
+   "senales": 421.40000000596046,
+   "parcelas": 422.29999999701977,
+   "viasMeta": 424.70000000298023,
+   "piscinas": 425.6000000089407,
+   "puntos": 426.6000000089407,
+   "industriasCat": 483.29999999701977,
+   "tanques": 486,
+   "instalaciones": 494,
+   "infra": 498.1000000089407,
+   "equipamientos": 499.6000000089407,
+   "canchas": 500.20000000298023,
+   "foto": 500.6000000089407,
+   "jardines": 920.5
+  },
+  "hiloCalzada": null
+ },
+ "camara_inicial": {
+  "posicion": [
+   -7892.6,
+   5196,
+   -54.3
+  ],
+  "objetivo": [
+   163.8,
+   161.8,
+   -54.3
+  ],
+  "fov": 38,
+  "lienzo": [
+   1336,
+   900
+  ],
+  "ligero": false,
+  "foto": false
+ },
+ "render_inicial": {
+  "llamadas": 453,
+  "triangulos": 2884298,
+  "geometrias": 404
+ },
+ "red_primera_visita": {
+  "código": {
+   "MB": 0.67,
+   "peticiones": 38
+  },
+  "otros": {
+   "MB": 0.2,
+   "peticiones": 7
+  },
+  "datos": {
+   "MB": 3.97,
+   "peticiones": 26
+  },
+  "portada": {
+   "MB": 2.1,
+   "peticiones": 4
+  },
+  "teselas": {
+   "MB": 1.02,
+   "peticiones": 22
+  },
+  "total": {
+   "MB": 7.96,
+   "peticiones": 97
+  },
+  "datos_y_teselas_MB": 4.99,
+  "archivos_datos": [
+   [
+    "mapa3d/ortofoto-49.jpg",
+    1530
+   ],
+   [
+    "mapa3d/jardines-49.json",
+    649
+   ],
+   [
+    "mapa3d/relieve-49.json",
+    604
+   ],
+   [
+    "mapa3d/rasante-49.bin",
+    572
+   ],
+   [
+    "mapa3d/boeing-787.glb",
+    249
+   ],
+   [
+    "mapa/municipios.json",
+    121
+   ],
+   [
+    "mapa3d/cauces-49.json",
+    120
+   ],
+   [
+    "mapa3d/vias-49.json",
+    88
+   ],
+   [
+    "poblacion/05308-edad.json",
+    37
+   ],
+   [
+    "mapa3d/cantera-49.json",
+    23
+   ],
+   [
+    "mapa/poblacion/veredas-05308.geojson",
+    17
+   ],
+   [
+    "mapa3d/piscinas-49.json",
+    13
+   ],
+   [
+    "mapa/puntos/49.json",
+    8
+   ],
+   [
+    "plan/05308-zonas.json",
+    6
+   ],
+   [
+    "mapa3d/vias-meta-49.json",
+    5
+   ],
+   [
+    "mapa3d/industrias-49.json",
+    4
+   ],
+   [
+    "mapa3d/infraestructura-49.json",
+    4
+   ],
+   [
+    "mapa/territorio/49.json",
+    4
+   ],
+   [
+    "mapa3d/sitios-49.json",
+    3
+   ],
+   [
+    "mapa3d/parcelas-49.json",
+    3
+   ],
+   [
+    "mapa3d/industrias-catastro-49.json",
+    2
+   ],
+   [
+    "mapa3d/equipamientos-catastro-49.json",
+    2
+   ],
+   [
+    "mapa3d/senales-49.json",
+    2
+   ],
+   [
+    "mapa3d/canchas-49.json",
+    2
+   ],
+   [
+    "mapa3d/instalaciones-agua-49.json",
+    1
+   ],
+   [
+    "mapa3d/tanques-49.json",
+    0
+   ]
+  ]
+ },
+ "heap_tras_gc_mb": 252.9,
+ "memoria_inicial": {
+  "cache": {
+   "cacheMB": 3.1,
+   "topeMB": 256,
+   "minMB": 160,
+   "teselas": 20,
+   "descargadas": 0
+  },
+  "geometrias": 404,
+  "texturas": 28,
+  "montonMB": 253.5,
+  "deCerca": []
+ },
+ "pico_chromium_mb": 1253,
+ "capturas": {
+  "inicial": "teselas-escritorio-inicial.png",
+  "3d-01-general": "teselas-escritorio-3d-01-general.png",
+  "3d-02-parque-catedral": "teselas-escritorio-3d-02-parque-catedral.png",
+  "3d-04-peaje-trapiche": "teselas-escritorio-3d-04-peaje-trapiche.png",
+  "3d-05-cantera": "teselas-escritorio-3d-05-cantera.png",
+  "3d-08-calle-parque": "teselas-escritorio-3d-08-calle-parque.png",
+  "3d-07-noche": "teselas-escritorio-3d-07-noche.png"
+ },
+ "render_vistas": {
+  "3d-01-general": {
+   "llamadas": 446,
+   "triangulos": 2712567,
+   "geometrias": 406,
+   "espera_teselas_s": 3.1,
+   "memoria": {
+    "cache": {
+     "cacheMB": 3.1,
+     "topeMB": 256,
+     "minMB": 160,
+     "teselas": 20,
+     "descargadas": 0
+    },
+    "geometrias": 406,
+    "texturas": 28,
+    "montonMB": 255.2,
+    "deCerca": []
+   }
+  },
+  "3d-02-parque-catedral": {
+   "llamadas": 284,
+   "triangulos": 2476821,
+   "geometrias": 728,
+   "espera_teselas_s": 6.2,
+   "memoria": {
+    "cache": {
+     "cacheMB": 44.4,
+     "topeMB": 256,
+     "minMB": 160,
+     "teselas": 56,
+     "descargadas": 0
+    },
+    "geometrias": 728,
+    "texturas": 36,
+    "montonMB": 410.8,
+    "deCerca": [
+     {
+      "nombre": "catastro y cajas",
+      "ms": 31985
+     },
+     {
+      "nombre": "tráfico",
+      "ms": 31987
+     },
+     {
+      "nombre": "parcelas",
+      "ms": 31987
+     },
+     {
+      "nombre": "cercas",
+      "ms": 31987
+     }
+    ]
+   }
+  },
+  "3d-04-peaje-trapiche": {
+   "llamadas": 320,
+   "triangulos": 2492122,
+   "geometrias": 858,
+   "espera_teselas_s": 3.2,
+   "memoria": {
+    "cache": {
+     "cacheMB": 24.4,
+     "topeMB": 256,
+     "minMB": 160,
+     "teselas": 64,
+     "descargadas": 28
+    },
+    "geometrias": 858,
+    "texturas": 36,
+    "montonMB": 377.7,
+    "deCerca": [
+     {
+      "nombre": "catastro y cajas",
+      "ms": 31985
+     },
+     {
+      "nombre": "tráfico",
+      "ms": 31987
+     },
+     {
+      "nombre": "parcelas",
+      "ms": 31987
+     },
+     {
+      "nombre": "cercas",
+      "ms": 31987
+     }
+    ]
+   }
+  },
+  "3d-05-cantera": {
+   "llamadas": 299,
+   "triangulos": 3294265,
+   "geometrias": 832,
+   "espera_teselas_s": 3.5,
+   "memoria": {
+    "cache": {
+     "cacheMB": 49.2,
+     "topeMB": 256,
+     "minMB": 160,
+     "teselas": 60,
+     "descargadas": 56
+    },
+    "geometrias": 832,
+    "texturas": 36,
+    "montonMB": 427.4,
+    "deCerca": [
+     {
+      "nombre": "catastro y cajas",
+      "ms": 31985
+     },
+     {
+      "nombre": "tráfico",
+      "ms": 31987
+     },
+     {
+      "nombre": "parcelas",
+      "ms": 31987
+     },
+     {
+      "nombre": "cercas",
+      "ms": 31987
+     }
+    ]
+   }
+  },
+  "3d-08-calle-parque": {
+   "llamadas": 524,
+   "triangulos": 5816384,
+   "geometrias": 1001,
+   "espera_teselas_s": 3.3,
+   "memoria": {
+    "cache": {
+     "cacheMB": 50.1,
+     "topeMB": 256,
+     "minMB": 160,
+     "teselas": 60,
+     "descargadas": 80
+    },
+    "geometrias": 1001,
+    "texturas": 36,
+    "montonMB": 419.4,
+    "deCerca": [
+     {
+      "nombre": "catastro y cajas",
+      "ms": 31985
+     },
+     {
+      "nombre": "tráfico",
+      "ms": 31987
+     },
+     {
+      "nombre": "parcelas",
+      "ms": 31987
+     },
+     {
+      "nombre": "cercas",
+      "ms": 31987
+     }
+    ]
+   }
+  }
+ },
+ "anio": [
+  {
+   "anio": 2018,
+   "pide": 39945,
+   "dibujadas": 39945,
+   "dibujadasQueNoPide": 0,
+   "mallas": 92,
+   "cajas": 39945
+  },
+  {
+   "anio": 2050,
+   "pide": 41073,
+   "dibujadas": 41073,
+   "dibujadasQueNoPide": 0,
+   "mallas": 92,
+   "cajas": 41073
+  },
+  {
+   "anio": 2025,
+   "pide": 40667,
+   "dibujadas": 40667,
+   "dibujadasQueNoPide": 0,
+   "mallas": 92,
+   "cajas": 40667
+  }
+ ],
+ "clic": {
+  "rayos": 5,
+  "indice": 6214,
+  "punto": [
+   18.6,
+   158.1,
+   -187.4
+  ],
+  "dentroDeLaHuella": true,
+  "distanciaAlContornoM": 2.33,
+  "pisos": 1
+ },
+ "noche": {
+  "momento": "noche",
+  "luces": true,
+  "cajas": 40667
+ },
+ "recorrido": [
+  {
+   "i": 0,
+   "j": 0,
+   "xz": [
+    -5760,
+    -7260
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 3.9,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 36,
+    "descargadas": 164
+   },
+   "geometrias": 553,
+   "montonMB": 490.6
+  },
+  {
+   "i": 1,
+   "j": 0,
+   "xz": [
+    -2880,
+    -7260
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 5,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 44,
+    "descargadas": 176
+   },
+   "geometrias": 573,
+   "montonMB": 336.3
+  },
+  {
+   "i": 2,
+   "j": 0,
+   "xz": [
+    0,
+    -7260
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 5.8,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 44,
+    "descargadas": 192
+   },
+   "geometrias": 641,
+   "montonMB": 342.6
+  },
+  {
+   "i": 3,
+   "j": 0,
+   "xz": [
+    2880,
+    -7260
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 5.4,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 40,
+    "descargadas": 216
+   },
+   "geometrias": 570,
+   "montonMB": 338.4
+  },
+  {
+   "i": 4,
+   "j": 0,
+   "xz": [
+    5760,
+    -7260
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 5.4,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 40,
+    "descargadas": 228
+   },
+   "geometrias": 571,
+   "montonMB": 343.5
+  },
+  {
+   "i": 4,
+   "j": 1,
+   "xz": [
+    5760,
+    -3630
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 16.3,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 60,
+    "descargadas": 242
+   },
+   "geometrias": 779,
+   "montonMB": 362.7
+  },
+  {
+   "i": 3,
+   "j": 1,
+   "xz": [
+    2880,
+    -3630
+   ],
+   "espera_s": 3.3,
+   "cache": {
+    "cacheMB": 18.7,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 56,
+    "descargadas": 266
+   },
+   "geometrias": 819,
+   "montonMB": 386
+  },
+  {
+   "i": 2,
+   "j": 1,
+   "xz": [
+    0,
+    -3630
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 16.3,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 52,
+    "descargadas": 298
+   },
+   "geometrias": 808,
+   "montonMB": 358.6
+  },
+  {
+   "i": 1,
+   "j": 1,
+   "xz": [
+    -2880,
+    -3630
+   ],
+   "espera_s": 4.1,
+   "cache": {
+    "cacheMB": 15.7,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 60,
+    "descargadas": 322
+   },
+   "geometrias": 740,
+   "montonMB": 360.6
+  },
+  {
+   "i": 0,
+   "j": 1,
+   "xz": [
+    -5760,
+    -3630
+   ],
+   "espera_s": 3.6,
+   "cache": {
+    "cacheMB": 7.9,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 44,
+    "descargadas": 358
+   },
+   "geometrias": 628,
+   "montonMB": 365.3
+  },
+  {
+   "i": 0,
+   "j": 2,
+   "xz": [
+    -5760,
+    0
+   ],
+   "espera_s": 3.3,
+   "cache": {
+    "cacheMB": 17.3,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 48,
+    "descargadas": 378
+   },
+   "geometrias": 707,
+   "montonMB": 362.3
+  },
+  {
+   "i": 1,
+   "j": 2,
+   "xz": [
+    -2880,
+    0
+   ],
+   "espera_s": 3.8,
+   "cache": {
+    "cacheMB": 30.5,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 68,
+    "descargadas": 394
+   },
+   "geometrias": 878,
+   "montonMB": 396.1
+  },
+  {
+   "i": 2,
+   "j": 2,
+   "xz": [
+    0,
+    0
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 55.2,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 68,
+    "descargadas": 422
+   },
+   "geometrias": 974,
+   "montonMB": 457
+  },
+  {
+   "i": 3,
+   "j": 2,
+   "xz": [
+    2880,
+    0
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 21.4,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 66,
+    "descargadas": 462
+   },
+   "geometrias": 1003,
+   "montonMB": 499.3
+  },
+  {
+   "i": 4,
+   "j": 2,
+   "xz": [
+    5760,
+    0
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 11.6,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 52,
+    "descargadas": 490
+   },
+   "geometrias": 831,
+   "montonMB": 505.2
+  },
+  {
+   "i": 4,
+   "j": 3,
+   "xz": [
+    5760,
+    3630
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 9.1,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 60,
+    "descargadas": 516
+   },
+   "geometrias": 769,
+   "montonMB": 523.8
+  },
+  {
+   "i": 3,
+   "j": 3,
+   "xz": [
+    2880,
+    3630
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 17.2,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 60,
+    "descargadas": 544
+   },
+   "geometrias": 939,
+   "montonMB": 363.7
+  },
+  {
+   "i": 2,
+   "j": 3,
+   "xz": [
+    0,
+    3630
+   ],
+   "espera_s": 3.3,
+   "cache": {
+    "cacheMB": 20.2,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 68,
+    "descargadas": 568
+   },
+   "geometrias": 934,
+   "montonMB": 369.7
+  },
+  {
+   "i": 1,
+   "j": 3,
+   "xz": [
+    -2880,
+    3630
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 25.1,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 72,
+    "descargadas": 596
+   },
+   "geometrias": 974,
+   "montonMB": 381.2
+  },
+  {
+   "i": 0,
+   "j": 3,
+   "xz": [
+    -5760,
+    3630
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 16.4,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 48,
+    "descargadas": 636
+   },
+   "geometrias": 840,
+   "montonMB": 359.2
+  },
+  {
+   "i": 0,
+   "j": 4,
+   "xz": [
+    -5760,
+    7260
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 8.7,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 48,
+    "descargadas": 660
+   },
+   "geometrias": 782,
+   "montonMB": 343.3
+  },
+  {
+   "i": 1,
+   "j": 4,
+   "xz": [
+    -2880,
+    7260
+   ],
+   "espera_s": 3.4,
+   "cache": {
+    "cacheMB": 15.1,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 64,
+    "descargadas": 682
+   },
+   "geometrias": 866,
+   "montonMB": 358.3
+  },
+  {
+   "i": 2,
+   "j": 4,
+   "xz": [
+    0,
+    7260
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 11.9,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 56,
+    "descargadas": 716
+   },
+   "geometrias": 802,
+   "montonMB": 376.6
+  },
+  {
+   "i": 3,
+   "j": 4,
+   "xz": [
+    2880,
+    7260
+   ],
+   "espera_s": 3.2,
+   "cache": {
+    "cacheMB": 9.9,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 56,
+    "descargadas": 744
+   },
+   "geometrias": 823,
+   "montonMB": 350.8
+  },
+  {
+   "i": 4,
+   "j": 4,
+   "xz": [
+    5760,
+    7260
+   ],
+   "espera_s": 3.1,
+   "cache": {
+    "cacheMB": 6.8,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 54,
+    "descargadas": 770
+   },
+   "geometrias": 765,
+   "montonMB": 343.6
+  }
+ ],
+ "recorrido_heap_tras_gc_mb": 334.9,
+ "pico_chromium_tras_recorrido_mb": 2176,
+ "salir": {
+  "destino": "/interactuemos",
+  "heap_antes_mb": 334.1,
+  "heap_despues_mb": 35.6,
+  "tiles": false,
+  "conRasgo": null,
+  "lienzos": 0,
+  "mapa": false,
+  "heap_destino_limpio_mb": 4.8
+ },
+ "respuestas_total": {
+  "código": {
+   "MB": 0.69,
+   "peticiones": 45
+  },
+  "otros": {
+   "MB": 0.2,
+   "peticiones": 17
+  },
+  "datos": {
+   "MB": 5.13,
+   "peticiones": 28
+  },
+  "portada": {
+   "MB": 2.1,
+   "peticiones": 4
+  },
+  "teselas": {
+   "MB": 87.96,
+   "peticiones": 827
+  },
+  "total": {
+   "MB": 96.08,
+   "peticiones": 921
+  },
+  "datos_y_teselas_MB": 93.09,
+  "archivos_datos": [
+   [
+    "mapa3d/ortofoto-49.jpg",
+    1530
+   ],
+   [
+    "mapa3d/catastro-ordenado-49.json",
+    909
+   ],
+   [
+    "mapa3d/jardines-49.json",
+    649
+   ],
+   [
+    "mapa3d/relieve-49.json",
+    604
+   ],
+   [
+    "mapa3d/rasante-49.bin",
+    572
+   ],
+   [
+    "mapa3d/cercas-49.json",
+    277
+   ],
+   [
+    "mapa3d/boeing-787.glb",
+    249
+   ],
+   [
+    "mapa/municipios.json",
+    121
+   ],
+   [
+    "mapa3d/cauces-49.json",
+    120
+   ],
+   [
+    "mapa3d/vias-49.json",
+    88
+   ],
+   [
+    "poblacion/05308-edad.json",
+    37
+   ],
+   [
+    "mapa3d/cantera-49.json",
+    23
+   ],
+   [
+    "mapa/poblacion/veredas-05308.geojson",
+    17
+   ],
+   [
+    "mapa3d/piscinas-49.json",
+    13
+   ],
+   [
+    "mapa/puntos/49.json",
+    8
+   ],
+   [
+    "plan/05308-zonas.json",
+    6
+   ],
+   [
+    "mapa3d/vias-meta-49.json",
+    5
+   ],
+   [
+    "mapa3d/industrias-49.json",
+    4
+   ],
+   [
+    "mapa3d/infraestructura-49.json",
+    4
+   ],
+   [
+    "mapa/territorio/49.json",
+    4
+   ],
+   [
+    "mapa3d/sitios-49.json",
+    3
+   ],
+   [
+    "mapa3d/parcelas-49.json",
+    3
+   ],
+   [
+    "mapa3d/industrias-catastro-49.json",
+    2
+   ],
+   [
+    "mapa3d/equipamientos-catastro-49.json",
+    2
+   ],
+   [
+    "mapa3d/senales-49.json",
+    2
+   ],
+   [
+    "mapa3d/canchas-49.json",
+    2
+   ],
+   [
+    "mapa3d/instalaciones-agua-49.json",
+    1
+   ],
+   [
+    "mapa3d/tanques-49.json",
+    0
+   ]
+  ]
+ },
+ "consola": []
+}

@@ -4,7 +4,7 @@ import { FuentesLicenciasComponent } from '../../../../shared/components/fuentes
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
-import { Observable, catchError, forkJoin, of, tap } from 'rxjs';
+import { Observable, catchError, firstValueFrom, forkJoin, of, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -36,6 +36,7 @@ import { DatosJsonService } from '../../../../core/services/datos-json.service';
 import { ConsentimientoService } from '../../../../core/services/consentimiento.service';
 import { MedirCarga } from '../../utils/medir-carga';
 import { urlDatos } from '../../../../core/datos/url-datos';
+import { VERSIONES_DATOS } from '../../../../core/datos/versiones-datos.generado';
 import { TeselasCintas } from '../../utils/teselas-cintas';
 import { ALZA_ELEGIDA, ANIOS_POBLACION, CLASES_TRAFICO, DIRECCIONES, EXAGERACION, LIMITE_POLAR, SECTORES, SOL_DIRECCION, TESELA } from '../../capas/comun';
 import type { AjusteIndustria, AutoRed, Avion, Barrios, BloqueArboles, Cauces, Cercas, Compacto, ElementoRed, FabricaMapa, FichaAgenda, Industria, Infraestructura, InstalacionAgua, Nube, PoblacionEdad, PoblacionVeredas, PoseAuto, ProyeccionVereda, ProyectoZona, RedesAgua, RefPin, Rio, Senales, TraficoPeaje, TraficoRed } from '../../capas/tipos';
@@ -43,7 +44,7 @@ import { CapaRelieve } from '../../capas/relieve';
 import { CapaVias } from '../../capas/vias';
 import { CapaSenalizacion } from '../../capas/senalizacion';
 import { CapaAgua } from '../../capas/agua';
-import { CapaEdificios } from '../../capas/edificios';
+import { CapaEdificios, type AniosPrecalculados } from '../../capas/edificios';
 import { CapaIndustrias } from '../../capas/industrias';
 import { CapaEquipamientos } from '../../capas/equipamientos';
 import { CapaVegetacion } from '../../capas/vegetacion';
@@ -433,6 +434,12 @@ export class Mapa3dComponent implements AfterViewInit {
   calzadaUnion: Pick<CalzadaUnion, 'cortes'> | null = null;
   calzadaHilo: CalzadaEnHilo | null = null;
   pintarCalzada: (() => Promise<void>) | null = null;
+  /**
+   * T42 · Con teselas, el catastro completo (contornos de cada construcción) no se baja al abrir: lo piden las cajas de
+   * la cámara y del carro y las luces de noche (capas/teselas3d.ts). Sin teselas, o si el precálculo de años no casa,
+   * ya está cargado y esto no hace nada.
+   */
+  cargarCatastro: () => Promise<void> = () => Promise.resolve();
   mallasSenalizacion: THREE.Mesh[] = [];
   autos: Auto[] = [];
   fabricas: FabricaMapa[] = [];
@@ -743,6 +750,13 @@ export class Mapa3dComponent implements AfterViewInit {
     });
     this.destroyRef.onDestroy(() => subNav.unsubscribe());
 
+    // T42: con teselas (lo normal; ?tiles=0 vuelve al modo anterior) el catastro, las cercas, el tráfico y las parcelas
+    // no se piden ni se arman al abrir: el año sale de un precálculo y lo demás llega cuando la cámara se acerca
+    const teselas = this.capaTeselas3d.activa;
+    const catastro = () => this.http.get<Compacto>(`data/mapa3d/catastro-ordenado-${ID_MUNICIPIO}.json`).pipe(
+      catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-asentado-${ID_MUNICIPIO}.json`)),
+      catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-${ID_MUNICIPIO}.json`)), catchError(() => of(null)));
+    const pedirCercas = () => this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null)));
     const fuentes = {
       relieve: this.http.get<Relieve>(`data/mapa3d/relieve-${ID_MUNICIPIO}.json`),
       muni: this.mapa.municipios$,
@@ -753,9 +767,9 @@ export class Mapa3dComponent implements AfterViewInit {
       viasEstado: this.capaTeselas3d.activa ? of(null) : this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       // el catastro ordenado (sin duplicados, con muros libres y la puerta de cada casa) sale del asentado, que trae las casas
       // alineadas con su calle y el piso al nivel de la acera; si faltan, el crudo
-      edificios: this.http.get<Compacto>(`data/mapa3d/catastro-ordenado-${ID_MUNICIPIO}.json`).pipe(
-        catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-asentado-${ID_MUNICIPIO}.json`)),
-        catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-${ID_MUNICIPIO}.json`)), catchError(() => of(null))),
+      edificios: teselas ? of(null) : catastro(),
+      // T42: qué construcciones van en cada año, sin el catastro (si no casa con él, se baja el catastro)
+      anios: teselas ? this.http.get<AniosPrecalculados>('data/mapa3d/teselas/anios.json').pipe(catchError(() => of(null))) : of(null),
       // T9: .bin (utils/vias-binario.ts) o, si falta, el JSON
       rasante: cargarRasante(this.http, ID_MUNICIPIO),
       // T41 (?tiles=1): la calzada viene horneada en las teselas; su unión no se baja
@@ -768,7 +782,7 @@ export class Mapa3dComponent implements AfterViewInit {
       zonasPlan: this.datos.obtener<ZonasPlan>(`data/plan/${CODIGO_DANE}-zonas.json`).pipe(catchError(() => of(null))),
       jardines: this.jardines.cargar(this.http, ID_MUNICIPIO),
       // en modo ligero no hay cercas: ni se descargan
-      cercas: this.ligero ? of(null) : this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      cercas: this.ligero || teselas ? of(null) : pedirCercas(),
       cantera: this.http.get<DatosCantera>(`data/mapa3d/cantera-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       senales: this.http.get<Senales>(`data/mapa3d/senales-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasMeta: this.http.get<ViasMeta>(`data/mapa3d/vias-meta-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
@@ -788,7 +802,7 @@ export class Mapa3dComponent implements AfterViewInit {
       [k, (o as Observable<unknown>).pipe(tap({ complete: () => { this.medir.fuente(k); this.avanzar(++descargadas / total * 30); } }))])) as unknown as typeof fuentes;
     // al salir del mapa a media carga, las descargas pendientes se cancelan (antes seguían bajando datos que ya no se usan)
     forkJoin(contadas).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, equipamientos, industriasCat, tanques, infra, instalaciones }) => {
+      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, anios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, equipamientos, industriasCat, tanques, infra, instalaciones }) => {
         if (this.destruido) return;   // se salió del mapa antes de que terminara la descarga
         this.medir.datos();
         try {
@@ -831,7 +845,6 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           this.viasMeta = viasMeta;
           this.catastroVias = edificios;
-          const teselas = this.capaTeselas3d.activa;   // T41: lo horneado no se arma
           if (vias?.v) {
             if (!teselas) { await this.capaVias.construirVias(vias); if (this.destruido) return; }
             this.holguraConduccion = this.capaVias.medirVias(vias);
@@ -855,7 +868,8 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('señales');
           if (cauces?.c) this.capaCielo.construirPajaros(cauces);
           this.medir.hasta('pájaros');
-          if (vias?.v) this.capaTrafico.construirTrafico(vias);
+          // T42: con teselas, el tráfico se arma cuando la cámara se acerca (desde la vista inicial no se ve)
+          if (vias?.v && !teselas) this.capaTrafico.construirTrafico(vias);
           this.avanzar(68);
           this.medir.hasta('tráfico');
           this.presentarCapas('Levantando fábricas y equipamientos');
@@ -879,14 +893,40 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('pines y balizas');
           this.presentarCapas('Ordenando el catastro');
           if (await this.ceder()) return;
-          this.edificiosBase = await this.capaEdificios.sinIndustrias(edificios, vias);
+          // T42: el catastro completo (cajas de cámara y del carro, luces de noche) se pide bajo demanda; si el precálculo de
+          // años no casa con él, se baja ya y todo va como antes
+          let cat = edificios;
+          const filtrarCatastro = async (e: Compacto | null) => { this.catastroVias = e; this.edificiosBase = await this.capaEdificios.sinIndustrias(e, vias); };
+          if (teselas) {
+            this.poblacion = poblacion;
+            this.edad = edad;
+            const motivo = this.capaEdificios.motivoAnios(anios, VERSIONES_DATOS[`data/mapa3d/catastro-ordenado-${ID_MUNICIPIO}.json`]);
+            if (motivo) {
+              console.warn(`[mapa3d] ${motivo}: se baja el catastro para el año`);
+              cat = await firstValueFrom(catastro());
+              if (this.destruido) return;
+              await filtrarCatastro(cat);
+            } else {
+              this.capaEdificios.aniosPrecalculados = anios;
+              let pedido: Promise<void> | null = null;
+              this.cargarCatastro = () => pedido ??= firstValueFrom(catastro()).then(e => (this.destruido ? undefined : filtrarCatastro(e)));
+            }
+          } else {
+            await filtrarCatastro(cat);
+            // T42 · scripts/precalcular_anios.py (con ?tiles=0&precalcular=anios) lo guarda en data/mapa3d/teselas/anios.json
+            if (new URLSearchParams(location.search).get('precalcular') === 'anios') {
+              (window as unknown as { __anios: unknown }).__anios = {
+                ...this.capaEdificios.precalculoAnios(), catastro: VERSIONES_DATOS[`data/mapa3d/catastro-ordenado-${ID_MUNICIPIO}.json`] ?? null,
+              };
+            }
+          }
           if (this.destruido) return;
           this.avanzar(80);
           this.medir.hasta('edificios: quitar industrias');
           this.presentarCapas('Levantando los edificios');
           this.poblacion = poblacion;
           this.edad = edad;
-          this.hayPoblacion.set(!!(edificios?.e && poblacion));
+          this.hayPoblacion.set(!!((cat?.e || this.capaEdificios.aniosPrecalculados) && poblacion));
           let dibujados: Compacto | null;
           if (teselas) {
             // T41: las construcciones llegan en las teselas; aquí solo qué se ve en el año y las cajas de cada una
@@ -914,12 +954,20 @@ export class Mapa3dComponent implements AfterViewInit {
           await this.jardines.construir(jardines, this.entornoEspacio);
           if (this.destruido) return;
           this.medir.hasta('jardines');
-          this.capaEdificios.construirCercas(cercas);
+          if (!teselas) this.capaEdificios.construirCercas(cercas);
           this.piscinas.construir(piscinas, this.entornoEspacio);
           this.medir.hasta('piscinas (y cercas: solo programar)');
           this.canchas.construir(canchas, this.entornoEspacio);
           this.medir.hasta('canchas');
-          this.parcelas.construir(parcelas, this.entornoEspacio);
+          if (!teselas) this.parcelas.construir(parcelas, this.entornoEspacio);
+          // T42: lo que solo se ve de cerca llega cuando la cámara se acerca (capas/teselas3d.ts › alAcercarse)
+          if (teselas) {
+            this.capaTeselas3d.alAcercarse('tráfico', () => { if (vias?.v) this.capaTrafico.construirTrafico(vias); });
+            this.capaTeselas3d.alAcercarse('parcelas', () => this.parcelas.construir(parcelas, this.entornoEspacio));
+            if (!this.ligero) {
+              this.capaTeselas3d.alAcercarse('cercas', () => firstValueFrom(pedirCercas()).then(c => { if (!this.destruido) this.capaEdificios.construirCercas(c); }));
+            }
+          }
           this.avanzar(94);
           this.medir.hasta('parcelas');
           if (!teselas) {

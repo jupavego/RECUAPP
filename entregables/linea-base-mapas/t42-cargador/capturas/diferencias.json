@@ -1,0 +1,34 @@
+{
+ "escritorio-3d-01-general": {
+  "diferencia_media": 12.73,
+  "pixeles_que_cambian": 0.203
+ },
+ "escritorio-3d-02-parque-catedral": {
+  "diferencia_media": 3.76,
+  "pixeles_que_cambian": 0.0436
+ },
+ "escritorio-3d-04-peaje-trapiche": {
+  "diferencia_media": 3.81,
+  "pixeles_que_cambian": 0.0408
+ },
+ "escritorio-3d-05-cantera": {
+  "diferencia_media": 4.62,
+  "pixeles_que_cambian": 0.0591
+ },
+ "escritorio-3d-07-noche": {
+  "diferencia_media": 1.94,
+  "pixeles_que_cambian": 0.0122
+ },
+ "escritorio-3d-08-calle-parque": {
+  "diferencia_media": 3.73,
+  "pixeles_que_cambian": 0.0441
+ },
+ "escritorio-inicial": {
+  "diferencia_media": 12.74,
+  "pixeles_que_cambian": 0.2012
+ },
+ "movil-inicial": {
+  "diferencia_media": 13.46,
+  "pixeles_que_cambian": 0.1948
+ }
+}

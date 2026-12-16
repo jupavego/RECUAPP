@@ -35,6 +35,18 @@ const TINACO_NEGRO = new THREE.Color('#1d1f22'), TINACO_AZUL = new THREE.Color('
 const FACTOR_VIVIENDAS = 1.15;
 /** Huellas (m²) que cuentan como vivienda; las menores son casetas y las mayores, bodegas, que se dejan tal cual. */
 const AREA_VIVIENDA: [number, number] = [30, 250];
+
+/** T42 · Versión del precálculo de años (subirla si cambia la regla de `clasificar`). */
+export const VERSION_ANIOS = 1;
+/** data/mapa3d/teselas/anios.json: lo que decide qué construcciones van en cada año, por índice en `edificiosBase`. */
+export interface AniosPrecalculados {
+  version: number;
+  /** huella del catastro (VERSIONES_DATOS) con la que se calculó */
+  catastro: string;
+  /** construcciones en `edificiosBase` (el catastro sin industrias) */
+  base: number;
+  veredas: { id: number; nombre: string | null; chicas: number[]; candidatas: number[] }[];
+}
 /** Una huella rural de este tamaño (m²) o mayor, de uno o dos pisos y sin otro uso, es una bodega: cubierta de lámina en vez de teja. */
 const AREA_BODEGA = 350;
 /** Pared bajo el piso de una casa en ladera (contención entre la acera y el terreno más bajo): piedra oscura, para que no se lea como un piso más. */
@@ -131,6 +143,18 @@ export class CapaEdificios {
    * casetas se quitan y las bodegas y demás edificios grandes se conservan. Fuera de las veredas no se toca nada.
    */
   private ajustarAPoblacion(edificios: number[][], k: number, datos: PoblacionVeredas, anio: number, origen?: number[]): Set<number> {
+    const cupo = this.cuposDelAnio(datos, anio);
+    const quitar = new Set<number>();
+    for (const [id, g] of this.clasificar(edificios, k, origen)) {
+      if (!cupo.has(id)) continue;
+      for (const n of g.chicas) quitar.add(n);
+      for (const n of g.candidatas.slice(cupo.get(id)!)) quitar.add(n);
+    }
+    return quitar;
+  }
+
+  /** Cupo de viviendas de cada vereda (índice en `piezas`) en el año; deja la estimación de la ficha en `datosPorVereda`. */
+  private cuposDelAnio(datos: PoblacionVeredas, anio: number): Map<number, number> {
     const norma = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
     const cupo = new Map<number, number>();
     this.c.datosPorVereda.clear();
@@ -146,28 +170,78 @@ export class CapaEdificios {
       cupo.set(id, Math.round(estimadas * FACTOR_VIVIENDAS));
       this.c.datosPorVereda.set(id, { pob: actual, viv: estimadas });   // la ficha muestra la estimación, sin el margen
     }
-    const candidatas = new Map<number, [number, number][]>();   // vereda → [orden aleatorio, índice]
-    const quitar = new Set<number>();
+    return cupo;
+  }
+
+  /**
+   * Lo que no depende del año: por vereda (índice en `piezas`), las construcciones demasiado chicas para ser vivienda (se
+   * quitan si la vereda tiene cupo) y las candidatas en el orden fijo del sorteo (se dibujan las primeras del cupo). Lo
+   * demás (catastro urbano real, tejido urbano denso, bodegas y edificios grandes, fuera de las veredas) va siempre.
+   */
+  private clasificar(edificios: number[][], k: number, origen?: number[]): Map<number, { chicas: number[]; candidatas: number[] }> {
+    if (this.clasificacion?.de === edificios) return this.clasificacion.grupos;
+    const grupos = new Map<number, { chicas: number[]; orden: [number, number][] }>();   // vereda → chicas y [orden aleatorio, índice]
     edificios.forEach((e, n) => {
       if (origen?.[n] === 0) return;   // el catastro urbano es la ciudad real: se dibuja completo
       const anillo = this.c.desdeDeltas(e, k, 1);
       if (anillo.length < 3) return;
       const lon = anillo.reduce((a, q) => a + q[0], 0) / anillo.length, lat = anillo.reduce((a, q) => a + q[1], 0) / anillo.length;
       const id = this.c.idEn(lon, lat);
-      if (!cupo.has(id) || this.esUrbano(lon, lat)) return;   // el tejido urbano denso se dibuja completo
+      if (this.esUrbano(lon, lat)) return;   // el tejido urbano denso se dibuja completo
       const doble = anillo.reduce((a, q, i) => { const r = anillo[(i + 1) % anillo.length]; return a + q[0] * r[1] - r[0] * q[1]; }, 0);
       const area = Math.abs(doble) / 2 * this.c.mLon * this.c.mLat;
-      if (area < AREA_VIVIENDA[0]) quitar.add(n);
-      else if (area <= AREA_VIVIENDA[1]) {
-        const orden = (((n + 1) * 2654435761) >>> 0) % 1000003;
-        (candidatas.get(id) ?? candidatas.set(id, []).get(id)!).push([orden, n]);
-      }
+      const g = grupos.get(id) ?? grupos.set(id, { chicas: [], orden: [] }).get(id)!;
+      if (area < AREA_VIVIENDA[0]) g.chicas.push(n);
+      else if (area <= AREA_VIVIENDA[1]) g.orden.push([(((n + 1) * 2654435761) >>> 0) % 1000003, n]);
     });
-    for (const [id, lista] of candidatas) {
-      lista.sort((a, b) => a[0] - b[0]);
-      for (const [, n] of lista.slice(cupo.get(id)!)) quitar.add(n);
+    const salida = new Map<number, { chicas: number[]; candidatas: number[] }>();
+    for (const [id, g] of grupos) {
+      g.orden.sort((a, b) => a[0] - b[0]);
+      salida.set(id, { chicas: g.chicas, candidatas: g.orden.map(o => o[1]) });
     }
-    return quitar;
+    this.clasificacion = { de: edificios, grupos: salida };
+    return salida;
+  }
+  private clasificacion: { de: number[][]; grupos: Map<number, { chicas: number[]; candidatas: number[] }> } | null = null;
+
+  /**
+   * T42 · Qué construcciones van en cada año sin bajar el catastro (data/mapa3d/teselas/anios.json, que deja
+   * scripts/precalcular_anios.py con `?precalcular=anios`). Lo pone el mapa si el precálculo casa con el catastro y los
+   * nombres de las veredas; si no, el mapa baja el catastro y lo calcula como siempre.
+   */
+  aniosPrecalculados: AniosPrecalculados | null = null;
+
+  /** `?precalcular=anios`: la clasificación del catastro ya filtrado, con el nombre de cada vereda para comprobarla al cargar. */
+  precalculoAnios(): Omit<AniosPrecalculados, 'catastro'> | null {
+    const base = this.c.edificiosBase;
+    if (!base?.e) return null;
+    const veredas = [...this.clasificar(base.e, base.k, base.r)].sort((a, b) => a[0] - b[0])
+      .map(([id, g]) => ({ id, nombre: this.c.piezas[id]?.zona.n ?? null, chicas: g.chicas, candidatas: g.candidatas }));
+    return { version: VERSION_ANIOS, base: base.e.length, veredas };
+  }
+
+  /** ¿Sirve el precálculo con estas veredas? null si sí; si no, el motivo. */
+  motivoAnios(a: AniosPrecalculados | null, versionCatastro: string | undefined): string | null {
+    if (!a) return 'sin precálculo de años';
+    if (a.version !== VERSION_ANIOS) return 'versión del precálculo de años';
+    if (versionCatastro && a.catastro !== versionCatastro) return 'el catastro cambió después del precálculo de años';
+    for (const v of a.veredas) if ((this.c.piezas[v.id]?.zona.n ?? null) !== v.nombre) return `la vereda ${v.id} ya no es «${v.nombre}»`;
+    return null;
+  }
+
+  /** Lo mismo que `indicesParaAnio` sin el catastro, con el precálculo. */
+  private indicesDesdePrecalculo(a: AniosPrecalculados, anio: number): number[] {
+    if (!this.c.poblacion) return Array.from({ length: a.base }, (_, n) => n);
+    const cupo = this.cuposDelAnio(this.c.poblacion, anio);
+    const quitar = new Uint8Array(a.base);
+    for (const v of a.veredas) {
+      if (!cupo.has(v.id)) continue;
+      for (const n of v.chicas) quitar[n] = 1;
+      for (let i = cupo.get(v.id)!; i < v.candidatas.length; i++) quitar[v.candidatas[i]] = 1;
+    }
+    const out: number[] = [];
+    for (let n = 0; n < a.base; n++) if (!quitar[n]) out.push(n);
+    return out;
   }
 
   /** Edificios del año elegido (los originales si no hay datos de población). */
@@ -182,7 +256,8 @@ export class CapaEdificios {
   /** T41 · Índices en `edificiosBase` de las construcciones que se dibujan en el año (en orden), o null sin catastro. */
   indicesParaAnio(anio: number): number[] | null {
     const base = this.c.edificiosBase;
-    if (!base?.e) return null;
+    // T42: con teselas el catastro no se baja al abrir; el año sale del precálculo
+    if (!base?.e) return this.aniosPrecalculados ? this.indicesDesdePrecalculo(this.aniosPrecalculados, anio) : null;
     if (!this.c.poblacion) return base.e.map((_, n) => n);
     const quitar = this.ajustarAPoblacion(base.e, base.k, this.c.poblacion, anio, base.r);
     return base.e.flatMap((_, n) => (quitar.has(n) ? [] : [n]));

@@ -7,11 +7,12 @@ import { DISTANCIA_SOMBRAS } from './ambiente';
 /**
  * T41 · Mapa 3D desde teselas OGC 3D Tiles 1.1 + glTF (fase F9). Sucede a la prueba de T50 (`?tiles=poc`).
  *
- * Solo con `?tiles=…` en la dirección; sin el parámetro esta capa no hace nada y 3d-tiles-renderer ni se descarga.
+ * T42 · Es el modo normal: sin parámetro el mapa carga por teselas. `?tiles=0` vuelve al modo anterior (todo se arma en el
+ * navegador; 3d-tiles-renderer ni se descarga), como salida de emergencia mientras se prueba.
  * - `?tiles=volcar`: la escena se arma como siempre (las construcciones, con la unión de todos los años y las del año
  *   inicial primero: ver mapa3d.component) y, al terminar, `enviarVolcado()` manda las mallas tal como las armó el
  *   navegador, enteras y de todo el municipio, a scripts/t41_volcar.py, que las guarda para scripts/hornear_teselas.mjs.
- * - `?tiles=1`: las capas horneadas (vías, calzada, aceras y rayas; edificios, tejados y fachadas; árboles) **no se
+ * - sin parámetro (o `?tiles=1`): las capas horneadas (vías, calzada, aceras y rayas; edificios, tejados y fachadas; árboles) **no se
  *   arman**: llegan del árbol de teselas `data/mapa3d/teselas/tileset.json` con 3d-tiles-renderer, por niveles de detalle
  *   según la distancia. Lo demás (terreno, ríos, equipamientos, jardines…) se arma como hoy.
  *
@@ -29,8 +30,28 @@ export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edifici
 type Modo = 'teselas' | 'volcar' | null;
 
 export type EntornoTeselas3d = Pick<Mapa3dComponent,
-  'ambiente' | 'camara' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'construido' | 'controles' | 'destruido' |
-  'enCapa' | 'edificiosBase' | 'gruposCapa' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
+  'ambiente' | 'camara' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'conduciendo' | 'construido' |
+  'controles' | 'destruido' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'ligero' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
+
+/**
+ * T42 · Presupuesto del cargador por perfil: error en pantalla (px) con el que se refina una tesela y tope de la caché LRU
+ * (bytes de geometría de las teselas cargadas, como los cuenta 3d-tiles-renderer). Por encima de `minMB`, las teselas que
+ * la cámara ya no usa se sueltan; `maxMB` es el tope duro (solo lo pasa lo que la vista actual necesita a la vez).
+ * El error geométrico de cada nivel se calculó para 16 px en un lienzo de 900 px de alto (scripts/hornear_teselas.mjs).
+ * En el modo ligero de T15 (teléfonos y equipos de ≤ 4 GB) el lienzo es más alto en píxeles y la memoria es menos: se
+ * pide más error (las hojas aparecen más cerca) y la caché es más chica.
+ */
+export const PRESUPUESTO_TESELAS = {
+  escritorio: { errorTarget: 16, minMB: 160, maxMB: 256 },
+  ligero: { errorTarget: 24, minMB: 64, maxMB: 112 },
+} as const;
+
+/**
+ * T42 · Distancia de la cámara a su objetivo (m) por debajo de la cual se pide lo que solo se ve de cerca (tráfico, cercas,
+ * parcelas, el catastro para las cajas). Desde la vista inicial (~9,5 km) y la general (~8 km) no hace falta nada de eso;
+ * la vista de la cantera (~1,5 km) y la de noche (~1,7 km) ya lo piden. 3 km da margen: el nivel 3 entra a ~1,8 km.
+ */
+export const DISTANCIA_CERCA = 3000;
 
 /** Cómo se dibuja una malla horneada: lo que hace falta para rehacer el material de la app (nodo › extras.material). */
 export interface DescripcionMaterial {
@@ -57,10 +78,10 @@ export class CapaTeselas3d {
 
   readonly modo: Modo = (() => {
     const v = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('tiles');
-    return v === 'volcar' ? 'volcar' : v === '1' ? 'teselas' : null;
+    return v === 'volcar' ? 'volcar' : v === '0' ? null : 'teselas';
   })();
 
-  /** ?tiles=1: las capas horneadas no se arman, llegan en teselas */
+  /** lo normal (sin ?tiles=0): las capas horneadas no se arman, llegan en teselas */
   get activa(): boolean { return this.modo === 'teselas'; }
   /** ?tiles=volcar */
   get volcando(): boolean { return this.modo === 'volcar'; }
@@ -77,11 +98,12 @@ export class CapaTeselas3d {
   private datosEdificios: Promise<DatosEdificios | null> | null = null;
   /** las construcciones del año que se dibujan (para armar sus cajas cuando llegue edificios.json) */
   private indicesAnio: number[] | null = null;
-  /** se cumple con la primera vez que el cargador queda sin teselas pendientes (la vista inicial completa) */
-  private vistaInicial!: Promise<void>;
-  private finVistaInicial: () => void = () => {};
-  /** la vista inicial ya terminó (o pasaron 20 s): edificios.json se puede pedir */
-  private vistaLista = false;
+  /** se pidieron las cajas de las construcciones (catastro + edificios.json): de noche, de cerca o al conducir */
+  private cajasPedidas = false;
+  /** lo que se arma cuando la cámara se acerca por primera vez (T42), por nombre */
+  private readonly deCerca = new Map<string, () => unknown>();
+  /** nombre y momento (ms desde iniciar) de lo que ya se pidió al acercarse, para ?perf */
+  readonly pedidosDeCerca: { nombre: string; ms: number }[] = [];
   cifras: CifrasTeselas | null = null;
 
   // ───────────────────────── ?tiles=1 ─────────────────────────
@@ -94,10 +116,6 @@ export class CapaTeselas3d {
     if (!this.activa || this.tiles) return;
     const t0 = performance.now();
     this.cifras = { inicio: t0, tileset: 0, primeraTesela: 0, todas: 0, teselas: 0, bytes: 0, peticiones: 0, triangulos: 0, instancias: 0, llamadas: 0, geometriaMB: 0, reconectarMs: 0, filtrarMs: 0 };
-    this.vistaInicial = new Promise(r => { this.finVistaInicial = r; });
-    // edificios.json (techos para las cajas de cámara y las luces de noche) no hace falta para ver: se pide después de la vista
-    // inicial, o a los 20 s si las teselas no terminan
-    void Promise.race([this.vistaInicial, new Promise(r => setTimeout(r, 20000))]).then(() => { this.vistaLista = true; void this.armarCajas(); });
     const [{ TilesRenderer }, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
       import('3d-tiles-renderer/three'),
       import('three/examples/jsm/loaders/GLTFLoader.js'),
@@ -117,8 +135,14 @@ export class CapaTeselas3d {
     tiles.group.updateMatrixWorld(true);
     tiles.setCamera(this.c.camara);
     tiles.setResolutionFromRenderer(this.c.camara, this.c.renderer);
-    // el error geométrico de cada nivel ya está calculado para este umbral (scripts/hornear_teselas.mjs)
-    tiles.errorTarget = 16;
+    // T42: error en pantalla y caché LRU según el perfil
+    const p = this.c.ligero ? PRESUPUESTO_TESELAS.ligero : PRESUPUESTO_TESELAS.escritorio;
+    tiles.errorTarget = p.errorTarget;
+    tiles.lruCache.minBytesSize = p.minMB * 1048576;
+    tiles.lruCache.maxBytesSize = p.maxMB * 1048576;
+    // el tope lo dan los bytes: el número de teselas no limita (el municipio entero son 1.188)
+    tiles.lruCache.minSize = 0;
+    tiles.lruCache.maxSize = 10000;
     tiles.addEventListener('load-tileset', () => { if (!this.cifras!.tileset) this.cifras!.tileset = performance.now() - t0; });
     tiles.addEventListener('load-model', (e: { scene: THREE.Object3D }) => {
       const r0 = performance.now();
@@ -132,7 +156,6 @@ export class CapaTeselas3d {
     tiles.addEventListener('dispose-model', (e: { scene: THREE.Object3D }) => this.desconectar(e.scene));
     tiles.addEventListener('tiles-load-end', () => {
       this.cifras!.todas = performance.now() - t0;
-      this.finVistaInicial();
       this.pedirCuadro();
     });
     this.c.enCapa('teselas 3d/municipio', tiles.group);
@@ -145,8 +168,35 @@ export class CapaTeselas3d {
     if (!this.tiles) return;
     this.tiles.setResolutionFromRenderer(this.c.camara, this.c.renderer);
     this.tiles.update();
-    const cerca = this.c.camara.position.distanceTo(this.c.controles.target) < DISTANCIA_SOMBRAS;
+    const distancia = this.c.camara.position.distanceTo(this.c.controles.target);
+    const cerca = distancia < DISTANCIA_SOMBRAS;
     for (const m of this.sombraDeCerca) m.castShadow = cerca;
+    // T42: lo que hace falta de cerca, de noche o al conducir se pide la primera vez que hace falta
+    if (!this.c.construido) return;
+    const acercandose = distancia < DISTANCIA_CERCA || this.c.conduciendo() || this.c.eligiendoSalida();
+    if (!this.cajasPedidas && (acercandose || this.c.ambiente.ventanas > 0)) this.pedirCajas();
+    if (acercandose && this.deCerca.size) {
+      const ms = Math.round(performance.now() - (this.cifras?.inicio ?? 0));
+      for (const [nombre, armar] of this.deCerca) { this.pedidosDeCerca.push({ nombre, ms }); void armar(); }
+      this.deCerca.clear();
+      this.pedirCuadro();
+    }
+  }
+
+  /**
+   * T42 · Arma algo la primera vez que la cámara se acerca a menos de DISTANCIA_CERCA (o al conducir). Si ya está cerca,
+   * en el próximo cuadro.
+   */
+  alAcercarse(nombre: string, armar: () => unknown): void {
+    if (!this.activa) { void armar(); return; }
+    this.deCerca.set(nombre, armar);
+  }
+
+  /** Las cajas de las construcciones: el catastro (contornos) y edificios.json (techos), solo la primera vez. */
+  private pedirCajas(): void {
+    this.cajasPedidas = true;
+    this.pedidosDeCerca.push({ nombre: 'catastro y cajas', ms: Math.round(performance.now() - (this.cifras?.inicio ?? 0)) });
+    void this.armarCajas();
   }
 
   private pedirCuadro(): void {
@@ -168,14 +218,14 @@ export class CapaTeselas3d {
     if (!indices) return;
     this.indicesAnio = indices;
     this.ponerAnio(indices);
-    // si la vista inicial terminó antes de este paso, las cajas se arman ya
-    if (this.vistaLista) void this.armarCajas();
+    // si ya se pidieron (de noche, de cerca), las cajas se arman ya
+    if (this.cajasPedidas) void this.armarCajas();
   }
 
   /** Las cajas de las construcciones del año (y las luces de noche, que salen de ellas), con el techo de edificios.json. */
   private async armarCajas(): Promise<void> {
     if (!this.indicesAnio) return;
-    const datos = await this.cargarDatosEdificios();
+    const [datos] = await Promise.all([this.cargarDatosEdificios(), this.c.cargarCatastro()]);
     if (!datos || !this.indicesAnio || this.c.destruido) return;
     const base = this.c.edificiosBase?.e?.length ?? 0;
     if (datos.base !== base) console.warn(`[teselas3d] el catastro tiene ${base} construcciones y las teselas ${datos.base}: hay que volver a hornear`);
@@ -189,13 +239,13 @@ export class CapaTeselas3d {
     if (!indices) return;
     this.indicesAnio = indices;
     this.ponerAnio(indices);
-    // las cajas se rehacen si edificios.json ya llegó; si no, salen con el año nuevo cuando llegue
-    if (this.datosEdificios) await this.armarCajas();
+    // las cajas se rehacen si ya se pidieron; si no, salen con el año nuevo cuando hagan falta
+    if (this.cajasPedidas) await this.armarCajas();
     this.pedirCuadro();
   }
 
   private ponerAnio(indices: number[]): void {
-    const n = Math.max(this.c.edificiosBase?.e?.length ?? 0, ...indices.slice(-1).map(i => i + 1));
+    const n = Math.max(this.c.edificiosBase?.e?.length ?? this.c.capaEdificios.aniosPrecalculados?.base ?? 0, ...indices.slice(-1).map(i => i + 1));
     const v = new Uint8Array(n);
     for (const i of indices) v[i] = 1;
     this.visibles = v;
@@ -300,10 +350,25 @@ export class CapaTeselas3d {
     });
   }
 
-  /** Al soltar una tesela (LRU o al salir): lo demás lo libera el cargador (geometrías y materiales del glTF). */
+  /**
+   * Al soltar una tesela (LRU o al salir): las geometrías y los materiales del glTF los libera el cargador. Los búferes de
+   * instancias (matrices y colores de los árboles) no son de la geometría: el cargador no los suelta y quedarían en la GPU
+   * hasta perder el contexto, así que se sueltan aquí (InstancedMesh.dispose).
+   */
   private desconectar(escena: THREE.Object3D): void {
-    escena.traverse(o => { this.sombraDeCerca.delete(o as THREE.Mesh); this.conRasgo.delete(o as THREE.Mesh); });
+    escena.traverse(o => {
+      this.sombraDeCerca.delete(o as THREE.Mesh);
+      this.conRasgo.delete(o as THREE.Mesh);
+      const im = o as THREE.InstancedMesh;
+      if (im.isInstancedMesh) im.dispose();
+      const ud = o.userData as { indiceCompleto?: unknown; rasgos?: unknown };
+      ud.indiceCompleto = undefined;
+      ud.rasgos = undefined;
+    });
+    this.descargadas++;
   }
+  /** teselas soltadas por la caché (o al salir), para ?perf */
+  descargadas = 0;
 
   /** Construcción de las teselas bajo el rayo: su índice en `edificiosBase`, o null (clic por `_FEATURE_ID_0`). */
   edificioEnTeselas(rayo: THREE.Raycaster): { indice: number; distancia: number; punto: THREE.Vector3 } | null {
@@ -350,14 +415,30 @@ export class CapaTeselas3d {
     return this.cifras;
   }
 
+  /** Al salir del mapa (T6): el cargador suelta todas las teselas (geometrías, materiales, instancias) y las descargas. */
   liberar(): void {
     this.tiles?.dispose();
     this.tiles = null;
     this.sombraDeCerca.clear();
     this.conRasgo.clear();
+    this.deCerca.clear();
     for (const t of this.texturas.values()) t.dispose();
     this.texturas.clear();
+    for (const m of this.materiales.values()) m.dispose();
     this.materiales.clear();
+    this.datosEdificios = null;
+    this.indicesAnio = null;
+    this.visibles = null;
+  }
+
+  /** Memoria de la caché del cargador (bytes como los cuenta 3d-tiles-renderer) y teselas cargadas, para ?perf y las pruebas. */
+  memoria(): { cacheMB: number; topeMB: number; minMB: number; teselas: number; descargadas: number } | null {
+    if (!this.tiles) return null;
+    const lru = this.tiles.lruCache;
+    return {
+      cacheMB: +(lru.cachedBytes / 1048576).toFixed(1), topeMB: lru.maxBytesSize / 1048576, minMB: lru.minBytesSize / 1048576,
+      teselas: (this.tiles as unknown as { stats: { inCache: number } }).stats.inCache, descargadas: this.descargadas,
+    };
   }
 
   // ───────────────────────── ?tiles=volcar ─────────────────────────
