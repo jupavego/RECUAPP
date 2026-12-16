@@ -428,9 +428,12 @@
    "nota": "Mismos enteros que calzada-49.json (sin pérdida), en binario comprimido: es lo que pide el mapa 3D. El JSON queda como fuente de los scripts y respaldo si falta el .bin."
   },
   {
-   "archivo": "data/mapa3d/teselas-poc/*",
-   "capa": "Zona de prueba en OGC 3D Tiles 1.1 + glTF (T50): vías, calzada, aceras, edificios, fachadas y edificios públicos alrededor del parque principal",
-   "script": "scripts/hornear_teselas_poc.mjs (desde el volcado de ?tiles=volcar, capas/teselas3d.ts)",
+   "archivo": "data/mapa3d/teselas/*",
+   "capa": "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+   "script": "scripts/hornear_teselas.mjs (desde el volcado de ?tiles=volcar que hace scripts/t41_volcar.py, capas/teselas3d.ts)",
+   "usa": "prueba (solo con ?tiles=1 en el mapa 3D hasta T42; por eso no entra a los créditos en pantalla)",
+   "fecha_archivo": "2026-12-16",
+   "nota": "Geometría horneada de lo que ya arma el navegador con las capas de arriba (calzada, vías, catastro ordenado y asentado, jardines y árboles): mismas fuentes, sin datos nuevos. Los niveles gruesos son simplificaciones (volúmenes de edificios, cintas simplificadas, árboles reducidos). edificios.json guarda la altura del techo de cada construcción para colisiones y luces de noche.",
    "fuentes": [
     {
      "nombre": "OpenStreetMap (Overpass API)",
@@ -586,11 +589,17 @@
      "atribucion": "",
      "nota": "Codificador en el script de horneado; decodificador three/examples/jsm/libs/meshopt_decoder.module.js en el navegador.",
      "credito": "teselas3d"
+    },
+    {
+     "nombre": "Siembra de árboles y matas",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Puntos repartidos con semilla fija: decorativos."
     }
-   ],
-   "usa": "prueba (solo con ?tiles=poc en el mapa 3D; por eso no entra a los créditos en pantalla)",
-   "fecha_archivo": "2026-12-15",
-   "nota": "Geometría horneada de lo que ya arma el navegador con las capas de arriba (calzada, vías, catastro ordenado, sitios y puntos): mismas fuentes, sin datos nuevos. Prueba de concepto; T41 lo reemplaza con el generador completo."
+   ]
   },
   {
    "archivo": "data/mapa3d/cauces-49.json",
