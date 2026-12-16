@@ -339,7 +339,7 @@ export class CapaEquipamientos {
     const r = this.c.renderer.domElement.getBoundingClientRect();
     this.c.raycaster.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), this.c.camara);
     const hit = this.c.raycaster.intersectObject(malla)[0];
-    // T50 (?tiles=poc): dentro de la zona horneada el edificio llega en una tesela, con su rasgo (_FEATURE_ID_0) por vértice
+    // edificio público en una tesela, por su rasgo (_FEATURE_ID_0), como en la prueba de T50; en T41 no se hornean (da null)
     const enTesela = this.c.capaTeselas3d.equipEnTeselas(this.c.raycaster);
     let i: number, punto: THREE.Vector3;
     if (enTesela && (!hit || enTesela.distancia < hit.distance)) { i = enTesela.i; punto = enTesela.punto; }

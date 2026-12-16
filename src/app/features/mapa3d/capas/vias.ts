@@ -487,7 +487,7 @@ export class CapaVias {
   }
 
   /** Escalera: peldaños de concreto, dos por ciclo, con la huella clara y la contrahuella sombreada. */
-  private texturaEscalera(): THREE.CanvasTexture {
+  texturaEscalera(): THREE.CanvasTexture {
     const c = document.createElement('canvas');
     c.width = 32; c.height = 64;
     const x = c.getContext('2d')!;
@@ -498,6 +498,7 @@ export class CapaVias {
     x.fillRect(0, 5, 32, 4); x.fillRect(0, 37, 32, 4);
     x.fillStyle = '#6a665e'; x.fillRect(0, 0, 2, 64); x.fillRect(30, 0, 2, 64);
     const t = new THREE.CanvasTexture(c);
+    t.name = 'escalera';   // T41: las teselas piden la textura por su nombre
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapT = THREE.RepeatWrapping;
     return t;
@@ -675,7 +676,7 @@ export class CapaVias {
   }
 
   /** Grava con parches de asfalto (código IGAC 3306) o tierra con huellas y pasto al centro (3350). */
-  private texturaViaSinPavimento(tipo: 'mixta' | 'tierra'): THREE.CanvasTexture {
+  texturaViaSinPavimento(tipo: 'mixta' | 'tierra'): THREE.CanvasTexture {
     const W = 64, H = 128;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
@@ -705,6 +706,7 @@ export class CapaVias {
       x.fillRect(W / 2 - 4, 0, 8, H);
     }
     const t = new THREE.CanvasTexture(c);
+    t.name = `sin-pavimento-${tipo}`;   // T41: las teselas piden la textura por su nombre
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = this.c.renderer.capabilities.getMaxAnisotropy();
@@ -985,7 +987,7 @@ export class CapaVias {
   }
 
   /** Textura de asfalto con rayas: u cruza la vía y v avanza a lo largo (un ciclo por repetición). */
-  private texturaVia(tipo: 'principal' | 'local'): THREE.CanvasTexture {
+  texturaVia(tipo: 'principal' | 'local'): THREE.CanvasTexture {
     const W = 64, H = 128;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
@@ -1010,6 +1012,7 @@ export class CapaVias {
       x.fillRect(W / 2 - 1, 74, 2, 40);
     }
     const t = new THREE.CanvasTexture(c);
+    t.name = `via-${tipo}`;   // T41: las teselas piden la textura por su nombre
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = this.c.renderer.capabilities.getMaxAnisotropy();

@@ -1,92 +1,114 @@
 import * as THREE from 'three';
 import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
+import { urlDatos } from '../../../core/datos/url-datos';
+import { VERSIONES_DATOS } from '../../../core/datos/versiones-datos.generado';
+import { DISTANCIA_SOMBRAS } from './ambiente';
 
 /**
- * T50 · Prueba de concepto de OGC 3D Tiles 1.1 + glTF dentro de la escena del mapa 3D (fase F9, antes del generador T41).
+ * T41 · Mapa 3D desde teselas OGC 3D Tiles 1.1 + glTF (fase F9). Sucede a la prueba de T50 (`?tiles=poc`).
  *
  * Solo con `?tiles=…` en la dirección; sin el parámetro esta capa no hace nada y 3d-tiles-renderer ni se descarga.
- * - `?tiles=volcar`: la escena se arma como siempre y, al terminar, `volcar()` toma las mallas ya armadas de las capas que
- *   T40 manda hornear primero (vías, calzada, aceras, franjas, edificios, fachadas, edificios públicos) dentro de la ZONA
- *   (parque principal y manzanas alrededor) y las entrega crudas (JSON + binario) a scripts/t50_recibir_volcado.py, que
- *   las guarda para scripts/hornear_teselas_poc.mjs (glTF-Transform → GLB con meshopt + tileset.json).
- * - `?tiles=poc`: igual que hoy, pero dentro de la ZONA esas mallas se «degeneran» (sus triángulos quedan de área cero, sin
- *   mover índices ni rangos, así T13, el alzado y los rangos de los edificios públicos siguen valiendo) y en su lugar se
- *   cargan las teselas horneadas con 3d-tiles-renderer. Lo que no se horneó (terreno, jardines, árboles, señales, cercas…)
- *   sigue igual: así se ve si encaja.
+ * - `?tiles=volcar`: la escena se arma como siempre (las construcciones, con la unión de todos los años y las del año
+ *   inicial primero: ver mapa3d.component) y, al terminar, `enviarVolcado()` manda las mallas tal como las armó el
+ *   navegador, enteras y de todo el municipio, a scripts/t41_volcar.py, que las guarda para scripts/hornear_teselas.mjs.
+ * - `?tiles=1`: las capas horneadas (vías, calzada, aceras y rayas; edificios, tejados y fachadas; árboles) **no se
+ *   arman**: llegan del árbol de teselas `data/mapa3d/teselas/tileset.json` con 3d-tiles-renderer, por niveles de detalle
+ *   según la distancia. Lo demás (terreno, ríos, equipamientos, jardines…) se arma como hoy.
  *
- * El criterio de la zona es el mismo al volcar y al ocultar (centro del triángulo dentro de la caja): no hay costuras.
+ * Lo que se reconecta en cada tesela que llega: el material de la app por su descripción (nodo › extras.material: el del
+ * glTF es solo un color de reserva para otros visores), las sombras de cerca de edificios y árboles, el filtro del año
+ * (el rasgo de cada vértice, `_FEATURE_ID_0`, es el índice de la construcción en `edificiosBase`) y los colores de las
+ * instancias de los árboles.
  */
 
-/** centro de la zona de prueba: el parque principal (public/data/mapa3d/sitios-49.json) */
-export const ZONA_CENTRO = { lon: -75.446118, lat: 6.377512 };
-/** media anchura de la zona (m de escena): 400 × 400 m, partida en 2 × 2 teselas de 200 m */
-export const ZONA_RADIO = 200;
-/** grupos de capa (T12) que se hornean, en el orden de T40 */
-export const GRUPOS_HORNEAR = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'equipamientos'] as const;
+/** grupos de capa (T12) que se vuelcan, en el orden de T40 (los ríos se vuelcan para medir; aún se arman en la app) */
+export const GRUPOS_VOLCAR = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'ríos'] as const;
+/** grupos que con ?tiles=1 llegan en teselas (y no se arman) */
+export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles'] as const;
 
-type Modo = 'poc' | 'volcar' | null;
+type Modo = 'teselas' | 'volcar' | null;
 
 export type EntornoTeselas3d = Pick<Mapa3dComponent,
-  'aX' | 'aZ' | 'acolchar' | 'alzado' | 'camara' | 'capas' | 'construido' | 'destruido' | 'enCapa' | 'equipamientos' |
-  'gruposCapa' | 'inicioEquip' | 'mallasEdificios' | 'piezas' | 'registrarCapa' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
+  'ambiente' | 'camara' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'construido' | 'controles' | 'destruido' |
+  'enCapa' | 'edificiosBase' | 'gruposCapa' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
 
-/** Rasgo (objeto con identidad) de las teselas: su índice va en el atributo _FEATURE_ID_0 de cada vértice. */
-export interface RasgoTesela { tipo: 'equip'; clave: string; nombre: string; categoria: string; sitio: string | null }
-
-/** Cifras de la carga de la zona horneada (para el README de T50; con ?perf se leen desde window.__mapa3d). */
-export interface CifrasTeselas {
-  inicio: number; tileset: number; primeraTesela: number; todas: number;
-  teselas: number; bytes: number; triangulos: number; llamadas: number; geometriaMB: number;
-  ocultados: number; ocultarMs: number; reconectarMs: number;
-  /** cada tesela: cuándo terminó de bajar (resource timing) y cuándo quedó lista en la escena, ms desde `inicio` */
-  porTesela: { uri: string; bajada: number; lista: number }[];
+/** Cómo se dibuja una malla horneada: lo que hace falta para rehacer el material de la app (nodo › extras.material). */
+export interface DescripcionMaterial {
+  tipo: string; color: string | null; textura: string | null; colorVertices: boolean; planas: boolean;
+  transparente: boolean; opacidad: number; escribeProfundidad: boolean; doble: boolean; desfase: number | null;
+  alphaHash: boolean; orden: number; rol: string | null;
 }
 
-const enZona = (x: number, z: number, cx: number, cz: number) => Math.abs(x - cx) < ZONA_RADIO && Math.abs(z - cz) < ZONA_RADIO;
+/** Lo que el generador deja junto al tileset para las construcciones (edificios.json). */
+interface DatosEdificios { base: number; techos: (number | null)[] }
+
+/** Cifras de la carga por teselas (con ?perf se leen desde window.__mapa3d.capaTeselas3d.cifras). */
+export interface CifrasTeselas {
+  inicio: number; tileset: number; primeraTesela: number; todas: number;
+  teselas: number; bytes: number; peticiones: number; triangulos: number; instancias: number; llamadas: number; geometriaMB: number;
+  reconectarMs: number; filtrarMs: number;
+}
+
+/** Carpeta del tileset del municipio (scripts/hornear_teselas.mjs). */
+const CARPETA = 'data/mapa3d/teselas/';
 
 export class CapaTeselas3d {
   constructor(private readonly c: EntornoTeselas3d) {}
 
   readonly modo: Modo = (() => {
     const v = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('tiles');
-    return v === 'poc' || v === 'volcar' ? v : null;
+    return v === 'volcar' ? 'volcar' : v === '1' ? 'teselas' : null;
   })();
 
+  /** ?tiles=1: las capas horneadas no se arman, llegan en teselas */
+  get activa(): boolean { return this.modo === 'teselas'; }
+  /** ?tiles=volcar */
+  get volcando(): boolean { return this.modo === 'volcar'; }
+
   private tiles: import('3d-tiles-renderer/three').TilesRenderer | null = null;
-  private rasgos: RasgoTesela[] = [];
-  /** material de la app para cada clave «grupo/malla» (los de las mallas originales: niebla, sombras, noche, foto…) */
+  /** material de la app por firma de su descripción (compartido entre teselas: nunca lo libera el cargador) */
   private readonly materiales = new Map<string, THREE.Material>();
-  /** entradas del alzado de veredas (capas del componente) que trajo cada tesela, para quitarlas al soltarla */
-  private readonly capasDeTesela = new Map<THREE.Object3D, unknown[]>();
-  private readonly ocultadas = new WeakSet<THREE.BufferGeometry>();
-  /** mallas de edificios de las teselas: proyectan sombra solo de cerca, como las originales (ambiente.ts, actualizarSombras) */
-  private readonly sombraDeEdificio = new Set<THREE.Mesh>();
-  private cuadros = 0;
+  /** mallas que proyectan sombra solo de cerca, como hoy (ambiente.ts › actualizarSombras) */
+  private readonly sombraDeCerca = new Set<THREE.Mesh>();
+  /** mallas de construcciones de las teselas cargadas: su índice se filtra por el año */
+  private readonly conRasgo = new Set<THREE.Mesh>();
+  /** construcción visible en el año elegido, por su índice en `edificiosBase` (null: todas) */
+  private visibles: Uint8Array | null = null;
+  private datosEdificios: Promise<DatosEdificios | null> | null = null;
+  /** las construcciones del año que se dibujan (para armar sus cajas cuando llegue edificios.json) */
+  private indicesAnio: number[] | null = null;
+  /** se cumple con la primera vez que el cargador queda sin teselas pendientes (la vista inicial completa) */
+  private vistaInicial!: Promise<void>;
+  private finVistaInicial: () => void = () => {};
+  /** la vista inicial ya terminó (o pasaron 20 s): edificios.json se puede pedir */
+  private vistaLista = false;
   cifras: CifrasTeselas | null = null;
 
-  /** centro de la zona en la escena */
-  centro(): { x: number; z: number } {
-    return { x: this.c.aX(ZONA_CENTRO.lon), z: this.c.aZ(ZONA_CENTRO.lat) };
-  }
+  // ───────────────────────── ?tiles=1 ─────────────────────────
 
-  // ───────────────────────── ?tiles=poc ─────────────────────────
-
-  /** Al terminar de construir: oculta lo horneado dentro de la zona y empieza a cargar las teselas. */
+  /**
+   * Empieza a cargar el árbol de teselas. Se llama apenas hay relieve (T10): las teselas bajan y se decodifican mientras el
+   * navegador arma el resto de capas.
+   */
   async iniciar(): Promise<void> {
-    if (this.modo !== 'poc' || this.tiles) return;
+    if (!this.activa || this.tiles) return;
     const t0 = performance.now();
-    this.cifras = { inicio: t0, tileset: 0, primeraTesela: 0, todas: 0, teselas: 0, bytes: 0, triangulos: 0, llamadas: 0, geometriaMB: 0, ocultados: 0, ocultarMs: 0, reconectarMs: 0, porTesela: [] };
-    this.registrarMateriales();
-    this.ocultarOriginales();
-    this.cifras.ocultarMs = performance.now() - t0;
+    this.cifras = { inicio: t0, tileset: 0, primeraTesela: 0, todas: 0, teselas: 0, bytes: 0, peticiones: 0, triangulos: 0, instancias: 0, llamadas: 0, geometriaMB: 0, reconectarMs: 0, filtrarMs: 0 };
+    this.vistaInicial = new Promise(r => { this.finVistaInicial = r; });
+    // edificios.json (techos para las cajas de cámara y las luces de noche) no hace falta para ver: se pide después de la vista
+    // inicial, o a los 20 s si las teselas no terminan
+    void Promise.race([this.vistaInicial, new Promise(r => setTimeout(r, 20000))]).then(() => { this.vistaLista = true; void this.armarCajas(); });
     const [{ TilesRenderer }, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
       import('3d-tiles-renderer/three'),
       import('three/examples/jsm/loaders/GLTFLoader.js'),
       import('three/examples/jsm/libs/meshopt_decoder.module.js'),
     ]);
     if (this.c.destruido) return;
-    const url = new URL('data/mapa3d/teselas-poc/tileset.json', document.baseURI).href;
-    const tiles = new TilesRenderer(url);
+    const tiles = new TilesRenderer(new URL(CARPETA + 'tileset.json', document.baseURI).href);
+    // T11 · caché permanente: los GLB llevan la huella de su contenido en el nombre y se piden con la del tileset en ?v=
+    // (así caen en la regla «immutable» de /data/ con ?v=); solo tileset.json y edificios.json van en el manifiesto
+    const huella = VERSIONES_DATOS[CARPETA + 'tileset.json'];
+    if (huella) tiles.registerPlugin({ name: 'VERSION_DATOS', preprocessURL: (url: string) => (/[?&]v=/.test(url) ? url : `${url}${url.includes('?') ? '&' : '?'}v=${huella}`) });
     const cargador = new GLTFLoader(tiles.manager);
     cargador.setMeshoptDecoder(MeshoptDecoder);
     tiles.manager.addHandler(/\.(gltf|glb)$/g, cargador);
@@ -95,46 +117,36 @@ export class CapaTeselas3d {
     tiles.group.updateMatrixWorld(true);
     tiles.setCamera(this.c.camara);
     tiles.setResolutionFromRenderer(this.c.camara, this.c.renderer);
-    // el error geométrico del tileset ya está calculado para este umbral (scripts/hornear_teselas_poc.mjs)
+    // el error geométrico de cada nivel ya está calculado para este umbral (scripts/hornear_teselas.mjs)
     tiles.errorTarget = 16;
-    tiles.addEventListener('load-tileset', () => {
-      if (!this.cifras!.tileset) this.cifras!.tileset = performance.now() - t0;
-      const extras = (tiles.rootTileset as { extras?: { rasgos?: RasgoTesela[] } } | null)?.extras;
-      this.rasgos = extras?.rasgos ?? [];
-    });
-    tiles.addEventListener('load-model', (e: { scene: THREE.Object3D; tile: { content?: { uri?: string } } }) => {
+    tiles.addEventListener('load-tileset', () => { if (!this.cifras!.tileset) this.cifras!.tileset = performance.now() - t0; });
+    tiles.addEventListener('load-model', (e: { scene: THREE.Object3D }) => {
       const r0 = performance.now();
       this.reconectar(e.scene);
       const k = this.cifras!;
       k.reconectarMs += performance.now() - r0;
-      const uri = e.tile.content?.uri ?? '';
-      const red = (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).find(r => r.name.includes('/teselas-poc/' + uri));
-      k.porTesela.push({ uri, bajada: red ? red.responseEnd - t0 : -1, lista: performance.now() - t0 });
       k.teselas++;
       if (!k.primeraTesela) k.primeraTesela = performance.now() - t0;
       this.pedirCuadro();
     });
     tiles.addEventListener('dispose-model', (e: { scene: THREE.Object3D }) => this.desconectar(e.scene));
     tiles.addEventListener('tiles-load-end', () => {
-      // la última vez que la cola queda vacía (la primera llega con solo el tileset)
       this.cifras!.todas = performance.now() - t0;
-      this.medirCarga();
+      this.finVistaInicial();
       this.pedirCuadro();
     });
-    this.c.enCapa('teselas 3d/zona de prueba T50', tiles.group);
+    this.c.enCapa('teselas 3d/municipio', tiles.group);
     this.tiles = tiles;
     this.pedirCuadro();
   }
 
-  /** En cada cuadro, antes de dibujar: el árbol de teselas decide qué cargar y qué mostrar. */
+  /** En cada cuadro, antes de dibujar: el árbol decide qué cargar y qué mostrar; la sombra de cerca como hoy. */
   actualizar(): void {
     if (!this.tiles) return;
     this.tiles.setResolutionFromRenderer(this.c.camara, this.c.renderer);
     this.tiles.update();
-    const cerca = this.c.mallasEdificios[0]?.castShadow ?? false;
-    for (const m of this.sombraDeEdificio) m.castShadow = cerca;
-    // las fachadas se arman por lotes y los edificios se rehacen al cambiar de año: lo nuevo también se oculta en la zona
-    if (++this.cuadros % 60 === 0) this.ocultarOriginales();
+    const cerca = this.c.camara.position.distanceTo(this.c.controles.target) < DISTANCIA_SOMBRAS;
+    for (const m of this.sombraDeCerca) m.castShadow = cerca;
   }
 
   private pedirCuadro(): void {
@@ -142,260 +154,319 @@ export class CapaTeselas3d {
     this.c.sombraSucia = true;
   }
 
-  /** La clave de material es «grupo/nombre de la malla» (T12); el primero que aparece manda. */
-  private registrarMateriales(): void {
-    for (const g of GRUPOS_HORNEAR) {
-      this.c.gruposCapa.get(g)?.traverse(o => {
-        const m = o as THREE.Mesh;
-        if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh) return;
-        const clave = `${g}/${m.name}`;
-        if (!this.materiales.has(clave)) this.materiales.set(clave, Array.isArray(m.material) ? m.material[0] : m.material);
-      });
-    }
+  private cargarDatosEdificios(): Promise<DatosEdificios | null> {
+    return this.datosEdificios ??= fetch(urlDatos(CARPETA + 'edificios.json'))
+      .then(r => (r.ok ? r.json() as Promise<DatosEdificios> : null))
+      .catch(() => null);
   }
 
   /**
-   * Deja en área cero los triángulos de las capas horneadas cuyo centro cae en la zona. Con índice se repite el primer
-   * vértice (a, a, a); sin índice (edificios públicos) los otros dos toman la x/z del primero, así el alzado (que solo
-   * toca la Y) no los vuelve a abrir. No se mueve ningún índice, rango ni atributo de lugar.
+   * Las construcciones del año, sin armar mallas: qué rasgos se dibujan y las cajas de cada una (cámara, conducción y luces
+   * de noche), con el techo que dejó el generador. `indices`: las de `edificiosBase` que se dibujan, en orden.
    */
-  private ocultarOriginales(): void {
-    const { x: cx, z: cz } = this.centro();
-    let n = 0;
-    for (const g of GRUPOS_HORNEAR) {
-      this.c.gruposCapa.get(g)?.traverse(o => {
-        const m = o as THREE.Mesh;
-        if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh) return;
-        const geo = m.geometry;
-        if (this.ocultadas.has(geo)) return;
-        this.ocultadas.add(geo);
-        const pos = geo.getAttribute('position') as THREE.BufferAttribute, p = pos.array as Float32Array;
-        const idx = geo.index?.array as Uint16Array | Uint32Array | undefined;
-        const nt = idx ? idx.length / 3 : pos.count / 3;
-        let cambio = false;
-        for (let t = 0; t < nt; t++) {
-          const a = idx ? idx[t * 3] : t * 3, b = idx ? idx[t * 3 + 1] : t * 3 + 1, d = idx ? idx[t * 3 + 2] : t * 3 + 2;
-          const x = (p[a * 3] + p[b * 3] + p[d * 3]) / 3, z = (p[a * 3 + 2] + p[b * 3 + 2] + p[d * 3 + 2]) / 3;
-          if (!enZona(x, z, cx, cz)) continue;
-          if (idx) { idx[t * 3 + 1] = a; idx[t * 3 + 2] = a; }
-          else for (const v of [b, d]) { p[v * 3] = p[a * 3]; p[v * 3 + 2] = p[a * 3 + 2]; }
-          cambio = true; n++;
-        }
-        if (!cambio) return;
-        if (idx) geo.index!.needsUpdate = true; else pos.needsUpdate = true;
-      });
-    }
-    if (this.cifras) this.cifras.ocultados += n;
-    if (n) this.c.sombraSucia = true;
+  async edificios(indices: number[] | null): Promise<void> {
+    if (!indices) return;
+    this.indicesAnio = indices;
+    this.ponerAnio(indices);
+    // si la vista inicial terminó antes de este paso, las cajas se arman ya
+    if (this.vistaLista) void this.armarCajas();
+  }
+
+  /** Las cajas de las construcciones del año (y las luces de noche, que salen de ellas), con el techo de edificios.json. */
+  private async armarCajas(): Promise<void> {
+    if (!this.indicesAnio) return;
+    const datos = await this.cargarDatosEdificios();
+    if (!datos || !this.indicesAnio || this.c.destruido) return;
+    const base = this.c.edificiosBase?.e?.length ?? 0;
+    if (datos.base !== base) console.warn(`[teselas3d] el catastro tiene ${base} construcciones y las teselas ${datos.base}: hay que volver a hornear`);
+    this.c.capaEdificios.cajasDesdeTechos(this.indicesAnio, datos.techos);
+    if (this.c.ambiente.ventanas > 0) this.c.capaAmbiente.prepararLucesNoche();
+    this.pedirCuadro();
+  }
+
+  /** El deslizador de año: se filtran las construcciones de las teselas ya cargadas (y de las que lleguen). */
+  async cambiarAnio(indices: number[] | null): Promise<void> {
+    if (!indices) return;
+    this.indicesAnio = indices;
+    this.ponerAnio(indices);
+    // las cajas se rehacen si edificios.json ya llegó; si no, salen con el año nuevo cuando llegue
+    if (this.datosEdificios) await this.armarCajas();
+    this.pedirCuadro();
+  }
+
+  private ponerAnio(indices: number[]): void {
+    const n = Math.max(this.c.edificiosBase?.e?.length ?? 0, ...indices.slice(-1).map(i => i + 1));
+    const v = new Uint8Array(n);
+    for (const i of indices) v[i] = 1;
+    this.visibles = v;
+    const t0 = performance.now();
+    for (const m of this.conRasgo) this.filtrar(m);
+    if (this.cifras) this.cifras.filtrarMs += performance.now() - t0;
   }
 
   /**
-   * Lo que hay que reconectar en cada tesela que llega: material de la app (no el del glTF), nombres de los atributos
-   * propios, sombras y orden, y el alzado de veredas (sus vértices se registran como una capa más del componente).
+   * Deja en el índice de la malla solo los triángulos de las construcciones visibles en el año, en el mismo arreglo (al
+   * frente) y con el rango de dibujo recortado: sin búferes nuevos en la GPU. El índice completo queda en userData.
    */
+  private filtrar(m: THREE.Mesh): void {
+    const geo = m.geometry, idx = geo.index;
+    const f = rasgosDe(m);
+    if (!f || !idx) return;
+    const ud = m.userData as { indiceCompleto?: Uint16Array | Uint32Array };
+    const completo = ud.indiceCompleto ??= (idx.array as Uint16Array | Uint32Array).slice();
+    const destino = idx.array as Uint16Array | Uint32Array, vis = this.visibles;
+    let k = 0;
+    for (let t = 0; t < completo.length; t += 3) {
+      const a = completo[t];
+      if (vis && !vis[f[a]]) continue;
+      destino[k] = a; destino[k + 1] = completo[t + 1]; destino[k + 2] = completo[t + 2];
+      k += 3;
+    }
+    idx.needsUpdate = true;
+    geo.setDrawRange(0, k);
+  }
+
+  /** Material de la app para una malla horneada (uno por descripción, compartido entre teselas). */
+  private materialPara(clave: string, d: DescripcionMaterial, sinUV = false): THREE.Material | null {
+    const firma = clave.split('/')[0] + '|' + JSON.stringify(d) + (sinUV ? '|sin uv' : '');
+    const hecho = this.materiales.get(firma);
+    if (hecho) return hecho;
+    const grupo = clave.split('/')[0];
+    let mat: THREE.Material | null = null;
+    if (grupo === 'edificios' && d.textura === 'teja') mat = this.c.capaEdificios.materialTejado();
+    else if (grupo === 'edificios') mat = this.c.capaEdificios.materialEdificios();
+    else if (grupo === 'fachadas') mat = this.c.capaEdificios.materialFachadas();
+    else if (grupo === 'árboles') {
+      const m = this.c.capaVegetacion.materialesArboles();
+      mat = d.rol === 'materialBajas' ? m.materialBajas : d.rol === 'veladoUnaCara' ? m.veladoUnaCara : d.rol === 'veladoBajas' ? m.veladoBajas : m.material;
+    } else if (d.tipo === 'MeshBasicMaterial') {
+      // las cintas (capas/vias.ts › crearCinta): sin luz propia, con desfase de profundidad por orden y atenuadas de noche
+      // en el nivel 1 las cintas con textura llegan sin coordenadas: a esa distancia la textura se ve en su mip más chico, que
+      // es su color medio
+      const tex = d.textura ? this.textura(d.textura) : null, textura = sinUV ? null : tex;
+      const b = new THREE.MeshBasicMaterial({
+        color: textura ? '#ffffff' : tex ? colorMedio(tex) : (d.color ?? '#ffffff'), map: textura, side: d.doble ? THREE.DoubleSide : THREE.FrontSide,
+        transparent: d.transparente, opacity: d.opacidad, depthWrite: d.escribeProfundidad,
+        polygonOffset: d.desfase !== null, polygonOffsetFactor: d.desfase ?? 0, polygonOffsetUnits: d.desfase ?? 0,
+      });
+      this.c.capaAmbiente.registrarSinLuz(b);
+      mat = b;
+    }
+    if (mat) this.materiales.set(firma, mat);
+    return mat;
+  }
+
+  private readonly texturas = new Map<string, THREE.Texture>();
+  private textura(nombre: string): THREE.Texture | null {
+    const hecha = this.texturas.get(nombre);
+    if (hecha) return hecha;
+    const v = this.c.capaVias;
+    const t = nombre === 'via-principal' ? v.texturaVia('principal') : nombre === 'via-local' ? v.texturaVia('local')
+      : nombre === 'escalera' ? v.texturaEscalera() : nombre === 'sin-pavimento-mixta' ? v.texturaViaSinPavimento('mixta')
+      : nombre === 'sin-pavimento-tierra' ? v.texturaViaSinPavimento('tierra') : null;
+    if (t) this.texturas.set(nombre, t);
+    return t;
+  }
+
+  /** Lo que se reconecta en cada tesela que llega. */
   private reconectar(escena: THREE.Object3D): void {
     escena.traverse(o => {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
-      const ud = m.userData as { clave?: string; atributos?: Record<string, string>; sombra?: [boolean, boolean]; orden?: number };
-      const mat = ud.clave ? this.materiales.get(ud.clave) : undefined;
-      if (mat) m.material = mat;      // el del glTF se queda en el registro del cargador y se libera con la tesela
-      const geo = m.geometry;
+      const ud = m.userData as { clave?: string; material?: DescripcionMaterial; sombra?: [boolean, boolean]; atributos?: Record<string, string> };
+      if (!ud.clave || !ud.material) return;
+      // atributos propios: glTF exige _NOMBRE y GLTFLoader los pasa a minúsculas (_aluz → aLuz de las fachadas)
       for (const [gl, nombre] of Object.entries(ud.atributos ?? {})) {
-        const a = geo.getAttribute(gl);
-        if (a) { geo.setAttribute(nombre, a); geo.deleteAttribute(gl); }
+        const a = m.geometry.getAttribute(gl);
+        if (a) { m.geometry.setAttribute(nombre, a); m.geometry.deleteAttribute(gl); }
       }
+      const mat = this.materialPara(ud.clave, ud.material, !m.geometry.getAttribute('uv'));
+      if (mat) m.material = mat;      // el del glTF se queda en el registro del cargador y se libera con la tesela
+      m.renderOrder = ud.material.orden;
+      const grupo = ud.clave.split('/')[0];
       if (ud.sombra) { m.castShadow = ud.sombra[0]; m.receiveShadow = ud.sombra[1]; }
-      // la sombra de los edificios se enciende y se apaga con la distancia: el valor del volcado no sirve
-      if (ud.clave?.startsWith('edificios/')) this.sombraDeEdificio.add(m);
-      if (ud.orden) m.renderOrder = ud.orden;
-      const pieza = geo.getAttribute('_pieza') as THREE.BufferAttribute | undefined;
-      const peso = geo.getAttribute('_peso') as THREE.BufferAttribute | undefined;
-      if (pieza && peso) {
-        const pos = geo.getAttribute('position') as THREE.BufferAttribute;
-        this.c.registrarCapa(pos, pieza.array as Float32Array, peso.array as Float32Array);
-        const capa = this.c.capas[this.c.capas.length - 1];
-        // si hay veredas levantadas, la tesela llega a su altura (como las fachadas que llegan tarde)
-        this.c.alzado.forEach((alto, id) => {
-          if (!alto) return;
-          for (const k of capa.porPieza[id] ?? []) pos.setY(k, capa.base[k] + alto * capa.peso[k]);
-        });
-        pos.needsUpdate = true;
-        const lista = this.capasDeTesela.get(escena) ?? [];
-        lista.push(capa);
-        this.capasDeTesela.set(escena, lista);
-        geo.deleteAttribute('_pieza');
-        geo.deleteAttribute('_peso');
+      if (grupo === 'edificios' || grupo === 'árboles') this.sombraDeCerca.add(m);
+      const im = m as THREE.InstancedMesh;
+      if (im.isInstancedMesh && im.instanceColor && im.instanceColor.itemSize !== 3) {
+        // los colores de las instancias llegan en RGBA de 8 bits (alineados a 4 bytes): el sombreador de three los lee como RGB
+        const c = im.instanceColor, n = im.count, rgb = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) { rgb[i * 3] = c.getX(i); rgb[i * 3 + 1] = c.getY(i); rgb[i * 3 + 2] = c.getZ(i); }
+        im.instanceColor = new THREE.InstancedBufferAttribute(rgb, 3);
       }
-      this.c.acolchar(geo);
+      if (m.geometry.getAttribute('_feature_id_0') && (grupo === 'edificios' || grupo === 'fachadas')) {
+        this.conRasgo.add(m);
+        if (this.visibles) this.filtrar(m);
+      }
     });
   }
 
-  /** Al soltar una tesela (LRU o al salir): sus vértices dejan de estar en el alzado; lo demás lo libera el cargador. */
+  /** Al soltar una tesela (LRU o al salir): lo demás lo libera el cargador (geometrías y materiales del glTF). */
   private desconectar(escena: THREE.Object3D): void {
-    escena.traverse(o => this.sombraDeEdificio.delete(o as THREE.Mesh));
-    const lista = this.capasDeTesela.get(escena);
-    if (!lista) return;
-    this.c.capas = this.c.capas.filter(k => !lista.includes(k));
-    this.capasDeTesela.delete(escena);
+    escena.traverse(o => { this.sombraDeCerca.delete(o as THREE.Mesh); this.conRasgo.delete(o as THREE.Mesh); });
   }
 
-  /**
-   * Edificio público bajo el rayo en las teselas: índice en `equipamientos` (por la clave estable del rasgo, no por la
-   * posición en el arreglo) y distancia, o null.
-   */
-  equipEnTeselas(rayo: THREE.Raycaster): { i: number; distancia: number; punto: THREE.Vector3 } | null {
+  /** Construcción de las teselas bajo el rayo: su índice en `edificiosBase`, o null (clic por `_FEATURE_ID_0`). */
+  edificioEnTeselas(rayo: THREE.Raycaster): { indice: number; distancia: number; punto: THREE.Vector3 } | null {
     if (!this.tiles) return null;
     const hit = rayo.intersectObject(this.tiles.group, true).find(h => (h.object as THREE.Mesh).geometry?.getAttribute('_feature_id_0'));
     if (!hit || !hit.face) return null;
-    const fid = (hit.object as THREE.Mesh).geometry.getAttribute('_feature_id_0').getX(hit.face.a);
-    const r = this.rasgos[Math.round(fid)];
-    if (!r) return null;
-    const i = this.c.equipamientos.findIndex(e => claveEquip(e) === r.clave);
-    return i < 0 ? null : { i, distancia: hit.distance, punto: hit.point };
+    const f = rasgosDe(hit.object as THREE.Mesh)![hit.face.a];
+    return { indice: f, distancia: hit.distance, punto: hit.point };
   }
 
-  /** Triángulos, llamadas y memoria de geometría de las teselas visibles (para comparar con la zona armada hoy). */
+  /** Edificios públicos: no se hornean en T41 (se arman como hoy), así que el clic no pasa por las teselas. */
+  equipEnTeselas(_rayo: THREE.Raycaster): { i: number; distancia: number; punto: THREE.Vector3 } | null {
+    return null;
+  }
+
+  /** Triángulos, llamadas, instancias y memoria de geometría de las teselas visibles, y bytes bajados. */
   medirCarga(): CifrasTeselas | null {
     if (!this.tiles || !this.cifras) return null;
-    let tri = 0, llamadas = 0, bytes = 0;
+    let tri = 0, llamadas = 0, bytes = 0, inst = 0;
+    const vistas = new Set<THREE.BufferAttribute | THREE.InterleavedBuffer>();
     this.tiles.group.traverse(o => {
       const m = o as THREE.Mesh;
       if (!m.isMesh || !m.visible) return;
-      const geo = m.geometry;
-      tri += (geo.index ? geo.index.count : geo.getAttribute('position').count) / 3;
+      let p: THREE.Object3D | null = m;
+      while (p) { if (!p.visible) return; p = p.parent; }
+      const geo = m.geometry, im = m as THREE.InstancedMesh;
+      const t = (geo.index ? Math.min(geo.index.count, geo.drawRange.count) : geo.getAttribute('position').count) / 3;
+      tri += im.isInstancedMesh ? t * im.count : t;
+      if (im.isInstancedMesh) inst += im.count;
       llamadas++;
-      for (const a of Object.values(geo.attributes)) bytes += (a as THREE.BufferAttribute).array.byteLength;
+      for (const a of Object.values(geo.attributes) as (THREE.BufferAttribute | THREE.InterleavedBufferAttribute)[]) {
+        const k = (a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute ? (a as THREE.InterleavedBufferAttribute).data : a as THREE.BufferAttribute;
+        if (vistas.has(k)) continue;
+        vistas.add(k);
+        bytes += k.array.byteLength;
+      }
       if (geo.index) bytes += geo.index.array.byteLength;
+      if (im.isInstancedMesh) bytes += im.instanceMatrix.array.byteLength + (im.instanceColor?.array.byteLength ?? 0);
     });
-    const recursos = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
-    this.cifras.bytes = recursos.filter(r => r.name.includes('/teselas-poc/')).reduce((s, r) => s + (r.encodedBodySize || r.transferSize), 0);
-    Object.assign(this.cifras, { triangulos: tri, llamadas, geometriaMB: +(bytes / 1048576).toFixed(2) });
+    const recursos = (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).filter(r => r.name.includes('/' + CARPETA));
+    this.cifras.bytes = recursos.reduce((s, r) => s + (r.encodedBodySize || r.transferSize), 0);
+    this.cifras.peticiones = recursos.length;
+    Object.assign(this.cifras, { triangulos: tri, instancias: inst, llamadas, geometriaMB: +(bytes / 1048576).toFixed(2) });
     return this.cifras;
   }
 
   liberar(): void {
     this.tiles?.dispose();
     this.tiles = null;
-    this.capasDeTesela.clear();
-    this.sombraDeEdificio.clear();
+    this.sombraDeCerca.clear();
+    this.conRasgo.clear();
+    for (const t of this.texturas.values()) t.dispose();
+    this.texturas.clear();
     this.materiales.clear();
   }
 
   // ───────────────────────── ?tiles=volcar ─────────────────────────
 
   /**
-   * Las mallas de la zona tal como las armó el navegador, crudas: un manifiesto y un binario (Float32 por atributo,
-   * Uint32 para el índice). La Y sale sin alzado (la base del componente). Cada malla de cada tesela (2 × 2) va aparte.
+   * Manda a scripts/t41_volcar.py (solo en esta máquina) las mallas de GRUPOS_VOLCAR tal como las armó el navegador: un
+   * trozo binario por arreglo (Float32 por atributo, Uint32 por índice, matrices y colores de instancias) y al final el
+   * manifiesto. Las geometrías y matrices compartidas (las tres versiones de los árboles) van una vez.
    */
-  volcar(): { manifiesto: object; binario: ArrayBuffer } {
-    const { x: cx, z: cz } = this.centro();
-    const trozos: ArrayBuffer[] = [];
-    let largo = 0;
-    const guardar = (a: Float32Array | Uint32Array) => {
-      const desde = largo;
-      trozos.push(a.buffer.slice(a.byteOffset, a.byteOffset + a.byteLength) as ArrayBuffer);
-      largo += a.byteLength;
-      return desde;
+  async enviarVolcado(url = 'http://127.0.0.1:4239'): Promise<{ mallas: number; bytes: number }> {
+    let bytes = 0;
+    const mandar = async (a: Float32Array | Uint32Array): Promise<number> => {
+      const r = await fetch(`${url}/parte`, { method: 'POST', body: a.slice().buffer });
+      bytes += a.byteLength;
+      return ((await r.json()) as { desde: number }).desde;
     };
-    const rasgos: RasgoTesela[] = [], rasgoDe = new Map<string, number>();
+    const arbol = this.c.capaVegetacion.materialesArboles();
+    const rolArbol = new Map<THREE.Material, string>(Object.entries(arbol).map(([k, v]) => [v as THREE.Material, k]));
+    const geometrias = new Map<unknown, number>(), listaGeo: object[] = [];
+    const instancias = new Map<unknown, number>(), listaInst: object[] = [];
     const mallas: object[] = [];
-    const capaDe = new Map(this.c.capas.map(k => [k.atributo, k]));
-    for (const g of GRUPOS_HORNEAR) {
-      this.c.gruposCapa.get(g)?.traverse(o => {
-        const m = o as THREE.Mesh;
-        if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh) return;
-        const geo = m.geometry, pos = geo.getAttribute('position') as THREE.BufferAttribute;
-        const idx = geo.index;
-        const nt = idx ? idx.count / 3 : pos.count / 3;
-        const capa = capaDe.get(pos);
-        const pieza = capa ? new Float32Array(pos.count).fill(-1) : null;
-        if (capa) capa.porPieza.forEach((ks, id) => { for (const k of ks) pieza![k] = id; });
-        // rasgo (edificio público) de cada vértice: los rangos `inicioEquip` de la malla sin índice
-        let rasgoV: Float32Array | null = null;
-        if (g === 'equipamientos' && this.c.inicioEquip.length) {
-          rasgoV = new Float32Array(pos.count);
-          let i = 0;
-          for (let k = 0; k < pos.count; k++) {
-            while (i + 1 < this.c.inicioEquip.length && this.c.inicioEquip[i + 1] <= k) i++;
-            const e = this.c.equipamientos[i];
-            const clave = e ? claveEquip(e) : '';
-            let f = rasgoDe.get(clave);
-            if (f === undefined) {
-              f = rasgos.length;
-              rasgoDe.set(clave, f);
-              rasgos.push({ tipo: 'equip', clave, nombre: e?.datos.p.n ?? '', categoria: e?.datos.p.c ?? '', sitio: e?.sitio ?? null });
-            }
-            rasgoV[k] = f;
+    const atributos = async (geo: THREE.BufferGeometry, ignorar: string[] = []) => {
+      const out: Record<string, object> = {};
+      for (const [nombre, attr] of Object.entries(geo.attributes) as [string, THREE.BufferAttribute][]) {
+        if (ignorar.includes(nombre) || (attr as unknown as THREE.InstancedBufferAttribute).isInstancedBufferAttribute) continue;
+        const n = attr.itemSize, datos = new Float32Array(attr.count * n);
+        for (let v = 0; v < attr.count; v++) for (let q = 0; q < n; q++) datos[v * n + q] = attr.getComponent(v, q);
+        out[nombre] = { n, desde: await mandar(datos), cuenta: attr.count };
+      }
+      const idx = geo.index ? Uint32Array.from(geo.index.array as ArrayLike<number>) : Uint32Array.from({ length: geo.getAttribute('position').count }, (_, i) => i);
+      return { atributos: out, indice: { desde: await mandar(idx), cuenta: idx.length } };
+    };
+    for (const g of GRUPOS_VOLCAR) {
+      const lista: THREE.Mesh[] = [];
+      this.c.gruposCapa.get(g)?.traverse(o => { if ((o as THREE.Mesh).isMesh) lista.push(o as THREE.Mesh); });
+      for (const m of lista) {
+        const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial;
+        const desc: DescripcionMaterial = {
+          tipo: mat.type, color: mat.color ? '#' + mat.color.getHexString() : null, textura: mat.map ? (mat.map.name || (mat === this.c.capaEdificios.materialTejado() ? 'teja' : '?')) : null,
+          colorVertices: !!mat.vertexColors, planas: !!mat.flatShading, transparente: mat.transparent, opacidad: mat.opacity,
+          escribeProfundidad: mat.depthWrite, doble: mat.side === THREE.DoubleSide, desfase: mat.polygonOffset ? mat.polygonOffsetFactor : null,
+          alphaHash: !!mat.alphaHash, orden: m.renderOrder, rol: rolArbol.get(mat) ?? null,
+        };
+        const base = { grupo: g, nombre: m.name, clave: `${g}/${m.name}`, material: desc, sombra: [m.castShadow, m.receiveShadow] };
+        const im = m as THREE.InstancedMesh;
+        if (im.isInstancedMesh) {
+          if (m.name === 'bloque lejano') continue;          // copia de las teselas lejanas (las mismas instancias)
+          const posArr = m.geometry.getAttribute('position').array;
+          let gi = geometrias.get(posArr);
+          if (gi === undefined) {
+            gi = listaGeo.length;
+            geometrias.set(posArr, gi);
+            listaGeo.push(await atributos(m.geometry, ['aZona', 'aPeso']));
           }
+          let ii = instancias.get(im.instanceMatrix.array);
+          if (ii === undefined) {
+            ii = listaInst.length;
+            instancias.set(im.instanceMatrix.array, ii);
+            const matrices = (im.instanceMatrix.array as Float32Array).subarray(0, im.count * 16);
+            const colores = im.instanceColor ? (im.instanceColor.array as Float32Array).subarray(0, im.count * 3) : null;
+            listaInst.push({ cuenta: im.count, matrices: await mandar(matrices), colores: colores ? await mandar(colores) : null });
+          }
+          mallas.push({ ...base, tipo: 'instancias', geometria: gi, instancias: ii, nivel: m.name.replace('tesela ', '') });
+        } else {
+          mallas.push({ ...base, tipo: 'malla', ...(await atributos(m.geometry)) });
         }
-        // triángulos de cada tesela (0: x<cx z<cz, 1: x≥cx, 2: z≥cz, 3: ambos)
-        const porCelda: number[][] = [[], [], [], []];
-        for (let t = 0; t < nt; t++) {
-          const a = idx ? idx.getX(t * 3) : t * 3, b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1, d = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
-          const x = (pos.getX(a) + pos.getX(b) + pos.getX(d)) / 3, z = (pos.getZ(a) + pos.getZ(b) + pos.getZ(d)) / 3;
-          if (!enZona(x, z, cx, cz)) continue;
-          porCelda[(x >= cx ? 1 : 0) + (z >= cz ? 2 : 0)].push(a, b, d);
-        }
-        const mat = Array.isArray(m.material) ? m.material[0] : m.material;
-        porCelda.forEach((vs, celda) => {
-          if (!vs.length) return;
-          const nuevo = new Map<number, number>(), orden: number[] = [];
-          const indice = new Uint32Array(vs.length);
-          vs.forEach((v, j) => {
-            let w = nuevo.get(v);
-            if (w === undefined) { w = orden.length; nuevo.set(v, w); orden.push(v); }
-            indice[j] = w;
-          });
-          const atributos: Record<string, object> = {};
-          for (const [nombre, attr] of Object.entries(geo.attributes) as [string, THREE.BufferAttribute][]) {
-            const n = attr.itemSize, datos = new Float32Array(orden.length * n);
-            orden.forEach((v, j) => {
-              for (let q = 0; q < n; q++) datos[j * n + q] = attr.getComponent(v, q);
-              if (nombre === 'position' && capa) datos[j * n + 1] = capa.base[v];
-            });
-            atributos[nombre] = { n, normalizado: attr.normalized, desde: guardar(datos), cuenta: orden.length };
-          }
-          if (capa && pieza) {
-            atributos['_pieza'] = { n: 1, desde: guardar(Float32Array.from(orden, v => pieza[v])), cuenta: orden.length };
-            atributos['_peso'] = { n: 1, desde: guardar(Float32Array.from(orden, v => capa.peso[v])), cuenta: orden.length };
-          }
-          if (rasgoV) atributos['_feature_id_0'] = { n: 1, desde: guardar(Float32Array.from(orden, v => rasgoV![v])), cuenta: orden.length };
-          const color = (mat as THREE.MeshStandardMaterial).color;
-          mallas.push({
-            grupo: g, nombre: m.name, clave: `${g}/${m.name}`, celda,
-            material: {
-              tipo: mat.type, color: color ? '#' + color.getHexString() : null, mapa: !!(mat as THREE.MeshStandardMaterial).map,
-              colorVertices: !!(mat as THREE.MeshStandardMaterial).vertexColors, transparente: mat.transparent, opacidad: mat.opacity,
-              doble: mat.side === THREE.DoubleSide,
-            },
-            sombra: [m.castShadow, m.receiveShadow], orden: m.renderOrder,
-            atributos, indice: { desde: guardar(indice), cuenta: indice.length },
-          });
-        });
-      });
+      }
     }
-    const binario = new Uint8Array(largo);
-    let o = 0;
-    for (const t of trozos) { binario.set(new Uint8Array(t), o); o += t.byteLength; }
+    const datosEdif = this.c.capaEdificios.volcado;
     const manifiesto = {
-      zona: { centro: ZONA_CENTRO, radio: ZONA_RADIO, escena: { x: cx, z: cz } },
-      grupos: GRUPOS_HORNEAR, rasgos, mallas,
+      grupos: GRUPOS_VOLCAR, mallas, geometrias: listaGeo, instancias: listaInst,
+      edificios: { base: this.c.edificiosBase?.e?.length ?? 0, techos: datosEdif ? Array.from(datosEdif.techos, t => (Number.isFinite(t) ? Math.round(t * 100) / 100 : null)) : [] },
       volcado: new Date().toISOString(),
     };
-    return { manifiesto, binario: binario.buffer };
-  }
-
-  /** Manda el volcado a scripts/t50_recibir_volcado.py (solo en desarrollo, en esta máquina). */
-  async enviarVolcado(url = 'http://127.0.0.1:4239'): Promise<{ mallas: number; bytes: number }> {
-    const { manifiesto, binario } = this.volcar();
     await fetch(`${url}/volcado.json`, { method: 'POST', body: JSON.stringify(manifiesto) });
-    await fetch(`${url}/volcado.bin`, { method: 'POST', body: binario });
-    return { mallas: (manifiesto as { mallas: unknown[] }).mallas.length, bytes: binario.byteLength };
+    return { mallas: mallas.length, bytes };
   }
+}
+
+/**
+ * Rasgo de cada vértice (`_FEATURE_ID_0`, Uint16): llega en un búfer intercalado (glTF alinea cada elemento a 4 bytes),
+ * así que se copia una vez a un arreglo propio, guardado en la malla.
+ */
+function rasgosDe(m: THREE.Mesh): Uint16Array | null {
+  const ud = m.userData as { rasgos?: Uint16Array };
+  if (ud.rasgos) return ud.rasgos;
+  const a = m.geometry.getAttribute('_feature_id_0');
+  if (!a) return null;
+  const out = new Uint16Array(a.count);
+  for (let i = 0; i < a.count; i++) out[i] = a.getX(i);
+  return ud.rasgos = out;
 }
 
 /** Identidad estable de un edificio público: categoría y nombre del punto (no su posición en el arreglo). */
 export function claveEquip(e: { datos: { p: { c: string; n: string } } }): string {
   return `${e.datos.p.c}|${e.datos.p.n}`;
+}
+
+/** Color medio de una textura de lienzo (lo que da su mip más chico), en el espacio de color de la textura. */
+function colorMedio(t: THREE.Texture): THREE.Color {
+  const img = t.image as HTMLCanvasElement;
+  const g = img.getContext('2d', { willReadFrequently: true });
+  let r = 0.5, v = 0.5, b = 0.5;
+  if (g) {
+    const d = g.getImageData(0, 0, img.width, img.height).data;
+    let sr = 0, sv = 0, sb = 0;
+    for (let i = 0; i < d.length; i += 4) { sr += d[i]; sv += d[i + 1]; sb += d[i + 2]; }
+    const n = (d.length / 4) * 255;
+    r = sr / n; v = sv / n; b = sb / n;
+  }
+  return new THREE.Color().setRGB(r, v, b, t.colorSpace === THREE.SRGBColorSpace ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace);
 }

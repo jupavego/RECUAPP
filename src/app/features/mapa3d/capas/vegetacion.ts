@@ -95,6 +95,43 @@ export type EntornoVegetacion = Pick<Mapa3dComponent,
 export class CapaVegetacion {
   constructor(private readonly c: EntornoVegetacion) {}
 
+  private materiales: { material: THREE.MeshStandardMaterial; materialBajas: THREE.MeshStandardMaterial; veladoUnaCara: THREE.MeshStandardMaterial; veladoBajas: THREE.MeshStandardMaterial } | null = null;
+
+  /**
+   * Materiales de los árboles (uno para todas las teselas): el de una cara (pino y versiones lejanas), el de dos caras de
+   * las especies bajas y sus copias veladas para los árboles junto a construcciones. T41 los toma por su papel.
+   */
+  materialesArboles(): { material: THREE.MeshStandardMaterial; materialBajas: THREE.MeshStandardMaterial; veladoUnaCara: THREE.MeshStandardMaterial; veladoBajas: THREE.MeshStandardMaterial } {
+    if (this.materiales) return this.materiales;
+    const material = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 });
+    // al levantar una vereda los árboles suben con ella: el desplazamiento se aplica en la GPU
+    material.onBeforeCompile = shader => {
+      shader.uniforms['uAlza'] = { value: this.c.alzadoGpu };
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>
+          attribute float aZona;
+          attribute float aPeso;
+          uniform float uAlza[32];`)
+        .replace('#include <project_vertex>', `vec4 mvPosition = vec4( transformed, 1.0 );
+          mvPosition = instanceMatrix * mvPosition;
+          mvPosition.y += uAlza[int(aZona + 0.5)] * aPeso;
+          mvPosition = modelViewMatrix * mvPosition;
+          gl_Position = projectionMatrix * mvPosition;`);
+    };
+    // especies de zona baja: se arman con los mismos modelos del catálogo, ya a su altura de siembra (en metros)
+    const materialBajas = material.clone();
+    materialBajas.side = THREE.DoubleSide;                           // las copas son medias esferas abiertas por debajo
+    materialBajas.onBeforeCompile = material.onBeforeCompile;
+    // copias semitransparentes (alphaHash: punteado estocástico, sin ordenar ni perder el z-buffer) para los árboles junto a construcciones
+    const velada = (m: THREE.MeshStandardMaterial) => { const v = m.clone(); v.alphaHash = true; v.opacity = OPACIDAD_ARBOLES; v.onBeforeCompile = m.onBeforeCompile; return v; };
+    // La versión lejana se dibuja por una sola cara: el cono del pino y la elipsoide de las demás especies son cerrados o
+    // nunca se ven por dentro. Las copas cercanas del catálogo son medias esferas abiertas y siguen por las dos caras.
+    const veladoUnaCara = velada(material);
+    const veladoBajas = velada(materialBajas);
+    return this.materiales = { material, materialBajas, veladoUnaCara, veladoBajas };
+  }
+
+
   /** Árboles de los patios: puntos ya calculados con el catastro. */
   async arbolesDeJardin(d: DatosJardines | null): Promise<{ lon: number; lat: number; x: number; z: number }[]> {
     const res: { lon: number; lat: number; x: number; z: number }[] = [];
@@ -380,34 +417,10 @@ export class CapaVegetacion {
     ])!);
     // versión simple para cuando se ve de lejos: un solo cono (de unos 3 píxeles no se distingue del dibujo completo)
     const simple = ocluirPorAltura(parte(new THREE.ConeGeometry(0.85, 1.6, 5, 1, true), 0.35 + 0.8, '#57a249'), 0, 1.95);
-    const material = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 });
-    // al levantar una vereda los árboles suben con ella: el desplazamiento se aplica en la GPU
-    material.onBeforeCompile = shader => {
-      shader.uniforms['uAlza'] = { value: this.c.alzadoGpu };
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', `#include <common>
-          attribute float aZona;
-          attribute float aPeso;
-          uniform float uAlza[32];`)
-        .replace('#include <project_vertex>', `vec4 mvPosition = vec4( transformed, 1.0 );
-          mvPosition = instanceMatrix * mvPosition;
-          mvPosition.y += uAlza[int(aZona + 0.5)] * aPeso;
-          mvPosition = modelViewMatrix * mvPosition;
-          gl_Position = projectionMatrix * mvPosition;`);
-    };
-    // especies de zona baja: se arman con los mismos modelos del catálogo, ya a su altura de siembra (en metros)
-    const materialBajas = material.clone();
-    materialBajas.side = THREE.DoubleSide;                           // las copas son medias esferas abiertas por debajo
-    materialBajas.onBeforeCompile = material.onBeforeCompile;
-    // copias semitransparentes (alphaHash: punteado estocástico, sin ordenar ni perder el z-buffer) para los árboles junto a construcciones
-    const velada = (m: THREE.MeshStandardMaterial) => { const v = m.clone(); v.alphaHash = true; v.opacity = OPACIDAD_ARBOLES; v.onBeforeCompile = m.onBeforeCompile; return v; };
-    // La versión lejana se dibuja por una sola cara: el cono del pino y la elipsoide de las demás especies son cerrados o
-    // nunca se ven por dentro. Las copas cercanas del catálogo son medias esferas abiertas y siguen por las dos caras.
-    const veladoUnaCara = velada(material);
+    const { material, materialBajas, veladoUnaCara, veladoBajas } = this.materialesArboles();
     const especies: { cerca: THREE.BufferGeometry; medio?: THREE.BufferGeometry; lejos: THREE.BufferGeometry; material: THREE.Material; velado: THREE.Material; matLejos: THREE.Material; veladoLejos: THREE.Material }[] = [
       { cerca: arbol, lejos: simple, material, velado: veladoUnaCara, matLejos: material, veladoLejos: veladoUnaCara },
     ];
-    const veladoBajas = velada(materialBajas);
     // el modelo del catálogo en una sola geometría con color por vértice (con `detalle` < 1, la versión media de T14)
     const armar = (nombre: string, detalle: number) => {
       const partes = modelarEquipamiento('naturaleza', 'Vegetación', nombre, () => 0.5, detalle).piezas.map(({ g, color }) => {

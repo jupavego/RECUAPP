@@ -5,7 +5,7 @@ import { SOL_DIRECCION } from './comun';
 import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
 
 /** Por debajo de esta distancia de cámara, árboles y edificios proyectan sombra. */
-const DISTANCIA_SOMBRAS = 9000;
+export const DISTANCIA_SOMBRAS = 9000;
 const LIGERO_SOMBRA = 2048;
 
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
