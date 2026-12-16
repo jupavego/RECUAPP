@@ -1,0 +1,30 @@
+{
+ "3d-01-general": {
+  "diferencia_media": 11.89,
+  "pixeles_que_cambian": 0.1924
+ },
+ "3d-02-parque-catedral": {
+  "diferencia_media": 3.71,
+  "pixeles_que_cambian": 0.0431
+ },
+ "3d-04-peaje-trapiche": {
+  "diferencia_media": 4.26,
+  "pixeles_que_cambian": 0.0405
+ },
+ "3d-05-cantera": {
+  "diferencia_media": 4.56,
+  "pixeles_que_cambian": 0.059
+ },
+ "3d-07-noche-cabecera-noche": {
+  "diferencia_media": 2.22,
+  "pixeles_que_cambian": 0.0189
+ },
+ "3d-08-calle-parque": {
+  "diferencia_media": 3.71,
+  "pixeles_que_cambian": 0.0434
+ },
+ "inicial": {
+  "diferencia_media": 11.91,
+  "pixeles_que_cambian": 0.1922
+ }
+}
