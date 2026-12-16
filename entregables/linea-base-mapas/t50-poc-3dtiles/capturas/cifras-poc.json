@@ -1,0 +1,239 @@
+{
+ "vistas": {
+  "parque": {
+   "tam": 2527295,
+   "capas": {
+    "aceras": [
+     176855,
+     3
+    ],
+    "calzada": [
+     195104,
+     5
+    ],
+    "edificios": [
+     423880,
+     18
+    ],
+    "fachadas": [
+     60864,
+     13
+    ],
+    "franjas": [
+     9847,
+     3
+    ],
+    "vías": [
+     156106,
+     9
+    ],
+    "teselas 3d": [
+     104174,
+     32
+    ],
+    "equipamientos": [
+     67878,
+     1
+    ]
+   }
+  },
+  "calle": {
+   "tam": 1214100,
+   "capas": {
+    "aceras": [
+     473282,
+     4
+    ],
+    "calzada": [
+     437744,
+     7
+    ],
+    "edificios": [
+     561265,
+     52
+    ],
+    "fachadas": [
+     46168,
+     8
+    ],
+    "franjas": [
+     81347,
+     4
+    ],
+    "vías": [
+     156106,
+     9
+    ],
+    "teselas 3d": [
+     104174,
+     32
+    ],
+    "equipamientos": [
+     67878,
+     1
+    ]
+   }
+  },
+  "borde-este": {
+   "tam": 2318836,
+   "capas": {
+    "aceras": [
+     144607,
+     3
+    ],
+    "calzada": [
+     155427,
+     5
+    ],
+    "edificios": [
+     339384,
+     8
+    ],
+    "fachadas": [
+     50356,
+     9
+    ],
+    "franjas": [
+     7371,
+     3
+    ],
+    "vías": [
+     156106,
+     9
+    ],
+    "teselas 3d": [
+     73575,
+     24
+    ],
+    "equipamientos": [
+     67878,
+     1
+    ]
+   }
+  },
+  "cenital": {
+   "tam": 2484587,
+   "capas": {
+    "aceras": [
+     126019,
+     4
+    ],
+    "calzada": [
+     182229,
+     5
+    ],
+    "edificios": [
+     315345,
+     6
+    ],
+    "fachadas": [
+     63068,
+     12
+    ],
+    "franjas": [
+     11473,
+     3
+    ],
+    "vías": [
+     156106,
+     9
+    ],
+    "teselas 3d": [
+     104174,
+     32
+    ],
+    "equipamientos": [
+     67878,
+     1
+    ]
+   }
+  },
+  "general": {
+   "tam": 3207022,
+   "capas": {
+    "aceras": [
+     1306836,
+     4
+    ],
+    "calzada": [
+     1148020,
+     6
+    ],
+    "edificios": [
+     1058356,
+     142
+    ],
+    "fachadas": [
+     0,
+     0
+    ],
+    "franjas": [
+     231610,
+     3
+    ],
+    "vías": [
+     156106,
+     9
+    ],
+    "teselas 3d": [
+     94258,
+     8
+    ],
+    "equipamientos": [
+     67878,
+     1
+    ]
+   }
+  },
+  "noche": {
+   "tam": 1946657
+  }
+ },
+ "cifras": {
+  "inicio": 19634.799999998882,
+  "tileset": 863.4000000003725,
+  "primeraTesela": 1004.8000000007451,
+  "todas": 10337.599999999627,
+  "teselas": 5,
+  "bytes": 4282014,
+  "triangulos": 104174,
+  "llamadas": 32,
+  "geometriaMB": 5.3,
+  "ocultados": 104174,
+  "ocultarMs": 171.09999999962747,
+  "reconectarMs": 19.800000000745058,
+  "porTesela": [
+   {
+    "uri": "raiz.glb",
+    "bajada": 927.5999999996275,
+    "lista": 1004.8000000007451
+   },
+   {
+    "uri": "t2.glb",
+    "bajada": 10355.300000000745,
+    "lista": 10433.099999999627
+   },
+   {
+    "uri": "t0.glb",
+    "bajada": 10355.099999999627,
+    "lista": 10435.800000000745
+   },
+   {
+    "uri": "t3.glb",
+    "bajada": 10352.300000000745,
+    "lista": 10437.800000000745
+   },
+   {
+    "uri": "t1.glb",
+    "bajada": 10354.900000000373,
+    "lista": 10440.400000000373
+   }
+  ]
+ },
+ "lienzo": [
+  1321,
+  900
+ ],
+ "heapMB": 752,
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

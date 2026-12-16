@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:a3a8d347ec0a02016053efbce23bd70a2a58cc5e8ec921846ca39642ef4e0aa9
+// huella del manifiesto: sha256:4aa0964a9fefb70ce89287766e7b5793389831b81ae594ef87829af7ba5d0a23
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -308,6 +308,23 @@ export const CREDITOS: Record<string, Credito> = {
       {
         "nombre": "Elaboración propia de RECUAPP",
         "url": ""
+      }
+    ]
+  },
+  "teselas3d": {
+    "titulo": "3d-tiles-renderer, glTF-Transform y meshoptimizer (programas)",
+    "titular": "NASA-AMMOS, Don McCurdy y Arseny Kapoulkine",
+    "texto": "3d-tiles-renderer, glTF-Transform y meshoptimizer",
+    "corto": "",
+    "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+    "licencias": [
+      {
+        "nombre": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      {
+        "nombre": "MIT",
+        "url": "https://opensource.org/license/mit"
       }
     ]
   }

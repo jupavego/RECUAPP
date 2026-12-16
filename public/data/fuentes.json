@@ -428,6 +428,171 @@
    "nota": "Mismos enteros que calzada-49.json (sin pérdida), en binario comprimido: es lo que pide el mapa 3D. El JSON queda como fuente de los scripts y respaldo si falta el .bin."
   },
   {
+   "archivo": "data/mapa3d/teselas-poc/*",
+   "capa": "Zona de prueba en OGC 3D Tiles 1.1 + glTF (T50): vías, calzada, aceras, edificios, fachadas y edificios públicos alrededor del parque principal",
+   "script": "scripts/hornear_teselas_poc.mjs (desde el volcado de ?tiles=volcar, capas/teselas3d.ts)",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "entidad": "Área Metropolitana del Valle de Aburrá, con datos de la Alcaldía de Girardota (Catastro)",
+     "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
+     "fecha_datos": "2021 (versión editada que publica el AMVA)",
+     "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    },
+    {
+     "nombre": "Overture Maps, tema buildings",
+     "entidad": "Overture Maps Foundation (reúne OSM, Microsoft y Google Open Buildings)",
+     "url": "https://docs.overturemaps.org/attribution",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "credito": "overture",
+     "nota": "El docstring de generar_vias_edificios.py dice «ODbL / CDLA-Permissive-2.0»; CDLA es del tema places. buildings y transportation son ODbL."
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "entidad": "Mapzen / Linux Foundation (Tilezen), alojado en AWS Open Data",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true,
+     "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
+     "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
+    },
+    {
+     "nombre": "Pisos locales",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Dato propio: no es medido."
+    },
+    {
+     "nombre": "Ubicación, giro y huella de cada sitio",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Dato propio: conocimiento local del municipio leído sobre la ortofoto propia (Sentinel-2) y las huellas del catastro. Son las cifras que estaban en mapa3d.component.ts hasta T19b; no se movió ningún sitio."
+    },
+    {
+     "nombre": "Directorios oficiales de puntos de interés (MinEducación sedes, MinCulturas espacios, RNBP, Mindeporte escenarios, personerías, Policía, REPS/salud, sitios de la Alcaldía)",
+     "entidad": "Varias entidades (datos.gov.co y portales oficiales)",
+     "url": "https://www.datos.gov.co",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Citar cada entidad (campo f de cada punto)",
+     "credito": "directorios",
+     "nota": "Muchos conjuntos de datos.gov.co son CC BY-SA 4.0, pero no se comprobó uno por uno; los Excel están en insumos/."
+    },
+    {
+     "nombre": "Tráfico Vehicular ANI (datos.gov.co 8yi9-t44c)",
+     "entidad": "Agencia Nacional de Infraestructura (ANI)",
+     "url": "https://www.datos.gov.co/Transporte/Tr-fico-Vehicular-ANI/8yi9-t44c",
+     "licencia": "CC-BY-SA-4.0",
+     "uso_comercial": true,
+     "atribucion": "Agencia Nacional de Infraestructura - ANI, Bogotá D.C. (datos.gov.co), CC BY-SA 4.0",
+     "credito": "ani",
+     "nota": "Licencia leída en los metadatos del conjunto (api/views/8yi9-t44c.json, 2026-12-12). Share-alike: lo derivado que se publique va con CC BY-SA 4.0."
+    },
+    {
+     "nombre": "PBOT de Girardota (revisión y ajuste 2020-2022): figuras y tablas",
+     "entidad": "Municipio de Girardota",
+     "url": "https://www.girardota.gov.co",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Fuente: PBOT de Girardota, Municipio de Girardota",
+     "credito": "pbot",
+     "nota": "Documento público del municipio cliente; sin licencia de datos declarada. Ubicaciones georreferenciadas a mano sobre figuras."
+    },
+    {
+     "nombre": "OpenStreetMap (geocodificación con Nominatim)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors, con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "23 puntos ubicados por dirección (marca g)."
+    },
+    {
+     "nombre": "Conocimiento local del equipo RECUAPP (6 puntos sin registro oficial)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Coliseo Metropolitano, Plaza de Mercado, Central de transporte veredal (calle 5B), Parqueadero de buses veredal, Centro comercial (manzana del parque) y Parqueadero Santa Ana (generar_puntos.py, FUENTE_LOCAL y FUENTE_OSM_LOCAL). Contrastados con OpenStreetMap en T3 (2026-12-13): Plaza de Mercado y la central caen sobre sus polígonos de OSM (a menos de 2 m); el Coliseo, a 25 m del polígono de la sede del INDER; los otros tres no tienen objeto en OSM. Coordenadas sin cambio."
+    },
+    {
+     "nombre": "Coordenadas manuales (scripts/coordenadas_manuales.json)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Dato propio: no es medido."
+    },
+    {
+     "nombre": "3d-tiles-renderer 0.5.5 (NASA-AMMOS/3DTilesRendererJS), cargador de 3D Tiles para three.js (biblioteca)",
+     "entidad": "NASA Jet Propulsion Laboratory (AMMOS) y colaboradores",
+     "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+     "licencia": "Apache-2.0",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Va en el paquete del navegador solo al abrir el mapa con ?tiles=poc (import dinámico). Apache 2.0: conservar el aviso de licencia en la distribución.",
+     "credito": "teselas3d"
+    },
+    {
+     "nombre": "glTF-Transform 4.5.1 (@gltf-transform/core y /extensions), escritura de glTF en Node (biblioteca)",
+     "entidad": "Don McCurdy y colaboradores",
+     "url": "https://gltf-transform.dev",
+     "licencia": "MIT",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Solo en scripts/hornear_teselas_poc.mjs (no llega al navegador).",
+     "credito": "teselas3d"
+    },
+    {
+     "nombre": "meshoptimizer 1.1.1 (codificador EXT_meshopt_compression; el decodificador viene con three.js)",
+     "entidad": "Arseny Kapoulkine",
+     "url": "https://github.com/zeux/meshoptimizer",
+     "licencia": "MIT",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Codificador en el script de horneado; decodificador three/examples/jsm/libs/meshopt_decoder.module.js en el navegador.",
+     "credito": "teselas3d"
+    }
+   ],
+   "usa": "prueba (solo con ?tiles=poc en el mapa 3D; por eso no entra a los créditos en pantalla)",
+   "fecha_archivo": "2026-12-15",
+   "nota": "Geometría horneada de lo que ya arma el navegador con las capas de arriba (calzada, vías, catastro ordenado, sitios y puntos): mismas fuentes, sin datos nuevos. Prueba de concepto; T41 lo reemplaza con el generador completo."
+  },
+  {
    "archivo": "data/mapa3d/cauces-49.json",
    "capa": "Ríos, quebradas y lagos",
    "script": "scripts/generar_cauces.py (+ precalcular_cauces.mjs, después de asentar_vias_edificios.py)",
@@ -1867,6 +2032,14 @@
   "propia": {
    "nombre": "Elaboración propia de RECUAPP",
    "url": ""
+  },
+  "Apache-2.0": {
+   "nombre": "Apache 2.0",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "MIT": {
+   "nombre": "MIT",
+   "url": "https://opensource.org/license/mit"
   }
  },
  "creditos": {
@@ -2120,6 +2293,13 @@
    "texto": "Elaboración propia de RECUAPP (ver «Qué es medido y qué es supuesto»)",
    "corto": "",
    "url": ""
+  },
+  "teselas3d": {
+   "titulo": "3d-tiles-renderer, glTF-Transform y meshoptimizer (programas)",
+   "titular": "NASA-AMMOS, Don McCurdy y Arseny Kapoulkine",
+   "texto": "3d-tiles-renderer, glTF-Transform y meshoptimizer",
+   "corto": "",
+   "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS"
   }
  },
  "supuestos": [
