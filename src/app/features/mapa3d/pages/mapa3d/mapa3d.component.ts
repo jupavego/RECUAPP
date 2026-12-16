@@ -847,6 +847,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.catastroVias = edificios;
           if (vias?.v) {
             if (!teselas) { await this.capaVias.construirVias(vias); if (this.destruido) return; }
+            this.capaVias.construirEscaleras(vias);
             this.holguraConduccion = this.capaVias.medirVias(vias);
           }
           this.avanzar(56);

@@ -28,6 +28,8 @@ function tipoSenda(tipo: string, superficie: number): string {
 /** Puentes: solo donde el cauce dibujado mide al menos esto (metros del modelo); tablero, barandas y su amarillo. */
 const ANCHO_MIN_PUENTE = 20;
 const COLOR_BARANDA = '#f6c312';
+/** Escaleras peatonales (highway=steps): ancho libre supuesto entre las casas y sus pasamanos (alto y separación de postes, m). */
+const ANCHO_ESCALERA = 4.5, ALTO_PASAMANOS = 1.1, PASO_POSTES = 3;
 
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoVias = Pick<Mapa3dComponent,
@@ -356,6 +358,7 @@ export class CapaVias {
       if (v[0] === 2) {
         const m = this.c.viasMeta?.v[idx], tipo = m ? this.c.viasMeta!.h[m[8]] : 'path';
         const clase = tipoSenda(tipo, m?.[2] ?? 0);
+        if (clase === 'escalera') continue;          // las arma construirEscaleras, también con teselas
         if (!sendas.has(clase)) sendas.set(clase, this.nuevoGrupo());
         const ancho = SENDAS[clase].ancho;
         this.agregarCinta(sendas.get(clase)!, this.c.desdeDeltas(v, d.k, 1), ancho, clase === 'escalera' ? 1.6 : ancho * 1.8, false, true);
@@ -483,7 +486,72 @@ export class CapaVias {
     this.c.enCapa('calzada/cruces principales', this.c.teselar(this.crearCinta(asfaltoP, '#3e4146', 0, 2)));
     this.c.enCapa('calzada/cruces locales', this.c.teselar(this.crearCinta(asfaltoL, '#55585d', 0, 1.5)));
     this.c.enCapa('vías/sendero', this.crearCinta(sendero, '#a98f66', 0, 1));
-    for (const [clase, g] of sendas) this.c.enCapa(`vías/senda ${clase}`, this.crearCinta(g, SENDAS[clase].color, 0, 1, clase === 'escalera' ? this.texturaEscalera() : undefined));
+    for (const [clase, g] of sendas) this.c.enCapa(`vías/senda ${clase}`, this.crearCinta(g, SENDAS[clase].color, 0, 1));
+  }
+
+  /**
+   * Escaleras peatonales: peldaños de lado a lado del corredor y pasamanos amarillos en los dos bordes, como son en los
+   * barrios de ladera. No van en las teselas (grupo «senderos»): son pocas y se arman en la app en los dos modos.
+   */
+  construirEscaleras(d: Compacto): void {
+    const meta = this.c.viasMeta;
+    if (!meta) return;
+    const g = this.nuevoGrupo();
+    const postes: THREE.Matrix4[] = [], tubos: THREE.Matrix4[] = [];
+    const eje = new THREE.Vector3(0, 0, 1), giro = new THREE.Quaternion(), recto = new THREE.Quaternion();
+    const caja = (a: THREE.Vector3, b: THREE.Vector3, grueso: number) => {
+      const dir = b.clone().sub(a), largo = dir.length();
+      giro.setFromUnitVectors(eje, dir.normalize());
+      return new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), giro, new THREE.Vector3(grueso, grueso, largo));
+    };
+    for (const [idx, v] of d.v!.entries()) {
+      const m = meta.v[idx];
+      if (v[0] !== 2 || !m || meta.h[m[8]] !== 'steps') continue;
+      // el trazo de OSM llega hasta el eje de la calle: cada tramo se corta en el borde de la calzada
+      for (const tramo of this.fueraDeCalzada(this.c.desdeDeltas(v, d.k, 1))) {
+        const desde = g.pos.length / 3;
+        this.agregarCinta(g, tramo, ANCHO_ESCALERA, 1.6, false, true);
+        const hasta = g.pos.length / 3;
+        // cada corte de la cinta son dos vértices: uno por borde
+        for (const lado of [0, 1]) {
+          let antes: THREE.Vector3 | null = null;
+          for (let k = desde; k < hasta; k += 2) {
+            const punto = (n: number) => new THREE.Vector3().fromArray(g.pos, n * 3).lerp(new THREE.Vector3().fromArray(g.pos, (n ^ 1) * 3), 0.05);
+            const aqui = punto(k + lado);
+            const partes = antes ? Math.max(1, Math.round(antes.distanceTo(aqui) / PASO_POSTES)) : 1;
+            for (let t = antes ? 1 : partes; t <= partes; t++) {
+              const p = antes ? antes.clone().lerp(aqui, t / partes) : aqui;
+              postes.push(new THREE.Matrix4().compose(p.clone().setY(p.y + ALTO_PASAMANOS / 2), recto, new THREE.Vector3(0.22, ALTO_PASAMANOS, 0.22)));
+            }
+            if (antes) tubos.push(caja(antes.clone().setY(antes.y + ALTO_PASAMANOS), aqui.clone().setY(aqui.y + ALTO_PASAMANOS), 0.26));
+            antes = aqui;
+          }
+        }
+      }
+    }
+    if (!postes.length) return;
+    this.c.enCapa('senderos/escaleras', this.crearCinta(g, '#ffffff', 0, 1, this.texturaEscalera()));
+    const barandas = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: COLOR_BARANDA, roughness: 0.6 }), postes.length + tubos.length);
+    [...postes, ...tubos].forEach((mat, i) => barandas.setMatrixAt(i, mat));
+    this.c.enCapa('senderos/pasamanos', barandas);
+  }
+
+  /** Los tramos de una línea (lon, lat) que no pisan la calzada, con los cortes a menos de 1 m de su borde. */
+  private fueraDeCalzada(linea: [number, number][]): [number, number][][] {
+    const tramos: [number, number][][] = [];
+    let tramo: [number, number][] = [];
+    const cerrar = () => { if (tramo.length > 1) tramos.push(tramo); tramo = []; };
+    for (let i = 1; i < linea.length; i++) {
+      const a = linea[i - 1], b = linea[i];
+      const pasos = Math.max(1, Math.ceil(Math.hypot((b[0] - a[0]) * this.c.mLon, (b[1] - a[1]) * this.c.mLat)));
+      for (let t = i === 1 ? 0 : 1; t <= pasos; t++) {
+        const q: [number, number] = [a[0] + (b[0] - a[0]) * t / pasos, a[1] + (b[1] - a[1]) * t / pasos];
+        const via = this.c.rasante?.consultar(this.c.aX(q[0]), this.c.aZ(q[1]));
+        if (via && via.d < 0.3) cerrar(); else tramo.push(q);
+      }
+    }
+    cerrar();
+    return tramos;
   }
 
   /** Escalera: peldaños de concreto, dos por ciclo, con la huella clara y la contrahuella sombreada. */

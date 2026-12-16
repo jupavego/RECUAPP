@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:d0840c713abccb48e4e966932fa933ccdb326931fcff55ed84a8f3bf438a367e
+// huella del manifiesto: sha256:453b686ff97a2799aae42886786d15555e7b3b92c3d112060ea9f4c345a51ffe
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -677,7 +677,7 @@ export const SUPUESTOS: Record<VistaCreditos, Supuesto[]> = {
     {
       "tema": "Calles y pasos peatonales",
       "medido": "El trazado de las vías sale de OpenStreetMap y del IGAC; carriles y sentido, cuando OpenStreetMap los trae. Solo 8 cebras y 1 semáforo están registrados.",
-      "supuesto": "Las demás cebras de las esquinas del centro (unas 190) son supuestas: muestran dónde suele haberlas, no que estén pintadas. Donde no hay dato de ancho se usó 9 m para vías principales y 7 m para locales. No se dibujan los semáforos del Viaducto porque no hay inventario."
+      "supuesto": "Las demás cebras de las esquinas del centro (unas 190) son supuestas: muestran dónde suele haberlas, no que estén pintadas. Donde no hay dato de ancho se usó 9 m para vías principales y 7 m para locales. No se dibujan los semáforos del Viaducto porque no hay inventario. Las escaleras peatonales se dibujan de 4,5 m de ancho y con pasamanos amarillos a los dos lados: así son las del municipio por conocimiento local, pero no se ha medido cada una."
     },
     {
       "tema": "Peaje El Trapiche",

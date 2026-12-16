@@ -2334,7 +2334,7 @@
     "data/mapa3d/senales-49.json"
    ],
    "medido": "El trazado de las vías sale de OpenStreetMap y del IGAC; carriles y sentido, cuando OpenStreetMap los trae. Solo 8 cebras y 1 semáforo están registrados.",
-   "supuesto": "Las demás cebras de las esquinas del centro (unas 190) son supuestas: muestran dónde suele haberlas, no que estén pintadas. Donde no hay dato de ancho se usó 9 m para vías principales y 7 m para locales. No se dibujan los semáforos del Viaducto porque no hay inventario."
+   "supuesto": "Las demás cebras de las esquinas del centro (unas 190) son supuestas: muestran dónde suele haberlas, no que estén pintadas. Donde no hay dato de ancho se usó 9 m para vías principales y 7 m para locales. No se dibujan los semáforos del Viaducto porque no hay inventario. Las escaleras peatonales se dibujan de 4,5 m de ancho y con pasamanos amarillos a los dos lados: así son las del municipio por conocimiento local, pero no se ha medido cada una."
   },
   {
    "tema": "Peaje El Trapiche",

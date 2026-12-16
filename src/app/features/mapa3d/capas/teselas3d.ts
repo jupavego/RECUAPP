@@ -377,6 +377,8 @@ export class CapaTeselas3d {
       if (!m.isMesh) return;
       const ud = m.userData as { clave?: string; material?: DescripcionMaterial; sombra?: [boolean, boolean]; atributos?: Record<string, string> };
       if (!ud.clave || !ud.material) return;
+      // las escaleras horneadas (2 m, sin pasamanos) las reemplaza la app (capas/vias.ts › construirEscaleras)
+      if (ud.clave === 'vías/senda escalera') { m.visible = false; return; }
       // atributos propios: glTF exige _NOMBRE y GLTFLoader los pasa a minúsculas (_aluz → aLuz de las fachadas)
       for (const [gl, nombre] of Object.entries(ud.atributos ?? {})) {
         const a = m.geometry.getAttribute(gl);
