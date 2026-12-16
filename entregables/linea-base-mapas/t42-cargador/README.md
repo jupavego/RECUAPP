@@ -69,6 +69,14 @@ muros; sin aceras), y con T42 es lo que ve todo el mundo al abrir.
 - Una tesela cuya descarga fallaba no se volvía a pedir y dejaba un hueco hasta recargar. Ahora se reintenta a los 2, 5,
   15, 30 y 60 s, y al volver la conexión. Probado cortando la red a propósito: las 20 que fallaron llegaron.
 
+## Fallo al publicar: la política de seguridad bloqueaba las teselas
+
+- En producción las teselas no se abrían: su descompresor usa WebAssembly y la CSP no lo permitía. No se vio antes porque
+  ni `ng serve` ni el servidor de medición envían esas cabeceras.
+- Se añadió `'wasm-unsafe-eval'` a `script-src` en `vercel.json` (y `public/_headers`, que se genera de él). Permite
+  compilar WebAssembly; no permite `eval` de JavaScript.
+- Antes de publicar cambios del mapa, probar la compilación con las cabeceras de `vercel.json`.
+
 ## Sin comprobar
 
 - Un teléfono real.
