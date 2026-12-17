@@ -60,7 +60,14 @@ export class CapaAgua {
   };
   private colorRio = { de: 0, a: 0, t: 0 };
   private bocas: { x: number; z: number; dx: number; dz: number }[] = [];
-  private confluencias: { espuma: THREE.Mesh; fase: number; largo: number }[] = [];
+  /** T44: las confluencias son dos mallas instanciadas (mezcla y espuma), no 2 mallas por boca: ~56 llamadas de dibujo menos */
+  private confluencias: { x: number; y: number; z: number; yaw: number; largo: number; ancho: number; fase: number }[] = [];
+  private espumas: THREE.InstancedMesh | null = null;
+  private readonly mConf = new THREE.Matrix4();
+  private readonly pConf = new THREE.Vector3();
+  private readonly qConf = new THREE.Quaternion();
+  private readonly eConf = new THREE.Vector3();
+  private readonly ejeY = new THREE.Vector3(0, 1, 0);
   private aguaPos: THREE.BufferAttribute | null = null;
   riosConNombre(): Rio[] {
     return [...this.c.rios.values()].filter(r => !r.derivado && r.nombre !== 'Cauce sin nombre registrado').sort((a, b) => b.largo - a.largo);
@@ -474,16 +481,19 @@ export class CapaAgua {
       this.bocas.push({ x: bx, z: bz, dx: c.tx * flujo, dz: c.tz * flujo });
       const x = bx, z = bz;
       const y = this.c.alturaXZ(x, z) + 4;
-      const mezcla = new THREE.Mesh(geo, matMezcla), espuma = new THREE.Mesh(geo, matEspuma);
-      for (const [m, dy, o] of [[mezcla, 0, 3], [espuma, 0.4, 4]] as [THREE.Mesh, number, number][]) {
-        m.position.set(x, y + dy, z);
-        m.rotation.y = yaw;
-        m.scale.set(largo, 1, ancho);
-        m.renderOrder = o;
-        this.c.enCapa('ríos/confluencia', m);
-      }
-      this.confluencias.push({ espuma, fase: Math.random() * Math.PI * 2, largo });
+      this.confluencias.push({ x, y, z, yaw, largo, ancho, fase: Math.random() * Math.PI * 2 });
     }
+    // dos mallas instanciadas (una llamada de dibujo cada una): la mezcla fija y la espuma, que titila en animarConfluencias
+    const n = this.confluencias.length;
+    const mezclas = new THREE.InstancedMesh(geo, matMezcla, n), espumas = new THREE.InstancedMesh(geo, matEspuma, n);
+    mezclas.renderOrder = 3;
+    espumas.renderOrder = 4;
+    for (const m of [mezclas, espumas]) { m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); }
+    this.espumas = espumas;
+    this.confluencias.forEach((c, i) => { mezclas.setMatrixAt(i, this.matrizConfluencia(c, 0, 1)); });
+    this.actualizarEspumas(1);
+    this.c.enCapa('ríos/confluencia', mezclas);
+    this.c.enCapa('ríos/confluencia', espumas);
   }
 
   /** La espuma titila y se estira apenas río abajo; comparten material, así que pulsan juntas. */
@@ -501,11 +511,26 @@ export class CapaAgua {
     u.uRio.value.set(COLORES_MEDELLIN[c.de]).lerp(new THREE.Color(COLORES_MEDELLIN[c.a]), k * k * (3 - 2 * k));
   }
 
+  /** Matriz de una confluencia: en su boca, girada río abajo, con el largo (estirado por `estira`) y el ancho de siempre. */
+  private matrizConfluencia(c: { x: number; y: number; z: number; yaw: number; largo: number; ancho: number }, dy: number, estira: number): THREE.Matrix4 {
+    this.pConf.set(c.x, c.y + dy, c.z);
+    this.qConf.setFromAxisAngle(this.ejeY, c.yaw);
+    this.eConf.set(c.largo * estira, 1, c.ancho);
+    return this.mConf.compose(this.pConf, this.qConf, this.eConf);
+  }
+
+  private actualizarEspumas(t: number): void {
+    const e = this.espumas;
+    if (!e) return;
+    this.confluencias.forEach((c, i) => e.setMatrixAt(i, this.matrizConfluencia(c, 0.4, 1 + 0.05 * Math.sin(t * 0.9 + c.fase))));
+    e.instanceMatrix.needsUpdate = true;
+  }
+
   animarConfluencias(): void {
-    if (!this.confluencias.length) return;
+    if (!this.espumas) return;
     const t = performance.now() / 1000;
-    (this.confluencias[0].espuma.material as THREE.MeshBasicMaterial).opacity = 0.75 + 0.25 * Math.sin(t * 1.4);
-    for (const c of this.confluencias) c.espuma.scale.x = c.largo * (1 + 0.05 * Math.sin(t * 0.9 + c.fase));
+    (this.espumas.material as THREE.MeshBasicMaterial).opacity = 0.75 + 0.25 * Math.sin(t * 1.4);
+    this.actualizarEspumas(t);
   }
 
   /**
