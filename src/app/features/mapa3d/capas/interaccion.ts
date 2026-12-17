@@ -14,7 +14,7 @@ import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
 
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoInteraccion = Pick<Mapa3dComponent,
-  'abrirPin' | 'agrupadorIconos' | 'aisladas' | 'alturaXZ' | 'balizas' | 'cajasRotulos' | 'cajasVecinos' | 'camara' | 
+  'abrirPin' | 'agrupadorIconos' | 'analitica' | 'aisladas' | 'alturaXZ' | 'balizas' | 'cajasRotulos' | 'cajasVecinos' | 'camara' | 
   'cancelarSalida' | 'capaAgua' | 'capaAislamiento' | 'capaCamara' | 'capaConduccion' | 'capaEquipamientos' | 
   'capaFichas' | 'capaIndustrias' | 'capaRedes' | 'capaRelieve' | 'conduccion' | 'conduciendo' | 'construido' | 
   'controles' | 'ctxIds' | 'ctxVecinos' | 'deseleccionar' | 'elegida' | 'elegir' | 'eligiendoSalida' | 'equipHover' | 
@@ -233,7 +233,11 @@ export class CapaInteraccion {
     // el segundo clic de un doble clic en una zona va primero: tras el primero la cámara vuela y lo que quede bajo el
     // cursor (un río, un pin) ya no es la zona
     const doble = this.zonaDobleClic(ev);
-    if (doble >= 0) { this.c.capaAislamiento.alternarAislada(doble); return; }
+    if (doble >= 0) {
+      this.c.analitica.evento('mapa3d_aislar', { nombre: this.c.piezas[doble]?.zona.n ?? String(doble), aisla: !this.c.aisladas.has(doble) });
+      this.c.capaAislamiento.alternarAislada(doble);
+      return;
+    }
     const bal = this.balizaBajoCursor(ev);
     if (bal) { this.c.capaFichas.abrirBaliza(bal); return; }           // clic en la señal roja de un espacio con agenda
     const pin = this.pinBajoCursor(ev);

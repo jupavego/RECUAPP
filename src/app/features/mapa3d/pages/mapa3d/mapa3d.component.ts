@@ -58,6 +58,7 @@ import { CapaConduccion } from '../../capas/conduccion';
 import { CapaRedes } from '../../capas/redes';
 import { CapaRotulos } from '../../capas/rotulos';
 import { CapaInteraccion } from '../../capas/interaccion';
+import { AnaliticaService } from '../../../../core/services/analitica.service';
 import { CapaAislamiento } from '../../capas/aislamiento';
 import { CapaFichas } from '../../capas/fichas';
 import { CapaRendimiento } from '../../capas/rendimiento';
@@ -245,6 +246,8 @@ export class Mapa3dComponent implements AfterViewInit {
   readonly ruta = inject(ActivatedRoute);
   readonly enrutador = inject(Router);
   private readonly mapa = inject(MapaService);
+  /** estadísticas de uso anónimas: solo miden con el aviso de privacidad aceptado */
+  readonly analitica = inject(AnaliticaService);
   readonly zona = inject(NgZone);
   readonly destroyRef = inject(DestroyRef);
   private readonly consentimiento = inject(ConsentimientoService);
@@ -517,6 +520,8 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   alternarCapa(id: string): void {
+    const encendida = !this.capasActivas().has(id);
+    this.analitica.evento('mapa3d_capa', { nombre: this.leyenda.find(l => l.id === id)?.nombre ?? id, encendida });
     this.capasActivas.update(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
   }
 
@@ -2078,6 +2083,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.capaAgua.seleccionarRio(null, false);
     this.elegida = id;
     this.seleccion.set(this.piezas[id].zona);
+    this.analitica.evento('mapa3d_zona', { nombre: this.piezas[id].zona.n });
     this.capaRelieve.pintarResalte();
     const [lat, lon] = this.piezas[id].zona.p;
     const objetivo = new THREE.Vector3(this.aX(lon), this.alturaEn(lon, lat), this.aZ(lat));
@@ -2106,6 +2112,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const a = id ? this.agendaPorId.get(id) : undefined;
     const ficha = this.pinFicha();
     if (a && ficha) this.pinFicha.set({ ...ficha, agenda: this.capaFichas.fichaAgenda(a) });
+    if (ficha) this.analitica.evento('mapa3d_icono', { nombre: ficha.titulo.slice(0, 80), tipo: ficha.categoria.slice(0, 40) });
   }
   vistaGeneral(): void { return this.capaCamara.vistaGeneral(); }
 

@@ -79,6 +79,69 @@
         </p>
       </section>
 
+      <section class="visitas uso">
+        <h2 class="visitas__titulo">Uso de la plataforma
+          <span class="uso__dias" role="group" aria-label="Periodo">
+            @for (d of opcionesDias; track d) {
+              <button type="button" [class.activo]="diasUso() === d" (click)="cambiarDiasUso(d)">{{ d }} días</button>
+            }
+          </span>
+        </h2>
+        @if (uso(); as u) {
+          <div class="stats-grid">
+            <div class="stat-card"><span class="stat-card__value">{{ u.paginasVistas }}</span><span class="stat-card__label">Páginas vistas</span></div>
+            <div class="stat-card"><span class="stat-card__value">{{ u.visitantes }}</span><span class="stat-card__label">Visitantes con medición</span></div>
+            <div class="stat-card"><span class="stat-card__value">{{ u.recurrentes }}</span><span class="stat-card__label">Que ya habían vuelto</span></div>
+            <div class="stat-card"><span class="stat-card__value">{{ u.accionesMapa }}</span><span class="stat-card__label">Acciones en el mapa 3D</span></div>
+          </div>
+
+          <div class="visitas__grafico">
+            <div class="visitas__barras" role="img" aria-label="Páginas vistas por día">
+              @for (b of barrasUso(); track b.dia) {
+                <span class="visitas__dia" [title]="b.fecha + ': ' + b.vistas + ' vistas'">
+                  @if (b.vistas > 0) { <span class="visitas__barra" [style.height.%]="b.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
+                </span>
+              }
+            </div>
+            <div class="visitas__eje" aria-hidden="true"><span>{{ barrasUso()[0]?.fecha }}</span><span>páginas vistas por día</span><span>hoy</span></div>
+          </div>
+
+          <div class="visitas__grafico">
+            <div class="visitas__barras" role="img" aria-label="Páginas vistas por hora del día">
+              @for (h of barrasHora(); track h.hora) {
+                <span class="visitas__dia" [title]="h.hora + ':00 · ' + h.vistas + ' vistas'">
+                  @if (h.vistas > 0) { <span class="visitas__barra" [style.height.%]="h.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
+                </span>
+              }
+            </div>
+            <div class="visitas__eje" aria-hidden="true"><span>0 h</span><span>hora del día (Colombia)</span><span>23 h</span></div>
+          </div>
+
+          <div class="uso__rejilla">
+            @for (g of desgloses(); track g.titulo) {
+              <div class="uso__bloque">
+                <h3>{{ g.titulo }}</h3>
+                <ul>
+                  @for (it of g.items; track it.nombre) {
+                    <li [title]="it.nombre + ': ' + it.valor + ' ' + g.unidad">
+                      <span class="uso__nombre">{{ it.nombre }}</span>
+                      <span class="uso__barra"><i [style.width.%]="it.pct"></i></span>
+                      <span class="uso__valor">{{ it.valor }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="visitas__nota">Aún no hay estadísticas de uso: aplica la migración 029_eventos_uso.sql en Supabase o espera a que lleguen las primeras visitas medidas.</p>
+        }
+        <p class="visitas__nota">
+          Solo cuentan quienes aceptaron el aviso de privacidad. Datos anónimos y agregados: sin IP, sin nombre y sin cruzar con cuentas.
+          No miden los administradores, los robots ni localhost.
+        </p>
+      </section>
+
       <section class="mensajes" id="mensajes">
         <h2 class="visitas__titulo">Mensajes a las secretarías @if (nuevos()) { <span class="mensajes__nuevos">{{ nuevos() }} nuevos</span> }</h2>
 
