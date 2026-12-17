@@ -23,14 +23,14 @@ import { DISTANCIA_SOMBRAS } from './ambiente';
  */
 
 /** grupos de capa (T12) que se vuelcan, en el orden de T40 (los ríos se vuelcan para medir; aún se arman en la app) */
-export const GRUPOS_VOLCAR = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'ríos'] as const;
+export const GRUPOS_VOLCAR = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos'] as const;
 /** grupos que con ?tiles=1 llegan en teselas (y no se arman) */
-export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles'] as const;
+export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos'] as const;
 
 type Modo = 'teselas' | 'volcar' | null;
 
 export type EntornoTeselas3d = Pick<Mapa3dComponent,
-  'ambiente' | 'camara' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
+  'ambiente' | 'camara' | 'capaAgua' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
   'controles' | 'destruido' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'ligero' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
 
 /**
@@ -341,6 +341,9 @@ export class CapaTeselas3d {
     else if (grupo === 'árboles') {
       const m = this.c.capaVegetacion.materialesArboles();
       mat = d.rol === 'materialBajas' ? m.materialBajas : d.rol === 'veladoUnaCara' ? m.veladoUnaCara : d.rol === 'veladoBajas' ? m.veladoBajas : m.material;
+    } else if (grupo === 'jardines') {
+      // T46 · capas de utils/espacio-publico/jardines.ts: césped, patio y matas con el color de cada vértice
+      mat = new THREE.MeshStandardMaterial({ vertexColors: d.colorVertices, flatShading: d.planas, roughness: 1, side: d.doble ? THREE.DoubleSide : THREE.FrontSide });
     } else if (d.tipo === 'MeshBasicMaterial') {
       // las cintas (capas/vias.ts › crearCinta): sin luz propia, con desfase de profundidad por orden y atenuadas de noche
       // en el nivel 1 las cintas con textura llegan sin coordenadas: a esa distancia la textura se ve en su mip más chico, que
@@ -352,7 +355,8 @@ export class CapaTeselas3d {
         polygonOffset: d.desfase !== null, polygonOffsetFactor: d.desfase ?? 0, polygonOffsetUnits: d.desfase ?? 0,
       });
       this.c.capaAmbiente.registrarSinLuz(b);
-      mat = b;
+      // T46: el agua lleva los atributos `tinte` y `mancha` del Río Medellín y su sombreador (capas/agua.ts)
+      mat = clave === 'ríos/agua' ? this.c.capaAgua.materialAgua(b) : b;
     }
     if (mat) this.materiales.set(firma, mat);
     return mat;
@@ -365,7 +369,8 @@ export class CapaTeselas3d {
     const v = this.c.capaVias;
     const t = nombre === 'via-principal' ? v.texturaVia('principal') : nombre === 'via-local' ? v.texturaVia('local')
       : nombre === 'escalera' ? v.texturaEscalera() : nombre === 'sin-pavimento-mixta' ? v.texturaViaSinPavimento('mixta')
-      : nombre === 'sin-pavimento-tierra' ? v.texturaViaSinPavimento('tierra') : null;
+      : nombre === 'sin-pavimento-tierra' ? v.texturaViaSinPavimento('tierra')
+      : nombre === 'rio-agua' ? this.c.capaAgua.texturaDelAgua() : null;
     if (t) this.texturas.set(nombre, t);
     return t;
   }

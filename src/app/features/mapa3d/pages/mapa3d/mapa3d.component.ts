@@ -790,7 +790,8 @@ export class Mapa3dComponent implements AfterViewInit {
       edad: this.datos.obtener<PoblacionEdad>(`data/poblacion/${CODIGO_DANE}-edad.json`).pipe(catchError(() => of(null))),
       puntos: this.mapa.puntos(ID_MUNICIPIO),
       zonasPlan: this.datos.obtener<ZonasPlan>(`data/plan/${CODIGO_DANE}-zonas.json`).pipe(catchError(() => of(null))),
-      jardines: this.jardines.cargar(this.http, ID_MUNICIPIO),
+      // T46 (teselas): los jardines llegan horneados en las teselas desde el nivel 3; su JSON (650 KB comprimido) no se baja
+      jardines: teselas ? of(null) : this.jardines.cargar(this.http, ID_MUNICIPIO),
       // en modo ligero no hay cercas: ni se descargan
       cercas: this.ligero || teselas ? of(null) : pedirCercas(),
       cantera: this.http.get<DatosCantera>(`data/mapa3d/cantera-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
@@ -868,7 +869,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           if (USAR_ESTADO_VIAL && viasEstado?.v && !teselas) { await this.capaVias.construirViasEstado(viasEstado); if (this.destruido) return; }
           this.medir.hasta('estado vial');
-          if (cauces?.c) { await this.capaAgua.construirCauces(cauces); if (this.destruido) return; }
+          if (cauces?.c) { await this.capaAgua.construirCauces(cauces, teselas); if (this.destruido) return; }
           this.avanzar(62);
           this.medir.hasta('cauces');
           this.presentarCapas('Poniendo puentes y señales', true);
@@ -970,7 +971,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.medir.hasta('edificios (tandas)');
           this.presentarCapas('Cercando jardines y canchas', true);
           if (await this.ceder()) return;
-          await this.jardines.construir(jardines, this.entornoEspacio);
+          if (!teselas) await this.jardines.construir(jardines, this.entornoEspacio);
           if (this.destruido) return;
           this.medir.hasta('jardines');
           if (!teselas) this.capaEdificios.construirCercas(cercas);
@@ -1978,7 +1979,7 @@ export class Mapa3dComponent implements AfterViewInit {
         this.capaTeselas3d.actualizar();   // T41: solo con ?tiles=1
         this.capaTerrenoNiveles.actualizar();   // T43: detalle del terreno y de la ortofoto según la cámara
         this.renderizar();
-        if (this.construido && !this.vistaCompleta) { this.vistaCompleta = true; this.medir.completo(); }
+        if (this.construido && !this.vistaCompleta) { this.vistaCompleta = true; this.medir.completo(); if (this.capaTeselas3d.activa) setTimeout(() => this.capaAgua.completarHalos(), 1500); }
         if (!this.vistaLista()) {
           this.medir.primerCuadro();
           this.zona.run(() => this.vistaLista.set(true));   // ya hay algo en el lienzo: el cargador se vuelve discreto

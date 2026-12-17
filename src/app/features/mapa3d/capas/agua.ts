@@ -80,8 +80,13 @@ export class CapaAgua {
    * Ríos, quebradas y lagos. Cada cauce se dibuja con su ancho: el real que trae OpenStreetMap (Río Medellín, 30 m)
    * o el estimado por la cuenca de drenaje, multiplicado por FACTOR_ANCHO_CAUCE para que se lea a esta escala.
    * Los tramos soterrados van tenues, para que el cauce no parezca cortado donde pasa bajo una calle.
+   *
+   * T46 · `horneado` (modo normal, con teselas): el agua, su orilla y los tramos soterrados llegan en las teselas (scripts/
+   * hornear_teselas.mjs) y aquí solo quedan los datos que la interacción necesita: los ríos seleccionables (`rios`), el eje
+   * del agua (`aguaPos`, para el cursor), las confluencias y los lagos. Los halos (drapeados sobre el relieve: lo más caro)
+   * se arman al terminar la carga (`completarHalos`) o en cuanto alguien toca un río, lo que llegue primero.
    */
-  async construirCauces(d: Cauces): Promise<void> {
+  async construirCauces(d: Cauces, horneado = false): Promise<void> {
     const ceder = cedente();   // T46: tramos de 10 ms; era una tarea de 1,2–1,7 s en el teléfono
     const agua = this.c.capaVias.nuevoGrupo(), soterrado = this.c.capaVias.nuevoGrupo();
     let sinNombre = 0;
@@ -137,7 +142,7 @@ export class CapaAgua {
       rio.ancho = Math.max(rio.ancho, c[0]);
       if (largo > rio.anclaLargo) { rio.anclaLargo = largo; rio.ancla = linea[Math.floor(linea.length / 2)]; }
     }
-    for (const c of d.t ?? []) {
+    if (!horneado) for (const c of d.t ?? []) {
       await ceder();
       const visual = Math.max(ANCHO_MIN_CAUCE * 0.7, c[0] * FACTOR_ANCHO_CAUCE * 0.5);
       this.c.capaVias.agregarCinta(soterrado, densa(this.c.desdeDeltas(c, d.k, 2)), visual, visual * 1.8);
@@ -152,6 +157,13 @@ export class CapaAgua {
     await this.c.ceder();
     if (this.c.destruido) return;
     agua.pos = pre ? this.apartarPrecalculado(agua.pos, pre) : this.c.capaVias.apartarDeVias(agua.pos);
+    if (horneado) {
+      this.c.texturaRio = this.texturaDelAgua();       // la misma textura (y la misma corriente) que lleva el agua de las teselas
+      this.aguaPos = new THREE.BufferAttribute(new Float32Array(agua.pos), 3);
+      this.c.registrarCapa(this.aguaPos, agua.ids, agua.pesos);
+      this.halosPendientes = { agua, dh: pre?.dh };
+      this.construirConfluencias(lineasMedellin, afluentes);
+    } else {
     // agua, orilla y halos siguen el terreno de orilla a orilla (COLUMNAS_CAUCE vértices por corte): planos, los cauces
     // anchos quedaban cortados en línea recta donde la ladera sube por encima de la lámina
     await this.c.ceder();
@@ -197,7 +209,7 @@ export class CapaAgua {
     if (this.c.destruido) return;
     this.c.enCapa('ríos/orilla', await this.c.teselarPorTramos(this.c.capaVias.crearCinta(orilla, '#d3e2a6', 0, 0), ceder));                                                     // orilla clara
     this.c.enCapa('ríos/tramo soterrado', await this.c.teselarPorTramos(this.c.capaVias.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5), ceder));
-    this.c.texturaRio = this.texturaAgua();
+    this.c.texturaRio = this.texturaDelAgua();
     const malla = this.c.enCapa('ríos/agua', this.c.capaVias.crearCinta(aguaD, '', 0, 2, this.c.texturaRio));
     // el eje de cada par (selección con el cursor, veredas por donde pasa) se toma de la cinta de dos columnas
     this.aguaPos = new THREE.BufferAttribute(new Float32Array(agua.pos), 3);
@@ -208,6 +220,7 @@ export class CapaAgua {
     this.construirConfluencias(lineasMedellin, afluentes);
     if (malla) this.teñirAgua(malla, medellin.map(([a, b]) => [a / 2 * COLUMNAS_CAUCE, b / 2 * COLUMNAS_CAUCE] as [number, number]));
     await this.c.teselarPorTramos(malla, ceder);                                            // después del tinte, que cambia su material
+    }
 
     // lagos: superficie plana al nivel medio de su orilla
     for (const l of d.l ?? []) {
@@ -266,6 +279,18 @@ export class CapaAgua {
     return out;
   }
 
+  /** T46: halos que faltan por armar (modo con teselas): la cinta de dos columnas y su drapeado precalculado. */
+  private halosPendientes: { agua: GrupoCinta; dh?: number[] } | null = null;
+
+  /** Arma los halos de los ríos si aún no están (al terminar la carga, o antes si alguien toca un río). */
+  completarHalos(): void {
+    const p = this.halosPendientes;
+    if (!p) return;
+    this.halosPendientes = null;
+    this.crearHalos(p.agua, p.dh);
+    this.pintarHalos();
+  }
+
   private crearHalos(agua: GrupoCinta, precalculado?: number[]): void {
     const geo = new THREE.BufferGeometry();
     const ancha = { ...agua, pos: this.c.capaVias.ensanchar(agua.pos, 2.4) };
@@ -308,6 +333,7 @@ export class CapaAgua {
   }
 
   pintarHalos(): void {
+    this.completarHalos();
     this.c.haloHover?.geometry.setIndex(this.c.rioHover && this.c.rioHover !== this.c.rioElegido ? this.indicesDeRio(this.c.rioHover) : []);
     this.c.haloElegido?.geometry.setIndex(this.indicesDeRio(this.c.rioElegido));
     this.c.haloSistema?.geometry.setIndex(this.c.sistemaHidrico() ? [...this.c.rios.keys()].flatMap(k => this.indicesDeRio(k)) : []);
@@ -631,7 +657,20 @@ export class CapaAgua {
       }
     }
     malla.geometry.setAttribute('mancha', new THREE.BufferAttribute(mancha, 3));
-    (malla.material as THREE.MeshBasicMaterial).onBeforeCompile = shader => {
+    this.enlazarTinte(malla.material as THREE.MeshBasicMaterial);
+  }
+
+  /**
+   * T46 · El agua que llega en las teselas ya trae los atributos `tinte` y `mancha` calculados (teñirAgua los guarda en el
+   * volcado); su material solo necesita el sombreador y los uniformes vivos del color del Río Medellín.
+   */
+  materialAgua(base: THREE.MeshBasicMaterial): THREE.MeshBasicMaterial {
+    this.enlazarTinte(base);
+    return base;
+  }
+
+  private enlazarTinte(material: THREE.MeshBasicMaterial): void {
+    material.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, this.uniformsRio);
       shader.uniforms['uSinLuz'] = this.c.uSinLuz;
       shader.vertexShader = shader.vertexShader
@@ -659,10 +698,15 @@ export class CapaAgua {
           // el color propio se atenúa con la luz del momento del día (el resto ya viene atenuado en el color del material)
           diffuseColor.rgb = mix(diffuseColor.rgb, medellin * pow(uSinLuz, 1.6), vTinte * ${TINTE_MEDELLIN.toFixed(2)});`);
     };
-    (malla.material as THREE.MeshBasicMaterial).needsUpdate = true;
+    material.needsUpdate = true;
   }
 
   /** Textura del agua: azul con corriente clara. Se repite a lo largo del cauce y se desplaza para animarla. */
+  /** La textura del agua (una sola, con la corriente animada): la de las teselas y la de la malla armada aquí. */
+  texturaDelAgua(): THREE.CanvasTexture {
+    return this.c.texturaRio ??= this.texturaAgua();
+  }
+
   private texturaAgua(): THREE.CanvasTexture {
     const W = 64, H = 128;
     const c = document.createElement('canvas');
@@ -688,6 +732,7 @@ export class CapaAgua {
       }
     }
     const t = new THREE.CanvasTexture(c);
+    t.name = 'rio-agua';                 // así la reconocen las teselas (scripts/hornear_teselas.mjs → capas/teselas3d.ts)
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = this.c.renderer.capabilities.getMaxAnisotropy();

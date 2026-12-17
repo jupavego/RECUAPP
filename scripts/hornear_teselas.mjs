@@ -73,16 +73,19 @@ const POLITICA = [
   // las rayas de los carriles principales (45 mil triángulos en todo el municipio) se ven hasta ~3 km: van en los niveles
   // 2 y 3 sin simplificar (son trazos cortos); las locales, solo en las hojas
   { cintas: 2.5, edificios: 'cajas', fachadas: false, franjas: 'principales', arboles: 'media', giro: false, paso: [0.25, 0.1, 0.25] },
-  { cintas: 0.6, edificios: 'completo', fachadas: false, franjas: 'principales', arboles: 'media', paso: [0.1, 0.05, 0.1] },
-  { cintas: 0, edificios: 'completo', fachadas: true, franjas: true, arboles: 'cercana' },
+  // T46: los jardines (césped, patios y matas de ~10-30 m) solo desde el nivel 3: a más de ~1,8 km miden menos de 3 píxeles
+  { cintas: 0.6, edificios: 'completo', fachadas: false, franjas: 'principales', arboles: 'media', jardines: true, paso: [0.1, 0.05, 0.1] },
+  { cintas: 0, edificios: 'completo', fachadas: true, franjas: true, arboles: 'cercana', jardines: true },
 ];
 /** grupos que se hornean (los ríos se vuelcan, pero en T41 la app aún los arma: ver README) */
-const GRUPOS = new Set(['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles']);
+const GRUPOS = new Set(['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos']);
+/** T46: de los ríos se hornean el agua, su orilla y los tramos soterrados; los lagos (pocos y con su marco ámbar propio) los arma la app */
+const horneable = m => GRUPOS.has(m.grupo) && m.clave !== 'ríos/lago';
 /** el alzado de veredas (hoy apagado) subía las construcciones hasta ALZA_ELEGIDA + 30 m: las cajas no lo reservan ya */
 const NOMBRE_GLTF = { position: 'POSITION', normal: 'NORMAL', uv: 'TEXCOORD_0', color: 'COLOR_0', aLuz: '_ALUZ', _rasgo: '_FEATURE_ID_0' };
 const TIPO = { 1: 'SCALAR', 2: 'VEC2', 3: 'VEC3', 4: 'VEC4' };
 /** las caras planas (flatShading) y los materiales sin luz no usan normales: no se guardan */
-const SIN_NORMALES = new Set(['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'árboles']);
+const SIN_NORMALES = new Set(['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'árboles', 'jardines', 'ríos']);
 
 // ───────────────────────── lectura del volcado ─────────────────────────
 
@@ -109,7 +112,7 @@ function leerMalla(m) {
 
 let X0 = Infinity, Z0 = Infinity, X1 = -Infinity, Z1 = -Infinity;
 for (const m of manifiesto.mallas) {
-  if (!GRUPOS.has(m.grupo) || m.tipo !== 'malla') continue;
+  if (!horneable(m) || m.tipo !== 'malla') continue;
   const p = f32(m.atributos.position.desde, m.atributos.position.cuenta * 3);
   for (let i = 0; i < p.length; i += 3) { if (p[i] < X0) X0 = p[i]; if (p[i] > X1) X1 = p[i]; if (p[i + 2] < Z0) Z0 = p[i + 2]; if (p[i + 2] > Z1) Z1 = p[i + 2]; }
 }
@@ -526,7 +529,7 @@ async function hornear() {
   if (existsSync(SALIDA)) rmSync(SALIDA, { recursive: true });
   mkdirSync(SALIDA, { recursive: true });
   const t0 = Date.now();
-  const mallas = manifiesto.mallas.filter(m => GRUPOS.has(m.grupo) && m.tipo === 'malla').map(leerMalla);
+  const mallas = manifiesto.mallas.filter(m => horneable(m) && m.tipo === 'malla').map(leerMalla);
   const juegos = juegosDeArboles();
   // color medio (lineal) de la textura de teja (utils/fachadas.ts › crearTexturaTeja), medido en el navegador el 16-dic-2026:
   // en los volúmenes de los niveles gruesos el tejado lleva color de vértice × este promedio, que es lo que da su mip más chico
@@ -545,8 +548,9 @@ async function hornear() {
       if (m.grupo === 'franjas' && !pol.franjas) continue;
       if (m.grupo === 'franjas' && pol.franjas === 'principales' && !m.clave.includes('principales')) continue;
       if (m.grupo === 'aceras' && pol.aceras === false) continue;
+      if (m.grupo === 'jardines' && !pol.jardines) continue;
       if (m.grupo === 'edificios' && pol.edificios !== 'completo') continue;
-      const cinta = !['edificios', 'fachadas', 'franjas'].includes(m.grupo);   // las rayas no se simplifican: son trazos cortos
+      const cinta = !['edificios', 'fachadas', 'franjas', 'jardines'].includes(m.grupo);   // las rayas no se simplifican: son trazos cortos
       const indice = cinta ? simplificar(m, pol.cintas) : m.indice;
       if (indice.length) repartir(contenido, nivel, m, indice);
     }
@@ -628,7 +632,7 @@ async function hornear() {
 function conteosDelVolcado() {
   const porClave = {}, rasgos = new Set();
   for (const m of manifiesto.mallas) {
-    if (!GRUPOS.has(m.grupo)) continue;
+    if (!horneable(m)) continue;
     if (m.tipo === 'malla') {
       porClave[m.clave] = (porClave[m.clave] ?? 0) + m.indice.cuenta / 3;
       if (m.atributos._rasgo) for (const r of f32(m.atributos._rasgo.desde, m.atributos._rasgo.cuenta)) rasgos.add(r);
