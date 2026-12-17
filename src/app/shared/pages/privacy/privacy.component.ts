@@ -13,5 +13,5 @@ import { SITE } from '../../../data/site.data';
 export class PrivacyComponent {
   readonly site = SITE;
   readonly year = new Date().getFullYear();
-  readonly lastUpdated = 'Pendiente de definir';
+  readonly lastUpdated = '17 de diciembre de 2026';
 }
