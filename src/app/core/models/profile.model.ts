@@ -19,4 +19,6 @@ export interface Profile {
   descripcion: string | null;
   etiquetas: string[];
   registro_completo: boolean;
+  /** cuándo aceptó el aviso de privacidad con su cuenta (030); null si aún no */
+  privacidad_aceptada_en?: string | null;
 }
