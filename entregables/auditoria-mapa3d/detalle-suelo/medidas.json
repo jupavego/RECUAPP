@@ -1,0 +1,305 @@
+{
+  "fecha": "2026-12-16 19:11",
+  "escritorio": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "3d-01-general": {
+      "escena": {
+        "ms_sin": 8.422,
+        "ms_con": 8.586,
+        "cambio_pct": 2.1,
+        "cambio_pct_rango": [
+          1.1,
+          3.2
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 30,
+        "triangulos": 2797049
+      },
+      "solo_terreno": {
+        "ms_sin": 3.773,
+        "ms_con": 4.0,
+        "cambio_pct": 5.9,
+        "cambio_pct_rango": [
+          3.5,
+          7.5
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 30,
+        "triangulos": 498464
+      }
+    },
+    "3d-02-parque-catedral": {
+      "escena": {
+        "ms_sin": 9.996,
+        "ms_con": 10.058,
+        "cambio_pct": 0.8,
+        "cambio_pct_rango": [
+          -0.0,
+          1.7
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 2558593
+      },
+      "solo_terreno": {
+        "ms_sin": 1.163,
+        "ms_con": 1.19,
+        "cambio_pct": 2.5,
+        "cambio_pct_rango": [
+          -2.1,
+          4.1
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 97056
+      }
+    },
+    "3d-06-vereda-alta-el-yarumo": {
+      "escena": {
+        "ms_sin": 3.616,
+        "ms_con": 3.662,
+        "cambio_pct": 0.8,
+        "cambio_pct_rango": [
+          0.2,
+          2.7
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 927784
+      },
+      "solo_terreno": {
+        "ms_sin": 1.124,
+        "ms_con": 1.172,
+        "cambio_pct": 6.9,
+        "cambio_pct_rango": [
+          0.4,
+          8.9
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 73728
+      }
+    },
+    "3d-08-calle-parque": {
+      "escena": {
+        "ms_sin": 19.906,
+        "ms_con": 19.936,
+        "cambio_pct": 0.4,
+        "cambio_pct_rango": [
+          -0.2,
+          0.6
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 5896774
+      },
+      "solo_terreno": {
+        "ms_sin": 1.214,
+        "ms_con": 1.263,
+        "cambio_pct": 3.9,
+        "cambio_pct_rango": [
+          1.8,
+          8.4
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 197280
+      }
+    },
+    "3d-09-rural-a-ras": {
+      "escena": {
+        "ms_sin": 2.586,
+        "ms_con": 2.638,
+        "cambio_pct": 2.0,
+        "cambio_pct_rango": [
+          0.2,
+          3.4
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 567217
+      },
+      "solo_terreno": {
+        "ms_sin": 1.296,
+        "ms_con": 1.376,
+        "cambio_pct": 3.5,
+        "cambio_pct_rango": [
+          1.5,
+          7.7
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 40960
+      }
+    },
+    "3d-10-rural-90m": {
+      "escena": {
+        "ms_sin": 3.336,
+        "ms_con": 3.376,
+        "cambio_pct": 0.5,
+        "cambio_pct_rango": [
+          0.0,
+          3.4
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 828551
+      },
+      "solo_terreno": {
+        "ms_sin": 1.277,
+        "ms_con": 1.338,
+        "cambio_pct": 4.9,
+        "cambio_pct_rango": [
+          1.5,
+          8.7
+        ],
+        "lienzo": [
+          1336,
+          900
+        ],
+        "texturas": 37,
+        "triangulos": 49152
+      }
+    },
+    "errores_consola": [],
+    "pico_chromium_mb": 1863,
+    "min_disponible_mb": 1363,
+    "abortado": null
+  },
+  "movil_emulado": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "3d-02-parque-catedral": {
+      "escena": {
+        "ms_sin": 5.17,
+        "ms_con": 5.18,
+        "cambio_pct": 0.3,
+        "cambio_pct_rango": [
+          -0.4,
+          1.1
+        ],
+        "lienzo": [
+          585,
+          1176
+        ],
+        "texturas": 35,
+        "triangulos": 2054412
+      },
+      "solo_terreno": {
+        "ms_sin": 0.679,
+        "ms_con": 0.688,
+        "cambio_pct": 2.9,
+        "cambio_pct_rango": [
+          -2.8,
+          6.0
+        ],
+        "lienzo": [
+          585,
+          1176
+        ],
+        "texturas": 35,
+        "triangulos": 72480
+      }
+    },
+    "3d-06-vereda-alta-el-yarumo": {
+      "escena": {
+        "ms_sin": 2.232,
+        "ms_con": 2.258,
+        "cambio_pct": 1.4,
+        "cambio_pct_rango": [
+          0.9,
+          2.1
+        ],
+        "lienzo": [
+          585,
+          1176
+        ],
+        "texturas": 35,
+        "triangulos": 792136
+      },
+      "solo_terreno": {
+        "ms_sin": 0.593,
+        "ms_con": 0.603,
+        "cambio_pct": 1.4,
+        "cambio_pct_rango": [
+          -3.4,
+          7.3
+        ],
+        "lienzo": [
+          585,
+          1176
+        ],
+        "texturas": 35,
+        "triangulos": 57344
+      }
+    },
+    "3d-09-rural-a-ras": {
+      "escena": {
+        "ms_sin": 1.972,
+        "ms_con": 1.984,
+        "cambio_pct": -0.4,
+        "cambio_pct_rango": [
+          -6.0,
+          5.9
+        ],
+        "lienzo": [
+          585,
+          1176
+        ],
+        "texturas": 35,
+        "triangulos": 518791
+      },
+      "solo_terreno": {
+        "ms_sin": 0.793,
+        "ms_con": 0.795,
+        "cambio_pct": 0.8,
+        "cambio_pct_rango": [
+          -0.4,
+          3.6
+        ],
+        "lienzo": [
+          585,
+          1176
+        ],
+        "texturas": 35,
+        "triangulos": 32768
+      }
+    },
+    "errores_consola": [],
+    "pico_chromium_mb": 1666,
+    "min_disponible_mb": 2222,
+    "abortado": null
+  }
+}

@@ -1,0 +1,2649 @@
+[
+ {
+  "municipio": "Tunja",
+  "para_sigep": "contactenos@tunja-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tunja-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Almeida",
+  "para_sigep": "alcaldia@almeida-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "almeida-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@almeida-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@almeida-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Aquitania",
+  "para_sigep": "contactenos@aquitania-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "aquitania-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Arcabuco",
+  "para_sigep": "nancy.pl@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@arcabuco-boyaca.gov.co",
+  "dominio": [
+   "arcabuco-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@arcabuco-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@arcabuco-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Belén",
+  "para_sigep": "marioivansanchez@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "belen-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Berbeo",
+  "para_sigep": "contactenos@berbeo-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "berbeo-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@berbeo-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@berbeo-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Betéitiva",
+  "para_sigep": "alcaldia@beteitiva-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "beteitiva-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@beteitiva-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@beteitiva-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Boavita",
+  "para_sigep": "alcaldia@boavita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "boavita-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@boavita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@boavita-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2023",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Boyacá",
+  "para_sigep": "contactenos@boyaca-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "boyaca-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@boyaca-boyaca.gov.co",
+   "secretariagobierno@boyaca-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@boyaca-boyaca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariagobierno@boyaca-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Briceño",
+  "para_sigep": "alcaldia@briceno-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "briceno-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@briceno-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@briceno-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Buenavista",
+  "para_sigep": "secgobierno@buenavista-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "buenavista-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@buenavista-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@buenavista-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2023"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Busbanzá",
+  "para_sigep": "busbanzaboyaca@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@busbanza-boyaca.gov.co",
+  "dominio": [
+   "busbanza-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@busbanza-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@busbanza-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Caldas",
+  "para_sigep": "contactenos@caldas-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "caldas-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@caldas-boyaca.gov.co",
+   "gobierno@caldas-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@caldas-boyaca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@caldas-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Campohermoso",
+  "para_sigep": "planeacion@campohermoso-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "campohermoso-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@campohermoso-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@campohermoso-boyaca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cerinza",
+  "para_sigep": "contactenos@cerinza-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cerinza-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@cerinza-boyaca.gov.co",
+   "gobierno@cerinza-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@cerinza-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2018"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@cerinza-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2023",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chinavita",
+  "para_sigep": "alcaldia@chinavita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chinavita-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@chinavita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@chinavita-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2020",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chiquinquirá",
+  "para_sigep": "alcaldia@chiquinquira-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chiquinquira-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacionyobraspublicas@chiquinquira-boyaca.gov.co",
+   "desarrolloorganizacional@chiquinquira-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacionyobraspublicas@chiquinquira-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2023"
+    },
+    "mismo NIT"
+   ],
+   [
+    "desarrolloorganizacional@chiquinquira-boyaca.gov.co",
+    "Educación / Social",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chiscas",
+  "para_sigep": "alcaldia@chiscas-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chiscas-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@chiscas-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@chiscas-boyaca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chita",
+  "para_sigep": "alcaldia@chita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chita-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@chita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@chita-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chitaraque",
+  "para_sigep": "alcaldia@chitaraque-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chitaraque-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@chitaraque-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@chitaraque-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chivatá",
+  "para_sigep": "alcaldia@chivata-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chivata-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@chivata-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@chivata-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Ciénega",
+  "para_sigep": "hborda30@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cienega-boyaca.gov.co",
+   "cienga-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@cienega-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@cienega-boyaca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cómbita",
+  "para_sigep": "alcaldia@combita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "combita-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@combita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@combita-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Coper",
+  "para_sigep": "contactenos@coper-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "coper-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@coper-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@coper-boyaca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Corrales",
+  "para_sigep": "alcaldia@corrales-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "corrales-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Covarachía",
+  "para_sigep": "covarachiaboyaca@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "contactenos@covarachia-boyaca.gov.co",
+  "dominio": [
+   "covarachia-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadeplaneacion@covarachia-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@covarachia-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cubará",
+  "para_sigep": "alcaldia@cubara-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cubara-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cucaita",
+  "para_sigep": "contactenos@cucaita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cucaita-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@cucaita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@cucaita-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2023",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cuítiva",
+  "para_sigep": "contactenos@cuitiva-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cuitiva-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@cuitiva-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@cuitiva-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2020"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chíquiza",
+  "para_sigep": "alcaldia@chiquiza-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chiquiza-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@chiquiza-boyaca.gov.co",
+   "gobierno@chiquiza-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@chiquiza-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "gobierno@chiquiza-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2022"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chivor",
+  "para_sigep": "asercont00@gmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@chivor-boyaca.gov.co",
+  "dominio": [
+   "chivor-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Duitama",
+  "para_sigep": "planta@semduitama.gov.co",
+  "bandera": "dominio raro",
+  "para_alterno_secop": "contactenos@duitama-boyaca.gov.co",
+  "dominio": [
+   "duitama-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@duitama-boyaca.gov.co",
+   "secdesarrollo@duitama-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@duitama-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secdesarrollo@duitama-boyaca.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Cocuy",
+  "para_sigep": "alcaldia@elcocuy-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elcocuy-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "El Espino",
+  "para_sigep": "planeacion@elespino-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elespino-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Firavitoba",
+  "para_sigep": "contactenos@firavitoba-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "firavitoba-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@firavitoba-boyaca.gov.co",
+   "planeacion@firavitoba-boyaca.gov.co",
+   "gobierno@firavitoba-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@firavitoba-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2021",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@firavitoba-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2023"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@firavitoba-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Floresta",
+  "para_sigep": "alcaldia@floresta-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "floresta-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Gachantiva",
+  "para_sigep": "alcaldia@gachantiva-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "gachantiva-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@gachantiva-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@gachantiva-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Gámeza",
+  "para_sigep": "alcaldiagameza@gmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "concejogameza-boyaca.gov.co",
+   "gameza-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Garagoa",
+  "para_sigep": "alcaldia@garagoa-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "garagoa-boyaca.gov.co"
+  ],
+  "cc": [
+   "generalygobierno@garagoa-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "generalygobierno@garagoa-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2022"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guacamayas",
+  "para_sigep": "alcaldia@guacamayas-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guacamayas-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@guacamayas-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@guacamayas-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2023"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guateque",
+  "para_sigep": "cocadas2001@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guateque-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@guateque-boyaca.gov.co",
+   "gobierno@guateque-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@guateque-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@guateque-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2019"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guayatá",
+  "para_sigep": "alcaldia@guayata-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guayata-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Güicán de la Sierra",
+  "para_sigep": "alcaldia@guican-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guican-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Iza",
+  "para_sigep": "yolamelo2002@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "iza-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Jenesano",
+  "para_sigep": "alcaldiajenesano@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "jenesano-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@jenesano-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@jenesano-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2023"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Jericó",
+  "para_sigep": "alcaldia@jerico-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "jerico-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Labranzagrande",
+  "para_sigep": "alcaldia@labranzagrande-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "labranzagrande-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@labranzagrande-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@labranzagrande-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "La Capilla",
+  "para_sigep": "alcaldia@lacapilla-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lacapilla-boyaca.gov.co"
+  ],
+  "cc": [
+   "secplaneacion@lacapilla-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secplaneacion@lacapilla-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "La Victoria",
+  "para_sigep": "alcaldia@lavictoria-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lavictoria-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Uvita",
+  "para_sigep": "alcaldialauvita1@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@lauvita-boyaca.gov.co",
+  "dominio": [
+   "lauvita-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@lauvita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@lauvita-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Villa de Leyva",
+  "para_sigep": "contactenos@villadeleyva-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "villadeleyva-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@villadeleyva-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@villadeleyva-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Macanal",
+  "para_sigep": "alcaldiamacanal@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@macanal-boyaca.gov.co",
+  "dominio": [
+   "macanal-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadeplaneacion@macanal-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@macanal-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Maripí",
+  "para_sigep": "contacto@maripi-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "maripi-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@maripi-boyaca.gov.co",
+   "planeacion@maripi-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@maripi-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@maripi-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2021"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Miraflores",
+  "para_sigep": "contactenos@miraflores-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "miraflores-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@miraflores-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@miraflores-boyaca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Mongua",
+  "para_sigep": "alcaldia@mogua-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "mogua-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Monguí",
+  "para_sigep": "alcaldia@mongui-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "mongui-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Moniquirá",
+  "para_sigep": "",
+  "bandera": "sin correo",
+  "para_alterno_secop": "",
+  "dominio": [
+   "moniquir-boyaca.gov.co",
+   "moniquira-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Motavita",
+  "para_sigep": "contactenos@motavita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "motavita-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@motavita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@motavita-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2020"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Muzo",
+  "para_sigep": "municipiodemuzo@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "contactenos@muzo-boyaca.gov.co",
+  "dominio": [
+   "muzo-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@muzo-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@muzo-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2019",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Nobsa",
+  "para_sigep": "despacho@nobsa-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "nobsa-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@nobsa-boyaca.gov.co",
+   "gestionsocial@nobsa-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@nobsa-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2016"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gestionsocial@nobsa-boyaca.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Nuevo Colón",
+  "para_sigep": "alcaldia@nuevocolon-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "nuevocolon-boyaca.gov.co"
+  ],
+  "cc": [
+   "sgobierno@nuevocolon-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "sgobierno@nuevocolon-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Oicatá",
+  "para_sigep": "alcaldia@oicata-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "oicata-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@oicata-boyaca.gov.co",
+   "gobierno@oicata-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@oicata-boyaca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@oicata-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Otanche",
+  "para_sigep": "alcaldia@otanche-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "otanche-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Pachavita",
+  "para_sigep": "alcaldia@pachavita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pachavita-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@pachavita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@pachavita-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2022",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Páez",
+  "para_sigep": "alcaldiapaezboy@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "paez-boyaca.gov.co"
+  ],
+  "cc": [
+   "sec.planeacion@paez-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "sec.planeacion@paez-boyaca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Paipa",
+  "para_sigep": "alcaldia@paipa-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "paipa-boyaca.gov.co"
+  ],
+  "cc": [
+   "desarrolloeconomico@paipa-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "desarrolloeconomico@paipa-boyaca.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Pajarito",
+  "para_sigep": "alcaldia@pajarito-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pajarito-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Panqueba",
+  "para_sigep": "alcaldia@panqueba-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "panqueba-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@panqueba-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@panqueba-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2022"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Pauna",
+  "para_sigep": "tics@pauna-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pauna-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@pauna-boyaca.gov.co",
+   "s-gobierno@pauna-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@pauna-boyaca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "s-gobierno@pauna-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Paya",
+  "para_sigep": "alcaldiapaya@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@paya-boyaca.gov.co",
+  "dominio": [
+   "paya-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@paya-boyaca.gov.co",
+   "gobierno@paya-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@paya-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@paya-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Paz de Río",
+  "para_sigep": "lucerocontador@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@pazderio-boyaca.gov.co",
+  "dominio": [
+   "pazderio-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@pazderio-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@pazderio-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Pesca",
+  "para_sigep": "alcaldia@pesca-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pesca-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@pesca-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@pesca-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Pisba",
+  "para_sigep": "gobierno@pisba-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pisba-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@pisba-boyaca.gov.co",
+   "planeacion@pisba-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@pisba-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2023"
+    },
+    "dominio"
+   ],
+   [
+    "planeacion@pisba-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Puerto Boyacá",
+  "para_sigep": "ptoboy@telecom.com.co",
+  "bandera": "dominio raro",
+  "para_alterno_secop": "",
+  "dominio": [
+   "puertoboyaca-boyaca.gov.co"
+  ],
+  "cc": [
+   "general@puertoboyaca-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "general@puertoboyaca-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Quípama",
+  "para_sigep": "contactenos@quipama-boyaca-gov.co",
+  "bandera": "dominio raro",
+  "para_alterno_secop": "alcaldia@quipama-boyaca.gov.co",
+  "dominio": [
+   "quipama-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ramiriquí",
+  "para_sigep": "alcaldiaramiriqui@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@ramiriqui-boyaca.gov.co",
+  "dominio": [
+   "ramiriqui-boyaca.gov.co"
+  ],
+  "cc": [
+   "secreplaneacion@ramiriqui-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secreplaneacion@ramiriqui-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Ráquira",
+  "para_sigep": "contactenos@alcaldia-raquira.gov.co",
+  "bandera": "dominio raro",
+  "para_alterno_secop": "contactenos@raquira-boyaca.gov.co",
+  "dominio": [
+   "raquira-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Rondón",
+  "para_sigep": "contactenos@rondon-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "rondon-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@rondon-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@rondon-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Saboyá",
+  "para_sigep": "alcaldia@saboya-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "saboya-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sáchica",
+  "para_sigep": "alcalde@sachica-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sachica-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sachica-boyaca.gov.co",
+   "planeacion@sachica-boyaca.gov.co",
+   "gobierno@sachica-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sachica-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@sachica-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@sachica-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2023",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Samacá",
+  "para_sigep": "contactenos@samaca-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "samaca-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Eduardo",
+  "para_sigep": "contactenos@saneduardo-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "saneduardo-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@saneduardo-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@saneduardo-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San José de Pare",
+  "para_sigep": "contactenos@sanjosedepare-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanjosedepare-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@sanjosedepare-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@sanjosedepare-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2019"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Luis de Gaceno",
+  "para_sigep": "gobierno@sanluisdegaceno-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanluisdegaceno-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Mateo",
+  "para_sigep": "alcaldia@sanmateo-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanmateo-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@sanmateo-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@sanmateo-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Miguel de Sema",
+  "para_sigep": "contactenos@sanmigueldesema-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanmigueldesema-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sanmigueldesema-boyaca.gov.co",
+   "splaneacion@sanmigueldesema-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sanmigueldesema-boyaca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "splaneacion@sanmigueldesema-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2021"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Pablo de Borbur",
+  "para_sigep": "alcaldia@sanpablodeborbur-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanpablodeborbur-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@sanpablodeborbur-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@sanpablodeborbur-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Santana",
+  "para_sigep": "contacto@santana-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santana-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariaplaneacion@santana-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariaplaneacion@santana-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Santa María",
+  "para_sigep": "alcaldia@santamaria-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santamaria-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@santamaria-boyaca.gov.co",
+   "desarrollo@santamaria-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@santamaria-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2023"
+    },
+    "dominio"
+   ],
+   [
+    "desarrollo@santamaria-boyaca.gov.co",
+    "Educación / Social",
+    {
+     "PAA": "2020"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Santa Rosa de Viterbo",
+  "para_sigep": "alcaldiamunicipal@santarosadeviterbo-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santarosadeviterbo-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Santa Sofía",
+  "para_sigep": "contactenos@santasofia-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santasofia-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@santasofia-boyaca.gov.co",
+   "planeacion@santasofia-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@santasofia-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@santasofia-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2023"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sativanorte",
+  "para_sigep": "alcaldia@sativanorte-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sativanorte-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@sativanorte-boyaca.gov.co",
+   "secretariadegobierno@sativanorte-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@sativanorte-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariadegobierno@sativanorte-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sativasur",
+  "para_sigep": "tesoreriamunicipalsativasur@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@sativasur-boyaca.gov.co",
+  "dominio": [
+   "sativasur-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadeplaneacion@sativasur-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@sativasur-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Siachoque",
+  "para_sigep": "contactenos@siachoque-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "siachoque-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariageneral@siachoque-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneral@siachoque-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2023",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Soatá",
+  "para_sigep": "contactenos@soata-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "soata-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@soata-boyaca.gov.co",
+   "secgobierno@soata-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@soata-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2022"
+    },
+    "mismo NIT"
+   ],
+   [
+    "secgobierno@soata-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Socotá",
+  "para_sigep": "alcaldia@socota-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "socota-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacionmunicipal@socota-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacionmunicipal@socota-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2022",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Socha",
+  "para_sigep": "alcaldia@socha-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "socha-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sogamoso",
+  "para_sigep": "contactenos@sogamoso-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sogamoso-boyaca.gov.co"
+  ],
+  "cc": [
+   "general@sogamoso-boyaca.gov.co",
+   "sugamuxi-educacion@sogamoso-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "general@sogamoso-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "sugamuxi-educacion@sogamoso-boyaca.gov.co",
+    "Educación / Social",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Somondoco",
+  "para_sigep": "alacaldia@somondoco-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "somondoco-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@somondoco-boyaca.gov.co",
+   "planeacion@somondoco-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@somondoco-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2023",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@somondoco-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sora",
+  "para_sigep": "contactenos@sora-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sora-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sora-boyaca.gov.co",
+   "planeacion@sora-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sora-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2022"
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@sora-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2027",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sotaquirá",
+  "para_sigep": "contactenos@sotaquira-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sotaquira-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sotaquira-boyaca.gov.co",
+   "secplaneacion@sotaquira-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sotaquira-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2019"
+    },
+    "mismo NIT"
+   ],
+   [
+    "secplaneacion@sotaquira-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Soracá",
+  "para_sigep": "alcaldia@soraca-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "soraca-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@soraca-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@soraca-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Susacón",
+  "para_sigep": "secdespacho@susacon-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "susacon-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@susacon-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@susacon-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sutamarchán",
+  "para_sigep": "contactenos@sutamarchan-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sutamarchan-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sutamarchan-boyaca.gov.co",
+   "secretariagobierno@sutamarchan-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sutamarchan-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariagobierno@sutamarchan-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sutatenza",
+  "para_sigep": "alcaldia@sutatenza-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sutatenza-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@sutatenza-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@sutatenza-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tasco",
+  "para_sigep": "alcaldia@tasco-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tasco-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@tasco-boyaca.gov.co",
+   "gobierno@tasco-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@tasco-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@tasco-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2019"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tenza",
+  "para_sigep": "alcaldia@tenza-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tenza-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@tenza-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@tenza-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tibaná",
+  "para_sigep": "contactenos@tibana-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tibana-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@tibana-boyaca.gov.co",
+   "secretariadeplaneacion@tibana-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@tibana-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariadeplaneacion@tibana-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2018"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tibasosa",
+  "para_sigep": "alcaldia@tibsosa-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tibsosa-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tinjacá",
+  "para_sigep": "contactenos@tinjaca-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tinjaca-boyaca.gov.co"
+  ],
+  "cc": [
+   "secretariagobierno@tinjaca-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariagobierno@tinjaca-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tipacoque",
+  "para_sigep": "planeacion@tipacoque-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tipacoque-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Toca",
+  "para_sigep": "alcaldia@toca-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "toca-boyaca.gov.co"
+  ],
+  "cc": [
+   "despacho@toca-boyaca.gov.co",
+   "desarrollosocial@toca-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@toca-boyaca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "desarrollosocial@toca-boyaca.gov.co",
+    "Educación / Social",
+    {
+     "PAA": "2022"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Togüí",
+  "para_sigep": "alcaldia@togui-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "togui-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tópaga",
+  "para_sigep": "alcaldia@topaga-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "topaga-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@topaga-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@topaga-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tota",
+  "para_sigep": "alcaldia@tota-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tota-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tununguá",
+  "para_sigep": "alcaldia@tunungua-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tunungua-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Turmequé",
+  "para_sigep": "alcaldia@turmeque-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "turmeque-boyaca.gov.co"
+  ],
+  "cc": [
+   "gobierno@turmeque-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@turmeque-boyaca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tuta",
+  "para_sigep": "contacto@tuta-boyaca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tuta-boyaca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@tuta-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@tuta-boyaca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2023",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tutazá",
+  "para_sigep": "contactenos@tutaza-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tutaza-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@tutaza-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@tutaza-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Úmbita",
+  "para_sigep": "alcaldia@umbita-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "umbita-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@umbita-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@umbita-boyaca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2019"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Ventaquemada",
+  "para_sigep": "alcaldia@ventaquemada-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ventaquemada-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Viracachá",
+  "para_sigep": "alcaldia@viracacha-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "viracacha-boyaca.gov.co"
+  ],
+  "cc": [
+   "planeacion@viracacha-boyaca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@viracacha-boyaca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Zetaquira",
+  "para_sigep": "alcaldia@zetaquira-boyaca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "zetaquira-boyaca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ }
+]

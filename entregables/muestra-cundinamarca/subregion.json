@@ -1,0 +1,2241 @@
+{
+ "departamento": "Cundinamarca",
+ "municipios": [
+  {
+   "municipio": "Agua de Dios",
+   "dane": "25001",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 218,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1XXsCwb_T6NUO52V3Nc3BfdIreR-H80ym/view",
+   "alcalde": "Eliana Andrea Manzanares Góngora",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: oficinadepersonal@aguadedios-cundinamarca.gov.co, no apto)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Albán",
+   "dane": "25019",
+   "indicadores": 192,
+   "plan": "AVANCEMOS JUNTOS POR ALBAN",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25019",
+   "alcalde": "Germán Enrique Espitia Cruz",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@alban-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@alban-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Anapoima",
+   "dane": "25035",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 61,
+   "gancho": "paginas",
+   "plan_url": "https://www.anapoima-cundinamarca.gov.co/MiMunicipio/ProgramadeGobierno/Plan%20de%20Desarrollo%202024%20-%202027.pdf",
+   "alcalde": "Camilo Andrés Ferro Calderón",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: contactenos@anapoima-cundinamarca.gov, dominio raro)",
+    "confirmar que el PDF (61 págs.) es el plan completo: Acuerdo 002 de 2024, «Anapoima en Marcha»"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Anolaima",
+   "dane": "25040",
+   "indicadores": 272,
+   "plan": "JUNTOS HACEMOS CAMBIO",
+   "paginas": 129,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25040",
+   "alcalde": "Carlos Alexys González Chacón",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@anolaima-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretaridegobierno@anolaima-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Arbeláez",
+   "dane": "25053",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 315,
+   "gancho": "paginas",
+   "plan_url": "http://arbelaezcundinamarca.micolombiadigital.gov.co/sites/arbelaezcundinamarca/content/files/000916/45758_plan-de-desarrollo.pdf",
+   "alcalde": "Hugo Efren Novoa Villamil",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@arbelaez-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Beltrán",
+   "dane": "25086",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 277,
+   "gancho": "paginas",
+   "plan_url": "http://beltrancundinamarca.micolombiadigital.gov.co/sites/beltrancundinamarca/content/files/000931/46549_acuerdo-plan-de-desarrollo-beltran.pdf",
+   "alcalde": "Nury Barragán Suárez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@beltran-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Bituima",
+   "dane": "25095",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 164,
+   "gancho": "paginas",
+   "plan_url": "http://bituimacundinamarca.micolombiadigital.gov.co/sites/bituimacundinamarca/content/files/000765/38210_acuerdo-no200032024008-de-31-de-mayo-del-2024.pdf",
+   "alcalde": "William Guillermo Barrera Ruíz",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@bituima-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@bituima-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Bojacá",
+   "dane": "25099",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 379,
+   "gancho": "paginas",
+   "plan_url": "http://bojacacundinamarca.micolombiadigital.gov.co/sites/bojacacundinamarca/content/files/000870/43496_acuerdo-0052024_plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Gabriel Hernán González Rojas",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@bojaca-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@bojaca-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cabrera",
+   "dane": "25120",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 279,
+   "gancho": "paginas",
+   "plan_url": "http://cabreracundinamarca.micolombiadigital.gov.co/sites/cabreracundinamarca/content/files/000996/49795_acuerdo-003-de-2024-1.pdf",
+   "alcalde": "Enyer Camilo Sánchez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cabrera-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cachipay",
+   "dane": "25123",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 140,
+   "gancho": "paginas",
+   "plan_url": "http://cachipaycundinamarca.micolombiadigital.gov.co/sites/cachipaycundinamarca/content/files/000713/35647_paginas-desdeacuerdo-n-007-20242.pdf",
+   "alcalde": "Luis Orlando Garzón Acuña",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@cachipay-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cajicá",
+   "dane": "25126",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 682,
+   "gancho": "paginas",
+   "plan_url": "https://cajica.gov.co/docdown/archi/2024/Acuerdo/GACETA%20ACUERDO%20No.01%20PLAN%20DE%20DESARROLLO.pdf",
+   "alcalde": "Fabiola Jacome Rincón",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: dirgestionhumana@cajica.gov.co, no apto)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Caparrapí",
+   "dane": "25148",
+   "indicadores": 232,
+   "plan": "Por un Mejor Caparrapí",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25148",
+   "alcalde": "Andrés Ardila Sánchez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@caparrapi-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@caparrapi-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cáqueza",
+   "dane": "25151",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 317,
+   "gancho": "paginas",
+   "plan_url": "http://caquezacundinamarca.micolombiadigital.gov.co/sites/caquezacundinamarca/content/files/000974/48682_plan-de-desarrollo-municipal-20242028-unidos-por-el-cambio.pdf",
+   "alcalde": "Alba Yolima Benito Clavijo",
+   "nombre_confirmado": false,
+   "para": [
+    "caqueza@cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (caqueza@cundinamarca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Carmen de Carupa",
+   "dane": "25154",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 125,
+   "gancho": "paginas",
+   "plan_url": "http://carmendecarupacundinamarca.micolombiadigital.gov.co/sites/carmendecarupacundinamarca/content/files/000608/30383_decreto-n023-27-de-junio-de-2024.pdf",
+   "alcalde": "Héctor Gonzalo Pachón Ortíz",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@carmendecarupa-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chaguaní",
+   "dane": "25168",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 448,
+   "gancho": "paginas",
+   "plan_url": "http://chaguanicundinamarca.micolombiadigital.gov.co/sites/chaguanicundinamarca/content/files/000371/18505_acuerdo-no-05-de-2024--plan-de-desarrollo-chaguani_compressed.pdf",
+   "alcalde": "María Elena Lozano Martínez",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@chaguani-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chía",
+   "dane": "25175",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 198,
+   "gancho": "paginas",
+   "plan_url": "https://chia-cundinamarca.gov.co/acuerdos/2024/ACUERDO%20219%20DE%202024%20SANCIONADO.pdf",
+   "alcalde": "Leonardo Donoso Ruiz",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: sem.recursoshumanos@chia.gov.co, no apto)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chipaque",
+   "dane": "25178",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 227,
+   "gancho": "paginas",
+   "plan_url": "http://chipaquecundinamarca.micolombiadigital.gov.co/sites/chipaquecundinamarca/content/files/000495/24717_plan-de-desarrollo-municipal-unidos-transformamos-vidas-2024--2027.pdf",
+   "alcalde": "Daysi Johana Moreno Mora",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chipaque-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Choachí",
+   "dane": "25181",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 487,
+   "gancho": "paginas",
+   "plan_url": "http://choachicundinamarca.micolombiadigital.gov.co/sites/choachicundinamarca/content/files/001407/70344_anexos-acuerdo-02-2_compressed-1.pdf",
+   "alcalde": "Álvaro Pulido Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@choachi-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@choachi-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chocontá",
+   "dane": "25183",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 179,
+   "gancho": "paginas",
+   "plan_url": "http://chocontacundinamarca.micolombiadigital.gov.co/sites/chocontacundinamarca/content/files/001636/81798_769plandedesarrollochocontaeficientealserviciodelagente20242028.pdf",
+   "alcalde": "Javier Garzón Farfán",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@choconta-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "planeacion@choconta-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cogua",
+   "dane": "25200",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 388,
+   "gancho": "paginas",
+   "plan_url": "http://coguacundinamarca.micolombiadigital.gov.co/sites/coguacundinamarca/content/files/001584/79167_3-diagnostico-general-final.pdf",
+   "alcalde": "Cristian Chávez Salas",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cogua-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cota",
+   "dane": "25214",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 625,
+   "gancho": "paginas",
+   "plan_url": "https://www.cota-cundinamarca.gov.co/Transparencia/PlaneacionGestionyControl/ACUERDO_NO_02_PLAN_DE_DESARROLLO_C.pdf",
+   "alcalde": "Néstor Orlando Balsero García",
+   "nombre_confirmado": true,
+   "para": [
+    "despacho@alcaldiacota.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cucunubá",
+   "dane": "25224",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 230,
+   "gancho": "paginas",
+   "plan_url": "http://www.cucunuba-cundinamarca.gov.co/sites/cucunubacundinamarca/content/files/000581/29001_acuerdo-006.pdf",
+   "alcalde": "Mario Alexander Bello Velásquez",
+   "nombre_confirmado": true,
+   "para": [
+    "planeacion@cucunuba-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@cucunuba-cundinamarca.gov.co",
+    "secgobierno@cucunuba-cundinamarca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (planeacion@cucunuba-cundinamarca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Colegio",
+   "dane": "25245",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 186,
+   "gancho": "paginas",
+   "plan_url": "http://www.elcolegio-cundinamarca.gov.co/sites/elcolegiocundinamarca/content/files/000983/49138_plan-de-desarrollo-municipio-el-colegio-20242027.pdf",
+   "alcalde": "Diego Andrés López Suárez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@elcolegio-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Peñón",
+   "dane": "25258",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 202,
+   "gancho": "paginas",
+   "plan_url": "http://elpenoncundinamarca.micolombiadigital.gov.co/sites/elpenoncundinamarca/content/files/000349/17430_pdm-final-ajustado-mayo-28-salud-1.pdf",
+   "alcalde": "Nilson Javier Triana Buitrago",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@elpenon-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Rosal",
+   "dane": "25260",
+   "indicadores": 186,
+   "plan": "Plan Municipal de Desarrollo 2024- 2028 \"El Rosal necesita el cambio\"",
+   "paginas": 123,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25260",
+   "alcalde": "Jorge Mikan Salgado",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@elrosal-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Facatativá",
+   "dane": "25269",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 431,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1VR-1cVWrFcikR9O9UCSVO3IjUCSJN3wn/view?usp=sharing",
+   "alcalde": "Luis Carlos Casas Alvarado",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@facatativa-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@facatativa-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Fómeque",
+   "dane": "25279",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 322,
+   "gancho": "paginas",
+   "plan_url": "http://fomequecundinamarca.micolombiadigital.gov.co/sites/fomequecundinamarca/content/files/000720/35957_acuerdo-06-de-2024-adopcion-plan-de-desarrollo-20242027-final_compressed.pdf",
+   "alcalde": "Eduar Esneider Acosta Vargas",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@fomeque-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Fosca",
+   "dane": "25281",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 214,
+   "gancho": "paginas",
+   "plan_url": "http://foscacundinamarca.micolombiadigital.gov.co/sites/foscacundinamarca/content/files/000642/32085_acuerdo-02-plan-de-desarrollo-20242027-fosca.pdf",
+   "alcalde": "Milton Albino Barbosa Rey",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@fosca-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Funza",
+   "dane": "25286",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 320,
+   "gancho": "paginas",
+   "plan_url": "http://funzacundinamarca.micolombiadigital.gov.co/sites/funzacundinamarca/content/files/002450/122466_acuerdo-n-007-de-2024_.pdf",
+   "alcalde": "Yeimmi Sulgey Villamil Buitrago",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@funza-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@funza-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Fúquene",
+   "dane": "25288",
+   "indicadores": 269,
+   "plan": "JUNTOS ES POSIBLE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25288",
+   "alcalde": "Walter Jaison Mora Castiblanco",
+   "nombre_confirmado": false,
+   "para": [
+    "contacto@fuquene-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@fuquene-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Fusagasugá",
+   "dane": "25290",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 160,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1MfYowK7xor85a67j7YoBsnyINUiOlmfg/view",
+   "alcalde": "William García Fayad",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@fusagasuga-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gachalá",
+   "dane": "25293",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 289,
+   "gancho": "paginas",
+   "plan_url": "http://gachalacundinamarca.micolombiadigital.gov.co/sites/gachalacundinamarca/content/files/000728/36352_plan-de-desarrollo-municipal-20242028.pdf",
+   "alcalde": "Pedro Antonio Rodríguez Rojas",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@gachala-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "splaneacion@gachala-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gachancipá",
+   "dane": "25295",
+   "indicadores": 174,
+   "plan": "MI COMPROMISO ES GACHANCIPÁ 2024-2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25295",
+   "alcalde": "Alfonso López Sánchez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@gachancipa-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@gachancipa-cundinamarca.gov.co",
+    "desarrollosocial@gachancipa-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gachetá",
+   "dane": "25297",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 224,
+   "gancho": "paginas",
+   "plan_url": "http://gachetacundinamarca.micolombiadigital.gov.co/sites/gachetacundinamarca/content/files/000720/35978_acuerdo-002-de-2024_compresion_basica.pdf",
+   "alcalde": "Daniel Orlando Beltrán Beltrán",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: secplaneacionpqr@gmail.com, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gama",
+   "dane": "25299",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 338,
+   "gancho": "paginas",
+   "plan_url": "http://gamacundinamarca.micolombiadigital.gov.co/sites/gamacundinamarca/content/files/000496/24776_plan-de-desarrollo-gama-cundinamarca-colombia-20242028.pdf",
+   "alcalde": "Ernesto Avelino Ruiz Martínez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@gama-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@gama-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Girardot",
+   "dane": "25307",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Salomón Said Arias",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@girardot-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "planeaciontecnica@girardot-cundinamarca.gov.co",
+    "prodesarrollo@girardot-cundinamarca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldiagirardot@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Granada",
+   "dane": "25312",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 286,
+   "gancho": "paginas",
+   "plan_url": "http://granadacundinamarca.micolombiadigital.gov.co/sites/granadacundinamarca/content/files/001201/60029_plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Sandra Rueda Acosta",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@granada.cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guachetá",
+   "dane": "25317",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 130,
+   "gancho": "paginas",
+   "plan_url": "http://guachetacundinamarca.micolombiadigital.gov.co/sites/guachetacundinamarca/content/files/000930/46486_acuerdo-0022024.pdf",
+   "alcalde": "Pablo Enrique Quicazan Ballesteros",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@guacheta-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@guacheta-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guaduas",
+   "dane": "25320",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 513,
+   "gancho": "paginas",
+   "plan_url": "http://guaduascundinamarca.micolombiadigital.gov.co/sites/guaduascundinamarca/content/files/000628/31400_plan-de-desarrollo-guaduas-compromiso-de-todos-2024-2027.pdf",
+   "alcalde": "Diego Ariel Jiménez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guaduas-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guasca",
+   "dane": "25322",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 829,
+   "gancho": "paginas",
+   "plan_url": "http://guascacundinamarca.micolombiadigital.gov.co/sites/guascacundinamarca/content/files/000718/35859_plan-de-desarrollo-2024_compressed.pdf",
+   "alcalde": "Wilfrido Rafael Cotes Prada",
+   "nombre_confirmado": true,
+   "para": [
+    "planeacion@guasca-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (planeacion@guasca-cundinamarca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guataquí",
+   "dane": "25324",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 154,
+   "gancho": "paginas",
+   "plan_url": "http://www.guataqui-cundinamarca.gov.co/sites/alcaldia-guataqui-cundinamarca/content/files/001200/59981_3--guataqui-plan-de-desarrollo-2024-2007--version-3-1.pdf",
+   "alcalde": "Elvin Audiver Mosquera Palacios",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guataqui-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guatavita",
+   "dane": "25326",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 188,
+   "gancho": "paginas",
+   "plan_url": "http://guatavitacundinamarca.micolombiadigital.gov.co/sites/guatavitacundinamarca/content/files/001057/52848_1documento-tecnico-diagnostico-y-plan-estrategico.pdf",
+   "alcalde": "Aldemar Cortes González",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guatavita-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guayabal de Síquima",
+   "dane": "25328",
+   "indicadores": 242,
+   "plan": "PLAN DE DESARROLLO GUAYABAL DE  SÍQUIMA: NUESTRA PASIÓN",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25328",
+   "alcalde": "Sergio Paul Vera Sierra",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@guayabaldesiquima-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@guayabaldesiquima-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guayabetal",
+   "dane": "25335",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 152,
+   "gancho": "paginas",
+   "plan_url": "http://guayabetalcundinamarca.micolombiadigital.gov.co/sites/guayabetalcundinamarca/content/files/000527/26308_plan-de-desarrollo-guayabetal-20242027.pdf",
+   "alcalde": "José Simón Mejía Joya",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@guayabetal-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gutiérrez",
+   "dane": "25339",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 207,
+   "gancho": "paginas",
+   "plan_url": "http://gutierrezcundinamarca.micolombiadigital.gov.co/sites/gutierrezcundinamarca/content/files/001179/58922_acuerdo-008--plan-de-desarrollo-turistico.pdf",
+   "alcalde": "Leonardo Acuña Guasca",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@gutierrez-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jerusalén",
+   "dane": "25368",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 469,
+   "gancho": "paginas",
+   "plan_url": "http://www.jerusalen-cundinamarca.gov.co/sites/jerusalencundinamarca/content/files/000925/46207_proyecto-de-acuerdo-no-03-de-2024.pdf",
+   "alcalde": "Ingri Marcela Villalba Contreras",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@jerusalen-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "planeacion@jerusalen-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Junín",
+   "dane": "25372",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 248,
+   "gancho": "paginas",
+   "plan_url": "http://www.junin-cundinamarca.gov.co/sites/junincundinamarca/content/files/000889/44427_plan-de-desarrollo-2.pdf",
+   "alcalde": "Leyner Alejandro Herrera Fernández",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@junin-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Calera",
+   "dane": "25377",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 250,
+   "gancho": "paginas",
+   "plan_url": "https://www.lacalera-cundinamarca.gov.co/Transparencia/SiteAssets/Paginas/Plan-de-desarrollo/Plan%20de%20Desarrollo%20Alcald%C3%ADa%20de%20La%20Calera.pdf",
+   "alcalde": "Juan Carlos Hernández Arevalo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@lacalera-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «personal@lacalera-cundinamarca.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Mesa",
+   "dane": "25386",
+   "indicadores": 260,
+   "plan": "Juntos Recuperemos La Mesa Con Compromiso y Equidad Social",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25386",
+   "alcalde": "Laura Marcela Londoño Rodríguez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@lamesa-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@lamesa-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Palma",
+   "dane": "25394",
+   "indicadores": 231,
+   "plan": "La Palma en el Corazón: Marquemos la diferencia",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25394",
+   "alcalde": "Nelly Rodríguez López",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lapalma-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secgobierno@lapalma-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Peña",
+   "dane": "25398",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 447,
+   "gancho": "paginas",
+   "plan_url": "http://lapenacundinamarca.micolombiadigital.gov.co/sites/lapenacundinamarca/content/files/000762/38053_plan-de-desarrollo-20242028.pdf",
+   "alcalde": "Andrea Yuranny Ramírez Ortíz",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@lapena-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Vega",
+   "dane": "25402",
+   "indicadores": 312,
+   "plan": "“SIEMPRE PRESENTE, TRABAJANDO DE FRENTE, POR EL BIENESTAR DE LA GENTE”",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25402",
+   "alcalde": "Fabio Nelson Bermúdez Correa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lavega-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "buengobierno@lavega-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Lenguazaque",
+   "dane": "25407",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 219,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1WmmznxdXZ63Gdhhzq1wFriIYnV-YMU5T/view?usp=drive_link",
+   "alcalde": "Juan Carlos Robayo Ladino",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lenguazaque-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcalde@lenguazaque-cundinamarca.gov.co",
+    "gobierno@lenguazaque-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Machetá",
+   "dane": "25426",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 155,
+   "gancho": "paginas",
+   "plan_url": "http://machetacundinamarca.micolombiadigital.gov.co/sites/machetacundinamarca/content/files/001030/51492_51404_pdmfinalconcejomunicipalarchivoplano.pdf",
+   "alcalde": "Pablo Emilio Espinosa Hernández",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@macheta-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Madrid",
+   "dane": "25430",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 393,
+   "gancho": "paginas",
+   "plan_url": "http://madridcundinamarca.micolombiadigital.gov.co/sites/madridcundinamarca/content/files/002254/112668_acuerdo-no-003-de-2024.pdf",
+   "alcalde": "Carlos Alberto Chávez Moya",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@madridcundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Manta",
+   "dane": "25436",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 244,
+   "gancho": "paginas",
+   "plan_url": "http://mantacundinamarca.micolombiadigital.gov.co/sites/mantacundinamarca/content/files/000653/32636_plan-de-desarrollo-unidos-por-el-progreso-manta-1.pdf",
+   "alcalde": "Luis Felipe Vásquez León",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@manta-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Medina",
+   "dane": "25438",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 140,
+   "gancho": "paginas",
+   "plan_url": "http://medinacundinamarca.micolombiadigital.gov.co/sites/medinacundinamarca/content/files/000635/31715_6215_10acuerdo010de2024pdm20242027.pdf",
+   "alcalde": "Leopoldo Rigaut Peña López",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@medina-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@medina-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Mosquera",
+   "dane": "25473",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 368,
+   "gancho": "paginas",
+   "plan_url": "http://www.mosquera-cundinamarca.gov.co/sites/mosqueracundinamarca/content/files/002591/129522_plan-de-desarrollo_mosquera-conecta-20242027.pdf",
+   "alcalde": "Nelson Hernán Parra Laguna",
+   "nombre_confirmado": true,
+   "para": [
+    "contactanos@mosquera-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «gobiernoenlinea@mosquera-cundinamarca.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nariño",
+   "dane": "25483",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 286,
+   "gancho": "paginas",
+   "plan_url": "http://narinocundinamarca.micolombiadigital.gov.co/sites/narinocundinamarca/content/files/000988/49379_plan-de-desarrollo-comprimido.pdf",
+   "alcalde": "Luz Astrid Olarte Zarta",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@narino-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nemocón",
+   "dane": "25486",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 252,
+   "gancho": "paginas",
+   "plan_url": "http://www.nemocon-cundinamarca.gov.co/sites/nemoconcundinamarca/content/files/000846/42274_acuerdo-005-de-2024.pdf",
+   "alcalde": "Cristian Camilo Carrillo Chacón",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@nemocon-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nilo",
+   "dane": "25488",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 319,
+   "gancho": "paginas",
+   "plan_url": "http://nilocundinamarca.micolombiadigital.gov.co/sites/nilocundinamarca/content/files/000870/43479_acuerdo-no-008-de-18-de-junio-de-2024.pdf",
+   "alcalde": "Juan Carlos Martin Caviedes",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@nilo-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nimaima",
+   "dane": "25489",
+   "indicadores": 172,
+   "plan": "NIMAIMA VISIBLE Y PROSPERA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25489",
+   "alcalde": "Jhon Jairo Escobar",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@nimaima-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nocaima",
+   "dane": "25491",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 282,
+   "gancho": "paginas",
+   "plan_url": "http://www.nocaima-cundinamarca.gov.co/sites/nocaimacundinamarca/content/files/000518/25873_acuerdo-municipal-0072020-plan-de-desarrollo--nocaima-familia-que-progresa-20202024.pdf",
+   "alcalde": "William Alejandro Matiz Flórez",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [
+    "planeacion@nocaima-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: vacío, sin correo)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Venecia",
+   "dane": "25506",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 404,
+   "gancho": "paginas",
+   "plan_url": "http://www.venecia-cundinamarca.gov.co/sites/deleted-venecia-cundinamarca/content/files/000743/37123_pdm--acuerdo-03-de-2024.pdf",
+   "alcalde": "Héctor Escobar Cabrera",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@venecia-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "despachoalcaldia@venecia-cundinamarca.gov.co",
+    "secretariadegobierno@venecia-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pacho",
+   "dane": "25513",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 231,
+   "gancho": "paginas",
+   "plan_url": "http://pachocundinamarca.micolombiadigital.gov.co/sites/pachocundinamarca/content/files/001069/53436_acuerdo-003-de-2024.pdf",
+   "alcalde": "Carlos Javier Díaz Sánchez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@pacho-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@pacho-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Paime",
+   "dane": "25518",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 253,
+   "gancho": "paginas",
+   "plan_url": "http://paimecundinamarca.micolombiadigital.gov.co/sites/paimecundinamarca/content/files/001328/66353_2-plan-de-desarrollo-municipal-paime-progreso-para-todos-20242028.pdf",
+   "alcalde": "Luis Felipe Romero Díaz",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@paime-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pandi",
+   "dane": "25524",
+   "indicadores": 197,
+   "plan": "PANDI SE TRANSFORMA CONTIGO",
+   "paginas": 332,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25524",
+   "alcalde": "Carlos Alexis Prieto Prieto",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@pandi-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Paratebueno",
+   "dane": "25530",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 214,
+   "gancho": "paginas",
+   "plan_url": "http://paratebuenocundinamarca.micolombiadigital.gov.co/sites/paratebuenocundinamarca/content/files/000646/32298_acuerdo_n_005_de_2024_pdm_final.pdf",
+   "alcalde": "Norberto Noreña Bermeo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@paratebueno-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pasca",
+   "dane": "25535",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 194,
+   "gancho": "paginas",
+   "plan_url": "http://pascacundinamarca.micolombiadigital.gov.co/sites/pascacundinamarca/content/files/001108/55387_plan-de-desarrollo-juntos-podemos-pasca-2024--2028.pdf",
+   "alcalde": "Jonathan Alfonso Parra Forero",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@pasca-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcalde@pasca-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puerto Salgar",
+   "dane": "25572",
+   "indicadores": 272,
+   "plan": "PORQUE PUERTO SALGAR ES DE TODOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25572",
+   "alcalde": "Adrian Gutiérrez Gómez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@puertosalgar-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pulí",
+   "dane": "25580",
+   "indicadores": 252,
+   "plan": "Por el Pulí Que Queremos",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25580",
+   "alcalde": "Wilder Romero Benavides",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@puli-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Quebradanegra",
+   "dane": "25592",
+   "indicadores": 164,
+   "plan": "QUEBRADANEGRA ES TIEMPO DE CRECER",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25592",
+   "alcalde": "Walfrán Medina Gutiérrez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@quebradanegra-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@quebradanegra-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Quetame",
+   "dane": "25594",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 143,
+   "gancho": "paginas",
+   "plan_url": "http://quetamecundinamarca.micolombiadigital.gov.co/sites/quetamecundinamarca/content/files/000451/22530_pdm-es-nuestro-momento-quetame-merece-mas-20242027.pdf",
+   "alcalde": "Elizabeth Sabogal Velásquez",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: alcaldiaquetame@hotmail.com, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Quipile",
+   "dane": "25596",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 132,
+   "gancho": "paginas",
+   "plan_url": "http://quipilecundinamarca.micolombiadigital.gov.co/sites/quipilecundinamarca/content/files/000795/39749_plan-de-desarrollo-municipal-de-quipile-2024--2027.pdf",
+   "alcalde": "José Medina Valero",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@quipile-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@quipile-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Apulo",
+   "dane": "25599",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 169,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1egvxC6oQvuCofcfuR-qd6b4iHRm0OBYc/view?usp=sharing",
+   "alcalde": "José Ignacio Santoya Chaparro",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@apulo-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ricaurte",
+   "dane": "25612",
+   "indicadores": 252,
+   "plan": "Nuestro Plan es Ricaurte",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25612",
+   "alcalde": "Campo Elías Prada Ortíz",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@ricaurte-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "planeacion@ricaurte-cundinamarca.gov.co",
+    "secretariageneral@ricaurte-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Antonio del Tequendama",
+   "dane": "25645",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 131,
+   "gancho": "paginas",
+   "plan_url": "http://sanantoniodeltequendamacundinamarca.micolombiadigital.gov.co/sites/sanantoniodeltequendamacundinamarca/content/files/001141/57024_a-documento-tecnico-sat.pdf",
+   "alcalde": "José Anibal Manrique Arévalo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanantoniodeltequendama-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "desarrolloinstitucional@sanantoniodeltequendama-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Bernardo",
+   "dane": "25649",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 364,
+   "gancho": "paginas",
+   "plan_url": "http://sanbernardocundinamarca.micolombiadigital.gov.co/sites/sanbernardocundinamarca/content/files/000488/24363_plandedesarrollotodoscomprometidosconsanbernardo20202024.pdf",
+   "alcalde": "Libardo Morales Cabezas",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sanbernardo-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Cayetano",
+   "dane": "25653",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 325,
+   "gancho": "paginas",
+   "plan_url": "http://sancayetanocundinamarca.micolombiadigital.gov.co/sites/sancayetanocundinamarca/content/files/000723/36149_acuerdo-04-de-2024-plan-de-desarrollo.pdf",
+   "alcalde": "Luis Roncancio Rincón",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sancayetano-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "sgobierno@sancayetano-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Francisco",
+   "dane": "25658",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 154,
+   "gancho": "paginas",
+   "plan_url": "http://sanfranciscocundinamarca.micolombiadigital.gov.co/sites/sanfranciscocundinamarca/content/files/000776/38770_acuerd-n003-plan-desarrolo-municipal-20242027_compressed.pdf",
+   "alcalde": "Jorge Infante Bermúdez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanfrancisco-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Juan de Rioseco",
+   "dane": "25662",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 376,
+   "gancho": "paginas",
+   "plan_url": "http://sanjuanderiosecocundinamarca.micolombiadigital.gov.co/sites/sanjuanderiosecocundinamarca/content/files/000290/14474_acuerdo-municipal-006-de-2024-pdm-sjr-20242027-final-con-firmas.pdf",
+   "alcalde": "Érica González Rubio",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanjuanderioseco-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sasaima",
+   "dane": "25718",
+   "indicadores": 232,
+   "plan": "Sasaima Bonita",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25718",
+   "alcalde": "Luz Patricia Camelo Urrego",
+   "nombre_confirmado": true,
+   "para": [
+    "contacto@sasaima-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sasaima-cundinamarca.gov.co",
+    "planeacion@sasaima-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sesquilé",
+   "dane": "25736",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Elsa Quintero Martínez",
+   "nombre_confirmado": true,
+   "para": [
+    "sesquile@sesquile-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (sesquile@sesquile-cundinamarca.gov.co)"
+   ],
+   "faltas": [
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Sibaté",
+   "dane": "25740",
+   "indicadores": 179,
+   "plan": "SIBATÉ NOS INSPIRA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25740",
+   "alcalde": "Luis González Ramírez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sibate-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "despacho@sibate-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Silvania",
+   "dane": "25743",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 479,
+   "gancho": "paginas",
+   "plan_url": "https://www.silvania-cundinamarca.gov.co/Transparencia/PlaneacionGestionyControl/PDM-2024-2027.pdf",
+   "alcalde": "José Pulido Garzón",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@silvania-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Simijaca",
+   "dane": "25745",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Johana Monzón Murcia",
+   "nombre_confirmado": true,
+   "para": [
+    "secretariadegobierno@simijaca-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@simijaca-cundinamarca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (secretariadegobierno@simijaca-cundinamarca.gov.co)"
+   ],
+   "faltas": [
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Soacha",
+   "dane": "25754",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 436,
+   "gancho": "paginas",
+   "plan_url": "https://alcaldiasoacha.gov.co/Transparencia/PlaneacionGestionyControl/Acuerdo%20No.%2013%20de%202024%20-%20Plan%20de%20Desarrollo%20El%20Desarrollo%20es%20el%20Plan%202024%20-%202027.pdf",
+   "alcalde": "Víctor Julián Sánchez Acosta",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@alcaldiasoacha.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sopó",
+   "dane": "25758",
+   "indicadores": 421,
+   "plan": "SOPÓ CUENTA CONTIGO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25758",
+   "alcalde": "Alba Muñoz Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sopo-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "planeacionestrategica@sopo-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Subachoque",
+   "dane": "25769",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 346,
+   "gancho": "paginas",
+   "plan_url": "http://subachoquecundinamarca.micolombiadigital.gov.co/sites/subachoquecundinamarca/content/files/000996/49770_acuerdo-n4-del-23-abril-de-2024.pdf",
+   "alcalde": "Jorge Camacho Lizarazo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@subachoque-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@subachoque-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Suesca",
+   "dane": "25772",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 426,
+   "gancho": "paginas",
+   "plan_url": "http://suescacundinamarca.micolombiadigital.gov.co/sites/suescacundinamarca/content/files/001296/64769_plan-de-desarrollo.pdf",
+   "alcalde": "Óscar Jiménez Penagos",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@suesca-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcalde@suesca-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Supatá",
+   "dane": "25777",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 337,
+   "gancho": "paginas",
+   "plan_url": "http://supatacundinamarca.micolombiadigital.gov.co/sites/supatacundinamarca/content/files/000630/31481_documento-final_pdt_supata_joya-ecologica-del-gualiva-20252035.pdf",
+   "alcalde": "Wilmar Quitian Chila",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@supata-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secgobierno@supata-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Susa",
+   "dane": "25779",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 127,
+   "gancho": "paginas",
+   "plan_url": "http://www.susa-cundinamarca.gov.co/sites/susacundinamarca/content/files/000745/37210_acuerdo-no-007-de-30-mayo-de-2024.pdf",
+   "alcalde": "Jimmy Caro Ballesteros",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@susa-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sutatausa",
+   "dane": "25781",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 145,
+   "gancho": "paginas",
+   "plan_url": "http://sutatausacundinamarca.micolombiadigital.gov.co/sites/sutatausacundinamarca/content/files/001493/74620_acuerdo-n0072024-1.pdf",
+   "alcalde": "Jhonatan Ojeda Barrera",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sutatausa-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "planeacion@sutatausa-cundinamarca.gov.co",
+    "gobierno@sutatausa-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tabio",
+   "dane": "25785",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 706,
+   "gancho": "paginas",
+   "plan_url": "http://tabiocundinamarca.micolombiadigital.gov.co/sites/tabiocundinamarca/content/files/001143/57109_documento-pdt-final.pdf",
+   "alcalde": "Carlos Julio Torres",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@tabio-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tausa",
+   "dane": "25793",
+   "indicadores": 484,
+   "plan": "CON SUMERCÉ TAUSA AVANZA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25793",
+   "alcalde": "David Ortíz García",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@tausa-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@tausa-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tena",
+   "dane": "25797",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 126,
+   "gancho": "paginas",
+   "plan_url": "http://tenacundinamarca.micolombiadigital.gov.co/sites/tenacundinamarca/content/files/001383/69148_acuerdo_municipal_006_024.pdf",
+   "alcalde": "Carolina Niño Ardila",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@tena-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@tena-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tenjo",
+   "dane": "25799",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 118,
+   "gancho": "paginas",
+   "plan_url": "https://www.tenjo-cundinamarca.gov.co/Transparencia/Normatividad/ACUERDO%20MUNICIPAL%20004%20DE%202024.pdf",
+   "alcalde": "Iván Nemocón Espinosa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@tenjo-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «institucional@tenjo-cundinamarca.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP",
+    "confirmar que el PDF (118 págs.) es el plan completo: Acuerdo 004 de 2024, «Ahora es el tiempo de Tenjo 2024-2027»"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tibacuy",
+   "dane": "25805",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 232,
+   "gancho": "paginas",
+   "plan_url": "http://tibacuycundinamarca.micolombiadigital.gov.co/sites/tibacuycundinamarca/content/files/000909/45436_tibacuy_nuestro_territoriopdt30demayo.pdf",
+   "alcalde": "Eduar Serrano Orjuela",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@tibacuy-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tibirita",
+   "dane": "25807",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 190,
+   "gancho": "paginas",
+   "plan_url": "http://www.tibirita-cundinamarca.gov.co/sites/tibiritacundinamarca/content/files/000792/39584_acuerdo-003-plan-de-desarrollo_compressed.pdf",
+   "alcalde": "Luis Roa Arévalo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@tibirita-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tocaima",
+   "dane": "25815",
+   "indicadores": 217,
+   "plan": "Con mi pueblo si se puede",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25815",
+   "alcalde": "Hernán Herrera Morales",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@tocaima-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tocancipá",
+   "dane": "25817",
+   "indicadores": 248,
+   "plan": "“Tocancipá Segura, Experiencia con Visión Social 2024 – 2027” – Recuperemos el Progreso",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25817",
+   "alcalde": "Walfrando Forero",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@tocancipa.gov.co"
+   ],
+   "cc": [
+    "desarrollo.social@tocancipa.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Topaipí",
+   "dane": "25823",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 250,
+   "gancho": "paginas",
+   "plan_url": "http://topaipicundinamarca.micolombiadigital.gov.co/sites/topaipicundinamarca/content/files/000746/37280_plan_municipal_de_desarrollo_20242027.pdf",
+   "alcalde": "Miguel Benito Granados",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@topaipi-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ubalá",
+   "dane": "25839",
+   "indicadores": 152,
+   "plan": "Plan de desarrollo Ubala Sigue Avanzando",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25839",
+   "alcalde": "Manuel Calderón Páez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@ubala-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ubaque",
+   "dane": "25841",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 110,
+   "gancho": "paginas",
+   "plan_url": "http://www.ubaque-cundinamarca.gov.co/sites/ubaquecundinamarca/content/files/001182/59063_acuerdo-no--002-2024-plan-de-desarrollo-municipal.pdf",
+   "alcalde": "Joanianny Garzón Aguas",
+   "nombre_confirmado": false,
+   "para": [
+    "ubaque@cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (ubaque@cundinamarca.gov.co)"
+   ],
+   "faltas": [
+    "confirmar que el PDF (110 págs.) es el plan completo: PLAN DE DESARROLLO MUNICIPAL - UBAQUE ES HORA DE HACERNOS GRANDES  202"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ubaté",
+   "dane": "25843",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 595,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1GJPBWu90dUmNoggTwxHIYfgHy86nFUJF/view?usp=sharing",
+   "alcalde": "Richard Bernal",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@ubate-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@ubate-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Une",
+   "dane": "25845",
+   "indicadores": 180,
+   "plan": "UNE, CALIDAD DE VIDA PARA TODOS 2024 - 2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25845",
+   "alcalde": "Álvaro Gómez Rico",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@une-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Útica",
+   "dane": "25851",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 205,
+   "gancho": "paginas",
+   "plan_url": "http://uticacundinamarca.micolombiadigital.gov.co/sites/uticacundinamarca/content/files/000707/35302_plan-de-desarrollo-20242027-utica.pdf",
+   "alcalde": "José Alexander Bravo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@utica-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Vergara",
+   "dane": "25862",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 176,
+   "gancho": "paginas",
+   "plan_url": "http://vergaracundinamarca.micolombiadigital.gov.co/sites/vergaracundinamarca/content/files/001259/62935_acuerdo-0042024_-final.pdf",
+   "alcalde": "Ana Maria Mahecha",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@vergara-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "gobierno@vergara-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Vianí",
+   "dane": "25867",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 279,
+   "gancho": "paginas",
+   "plan_url": "http://vianicundinamarca.micolombiadigital.gov.co/sites/vianicundinamarca/content/files/000663/33146_plan-de-desarrollo-viani-cundinamarca-20242027.pdf",
+   "alcalde": "Tatiana Suárez Motta",
+   "nombre_confirmado": true,
+   "para": [
+    "contacto@viani-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@viani-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villagómez",
+   "dane": "25871",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 403,
+   "gancho": "paginas",
+   "plan_url": "http://villagomezcundinamarca.micolombiadigital.gov.co/sites/villagomezcundinamarca/content/files/000669/33412_plan-de-desarrollo-villagomez-20242027-version-final-31-de-mayo-final-concejo.pdf",
+   "alcalde": "Mariluz Moreno",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@villagomez-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secgobierno@villagomez-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villapinzón",
+   "dane": "25873",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 417,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1xwWk4uYA2Mjlbt267J2gzrGAhvH5dOWp/view",
+   "alcalde": "Gildardo Melo Garnica",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@villapinzon-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "planeacion@villapinzon-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villeta",
+   "dane": "25875",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Bernardo Olaya Triana",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [
+    "alcalde: elección atípica 9-nov-2025, 39,48 % (nulidad de Yosimar Reyes Acevedo); Registraduría, El Espectador"
+   ],
+   "faltas": [
+    "sin correo oficial (SIGEP: sistemas@villeta-cundinamarca.gov.co, no apto)",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Viotá",
+   "dane": "25878",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 316,
+   "gancho": "paginas",
+   "plan_url": "http://www.viota-cundinamarca.gov.co/sites/viotacundinamarca/content/files/001001/50037_anexo-2-documento-estrategico-30042024.pdf",
+   "alcalde": "Óscar Hernán Quiroga García",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@viota-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Yacopí",
+   "dane": "25885",
+   "indicadores": 240,
+   "plan": "AVANZA YACOPI",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25885",
+   "alcalde": "Herling Escobar Tovar",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@yacopi-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Zipacón",
+   "dane": "25898",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 236,
+   "gancho": "paginas",
+   "plan_url": "http://zipaconcundinamarca.micolombiadigital.gov.co/sites/zipaconcundinamarca/content/files/000745/37221_acuerdo-06-plan-de-desarrollo-2024.pdf",
+   "alcalde": "Edward Correa Sarmiento",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@zipacon-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "despachoalcalde@zipacon-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Zipaquirá",
+   "dane": "25899",
+   "indicadores": 397,
+   "plan": "ZIPAQUIRÁ CREE, PROTEGE Y AVANZA 2024-2028",
+   "paginas": 167,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25899",
+   "alcalde": "Fabián Rojas García",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@zipaquira-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@zipaquira-cundinamarca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  }
+ ]
+}

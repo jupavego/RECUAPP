@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bosquejo · Propuesta económica RECUA APP – Girardota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bosque:#29422F;--lima:#66AA33;--lima2:#99CC33;--oro:#E0B33A;--crema:#F5F0EA;--borde:#C8D9C0;--tinta:#1F2A22;--suave:#5E6B60;--blanco:#fff;
+--b1:#4FA22E;--b2:#2E86C1;--b3:#D99A14}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--crema);color:var(--tinta);font-size:14px;line-height:1.45}
+h1,h2,h3{font-family:Nunito,Inter,sans-serif;margin:0}
+header{background:var(--bosque);color:#fff;padding:22px 28px 18px}
+header h1{font-size:24px;font-weight:900}
+header p{margin:4px 0 0;opacity:.8}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;padding:22px 28px;max-width:1500px;margin:0 auto}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}aside{position:static!important}}
+section.card{background:var(--blanco);border:1px solid var(--borde);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.card h2{font-size:18px;display:flex;align-items:center;gap:10px}
+.hoja{width:30px;height:30px;border-radius:4px 50% 50% 50%;display:grid;place-items:center;color:#fff;font:800 13px Nunito}
+.sub{color:var(--suave);margin:4px 0 12px}
+table{width:100%;border-collapse:collapse}
+th{font:600 11px Inter;text-transform:uppercase;letter-spacing:.04em;color:var(--suave);text-align:left;padding:6px 6px;border-bottom:1px solid var(--borde)}
+td{padding:6px;border-bottom:1px solid #EEF2EA;vertical-align:top}
+tr.off td{opacity:.38}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=number],input[type=text]{font:inherit;border:1px solid var(--borde);border-radius:6px;padding:3px 5px;background:#FBFCF9;width:58px}
+input[type=number]:focus,input[type=text]:focus,textarea:focus{outline:2px solid var(--lima);border-color:var(--lima)}
+input.ancho{width:110px}
+select{font:inherit;font-size:12px;border:1px solid var(--borde);border-radius:6px;padding:2px 4px;background:#FBFCF9;max-width:100%}
+textarea{width:100%;font:inherit;font-size:12.5px;border:1px dashed var(--borde);border-radius:6px;padding:4px 6px;background:#FCFBF8;resize:vertical;min-height:26px;margin-top:4px}
+.esf{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:12px;color:var(--suave)}
+.esf span b{color:var(--tinta);font-weight:600}
+.esf input{width:46px;font-size:12px}
+.rol{font-weight:600;color:var(--bosque)}
+.nombre{font-weight:500}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:#EEF5E8;color:var(--bosque);margin-left:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 13px Inter;border:1px solid var(--borde);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;color:var(--bosque)}
+button:hover{border-color:var(--lima)}
+button.on{background:var(--bosque);color:#fff;border-color:var(--bosque)}
+aside{position:sticky;top:16px;align-self:start}
+.total{font:900 30px Nunito;color:var(--bosque)}
+.fila{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF2EA}
+.fila span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.barra{height:10px;border-radius:99px;background:#EEF2EA;overflow:hidden;margin:6px 0 2px}
+.barra i{display:block;height:100%;background:var(--lima)}
+.barra.alerta i{background:#C0392B}
+.peq{font-size:12px;color:var(--suave)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px}
+.grid2 label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+ul.marcos{margin:6px 0 0;padding:0;list-style:none}
+ul.marcos li{padding:8px 0;border-bottom:1px solid #EEF2EA;display:grid;grid-template-columns:22px 1fr;gap:6px}
+ul.marcos li b{font-weight:600}
+.pendiente{background:#FFF7E0;border:1px solid #F0D98A;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px}
+.tabs{display:flex;gap:6px;padding:0 28px;background:var(--bosque)}
+.tabs button{border:0;border-radius:10px 10px 0 0;background:rgba(255,255,255,.12);color:#fff;padding:9px 18px}
+.tabs button.on{background:var(--crema);color:var(--bosque)}
+#tabGantt{padding:22px 28px;max-width:1700px;margin:0 auto}
+.gantt{overflow-x:auto}
+.gantt table{min-width:1100px}
+.gantt td,.gantt th{padding:4px 5px}
+.gantt td.mes{padding:3px 2px;width:7%;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;border-left:1px solid #EEF2EA}
+.gantt td.mes i{display:block;height:20px;border-radius:5px;color:#fff;line-height:20px;font-style:normal;font-weight:600}
+.gantt td.mes.pago{box-shadow:inset 0 -3px 0 var(--oro)}
+.gantt tr.sum td{background:#F4F8F0;font-weight:600}
+.gantt tr.blq td{background:#FBFCF9;font:800 13px Nunito;color:var(--bosque)}
+.gantt input[type=number]{width:44px}
+.neg{color:#C0392B}
+.leyenda{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--suave);margin:8px 0}
+.leyenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c)}
+#tabClaus{padding:22px 28px;max-width:1100px;margin:0 auto}
+#tabSol{padding:22px 28px;max-width:1200px;margin:0 auto}
+.sol-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px}
+@media(max-width:1000px){.sol-grid{grid-template-columns:1fr}}
+.sol-cifra{font:900 26px Nunito;color:var(--bosque)}
+.aporte{background:#EEF5E8;border:1px solid var(--borde);border-radius:12px;padding:12px 14px;margin-top:12px}
+.aporte .sol-cifra{color:var(--lima)}
+.finan{min-width:860px}
+.finan td{vertical-align:middle}
+.finan .bar2{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#EEF2EA;min-width:110px}
+.finan .bar2 i{display:block;height:100%}
+.finan .bar2 .a{background:var(--bosque)}
+.finan .bar2 .r{background:var(--lima2)}
+.finan tr.blq td{background:#F4F8F0;font:800 13px Nunito;color:var(--bosque)}
+.finan tr.tot td{font-weight:700;border-top:2px solid var(--borde)}
+.finan select{font-size:11.5px}
+.ley2{display:flex;gap:16px;font-size:12px;color:var(--suave);margin:6px 0 10px}
+.ley2 span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c)}
+.mes-lista{margin:6px 0 0;padding-left:18px;font-size:13px}
+.claus{border:1px solid #E3ECDD;border-radius:12px;padding:12px 14px;margin:10px 0;background:#FCFDFB}
+.claus.off{opacity:.45}
+.claus header{all:unset;display:flex;align-items:flex-start;gap:10px}
+.claus header input{margin-top:3px;flex:none}
+.claus h3{font-size:15px;color:var(--bosque);flex:1;min-width:0}
+.claus .ley{font-size:11.5px;color:var(--suave);margin:4px 0 6px 28px}
+.claus textarea.txt{border-style:solid;font-size:13px;line-height:1.5;background:#fff;min-height:70px}
+.claus .por{font-size:12.5px;color:var(--suave);margin:6px 0 0}
+.claus .por b{color:var(--tinta);font-weight:600}
+.chip.nueva{background:#FFF1C2;color:#7A5B00}
+.grupo{font:800 13px Nunito;text-transform:uppercase;letter-spacing:.05em;color:var(--suave);margin:22px 0 4px}
+.pie{color:var(--suave);font-size:12px;font-size:12px;text-align:center;padding:10px 0 30px}
+
+/* ===== Oficio ===== */
+#tabOficio{padding:22px 28px 40px}
+.ofi-barra{max-width:816px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ofi-barra .peq{flex:1;min-width:220px}
+.pag{width:816px;margin:0 auto 26px;background:#fff;position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(31,42,34,.16);padding:44px 62px 26px;font-size:12.4px;display:flex;flex-direction:column;min-height:1056px;height:auto;line-height:1.5;color:#1F2A22}
+.pag .fondo-loma{position:absolute;right:-120px;top:-90px;width:430px;height:430px;opacity:.07;pointer-events:none}
+.pag .fondo-loma.abajo{right:auto;left:-170px;top:auto;bottom:-190px;width:420px;height:420px;opacity:.05}
+.memb{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#1F3A27,#2F7D45,#66AA33,transparent) 1;position:relative}
+.memb svg{width:46px;height:46px;flex:none}
+.memb .marca{font:900 25px Nunito;letter-spacing:.06em;color:#1F3A27;line-height:1}
+.memb .lema{font-size:10.5px;color:#5E6B60;letter-spacing:.02em;margin-top:3px}
+.memb .ref{margin-left:auto;text-align:right;font-size:10.5px;color:#5E6B60;line-height:1.45}
+.memb .ref b{color:#1F2A22;font-weight:600}
+.pie-ofi{margin-top:auto;position:relative;display:flex;justify-content:space-between;align-items:center;font-size:9.8px;color:#5E6B60;border-top:1px solid #DCE7D5;padding-top:8px}
+.pie-ofi b{color:#2F7D45;font-weight:600}
+.pag h3{font:800 14.5px Nunito;color:#1F3A27;margin:18px 0 7px;display:flex;align-items:center;gap:8px}
+.pag h3 .num{width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,#1F3A27,#66AA33);color:#fff;font:800 11px Nunito;display:grid;place-items:center;flex:none}
+.pag p{margin:0 0 7px}
+.pag [contenteditable]{outline:none;border-radius:3px}
+.pag [contenteditable]:hover{background:#FFFBEA}
+.pag [contenteditable]:focus{background:#FFF7DA;box-shadow:0 0 0 2px #F0D98A}
+.dest{margin:16px 0 10px;line-height:1.4}
+.asunto{background:#F2F7EE;border-left:4px solid #66AA33;padding:7px 12px;margin:8px 0 12px;font-size:12.3px}
+.asunto b{font-weight:700;color:#1F3A27}
+.mapa-proc{width:100%;height:auto;display:block;margin:4px 0 0}
+.datos-ofi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.datos-ofi div{border:1px solid #DCE7D5;border-radius:10px;padding:8px 10px;font-size:10.6px;color:#5E6B60;line-height:1.3;background:linear-gradient(180deg,#fff,#F6FAF2)}
+.datos-ofi b{display:block;font:900 22px Nunito,Segoe UI,sans-serif;color:#2F7D45;line-height:1.05}
+.nota-mapa{font-size:10.5px;color:#5E6B60;margin-top:4px}
+.recibe{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.recibe div{border:1px solid #DCE7D5;border-radius:10px;padding:9px 11px;border-top:4px solid var(--c);background:#FCFDFB}
+.recibe b{font:800 12.5px Nunito;color:#1F3A27;display:block;margin-bottom:3px}
+.nota-inv{margin-top:10px;border:1px solid #C9D9EE;border-left:4px solid #2E86C1;background:#F3F7FC;border-radius:8px;padding:8px 12px;font-size:11.4px;line-height:1.5}
+.nota-inv b{color:#1D5C8C}
+.recibe ul{margin:0;padding-left:15px;font-size:11.4px;line-height:1.45}
+.cifras{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:4px}
+.cuenta{border:1px solid #DCE7D5;border-radius:12px;padding:10px 14px}
+.cuenta .ln{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #E3ECDD;font-size:11.8px}
+.cuenta .ln span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.cuenta .ln.opc{color:#5E6B60}
+.cuenta .ln.tot{border-bottom:0;font:800 14px Nunito;color:#1F3A27;padding-top:7px}
+.cuenta .ln.tot span:last-child{font-weight:900}
+.cuenta .peq{font-size:10.3px}
+.regalo{border-radius:12px;padding:12px 14px;background:linear-gradient(150deg,#1F3A27,#2F5A3A);color:#fff;position:relative;overflow:hidden}
+.regalo .k{font-size:10.5px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+.regalo .v{font:900 26px Nunito;color:#D2EC72;line-height:1.1;margin:2px 0}
+.regalo .s{font-size:11px;opacity:.9}
+.regalo .bar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:9px 0 4px;background:rgba(255,255,255,.15)}
+.regalo .bar i{display:block;height:100%}
+.regalo .ley{display:flex;justify-content:space-between;font-size:10.3px;opacity:.92}
+.pone{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.pone div{border-radius:10px;padding:10px 13px;font-size:11.5px;line-height:1.48}
+.pone .alc{background:#EEF3FA;border:1px solid #C9D9EE}
+.pone .rec{background:#F0F7E8;border:1px solid #CFE3BC}
+.pone b.t{font:800 12.5px Nunito;display:block;margin-bottom:3px}
+.pone .alc b.t{color:#1D5C8C}
+.pone .rec b.t{color:#2F7D45}
+.pone ul{margin:0;padding-left:15px}
+.blqs{margin-top:8px}
+.blqs .f{display:grid;grid-template-columns:200px 1fr 205px;gap:10px;align-items:center;font-size:11.4px;margin:9px 0}
+.blqs .b2{display:flex;height:11px;border-radius:99px;overflow:hidden;background:#EEF2EA}
+.blqs .b2 i{display:block;height:100%}
+.blqs .f span:last-child{text-align:right;color:#5E6B60;font-variant-numeric:tabular-nums}
+.alin{width:100%;border-collapse:collapse;font-size:11px;margin-top:2px}
+.alin th{font:700 9.8px Inter;letter-spacing:.04em;padding:5px 6px;border-bottom:2px solid #66AA33;color:#1F3A27}
+.alin td{padding:6px 6px;border-bottom:1px solid #E6EEE1;vertical-align:top}
+.alin td.cod{font-variant-numeric:tabular-nums;font-weight:700;color:#2F7D45;white-space:nowrap}
+.alin td.dep{color:#5E6B60;font-size:10.4px}
+.crono{display:grid;grid-template-columns:176px repeat(12,1fr);gap:2px;font-size:10px;margin-top:4px;align-items:center}
+.crono .h{text-align:center;color:#5E6B60;font-weight:600}
+.crono .r{color:#1F2A22;font-size:10.4px;padding-right:4px;line-height:1.2}
+.crono .c{height:16px;border-radius:4px}
+.crono .c.t{color:#fff;font-size:9px;line-height:16px;padding-left:5px;white-space:nowrap;overflow:visible}
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:2px 0 0;padding:0;list-style:none;font-size:11px}
+.cond li{padding-left:16px;position:relative;line-height:1.4}
+.cond li::before{content:"";position:absolute;left:2px;top:5px;width:7px;height:7px;border-radius:50%;background:#66AA33}
+.pasos{display:flex;gap:6px;margin-top:4px}
+.pasos div{flex:1;background:#F4F8F0;border-radius:9px;padding:10px 11px;font-size:11.2px;line-height:1.35;position:relative}
+.pasos div b{display:block;font:800 11.5px Nunito;color:#2F7D45}
+.firma{margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.firma .lin{border-top:1px solid #1F2A22;padding-top:4px;width:260px;font-size:11.5px;line-height:1.35}
+.firma .lin b{font-weight:700}
+.sello{width:104px;height:104px;flex:none;opacity:.88}
+.desborde{outline:3px solid #C0392B!important}
+.fuentes-fin td{font-size:10.3px;color:#4A564D}
+.fuentes-fin td:first-child{width:44%;color:#1F3A27}
+.anx-nota{font-size:9.8px;color:#6B776E;font-style:italic;margin:4px 0 0}
+.cc-ofi{font-size:11.5px;color:#4A564D;margin:-4px 0 10px}
+.saludo-ofi{margin:0 0 6px}
+#ofiA1 .blqs .f{margin:4px 0}
+#ofiA1 .anx-t td{padding:2px 5px}
+#ofiA1 .anx-t{line-height:1.3}
+.listo3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.listo3 div{border:1px solid #DCE7D5;border-radius:10px;padding:8px 10px;font-size:10.5px;line-height:1.4;color:#3E4A41;background:#FCFDFB;position:relative;padding-left:28px}
+.listo3 div::before{content:"✓";position:absolute;left:8px;top:7px;width:15px;height:15px;border-radius:50%;background:#66AA33;color:#fff;font:800 10px/15px Inter,sans-serif;text-align:center}
+.listo3 b{display:block;font:800 11.3px Nunito,sans-serif;color:#1F3A27;margin-bottom:1px}
+.ruta3{width:100%;height:auto;display:block;margin-top:2px}
+
+.pag h3.anx{font-size:15.5px;margin-top:14px}
+.pag h3.anx .tag{font:800 10px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#1F3A27;color:#D2EC72;padding:3px 8px;border-radius:99px}
+.anx-int{font-size:10.9px;color:#3E4A41;line-height:1.45}
+.anx-t{width:100%;border-collapse:collapse;font-size:10.3px;margin-top:4px;line-height:1.35}
+.anx-t th{font:700 9.4px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#1F3A27;padding:5px 5px;border-bottom:2px solid #66AA33;text-align:left}
+.anx-t td{padding:3px 5px;border-bottom:1px solid #E6EEE1;vertical-align:middle}
+.anx-t td.n,.anx-t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.anx-t tr.b td{background:#F2F7EE;font:800 11px Nunito,sans-serif;color:#1F3A27}
+.anx-t tr.t td{font-weight:700;border-top:2px solid #1F3A27;border-bottom:0;font-size:11.2px}
+.anx-t tr.s td{color:#5E6B60}
+.anx-t .bb{display:flex;height:9px;width:58px;border-radius:99px;overflow:hidden;background:#EEF2EA}
+.anx-t .bb i{display:block;height:100%}
+.anx-t .id{color:#2F7D45;font-weight:700;white-space:nowrap}
+.anx-sub{font:800 12.5px Nunito,sans-serif;color:#2F7D45;margin:16px 0 4px}
+.anx-mes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.anx-mes div{border:1px solid #DCE7D5;border-radius:10px;padding:8px 11px;font-size:10.6px}
+.anx-mes b.t{display:block;font:800 11.5px Nunito,sans-serif;color:#1F3A27;margin-bottom:3px}
+.anx-mes ul{margin:0;padding-left:14px;line-height:1.45}
+.anx-mes .tot{border-top:1px dashed #DCE7D5;margin-top:4px;padding-top:4px;font-weight:700;display:flex;justify-content:space-between}
+
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff}
+  body>header,nav.tabs,.ofi-barra,.wrap,.pie{display:none!important}
+  #tabOficio{padding:0}
+  .pag{box-shadow:none;margin:0;height:1056px;min-height:0;page-break-after:always;break-after:page}
+  .pag:last-child{page-break-after:auto;break-after:auto}
+  .pag [contenteditable]:hover{background:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Propuesta económica · RECUA APP para la Alcaldía de Girardota</h1>
+  <p>Bosquejo de trabajo. Todo se puede editar: horas, tarifas, vigencias y notas. Los cambios se guardan en este navegador.</p>
+</header>
+<nav class="tabs">
+  <button data-tab="oficio">Oficio para la Alcaldía</button>
+  <button data-tab="costeo" class="on">Costeo</button>
+  <button data-tab="gantt">Cronograma y costos en el tiempo</button>
+  <button data-tab="sol">Propuesta solidaria</button>
+  <button data-tab="claus">Cláusulas del contrato</button>
+</nav>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ofiG" gradientUnits="userSpaceOnUse" x1="14" y1="86" x2="86" y2="14"><stop offset="0" stop-color="#1F3A27"/><stop offset=".5" stop-color="#2F7D45"/><stop offset="1" stop-color="#66AA33"/></linearGradient>
+    <symbol id="ofiLoma" viewBox="10 10 80 80"><g fill="none" stroke="url(#ofiG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32.9 15.8C31.6 16.0 29.7 16.5 28.0 17.3C26.4 18.1 24.7 19.4 23.2 20.9C21.6 22.3 20.1 24.2 18.8 26.1C17.5 28.0 16.3 30.2 15.4 32.3C14.6 34.5 13.8 36.8 13.4 39.0C13.0 41.1 12.9 43.3 13.0 45.3C13.1 47.3 13.5 49.2 14.1 51.0C14.7 52.7 15.6 54.2 16.6 55.6C17.7 57.0 18.9 58.1 20.2 59.2C21.5 60.3 22.9 61.2 24.3 62.0C25.7 62.9 27.2 63.6 28.6 64.4C30.0 65.2 31.4 65.9 32.6 66.6C33.9 67.4 35.1 68.2 36.3 69.1C37.4 70.0 38.5 71.0 39.5 72.0C40.5 73.0 41.4 74.1 42.3 75.2C43.3 76.2 44.1 77.4 45.1 78.4C46.0 79.5 47.0 80.5 48.1 81.4C49.2 82.2 50.3 83.0 51.6 83.4C52.9 83.9 54.3 84.2 55.9 84.2C57.4 84.1 59.1 83.8 60.8 83.2C62.6 82.6 64.5 81.6 66.3 80.4C68.2 79.1 70.2 77.5 72.1 75.8C73.9 74.0 75.8 71.9 77.5 69.8C79.2 67.7 80.8 65.4 82.1 63.1C83.5 60.9 84.6 58.6 85.4 56.4C86.2 54.3 86.8 52.2 87.0 50.4C87.2 48.7 87.1 47.0 86.7 45.8C86.3 44.5 85.5 43.5 84.5 42.8C83.5 42.1 82.1 41.7 80.7 41.6C79.2 41.4 77.5 41.6 75.8 41.9C74.0 42.2 72.1 42.8 70.3 43.3C68.4 43.8 66.5 44.5 64.7 45.0C63.0 45.6 61.3 46.1 59.7 46.4C58.2 46.7 56.8 46.9 55.6 46.7C54.3 46.6 53.3 46.2 52.4 45.6C51.5 44.9 50.7 44.0 50.1 42.8C49.4 41.6 48.9 40.1 48.4 38.5C47.8 36.9 47.4 35.0 46.9 33.2C46.3 31.3 45.8 29.3 45.2 27.5C44.5 25.7 43.8 23.8 42.9 22.3C42.0 20.8 41.0 19.3 39.8 18.3C38.7 17.3 37.1 16.5 35.9 16.1C34.7 15.7 34.2 15.6 32.9 15.8Z"/><path d="M57.8 77.7C56.7 77.8 55.0 77.7 53.7 77.4C52.4 77.0 51.1 76.3 50.0 75.5C48.8 74.7 47.8 73.7 46.7 72.7C45.7 71.6 44.8 70.4 43.7 69.4C42.7 68.3 41.8 67.3 40.7 66.3C39.6 65.4 38.5 64.5 37.3 63.7C36.2 62.9 34.9 62.2 33.7 61.5C32.4 60.8 31.1 60.1 29.9 59.4C28.7 58.6 27.4 57.9 26.2 57.0C25.1 56.1 23.9 55.2 23.0 54.1C22.0 53.1 21.2 51.9 20.5 50.6C19.8 49.4 19.3 48.0 19.0 46.7C18.7 45.3 18.6 43.9 18.6 42.5C18.7 41.1 18.9 39.7 19.2 38.3C19.6 36.9 20.0 35.5 20.6 34.2C21.2 32.8 21.9 31.4 22.6 30.2C23.4 28.9 24.3 27.6 25.3 26.6C26.3 25.6 27.5 24.6 28.7 24.0C29.9 23.5 31.2 23.1 32.5 23.1C33.7 23.1 35.1 23.5 36.2 24.2C37.3 24.8 38.4 25.9 39.2 27.1C40.1 28.3 40.7 29.8 41.2 31.2C41.7 32.6 41.9 34.2 42.3 35.7C42.7 37.1 42.9 38.6 43.3 39.9C43.8 41.2 44.3 42.5 45.0 43.6C45.8 44.8 46.7 45.9 47.8 46.9C48.8 47.8 50.1 48.8 51.3 49.5C52.6 50.2 53.9 50.8 55.2 51.2C56.6 51.5 57.9 51.6 59.3 51.5C60.6 51.5 62.0 51.0 63.4 50.6C64.9 50.2 66.4 49.5 67.9 49.1C69.4 48.7 71.0 48.2 72.5 48.1C73.9 48.0 75.4 48.1 76.5 48.5C77.6 49.0 78.6 49.8 79.1 50.8C79.7 51.8 79.9 53.1 79.8 54.4C79.7 55.7 79.2 57.3 78.6 58.6C78.0 60.0 77.1 61.3 76.3 62.6C75.4 63.8 74.5 65.0 73.6 66.1C72.6 67.2 71.8 68.2 70.8 69.3C69.9 70.3 69.0 71.3 67.9 72.3C66.9 73.3 65.8 74.3 64.6 75.1C63.3 75.9 61.8 76.6 60.6 77.1C59.5 77.5 59.0 77.7 57.8 77.7Z"/><path d="M57.9 71.2C57.2 71.3 56.1 71.2 55.2 71.0C54.3 70.7 53.3 70.3 52.5 69.8C51.6 69.2 50.7 68.5 50.0 67.8C49.2 67.1 48.4 66.2 47.7 65.4C47.0 64.5 46.4 63.6 45.7 62.8C45.0 62.1 44.3 61.3 43.6 60.6C42.8 59.9 42.0 59.3 41.2 58.7C40.3 58.2 39.4 57.7 38.5 57.3C37.5 56.8 36.5 56.4 35.5 55.9C34.6 55.4 33.6 55.0 32.7 54.4C31.7 53.9 30.8 53.3 30.0 52.6C29.2 52.0 28.4 51.3 27.7 50.5C27.0 49.8 26.4 49.0 25.9 48.2C25.4 47.3 25.0 46.4 24.7 45.5C24.4 44.6 24.3 43.5 24.3 42.5C24.3 41.4 24.4 40.3 24.7 39.2C25.0 38.1 25.4 36.9 26.0 35.9C26.5 34.9 27.2 33.9 28.0 33.2C28.7 32.5 29.5 32.0 30.3 31.7C31.1 31.5 31.9 31.5 32.7 31.8C33.4 32.0 34.2 32.6 34.8 33.3C35.5 34.0 36.0 35.0 36.5 36.0C37.0 37.0 37.4 38.1 37.8 39.2C38.1 40.3 38.4 41.4 38.7 42.4C39.0 43.4 39.3 44.4 39.6 45.4C40.0 46.3 40.3 47.2 40.8 48.1C41.3 48.9 41.9 49.8 42.5 50.6C43.2 51.4 44.0 52.2 44.8 52.9C45.6 53.6 46.5 54.3 47.4 54.9C48.3 55.4 49.2 55.9 50.2 56.3C51.1 56.6 52.0 56.9 53.0 57.0C54.0 57.1 55.0 57.1 56.0 57.1C57.1 57.0 58.2 56.8 59.3 56.7C60.5 56.6 61.7 56.4 62.8 56.4C63.9 56.4 65.1 56.3 66.1 56.5C67.0 56.7 67.9 56.9 68.5 57.4C69.0 57.8 69.4 58.5 69.5 59.2C69.6 59.9 69.4 60.8 69.1 61.7C68.8 62.6 68.2 63.7 67.5 64.6C66.8 65.5 66.0 66.5 65.2 67.3C64.3 68.2 63.4 68.9 62.5 69.5C61.6 70.1 60.6 70.6 59.8 70.9C59.0 71.2 58.7 71.2 57.9 71.2Z"/></g></symbol>
+    <symbol id="ofiLomaFina" viewBox="10 10 80 80"><g fill="none" stroke="#2F7D45" stroke-width=".7"><path d="M32.9 15.8C31.6 16.0 29.7 16.5 28.0 17.3C26.4 18.1 24.7 19.4 23.2 20.9C21.6 22.3 20.1 24.2 18.8 26.1C17.5 28.0 16.3 30.2 15.4 32.3C14.6 34.5 13.8 36.8 13.4 39.0C13.0 41.1 12.9 43.3 13.0 45.3C13.1 47.3 13.5 49.2 14.1 51.0C14.7 52.7 15.6 54.2 16.6 55.6C17.7 57.0 18.9 58.1 20.2 59.2C21.5 60.3 22.9 61.2 24.3 62.0C25.7 62.9 27.2 63.6 28.6 64.4C30.0 65.2 31.4 65.9 32.6 66.6C33.9 67.4 35.1 68.2 36.3 69.1C37.4 70.0 38.5 71.0 39.5 72.0C40.5 73.0 41.4 74.1 42.3 75.2C43.3 76.2 44.1 77.4 45.1 78.4C46.0 79.5 47.0 80.5 48.1 81.4C49.2 82.2 50.3 83.0 51.6 83.4C52.9 83.9 54.3 84.2 55.9 84.2C57.4 84.1 59.1 83.8 60.8 83.2C62.6 82.6 64.5 81.6 66.3 80.4C68.2 79.1 70.2 77.5 72.1 75.8C73.9 74.0 75.8 71.9 77.5 69.8C79.2 67.7 80.8 65.4 82.1 63.1C83.5 60.9 84.6 58.6 85.4 56.4C86.2 54.3 86.8 52.2 87.0 50.4C87.2 48.7 87.1 47.0 86.7 45.8C86.3 44.5 85.5 43.5 84.5 42.8C83.5 42.1 82.1 41.7 80.7 41.6C79.2 41.4 77.5 41.6 75.8 41.9C74.0 42.2 72.1 42.8 70.3 43.3C68.4 43.8 66.5 44.5 64.7 45.0C63.0 45.6 61.3 46.1 59.7 46.4C58.2 46.7 56.8 46.9 55.6 46.7C54.3 46.6 53.3 46.2 52.4 45.6C51.5 44.9 50.7 44.0 50.1 42.8C49.4 41.6 48.9 40.1 48.4 38.5C47.8 36.9 47.4 35.0 46.9 33.2C46.3 31.3 45.8 29.3 45.2 27.5C44.5 25.7 43.8 23.8 42.9 22.3C42.0 20.8 41.0 19.3 39.8 18.3C38.7 17.3 37.1 16.5 35.9 16.1C34.7 15.7 34.2 15.6 32.9 15.8Z"/><path d="M57.8 77.7C56.7 77.8 55.0 77.7 53.7 77.4C52.4 77.0 51.1 76.3 50.0 75.5C48.8 74.7 47.8 73.7 46.7 72.7C45.7 71.6 44.8 70.4 43.7 69.4C42.7 68.3 41.8 67.3 40.7 66.3C39.6 65.4 38.5 64.5 37.3 63.7C36.2 62.9 34.9 62.2 33.7 61.5C32.4 60.8 31.1 60.1 29.9 59.4C28.7 58.6 27.4 57.9 26.2 57.0C25.1 56.1 23.9 55.2 23.0 54.1C22.0 53.1 21.2 51.9 20.5 50.6C19.8 49.4 19.3 48.0 19.0 46.7C18.7 45.3 18.6 43.9 18.6 42.5C18.7 41.1 18.9 39.7 19.2 38.3C19.6 36.9 20.0 35.5 20.6 34.2C21.2 32.8 21.9 31.4 22.6 30.2C23.4 28.9 24.3 27.6 25.3 26.6C26.3 25.6 27.5 24.6 28.7 24.0C29.9 23.5 31.2 23.1 32.5 23.1C33.7 23.1 35.1 23.5 36.2 24.2C37.3 24.8 38.4 25.9 39.2 27.1C40.1 28.3 40.7 29.8 41.2 31.2C41.7 32.6 41.9 34.2 42.3 35.7C42.7 37.1 42.9 38.6 43.3 39.9C43.8 41.2 44.3 42.5 45.0 43.6C45.8 44.8 46.7 45.9 47.8 46.9C48.8 47.8 50.1 48.8 51.3 49.5C52.6 50.2 53.9 50.8 55.2 51.2C56.6 51.5 57.9 51.6 59.3 51.5C60.6 51.5 62.0 51.0 63.4 50.6C64.9 50.2 66.4 49.5 67.9 49.1C69.4 48.7 71.0 48.2 72.5 48.1C73.9 48.0 75.4 48.1 76.5 48.5C77.6 49.0 78.6 49.8 79.1 50.8C79.7 51.8 79.9 53.1 79.8 54.4C79.7 55.7 79.2 57.3 78.6 58.6C78.0 60.0 77.1 61.3 76.3 62.6C75.4 63.8 74.5 65.0 73.6 66.1C72.6 67.2 71.8 68.2 70.8 69.3C69.9 70.3 69.0 71.3 67.9 72.3C66.9 73.3 65.8 74.3 64.6 75.1C63.3 75.9 61.8 76.6 60.6 77.1C59.5 77.5 59.0 77.7 57.8 77.7Z"/><path d="M57.9 71.2C57.2 71.3 56.1 71.2 55.2 71.0C54.3 70.7 53.3 70.3 52.5 69.8C51.6 69.2 50.7 68.5 50.0 67.8C49.2 67.1 48.4 66.2 47.7 65.4C47.0 64.5 46.4 63.6 45.7 62.8C45.0 62.1 44.3 61.3 43.6 60.6C42.8 59.9 42.0 59.3 41.2 58.7C40.3 58.2 39.4 57.7 38.5 57.3C37.5 56.8 36.5 56.4 35.5 55.9C34.6 55.4 33.6 55.0 32.7 54.4C31.7 53.9 30.8 53.3 30.0 52.6C29.2 52.0 28.4 51.3 27.7 50.5C27.0 49.8 26.4 49.0 25.9 48.2C25.4 47.3 25.0 46.4 24.7 45.5C24.4 44.6 24.3 43.5 24.3 42.5C24.3 41.4 24.4 40.3 24.7 39.2C25.0 38.1 25.4 36.9 26.0 35.9C26.5 34.9 27.2 33.9 28.0 33.2C28.7 32.5 29.5 32.0 30.3 31.7C31.1 31.5 31.9 31.5 32.7 31.8C33.4 32.0 34.2 32.6 34.8 33.3C35.5 34.0 36.0 35.0 36.5 36.0C37.0 37.0 37.4 38.1 37.8 39.2C38.1 40.3 38.4 41.4 38.7 42.4C39.0 43.4 39.3 44.4 39.6 45.4C40.0 46.3 40.3 47.2 40.8 48.1C41.3 48.9 41.9 49.8 42.5 50.6C43.2 51.4 44.0 52.2 44.8 52.9C45.6 53.6 46.5 54.3 47.4 54.9C48.3 55.4 49.2 55.9 50.2 56.3C51.1 56.6 52.0 56.9 53.0 57.0C54.0 57.1 55.0 57.1 56.0 57.1C57.1 57.0 58.2 56.8 59.3 56.7C60.5 56.6 61.7 56.4 62.8 56.4C63.9 56.4 65.1 56.3 66.1 56.5C67.0 56.7 67.9 56.9 68.5 57.4C69.0 57.8 69.4 58.5 69.5 59.2C69.6 59.9 69.4 60.8 69.1 61.7C68.8 62.6 68.2 63.7 67.5 64.6C66.8 65.5 66.0 66.5 65.2 67.3C64.3 68.2 63.4 68.9 62.5 69.5C61.6 70.1 60.6 70.6 59.8 70.9C59.0 71.2 58.7 71.2 57.9 71.2Z"/></g></symbol>
+  </defs>
+</svg>
+<div id="tabOficio" hidden>
+  <div class="ofi-barra">
+    <button id="bOfiImprimir" class="on">Imprimir o guardar en PDF</button>
+    <button id="bOfiBase">Volver a los textos iniciales</button>
+    <span class="peq">Los textos con fondo amarillo al pasar el ratón se editan aquí mismo. Las cifras salen solas de la pestaña «Propuesta solidaria». Al imprimir, elija tamaño carta y sin márgenes.</span>
+  </div>
+
+  <!-- ===== Página 1 ===== -->
+  <section class="pag" id="ofiP1">
+    <svg class="fondo-loma" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">El plan de desarrollo, en el territorio y a la vista de todos</div></div>
+      <div class="ref"><span data-of="lugarFecha">Girardota (Antioquia), 14 de diciembre de 2026</span><br><b data-of="radicado">Oficio RCP-GIR-001-2026</b></div>
+    </div>
+
+    <div class="dest" data-of="dest2">Doctora<br><b>Diana Carolina Zuleta Castrillón</b><br>Secretaria de Planeación y Desarrollo Territorial<br>Alcaldía de Girardota<br>Girardota, Antioquia</div>
+    <div class="cc-ofi" data-of="cc2"><b>Con copia:</b> Kevin René Bernal Morales, Alcalde Municipal · Jhon James Ospina Cardona, Subsecretario de Tecnología e Innovación</div>
+
+    <div class="asunto"><b>Asunto:</b> <span data-of="asunto">propuesta económica preliminar para el piloto solidario y cooperativo de RECUA APP en Girardota.</span></div>
+
+    <p class="saludo-ofi" data-of="saludo">Respetada doctora Diana Carolina:</p>
+    <div data-of="intro">
+      <p>Tras la reunión del jueves 10 de diciembre, presentamos una propuesta concreta para que Girardota sea el primer municipio en hacer seguimiento a su Plan de Desarrollo sobre el territorio: cada producto del plan ubicado en su vereda o barrio, con su avance a la vista de las dependencias y de la ciudadanía.</p>
+      <p>La propuesta es <b>solidaria y cooperativa</b>: la Alcaldía cubre solo los honorarios de un profesional universitario durante el piloto y un valor fijo de soporte y operación; RECUA APP pone el software, el mapa 3D, la licencia de uso y buena parte del trabajo como aporte al municipio.</p>
+    </div>
+
+    <h3><span class="num">1</span>La solución en una mirada: mapa de procesos</h3>
+    <svg class="mapa-proc" viewBox="0 0 692 372" role="img" aria-label="Mapa de procesos de RECUA APP en Girardota">
+      <defs>
+        <linearGradient id="mpV" x1="0" x2="1"><stop offset="0" stop-color="#1F3A27"/><stop offset="1" stop-color="#2F7D45"/></linearGradient>
+        <marker id="mpF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2F7D45"/></marker>
+      </defs>
+      <!-- Entradas -->
+      <rect x="0" y="0" width="92" height="372" rx="12" fill="#EEF3FA" stroke="#C9D9EE"/>
+      <text x="46" y="22" text-anchor="middle" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="12" fill="#1D5C8C">ENTRADAS</text>
+      <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9.6" fill="#1F2A22" text-anchor="middle">
+        <text x="46" y="58"><tspan x="46">Plan de</tspan><tspan x="46" dy="12">Desarrollo</tspan><tspan x="46" dy="12" font-weight="700">244 productos</tspan></text>
+        <text x="46" y="128"><tspan x="46">Reporte del</tspan><tspan x="46" dy="12">SisPT (Excel)</tspan></text>
+        <text x="46" y="186"><tspan x="46">Inversión</tspan><tspan x="46" dy="12">de vigencias</tspan><tspan x="46" dy="12">anteriores</tspan></text>
+        <text x="46" y="256"><tspan x="46">Necesidades</tspan><tspan x="46" dy="12">y voces de la</tspan><tspan x="46" dy="12">ciudadanía</tspan></text>
+        <text x="46" y="326"><tspan x="46">Cartografía</tspan><tspan x="46" dy="12">abierta</tspan></text>
+      </g>
+      <!-- Salidas -->
+      <rect x="600" y="0" width="92" height="372" rx="12" fill="#F0F7E8" stroke="#CFE3BC"/>
+      <text x="646" y="22" text-anchor="middle" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="12" fill="#2F7D45">RESULTADOS</text>
+      <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9.6" fill="#1F2A22" text-anchor="middle">
+        <text x="646" y="62"><tspan x="646">Decisiones</tspan><tspan x="646" dy="12">con evidencia</tspan><tspan x="646" dy="12">territorial</tspan></text>
+        <text x="646" y="134"><tspan x="646">Alertas a</tspan><tspan x="646" dy="12">tiempo por</tspan><tspan x="646" dy="12">dependencia</tspan></text>
+        <text x="646" y="206"><tspan x="646">Rendición de</tspan><tspan x="646" dy="12">cuentas clara</tspan><tspan x="646" dy="12">y en el mapa</tspan></text>
+        <text x="646" y="278"><tspan x="646">Ciudadanía</tspan><tspan x="646" dy="12">informada y</tspan><tspan x="646" dy="12">participando</tspan></text>
+        <text x="646" y="338"><tspan x="646">Memoria de la</tspan><tspan x="646" dy="12">inversión</tspan></text>
+      </g>
+      <!-- Estratégicos -->
+      <rect x="104" y="0" width="484" height="78" rx="12" fill="#FBF7EC" stroke="#EAD9A6"/>
+      <text x="116" y="18" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="10.5" fill="#8A6A12" letter-spacing=".06em">PROCESOS ESTRATÉGICOS</text>
+      <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.2" fill="#1F2A22">
+        <rect x="116" y="28" width="148" height="40" rx="8" fill="#fff" stroke="#EAD9A6"/><text x="190" y="45" text-anchor="middle" font-weight="600">Planeación y</text><text x="190" y="58" text-anchor="middle">seguimiento del plan</text>
+        <rect x="272" y="28" width="148" height="40" rx="8" fill="#fff" stroke="#EAD9A6"/><text x="346" y="45" text-anchor="middle" font-weight="600">Gobierno</text><text x="346" y="58" text-anchor="middle">colaborativo y abierto</text>
+        <rect x="428" y="28" width="148" height="40" rx="8" fill="#fff" stroke="#EAD9A6"/><text x="502" y="45" text-anchor="middle" font-weight="600">Gestión del</text><text x="502" y="58" text-anchor="middle">conocimiento territorial</text>
+      </g>
+      <!-- Misionales -->
+      <rect x="104" y="88" width="484" height="186" rx="12" fill="url(#mpV)"/>
+      <text x="116" y="106" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="10.5" fill="#D2EC72" letter-spacing=".06em">PROCESOS MISIONALES · CICLO DEL PLAN EN EL TERRITORIO</text>
+      <g font-family="Inter, Segoe UI, system-ui, sans-serif" fill="#fff">
+        <path d="M116 120h80l12 34-12 34h-80l10-34z" fill="#66AA33"/>
+        <text x="161" y="150" text-anchor="middle" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="11.5">1 Cargar</text><text x="161" y="164" text-anchor="middle" font-size="8.8">el plan y el SisPT</text>
+        <path d="M209 120h80l12 34-12 34h-80l12-34z" fill="#5CA036"/>
+        <text x="256" y="150" text-anchor="middle" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="11.5">2 Validar</text><text x="256" y="164" text-anchor="middle" font-size="8.8">con 15 dependencias</text>
+        <path d="M302 120h80l12 34-12 34h-80l12-34z" fill="#4C9A3A"/>
+        <text x="349" y="150" text-anchor="middle" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="11.5">3 Ubicar</text><text x="349" y="164" text-anchor="middle" font-size="8.8">en vereda y barrio</text>
+        <path d="M395 120h80l12 34-12 34h-80l12-34z" fill="#3E8E52"/>
+        <text x="442" y="150" text-anchor="middle" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="11.5">4 Seguir</text><text x="442" y="164" text-anchor="middle" font-size="8.8">avance y alertas</text>
+        <path d="M488 120h84l12 34-12 34h-84l12-34z" fill="#2E86C1"/>
+        <text x="537" y="150" text-anchor="middle" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="11.5">5 Rendir</text><text x="537" y="164" text-anchor="middle" font-size="8.8">cuentas y participar</text>
+      </g>
+      <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9" fill="#E8F3DC">
+        <text x="161" y="204" text-anchor="middle">Excel tal cual</text>
+        <text x="256" y="204" text-anchor="middle">bitácora y roles</text>
+        <text x="349" y="204" text-anchor="middle">mapa 2D y 3D</text>
+        <text x="442" y="204" text-anchor="middle">tablero por secretaría</text>
+        <text x="537" y="204" text-anchor="middle">Interactuemos</text>
+      </g>
+      <path d="M537 222 C 520 258, 180 258, 161 222" fill="none" stroke="#D2EC72" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mpF)"/>
+      <text x="349" y="266" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9.4" fill="#D2EC72">cada corte trimestral y cada vigencia vuelve a empezar el ciclo, con lo aprendido</text>
+      <!-- Apoyo -->
+      <rect x="104" y="284" width="484" height="88" rx="12" fill="#F4F6F3" stroke="#D6DDD3"/>
+      <text x="116" y="302" font-family="Nunito, Segoe UI, system-ui, sans-serif"  font-weight="800" font-size="10.5" fill="#5E6B60" letter-spacing=".06em">PROCESOS DE APOYO</text>
+      <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9.6" fill="#1F2A22" text-anchor="middle">
+        <rect x="116" y="312" width="112" height="48" rx="8" fill="#fff" stroke="#D6DDD3"/><text x="172" y="332" font-weight="600">Nube y respaldo</text><text x="172" y="345">fondo de soporte</text>
+        <rect x="234" y="312" width="112" height="48" rx="8" fill="#fff" stroke="#D6DDD3"/><text x="290" y="332" font-weight="600">Seguridad y</text><text x="290" y="345">accesibilidad</text>
+        <rect x="352" y="312" width="112" height="48" rx="8" fill="#fff" stroke="#D6DDD3"/><text x="408" y="332" font-weight="600">Capacitación</text><text x="408" y="345">y soporte técnico</text>
+        <rect x="470" y="312" width="106" height="48" rx="8" fill="#fff" stroke="#D6DDD3"/><text x="523" y="332" font-weight="600">Inversión histórica</text><text x="523" y="345">georreferenciada</text>
+      </g>
+      <!-- flechas entrada/salida -->
+      <path d="M93 154h9" stroke="#1D5C8C" stroke-width="2" marker-end="url(#mpF)"/>
+      <path d="M589 154h9" stroke="#2F7D45" stroke-width="2" marker-end="url(#mpF)"/>
+    </svg>
+    <div class="nota-mapa" data-of="notaMapa">Lectura: lo que entra a la izquierda (el plan, el reporte del SisPT, la inversión pasada y la voz ciudadana) recorre el ciclo central y sale convertido, a la derecha, en decisiones, alertas y rendición de cuentas. Arriba, lo que orienta; abajo, lo que sostiene.</div>
+
+    <div class="datos-ofi">
+      <div><b>244</b>productos del plan, uno por uno</div>
+      <div><b>15</b>dependencias reportando en un solo lugar</div>
+      <div><b>56.651</b>habitantes que pueden ver el avance</div>
+      <div><b>1</b>mapa para verlo todo, en 2D y 3D</div>
+    </div>
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+
+  <!-- ===== Página 2 ===== -->
+  <section class="pag" id="ofiP2">
+    <svg class="fondo-loma" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota</div></div>
+    </div>
+
+    <h3><span class="num">2</span>Qué recibe Girardota</h3>
+    <div class="recibe">
+      <div style="--c:#4FA22E"><b>Plataforma en operación</b><ul>
+        <li>Los 244 productos del plan cargados desde el Excel del SisPT, sin reprocesos.</li>
+        <li>Validación con las 15 dependencias, roles, bitácora y alertas.</li>
+        <li>Mapa 2D y 3D del municipio con cada producto en su lugar.</li>
+        <li>Interactuemos: participación ciudadana moderada.</li>
+        <li>Capacitación, manuales, seguridad y accesibilidad.</li></ul></div>
+      <div style="--c:#2E86C1"><b>Memoria de la inversión</b><ul>
+        <li>Inventario de las fuentes de inversión de vigencias anteriores.</li>
+        <li>Vigencias procesadas y llevadas a pesos de hoy.</li>
+        <li>Línea de tiempo de la inversión en el mapa 3D.</li>
+        <li>Plantilla estándar para que el municipio la siga alimentando.</li></ul></div>
+      <div style="--c:#D99A14"><b>Operación sin sobresaltos</b><ul>
+        <li>Alojamiento en la nube, respaldo y dominio.</li>
+        <li>Soporte y mantenimiento durante el piloto.</li>
+        <li>Licencia de uso de RECUA APP sin costo para el municipio.</li>
+        <li>Datos del municipio, siempre del municipio.</li></ul></div>
+    </div>
+    <div class="nota-inv" data-of="notaInversion"><b>La memoria de la inversión, paso a paso.</b> Una vez se analicen y recojan los insumos de la inversión en proyectos públicos de las dos a tres décadas que se puedan recuperar, georreferenciados, se desarrollará una <b>plantilla base</b>. Con ella, un <b>módulo específico del sistema</b> permitirá cargar esa información y mostrarla en el mapa, y el municipio podrá seguir sumando cada nueva vigencia sin depender de terceros.</div>
+
+    <h3><span class="num">3</span>La propuesta solidaria y cooperativa</h3>
+    <div class="cifras">
+      <div class="cuenta" id="ofiCuenta"></div>
+      <div class="regalo" id="ofiRegalo"></div>
+    </div>
+
+    <p class="anx-int" style="margin-top:8px">El detalle de lo que paga cada parte, bloque por bloque y actividad por actividad, está en el <b>Anexo 1</b>.</p>
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+
+  <!-- ===== Página 3 ===== -->
+  <section class="pag" id="ofiP3">
+    <svg class="fondo-loma" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota</div></div>
+    </div>
+
+    <h3><span class="num">4</span>Lo que pone cada parte</h3>
+    <div class="pone">
+      <div class="alc"><b class="t">La Alcaldía</b><ul id="ofiPoneAlc"></ul></div>
+      <div class="rec"><b class="t">RECUA APP</b><ul id="ofiPoneRec"></ul></div>
+    </div>
+
+    <h3><span class="num">5</span>A qué productos del Plan de Desarrollo le apunta</h3>
+    <table class="alin">
+      <thead><tr><th>Código</th><th>Producto del plan</th><th>Cómo aporta RECUA APP</th><th>Dependencia</th></tr></thead>
+      <tbody>
+        <tr><td class="cod">2302003</td><td>Desarrollos digitales</td><td>La plataforma completa: software propio para optimizar el seguimiento del plan.</td><td class="dep">Tecnología e Innovación</td></tr>
+        <tr><td class="cod">2302101</td><td>Servicios tecnológicos</td><td>Operación en la nube, soporte y mantenimiento durante el piloto.</td><td class="dep">Tecnología e Innovación</td></tr>
+        <tr><td class="cod">1202015</td><td>Sistemas de información actualizados</td><td>Un sistema de información del plan, georreferenciado y al día por dependencia.</td><td class="dep">Planeación</td></tr>
+        <tr><td class="cod">Proyecto</td><td>Observatorio territorial</td><td>La memoria de la inversión en el mapa: qué se invirtió, dónde y cuándo.</td><td class="dep">Planeación</td></tr>
+        <tr><td class="cod">2302041</td><td>Ejercicios de participación</td><td>Interactuemos: foros, actividades y encuentros con la ciudadanía.</td><td class="dep">Participación</td></tr>
+        <tr><td class="cod">Proyecto</td><td>Transparencia y rendición de cuentas</td><td>Tablero público del avance del plan, por vereda y barrio.</td><td class="dep">Participación</td></tr>
+        <tr><td class="cod">2302007</td><td>Documentos metodológicos</td><td>Plantilla estándar de inversión, manuales y protocolo de reporte.</td><td class="dep">Planeación</td></tr>
+      </tbody>
+    </table>
+    <p class="peq" style="font-size:9.8px;margin-top:3px" data-of="notaAlin">Códigos del catálogo de productos MGA según el plan indicativo del SisPT y los planes de acción 2026 publicados; por confirmar con la Secretaría de Planeación. El costo puede repartirse entre Tecnología, Planeación y Participación.</p>
+
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+
+  <!-- ===== Página 4 ===== -->
+  <section class="pag" id="ofiP4">
+    <svg class="fondo-loma abajo" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota</div></div>
+    </div>
+
+    <h3><span class="num">6</span>Cronograma del piloto</h3>
+    <div class="crono" id="ofiCrono"></div>
+
+    <h3><span class="num">7</span>Condiciones claras</h3>
+    <ul class="cond" id="ofiCond"></ul>
+
+    <h3><span class="num">8</span>Próximos pasos</h3>
+    <div class="pasos">
+      <div><b>1 · Revisión</b>La Alcaldía revisa esta propuesta y define la dependencia aliada.</div>
+      <div><b>2 · Mesa técnica</b>Ajustamos alcance, rubro presupuestal y fechas.</div>
+      <div><b>3 · Contrato</b>Firma por mínima cuantía o contratación directa, según corresponda.</div>
+      <div><b>4 · Arranque</b>Mes 1: carga del plan y primeras capacitaciones.</div>
+    </div>
+
+    <div class="firma">
+      <div>
+        <p data-of="cierre" style="margin:0 0 38px">Quedamos atentos a su respuesta y a la fecha de la mesa técnica. Con aprecio por Girardota,</p>
+        <div class="lin" data-of="firmante"><b>Juan Pablo Velásquez Gómez</b><br>Representante · RECUA APP<br>recuaapp@gmail.com · 311 688 9049</div>
+      </div>
+      <svg class="sello" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="selloArco" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs>
+        <g transform="rotate(-12 60 60)">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#2F7D45" stroke-width="2"/>
+          <circle cx="60" cy="60" r="51" fill="none" stroke="#2F7D45" stroke-width=".8"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="#2F7D45" stroke-width=".8"/>
+          <text font-family="Nunito, Segoe UI, sans-serif" font-weight="900" font-size="8.6" fill="#2F7D45" dominant-baseline="middle"><textPath href="#selloArco" startOffset="0" textLength="262" lengthAdjust="spacing">RECUA APP · PILOTO SOLIDARIO · GIRARDOTA ·</textPath></text>
+          <use href="#ofiLoma" x="41" y="38" width="38" height="38"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+  <!-- ===== Anexo 1 ===== -->
+  <section class="pag" id="ofiA1">
+    <svg class="fondo-loma" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota · Anexos</div></div>
+    </div>
+
+    <h3 class="anx"><span class="tag">Anexo 1</span>Desglose de actividades y quién las financia</h3>
+    <p class="anx-int">Son las mismas actividades y valores del costeo técnico de la propuesta completa. Para cada una se muestra cuánto cubre el pago de la Alcaldía y cuánto aporta RECUA APP. El fondo de soporte cubre primero la nube, las pólizas y el soporte; los honorarios cubren las demás actividades en orden, y lo que no alcanzan lo financia RECUA APP. La licencia de uso la aporta RECUA APP.</p>
+    <div class="blqs" id="ofiBlqs"></div>
+    <table class="anx-t" id="ofiAnxAct"></table>
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+
+  <!-- ===== Anexo 2 ===== -->
+  <section class="pag" id="ofiA2">
+    <svg class="fondo-loma abajo" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota · Anexos</div></div>
+    </div>
+
+    <h3 class="anx"><span class="tag">Anexo 2</span>Financiación: de dónde sale cada peso</h3>
+    <div id="ofiAnxFin"></div>
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+
+  <!-- ===== Anexo 2 (continuación) ===== -->
+  <section class="pag" id="ofiA3">
+    <svg class="fondo-loma" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota · Anexos</div></div>
+    </div>
+
+    <h3 class="anx"><span class="tag">Anexo 2</span>Financiación (continuación)</h3>
+    <div id="ofiAnxFin2"></div>
+    <div class="anx-sub">E. Posibles fuentes de financiación para la Alcaldía</div>
+    <table class="anx-t fuentes-fin">
+      <tr><th>Fuente</th><th>Cómo encaja</th></tr>
+      <tr><td>Proyecto de inversión de fortalecimiento institucional o sistemas de información</td><td>Desde Planeación o Tecnología e Innovación, con cargo a los productos del plan del numeral 5.</td></tr>
+      <tr><td>Recursos propios de libre destinación</td><td>La vía más directa para un contrato de este tamaño.</td></tr>
+      <tr><td>Rubro de Gobierno Digital y transformación digital</td><td>Encaja con datos abiertos, trámites en línea y participación digital.</td></tr>
+      <tr><td>Cofinanciación con la Gobernación de Antioquia o el Área Metropolitana</td><td>Convocatorias de transformación digital, observatorios y ordenamiento territorial.</td></tr>
+      <tr><td>Sistema General de Regalías</td><td>A mediano plazo, si el municipio decide escalar a un proyecto de ciencia, tecnología e innovación.</td></tr>
+    </table>
+    <p class="anx-nota">Orientativo: la fuente y el rubro los definen las secretarías de Hacienda y de Planeación según la disponibilidad presupuestal.</p>
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+
+  <!-- ===== Anexo 3 ===== -->
+  <section class="pag" id="ofiA4">
+    <svg class="fondo-loma abajo" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota · Anexos</div></div>
+    </div>
+
+    <h3 class="anx"><span class="tag">Anexo 3</span>Después del piloto: la trazabilidad sigue</h3>
+    <p class="anx-int" data-of="a3int">El piloto no termina en un informe guardado en un cajón. Al cerrar, Girardota queda con su plan, su inversión y su ciudadanía conectados en una plataforma en marcha. Desde el segundo año, RECUA APP sigue como el visor de los datos del municipio mediante una licencia anual, sin volver a pagar el montaje.</p>
+
+    <div class="anx-sub">A. Lo que queda listo al terminar el piloto</div>
+    <div class="listo3">
+      <div><b>El plan cargado y validado</b>Los 244 productos con responsable, meta y ubicación; cada trimestre se actualiza con el mismo Excel del SisPT.</div>
+      <div><b>Las dependencias reportando</b>Roles, bitácora y alertas funcionando; funcionarios capacitados y manuales entregados.</div>
+      <div><b>La memoria de la inversión</b>Vigencias anteriores en el mapa 3D y una plantilla estándar para sumar cada año nuevo.</div>
+      <div><b>La ciudadanía participando</b>Interactuemos con sus reglas, moderación y tablero público de avance.</div>
+      <div><b>Un protocolo de continuidad</b>Quién carga, cuándo y cómo, para que el seguimiento no dependa de una persona.</div>
+      <div><b>Los datos en manos del municipio</b>Exportables en formatos abiertos en cualquier momento.</div>
+    </div>
+
+    <div class="anx-sub">B. Del piloto a la licencia anual</div>
+    <svg class="ruta3" viewBox="0 0 692 92" role="img" aria-label="Ruta del piloto a la licencia anual">
+      <rect x="0" y="22" width="215" height="48" rx="24" fill="#66AA33"/>
+      <text x="107" y="42" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-weight="800" font-size="13" fill="#fff" id="r3a">Piloto</text>
+      <text x="107" y="58" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.6" fill="#fff">montaje, carga y capacitación</text>
+      <path d="M220 46h20" stroke="#2F7D45" stroke-width="2.4"/><path d="M238 40l8 6-8 6z" fill="#2F7D45"/>
+      <rect x="250" y="22" width="200" height="48" rx="24" fill="#3E8E52"/>
+      <text x="350" y="42" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-weight="800" font-size="13" fill="#fff" id="r3b">Operación</text>
+      <text x="350" y="58" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.6" fill="#fff">con el fondo de soporte</text>
+      <path d="M455 46h20" stroke="#2F7D45" stroke-width="2.4"/><path d="M473 40l8 6-8 6z" fill="#2F7D45"/>
+      <rect x="485" y="22" width="207" height="48" rx="24" fill="#1F3A27"/>
+      <text x="588" y="42" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-weight="800" font-size="13" fill="#D2EC72">Licencia anual</text>
+      <text x="588" y="58" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.6" fill="#fff">del segundo año en adelante</text>
+      <text x="346" y="88" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.6" fill="#5E6B60">La plataforma nunca se apaga entre una etapa y otra: los datos y los usuarios siguen donde estaban.</text>
+    </svg>
+
+    <div class="anx-sub">C. Valor estimado de la licencia anual (desde el segundo año)</div>
+    <table class="anx-t" id="ofiAnual"></table>
+
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+
+  <!-- ===== Anexo 3 (continuación) ===== -->
+  <section class="pag" id="ofiA5">
+    <svg class="fondo-loma" aria-hidden="true"><use href="#ofiLomaFina"/></svg>
+    <div class="memb">
+      <svg aria-hidden="true"><use href="#ofiLoma"/></svg>
+      <div><div class="marca">RECUA APP</div><div class="lema">Propuesta económica preliminar · Girardota · Anexos</div></div>
+    </div>
+
+    <h3 class="anx"><span class="tag">Anexo 3</span>Después del piloto (continuación)</h3>
+    <div class="anx-sub">D. Qué incluye y qué se cotiza aparte</div>
+    <div class="anx-mes">
+      <div><b class="t">Incluido en la licencia anual</b><ul>
+        <li>RECUA APP como visor y plataforma de seguimiento del plan, en 2D y 3D.</li>
+        <li>Actualizaciones, mejoras y correcciones de la plataforma.</li>
+        <li>Nube, respaldos diarios, dominio y monitoreo.</li>
+        <li>Soporte a los enlaces de las dependencias.</li>
+        <li>Carga trimestral del SisPT y de la nueva vigencia de inversión.</li></ul></div>
+      <div><b class="t">Se cotiza aparte, solo si se pide</b><ul>
+        <li>Módulos nuevos o desarrollos a la medida.</li>
+        <li>Nuevas rondas de capacitación presencial.</li>
+        <li>Recuperar más vigencias históricas de inversión.</li>
+        <li>Cargar y ubicar un nuevo Plan de Desarrollo completo.</li></ul></div>
+    </div>
+    <p class="anx-int" style="margin-top:8px" data-of="a3emp"><b>Un valor extra para el cierre del gobierno:</b> con el seguimiento al día, el informe de empalme y la rendición de cuentas final salen del mismo sistema, y la siguiente administración recibe el plan y la inversión ubicados en el territorio. </p>
+    <div class="nota-inv" data-of="a3sinlic" style="border-left-color:#D99A14;background:#FFF9EC;border-color:#F0D98A"><b style="color:#8A6A12">¿Y si no se adquiere la licencia para el año siguiente?</b> La plataforma deja de recibir cargas, reportes y actualizaciones. Lo único que queda funcional es el <b>mapa 3D en modo consulta</b>, con la última fotografía de los datos que se haya registrado, y el municipio conserva <b>los archivos y bases de datos en Excel</b> que haya producido el proyecto.</div>
+    <div class="pie-ofi"><span><b>recuaapp.com</b> · recuaapp@gmail.com · 311 688 9049</span><span class="npag"></span></div>
+  </section>
+</div>
+
+<div id="tabGantt" hidden>
+  <section class="card">
+    <h2><span class="hoja" style="background:var(--b2)">▤</span>Cronograma con costos por mes</h2>
+    <p class="sub">Cada barra es una actividad incluida en el escenario. Su valor se reparte por igual entre sus meses. Cambia el mes de inicio o la duración y todo se recalcula. La línea dorada bajo un mes marca un pago.</p>
+    <div class="esf" style="font-size:13px">
+      <span>Inicio del contrato: <input type="month" id="gInicio" style="font:inherit;border:1px solid var(--borde);border-radius:6px;padding:2px 4px"></span>
+      <span>Duración: <b id="gMeses"></b> meses (se cambia en III.2, en la pestaña Costeo)</span>
+      <span>Mostrar: <select id="gVista"><option value="valor">valor por mes</option><option value="nada">solo barras</option></select></span>
+    </div>
+    <div class="leyenda" id="gLeyenda"></div>
+    <div class="gantt"><table id="gantt"></table></div>
+  </section>
+  <section class="card">
+    <h2><span class="hoja" style="background:var(--oro)">$</span>Pagos, gastos y caja en el tiempo</h2>
+    <p class="sub">El mes de cada pago se puede mover. «Caja acumulada» es lo recibido (después de descuentos) menos los gastos reales: si sale en rojo, ese mes estás financiando el proyecto con tu bolsillo.</p>
+    <div class="gantt"><table id="caja"></table></div>
+    <svg id="curva" viewBox="0 0 1000 260" style="width:100%;height:auto;margin-top:14px"></svg>
+  </section>
+</div>
+
+<div id="tabSol" hidden>
+  <div class="sol-grid">
+  <div>
+    <section class="card">
+      <h2><span class="hoja" style="background:var(--lima)">♥</span>Propuesta solidaria y cooperativa</h2>
+      <p class="sub">Solo se cobran los honorarios del proponente con el salario de un cargo de la planta de Girardota, más un fondo que mantiene el sistema funcionando (nube, almacenamiento, licencias). El resto del trabajo, que el costeo valora, queda como aporte de RECUA APP al municipio.</p>
+      <div class="esf" style="font-size:13px">
+        <span>Cargo de referencia: <select id="solCargo"></select></span>
+        <span>Meses de honorarios: <input type="number" id="solMeses" min="1" step="1" style="width:52px"></span>
+      </div>
+      <table style="margin-top:10px"><tr><th>Concepto</th><th class="num">Al mes</th><th class="num">Total</th></tr>
+        <tr><td>Honorarios del proponente <span class="peq" id="solCargoTxt"></span></td><td class="num" id="solMes"></td><td class="num"><b id="solHon"></b></td></tr></table>
+      <p class="peq" style="margin-top:8px">Escala 2026 calculada: tabla del Decreto 069 de 2025 (sueldos 2025) más el Decreto 051 de 2026 (8,2 % general; 17,13 % para el nivel asistencial grado 02). Es sueldo básico de planta; como contratista no hay prestaciones y la seguridad social la paga el proponente.</p>
+    </section>
+    <section class="card">
+      <h2><span class="hoja" style="background:var(--b2)">⛁</span>Fondo de soporte y mantenimiento</h2>
+      <p class="sub">Lo que cuesta mantener el sistema en línea. Se pacta como valor fijo mensual: cubre nube, licencias e imprevistos, y lo que cueste de más lo asume RECUA APP. Los mensuales se multiplican por los meses que cubre el fondo.</p>
+      <div class="esf" style="font-size:13px;margin-bottom:8px">
+        <span>El fondo cubre <input type="number" id="solFondoMeses" min="1" step="1" style="width:52px"> meses</span>
+        <span>Imprevistos y variación del dólar: <input type="number" id="solImprev" min="0" step="1" style="width:46px"> %</span>
+      </div>
+      <table id="solFondo"></table>
+    </section>
+    <section class="card" id="solDifCard">
+      <h2><span class="hoja" style="background:#D35C37">✦</span>Fondo de marketing digital y difusión <span class="chip">opcional</span></h2>
+      <p class="sub">Un fondo modesto para que la ciudadanía conozca y use RECUA APP: pauta en redes, piezas gráficas y material para los talleres. La Alcaldía puede tomarlo o dejarlo.</p>
+      <div class="esf" style="font-size:13px;margin-bottom:8px">
+        <span><label><input type="checkbox" id="solDifOn"> Incluirlo en la propuesta</label></span>
+        <span>Dura <input type="number" id="solDifMeses" min="1" step="1" style="width:52px"> meses</span>
+      </div>
+      <table id="solDif"></table>
+    </section>
+  </div>
+  <aside>
+    <section class="card">
+      <div class="peq">Valor de la propuesta solidaria</div>
+      <div class="sol-cifra" id="solTotal"></div>
+      <div class="fila"><span>Honorarios</span><span id="solR1"></span></div>
+      <div class="fila"><span>Fondo de soporte</span><span id="solR2"></span></div>
+      <div class="fila"><span>Difusión (opcional)</span><span id="solR3"></span></div>
+      <div class="fila"><span>Por habitante (56.651)</span><span id="solHab"></span></div>
+      <div class="aporte">
+        <div class="peq">Valor del trabajo según el costeo (escenario actual)</div>
+        <div><b id="solRef"></b></div>
+        <div class="peq" style="margin-top:6px">Aporte solidario de RECUA APP</div>
+        <div class="sol-cifra" id="solAporte"></div>
+        <div class="peq" id="solAportePct"></div>
+      </div>
+      <div class="fila" style="margin-top:10px"><span>Descuentos sobre los honorarios (<span id="solDescPct"></span> %)</span><span id="solDesc"></span></div>
+      <div class="fila" style="font-size:15px"><span><b>Te queda al mes</b></span><span id="solNetoMes" style="color:var(--bosque)"></span></div>
+      <p class="peq">El porcentaje de descuentos es el de la pestaña Costeo (retención, estampillas, ICA y seguridad social).</p>
+      <div class="btns" style="margin-top:10px"><button id="bCopiarSol">Copiar propuesta solidaria</button></div>
+    </section>
+  </aside>
+  </div>
+  <section class="card">
+    <h2><span class="hoja" style="background:var(--bosque)">⇄</span>¿Quién financia cada actividad?</h2>
+    <p class="sub">Las mismas actividades y valores del costeo (escenario actual). El pago de la Alcaldía se destina a unas actividades y RECUA APP financia el resto. El fondo de soporte paga la nube, el soporte y las pólizas; los honorarios pagan las actividades en el orden del costeo. Con «Quién la financia» puede cambiar qué actividades cubre la Alcaldía.</p>
+    <div class="ley2"><span style="--c:var(--bosque)">Paga la Alcaldía</span><span style="--c:var(--lima2)">Aporta RECUA APP</span></div>
+    <div style="overflow-x:auto"><table class="finan" id="solFinan"></table></div>
+    <div class="pendiente" id="solAviso" hidden></div>
+    <h3 style="font-size:15px;margin-top:16px">Cada mes, a qué se destina el pago de la Alcaldía</h3>
+    <div id="solMesTxt"></div>
+  </section>
+</div>
+
+<div id="tabClaus" hidden>
+  <section class="card">
+    <h2><span class="hoja" style="background:var(--bosque)">§</span>Cláusulas posibles para la minuta</h2>
+    <p class="sub">Borrador para conversar con la Oficina Jurídica de la Alcaldía, no un concepto legal. Marca las que entran, edita el texto si hace falta y deja notas. «EL MUNICIPIO» es la Alcaldía de Girardota y «EL CONTRATISTA» el proponente.</p>
+    <div class="btns">
+      <button id="bCopiarClaus">Copiar las cláusulas marcadas</button>
+      <button id="bClausBase">Restablecer textos</button>
+      <span class="peq" id="clausCuenta" style="align-self:center"></span>
+    </div>
+    <div id="clausulas"></div>
+  </section>
+</div>
+
+<div class="wrap">
+<main>
+
+  <section class="card">
+    <h2>Escenarios</h2>
+    <p class="sub">Eligen qué bloques entran. Luego puedes prender o apagar actividades sueltas.</p>
+    <div class="btns" id="escenarios"></div>
+  </section>
+
+  <section class="card">
+    <h2>Supuestos de tarifa</h2>
+    <p class="sub">Tarifas en salarios mínimos al mes, como las tablas de honorarios públicas. Reemplazar por la tabla de Girardota si se consigue.</p>
+    <div class="grid2" id="supuestos"></div>
+  </section>
+
+  <div id="bloques"></div>
+
+  <section class="card">
+    <h2><span class="hoja" style="background:var(--oro)">$</span>¿De dónde sale la plata?</h2>
+    <p class="sub">Cada actividad tiene un rubro que la paga (se cambia en su fila). Aquí se compara lo que pedimos a cada rubro con lo que tiene disponible. En 2026 la cifra es la del plan de acción publicado; en 2027 es la del plan indicativo del SisPT, que hay que confirmar con el presupuesto 2027 y puedes editar.</p>
+    <div class="btns" style="margin-bottom:10px">
+      <button data-vf="r26">Comparar con 2026 (plan de acción)</button>
+      <button data-vf="r27">Comparar con 2027 (indicativo, editable)</button>
+    </div>
+    <table id="fuentes"></table>
+    <div class="peq" style="margin-top:8px" id="fuentesPie"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="hoja" style="background:#7B68C8">P</span>Productos y pagos (lo que ve la Alcaldía)</h2>
+    <p class="sub">El contrato se presenta como prestación de servicios por productos: cada pago se hace contra un entregable recibido por el supervisor. El valor de cada producto sale de las actividades de arriba, que quedan como justificación interna (esfuerzo equivalente).</p>
+    <div class="esf" style="font-size:13px;margin-bottom:10px">
+      <span>Licencia anual: <input type="number" step="0.5" id="licPct" style="width:52px"> % del costo de reposición de
+        <input type="number" class="ancho" step="1000000" id="licRep"> → <b id="licVal"></b></span>
+      <span class="peq">En la industria se cobra entre el 15 % y el 25 % al año.</span>
+    </div>
+    <table id="productos"></table>
+  </section>
+
+  <section class="card">
+    <h2><span class="hoja" style="background:#D35C37">−</span>Gastos reales del proponente</h2>
+    <p class="sub">Lo que sí sale de tu bolsillo. La nube se cobra a la Alcaldía como tarifa fija; aquí va lo que de verdad se paga según el uso medido. Los mensuales se multiplican por los meses de operación.</p>
+    <table id="gastos"></table>
+  </section>
+
+  <section class="card">
+    <h2><span class="hoja" style="background:var(--bosque)">✓</span>Marcos de referencia y condiciones</h2>
+    <p class="sub">Lo que la propuesta promete cumplir. Marca lo que queda dentro y anota dudas.</p>
+    <ul class="marcos" id="marcos"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Notas generales</h2>
+    <textarea id="notaGeneral" rows="4" placeholder="Ideas, dudas para Planeación, decisiones…"></textarea>
+    <div class="pendiente"><b>Por confirmar:</b> la tabla de honorarios de Girardota · el formato real de la información histórica (lo resuelve la Etapa 1) · dos cotizaciones de la prueba de penetración · las estampillas, el ICA y la retención municipales · la fecha de inicio (se supone marzo de 2027).</div>
+  </section>
+
+</main>
+
+<aside>
+  <section class="card">
+    <div class="peq">Valor de la propuesta</div>
+    <div class="total" id="tTotal">$0</div>
+    <div id="tBloques"></div>
+    <div style="margin-top:12px" class="peq">Frente al tope para no cobrar IVA (3.500 UVT)</div>
+    <div class="barra" id="barraIva"><i></i></div>
+    <div class="peq" id="tIva"></div>
+    <div style="margin-top:12px" class="fila"><span>Por habitante (56.651)</span><span id="tHab"></span></div>
+    <div class="fila"><span>Horas del proponente</span><span id="tHAR"></span></div>
+    <div class="fila"><span>Meses del proponente a tiempo completo</span><span id="tMAR"></span></div>
+    <div class="fila"><span>Descuentos sobre los pagos</span><span id="tDesc"></span></div>
+    <div class="fila"><span>Gastos reales</span><span id="tGas"></span></div>
+    <div class="fila" style="font-size:15px"><span><b>Te queda</b></span><span id="tNeto" style="color:var(--bosque)"></span></div>
+    <div class="fila"><span>Equivale al mes</span><span id="tNetoMes"></span></div>
+    <div class="peq" style="margin-top:4px">Los descuentos son un <input type="number" id="pDesc" step="1" style="width:46px"> % por retención, estampillas, ICA y seguridad social. Es una estimación.</div>
+    <div class="btns" style="margin-top:14px">
+      <button id="bCopiar">Copiar resumen</button>
+      <button id="bExport">Exportar JSON</button>
+      <button id="bImport">Importar JSON</button>
+      <button id="bReset">Restablecer</button>
+    </div>
+    <input type="file" id="fImport" accept=".json" hidden>
+  </section>
+</aside>
+</div>
+<div class="pie">Estimación de tres puntos: E = (O + 4·M + P) / 6 · SMMLV 2026 = $1.750.905 · el mismo modelo está en costeo.py</div>
+
+<script>
+const CLAVE = "recuapp-pe-girardota-v1";
+const BASE = {
+  smmlv: 1750905, hmes: 160, topeIva: 183309000, habitantes: 56651, desc: 20,
+  roles: {AR:{n:"Líder técnico (proponente)", s:5}, AD:{n:"Analista de datos y SIG (esfuerzo equivalente)", s:3.5}, AX:{n:"Auxiliar de datos (esfuerzo equivalente)", s:2}},
+  bloques: [
+    {id:"I", n:"Plataforma", color:"var(--b1)", d:"Poner RECUA APP en operación como herramienta oficial de seguimiento del plan."},
+    {id:"II", n:"Inversión pública histórica georreferenciada", color:"var(--b2)", d:"Recoger, estructurar, analizar y mostrar en el mapa 3D la inversión de las últimas dos o tres décadas, y dejar una plantilla estándar para seguirla."},
+    {id:"III", n:"Operación hasta el 31-dic-2027", color:"var(--b3)", d:"Soporte, nube y licencia de uso mientras dure el contrato."}
+  ],
+  items: [
+    {id:"I.1", b:"I", n:"Gestión del proyecto: plan de trabajo, actas, comités quincenales e informes", esf:[["AR",100,130,180]], cd:0},
+    {id:"I.2", b:"I", n:"Validación de los 244 productos del plan con las 15 dependencias", esf:[["AD",80,120,180],["AR",20,30,45]], cd:0},
+    {id:"I.3", b:"I", n:"Módulo de reporte: carga del Excel del SisPT tal cual + localización y soporte, roles, bitácora y alertas", esf:[["AR",120,180,260]], cd:0},
+    {id:"I.4", b:"I", n:"Interactuemos: configuración, moderación y reglas de participación", esf:[["AR",40,60,100]], cd:0},
+    {id:"I.5", b:"I", n:"Seguridad: OWASP ASVS nivel 2 con autoevaluación y escaneo automático (OWASP ZAP), verificación en dos pasos, respaldos probados, documentos del MSPI y datos personales", esf:[["AR",60,90,140]], cd:0},
+    {id:"I.6", b:"I", opc:true, n:"Opcional: prueba de penetración por un tercero y nueva prueba tras las correcciones", esf:[], cd:6000000, cdn:"Cotización externa"},
+    {id:"I.7", b:"I", n:"Accesibilidad (Res. 1519 de 2020, WCAG 2.1 AA) y datos abiertos", esf:[["AR",30,45,70]], cd:0},
+    {id:"I.8", b:"I", n:"Capacitación: 6 talleres y 4 ejercicios de participación, en espacios de la Alcaldía y con sus equipos", esf:[["AR",45,60,80]], cd:0, cdn:"Material (si hiciera falta)"},
+    {id:"I.9", b:"I", n:"Manuales de usuario y de administración, y transferencia", esf:[["AR",30,40,60]], cd:0},
+    {id:"II.1", b:"II", n:"Etapa 1 (precio fijo): inventario de fuentes, modelo de datos y piloto con 3 vigencias", esf:[["AR",30,40,60],["AD",80,100,140]], cd:0},
+    {id:"II.2", b:"II", n:"Etapa 2: procesar las vigencias (recoger, limpiar, georreferenciar)", vig:true},
+    {id:"II.3", b:"II", n:"Pesos constantes (IPC del DANE), análisis territorial e informe", esf:[["AD",45,60,90],["AR",15,20,30]], cd:0},
+    {id:"II.4", b:"II", n:"Mapa 3D: línea de tiempo, capas de inversión y fichas de proyecto", esf:[["AR",80,120,180]], cd:0},
+    {id:"II.5", b:"II", n:"Plantilla estándar, formulario georreferenciado y protocolo de continuidad", esf:[["AR",20,30,45],["AD",15,20,30]], cd:0},
+    {id:"III.1", b:"III", n:"Soporte y mantenimiento después de la entrada en producción", esf:[["AR",60,80,110]], cd:0},
+    {id:"III.2", b:"III", n:"Nube: alojamiento, base de datos con respaldos, dominio y monitoreo (sin licencias de mapas: todo sobre datos abiertos)", op:"nube"},
+    {id:"III.3", b:"III", n:"Licencia de uso anual de RECUA APP (reposición ≈ $85 M; se cobra un 14 %)", op:"lic"},
+    {id:"III.4", b:"III", n:"Pólizas, si las exige la Alcaldía", op:"pol"}
+  ],
+  vig: [
+    {n:"Digital (Excel, SisPT, FUT, SECOP II)", ad:12, ax:16, c:10},
+    {n:"PDF con texto", ad:16, ax:30, c:7},
+    {n:"Escaneado o en papel", ad:20, ax:60, c:3}
+  ],
+  op: {meses:10, nube:250000, lic:12000000, pol:600000},
+  // r26: plan de acción 2026 publicado · r27: plan indicativo SisPT (null = sin dato, por confirmar)
+  rubros: [
+    {id:"tec_pd", dep:"Tecnología e Innovación", n:"Desarrollo de productos digitales", cod:"BPIN 202500000023078 · 2302003", r26:162245840, r27:0, nota:"Software y observatorios. Indicativo 2027: $0, la meta ya se cumple en 2026"},
+    {id:"tec_st", dep:"Programa 2.3.4 (Planeación)", n:"Servicios tecnológicos", cod:"2302101", r26:86700000, r27:112300000, nota:"La meta sube de 23 a 30 en 2027. El monto es del programa y se repite en varios productos"},
+    {id:"tec_sh", dep:"Tecnología e Innovación", n:"Fortalecimiento de software y hardware", cod:"BPIN 2024053080086", r26:370800000, r27:null, nota:"Licencias, nube e infraestructura"},
+    {id:"pla_si", dep:"Planeación", n:"Sistema de información", cod:"1202015", r26:50000000, r27:33200000, nota:"Actualizar los módulos del sistema de información"},
+    {id:"pla_obs", dep:"Planeación", n:"Observatorio territorial", cod:"Plan de acción 2026", r26:40000000, r27:null, nota:"Encaja con la inversión histórica georreferenciada"},
+    {id:"par_ej", dep:"Participación", n:"Ejercicios de participación ciudadana", cod:"BPIN 2024053080116 · 2302041", r26:49463730, r27:18400000, nota:"Interactuemos y talleres"},
+    {id:"par_rc", dep:"Participación", n:"Transparencia y rendición de cuentas", cod:"BPIN 2024053080126", r26:20000000, r27:null, nota:""},
+    {id:"bal", dep:"Hacienda", n:"Adición de recursos del balance 2026", cod:"Acuerdo del Concejo, 1.er trimestre 2027", r26:null, r27:null, nota:"Vía usual entre febrero y abril"}
+  ],
+  lic: {rep:85000000, pct:14.1},
+  productos: [
+    {id:"P1", pago:1, cuando:"Mes 1", n:"Plan de trabajo, inventario de fuentes y línea base", comp:[["I.1",0.41],["III.4",1]]},
+    {id:"P2", pago:1, cuando:"Mes 1", n:"Licencia de uso y plataforma en producción en el dominio de la Alcaldía (incluye la nube del contrato)", comp:[["III.3",1],["III.2",1]]},
+    {id:"P3", pago:2, cuando:"Meses 2-3", n:"Plan de desarrollo validado: 244 productos, cada uno con su fuente", comp:[["I.2",1]]},
+    {id:"P4", pago:2, cuando:"Meses 2-3", n:"Módulo de reporte que recibe el Excel del SisPT tal cual y agrega la localización", comp:[["I.3",1]]},
+    {id:"P5", pago:3, cuando:"Meses 3-4", n:"Seguridad: verificación OWASP con escaneo automático, documentos del MSPI, datos personales y accesibilidad (prueba externa opcional)", comp:[["I.5",1],["I.6",1],["I.7",1]]},
+    {id:"P6", pago:3, cuando:"Meses 3-4", n:"Diagnóstico de la información histórica y plantilla estándar", comp:[["II.1",1],["II.5",1]]},
+    {id:"P7", pago:4, cuando:"Meses 4-7", n:"Base histórica georreferenciada, pagada por bloques de vigencias", comp:[["II.2",1]]},
+    {id:"P8", pago:4, cuando:"Meses 4-7", n:"Visor 3D de la inversión histórica e informe de análisis territorial", comp:[["II.4",1],["II.3",1]]},
+    {id:"P9", pago:5, cuando:"Meses 5-8", n:"Interactuemos en operación, con talleres y ejercicios de participación", comp:[["I.4",1],["I.8",1]]},
+    {id:"P10", pago:6, cuando:"Cierre", n:"Soporte, cortes trimestrales, manuales, transferencia y entrega completa de los datos", comp:[["III.1",1],["I.9",1],["I.1",0.59]]}
+  ],
+  // tipo: "mes" (× meses de operación), "fijo", o ref a una actividad (su costo directo, si está incluida)
+  gastos: [
+    {n:"Alojamiento web: Vercel Pro (US$20)", tipo:"mes", v:80000},
+    {n:"Base de datos y respaldos: Supabase Pro (US$25)", tipo:"mes", v:100000},
+    {n:"Suscripción de Claude", tipo:"mes", v:800000},
+    {n:"Dominio (subdominio de la Alcaldía: $0) y monitoreo", tipo:"fijo", v:150000},
+    {n:"Prueba de penetración por un tercero", ref:"I.6"},
+    {n:"Pólizas", ref:"III.4"},
+    {n:"Transporte a Girardota", tipo:"fijo", v:600000}
+  ],
+  crono: {inicio:"2027-03",
+    act:{"I.1":[1,10],"I.2":[1,3],"I.3":[2,3],"I.4":[4,3],"I.5":[3,3],"I.6":[5,1],"I.7":[4,2],"I.8":[5,4],"I.9":[8,3],
+         "II.1":[2,2],"II.2":[4,4],"II.3":[7,2],"II.4":[5,4],"II.5":[3,2],
+         "III.1":[6,5],"III.2":[1,10],"III.3":[1,10],"III.4":[1,1]},
+    pagoMes:{1:1,2:3,3:4,4:7,5:8,6:10}},
+  fuentes: {"I.1":"tec_pd","I.2":"pla_si","I.3":"tec_pd","I.4":"par_ej","I.5":"tec_pd","I.6":"tec_sh","I.7":"tec_pd","I.8":"par_ej","I.9":"tec_pd",
+            "II.1":"pla_obs","II.2":"pla_obs","II.3":"pla_obs","II.4":"pla_si","II.5":"pla_obs",
+            "III.1":"tec_pd","III.2":"tec_sh","III.3":"tec_sh","III.4":"tec_pd"},
+  marcos: [
+    ["Arquitectura empresarial de MinTIC (MRAE) y Política de Gobierno Digital", "La propuesta técnica se ordena por sus dominios: información, sistemas, infraestructura, seguridad, y uso y apropiación."],
+    ["Seguridad: MSPI de MinTIC (ISO/IEC 27001:2022) y OWASP ASVS nivel 2", "Activos, riesgos, controles verificables, bitácora, cifrado, respaldo diario con restauración probada y prueba de penetración externa."],
+    ["Datos personales: Ley 1581 de 2012", "La Alcaldía es la responsable y el proponente el encargado: contrato de transmisión, política de tratamiento y autorización de los usuarios."],
+    ["Los datos son de la Alcaldía", "Exportación en CSV o GeoJSON con diccionario de datos cuando quieran, y entrega completa en 30 días si termina el contrato."],
+    ["La plataforma sigue siendo del proponente", "Licencia de uso no exclusiva; el contrato excluye la presunción de cesión del art. 20 de la Ley 23 de 1982. Registrar RECUA APP en Derecho de Autor antes de firmar."],
+    ["SisPT, KPT y Catálogo MGA del DNP como esquema base", "Las dependencias cargan el mismo Excel que ya usan y solo agregan la localización y el soporte."],
+    ["Transparencia y accesibilidad: Ley 1712 de 2014 y Res. MinTIC 1519 de 2020", "Datos abiertos en datos.gov.co y WCAG 2.1 AA."],
+    ["Coordenadas oficiales: Origen Único Nacional (EPSG:9377) y la ICDE", "Cada capa con su sistema de referencia y sus metadatos."],
+    ["Nivel de servicio (al estilo ITIL)", "Disponibilidad ≥ 99 % al mes; respuesta en 4 h hábiles si es crítico y en 2 días si es menor."],
+    ["Mapas sin licencias de terceros", "Todo se construye sobre datos abiertos (OpenStreetMap, IGAC, DANE, Copernicus, catastro de la Alcaldía) y bibliotecas libres (MapLibre, three.js). Se cobra el software y el procesamiento, no los datos. Las capas derivadas de OpenStreetMap siguen abiertas (ODbL) y cada fuente lleva su atribución."],
+    ["Aportes de la Alcaldía", "Espacios y equipos para los talleres, convocatoria de participantes, un administrador funcional en Planeación, un enlace por dependencia y la entrega de la información histórica."],
+    ["Contratación directa como persona natural, sin IVA", "Licencia por titularidad del software y servicios profesionales; el valor queda por debajo de 3.500 UVT."],
+    ["Autorización de la información catastral y pública del municipio", "Cláusula del contrato: la Alcaldía autoriza usar su catastro público (construcciones, predios y manzanas, sin datos personales) y su información de planeación. Ver la pestaña «Cláusulas del contrato»."]
+  ],
+  // Escala salarial 2026 de la Alcaldía de Girardota: Decreto 069 de 2025 (tabla 2025) × Decreto 051 de 2026 (8,2 % general; 17,13 % asistencial grado 02)
+  escala2026: [
+    {id:"020-04", n:"Secretario de despacho", v2025:9716457, inc:8.2},
+    {id:"006-01j", n:"Jefe de oficina jurídica", v2025:8370925, inc:8.2},
+    {id:"045-01", n:"Subsecretario de despacho / jefe de oficina", v2025:7495105, inc:8.2},
+    {id:"201-04", n:"Tesorero general", v2025:7424389, inc:8.2},
+    {id:"219-02", n:"Profesional universitario", v2025:5979358, inc:8.2},
+    {id:"314-04", n:"Técnico operativo grados 03 y 04", v2025:4476171, inc:8.2},
+    {id:"314-02", n:"Técnico operativo grado 02", v2025:4412784, inc:8.2},
+    {id:"407-02", n:"Auxiliar administrativo", v2025:2989680, inc:17.13}
+  ],
+  sol: {cargo:"219-02", meses:6, fondoMeses:12, imprev:10, fondo:[
+    {n:"Alojamiento web (Vercel Pro, US$20)", tipo:"mes", v:80000, on:true},
+    {n:"Base de datos, archivos y respaldos diarios (Supabase Pro, US$25)", tipo:"mes", v:100000, on:true},
+    {n:"Almacenamiento y transferencia adicionales según el uso", tipo:"mes", v:50000, on:true},
+    {n:"Copia de respaldo externa de los datos del municipio", tipo:"mes", v:20000, on:true},
+    {n:"Dominio y certificado (el subdominio de la Alcaldía no cuesta)", tipo:"año", v:70000, on:true},
+    {n:"Monitoreo de errores y disponibilidad (hoy en planes gratuitos)", tipo:"mes", v:0, on:true},
+    {n:"Mapa 2D de Google (hoy dentro del uso gratuito mensual)", tipo:"mes", v:0, on:true},
+    {n:"Herramientas de desarrollo y soporte técnico", tipo:"mes", v:800000, on:true},
+    {n:"Pólizas, si las exige la Alcaldía", tipo:"único", v:600000, on:false}
+  ],
+  dif: {on:true, meses:6, items:[
+    {n:"Pauta en redes sociales (Facebook e Instagram) para invitar a usar RECUA APP", tipo:"mes", v:250000, on:true},
+    {n:"Herramienta de diseño de piezas (Canva Pro)", tipo:"mes", v:60000, on:true},
+    {n:"Videos cortos y piezas para el lanzamiento", tipo:"único", v:600000, on:true},
+    {n:"Material impreso para talleres (afiches y códigos QR)", tipo:"único", v:300000, on:true}
+  ]}},
+  // Borrador de cláusulas para la minuta. g: grupo · ley: norma de apoyo · por: por qué se propone · nueva: agregada después del primer bosquejo
+  clausulas: [
+    {id:"C1", g:"Objeto y alcance", t:"Objeto", ley:"Ley 80 de 1993, art. 32 num. 3",
+     txt:"Prestar servicios profesionales y otorgar licencia de uso no exclusiva de la plataforma RECUA APP para el seguimiento georreferenciado del Plan de Desarrollo del Municipio de Girardota, la georreferenciación de la inversión pública histórica y la participación ciudadana, según los productos descritos en la propuesta.",
+     por:"Deja claro que se contrata un servicio y una licencia, no la compra ni el desarrollo a la medida del software."},
+    {id:"C2", g:"Objeto y alcance", t:"Productos, entregas y pagos", ley:"Ley 80 de 1993, art. 40",
+     txt:"EL MUNICIPIO pagará cada producto contra su entrega y el recibo a satisfacción del supervisor, según el cronograma de pagos de la propuesta. El supervisor tendrá cinco (5) días hábiles para aprobar el producto o pedir ajustes por escrito; vencido el plazo sin observaciones, el producto se entenderá recibido.",
+     por:"Paga contra entregables verificables y evita que un producto quede sin recibir indefinidamente."},
+    {id:"C3", g:"Propiedad intelectual y datos", t:"Titularidad del software y licencia de uso", ley:"Ley 23 de 1982, art. 20 (mod. Ley 1450 de 2011, art. 28) · Decisión Andina 351",
+     txt:"RECUA APP, su código fuente, diseños, modelos y procesos son de titularidad de EL CONTRATISTA, que concede a EL MUNICIPIO una licencia de uso no exclusiva e intransferible durante el plazo del contrato y sus renovaciones. Las partes excluyen expresamente la presunción de cesión de derechos patrimoniales por obra por encargo. Lo que EL CONTRATISTA desarrolle durante el contrato se incorpora a la plataforma bajo la misma titularidad.",
+     por:"Sin esta exclusión la ley presume que la obra por encargo pasa a la entidad. Registrar RECUA APP en la Dirección Nacional de Derecho de Autor antes de firmar."},
+    {id:"C4", g:"Propiedad intelectual y datos", t:"Los datos son del Municipio", ley:"Ley 1712 de 2014",
+     txt:"La información que EL MUNICIPIO cargue o entregue, y la base histórica georreferenciada que resulte del contrato, son de EL MUNICIPIO. EL CONTRATISTA la exportará en formatos abiertos (CSV y GeoJSON) con su diccionario de datos cuando EL MUNICIPIO lo pida y, al terminar el contrato, hará entrega completa dentro de los treinta (30) días siguientes.",
+     por:"Da tranquilidad al cliente (no queda atado al proveedor) sin ceder el software."},
+    {id:"C5", g:"Propiedad intelectual y datos", t:"Autorización de uso de la información catastral y pública del Municipio", nueva:true,
+     ley:"Ley 1712 de 2014, art. 6 lit. j (datos abiertos) · Ley 1581 de 2012 · Ley 1955 de 2019, art. 79 (catastro multipropósito)",
+     txt:"EL MUNICIPIO autoriza a EL CONTRATISTA a usar, transformar e integrar en RECUA APP la información catastral pública del municipio (construcciones, predios, manzanas y su cartografía) y la demás información pública que produce o publica (Plan Básico de Ordenamiento Territorial, Plan de Desarrollo y sus informes de seguimiento), con el fin de construir, operar y mostrar el sistema durante el contrato y la vigencia de la licencia, citando la fuente. La autorización no comprende datos personales de los propietarios (nombres, documentos de identidad, avalúos individuales ni información jurídica de los predios), que EL CONTRATISTA no recibe ni usa. Cuando la información la administre un gestor catastral distinto de EL MUNICIPIO, EL MUNICIPIO adelantará ante él la gestión necesaria para su uso en el sistema.",
+     por:"La información publicada es accesible, pero el servicio catastral no declara una licencia de reutilización y la compilación puede tener derechos. Como la Alcaldía es el cliente, esta cláusula cierra el tema sin trámite aparte y sirve igual para cada municipio nuevo. En Girardota el gestor catastral es el AMVA."},
+    {id:"C6", g:"Propiedad intelectual y datos", t:"Fuentes de terceros y licencias abiertas",
+     ley:"Licencias ODbL, CC BY 4.0, CC BY-SA 4.0 y aviso legal de Copernicus",
+     txt:"El sistema se construye sobre datos abiertos (OpenStreetMap, IGAC, DANE, Copernicus Sentinel-2, entre otros) y bibliotecas libres, cada uno con la atribución que exige su licencia. Las capas derivadas de datos abiertos con licencias de compartir igual se mantienen abiertas en las mismas condiciones. Si un servicio de terceros cambia sus condiciones o su costo, EL CONTRATISTA lo reemplazará por una alternativa equivalente sin costo adicional para EL MUNICIPIO.",
+     por:"Explica por qué no hay licencias de mapas en el precio y protege al Municipio de cambios de terceros (p. ej. Google en el mapa 2D: la alternativa abierta ya está lista)."},
+    {id:"C7", g:"Seguridad y datos personales", t:"Tratamiento de datos personales", ley:"Ley 1581 de 2012 · Decreto 1074 de 2015 (cap. 25)",
+     txt:"EL MUNICIPIO es el responsable del tratamiento de los datos personales de la plataforma y EL CONTRATISTA actúa como encargado. Las partes suscribirán un contrato de transmisión de datos que hace parte de este contrato. EL CONTRATISTA solo tratará los datos para cumplir el objeto, aplicará medidas de seguridad y no los cederá a terceros.",
+     por:"Es obligatorio cuando el contratista maneja datos de los usuarios (ciudadanos y funcionarios)."},
+    {id:"C8", g:"Seguridad y datos personales", t:"Seguridad de la información y confidencialidad", ley:"MSPI de MinTIC · ISO/IEC 27001:2022 · OWASP ASVS nivel 2",
+     txt:"EL CONTRATISTA aplicará los controles de seguridad de la propuesta: verificación OWASP ASVS nivel 2, cifrado en tránsito y en reposo, bitácora de acciones, verificación en dos pasos para administradores y respaldo diario con restauración probada. Guardará reserva sobre la información no pública que conozca por el contrato, durante su vigencia y dos (2) años más.",
+     por:"Convierte en obligación verificable lo que la propuesta promete en seguridad."},
+    {id:"C9", g:"Operación", t:"Nivel de servicio y soporte", ley:"Buenas prácticas ITIL",
+     txt:"Disponibilidad mensual mínima del 99 %, sin contar mantenimientos programados avisados con 48 horas. Tiempo de respuesta: cuatro (4) horas hábiles para fallas críticas y dos (2) días hábiles para fallas menores. EL CONTRATISTA entregará un informe trimestral de disponibilidad y soporte.",
+     por:"Fija expectativas medibles y evita discusiones sobre qué es «buen servicio»."},
+    {id:"C10", g:"Operación", t:"Obligaciones del Municipio", ley:"Ley 80 de 1993, art. 4",
+     txt:"EL MUNICIPIO designará un administrador funcional en la Secretaría de Planeación y un enlace por dependencia; entregará la información histórica disponible; facilitará espacios y equipos para los talleres y convocará a los participantes; y pagará en los plazos acordados.",
+     por:"Los retrasos del cliente (información, enlaces, espacios) no deben correr por cuenta del contratista."},
+    {id:"C11", g:"Operación", t:"Supervisión", ley:"Ley 1474 de 2011, arts. 83 y 84",
+     txt:"La supervisión estará a cargo del funcionario que designe EL MUNICIPIO, quien verificará el cumplimiento, recibirá los productos y autorizará los pagos.",
+     por:"Es requisito en todo contrato estatal; conviene saber quién firma los recibos."},
+    {id:"C12", g:"Condiciones generales", t:"Independencia y seguridad social", ley:"Ley 80 de 1993, art. 32 num. 3 · Ley 789 de 2002, art. 50 · Ley 1150 de 2007, art. 23",
+     txt:"EL CONTRATISTA actúa con autonomía técnica y administrativa, sin subordinación ni relación laboral con EL MUNICIPIO, y acreditará sus aportes al sistema de seguridad social integral como requisito para cada pago.",
+     por:"Cláusula estándar de prestación de servicios; evita que se interprete como relación laboral."},
+    {id:"C13", g:"Condiciones generales", t:"Garantías", ley:"Decreto 1082 de 2015, art. 2.2.1.2.1.4.5",
+     txt:"En contratación directa las garantías no son obligatorias. Si EL MUNICIPIO las exige, EL CONTRATISTA constituirá póliza de cumplimiento por el 10 % del valor del contrato, vigente durante el plazo y cuatro (4) meses más; su costo está incluido en la propuesta.",
+     por:"La póliza ya está costeada (III.4); conviene acordar el porcentaje antes de firmar."},
+    {id:"C14", g:"Condiciones generales", t:"Indemnidad", ley:"Decreto 1082 de 2015, art. 2.2.1.2.3.1.19",
+     txt:"EL CONTRATISTA mantendrá indemne a EL MUNICIPIO frente a reclamaciones de terceros por actuaciones suyas en la ejecución del contrato, incluidas las relativas a derechos de autor sobre la plataforma.",
+     por:"Habitual en contratos estatales; respalda que el software es propio."},
+    {id:"C15", g:"Condiciones generales", t:"Terminación y transición", ley:"Ley 80 de 1993, arts. 14 a 17",
+     txt:"Si el contrato termina por cualquier causa, EL CONTRATISTA mantendrá la plataforma en línea y en solo lectura durante treinta (30) días para que EL MUNICIPIO descargue su información, y hará la entrega completa de los datos prevista en la cláusula de datos.",
+     por:"Da salida ordenada sin que el Municipio pierda su información ni el contratista ceda el software."},
+    {id:"C16", g:"Condiciones generales", t:"Solución de controversias", ley:"Ley 80 de 1993, art. 68",
+     txt:"Las partes buscarán solucionar directamente sus diferencias en un plazo de treinta (30) días. Si no lo logran, acudirán a la conciliación ante la Procuraduría y, en último caso, a la jurisdicción de lo contencioso administrativo.",
+     por:"Cláusula estándar; evita costos de tribunales de arbitramento para un contrato de este tamaño."}
+  ]
+};
+
+let S = cargar();
+function cargar(){
+  try{ const g = JSON.parse((localStorage.getItem(CLAVE) || "null").replace(/RECUAPP/g, "RECUA APP").replace(/Herramienta de IA para desarrollo y soporte \(suscripción de Claude\)/g, "Herramientas de desarrollo y soporte técnico")); if(g && g.items) return migrar(g); }catch(e){}
+  const s = structuredClone(BASE);
+  s.items.forEach(i => { i.on = !i.opc; i.nota = ""; });
+  return migrar(s);
+}
+function migrar(s){
+  if(!s.rubros) s.rubros = structuredClone(BASE.rubros);
+  s.items.forEach(i => {
+    if(!i.f) i.f = BASE.fuentes[i.id] || s.rubros[0].id;
+    const b = BASE.items.find(x => x.id === i.id); if(!b) return;
+    i.n = b.n; i.cdn = b.cdn;
+    if(b.opc && !i.opc){ i.opc = true; i.on = false; }
+    if(i.id === "I.8" && i.cd === 2700000) i.cd = 0;
+  });
+  s.gastos = s.gastos.filter(g => g.ref !== "I.8");
+  const iv = s.gastos.findIndex(g => g.n === "Nube, base de datos y mapas (uso medido)");
+  if(iv >= 0) s.gastos.splice(iv, 1, ...structuredClone(BASE.gastos.slice(0,2)));
+  s.gastos = s.gastos.filter(g => !g.n.startsWith("Google Maps"));
+  if(!s.vigF) s.vigF = "r27";
+  if(!s.productos) s.productos = structuredClone(BASE.productos);
+  s.productos.forEach(p => { const b = BASE.productos.find(x => x.id === p.id); if(b) p.n = b.n; });
+  if(!s.gastos) s.gastos = structuredClone(BASE.gastos);
+  if(!s.lic) s.lic = structuredClone(BASE.lic);
+  if(!s.crono) s.crono = structuredClone(BASE.crono);
+  if(!s.tab) s.tab = "costeo";
+  if(s.roles.AD.n === "Analista de datos y SIG") s.roles.AD.n += " (esfuerzo equivalente)";
+  if(s.roles.AX.n === "Auxiliar de datos") s.roles.AX.n += " (esfuerzo equivalente)";
+  if(s.marcos && Array.isArray(s.marcos[0])) s.marcos = s.marcos.map(([t,d]) => ({t, d, on:true, nota:""}));
+  BASE.marcos.forEach(([t,d]) => { if(!s.marcos.some(m => m.t === t)) s.marcos.push({t, d, on:true, nota:""}); });
+  // estado propio por cláusula: marca, texto (editable) y nota; el resto se lee de BASE
+  s.clausulas = (s.clausulas || []).map(c => ({id:c.id, on:c.on !== false, txt:c.txt, nota:c.nota || ""}));
+  BASE.clausulas.forEach(c => { if(!s.clausulas.some(x => x.id === c.id)) s.clausulas.push({id:c.id, on:true, txt:c.txt, nota:""}); });
+  if(!s.sol) s.sol = structuredClone(BASE.sol);
+  if(!s.sol.dif) s.sol.dif = structuredClone(BASE.sol.dif);
+  if(!s.sol.asig) s.sol.asig = {"III.3":"R"};
+  if(s.notaGeneral === undefined) s.notaGeneral = "";
+  if(!s.escenario) s.escenario = "C";
+  return s;
+}
+const guardar = () => { try{ localStorage.setItem(CLAVE, JSON.stringify(S)); }catch(e){ /* vista sin almacenamiento: se usa Exportar JSON */ } };
+const $ = s => document.querySelector(s);
+const pesos = v => "$" + Math.round(v).toLocaleString("es-CO");
+const mill = v => "$" + (v/1e6).toLocaleString("es-CO",{minimumFractionDigits:1, maximumFractionDigits:1}) + " M";
+const pert = (o,m,p) => Math.round((+o + 4*+m + +p)/6);
+const th = r => Math.round(S.roles[r].s * S.smmlv / S.hmes / 100) * 100;
+
+function valorItem(i){
+  if(i.vig) return S.vig.reduce((a,v) => a + v.c * (v.ad*th("AD") + v.ax*th("AX")), 0);
+  if(i.op === "nube") return S.op.meses * S.op.nube;
+  if(i.op === "lic") return +S.op.lic;
+  if(i.op === "pol") return +S.op.pol;
+  return i.esf.reduce((a,[r,o,m,p]) => a + pert(o,m,p) * th(r), 0) + (+i.cd || 0);
+}
+function horasAR(i){
+  if(!i.esf) return 0;
+  return i.esf.filter(e => e[0]==="AR").reduce((a,[r,o,m,p]) => a + pert(o,m,p), 0);
+}
+
+const ESC = {
+  A:{n:"A · Plataforma", on: i => !i.opc && i.b !== "II"},
+  B:{n:"B · Plataforma + diagnóstico del histórico", on: i => !i.opc && (i.b !== "II" || i.id === "II.1")},
+  C:{n:"C · Completo", on: i => !i.opc}
+};
+
+function pintarEscenarios(){
+  $("#escenarios").innerHTML = Object.entries(ESC).map(([k,e]) =>
+    `<button data-esc="${k}" class="${S.escenario===k?'on':''}">${e.n}</button>`).join("") +
+    `<button data-esc="X" class="${S.escenario==='X'?'on':''}" disabled title="Se activa al cambiar una actividad a mano">Personalizado</button>`;
+}
+
+function pintarSupuestos(){
+  const r = Object.entries(S.roles).map(([k,v]) =>
+    `<label><span><span class="rol">${k}</span> ${v.n}</span><span><input type="number" step="0.5" data-rol="${k}" value="${v.s}"> SMMLV</span></label>`).join("");
+  $("#supuestos").innerHTML = r +
+    `<label><span>Salario mínimo 2026</span><input class="ancho" type="number" data-s="smmlv" value="${S.smmlv}"></label>
+     <label><span>Horas por mes</span><input type="number" data-s="hmes" value="${S.hmes}"></label>
+     <div class="peq" id="tarifas" style="grid-column:1/-1"></div>`;
+}
+
+function filaEsf(i, idx){
+  return i.esf.map(([r,o,m,p], k) => `<span><span class="rol">${r}</span>
+    O <input type="number" data-it="${idx}" data-e="${k}" data-c="1" value="${o}">
+    M <input type="number" data-it="${idx}" data-e="${k}" data-c="2" value="${m}">
+    P <input type="number" data-it="${idx}" data-e="${k}" data-c="3" value="${p}">
+    → <b>${pert(o,m,p)} h</b></span>`).join("");
+}
+
+function pintarBloques(){
+  $("#bloques").innerHTML = S.bloques.map(b => {
+    const filas = S.items.map((i, idx) => {
+      if(i.b !== b.id) return "";
+      let det = "";
+      if(i.esf){
+        det = `<div class="esf">${filaEsf(i, idx)}${i.cd || i.cdn ? `<span>${i.cdn||"Costo directo"} <input class="ancho" type="number" step="100000" data-it="${idx}" data-cd value="${i.cd}"></span>`:""}</div>`;
+      } else if(i.vig){
+        det = `<table style="margin-top:6px"><tr><th>Tipo de fuente</th><th class="num">h analista</th><th class="num">h auxiliar</th><th class="num">Vigencias</th><th class="num">Por vigencia</th></tr>` +
+          S.vig.map((v,k) => `<tr><td>${v.n}</td>
+            <td class="num"><input type="number" data-vig="${k}" data-f="ad" value="${v.ad}"></td>
+            <td class="num"><input type="number" data-vig="${k}" data-f="ax" value="${v.ax}"></td>
+            <td class="num"><input type="number" data-vig="${k}" data-f="c" value="${v.c}"></td>
+            <td class="num">${pesos(v.ad*th("AD")+v.ax*th("AX"))}</td></tr>`).join("") +
+          `<tr><td colspan="3" class="peq">Total de vigencias</td><td class="num"><b>${S.vig.reduce((a,v)=>a + +v.c,0)}</b></td><td></td></tr></table>`;
+      } else if(i.op === "nube"){
+        det = `<div class="esf"><span><input type="number" data-op="meses" value="${S.op.meses}"> meses ×</span><span><input class="ancho" type="number" step="10000" data-op="nube" value="${S.op.nube}"> al mes</span></div>`;
+      } else {
+        det = `<div class="esf"><span>Valor <input class="ancho" type="number" step="100000" data-op="${i.op}" value="${S.op[i.op]}"></span></div>`;
+      }
+      return `<tr class="${i.on?'':'off'}">
+        <td style="width:26px"><input type="checkbox" data-on="${idx}" ${i.on?'checked':''}></td>
+        <td><span class="nombre">${i.id} · ${i.n}</span>${det}
+          <div class="esf"><span>Paga: <select data-fu="${idx}">${S.rubros.map(r => `<option value="${r.id}" ${i.f===r.id?'selected':''}>${r.dep} · ${r.n}</option>`).join("")}</select></span></div>
+          <textarea data-nota="${idx}" rows="1" placeholder="Nota…">${i.nota||""}</textarea></td>
+        <td class="num" style="width:130px"><b data-val="${idx}">${pesos(valorItem(i))}</b></td></tr>`;
+    }).join("");
+    return `<section class="card"><h2><span class="hoja" style="background:${b.color}">${b.id}</span>${b.n}<span class="chip" data-sub="${b.id}"></span></h2>
+      <p class="sub">${b.d}</p><table>${filas}</table></section>`;
+  }).join("");
+}
+
+function pintarMarcos(){
+  $("#marcos").innerHTML = S.marcos.map((m,k) => `<li><input type="checkbox" data-mc="${k}" ${m.on?'checked':''}>
+    <div><b>${m.t}</b><div class="peq">${m.d}</div><textarea data-mn="${k}" rows="1" placeholder="Nota…">${m.nota||""}</textarea></div></li>`).join("");
+  $("#notaGeneral").value = S.notaGeneral || "";
+}
+
+function pintarFuentes(){
+  document.querySelectorAll("[data-vf]").forEach(b => b.classList.toggle("on", b.dataset.vf === S.vigF));
+  $("#fuentes").innerHTML = `<tr><th>Dependencia y rubro</th><th class="num">Pedimos</th><th class="num">Disponible ${S.vigF==="r26"?"2026":"2027"}</th><th style="width:150px">Uso del rubro</th></tr>` +
+    S.rubros.map((r,k) => {
+      const disp = S.vigF === "r27"
+        ? `<input class="ancho" type="number" step="1000000" data-r27="${k}" value="${r.r27 ?? ""}" placeholder="por confirmar">`
+        : (r.r26 == null ? '<span class="peq">—</span>' : pesos(r.r26));
+      return `<tr data-rub="${r.id}"><td><b>${r.dep}</b> · ${r.n}<div class="peq">${r.cod}${r.nota ? " · " + r.nota : ""}</div><div class="peq" data-acts></div></td>
+        <td class="num"><b data-pide></b></td><td class="num">${disp}</td>
+        <td><div class="barra" data-bar><i></i></div><div class="peq" data-pct></div></td></tr>`;
+    }).join("");
+}
+
+function actualizarFuentes(){
+  const pide = {}, acts = {};
+  S.items.forEach(i => { if(!i.on) return; pide[i.f] = (pide[i.f]||0) + valorItem(i); (acts[i.f] = acts[i.f]||[]).push(i.id); });
+  let sinRubro = 0;
+  S.rubros.forEach(r => {
+    const tr = document.querySelector(`[data-rub="${r.id}"]`); if(!tr) return;
+    const p = pide[r.id] || 0, d = r[S.vigF];
+    tr.style.opacity = p ? 1 : .45;
+    tr.querySelector("[data-pide]").textContent = p ? mill(p) : "—";
+    tr.querySelector("[data-acts]").textContent = acts[r.id] ? "Actividades: " + acts[r.id].join(", ") : "";
+    const bar = tr.querySelector("[data-bar]"), pct = tr.querySelector("[data-pct]");
+    if(!p){ bar.style.visibility = "hidden"; pct.textContent = ""; return; }
+    bar.style.visibility = "visible";
+    if(d == null || d === ""){ bar.querySelector("i").style.width = "0"; pct.textContent = "Sin dato: preguntar"; sinRubro += p; return; }
+    if(d <= 0) sinRubro += p;
+    const x = d > 0 ? p / d : Infinity;
+    bar.classList.toggle("alerta", x > 1);
+    bar.querySelector("i").style.width = Math.min(100, x*100) + "%";
+    pct.textContent = d > 0 ? `${(x*100).toFixed(0)} % del rubro` + (x > 1 ? " · no alcanza" : "") : "El rubro está en $0";
+  });
+  $("#fuentesPie").textContent = sinRubro ? `${mill(sinRubro)} está en rubros sin cifra o en $0 para esta vigencia: confirmar con Planeación o Hacienda, o pasar esas actividades a otro rubro.` : "";
+}
+
+const itemPorId = id => S.items.find(i => i.id === id);
+function valorProducto(p){
+  return p.comp.reduce((a,[id,f]) => { const i = itemPorId(id); return a + (i && i.on ? valorItem(i) * f : 0); }, 0);
+}
+function valorGasto(g){
+  if(g.ref){
+    const i = itemPorId(g.ref); if(!i || !i.on) return 0;
+    return i.op ? valorItem(i) : (+i.cd || 0);
+  }
+  return g.tipo === "mes" ? g.v * S.op.meses : +g.v;
+}
+
+function pintarGastos(){
+  $("#gastos").innerHTML = `<tr><th>Gasto</th><th class="num">Valor</th><th class="num">Total</th></tr>` +
+    S.gastos.map((g,k) => `<tr><td>${g.n}${g.ref ? ` <span class="chip">viene de ${g.ref}</span>` : ""}</td>
+      <td class="num">${g.ref ? '<span class="peq">—</span>' : `<input class="ancho" type="number" step="10000" data-gas="${k}" value="${g.v}"> ${g.tipo==="mes"?"al mes":""}`}</td>
+      <td class="num" data-gt="${k}"></td></tr>`).join("") +
+    `<tr><td><b>Total gastos reales</b></td><td></td><td class="num"><b id="gTot"></b></td></tr>`;
+}
+
+function actualizarProductos(total){
+  $("#licPct").value = S.lic.pct; $("#licRep").value = S.lic.rep; $("#licVal").textContent = pesos(S.op.lic) + " al año";
+  let filas = "", pagoAnt = null, acum = 0;
+  const porPago = {};
+  S.productos.forEach(p => { porPago[p.pago] = (porPago[p.pago]||0) + valorProducto(p); });
+  S.productos.forEach(p => {
+    const v = valorProducto(p);
+    if(p.pago !== pagoAnt){
+      acum += porPago[p.pago];
+      filas += `<tr style="background:#F4F8F0"><td colspan="2"><b>Pago ${p.pago}</b> · ${p.cuando}</td>
+        <td class="num"><b>${mill(porPago[p.pago])}</b><div class="peq">${total ? (porPago[p.pago]/total*100).toFixed(0) : 0} % · acumulado ${total ? (acum/total*100).toFixed(0) : 0} %</div></td></tr>`;
+      pagoAnt = p.pago;
+    }
+    filas += `<tr class="${v ? '' : 'off'}"><td style="width:42px"><span class="chip" style="margin:0">${p.id}</span></td>
+      <td>${p.n}<div class="peq">Agrupa: ${p.comp.map(([id,f]) => f < 1 ? `${id} (${Math.round(f*100)} %)` : id).join(", ")}${v ? "" : " · no incluido en este escenario"}</div></td>
+      <td class="num">${v ? pesos(v) : "—"}</td></tr>`;
+  });
+  $("#productos").innerHTML = `<tr><th></th><th>Producto entregable</th><th class="num">Valor</th></tr>` + filas;
+  let gt = 0;
+  S.gastos.forEach((g,k) => { const x = valorGasto(g); gt += x; const c = document.querySelector(`[data-gt="${k}"]`); if(c) c.textContent = x ? pesos(x) : "—"; });
+  $("#gTot").textContent = pesos(gt);
+  return gt;
+}
+
+
+// ---------- Cronograma ----------
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const COLOR = {I:"#4FA22E", II:"#2E86C1", III:"#D99A14"};
+function etiquetaMes(k){ const [y,m] = S.crono.inicio.split("-").map(Number); const t = (m-1) + k; return MESES[t%12] + " " + String(y + Math.floor(t/12)).slice(2); }
+function rango(i){ const N = S.op.meses; let [ini,dur] = S.crono.act[i.id] || [1,N]; ini = Math.max(1, Math.min(N, ini)); dur = Math.max(1, Math.min(N-ini+1, dur)); return [ini,dur]; }
+function porMes(i){ const N = S.op.meses, out = Array(N).fill(0); if(!i.on) return out; const [ini,dur] = rango(i), v = valorItem(i); for(let k=ini; k<ini+dur; k++) out[k-1] = v/dur; return out; }
+const mm = v => v ? (v/1e6).toLocaleString("es-CO",{maximumFractionDigits:1}) : "";
+
+function pintarGantt(){
+  const N = S.op.meses, ver = $("#gVista").value;
+  $("#gInicio").value = S.crono.inicio; $("#gMeses").textContent = N;
+  $("#gLeyenda").innerHTML = S.bloques.map(b => `<span style="--c:${COLOR[b.id]}">${b.id} · ${b.n}</span>`).join("") + `<span style="--c:var(--oro)">mes con pago</span><span>cifras en millones de pesos</span>`;
+  const mesesPago = new Set(Object.values(S.crono.pagoMes).map(Number));
+  const cab = Array.from({length:N}, (_,k) => `<th class="num" style="text-align:center">${etiquetaMes(k)}</th>`).join("");
+  let html = `<tr><th>Actividad</th><th class="num">Inicio</th><th class="num">Meses</th><th class="num">Valor</th>${cab}</tr>`;
+  const tot = Array(N).fill(0);
+  S.bloques.forEach(b => {
+    const its = S.items.filter(i => i.b === b.id && i.on);
+    if(!its.length) return;
+    html += `<tr class="blq"><td colspan="${4+N}">${b.id} · ${b.n}</td></tr>`;
+    its.forEach(i => {
+      const pm = porMes(i), [ini,dur] = rango(i);
+      pm.forEach((x,k) => tot[k] += x);
+      html += `<tr><td>${i.id} · ${i.n.length > 70 ? i.n.slice(0,68) + "…" : i.n}</td>
+        <td class="num"><input type="number" min="1" max="${N}" data-gi="${i.id}" value="${ini}"></td>
+        <td class="num"><input type="number" min="1" max="${N}" data-gd="${i.id}" value="${dur}"></td>
+        <td class="num">${mm(valorItem(i))}</td>` +
+        pm.map((x,k) => `<td class="mes ${mesesPago.has(k+1)?'pago':''}">${x ? `<i style="background:${COLOR[i.b]}">${ver==="valor" ? mm(x) : ""}</i>` : ""}</td>`).join("") + `</tr>`;
+    });
+  });
+  let acum = 0;
+  html += `<tr class="sum"><td colspan="4">Valor ejecutado en el mes</td>${tot.map((x,k) => `<td class="mes ${mesesPago.has(k+1)?'pago':''}">${mm(x)}</td>`).join("")}</tr>`;
+  html += `<tr class="sum"><td colspan="4">Acumulado</td>${tot.map(x => `<td class="mes">${mm(acum += x)}</td>`).join("")}</tr>`;
+  $("#gantt").innerHTML = html;
+  pintarCaja(tot);
+}
+
+function gastosPorMes(){
+  const N = S.op.meses, out = Array(N).fill(0);
+  S.gastos.forEach(g => {
+    const x = valorGasto(g); if(!x) return;
+    if(g.ref){ const i = itemPorId(g.ref); out[(i ? rango(i)[0] : 1) - 1] += x; }
+    else if(g.tipo === "mes") for(let k=0; k<N; k++) out[k] += x/N;
+    else out[0] += x;
+  });
+  return out;
+}
+
+function pintarCaja(ejec){
+  const N = S.op.meses, pagos = Array(N).fill(0), gas = gastosPorMes(), f = 1 - S.desc/100;
+  const pagosN = [...new Set(S.productos.map(p => p.pago))];
+  pagosN.forEach(n => { const m = Math.max(1, Math.min(N, +S.crono.pagoMes[n] || N)); pagos[m-1] += S.productos.filter(p => p.pago === n).reduce((a,p) => a + valorProducto(p), 0); });
+  const cab = Array.from({length:N}, (_,k) => `<th class="num" style="text-align:center">${etiquetaMes(k)}</th>`).join("");
+  const fila = (t, arr, cls="") => `<tr class="${cls}"><td colspan="2">${t}</td>${arr.map(x => `<td class="mes ${x<0?'neg':''}">${x ? (x<0?"−":"") + mm(Math.abs(x)) : ""}</td>`).join("")}</tr>`;
+  const acu = a => { let s = 0; return a.map(x => s += x); };
+  const neto = pagos.map(x => x*f), caja = acu(neto.map((x,k) => x - gas[k]));
+  let html = `<tr><th colspan="2">Concepto</th>${cab}</tr>`;
+  html += `<tr><td colspan="2">Mes de cada pago</td>${Array.from({length:N}, (_,k) => {
+      const aquí = pagosN.filter(n => (+S.crono.pagoMes[n]) === k+1);
+      return `<td class="mes">${aquí.map(n => `<span class="chip" style="margin:0">P${n}</span>`).join("")}</td>`; }).join("")}</tr>`;
+  html += `<tr><td colspan="2" class="peq">Mover pagos: ${pagosN.map(n => `Pago ${n} → mes <input type="number" min="1" max="${N}" data-pm="${n}" value="${S.crono.pagoMes[n]}">`).join(" · ")}</td>${"<td></td>".repeat(N)}</tr>`;
+  html += fila("Valor ejecutado", ejec) + fila("Pagos (valor bruto)", pagos) + fila(`Pagos después de descuentos (${S.desc} %)`, neto) + fila("Gastos reales", gas.map(x => -x));
+  html += fila("Ejecutado acumulado", acu(ejec), "sum") + fila("Cobrado acumulado", acu(pagos), "sum") + fila("Caja acumulada (neto − gastos)", caja, "sum");
+  $("#caja").innerHTML = html;
+  // curva S: ejecutado vs cobrado acumulados
+  const E = acu(ejec), C = acu(pagos), max = Math.max(...E, ...C, 1), W = 1000, H = 260, pl = 60, pb = 30, pt = 14;
+  const X = k => pl + (k+0.5) * (W-pl-10)/N, Y = v => pt + (H-pt-pb) * (1 - v/max);
+  const linea = (arr, c, dash="") => `<polyline fill="none" stroke="${c}" stroke-width="3" ${dash} points="${arr.map((v,k) => X(k)+","+Y(v)).join(" ")}"/>` + arr.map((v,k) => `<circle cx="${X(k)}" cy="${Y(v)}" r="3.5" fill="${c}"/>`).join("");
+  let g = "";
+  for(let t=0; t<=4; t++){ const v = max*t/4; g += `<line x1="${pl}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E4EBDF"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5E6B60">${mm(v)||0}</text>`; }
+  g += Array.from({length:N}, (_,k) => `<text x="${X(k)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#5E6B60">${etiquetaMes(k)}</text>`).join("");
+  g += linea(E, "#2E86C1") + linea(C, "#E0B33A", 'stroke-dasharray="7 5"');
+  g += `<text x="${pl+6}" y="${pt+12}" font-size="12" fill="#2E86C1">— Ejecutado acumulado</text><text x="${pl+180}" y="${pt+12}" font-size="12" fill="#B38A1F">- - Cobrado acumulado (M)</text>`;
+  $("#curva").innerHTML = g;
+}
+
+function mostrarTab(t){
+  S.tab = t;
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("#tabGantt").hidden = t !== "gantt";
+  $("#tabClaus").hidden = t !== "claus";
+  $("#tabSol").hidden = t !== "sol";
+  $("#tabOficio").hidden = t !== "oficio";
+  document.querySelector(".wrap").style.display = t === "costeo" ? "" : "none";
+  document.querySelector(".pie").style.display = t === "costeo" ? "" : "none";
+  if(t === "gantt") pintarGantt();
+  if(t === "claus") pintarClausulas();
+  if(t === "sol") pintarSol();
+  if(t === "oficio") pintarOficio();
+  guardar();
+}
+
+function totales(){
+  const por = {}; let total = 0, hAR = 0;
+  S.items.forEach((i, idx) => {
+    const v = valorItem(i);
+    const el = document.querySelector(`[data-val="${idx}"]`); if(el) el.textContent = pesos(v);
+    if(!i.on) return;
+    por[i.b] = (por[i.b]||0) + v; total += v; hAR += horasAR(i);
+  });
+  S.bloques.forEach(b => { const c = document.querySelector(`[data-sub="${b.id}"]`); if(c) c.textContent = mill(por[b.id]||0); });
+  $("#tTotal").textContent = pesos(total);
+  $("#tBloques").innerHTML = S.bloques.map(b => `<div class="fila"><span>${b.id} · ${b.n}</span><span>${mill(por[b.id]||0)}</span></div>`).join("");
+  const pct = total / S.topeIva;
+  $("#barraIva").classList.toggle("alerta", pct > 1);
+  $("#barraIva i").style.width = Math.min(100, pct*100) + "%";
+  $("#tIva").textContent = `${(pct*100).toFixed(0)} % de ${mill(S.topeIva)}` + (pct > 1 ? " · lo supera: pasarías a cobrar IVA" : "");
+  $("#tHab").textContent = pesos(total / S.habitantes);
+  $("#tHAR").textContent = hAR.toLocaleString("es-CO") + " h";
+  $("#tMAR").textContent = (hAR / S.hmes).toLocaleString("es-CO",{maximumFractionDigits:1});
+  const gastos = actualizarProductos(total), desc = total * S.desc / 100, neto = total - desc - gastos;
+  $("#tDesc").textContent = "− " + mill(desc);
+  $("#tGas").textContent = "− " + mill(gastos);
+  $("#tNeto").textContent = mill(neto);
+  $("#tNetoMes").textContent = mill(neto / S.op.meses);
+  S._gastos = gastos; S._neto = neto;
+  $("#pDesc").value = S.desc;
+  const t = $("#tarifas"); if(t) t.textContent = "Por hora: " + Object.keys(S.roles).map(r => `${r} ${pesos(th(r))}`).join(" · ");
+  S._total = total; S._por = por;
+  actualizarFuentes();
+  if(S.tab === "gantt") pintarGantt();
+  totSol();
+  guardar();
+}
+
+const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function clausEstado(id){ return S.clausulas.find(x => x.id === id); }
+function contarClaus(){ $("#clausCuenta").textContent = `${S.clausulas.filter(c => c.on).length} de ${BASE.clausulas.length} marcadas`; }
+function pintarClausulas(){
+  let g = "", h = "";
+  BASE.clausulas.forEach(c => {
+    const e = clausEstado(c.id);
+    if(c.g !== g){ g = c.g; h += `<div class="grupo">${esc(g)}</div>`; }
+    h += `<div class="claus${e.on ? "" : " off"}" data-cl="${c.id}">
+      <header><input type="checkbox" data-clon="${c.id}" ${e.on ? "checked" : ""} aria-label="Incluir ${esc(c.t)}">
+        <h3>${c.id} · ${esc(c.t)}</h3>${c.nueva ? '<span class="chip nueva">nueva</span>' : ""}${e.txt !== c.txt ? '<span class="chip">editada</span>' : ""}</header>
+      <div class="ley">${esc(c.ley)}</div>
+      <textarea class="txt" data-cltxt="${c.id}" rows="4" aria-label="Texto de ${esc(c.t)}">${esc(e.txt)}</textarea>
+      <p class="por"><b>Por qué:</b> ${esc(c.por)}</p>
+      <textarea data-clnota="${c.id}" rows="1" placeholder="Nota (dudas para Jurídica, cambios pedidos…)">${esc(e.nota)}</textarea>
+    </div>`;
+  });
+  $("#clausulas").innerHTML = h;
+  $("#clausulas").querySelectorAll("textarea.txt").forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; });
+  contarClaus();
+}
+
+// ---------- Propuesta solidaria ----------
+const sueldo2026 = c => Math.round(c.v2025 * (1 + c.inc/100));
+const cargoSol = () => BASE.escala2026.find(c => c.id === S.sol.cargo) || BASE.escala2026[4];
+const SMES = {mes:"al mes", "año":"al año", "único":"una vez"};
+function valorFondo(f){ if(!f.on) return 0; return f.tipo === "mes" ? f.v * S.sol.fondoMeses : f.tipo === "año" ? f.v * Math.ceil(S.sol.fondoMeses/12) : f.v; }
+function valorDif(f){ const D = S.sol.dif; if(!f.on) return 0; return f.tipo === "mes" ? f.v * D.meses : f.v; }
+function cuentasSol(){
+  const c = cargoSol(), mes = sueldo2026(c), hon = mes * S.sol.meses;
+  const base = S.sol.fondo.reduce((a,f) => a + valorFondo(f), 0), imp = base * S.sol.imprev/100, fondo = base + imp;
+  const difTot = S.sol.dif.items.reduce((a,f) => a + valorDif(f), 0), dif = S.sol.dif.on ? difTot : 0;
+  return {c, mes, hon, base, imp, fondo, difTot, dif, total: hon + fondo + dif};
+}
+// Reparte el pago de la Alcaldía sobre las actividades del costeo.
+// El fondo cubre primero nube (III.2), pólizas (III.4) y soporte (III.1); lo que sobre se suma a los honorarios.
+// Los honorarios cubren las marcadas «Alcaldía» y luego las «Auto» en el orden del costeo; las «RECUA APP» quedan como aporte.
+const POR_FONDO = ["III.2", "III.4", "III.1"];
+function repartoSol(){
+  const r = cuentasSol(), asig = S.sol.asig || {};
+  const act = S.items.filter(i => i.on).map(i => ({i, v: valorItem(i), modo: asig[i.id] || "auto", fondo: 0, hon: 0}));
+  let fondo = r.fondo;
+  POR_FONDO.forEach(id => { const a = act.find(x => x.i.id === id); if(!a || a.modo === "R") return; a.fondo = Math.min(a.v, fondo); fondo -= a.fondo; });
+  let hon = r.hon + fondo;
+  const tomar = a => { const q = Math.min(a.v - a.fondo, hon); a.hon = q; hon -= q; };
+  act.filter(a => a.modo === "A").forEach(tomar);
+  act.filter(a => a.modo === "auto").forEach(tomar);
+  act.forEach(a => { a.alc = a.fondo + a.hon; a.rec = Math.max(0, a.v - a.alc); });
+  return {r, act, sobra: hon};
+}
+function pintarFinan(){
+  const t = $("#solFinan"); if(!t) return;
+  const {r, act, sobra} = repartoSol();
+  const fila = (a) => {
+    const pa = a.v ? a.alc / a.v * 100 : 0;
+    const tag = a.alc >= a.v - 1 ? "Alcaldía" : a.alc > 0 ? "Compartida" : "RECUA APP";
+    return `<tr><td>${a.i.id} · ${esc(a.i.n)}</td><td class="num">${mill(a.v)}</td><td class="num">${a.alc ? mill(a.alc) : "—"}</td><td class="num">${a.rec ? mill(a.rec) : "—"}</td>
+      <td><div class="bar2" title="${tag}: ${pa.toFixed(0)} % la Alcaldía"><i class="a" style="width:${pa}%"></i><i class="r" style="width:${100-pa}%"></i></div></td>
+      <td><select data-sasig="${a.i.id}" aria-label="Quién financia ${esc(a.i.id)}">
+        <option value="auto" ${a.modo==="auto"?"selected":""}>Auto (${tag})</option>
+        <option value="A" ${a.modo==="A"?"selected":""}>Alcaldía</option>
+        <option value="R" ${a.modo==="R"?"selected":""}>RECUA APP</option></select></td></tr>`;
+  };
+  let h = `<tr><th>Actividad</th><th class="num">Valor</th><th class="num">Paga la Alcaldía</th><th class="num">Aporta RECUA APP</th><th>Reparto</th><th>Quién la financia</th></tr>`;
+  S.bloques.forEach(b => {
+    const xs = act.filter(a => a.i.b === b.id); if(!xs.length) return;
+    const sv = xs.reduce((s,a)=>s+a.v,0), sa = xs.reduce((s,a)=>s+a.alc,0);
+    h += `<tr class="blq"><td>${b.id} · ${esc(b.n)}</td><td class="num">${mill(sv)}</td><td class="num">${mill(sa)}</td><td class="num">${mill(sv-sa)}</td><td colspan="2"></td></tr>` + xs.map(fila).join("");
+  });
+  if(S.sol.dif.on && r.dif) h += `<tr class="blq"><td>Difusión (opcional, fuera del costeo)</td><td class="num">${mill(r.dif)}</td><td class="num">${mill(r.dif)}</td><td class="num">—</td><td colspan="2"></td></tr>`;
+  const tv = act.reduce((s,a)=>s+a.v,0) + (S.sol.dif.on ? r.dif : 0), ta = act.reduce((s,a)=>s+a.alc,0) + (S.sol.dif.on ? r.dif : 0);
+  h += `<tr class="tot"><td>Total</td><td class="num">${mill(tv)}</td><td class="num">${mill(ta)}</td><td class="num">${mill(tv-ta)}</td><td><div class="bar2"><i class="a" style="width:${ta/tv*100}%"></i><i class="r" style="width:${100-ta/tv*100}%"></i></div></td><td class="peq">${(100-ta/tv*100).toFixed(0)} % lo aporta RECUA APP</td></tr>`;
+  t.innerHTML = h;
+  const av = $("#solAviso");
+  const falta = act.filter(a => a.modo === "A" && a.alc < a.v - 1);
+  if(falta.length){ av.hidden = false; av.innerHTML = `<b>No alcanza:</b> los honorarios no cubren todas las actividades marcadas «Alcaldía» (${falta.map(a=>a.i.id).join(", ")}). Quite alguna o suba los meses.`; }
+  else if(sobra > 1){ av.hidden = false; av.innerHTML = `<b>Sobran ${mill(sobra)}</b> del pago de la Alcaldía sin actividad asignada: marque alguna «RECUA APP» como «Auto» o «Alcaldía».`; }
+  else av.hidden = true;
+  // Mes a mes
+  const hM = r.mes, fM = r.fondo / S.sol.fondoMeses;
+  const conHon = act.filter(a => a.hon > 0), conFon = act.filter(a => a.fondo > 0);
+  const lista = (xs, k, n) => xs.map(a => `<li>${esc(a.i.n)}: <b>${pesos(a[k] / n)}</b></li>`).join("");
+  const rec = act.filter(a => a.rec > 0).sort((x,y) => y.rec - x.rec);
+  $("#solMesTxt").innerHTML = `<p class="peq" style="margin:4px 0">Durante ${S.sol.meses} meses la Alcaldía paga <b>${pesos(hM)}</b> de honorarios al mes, que se destinan a:</p><ul class="mes-lista">${lista(conHon,"hon",S.sol.meses)}</ul>
+    <p class="peq" style="margin:10px 0 4px">Durante ${S.sol.fondoMeses} meses el fondo de soporte aporta <b>${pesos(fM)}</b> al mes a:</p><ul class="mes-lista">${lista(conFon,"fondo",S.sol.fondoMeses)}</ul>
+    <p class="peq" style="margin:10px 0 4px">RECUA APP financia con su trabajo y su software: ${rec.map(a => `${esc(a.i.n)} (${mill(a.rec)})`).join(" · ")}.</p>`;
+}
+
+function pintarSol(){
+  $("#solCargo").innerHTML = BASE.escala2026.map(c => `<option value="${c.id}" ${c.id === S.sol.cargo ? "selected" : ""}>${c.n} · ${pesos(sueldo2026(c))}</option>`).join("");
+  $("#solMeses").value = S.sol.meses; $("#solFondoMeses").value = S.sol.fondoMeses; $("#solImprev").value = S.sol.imprev;
+  $("#solFondo").innerHTML = `<tr><th></th><th>Concepto</th><th class="num">Valor</th><th>Cada</th><th class="num">En el fondo</th></tr>` +
+    S.sol.fondo.map((f,k) => `<tr class="${f.on ? "" : "off"}"><td><input type="checkbox" data-sfon="${k}" ${f.on ? "checked" : ""} aria-label="Incluir ${esc(f.n)}"></td>
+      <td>${esc(f.n)}</td><td class="num"><input type="number" class="ancho" step="10000" data-sfv="${k}" value="${f.v}"></td><td class="peq">${SMES[f.tipo]}</td><td class="num" data-sfs="${k}"></td></tr>`).join("") +
+    `<tr><td></td><td>Imprevistos y variación del dólar</td><td></td><td></td><td class="num" id="solImp"></td></tr>
+     <tr><td></td><td><b>Total del fondo</b></td><td></td><td></td><td class="num"><b id="solFondoTot"></b></td></tr>`;
+  const D = S.sol.dif;
+  $("#solDifOn").checked = D.on; $("#solDifMeses").value = D.meses;
+  $("#solDif").innerHTML = `<tr><th></th><th>Concepto</th><th class="num">Valor</th><th>Cada</th><th class="num">En el fondo</th></tr>` +
+    D.items.map((f,k) => `<tr class="${f.on ? "" : "off"}"><td><input type="checkbox" data-sdon="${k}" ${f.on ? "checked" : ""} aria-label="Incluir ${esc(f.n)}"></td>
+      <td>${esc(f.n)}</td><td class="num"><input type="number" class="ancho" step="10000" data-sdv="${k}" value="${f.v}"></td><td class="peq">${SMES[f.tipo]}</td><td class="num" data-sds="${k}"></td></tr>`).join("") +
+    `<tr><td></td><td><b>Total de difusión</b></td><td></td><td></td><td class="num"><b id="solDifTot"></b></td></tr>`;
+  $("#solDifCard").style.opacity = D.on ? "" : ".55";
+  totSol();
+}
+function totSol(){
+  if(!$("#solImp")) return; // la tabla del fondo se pinta al abrir la pestaña
+  const r = cuentasSol();
+  $("#solCargoTxt").textContent = `(${r.c.n}, ${pesos(r.mes)} en 2026 × ${S.sol.meses} meses)`;
+  $("#solMes").textContent = pesos(r.mes); $("#solHon").textContent = pesos(r.hon);
+  S.sol.fondo.forEach((f,k) => { const td = document.querySelector(`[data-sfs="${k}"]`); if(td) td.textContent = pesos(valorFondo(f)); });
+  $("#solImp").textContent = pesos(r.imp); $("#solFondoTot").textContent = pesos(r.fondo);
+  S.sol.dif.items.forEach((f,k) => { const td = document.querySelector(`[data-sds="${k}"]`); if(td) td.textContent = pesos(valorDif(f)); });
+  $("#solDifTot").textContent = pesos(r.difTot);
+  $("#solTotal").textContent = pesos(r.total); $("#solR1").textContent = mill(r.hon); $("#solR2").textContent = mill(r.fondo);
+  $("#solR3").textContent = S.sol.dif.on ? mill(r.dif) : "no incluido";
+  $("#solHab").textContent = pesos(r.total / S.habitantes);
+  const ref = S._total || 0, ap = ref - (r.hon + r.fondo); // la difusión opcional no está en el costeo
+  $("#solRef").textContent = pesos(ref);
+  $("#solAporte").textContent = ap > 0 ? pesos(ap) : "—";
+  $("#solAportePct").textContent = ap > 0 ? `${(ap/ref*100).toFixed(0)} % del valor del trabajo lo aporta RECUA APP` : "La propuesta solidaria no queda por debajo del costeo";
+  const d = r.hon * S.desc/100;
+  $("#solDescPct").textContent = S.desc; $("#solDesc").textContent = "− " + mill(d);
+  $("#solNetoMes").textContent = pesos((r.hon - d) / S.sol.meses);
+  pintarFinan();
+}
+
+function todo(){ pintarEscenarios(); pintarSupuestos(); pintarBloques(); pintarFuentes(); pintarGastos(); pintarMarcos(); totales(); }
+
+document.addEventListener("click", e => {
+  const tb = e.target.closest("[data-tab]"); if(tb){ mostrarTab(tb.dataset.tab); return; }
+  const b = e.target.closest("[data-esc]");
+  if(b && ESC[b.dataset.esc]){ S.escenario = b.dataset.esc; S.items.forEach(i => i.on = ESC[S.escenario].on(i)); todo(); }
+  const v = e.target.closest("[data-vf]");
+  if(v){ S.vigF = v.dataset.vf; pintarFuentes(); totales(); }
+});
+document.addEventListener("change", e => {
+  const t = e.target, d = t.dataset;
+  if(d.on !== undefined){ S.items[d.on].on = t.checked; S.escenario = "X"; pintarEscenarios(); t.closest("tr").classList.toggle("off", !t.checked); totales(); }
+  if(d.mc !== undefined){ S.marcos[d.mc].on = t.checked; guardar(); }
+  if(d.sfon !== undefined){ S.sol.fondo[d.sfon].on = t.checked; t.closest("tr").classList.toggle("off", !t.checked); totSol(); guardar(); }
+  if(d.sdon !== undefined){ S.sol.dif.items[d.sdon].on = t.checked; t.closest("tr").classList.toggle("off", !t.checked); totSol(); guardar(); }
+  if(t.id === "solDifOn"){ S.sol.dif.on = t.checked; $("#solDifCard").style.opacity = t.checked ? "" : ".55"; totSol(); guardar(); }
+  if(d.sasig !== undefined){ S.sol.asig[d.sasig] = t.value; pintarFinan(); guardar(); }
+  if(t.id === "solCargo"){ S.sol.cargo = t.value; totSol(); guardar(); }
+  if(d.clon !== undefined){ clausEstado(d.clon).on = t.checked; t.closest(".claus").classList.toggle("off", !t.checked); contarClaus(); guardar(); }
+  if(d.fu !== undefined){ S.items[d.fu].f = t.value; totales(); }
+  if(d.gi !== undefined || d.gd !== undefined){
+    const id = d.gi ?? d.gd, r = S.crono.act[id] || [1, S.op.meses];
+    if(d.gi !== undefined) r[0] = +t.value; else r[1] = +t.value;
+    S.crono.act[id] = r; pintarGantt(); guardar();
+  }
+  if(d.pm !== undefined){ S.crono.pagoMes[d.pm] = +t.value; pintarGantt(); guardar(); }
+  if(t.id === "gInicio" && t.value){ S.crono.inicio = t.value; pintarGantt(); guardar(); }
+  if(t.id === "gVista"){ pintarGantt(); }
+});
+document.addEventListener("input", e => {
+  const t = e.target, d = t.dataset, v = +t.value;
+  if(d.nota !== undefined){ S.items[d.nota].nota = t.value; return guardar(); }
+  if(d.mn !== undefined){ S.marcos[d.mn].nota = t.value; return guardar(); }
+  if(d.sfv !== undefined){ S.sol.fondo[d.sfv].v = v; totSol(); return guardar(); }
+  if(d.sdv !== undefined){ S.sol.dif.items[d.sdv].v = v; totSol(); return guardar(); }
+  if(t.id === "solDifMeses"){ S.sol.dif.meses = v; totSol(); return guardar(); }
+  if(t.id === "solMeses" || t.id === "solFondoMeses" || t.id === "solImprev"){ S.sol[{solMeses:"meses", solFondoMeses:"fondoMeses", solImprev:"imprev"}[t.id]] = v; totSol(); return guardar(); }
+  if(d.cltxt !== undefined){ clausEstado(d.cltxt).txt = t.value; t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; return guardar(); }
+  if(d.clnota !== undefined){ clausEstado(d.clnota).nota = t.value; return guardar(); }
+  if(t.id === "notaGeneral"){ S.notaGeneral = t.value; return guardar(); }
+  if(t.id === "pDesc"){ S.desc = v; return totales(); }
+  if(d.r27 !== undefined){ S.rubros[d.r27].r27 = t.value === "" ? null : v; return totales(); }
+  if(d.gas !== undefined){ S.gastos[d.gas].v = v; return totales(); }
+  if(t.id === "licPct" || t.id === "licRep"){
+    S.lic[t.id === "licPct" ? "pct" : "rep"] = v;
+    S.op.lic = Math.round(S.lic.rep * S.lic.pct / 100 / 100000) * 100000;
+    const li = document.querySelector('[data-op="lic"]'); if(li) li.value = S.op.lic;
+    return totales();
+  }
+  if(d.op === "lic"){ S.op.lic = v; S.lic.pct = +(v / S.lic.rep * 100).toFixed(1); return totales(); }
+  if(d.rol){ S.roles[d.rol].s = v; }
+  else if(d.s){ S[d.s] = v; }
+  else if(d.it !== undefined && d.e !== undefined){
+    S.items[d.it].esf[d.e][d.c] = v;
+    t.parentElement.querySelector("b").textContent = pert(...S.items[d.it].esf[d.e].slice(1)) + " h";
+  }
+  else if(d.cd !== undefined){ S.items[d.it].cd = v; }
+  else if(d.vig !== undefined){ S.vig[d.vig][d.f] = v; }
+  else if(d.op){ S.op[d.op] = v; }
+  else return;
+  if(d.rol || d.s || d.vig !== undefined){
+    // refresca columnas derivadas sin perder el foco
+    document.querySelectorAll("[data-vig][data-f='c']").forEach((inp,k) => {
+      const v2 = S.vig[k]; inp.closest("tr").lastElementChild.textContent = pesos(v2.ad*th("AD")+v2.ax*th("AX"));
+    });
+  }
+  totales();
+});
+
+$("#bReset").onclick = () => { if(confirm("¿Volver a los valores iniciales? Se pierden las notas y los cambios.")){ localStorage.removeItem(CLAVE); S = cargar(); todo(); } };
+$("#bExport").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type:"application/json"}));
+  a.download = "propuesta-economica-girardota.json"; a.click();
+};
+$("#bCopiarSol").onclick = () => {
+  const r = cuentasSol(), l = ["Propuesta solidaria y cooperativa · RECUA APP – Municipio de Girardota", ""];
+  l.push(`1. Honorarios del proponente: ${pesos(r.mes)} al mes × ${S.sol.meses} meses = ${pesos(r.hon)}`, `   Referencia: ${r.c.n} de la planta de Girardota, escala 2026 (Decretos 069 de 2025 y 051 de 2026).`, "");
+  l.push(`2. Fondo de soporte y mantenimiento (${S.sol.fondoMeses} meses): ${pesos(r.fondo)}`);
+  S.sol.fondo.forEach(f => { const v = valorFondo(f); if(v) l.push(`   - ${f.n}: ${pesos(v)}`); });
+  if(r.imp) l.push(`   - Imprevistos y variación del dólar (${S.sol.imprev} %): ${pesos(r.imp)}`);
+  if(S.sol.dif.on && r.dif){
+    l.push("", `3. Fondo opcional de marketing digital y difusión (${S.sol.dif.meses} meses): ${pesos(r.dif)}`);
+    S.sol.dif.items.forEach(f => { const v = valorDif(f); if(v) l.push(`   - ${f.n}: ${pesos(v)}`); });
+  }
+  const R = repartoSol();
+  l.push("", "Quién financia cada actividad (valores del costeo):");
+  R.act.forEach(a => l.push(`   ${a.i.id} ${a.i.n}: ${pesos(a.v)} · Alcaldía ${pesos(a.alc)} · RECUA APP ${pesos(a.rec)}`));
+  l.push("", `VALOR TOTAL: ${pesos(r.total)}` + (S.sol.dif.on && r.dif ? ` (sin el fondo opcional de difusión: ${pesos(r.total - r.dif)})` : ""));
+  const apS = S._total - (r.hon + r.fondo);
+  if(apS > 0) l.push(`Valor del trabajo según el costeo: ${pesos(S._total)} · Aporte solidario de RECUA APP: ${pesos(apS)} (${(apS/S._total*100).toFixed(0)} %)`);
+  navigator.clipboard.writeText(l.join("\n")).then(() => { $("#bCopiarSol").textContent = "Copiado ✓"; setTimeout(() => $("#bCopiarSol").textContent = "Copiar propuesta solidaria", 1500); });
+};
+$("#bCopiarClaus").onclick = () => {
+  const l = ["Cláusulas propuestas · Contrato RECUA APP – Municipio de Girardota (borrador)", ""];
+  let n = 0;
+  BASE.clausulas.forEach(c => { const e = clausEstado(c.id); if(!e.on) return; n++;
+    l.push(`CLÁUSULA ${n}. ${c.t.toUpperCase()}. ${e.txt}`, ""); });
+  navigator.clipboard.writeText(l.join("\n")).then(() => { $("#bCopiarClaus").textContent = "Copiado ✓"; setTimeout(() => $("#bCopiarClaus").textContent = "Copiar las cláusulas marcadas", 1500); });
+};
+$("#bClausBase").onclick = () => { if(confirm("¿Volver a los textos iniciales de las cláusulas? Se conservan las marcas y las notas.")){ S.clausulas.forEach(e => { const b = BASE.clausulas.find(c => c.id === e.id); if(b) e.txt = b.txt; }); pintarClausulas(); guardar(); } };
+$("#bImport").onclick = () => $("#fImport").click();
+$("#fImport").onchange = async e => { const f = e.target.files[0]; if(!f) return; S = migrar(JSON.parse(await f.text())); todo(); mostrarTab(S.tab || "costeo"); };
+$("#bCopiar").onclick = () => {
+  const l = [`Propuesta económica RECUA APP – Girardota · escenario ${S.escenario}`, ""];
+  S.bloques.forEach(b => {
+    l.push(`${b.id}. ${b.n}: ${pesos(S._por[b.id]||0)}`);
+    S.items.filter(i => i.b===b.id && i.on).forEach(i => l.push(`   ${i.id} ${i.n}: ${pesos(valorItem(i))}`));
+  });
+  l.push("", "Productos y pagos:");
+  S.productos.forEach(p => { const v = valorProducto(p); if(v) l.push(`   Pago ${p.pago} · ${p.id} ${p.n}: ${pesos(v)}`); });
+  l.push("", `Gastos reales: ${pesos(S._gastos)} · Te queda: ${pesos(S._neto)}`);
+  l.push("", "De dónde sale:");
+  S.rubros.forEach(r => {
+    const p = S.items.filter(i => i.on && i.f === r.id).reduce((a,i) => a + valorItem(i), 0);
+    if(p) l.push(`   ${r.dep} · ${r.n}: ${pesos(p)}`);
+  });
+  l.push("", `TOTAL: ${pesos(S._total)}`);
+  navigator.clipboard.writeText(l.join("\n")).then(() => { $("#bCopiar").textContent = "Copiado ✓"; setTimeout(() => $("#bCopiar").textContent = "Copiar resumen", 1500); });
+};
+
+
+// ===== Oficio =====
+function ofiEditables(){
+  if(S.oficio && S.oficio.lugarFecha === "Girardota (Antioquia), diciembre de 2026") delete S.oficio.lugarFecha;
+  if(S.oficio && S.oficio.intro) S.oficio.intro = S.oficio.intro.replace("reunión del 9 de diciembre","reunión del jueves 10 de diciembre");
+  if(S.oficio && S.oficio.intro) S.oficio.intro = S.oficio.intro.replace(/<p>Respetado\(a\)[^<]*<\/p>\s*/,"");
+  S.oficio = S.oficio || {};
+  document.querySelectorAll("#tabOficio [data-of]").forEach(el => {
+    if(!el.dataset.base) el.dataset.base = el.innerHTML;
+    el.setAttribute("contenteditable", "true");
+    el.innerHTML = S.oficio[el.dataset.of] ?? el.dataset.base;
+  });
+}
+
+// Nombres para el oficio: sin notas internas del costeo
+const NOM_OFI = {
+  "I.5": "Seguridad: OWASP ASVS nivel 2, escaneo automático, verificación en dos pasos, respaldos probados y protección de datos personales",
+  "II.1": "Etapa 1: inventario de fuentes, modelo de datos y piloto con 3 vigencias",
+  "III.2": "Nube: alojamiento, base de datos con respaldos, dominio y monitoreo",
+  "III.3": "Licencia de uso anual de RECUA APP"
+};
+const nomOfi = i => NOM_OFI[i.id] || i.n;
+function pintarAnexos(){
+  if(!$("#ofiAnxAct")) return;
+  const R = repartoSol(), r = R.r;
+  const barra = (a, v) => { const pa = v ? a/v*100 : 0; return `<div class="bb"><i style="width:${pa}%;background:#5B9BD5"></i><i style="width:${100-pa}%;background:#99CC33"></i></div>`; };
+  let h = `<tr><th>Actividad</th><th class="n">Valor</th><th class="n">Paga la Alcaldía</th><th class="n">Aporta RECUA APP</th><th>Reparto</th></tr>`;
+  let tv = 0, ta = 0;
+  S.bloques.forEach(b => {
+    const xs = R.act.filter(a => a.i.b === b.id); if(!xs.length) return;
+    const v = xs.reduce((s,a)=>s+a.v,0), al = xs.reduce((s,a)=>s+a.alc,0); tv += v; ta += al;
+    h += `<tr class="b"><td>${b.id} · ${esc(b.n)}</td><td class="n">${pesos(v)}</td><td class="n">${pesos(al)}</td><td class="n">${pesos(v-al)}</td><td>${barra(al,v)}</td></tr>`;
+    h += xs.map(a => `<tr><td><span class="id">${a.i.id}</span> ${esc(nomOfi(a.i))}</td><td class="n">${pesos(a.v)}</td><td class="n">${a.alc ? pesos(a.alc) : "—"}</td><td class="n">${a.rec ? pesos(a.rec) : "—"}</td><td>${barra(a.alc,a.v)}</td></tr>`).join("");
+  });
+  h += `<tr class="t"><td>Total del trabajo (costeo técnico)</td><td class="n">${pesos(tv)}</td><td class="n">${pesos(ta)}</td><td class="n">${pesos(tv-ta)}</td><td>${barra(ta,tv)}</td></tr>`;
+  if(S.sol.dif.on && r.dif) h += `<tr class="s"><td>Difusión y marketing digital (opcional, fuera del costeo)</td><td class="n">${pesos(r.dif)}</td><td class="n">${pesos(r.dif)}</td><td class="n">—</td><td></td></tr>`;
+  $("#ofiAnxAct").innerHTML = h;
+
+  // Anexo 2
+  const c = r.c, per = t => t === "mes" ? "mensual" : t === "año" ? "anual" : "única vez";
+  const filasFondo = S.sol.fondo.map(f => `<tr class="${f.on ? "" : "s"}"><td>${esc(f.n)}${f.on ? "" : " (no incluido)"}</td><td>${per(f.tipo)}</td><td class="n">${f.v ? pesos(f.v) : "$0"}</td><td class="n">${f.on ? pesos(valorFondo(f)) : "—"}</td></tr>`).join("");
+  const filasDif = S.sol.dif.items.map(f => `<tr class="${f.on ? "" : "s"}"><td>${esc(f.n)}</td><td>${per(f.tipo)}</td><td class="n">${pesos(f.v)}</td><td class="n">${f.on ? pesos(valorDif(f)) : "—"}</td></tr>`).join("");
+  const conHon = R.act.filter(a => a.hon > 0).sort((x,y) => y.hon - x.hon), conFon = R.act.filter(a => a.fondo > 0);
+  const fMes = r.fondo / S.sol.fondoMeses;
+  $("#ofiAnxFin").innerHTML = `
+    <div class="anx-sub">A. Honorarios</div>
+    <table class="anx-t">
+      <tr><th>Concepto</th><th class="n">Valor</th></tr>
+      <tr><td>Cargo de referencia: ${esc(c.n)} (código ${esc(c.id)}) de la planta de Girardota · sueldo 2025 (Decreto 069 de 2025)</td><td class="n">${pesos(c.v2025)}</td></tr>
+      <tr><td>Incremento 2026 (Decreto 051 de 2026): ${String(c.inc).replace(".", ",")} %</td><td class="n">${pesos(r.mes - c.v2025)}</td></tr>
+      <tr><td>Honorario mensual 2026</td><td class="n">${pesos(r.mes)}</td></tr>
+      <tr class="t"><td>Honorarios por ${S.sol.meses} meses</td><td class="n">${pesos(r.hon)}</td></tr>
+    </table>
+    <div class="anx-sub">B. Fondo de soporte y mantenimiento (${S.sol.fondoMeses} meses, valor fijo)</div>
+    <table class="anx-t">
+      <tr><th>Concepto</th><th>Periodicidad</th><th class="n">Valor unitario</th><th class="n">Total</th></tr>
+      ${filasFondo}
+      <tr><td>Imprevistos (${S.sol.imprev} %): cambio del dólar y mayor uso</td><td></td><td></td><td class="n">${pesos(r.imp)}</td></tr>
+      <tr class="t"><td colspan="3">Fondo de soporte</td><td class="n">${pesos(r.fondo)}</td></tr>
+    </table>`;
+  $("#ofiAnxFin2").innerHTML = `
+    ${S.sol.dif.on ? `<div class="anx-sub">C. Difusión y marketing digital (opcional, ${S.sol.dif.meses} meses)</div>
+    <table class="anx-t">
+      <tr><th>Concepto</th><th>Periodicidad</th><th class="n">Valor unitario</th><th class="n">Total</th></tr>
+      ${filasDif}
+      <tr class="t"><td colspan="3">Difusión</td><td class="n">${pesos(r.dif)}</td></tr>
+    </table>` : ""}
+    <div class="anx-sub">${S.sol.dif.on ? "D" : "C"}. Cada mes, a qué se destina el pago de la Alcaldía</div>
+    <div class="anx-mes">
+      <div><b class="t">Honorarios: ${pesos(r.mes)} al mes por ${S.sol.meses} meses</b><ul>${conHon.map(a => `<li>${esc(nomOfi(a.i).split(":")[0])}: <b>${pesos(a.hon / S.sol.meses)}</b></li>`).join("")}</ul></div>
+      <div><b class="t">Fondo: ${pesos(fMes)} al mes por ${S.sol.fondoMeses} meses</b><ul>${conFon.map(a => `<li>${esc(nomOfi(a.i).split(":")[0])}: <b>${pesos(a.fondo / S.sol.fondoMeses)}</b></li>`).join("")}</ul>
+      <div class="tot" style="border:0;padding:4px 0 0"><span>Total para la Alcaldía</span><span>${pesos(r.total)}</span></div></div>
+    </div>
+    <p class="anx-int" style="margin-top:8px">Valores en pesos colombianos de 2026, antes de estampillas y retenciones de ley. Los servicios en dólares se estimaron a una tasa conservadora. El fondo es un valor fijo por mes: si la nube, las licencias o los imprevistos cuestan más, la diferencia la asume RECUA APP.</p>`;
+}
+
+function pintarAnexo3(){
+  if(!$("#ofiAnual")) return;
+  const r = cuentasSol(), lic = +S.op.lic || 0;
+  const rec = S.sol.fondo.filter(f => f.on && f.tipo !== "único");
+  const anual = f => f.tipo === "mes" ? f.v * 12 : f.v;
+  const base = rec.reduce((a,f) => a + anual(f), 0), imp = base * S.sol.imprev / 100, op = base + imp, tot = lic + op;
+  const r3a = $("#r3a"), r3b = $("#r3b");
+  if(r3a) r3a.textContent = `Piloto · meses 1 a ${S.sol.meses}`;
+  if(r3b) r3b.textContent = S.sol.fondoMeses > S.sol.meses ? `Operación · meses ${S.sol.meses+1} a ${S.sol.fondoMeses}` : "Operación";
+  $("#ofiAnual").innerHTML = `
+    <tr><th>Concepto</th><th class="n">Al año</th><th class="n">Al mes</th></tr>
+    <tr><td>Licencia de uso de RECUA APP: visor y plataforma, actualizaciones y soporte</td><td class="n">${pesos(lic)}</td><td class="n">${pesos(lic/12)}</td></tr>
+    <tr><td>Operación en la nube y herramientas de soporte (incluye imprevistos)</td><td class="n">${pesos(op)}</td><td class="n">${pesos(op/12)}</td></tr>
+    <tr class="t"><td>Licencia anual estimada</td><td class="n">${pesos(tot)}</td><td class="n">${pesos(tot/12)}</td></tr>
+    <tr class="s"><td colspan="3">Equivale a ${pesos(tot / S.habitantes)} por habitante al año y a ${(tot / r.total * 100).toFixed(0)} % de lo que cuesta el piloto. Se ajusta cada año con el IPC.</td></tr>`;
+}
+function numerarHojas(){
+  const hs = [...document.querySelectorAll("#tabOficio .pag")];
+  hs.forEach((h, k) => { const e = h.querySelector(".npag"); if(e) e.textContent = `Página ${k+1} de ${hs.length}`; });
+}
+function pintarOficio(){
+  if(!$("#ofiCuenta")) return;
+  if(!S._total) totales();
+  const r = cuentasSol(), R = repartoSol(), ref = S._total || 0;
+  const paga = r.hon + r.fondo, ap = Math.max(0, ref - paga), pct = ref ? ap / ref * 100 : 0;
+  const fMes = r.fondo / S.sol.fondoMeses;
+  $("#ofiCuenta").innerHTML = `
+    <div class="ln"><span>Honorarios de un ${esc(r.c.n.toLowerCase())} (${pesos(r.mes)} × ${S.sol.meses} meses)</span><span>${pesos(r.hon)}</span></div>
+    <div class="ln"><span>Fondo de soporte y mantenimiento (${S.sol.fondoMeses} meses, valor fijo)</span><span>${pesos(r.fondo)}</span></div>
+    ${S.sol.dif.on ? `<div class="ln opc"><span>Difusión y marketing digital (opcional)</span><span>${pesos(r.dif)}</span></div>` : ""}
+    <div class="ln tot"><span>Valor para la Alcaldía</span><span>${pesos(r.total)}</span></div>
+    <div class="peq">Honorarios según la escala salarial 2026 del municipio (Decretos 069 de 2025 y 051 de 2026). Valores antes de estampillas y retenciones de ley. El fondo es un valor fijo mensual para la operación${S.sol.dif.on ? "; la difusión se toma o se deja" : ""}.</div>`;
+  $("#ofiRegalo").innerHTML = `
+    <div class="k">Aporte de RECUA APP a Girardota</div>
+    <div class="v">${mill(ap)}</div>
+    <div class="s">${pct.toFixed(0)} % del valor real del trabajo (${mill(ref)} según el costeo técnico) corre por cuenta de RECUA APP.</div>
+    <div class="bar"><i style="width:${100-pct}%;background:#7FB2E5"></i><i style="width:${pct}%;background:#D2EC72"></i></div>
+    <div class="ley"><span>Alcaldía ${(100-pct).toFixed(0)} %</span><span>RECUA APP ${pct.toFixed(0)} %</span></div>`;
+  const lic = R.act.find(a => a.i.id === "III.3");
+  $("#ofiPoneAlc").innerHTML = [
+    `Honorarios de un profesional durante ${S.sol.meses} meses: ${pesos(r.mes)} al mes.`,
+    `Fondo de soporte de ${pesos(fMes)} al mes por ${S.sol.fondoMeses} meses (nube, respaldo, dominio, licencias).`,
+    "Un enlace por dependencia y acceso a la información del plan y de inversión.",
+    "Espacios para talleres y para la rendición de cuentas.",
+    ...(S.sol.dif.on ? ["Opcional: fondo modesto de difusión en redes."] : [])
+  ].map(x => `<li>${x}</li>`).join("");
+  $("#ofiPoneRec").innerHTML = [
+    `El software RECUA APP y su licencia de uso${lic ? ` (${mill(lic.v)})` : ""}, sin costo para el municipio.`,
+    "El mapa 2D y 3D de Girardota, con ortofoto y cartografía propias.",
+    "La mayor parte de la memoria de la inversión georreferenciada.",
+    "Metodología, desarrollo y mejoras durante el piloto.",
+    `En total, ${mill(ap)} de trabajo que no se cobra.`
+  ].map(x => `<li>${x}</li>`).join("");
+  $("#ofiBlqs").innerHTML = S.bloques.map(b => {
+    const xs = R.act.filter(a => a.i.b === b.id); if(!xs.length) return "";
+    const v = xs.reduce((s,a)=>s+a.v,0), a = xs.reduce((s,x)=>s+x.alc,0), pa = v ? a/v*100 : 0;
+    return `<div class="f"><span>${b.id} · ${esc(b.n)}</span><div class="b2"><i style="width:${pa}%;background:#5B9BD5"></i><i style="width:${100-pa}%;background:#99CC33"></i></div><span>Alcaldía ${mill(a)} · RECUA APP ${mill(v-a)}</span></div>`;
+  }).join("") + `<div class="peq" style="font-size:9.8px;display:flex;gap:14px;margin-top:2px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#5B9BD5;vertical-align:-1px"></i> paga la Alcaldía</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#99CC33;vertical-align:-1px"></i> aporta RECUA APP</span></div>`;
+  const top = R.act.filter(a => a.hon > 0).sort((x,y) => y.hon - x.hon).slice(0,4).map(a => nomOfi(a.i).split(":")[0].toLowerCase());
+  const dEl = $("#ofiDestino"); if(dEl) dEl.textContent = `Cada mes, los honorarios se destinan sobre todo a ${top.join(", ")}; el fondo paga la nube, el soporte y las pólizas.`;
+  // Cronograma
+  const M = Math.max(S.sol.meses, S.sol.fondoMeses), n = S.sol.meses;
+  const fases = [
+    ["Cargar y validar el plan", 1, Math.max(1, Math.round(n/3)), "#66AA33"],
+    ["Ubicar en el territorio", Math.max(1, Math.round(n/3)), Math.max(2, Math.round(n*2/3)), "#4C9A3A"],
+    ["Seguir y capacitar", Math.max(2, Math.round(n/2)), n, "#3E8E52"],
+    ["Interactuemos y rendición", Math.max(3, n-1), n, "#2E86C1"],
+    ["Memoria de la inversión (RECUA APP)", 2, n, "#99CC33"],
+    ["Soporte con el fondo", 1, S.sol.fondoMeses, "#D99A14"]
+  ];
+  let g = `<div></div>` + Array.from({length:12}, (_,k) => `<div class="h">${k+1}</div>`).join("");
+  fases.forEach(([t,a,b,c]) => {
+    g += `<div class="r">${t}</div>`;
+    for(let m = 1; m <= 12; m++){
+      const on = m >= a && m <= b && m <= M;
+      g += `<div class="c${on && m===a ? " t" : ""}" style="background:${on ? c : "#F1F4EF"}"></div>`;
+    }
+  });
+  $("#ofiCrono").innerHTML = g + `<div></div><div class="peq" style="grid-column:2/14;font-size:9.8px;margin-top:2px">Meses desde la firma. Honorarios: meses 1 a ${n}. Fondo de soporte: meses 1 a ${S.sol.fondoMeses}.</div>`;
+  $("#ofiCond").innerHTML = [
+    "Los datos son del municipio: puede exportarlos cuando quiera.",
+    "Licencia de uso de RECUA APP sin costo durante el piloto.",
+    "Soporte y operación por un valor fijo: los imprevistos los asume RECUA APP.",
+    "Uso autorizado de la información catastral y pública del municipio.",
+    "Tratamiento de datos personales según la Ley 1581 de 2012.",
+    "Accesibilidad según la Resolución 1519 de 2020 (WCAG 2.1 AA).",
+    "Sin costos ocultos: lo no listado lo asume RECUA APP.",
+    "Al cerrar el piloto, informe de resultados y propuesta de continuidad."
+  ].map(x => `<li>${x}</li>`).join("");
+  pintarAnexos(); pintarAnexo3(); numerarHojas();
+  // Avisa si alguna hoja se desborda
+  document.querySelectorAll("#tabOficio .pag").forEach(pg => {
+    const pie = pg.querySelector(".pie-ofi"), ult = [...pg.children].filter(x => x !== pie && !x.classList.contains("fondo-loma")).pop();
+    pg.classList.toggle("desborde", pg.offsetHeight > 1057);
+  });
+}
+document.addEventListener("input", e => {
+  const el = e.target.closest && e.target.closest("#tabOficio [data-of]"); if(!el) return;
+  S.oficio = S.oficio || {}; S.oficio[el.dataset.of] = el.innerHTML; guardar(); pintarOficio();
+});
+$("#bOfiImprimir").onclick = () => window.print();
+$("#bOfiBase").onclick = () => { if(confirm("¿Volver a los textos iniciales del oficio? Las cifras no cambian.")){ S.oficio = {}; ofiEditables(); pintarOficio(); guardar(); } };
+
+todo();
+ofiEditables();
+mostrarTab(S.tab || "oficio");
+</script>
+</body>
+</html>

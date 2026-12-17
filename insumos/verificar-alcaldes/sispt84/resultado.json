@@ -1,0 +1,743 @@
+[
+ {
+  "sub": "Norte",
+  "municipio": "Belmira",
+  "dane": null,
+  "estado": "sin dane"
+ },
+ {
+  "sub": "Norte",
+  "municipio": "Ituango",
+  "dane": null,
+  "estado": "sin dane"
+ },
+ {
+  "sub": "Norte",
+  "municipio": "Valdivia",
+  "dane": null,
+  "estado": "sin dane"
+ },
+ {
+  "sub": "Oriente",
+  "municipio": "Cocorná",
+  "dane": "05197",
+  "estado": "ok",
+  "indicadores": 208,
+  "plan": "Juntos por Cocorná",
+  "hojas": 6
+ },
+ {
+  "sub": "Oriente",
+  "municipio": "Concepción",
+  "dane": "05206",
+  "estado": "ok",
+  "indicadores": 134,
+  "plan": "EN CONCEPCIÓN EL PROGRESO CONTINÚA",
+  "hojas": 6
+ },
+ {
+  "sub": "Oriente",
+  "municipio": "El Santuario",
+  "dane": "05697",
+  "estado": "ok",
+  "indicadores": 138,
+  "plan": "Plan de Desarrollo Municipal Unidos con la gente para Seguir Avanzando ",
+  "hojas": 6
+ },
+ {
+  "sub": "Suroeste",
+  "municipio": "Titiribí",
+  "dane": "05809",
+  "estado": "ok",
+  "indicadores": 175,
+  "plan": "Somos Titiribí",
+  "hojas": 6
+ },
+ {
+  "sub": "Suroeste",
+  "municipio": "Amagá",
+  "dane": "05030",
+  "estado": "ok",
+  "indicadores": 181,
+  "plan": "Amaga Enamora",
+  "hojas": 6
+ },
+ {
+  "sub": "Suroeste",
+  "municipio": "Andes",
+  "dane": "05034",
+  "estado": "ok",
+  "indicadores": 173,
+  "plan": "PLAN DE DESARROLLO “FIRMES POR ANDES” ",
+  "hojas": 6
+ },
+ {
+  "sub": "Suroeste",
+  "municipio": "Hispania",
+  "dane": "05353",
+  "estado": "ok",
+  "indicadores": 172,
+  "plan": "Plan de Desarrollo - Hispania de Corazón 2024-2027",
+  "hojas": 6
+ },
+ {
+  "sub": "Occidente",
+  "municipio": "Giraldo",
+  "dane": "05306",
+  "estado": "ok",
+  "indicadores": 125,
+  "plan": "“Giraldo social e incluyente”",
+  "hojas": 6
+ },
+ {
+  "sub": "Occidente",
+  "municipio": "Anzá",
+  "dane": "05044",
+  "estado": "ok",
+  "indicadores": 170,
+  "plan": "Cultivando un Anzá para todos",
+  "hojas": 6
+ },
+ {
+  "sub": "Occidente",
+  "municipio": "Armenia",
+  "dane": "63001",
+  "estado": "ok",
+  "indicadores": 288,
+  "plan": "Armenia con + oportunidades",
+  "hojas": 6
+ },
+ {
+  "sub": "Occidente",
+  "municipio": "San Jerónimo",
+  "dane": "05656",
+  "estado": "ok",
+  "indicadores": 215,
+  "plan": "Juntos hacemos más",
+  "hojas": 6
+ },
+ {
+  "sub": "Urabá",
+  "municipio": "San Juan de Urabá",
+  "dane": "05659",
+  "estado": "ok",
+  "indicadores": 190,
+  "plan": "PLAN DE DESARROLLO MUNICIPIO SAN JUAN DE URABA \" PARA TODOS... VOLVIÓ LA ESPERAN",
+  "hojas": 6
+ },
+ {
+  "sub": "Bajo Cauca",
+  "municipio": "Tarazá",
+  "dane": "05790",
+  "estado": "ok",
+  "indicadores": 158,
+  "plan": "CON EL CORAZON POR TARAZA",
+  "hojas": 6
+ },
+ {
+  "sub": "Magdalena Medio",
+  "municipio": "Maceo",
+  "dane": "05425",
+  "estado": "ok",
+  "indicadores": 118,
+  "plan": "PLAN DE DESARROLLO TERRITORIAL MACEO INCLUYENTE ",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Barichara",
+  "dane": "68079",
+  "estado": "ok",
+  "indicadores": 210,
+  "plan": "PLAN DE DESARROLLO JUNTOS POR LA BARICHARA QUE SOÑAMOS",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Betulia (Santander)",
+  "dane": null,
+  "estado": "sin dane"
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Bolívar",
+  "dane": "68101",
+  "estado": "ok",
+  "indicadores": 250,
+  "plan": "El Cambio que nos UNE",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Cepitá",
+  "dane": "68160",
+  "estado": "ok",
+  "indicadores": 155,
+  "plan": "RENACE EL PROGRESO Y FUTURO DE CEPITA",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Cerrito",
+  "dane": "68162",
+  "estado": "ok",
+  "indicadores": 172,
+  "plan": "CERRITO EN MANOS RESPONSABLES",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Confines",
+  "dane": "68209",
+  "estado": "ok",
+  "indicadores": 227,
+  "plan": "Plan de Desarrollo Territorial \"Confines de Corazón\"",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Guapotá",
+  "dane": "68322",
+  "estado": "ok",
+  "indicadores": 134,
+  "plan": "Plan de Desarrollo Territorial \"Guapotá para progresar",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Guavatá",
+  "dane": "68324",
+  "estado": "ok",
+  "indicadores": 185,
+  "plan": "Guavata Emprendedora  Turistica y Espiritual ",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Macaravita",
+  "dane": "68425",
+  "estado": "ok",
+  "indicadores": 121,
+  "plan": "Unidos Avanzando por el futuro de Macaravita",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Ocamonte",
+  "dane": "68498",
+  "estado": "ok",
+  "indicadores": 161,
+  "plan": "CREER, CONFIAR Y AVANZAR",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Oiba",
+  "dane": "68500",
+  "estado": "ok",
+  "indicadores": 132,
+  "plan": "¡Es Con Hechos!",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Onzaga",
+  "dane": "68502",
+  "estado": "ok",
+  "indicadores": 161,
+  "plan": "PLAN DE DESARROLLO TERRITORIAL ONZAGA AVANZA ",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Puente Nacional",
+  "dane": "68572",
+  "estado": "ok",
+  "indicadores": 312,
+  "plan": "¡Por un PUENTE hacia el DESARROLLO!",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Puerto Parra",
+  "dane": "68573",
+  "estado": "ok",
+  "indicadores": 242,
+  "plan": "PRIMERO PUERTO PARRA",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Sabana de Torres",
+  "dane": "68655",
+  "estado": "ok",
+  "indicadores": 192,
+  "plan": "Lo Hacemos con el Pueblo",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "San Vicente de Chucurí",
+  "dane": "68689",
+  "estado": "ok",
+  "indicadores": 223,
+  "plan": "Hagámoslo por San Vicente",
+  "hojas": 6
+ },
+ {
+  "sub": "Santander",
+  "municipio": "Santa Helena del Opón",
+  "dane": "68720",
+  "estado": "ok",
+  "indicadores": 115,
+  "plan": "SI PODEMOS SANTA HELENA",
+  "hojas": 6
+ },
+ {
+  "sub": "Boyacá",
+  "municipio": "Maripí",
+  "dane": "15442",
+  "estado": "ok",
+  "indicadores": 176,
+  "plan": "YO SOY MARIPENSE 2024-2027",
+  "hojas": 6
+ },
+ {
+  "sub": "Boyacá",
+  "municipio": "Muzo",
+  "dane": "15480",
+  "estado": "ok",
+  "indicadores": 185,
+  "plan": "CONSTRUYENDO CON AMOR",
+  "hojas": 6
+ },
+ {
+  "sub": "Boyacá",
+  "municipio": "Otanche",
+  "dane": "15507",
+  "estado": "ok",
+  "indicadores": 103,
+  "plan": "YOCREOENOTANCHE",
+  "hojas": 6
+ },
+ {
+  "sub": "Boyacá",
+  "municipio": "Siachoque",
+  "dane": "15740",
+  "estado": "ok",
+  "indicadores": 231,
+  "plan": "TODOS POR UN SIACHOQUE CON PROYECCION SOCIAL",
+  "hojas": 6
+ },
+ {
+  "sub": "Boyacá",
+  "municipio": "Tenza",
+  "dane": "15798",
+  "estado": "ok",
+  "indicadores": 89,
+  "plan": "TRABAJEMOS POR TENZA",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Agua de Dios",
+  "dane": "25001",
+  "estado": "ok",
+  "indicadores": 242,
+  "plan": "PROYECCION Y SENTIDO SOCIAL",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Albán",
+  "dane": "25019",
+  "estado": "ok",
+  "indicadores": 192,
+  "plan": "AVANCEMOS JUNTOS POR ALBAN",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Anapoima",
+  "dane": "25035",
+  "estado": "ok",
+  "indicadores": 216,
+  "plan": "ANAPOIMA EN MARCHA",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Cajicá",
+  "dane": "25126",
+  "estado": "ok",
+  "indicadores": 491,
+  "plan": "CAJICA IDEAL",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Caparrapí",
+  "dane": "25148",
+  "estado": "ok",
+  "indicadores": 232,
+  "plan": "Por un Mejor Caparrapí",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Chía",
+  "dane": "25175",
+  "estado": "ok",
+  "indicadores": 292,
+  "plan": "PLAN DE DESARROLLO CHÍA - CUNDINAMARCA",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Fúquene",
+  "dane": "25288",
+  "estado": "ok",
+  "indicadores": 269,
+  "plan": "JUNTOS ES POSIBLE",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Gachancipá",
+  "dane": "25295",
+  "estado": "ok",
+  "indicadores": 174,
+  "plan": "MI COMPROMISO ES GACHANCIPÁ 2024-2027",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Gachetá",
+  "dane": "25297",
+  "estado": "ok",
+  "indicadores": 152,
+  "plan": "Plan de Desarrollo Municipal \"El Poder es para Servir\"",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Girardot",
+  "dane": "25307",
+  "estado": "ok",
+  "indicadores": 325,
+  "plan": "Girardot Socialmente Justa",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Guayabal de Síquima",
+  "dane": "25328",
+  "estado": "ok",
+  "indicadores": 242,
+  "plan": "PLAN DE DESARROLLO GUAYABAL DE  SÍQUIMA: NUESTRA PASIÓN",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "La Calera",
+  "dane": "25377",
+  "estado": "ok",
+  "indicadores": 194,
+  "plan": "La Calera Un Lugar Para Todos",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "La Mesa",
+  "dane": "25386",
+  "estado": "ok",
+  "indicadores": 260,
+  "plan": "Juntos Recuperemos La Mesa Con Compromiso y Equidad Social",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "La Palma",
+  "dane": "25394",
+  "estado": "ok",
+  "indicadores": 231,
+  "plan": "La Palma en el Corazón: Marquemos la diferencia",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "La Vega",
+  "dane": "25402",
+  "estado": "ok",
+  "indicadores": 312,
+  "plan": "“SIEMPRE PRESENTE, TRABAJANDO DE FRENTE, POR EL BIENESTAR DE LA GENTE”",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Mosquera",
+  "dane": "25473",
+  "estado": "ok",
+  "indicadores": 278,
+  "plan": "\"MOSQUERA CONECTA\"",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Nimaima",
+  "dane": "25489",
+  "estado": "ok",
+  "indicadores": 172,
+  "plan": "NIMAIMA VISIBLE Y PROSPERA ",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Nocaima",
+  "dane": "25491",
+  "estado": "ok",
+  "indicadores": 178,
+  "plan": "NOCAIMA UNA TAREA DE TODOS ",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Puerto Salgar",
+  "dane": "25572",
+  "estado": "ok",
+  "indicadores": 272,
+  "plan": "PORQUE PUERTO SALGAR ES DE TODOS",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Pulí",
+  "dane": "25580",
+  "estado": "ok",
+  "indicadores": 252,
+  "plan": "Por el Pulí Que Queremos ",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Quebradanegra",
+  "dane": "25592",
+  "estado": "ok",
+  "indicadores": 164,
+  "plan": "QUEBRADANEGRA ES TIEMPO DE CRECER",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Quetame",
+  "dane": "25594",
+  "estado": "ok",
+  "indicadores": 273,
+  "plan": "ES NUESTRO MOMENTO, QUETAME MERECE MAS",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Ricaurte",
+  "dane": "25612",
+  "estado": "ok",
+  "indicadores": 252,
+  "plan": "Nuestro Plan es Ricaurte",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Sasaima",
+  "dane": "25718",
+  "estado": "ok",
+  "indicadores": 232,
+  "plan": "Sasaima Bonita",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Sesquilé",
+  "dane": "25736",
+  "estado": "ok",
+  "indicadores": 228,
+  "plan": "Gestión, Progreso y Buen Gobierno ",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Sibaté",
+  "dane": "25740",
+  "estado": "ok",
+  "indicadores": 179,
+  "plan": "SIBATÉ NOS INSPIRA",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Simijaca",
+  "dane": "25745",
+  "estado": "ok",
+  "indicadores": 214,
+  "plan": "SIMIJACA SOMOS TODOS ",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Sopó",
+  "dane": "25758",
+  "estado": "ok",
+  "indicadores": 421,
+  "plan": "SOPÓ CUENTA CONTIGO",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Tausa",
+  "dane": "25793",
+  "estado": "ok",
+  "indicadores": 484,
+  "plan": "CON SUMERCÉ TAUSA AVANZA",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Tenjo",
+  "dane": "25799",
+  "estado": "ok",
+  "indicadores": 331,
+  "plan": "AHORA ES EL TIEMPO DE TENJO",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Tocaima",
+  "dane": "25815",
+  "estado": "ok",
+  "indicadores": 217,
+  "plan": "Con mi pueblo si se puede",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Tocancipá",
+  "dane": "25817",
+  "estado": "ok",
+  "indicadores": 248,
+  "plan": "“Tocancipá Segura, Experiencia con Visión Social 2024 – 2027” – Recuperemos el P",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Ubalá",
+  "dane": "25839",
+  "estado": "ok",
+  "indicadores": 152,
+  "plan": "Plan de desarrollo Ubala Sigue Avanzando",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Ubaque",
+  "dane": "25841",
+  "estado": "ok",
+  "indicadores": 234,
+  "plan": " UBAQUE ES HORA DE HACERNOS GRANDES",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Une",
+  "dane": "25845",
+  "estado": "ok",
+  "indicadores": 180,
+  "plan": "UNE, CALIDAD DE VIDA PARA TODOS 2024 - 2027",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Villeta",
+  "dane": "25875",
+  "estado": "ok",
+  "indicadores": 227,
+  "plan": "Plan Municipal de Desarrollo \"2024 - 2028\"",
+  "hojas": 6
+ },
+ {
+  "sub": "Cundinamarca",
+  "municipio": "Yacopí",
+  "dane": "25885",
+  "estado": "ok",
+  "indicadores": 240,
+  "plan": "AVANZA YACOPI",
+  "hojas": 6
+ },
+ {
+  "sub": "Caldas",
+  "municipio": "Manizales",
+  "dane": "17001",
+  "estado": "ok",
+  "indicadores": 334,
+  "plan": "Plan de Desarrollo Municipal",
+  "hojas": 6
+ },
+ {
+  "sub": "Caldas",
+  "municipio": "Filadelfia",
+  "dane": "17272",
+  "estado": "ok",
+  "indicadores": 168,
+  "plan": "FILADELFIA TERRITORIO DE OPORTUNIDADES ",
+  "hojas": 6
+ },
+ {
+  "sub": "Caldas",
+  "municipio": "Supía",
+  "dane": "17777",
+  "estado": "ok",
+  "indicadores": 133,
+  "plan": "PLAN DE DESARROLLO MUNICIPAL DE SUPIA",
+  "hojas": 6
+ },
+ {
+  "sub": "Caldas",
+  "municipio": "Villamaría",
+  "dane": "17873",
+  "estado": "ok",
+  "indicadores": 260,
+  "plan": "UNIDOS POR VILLAMARIA ",
+  "hojas": 6
+ },
+ {
+  "sub": "Quindío",
+  "municipio": "Buenavista (Quindío)",
+  "dane": null,
+  "estado": "sin dane"
+ },
+ {
+  "sub": "Quindío",
+  "municipio": "Filandia",
+  "dane": "63272",
+  "estado": "ok",
+  "indicadores": 137,
+  "plan": "Por un Filandia con Futuro",
+  "hojas": 6
+ },
+ {
+  "sub": "Quindío",
+  "municipio": "Montenegro",
+  "dane": "63470",
+  "estado": "ok",
+  "indicadores": 201,
+  "plan": "AMOR POR MONTENEGRO",
+  "hojas": 6
+ },
+ {
+  "sub": "Quindío",
+  "municipio": "Salento",
+  "dane": "63690",
+  "estado": "ok",
+  "indicadores": 176,
+  "plan": "EL COMPROMISO ES DE TODOS, HAGAMOS HISTORIA",
+  "hojas": 6
+ }
+]

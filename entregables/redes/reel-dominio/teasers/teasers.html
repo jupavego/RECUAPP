@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECUAPP · teasers de recuaapp.com</title>
+<style>
+  :root { --bosque:#29422F; --lima:#66AA33; --crema:#F5F0EA; --borde:#C8D9C0; --texto:#1d2a20; --suave:#5d6b60; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--crema); color:var(--texto); font:15px/1.55 Inter, system-ui, sans-serif; }
+  header { max-width:1120px; margin:0 auto; padding:40px 24px 8px; }
+  h1 { font:800 28px/1.2 Nunito, Inter, sans-serif; color:var(--bosque); margin:0 0 8px; }
+  header p { color:var(--suave); margin:0 0 6px; max-width:760px; }
+  .reglas { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none; }
+  .reglas li { background:#fff; border:1px solid var(--borde); border-radius:999px; padding:4px 12px; font-size:13px; }
+  main { max-width:1120px; margin:0 auto; padding:24px; display:grid; gap:24px; }
+  article { background:#fff; border:1px solid var(--borde); border-radius:12px; overflow:hidden; display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 170px) 1fr; }
+  @media (max-width: 820px) { article { grid-template-columns:1fr 1fr; } article .cuerpo { grid-column:1 / -1; } }
+  figure { margin:0; background:#06140A; display:flex; flex-direction:column; }
+  figure img, figure video { display:block; width:100%; height:auto; }
+  figcaption { font-size:12px; color:#C8D9C0; padding:6px 10px; }
+  figcaption a { color:#C6F06A; }
+  .cuerpo { padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+  .meta { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--suave); }
+  .tipo { font-weight:700; color:var(--bosque); }
+  .tipo.revela { color:#9a6f00; }
+  .texto { white-space:pre-line; margin:0; }
+  .nota { font-size:13px; color:var(--suave); border-top:1px solid #eef2ea; padding-top:8px; margin:0; }
+  button { align-self:flex-start; font:600 13px Inter, sans-serif; color:var(--bosque); background:#fff; border:1px solid var(--borde);
+           border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:var(--lima); }
+  button:focus-visible { outline:2px solid var(--lima); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>recuaapp.com: tres teasers y la revelación</h1>
+  <p>Una serie corta para estrenar el dominio. Cada teaser abre una curiosidad que el siguiente cierra, y el reel la resuelve. Las imágenes son cuadros del mismo reel: el mapa real de Girardota dibujándose desde el parque.</p>
+  <p>Publica uno por día y el reel al cuarto día. Cada pieza va en dos formatos: <b>feed</b> (1080 × 1350) e <b>historia</b> (1080 × 1920).</p>
+  <ul class="reglas"><li>Siempre: #GirardotaEn3D</li><li>Antes del día 4: recuaapp.com/girardota en la bio</li><li>No revelar el dominio en los comentarios antes del reel</li></ul>
+</header>
+<main id="piezas"></main>
+<script>
+const PIEZAS = [
+  { n: 1, tipo: 'Teaser · día 1', texto:
+`Algo se está dibujando en Girardota ✏️
+
+Calle por calle, casa por casa.
+¿Qué crees que es? 👇
+
+#GirardotaEn3D #Girardota #RECUAPP`,
+    nota: 'Abre la pregunta sin dar pistas: solo se ve el mapa que empieza. Si comentan, responde «😉 Muy pronto». En la historia, añade el sticker de preguntas con «¿Qué crees que es?».' },
+  { n: 2, tipo: 'Teaser · día 2', texto:
+`Cada casa de Girardota tiene su dirección 🏡
+
+Muy pronto, RECUAPP estrena la suya.
+¿Cómo te la imaginas? Escríbela en los comentarios 👇
+
+#GirardotaEn3D #Girardota #RECUAPP`,
+    nota: 'Responde a lo que comenta el día 1 y dice qué viene: una dirección. No confirmes ni corrijas las respuestas; si alguien acierta, «Casi… 👀». recuapp.com, con una sola a, es de otra persona: no la escribas tú en ningún comentario.' },
+  { n: 3, tipo: 'Teaser · día 3', texto:
+`¿Qué letras faltan? 🤔
+
+recu _ _ pp.com
+Pista: es la misma letra, dos veces.
+Mañana lo contamos todo.
+
+#GirardotaEn3D #Girardota #RECUAPP`,
+    nota: 'La víspera del reel. El juego enseña lo más importante del dominio: la doble a. «Mañana lo contamos todo» solo vale si el reel sale al día siguiente; si no, cámbialo por «Muy pronto».' },
+  { n: 0, tipo: 'Revelación · día 4', video: '../RECUAPP-reel-dominio.mp4', texto:
+`Estrenamos dirección: recuaapp.com 🏡
+
+Con doble a: recu-a-app.
+Ahí está Girardota en 3D, calle por calle y casa por casa: el parque, la catedral, el mercado y sus veredas.
+
+👉 Recórrela en recuaapp.com/girardota (enlace en la bio)
+
+Música: «Funky Summer House», de BerryDeep (Pixabay).
+
+#GirardotaEn3D #Girardota #RECUAPP`,
+    nota: 'Publícalo como reel y compártelo en historias. Responde en los comentarios de los teasers con el enlace al reel: así se cierra la serie.' },
+];
+const cont = document.getElementById('piezas');
+for (const p of PIEZAS) {
+  const a = document.createElement('article');
+  const medios = p.video
+    ? `<figure><video src="${p.video}" controls playsinline preload="metadata" aria-label="Reel de la revelación"></video><figcaption>Reel · <a href="${p.video}" download>descargar</a></figcaption></figure><figure><figcaption>Versión liviana para WhatsApp: <a href="../RECUAPP-reel-dominio-whatsapp.mp4" download>descargar</a></figcaption></figure>`
+    : `<figure><img src="teaser-${p.n}-feed.jpg" alt="Teaser ${p.n} para el feed" loading="lazy"><figcaption>Feed 4:5 · <a href="teaser-${p.n}-feed.jpg" download>descargar</a></figcaption></figure>
+       <figure><img src="teaser-${p.n}-historia.jpg" alt="Teaser ${p.n} para historias" loading="lazy"><figcaption>Historia 9:16 · <a href="teaser-${p.n}-historia.jpg" download>descargar</a></figcaption></figure>`;
+  a.innerHTML = `${medios}
+    <div class="cuerpo">
+      <div class="meta"><span class="tipo ${p.n ? '' : 'revela'}">${p.tipo}</span></div>
+      <p class="texto"></p>
+      <p class="nota"></p>
+      <button type="button">Copiar texto</button>
+    </div>`;
+  a.querySelector('.texto').textContent = p.texto;
+  a.querySelector('.nota').textContent = p.nota;
+  const b = a.querySelector('button');
+  b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(p.texto);
+    b.textContent = 'Copiado';
+    setTimeout(() => b.textContent = 'Copiar texto', 1500);
+  });
+  cont.appendChild(a);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+[
+ {
+  "dane": "68001",
+  "municipio": "Bucaramanga",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68013",
+  "municipio": "Aguada",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68020",
+  "municipio": "Albania",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68051",
+  "municipio": "Aratoca",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68077",
+  "municipio": "Barbosa",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68079",
+  "municipio": "Barichara",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68081",
+  "municipio": "Barrancabermeja",
+  "provincia": "Mares",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68092",
+  "municipio": "Betulia",
+  "provincia": "Mares",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68101",
+  "municipio": "Bolívar",
+  "provincia": "Vélez",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68121",
+  "municipio": "Cabrera",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68132",
+  "municipio": "California",
+  "provincia": "Soto Norte",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68147",
+  "municipio": "Capitanejo",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68152",
+  "municipio": "Carcasí",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68160",
+  "municipio": "Cepitá",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68162",
+  "municipio": "Cerrito",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68167",
+  "municipio": "Charalá",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68169",
+  "municipio": "Charta",
+  "provincia": "Soto Norte",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68176",
+  "municipio": "Chima",
+  "provincia": "Comunera",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68179",
+  "municipio": "Chipatá",
+  "provincia": "Vélez",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68190",
+  "municipio": "Cimitarra",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68207",
+  "municipio": "Concepción",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68209",
+  "municipio": "Confines",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68211",
+  "municipio": "Contratación",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68217",
+  "municipio": "Coromoro",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68229",
+  "municipio": "Curití",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68235",
+  "municipio": "El Carmen de Chucurí",
+  "provincia": "Mares",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68245",
+  "municipio": "El Guacamayo",
+  "provincia": "Comunera",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68250",
+  "municipio": "El Peñón",
+  "provincia": "Vélez",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68255",
+  "municipio": "El Playón",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68264",
+  "municipio": "Encino",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68266",
+  "municipio": "Enciso",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68271",
+  "municipio": "Florián",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68276",
+  "municipio": "Floridablanca",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68296",
+  "municipio": "Galán",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68298",
+  "municipio": "Gámbita",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68307",
+  "municipio": "Girón",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68318",
+  "municipio": "Guaca",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68320",
+  "municipio": "Guadalupe",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68322",
+  "municipio": "Guapotá",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68324",
+  "municipio": "Guavatá",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68327",
+  "municipio": "Güepsa",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68344",
+  "municipio": "Hato",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68368",
+  "municipio": "Jesús María",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68370",
+  "municipio": "Jordán",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68377",
+  "municipio": "La Belleza",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68385",
+  "municipio": "Landázuri",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68397",
+  "municipio": "La Paz",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68406",
+  "municipio": "Lebrija",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68418",
+  "municipio": "Los Santos",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68425",
+  "municipio": "Macaravita",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68432",
+  "municipio": "Málaga",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68444",
+  "municipio": "Matanza",
+  "provincia": "Soto Norte",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68464",
+  "municipio": "Mogotes",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68468",
+  "municipio": "Molagavita",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68498",
+  "municipio": "Ocamonte",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68500",
+  "municipio": "Oiba",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68502",
+  "municipio": "Onzaga",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68522",
+  "municipio": "Palmar",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68524",
+  "municipio": "Palmas del Socorro",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68533",
+  "municipio": "Páramo",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68547",
+  "municipio": "Piedecuesta",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68549",
+  "municipio": "Pinchote",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68572",
+  "municipio": "Puente Nacional",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68573",
+  "municipio": "Puerto Parra",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68575",
+  "municipio": "Puerto Wilches",
+  "provincia": "Mares",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68615",
+  "municipio": "Rionegro",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68655",
+  "municipio": "Sabana de Torres",
+  "provincia": "Mares",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68669",
+  "municipio": "San Andrés",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68673",
+  "municipio": "San Benito",
+  "provincia": "Vélez",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68679",
+  "municipio": "San Gil",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68682",
+  "municipio": "San Joaquín",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68684",
+  "municipio": "San José de Miranda",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68686",
+  "municipio": "San Miguel",
+  "provincia": "García Rovira",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68689",
+  "municipio": "San Vicente de Chucurí",
+  "provincia": "Mares",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68705",
+  "municipio": "Santa Bárbara",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68720",
+  "municipio": "Santa Helena del Opón",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68745",
+  "municipio": "Simacota",
+  "provincia": "Comunera",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68755",
+  "municipio": "Socorro",
+  "provincia": "Comunera",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68770",
+  "municipio": "Suaita",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68773",
+  "municipio": "Sucre",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68780",
+  "municipio": "Suratá",
+  "provincia": "Soto Norte",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68820",
+  "municipio": "Tona",
+  "provincia": "Soto Norte",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68855",
+  "municipio": "Valle de San José",
+  "provincia": "Guanentá",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68861",
+  "municipio": "Vélez",
+  "provincia": "Vélez",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68867",
+  "municipio": "Vetas",
+  "provincia": "Soto Norte",
+  "provincia_verificada": true
+ },
+ {
+  "dane": "68872",
+  "municipio": "Villanueva",
+  "provincia": null,
+  "provincia_verificada": false
+ },
+ {
+  "dane": "68895",
+  "municipio": "Zapatoca",
+  "provincia": "Mares",
+  "provincia_verificada": true
+ }
+]

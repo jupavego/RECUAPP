@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-16 19:26",
+  "escritorio": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "errores_consola": [],
+    "pico_chromium_mb": 1718,
+    "min_disponible_mb": 2439,
+    "abortado": null
+  },
+  "movil_emulado": {}
+}

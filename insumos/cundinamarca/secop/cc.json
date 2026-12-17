@@ -1,0 +1,1924 @@
+[
+ {
+  "municipio": "Agua de Dios",
+  "para_sigep": "oficinadepersonal@aguadedios-cundinamarca.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "",
+  "dominio": [
+   "aguadedios-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Albán",
+  "para_sigep": "alcaldia@alban-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "alban-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@alban-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@alban-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Anapoima",
+  "para_sigep": "contactenos@anapoima-cundinamarca.gov",
+  "bandera": "dominio raro",
+  "para_alterno_secop": "",
+  "dominio": [
+   "anapoima-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Anolaima",
+  "para_sigep": "alcaldia@anolaima-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "anolaima-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secretaridegobierno@anolaima-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretaridegobierno@anolaima-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Arbeláez",
+  "para_sigep": "alcaldia@arbelaez-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "arbelaez-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobiernoenlinea@arbelaez-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobiernoenlinea@arbelaez-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Beltrán",
+  "para_sigep": "alcaldia@beltran-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "beltran-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Bituima",
+  "para_sigep": "alcaldia@bituima-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "bituima-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@bituima-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@bituima-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Bojacá",
+  "para_sigep": "alcaldia@bojaca-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "bojaca-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@bojaca-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@bojaca-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cabrera",
+  "para_sigep": "alcaldia@cabrera-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cabrera-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cachipay",
+  "para_sigep": "contactenos@cachipay-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cachipay-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cajicá",
+  "para_sigep": "dirgestionhumana@cajica.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cajica.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Caparrapí",
+  "para_sigep": "alcalde@caparrapi-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "caparrapi-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@caparrapi-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@caparrapi-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cáqueza",
+  "para_sigep": "caqueza@cundinamarca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Carmen de Carupa",
+  "para_sigep": "contactenos@carmendecarupa-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "carmendecarupa-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Chaguaní",
+  "para_sigep": "contactenos@chaguani-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chaguani-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Chía",
+  "para_sigep": "sem.recursoshumanos@chia.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chia.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Chipaque",
+  "para_sigep": "alcaldia@chipaque-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chipaque-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Choachí",
+  "para_sigep": "alcaldia@choachi-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "choachi-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@choachi-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@choachi-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chocontá",
+  "para_sigep": "alcaldia@choconta-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "choconta-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeacion@choconta-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@choconta-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cogua",
+  "para_sigep": "alcaldia@cogua-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cogua-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cota",
+  "para_sigep": "despacho@alcaldiacota.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "alcaldiacota.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cucunubá",
+  "para_sigep": "planeacion@cucunuba-cundinamarca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cucunuba-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@cucunuba-cundinamarca.gov.co",
+   "secgobierno@cucunuba-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@cucunuba-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "secgobierno@cucunuba-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Colegio",
+  "para_sigep": "alcaldia@elcolegio-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elcolegio-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "El Peñón",
+  "para_sigep": "alcaldia@elpenon-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elpenon-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "El Rosal",
+  "para_sigep": "alcaldia@elrosal-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elrosal-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Facatativá",
+  "para_sigep": "contactenos@facatativa-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "facatativa-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@facatativa-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@facatativa-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Fómeque",
+  "para_sigep": "alcaldia@fomeque-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "fomeque-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Fosca",
+  "para_sigep": "alcaldia@fosca-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "fosca-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Funza",
+  "para_sigep": "alcaldia@funza-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "funza-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secretariageneral@funza-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneral@funza-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Fúquene",
+  "para_sigep": "contacto@fuquene-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "fuquene-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@fuquene-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@fuquene-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Fusagasugá",
+  "para_sigep": "alcalde@fusagasuga-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "fusagasuga-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Gachalá",
+  "para_sigep": "alcaldia@gachala-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "gachala-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "splaneacion@gachala-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "splaneacion@gachala-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Gachancipá",
+  "para_sigep": "contactenos@gachancipa-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "gachancipa-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secretariageneral@gachancipa-cundinamarca.gov.co",
+   "desarrollosocial@gachancipa-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneral@gachancipa-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "desarrollosocial@gachancipa-cundinamarca.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Gachetá",
+  "para_sigep": "secplaneacionpqr@gmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "gacheta-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Gama",
+  "para_sigep": "alcaldia@gama-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "gama-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@gama-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@gama-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Girardot",
+  "para_sigep": "alcaldiagirardot@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@girardot-cundinamarca.gov.co",
+  "dominio": [
+   "girardot-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeaciontecnica@girardot-cundinamarca.gov.co",
+   "prodesarrollo@girardot-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeaciontecnica@girardot-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "prodesarrollo@girardot-cundinamarca.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Granada",
+  "para_sigep": "alcaldia@granada.cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "granada.cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Guachetá",
+  "para_sigep": "alcaldia@guacheta-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guacheta-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@guacheta-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@guacheta-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guaduas",
+  "para_sigep": "alcaldia@guaduas-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guaduas-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Guasca",
+  "para_sigep": "planeacion@guasca-cundinamarca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guasca-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Guataquí",
+  "para_sigep": "alcaldia@guataqui-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guataqui-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Guatavita",
+  "para_sigep": "alcaldia@guatavita-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guatavita-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Guayabal de Síquima",
+  "para_sigep": "contactenos@guayabaldesiquima-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guayabaldesiquima-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@guayabaldesiquima-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@guayabaldesiquima-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guayabetal",
+  "para_sigep": "alcaldia@guayabetal-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guayabetal-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Gutiérrez",
+  "para_sigep": "alcaldia@gutierrez-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "gutierrez-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Jerusalén",
+  "para_sigep": "alcaldia@jerusalen-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "jerusalen-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeacion@jerusalen-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@jerusalen-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Junín",
+  "para_sigep": "alcaldia@junin-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "junin-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Calera",
+  "para_sigep": "personal@lacalera-cundinamarca.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "contactenos@lacalera-cundinamarca.gov.co",
+  "dominio": [
+   "lacalera-cundinamarca.gov.co",
+   "lacaleracundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Mesa",
+  "para_sigep": "alcaldia@lamesa-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lamesa-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@lamesa-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@lamesa-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "La Palma",
+  "para_sigep": "alcaldia@lapalma-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lapalma-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secgobierno@lapalma-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secgobierno@lapalma-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "La Peña",
+  "para_sigep": "alcaldia@lapena-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lapena-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Vega",
+  "para_sigep": "alcaldia@lavega-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lavega-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "buengobierno@lavega-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "buengobierno@lavega-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Lenguazaque",
+  "para_sigep": "alcaldia@lenguazaque-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lenguazaque-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcalde@lenguazaque-cundinamarca.gov.co",
+   "gobierno@lenguazaque-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@lenguazaque-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "gobierno@lenguazaque-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Machetá",
+  "para_sigep": "contactenos@macheta-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "macheta-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Madrid",
+  "para_sigep": "contactenos@madridcundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "madridcundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Manta",
+  "para_sigep": "alcaldia@manta-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "manta-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Medina",
+  "para_sigep": "alcaldia@medina-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "medina-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@medina-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@medina-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Mosquera",
+  "para_sigep": "gobiernoenlinea@mosquera-cundinamarca.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "contactanos@mosquera-cundinamarca.gov.co",
+  "dominio": [
+   "mosquera-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Nariño",
+  "para_sigep": "alcaldia@narino-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "narino-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Nemocón",
+  "para_sigep": "alcaldia@nemocon-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "nemocon-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Nilo",
+  "para_sigep": "alcaldia@nilo-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "nilo-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Nimaima",
+  "para_sigep": "alcaldia@nimaima-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "nimaima-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Nocaima",
+  "para_sigep": "",
+  "bandera": "sin correo",
+  "para_alterno_secop": "",
+  "dominio": [
+   "nocaima-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeacion@nocaima-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@nocaima-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Venecia",
+  "para_sigep": "alcaldia@venecia-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "venecia-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "despachoalcaldia@venecia-cundinamarca.gov.co",
+   "secretariadegobierno@venecia-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "despachoalcaldia@venecia-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "secretariadegobierno@venecia-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Pacho",
+  "para_sigep": "alcaldia@pacho-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pacho-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secretariadegobierno@pacho-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@pacho-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Paime",
+  "para_sigep": "alcaldia@paime-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "paime-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Pandi",
+  "para_sigep": "alcaldia@pandi-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pandi-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Paratebueno",
+  "para_sigep": "alcaldia@paratebueno-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "paratebueno-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Pasca",
+  "para_sigep": "alcaldia@pasca-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pasca-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcalde@pasca-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@pasca-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Puerto Salgar",
+  "para_sigep": "alcaldia@puertosalgar-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "puertosalgar-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Pulí",
+  "para_sigep": "alcaldia@puli-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "puli-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Quebradanegra",
+  "para_sigep": "alcaldia@quebradanegra-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "quebradanegra-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@quebradanegra-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@quebradanegra-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Quetame",
+  "para_sigep": "alcaldiaquetame@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "quetame-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Quipile",
+  "para_sigep": "alcalde@quipile-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "quipile-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@quipile-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@quipile-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Apulo",
+  "para_sigep": "alcaldia@apulo-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "apulo-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ricaurte",
+  "para_sigep": "alcaldia@ricaurte-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ricaurte-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeacion@ricaurte-cundinamarca.gov.co",
+   "secretariageneral@ricaurte-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@ricaurte-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariageneral@ricaurte-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Antonio del Tequendama",
+  "para_sigep": "alcaldia@sanantoniodeltequendama-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanantoniodeltequendama-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "desarrolloinstitucional@sanantoniodeltequendama-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "desarrolloinstitucional@sanantoniodeltequendama-cundinamarca.gov.co",
+    "Educación / Social",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Bernardo",
+  "para_sigep": "alcaldia@sanbernardo-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanbernardo-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Cayetano",
+  "para_sigep": "alcaldia@sancayetano-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sancayetano-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "sgobierno@sancayetano-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "sgobierno@sancayetano-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Francisco",
+  "para_sigep": "alcaldia@sanfrancisco-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanfrancisco-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Juan de Rioseco",
+  "para_sigep": "alcaldia@sanjuanderioseco-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanjuanderioseco-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sasaima",
+  "para_sigep": "contacto@sasaima-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sasaima-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sasaima-cundinamarca.gov.co",
+   "planeacion@sasaima-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sasaima-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@sasaima-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sesquilé",
+  "para_sigep": "sesquile@sesquile-cundinamarca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sesquile-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sibaté",
+  "para_sigep": "alcaldia@sibate-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sibate-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "despacho@sibate-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@sibate-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Silvania",
+  "para_sigep": "alcaldia@silvania-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "silvania-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Simijaca",
+  "para_sigep": "secretariadegobierno@simijaca-cundinamarca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "simijaca-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@simijaca-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@simijaca-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Soacha",
+  "para_sigep": "contactenos@alcaldiasoacha.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "alcaldiasoacha.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sopó",
+  "para_sigep": "alcaldia@sopo-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sopo-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeacionestrategica@sopo-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacionestrategica@sopo-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Subachoque",
+  "para_sigep": "alcaldia@subachoque-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "subachoque-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@subachoque-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@subachoque-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Suesca",
+  "para_sigep": "alcaldia@suesca-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "suesca-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcalde@suesca-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@suesca-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Supatá",
+  "para_sigep": "alcaldia@supata-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "supata-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secgobierno@supata-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secgobierno@supata-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Susa",
+  "para_sigep": "alcaldia@susa-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "susa-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sutatausa",
+  "para_sigep": "contactenos@sutatausa-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sutatausa-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeacion@sutatausa-cundinamarca.gov.co",
+   "gobierno@sutatausa-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@sutatausa-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@sutatausa-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tabio",
+  "para_sigep": "alcaldia@tabio-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tabio-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tausa",
+  "para_sigep": "alcaldia@tausa-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tausa-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@tausa-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@tausa-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tena",
+  "para_sigep": "alcaldia@tena-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tena-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@tena-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@tena-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tenjo",
+  "para_sigep": "institucional@tenjo-cundinamarca.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "alcalde@tenjo-cundinamarca.gov.co",
+  "dominio": [
+   "tenjo-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tibacuy",
+  "para_sigep": "alcaldia@tibacuy-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tibacuy-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tibirita",
+  "para_sigep": "alcaldia@tibirita-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tibirita-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tocaima",
+  "para_sigep": "alcalde@tocaima-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tocaima-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tocancipá",
+  "para_sigep": "alcaldia@tocancipa.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tocancipa.gov.co"
+  ],
+  "cc": [
+   "desarrollo.social@tocancipa.gov.co"
+  ],
+  "detalle": [
+   [
+    "desarrollo.social@tocancipa.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Topaipí",
+  "para_sigep": "alcaldia@topaipi-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "topaipi-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ubalá",
+  "para_sigep": "alcaldia@ubala-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ubala-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ubaque",
+  "para_sigep": "ubaque@cundinamarca.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ubaté",
+  "para_sigep": "contactenos@ubate-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ubate-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@ubate-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@ubate-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Une",
+  "para_sigep": "alcaldia@une-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "une-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Útica",
+  "para_sigep": "alcaldia@utica-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "utica-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Vergara",
+  "para_sigep": "alcaldia@vergara-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "vergara-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "gobierno@vergara-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@vergara-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Vianí",
+  "para_sigep": "contacto@viani-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "viani-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@viani-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@viani-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Villagómez",
+  "para_sigep": "alcaldia@villagomez-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "villagomez-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "secgobierno@villagomez-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "secgobierno@villagomez-cundinamarca.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Villapinzón",
+  "para_sigep": "alcaldia@villapinzon-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "villapinzon-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "planeacion@villapinzon-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@villapinzon-cundinamarca.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Villeta",
+  "para_sigep": "sistemas@villeta-cundinamarca.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "",
+  "dominio": [
+   "villeta-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Viotá",
+  "para_sigep": "alcaldia@viota-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "viota-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Yacopí",
+  "para_sigep": "alcaldia@yacopi-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "yacopi-cundinamarca.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Zipacón",
+  "para_sigep": "alcaldia@zipacon-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "zipacon-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "despachoalcalde@zipacon-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "despachoalcalde@zipacon-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Zipaquirá",
+  "para_sigep": "contactenos@zipaquira-cundinamarca.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "zipaquira-cundinamarca.gov.co"
+  ],
+  "cc": [
+   "alcaldia@zipaquira-cundinamarca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@zipaquira-cundinamarca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ }
+]

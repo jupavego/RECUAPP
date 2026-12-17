@@ -1,0 +1,962 @@
+{
+ "departamento": "Santander",
+ "municipios": [
+  {
+   "municipio": "Bucaramanga",
+   "dane": "68001",
+   "indicadores": 304,
+   "alcalde": "Cristian Fernando Portilla Pérez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@bucaramanga.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Aguada",
+   "dane": "68013",
+   "indicadores": 195,
+   "alcalde": "Segundo Horacio Ariza Parra",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@aguada-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Albania",
+   "dane": "68020",
+   "indicadores": 172,
+   "alcalde": "Andrés Javier Carrillo Pineda",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@albania-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Aratoca",
+   "dane": "68051",
+   "indicadores": 196,
+   "alcalde": "Alexander Galvis Ramírez",
+   "nombre_confirmado": false,
+   "para": [
+    "sistemas@aratoca-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Barbosa",
+   "dane": "68077",
+   "indicadores": 379,
+   "alcalde": "Marco Alirio Cortés Torres",
+   "nombre_confirmado": false,
+   "para": [
+    "comunicaciones@barbosa-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Barichara",
+   "dane": "68079",
+   "indicadores": 182,
+   "alcalde": "Milton Edilson Chaparro Jiménez",
+   "nombre_confirmado": false,
+   "para": [
+    "martiorlando427@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Barrancabermeja",
+   "dane": "68081",
+   "indicadores": 432,
+   "alcalde": "Jonathan Stivel Vásquez Gómez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@barrancabermeja.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Betulia",
+   "dane": "68092",
+   "indicadores": 192,
+   "alcalde": "Harlley Delgado Martínez",
+   "nombre_confirmado": true,
+   "para": [
+    "albasofiaguerrero@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Bolívar",
+   "dane": "68101",
+   "indicadores": 250,
+   "alcalde": "Roniver Raúl Pérez Galeano",
+   "nombre_confirmado": false,
+   "para": [
+    "municipiodebolivar@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Cabrera",
+   "dane": "68121",
+   "indicadores": 163,
+   "alcalde": "Carlos Alberto Bautista Useda",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cabrera-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "California",
+   "dane": "68132",
+   "indicadores": 53,
+   "alcalde": "Danilo Valbuena Pabón",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@california-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Capitanejo",
+   "dane": "68147",
+   "indicadores": 158,
+   "alcalde": "Jaime Antonio Sepúlveda Gutiérrez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@capitanejo-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Carcasí",
+   "dane": "68152",
+   "indicadores": 123,
+   "alcalde": "Gerardo Harvey Durán Cáceres",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@carcasi-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cepitá",
+   "dane": "68160",
+   "indicadores": 155,
+   "alcalde": "Pedro Pablo Carreño Quiñónez",
+   "nombre_confirmado": true,
+   "para": [
+    "munservita@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Cerrito",
+   "dane": "68162",
+   "indicadores": 172,
+   "alcalde": "Luis Felipe Rivera Carvajal",
+   "nombre_confirmado": true,
+   "para": [
+    "alcerrito@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Charalá",
+   "dane": "68167",
+   "indicadores": 246,
+   "alcalde": "Jorge Wilmar Vega Rojas",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@charala-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Charta",
+   "dane": "68169",
+   "indicadores": 142,
+   "alcalde": "Andelfo Portilla Tarazona",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@charta-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chima",
+   "dane": "68176",
+   "indicadores": 170,
+   "alcalde": "Oscar Octavio Cediel Vásquez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chima-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chipatá",
+   "dane": "68179",
+   "indicadores": 206,
+   "alcalde": "Jenny Patricia Mora",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chipata-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cimitarra",
+   "dane": "68190",
+   "indicadores": 235,
+   "alcalde": "Luis Hernando Santamaría Ariza",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cimitarra-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Concepción",
+   "dane": "68207",
+   "indicadores": 302,
+   "alcalde": "Eduar Abril Borrero",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@concepcion-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Confines",
+   "dane": "68209",
+   "indicadores": 227,
+   "alcalde": "Josué Efraín Gómez Medina",
+   "nombre_confirmado": true,
+   "para": [
+    "addisoncar@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Contratación",
+   "dane": "68211",
+   "indicadores": 121,
+   "alcalde": "Oriol Plata Hernández",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@contratacion-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Coromoro",
+   "dane": "68217",
+   "indicadores": 147,
+   "alcalde": "Rodolfo Sánchez Álvarez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@coromoro-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Curití",
+   "dane": "68229",
+   "indicadores": 169,
+   "alcalde": "Carlos Fernando Márquez Ribero",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@curiti-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Carmen de Chucurí",
+   "dane": "68235",
+   "indicadores": 287,
+   "alcalde": "Willian Tello Sierra",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@elcarmen-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Guacamayo",
+   "dane": "68245",
+   "indicadores": 144,
+   "alcalde": "Fabio Nel Díaz Castillo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@elguacamayo-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Peñón",
+   "dane": "68250",
+   "indicadores": 169,
+   "alcalde": "Ferney Santamaría Hernández",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@elpenon-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Playón",
+   "dane": "68255",
+   "indicadores": 222,
+   "alcalde": "Luis Ambrosio Alarcón López",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@elplayon-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Encino",
+   "dane": "68264",
+   "indicadores": 168,
+   "alcalde": "Nolberto Díaz Tobar",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@encino-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Enciso",
+   "dane": "68266",
+   "indicadores": 163,
+   "alcalde": "Israel Sandoval Manrique",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@enciso-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Florián",
+   "dane": "68271",
+   "indicadores": 171,
+   "alcalde": "Néstor Orlando Delgado Pardo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@florian-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Floridablanca",
+   "dane": "68276",
+   "indicadores": 385,
+   "alcalde": "José Fernando Sánchez Carvajal",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@floridablanca.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Galán",
+   "dane": "68296",
+   "indicadores": 187,
+   "alcalde": "Sofía Medina Serrano",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@galan-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gámbita",
+   "dane": "68298",
+   "indicadores": 113,
+   "alcalde": "Luis Emiro Pedraza Salazar",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@gambita-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Girón",
+   "dane": "68307",
+   "indicadores": 197,
+   "alcalde": "Campo Elías Ramírez Padilla",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@giron-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guaca",
+   "dane": "68318",
+   "indicadores": 198,
+   "alcalde": "Angel Ferney Villamizar Villamizar",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guaca-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guadalupe",
+   "dane": "68320",
+   "indicadores": 148,
+   "alcalde": "Gustavo Franco Gómez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@guadalupe-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guapotá",
+   "dane": "68322",
+   "indicadores": 134,
+   "alcalde": "Edisson Arley Cortés Vallejo",
+   "nombre_confirmado": true,
+   "para": [
+    "addisoncar@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Guavatá",
+   "dane": "68324",
+   "indicadores": 185,
+   "alcalde": "José Joaquín Cubides Ariza",
+   "nombre_confirmado": false,
+   "para": [
+    "bapayoma@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Güepsa",
+   "dane": "68327",
+   "indicadores": 83,
+   "alcalde": "Hernando Fontecha Amado",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@guepsa-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Hato",
+   "dane": "68344",
+   "indicadores": 192,
+   "alcalde": "Javier Morales Sánchez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@hato-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jesús María",
+   "dane": "68368",
+   "indicadores": 183,
+   "alcalde": "Freiner Leonel Farfán Lamus",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@jesusmaria-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jordán",
+   "dane": "68370",
+   "indicadores": 172,
+   "alcalde": "Julián Alberto Muñoz Ruíz",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@jordan-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Belleza",
+   "dane": "68377",
+   "indicadores": 214,
+   "alcalde": "Yineth Narioth Téllez Pérez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@labelleza-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Landázuri",
+   "dane": "68385",
+   "indicadores": 199,
+   "alcalde": "Carlos Andrés Morales Quiroga",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@landazuri-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Paz",
+   "dane": "68397",
+   "indicadores": 280,
+   "alcalde": "Cielo Caryn Díaz Amado",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lapaz-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Lebrija",
+   "dane": "68406",
+   "indicadores": 318,
+   "alcalde": "Gabriel Martínez Calderón",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lebrija-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Los Santos",
+   "dane": "68418",
+   "indicadores": 198,
+   "alcalde": "Diego Armando Mendoza Arenas",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lossantos-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Macaravita",
+   "dane": "68425",
+   "indicadores": 121,
+   "alcalde": "Sergio Andrés Vásquez Páez",
+   "nombre_confirmado": true,
+   "para": [
+    "miguelarturoblancos@gmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Málaga",
+   "dane": "68432",
+   "indicadores": 148,
+   "alcalde": "Rubén Darío Moreno Méndez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@malaga-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Matanza",
+   "dane": "68444",
+   "indicadores": 143,
+   "alcalde": "Mónica Stella González Hernández",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@matanza-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Mogotes",
+   "dane": "68464",
+   "indicadores": 179,
+   "alcalde": "Leidy Johana Almeida Balcarcel",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@mogotes-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Molagavita",
+   "dane": "68468",
+   "indicadores": 184,
+   "alcalde": "Luis Arnulfo Ramírez López",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@molagavita-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ocamonte",
+   "dane": "68498",
+   "indicadores": 161,
+   "alcalde": "Sergio Andrés Chacón Reyes",
+   "nombre_confirmado": true,
+   "para": [
+    "elarma10@gmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Oiba",
+   "dane": "68500",
+   "indicadores": 135,
+   "alcalde": "Elkin Alfonso Reyes Plata",
+   "nombre_confirmado": true,
+   "para": [
+    "municipiodeoiba@yahoo.es"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Onzaga",
+   "dane": "68502",
+   "indicadores": 161,
+   "alcalde": "Juan Fernando Cáceres Navas",
+   "nombre_confirmado": true,
+   "para": [
+    "asensi630@hotmail.com"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Palmar",
+   "dane": "68522",
+   "indicadores": 177,
+   "alcalde": "Cristian Andrés Salas Cala",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@palmar-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Palmas del Socorro",
+   "dane": "68524",
+   "indicadores": 176,
+   "alcalde": "Jorge Caballero Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@palmasdelsocorro-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Páramo",
+   "dane": "68533",
+   "indicadores": 215,
+   "alcalde": "Mauricio Gámez Hernández",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@paramo-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Piedecuesta",
+   "dane": "68547",
+   "indicadores": 295,
+   "alcalde": "Óscar Javier Santos Galvis",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@alcaldiadepiedecuesta.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pinchote",
+   "dane": "68549",
+   "indicadores": 208,
+   "alcalde": "Miguel Jovanny Triana Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "gel@pinchote-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puente Nacional",
+   "dane": "68572",
+   "indicadores": 312,
+   "alcalde": "Yicela Pardo Martínez",
+   "nombre_confirmado": true,
+   "para": [
+    "hacienda_puentenal@yahoo.es"
+   ],
+   "excluir": "correo por confirmar (personal)"
+  },
+  {
+   "municipio": "Puerto Parra",
+   "dane": "68573",
+   "indicadores": 242,
+   "alcalde": "Diectesen Téllez Cadavid",
+   "nombre_confirmado": true,
+   "para": [
+    "secgobierno@uertoparra-satander.gov.co"
+   ],
+   "excluir": "correo por confirmar (dominio_raro)"
+  },
+  {
+   "municipio": "Puerto Wilches",
+   "dane": "68575",
+   "indicadores": 343,
+   "alcalde": "José Elías Muñoz Pérez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@puertowilches-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Rionegro",
+   "dane": "68615",
+   "indicadores": 192,
+   "alcalde": "Héctor Johanny Santana Muñoz",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@rionegro-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sabana de Torres",
+   "dane": "68655",
+   "indicadores": 192,
+   "alcalde": "Dario Buchenicow Caballero Chiquillo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sabanadetorres-santader.gov.co"
+   ],
+   "excluir": "correo por confirmar (dominio_raro)"
+  },
+  {
+   "municipio": "San Andrés",
+   "dane": "68669",
+   "indicadores": 189,
+   "alcalde": "Fredy Antonio Ramírez Ortíz",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanandres-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Benito",
+   "dane": "68673",
+   "indicadores": 221,
+   "alcalde": "Pedro José Ardila Téllez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanbenito-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Gil",
+   "dane": "68679",
+   "indicadores": 207,
+   "alcalde": "Édgar Orlando Pinzón Rojas",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sangil.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Joaquín",
+   "dane": "68682",
+   "indicadores": 166,
+   "alcalde": "Emilton Darío Pérez Prada",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanjoaquin-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San José de Miranda",
+   "dane": "68684",
+   "indicadores": 143,
+   "alcalde": "Germán Abilio Moreno Estupiñán",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanjosedemiranda-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Miguel",
+   "dane": "68686",
+   "indicadores": 132,
+   "alcalde": "Jhon Jairo Sandoval Sandoval",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanmiguel-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Vicente de Chucurí",
+   "dane": "68689",
+   "indicadores": 223,
+   "alcalde": "Óscar Mauricio Sanmiguel Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanvicentdechucuri-santander.gov.co"
+   ],
+   "excluir": "correo por confirmar (dominio_raro)"
+  },
+  {
+   "municipio": "Santa Bárbara",
+   "dane": "68705",
+   "indicadores": 250,
+   "alcalde": "Elkin Mauricio Ortega Barbosa",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@santabarbara-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Helena del Opón",
+   "dane": "68720",
+   "indicadores": 115,
+   "alcalde": "Alexis Parra Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@santahelenadelopon.gov.co"
+   ],
+   "excluir": "correo por confirmar (dominio_raro)"
+  },
+  {
+   "municipio": "Simacota",
+   "dane": "68745",
+   "indicadores": 169,
+   "alcalde": "Heyber Leonardo Beltrán",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@simacota-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Socorro",
+   "dane": "68755",
+   "indicadores": 165,
+   "alcalde": "Angel Antonio Acevedo Martínez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@socorro-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Suaita",
+   "dane": "68770",
+   "indicadores": 241,
+   "alcalde": "Luis Alonso Pulido Rangel",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@suaita-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sucre",
+   "dane": "68773",
+   "indicadores": 254,
+   "alcalde": "Nelcy Téllez Marín",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sucre-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Suratá",
+   "dane": "68780",
+   "indicadores": 244,
+   "alcalde": "Ecxon Jerónimo Pabón Vega",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@surata-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tona",
+   "dane": "68820",
+   "indicadores": 157,
+   "alcalde": "Jesús Santiago Gutiérrez Leal",
+   "nombre_confirmado": true,
+   "para": [
+    "secretariadegobierno@tona-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Valle de San José",
+   "dane": "68855",
+   "indicadores": 213,
+   "alcalde": "Luis Eduardo Rueda Cháves",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@valledesanjose-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Vélez",
+   "dane": "68861",
+   "indicadores": 168,
+   "alcalde": "Orlando Ariza Ariza",
+   "nombre_confirmado": false,
+   "para": [
+    "contactanos@velez-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Vetas",
+   "dane": "68867",
+   "indicadores": 124,
+   "alcalde": "Angélica María García Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@vetas-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villanueva",
+   "dane": "68872",
+   "indicadores": 188,
+   "alcalde": "José Luis Gómez Mancilla",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@villanueva-santander.gov.co"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Zapatoca",
+   "dane": "68895",
+   "indicadores": 137,
+   "alcalde": "Jesús Antonio Acevedo Solano",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@zapatoca-santander.gov.co"
+   ],
+   "excluir": ""
+  }
+ ]
+}

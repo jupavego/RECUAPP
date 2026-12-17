@@ -1,0 +1,466 @@
+[
+ {
+  "dane": "25001",
+  "municipio": "Agua de Dios"
+ },
+ {
+  "dane": "25019",
+  "municipio": "Albán"
+ },
+ {
+  "dane": "25035",
+  "municipio": "Anapoima"
+ },
+ {
+  "dane": "25040",
+  "municipio": "Anolaima"
+ },
+ {
+  "dane": "25053",
+  "municipio": "Arbeláez"
+ },
+ {
+  "dane": "25086",
+  "municipio": "Beltrán"
+ },
+ {
+  "dane": "25095",
+  "municipio": "Bituima"
+ },
+ {
+  "dane": "25099",
+  "municipio": "Bojacá"
+ },
+ {
+  "dane": "25120",
+  "municipio": "Cabrera"
+ },
+ {
+  "dane": "25123",
+  "municipio": "Cachipay"
+ },
+ {
+  "dane": "25126",
+  "municipio": "Cajicá"
+ },
+ {
+  "dane": "25148",
+  "municipio": "Caparrapí"
+ },
+ {
+  "dane": "25151",
+  "municipio": "Cáqueza"
+ },
+ {
+  "dane": "25154",
+  "municipio": "Carmen de Carupa"
+ },
+ {
+  "dane": "25168",
+  "municipio": "Chaguaní"
+ },
+ {
+  "dane": "25175",
+  "municipio": "Chía"
+ },
+ {
+  "dane": "25178",
+  "municipio": "Chipaque"
+ },
+ {
+  "dane": "25181",
+  "municipio": "Choachí"
+ },
+ {
+  "dane": "25183",
+  "municipio": "Chocontá"
+ },
+ {
+  "dane": "25200",
+  "municipio": "Cogua"
+ },
+ {
+  "dane": "25214",
+  "municipio": "Cota"
+ },
+ {
+  "dane": "25224",
+  "municipio": "Cucunubá"
+ },
+ {
+  "dane": "25245",
+  "municipio": "El Colegio"
+ },
+ {
+  "dane": "25258",
+  "municipio": "El Peñón"
+ },
+ {
+  "dane": "25260",
+  "municipio": "El Rosal"
+ },
+ {
+  "dane": "25269",
+  "municipio": "Facatativá"
+ },
+ {
+  "dane": "25279",
+  "municipio": "Fómeque"
+ },
+ {
+  "dane": "25281",
+  "municipio": "Fosca"
+ },
+ {
+  "dane": "25286",
+  "municipio": "Funza"
+ },
+ {
+  "dane": "25288",
+  "municipio": "Fúquene"
+ },
+ {
+  "dane": "25290",
+  "municipio": "Fusagasugá"
+ },
+ {
+  "dane": "25293",
+  "municipio": "Gachalá"
+ },
+ {
+  "dane": "25295",
+  "municipio": "Gachancipá"
+ },
+ {
+  "dane": "25297",
+  "municipio": "Gachetá"
+ },
+ {
+  "dane": "25299",
+  "municipio": "Gama"
+ },
+ {
+  "dane": "25307",
+  "municipio": "Girardot"
+ },
+ {
+  "dane": "25312",
+  "municipio": "Granada"
+ },
+ {
+  "dane": "25317",
+  "municipio": "Guachetá"
+ },
+ {
+  "dane": "25320",
+  "municipio": "Guaduas"
+ },
+ {
+  "dane": "25322",
+  "municipio": "Guasca"
+ },
+ {
+  "dane": "25324",
+  "municipio": "Guataquí"
+ },
+ {
+  "dane": "25326",
+  "municipio": "Guatavita"
+ },
+ {
+  "dane": "25328",
+  "municipio": "Guayabal de Síquima"
+ },
+ {
+  "dane": "25335",
+  "municipio": "Guayabetal"
+ },
+ {
+  "dane": "25339",
+  "municipio": "Gutiérrez"
+ },
+ {
+  "dane": "25368",
+  "municipio": "Jerusalén"
+ },
+ {
+  "dane": "25372",
+  "municipio": "Junín"
+ },
+ {
+  "dane": "25377",
+  "municipio": "La Calera"
+ },
+ {
+  "dane": "25386",
+  "municipio": "La Mesa"
+ },
+ {
+  "dane": "25394",
+  "municipio": "La Palma"
+ },
+ {
+  "dane": "25398",
+  "municipio": "La Peña"
+ },
+ {
+  "dane": "25402",
+  "municipio": "La Vega"
+ },
+ {
+  "dane": "25407",
+  "municipio": "Lenguazaque"
+ },
+ {
+  "dane": "25426",
+  "municipio": "Machetá"
+ },
+ {
+  "dane": "25430",
+  "municipio": "Madrid"
+ },
+ {
+  "dane": "25436",
+  "municipio": "Manta"
+ },
+ {
+  "dane": "25438",
+  "municipio": "Medina"
+ },
+ {
+  "dane": "25473",
+  "municipio": "Mosquera"
+ },
+ {
+  "dane": "25483",
+  "municipio": "Nariño"
+ },
+ {
+  "dane": "25486",
+  "municipio": "Nemocón"
+ },
+ {
+  "dane": "25488",
+  "municipio": "Nilo"
+ },
+ {
+  "dane": "25489",
+  "municipio": "Nimaima"
+ },
+ {
+  "dane": "25491",
+  "municipio": "Nocaima"
+ },
+ {
+  "dane": "25506",
+  "municipio": "Venecia"
+ },
+ {
+  "dane": "25513",
+  "municipio": "Pacho"
+ },
+ {
+  "dane": "25518",
+  "municipio": "Paime"
+ },
+ {
+  "dane": "25524",
+  "municipio": "Pandi"
+ },
+ {
+  "dane": "25530",
+  "municipio": "Paratebueno"
+ },
+ {
+  "dane": "25535",
+  "municipio": "Pasca"
+ },
+ {
+  "dane": "25572",
+  "municipio": "Puerto Salgar"
+ },
+ {
+  "dane": "25580",
+  "municipio": "Pulí"
+ },
+ {
+  "dane": "25592",
+  "municipio": "Quebradanegra"
+ },
+ {
+  "dane": "25594",
+  "municipio": "Quetame"
+ },
+ {
+  "dane": "25596",
+  "municipio": "Quipile"
+ },
+ {
+  "dane": "25599",
+  "municipio": "Apulo"
+ },
+ {
+  "dane": "25612",
+  "municipio": "Ricaurte"
+ },
+ {
+  "dane": "25645",
+  "municipio": "San Antonio del Tequendama"
+ },
+ {
+  "dane": "25649",
+  "municipio": "San Bernardo"
+ },
+ {
+  "dane": "25653",
+  "municipio": "San Cayetano"
+ },
+ {
+  "dane": "25658",
+  "municipio": "San Francisco"
+ },
+ {
+  "dane": "25662",
+  "municipio": "San Juan de Rioseco"
+ },
+ {
+  "dane": "25718",
+  "municipio": "Sasaima"
+ },
+ {
+  "dane": "25736",
+  "municipio": "Sesquilé"
+ },
+ {
+  "dane": "25740",
+  "municipio": "Sibaté"
+ },
+ {
+  "dane": "25743",
+  "municipio": "Silvania"
+ },
+ {
+  "dane": "25745",
+  "municipio": "Simijaca"
+ },
+ {
+  "dane": "25754",
+  "municipio": "Soacha"
+ },
+ {
+  "dane": "25758",
+  "municipio": "Sopó"
+ },
+ {
+  "dane": "25769",
+  "municipio": "Subachoque"
+ },
+ {
+  "dane": "25772",
+  "municipio": "Suesca"
+ },
+ {
+  "dane": "25777",
+  "municipio": "Supatá"
+ },
+ {
+  "dane": "25779",
+  "municipio": "Susa"
+ },
+ {
+  "dane": "25781",
+  "municipio": "Sutatausa"
+ },
+ {
+  "dane": "25785",
+  "municipio": "Tabio"
+ },
+ {
+  "dane": "25793",
+  "municipio": "Tausa"
+ },
+ {
+  "dane": "25797",
+  "municipio": "Tena"
+ },
+ {
+  "dane": "25799",
+  "municipio": "Tenjo"
+ },
+ {
+  "dane": "25805",
+  "municipio": "Tibacuy"
+ },
+ {
+  "dane": "25807",
+  "municipio": "Tibirita"
+ },
+ {
+  "dane": "25815",
+  "municipio": "Tocaima"
+ },
+ {
+  "dane": "25817",
+  "municipio": "Tocancipá"
+ },
+ {
+  "dane": "25823",
+  "municipio": "Topaipí"
+ },
+ {
+  "dane": "25839",
+  "municipio": "Ubalá"
+ },
+ {
+  "dane": "25841",
+  "municipio": "Ubaque"
+ },
+ {
+  "dane": "25843",
+  "municipio": "Ubaté"
+ },
+ {
+  "dane": "25845",
+  "municipio": "Une"
+ },
+ {
+  "dane": "25851",
+  "municipio": "Útica"
+ },
+ {
+  "dane": "25862",
+  "municipio": "Vergara"
+ },
+ {
+  "dane": "25867",
+  "municipio": "Vianí"
+ },
+ {
+  "dane": "25871",
+  "municipio": "Villagómez"
+ },
+ {
+  "dane": "25873",
+  "municipio": "Villapinzón"
+ },
+ {
+  "dane": "25875",
+  "municipio": "Villeta"
+ },
+ {
+  "dane": "25878",
+  "municipio": "Viotá"
+ },
+ {
+  "dane": "25885",
+  "municipio": "Yacopí"
+ },
+ {
+  "dane": "25898",
+  "municipio": "Zipacón"
+ },
+ {
+  "dane": "25899",
+  "municipio": "Zipaquirá"
+ }
+]

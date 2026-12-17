@@ -1,0 +1,494 @@
+[
+ {
+  "dane": "15001",
+  "municipio": "Tunja"
+ },
+ {
+  "dane": "15022",
+  "municipio": "Almeida"
+ },
+ {
+  "dane": "15047",
+  "municipio": "Aquitania"
+ },
+ {
+  "dane": "15051",
+  "municipio": "Arcabuco"
+ },
+ {
+  "dane": "15087",
+  "municipio": "Belén"
+ },
+ {
+  "dane": "15090",
+  "municipio": "Berbeo"
+ },
+ {
+  "dane": "15092",
+  "municipio": "Betéitiva"
+ },
+ {
+  "dane": "15097",
+  "municipio": "Boavita"
+ },
+ {
+  "dane": "15104",
+  "municipio": "Boyacá"
+ },
+ {
+  "dane": "15106",
+  "municipio": "Briceño"
+ },
+ {
+  "dane": "15109",
+  "municipio": "Buenavista"
+ },
+ {
+  "dane": "15114",
+  "municipio": "Busbanzá"
+ },
+ {
+  "dane": "15131",
+  "municipio": "Caldas"
+ },
+ {
+  "dane": "15135",
+  "municipio": "Campohermoso"
+ },
+ {
+  "dane": "15162",
+  "municipio": "Cerinza"
+ },
+ {
+  "dane": "15172",
+  "municipio": "Chinavita"
+ },
+ {
+  "dane": "15176",
+  "municipio": "Chiquinquirá"
+ },
+ {
+  "dane": "15180",
+  "municipio": "Chiscas"
+ },
+ {
+  "dane": "15183",
+  "municipio": "Chita"
+ },
+ {
+  "dane": "15185",
+  "municipio": "Chitaraque"
+ },
+ {
+  "dane": "15187",
+  "municipio": "Chivatá"
+ },
+ {
+  "dane": "15189",
+  "municipio": "Ciénega"
+ },
+ {
+  "dane": "15204",
+  "municipio": "Cómbita"
+ },
+ {
+  "dane": "15212",
+  "municipio": "Coper"
+ },
+ {
+  "dane": "15215",
+  "municipio": "Corrales"
+ },
+ {
+  "dane": "15218",
+  "municipio": "Covarachía"
+ },
+ {
+  "dane": "15223",
+  "municipio": "Cubará"
+ },
+ {
+  "dane": "15224",
+  "municipio": "Cucaita"
+ },
+ {
+  "dane": "15226",
+  "municipio": "Cuítiva"
+ },
+ {
+  "dane": "15232",
+  "municipio": "Chíquiza"
+ },
+ {
+  "dane": "15236",
+  "municipio": "Chivor"
+ },
+ {
+  "dane": "15238",
+  "municipio": "Duitama"
+ },
+ {
+  "dane": "15244",
+  "municipio": "El Cocuy"
+ },
+ {
+  "dane": "15248",
+  "municipio": "El Espino"
+ },
+ {
+  "dane": "15272",
+  "municipio": "Firavitoba"
+ },
+ {
+  "dane": "15276",
+  "municipio": "Floresta"
+ },
+ {
+  "dane": "15293",
+  "municipio": "Gachantiva"
+ },
+ {
+  "dane": "15296",
+  "municipio": "Gámeza"
+ },
+ {
+  "dane": "15299",
+  "municipio": "Garagoa"
+ },
+ {
+  "dane": "15317",
+  "municipio": "Guacamayas"
+ },
+ {
+  "dane": "15322",
+  "municipio": "Guateque"
+ },
+ {
+  "dane": "15325",
+  "municipio": "Guayatá"
+ },
+ {
+  "dane": "15332",
+  "municipio": "Güicán de la Sierra"
+ },
+ {
+  "dane": "15362",
+  "municipio": "Iza"
+ },
+ {
+  "dane": "15367",
+  "municipio": "Jenesano"
+ },
+ {
+  "dane": "15368",
+  "municipio": "Jericó"
+ },
+ {
+  "dane": "15377",
+  "municipio": "Labranzagrande"
+ },
+ {
+  "dane": "15380",
+  "municipio": "La Capilla"
+ },
+ {
+  "dane": "15401",
+  "municipio": "La Victoria"
+ },
+ {
+  "dane": "15403",
+  "municipio": "La Uvita"
+ },
+ {
+  "dane": "15407",
+  "municipio": "Villa de Leyva"
+ },
+ {
+  "dane": "15425",
+  "municipio": "Macanal"
+ },
+ {
+  "dane": "15442",
+  "municipio": "Maripí"
+ },
+ {
+  "dane": "15455",
+  "municipio": "Miraflores"
+ },
+ {
+  "dane": "15464",
+  "municipio": "Mongua"
+ },
+ {
+  "dane": "15466",
+  "municipio": "Monguí"
+ },
+ {
+  "dane": "15469",
+  "municipio": "Moniquirá"
+ },
+ {
+  "dane": "15476",
+  "municipio": "Motavita"
+ },
+ {
+  "dane": "15480",
+  "municipio": "Muzo"
+ },
+ {
+  "dane": "15491",
+  "municipio": "Nobsa"
+ },
+ {
+  "dane": "15494",
+  "municipio": "Nuevo Colón"
+ },
+ {
+  "dane": "15500",
+  "municipio": "Oicatá"
+ },
+ {
+  "dane": "15507",
+  "municipio": "Otanche"
+ },
+ {
+  "dane": "15511",
+  "municipio": "Pachavita"
+ },
+ {
+  "dane": "15514",
+  "municipio": "Páez"
+ },
+ {
+  "dane": "15516",
+  "municipio": "Paipa"
+ },
+ {
+  "dane": "15518",
+  "municipio": "Pajarito"
+ },
+ {
+  "dane": "15522",
+  "municipio": "Panqueba"
+ },
+ {
+  "dane": "15531",
+  "municipio": "Pauna"
+ },
+ {
+  "dane": "15533",
+  "municipio": "Paya"
+ },
+ {
+  "dane": "15537",
+  "municipio": "Paz de Río"
+ },
+ {
+  "dane": "15542",
+  "municipio": "Pesca"
+ },
+ {
+  "dane": "15550",
+  "municipio": "Pisba"
+ },
+ {
+  "dane": "15572",
+  "municipio": "Puerto Boyacá"
+ },
+ {
+  "dane": "15580",
+  "municipio": "Quípama"
+ },
+ {
+  "dane": "15599",
+  "municipio": "Ramiriquí"
+ },
+ {
+  "dane": "15600",
+  "municipio": "Ráquira"
+ },
+ {
+  "dane": "15621",
+  "municipio": "Rondón"
+ },
+ {
+  "dane": "15632",
+  "municipio": "Saboyá"
+ },
+ {
+  "dane": "15638",
+  "municipio": "Sáchica"
+ },
+ {
+  "dane": "15646",
+  "municipio": "Samacá"
+ },
+ {
+  "dane": "15660",
+  "municipio": "San Eduardo"
+ },
+ {
+  "dane": "15664",
+  "municipio": "San José de Pare"
+ },
+ {
+  "dane": "15667",
+  "municipio": "San Luis de Gaceno"
+ },
+ {
+  "dane": "15673",
+  "municipio": "San Mateo"
+ },
+ {
+  "dane": "15676",
+  "municipio": "San Miguel de Sema"
+ },
+ {
+  "dane": "15681",
+  "municipio": "San Pablo de Borbur"
+ },
+ {
+  "dane": "15686",
+  "municipio": "Santana"
+ },
+ {
+  "dane": "15690",
+  "municipio": "Santa María"
+ },
+ {
+  "dane": "15693",
+  "municipio": "Santa Rosa de Viterbo"
+ },
+ {
+  "dane": "15696",
+  "municipio": "Santa Sofía"
+ },
+ {
+  "dane": "15720",
+  "municipio": "Sativanorte"
+ },
+ {
+  "dane": "15723",
+  "municipio": "Sativasur"
+ },
+ {
+  "dane": "15740",
+  "municipio": "Siachoque"
+ },
+ {
+  "dane": "15753",
+  "municipio": "Soatá"
+ },
+ {
+  "dane": "15755",
+  "municipio": "Socotá"
+ },
+ {
+  "dane": "15757",
+  "municipio": "Socha"
+ },
+ {
+  "dane": "15759",
+  "municipio": "Sogamoso"
+ },
+ {
+  "dane": "15761",
+  "municipio": "Somondoco"
+ },
+ {
+  "dane": "15762",
+  "municipio": "Sora"
+ },
+ {
+  "dane": "15763",
+  "municipio": "Sotaquirá"
+ },
+ {
+  "dane": "15764",
+  "municipio": "Soracá"
+ },
+ {
+  "dane": "15774",
+  "municipio": "Susacón"
+ },
+ {
+  "dane": "15776",
+  "municipio": "Sutamarchán"
+ },
+ {
+  "dane": "15778",
+  "municipio": "Sutatenza"
+ },
+ {
+  "dane": "15790",
+  "municipio": "Tasco"
+ },
+ {
+  "dane": "15798",
+  "municipio": "Tenza"
+ },
+ {
+  "dane": "15804",
+  "municipio": "Tibaná"
+ },
+ {
+  "dane": "15806",
+  "municipio": "Tibasosa"
+ },
+ {
+  "dane": "15808",
+  "municipio": "Tinjacá"
+ },
+ {
+  "dane": "15810",
+  "municipio": "Tipacoque"
+ },
+ {
+  "dane": "15814",
+  "municipio": "Toca"
+ },
+ {
+  "dane": "15816",
+  "municipio": "Togüí"
+ },
+ {
+  "dane": "15820",
+  "municipio": "Tópaga"
+ },
+ {
+  "dane": "15822",
+  "municipio": "Tota"
+ },
+ {
+  "dane": "15832",
+  "municipio": "Tununguá"
+ },
+ {
+  "dane": "15835",
+  "municipio": "Turmequé"
+ },
+ {
+  "dane": "15837",
+  "municipio": "Tuta"
+ },
+ {
+  "dane": "15839",
+  "municipio": "Tutazá"
+ },
+ {
+  "dane": "15842",
+  "municipio": "Úmbita"
+ },
+ {
+  "dane": "15861",
+  "municipio": "Ventaquemada"
+ },
+ {
+  "dane": "15879",
+  "municipio": "Viracachá"
+ },
+ {
+  "dane": "15897",
+  "municipio": "Zetaquira"
+ }
+]
