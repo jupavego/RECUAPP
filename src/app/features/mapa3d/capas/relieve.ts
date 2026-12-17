@@ -1,6 +1,7 @@
 // T19 · Generado al separar mapa3d.component.ts por capas (entregables/linea-base-mapas/t19-capas/separar_capas.cjs); desde aquí se edita a mano.
 import * as THREE from 'three';
 import { Geometria } from '../../mapa/utils/polyline';
+import { ponerDetalleSuelo } from '../utils/detalle-suelo';
 import { ALZA_ELEGIDA, EXAGERACION, SALTO_ID } from './comun';
 import type { CapaAmbiente } from './ambiente';
 import type { CapaCielo } from './cielo';
@@ -27,7 +28,7 @@ const PASO_MUESTRA_VECINO = 180;
 export type EntornoRelieve = Pick<Mapa3dComponent,
   'aX' | 'aZ' | 'aisladas' | 'alto' | 'alturaEn' | 'alzado' | 'alzadoGpu' | 'ancho' | 'bordeClaves' | 'bordeMunicipio' | 
   'bordesHover' | 'cantera' | 'capaAmbiente' | 'capaCielo' | 'capaTerreno' | 'capas' | 'contenedorRotulos' | 'ctxIds' | 
-  'ctxVecinos' | 'elegida' | 'enCapa' | 'foto' | 'hover' | 'lat0' | 'lienzoConZonas' | 'lienzoIds' | 'lienzoLimpio' | 
+  'ctxVecinos' | 'elegida' | 'enCapa' | 'foto' | 'hover' | 'lat0' | 'lienzoConZonas' | 'lienzoIds' | 'lienzoLimpio' | 'ligero' | 
   'lon0' | 'mLat' | 'mLon' | 'mapaIds' | 'modoFoto' | 'pesoBorde' | 'piezas' | 'proxy' | 'registrarCapa' | 'relieve' | 
   'renderer' | 'rtNubes' | 'sombraCantera' | 'sombraSucia' | 'sombraTerreno' | 'terreno' | 'teselas' | 'texturaColor' | 
   'texturaResalte' | 'uSombraNubes' | 'vecinoHover' | 'vecinos'>;
@@ -360,6 +361,7 @@ export class CapaRelieve {
             gl_FragColor.rgb = mix(gl_FragColor.rgb, resalte.rgb, resalte.a);
           }`);
     };
+    ponerDetalleSuelo(material, this.c.ligero);
     // La malla completa queda fuera de la escena (de ella se recalculan las normales); lo que se dibuja son teselas
     // de TESELA_TERRENO celdas que comparten sus vértices pero tienen su propio índice, para que la GPU descarte las que no se ven.
     this.c.terreno = new THREE.Mesh(fino.g, material);

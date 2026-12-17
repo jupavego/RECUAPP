@@ -59,3 +59,7 @@ No comprobado: GPU real (todo con renderizado por software); `npm test`; la vist
 * Código: `capas/terreno-niveles.ts`, `capas/relieve.ts` (parches de ortofoto), `utils/rtin.ts`, `utils/relieve-binario.ts`, `utils/niveles-carga.ts`, `pages/mapa3d/mapa3d.component.ts`.
 * Generadores: `scripts/niveles_relieve.mjs` (relieve binario y comprobación), `scripts/generar_ortofoto_niveles.py` (pirámide). Datos: `public/data/mapa3d/relieve-49.bin`, `public/data/mapa3d/ortofoto/49/`.
 * Medición: `medir_t43.py` (reutiliza la de T42, con cabeceras de `vercel.json`), `comparar.py`, `comprobar_grietas.mjs`, resultados `*.json` y láminas `capturas/*.jpg` (antes | ahora | diferencia ×4).
+
+## Añadido: textura de detalle del suelo (de la sesión «Investigar ortofoto y realismo»)
+
+`utils/detalle-suelo.ts` (copiado tal cual de la rama `claude/detalle-suelo`) más una llamada `ponerDetalleSuelo(material, this.c.ligero)` en `capas/relieve.ts`. Es una textura de 256×256 generada en el navegador (no baja nada) que añade grano en la tierra y matas en lo verde, y se apaga en modo ligero (`?detalle=0|1` la fuerza). Como T43 sigue usando un solo material de terreno (solo cambia los índices por nivel), el gancho se porta sin cambios, y la cantera lo hereda al encadenar su `onBeforeCompile`. Resultado: compila, sin errores en consola, con las mismas cifras de descarga (4,04 MB de datos) y la misma cantidad de teselas; capturas en `capturas/detalle-*.jpg`. Medida de costo por cuadro: la de esa sesión (+0,4 % a +2,1 %, GTX 750 Ti); aquí no se midió y falta probar en un teléfono real.
