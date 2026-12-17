@@ -1,0 +1,2523 @@
+{
+ "departamento": "Boyacá",
+ "municipios": [
+  {
+   "municipio": "Tunja",
+   "dane": "15001",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 371,
+   "gancho": "paginas",
+   "plan_url": "http://www.tunja-boyaca.gov.co/sites/alcaldiatunja/content/files/001974/98683_acuerdo_no_011_de_07jun2024.PDF",
+   "alcalde": "Rafael Guillermo Acevedo Pedroza",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@tunja-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "alcalde: elección atípica 26-jul-2026 (nulidad de Mikhail Krasnov); El Espectador, Caracol"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Almeida",
+   "dane": "15022",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 217,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1YEGkMQDlyJl77vUaAAyxccB8-qAP3Rvc/view",
+   "alcalde": "Nancy Yaneth Vaca Gutiérrez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@almeida-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@almeida-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Aquitania",
+   "dane": "15047",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 445,
+   "gancho": "paginas",
+   "plan_url": "http://www.aquitania-boyaca.gov.co/sites/aquitaniaboyaca/content/files/000787/39332_pdm--aquitania-tiene-futuro-definitivo.pdf",
+   "alcalde": "Óscar Darío Hurtado Pérez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@aquitania-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Arcabuco",
+   "dane": "15051",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 308,
+   "gancho": "paginas",
+   "plan_url": "http://www.arcabuco-boyaca.gov.co/sites/arcabucoboyaca/content/files/000757/37802_61-documento-diagnostico-vf.pdf",
+   "alcalde": "Carlos David Zarate Báez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@arcabuco-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@arcabuco-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «nancy.pl@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Belén",
+   "dane": "15087",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 427,
+   "gancho": "paginas",
+   "plan_url": "http://belen-boyaca.gov.co/sites/belenboyaca/content/files/000697/34809_componente-general.pdf",
+   "alcalde": "Cabeto Pérez Díaz",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: marioivansanchez@yahoo.com, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Berbeo",
+   "dane": "15090",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 270,
+   "gancho": "paginas",
+   "plan_url": "http://www.berbeo-boyaca.gov.co/sites/berbeoboyaca/content/files/000557/27844_1-diagnostico-berbeo-v3105--v7.pdf",
+   "alcalde": "Sebastián Juez Arias",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@berbeo-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@berbeo-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Betéitiva",
+   "dane": "15092",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 328,
+   "gancho": "paginas",
+   "plan_url": "http://www.beteitiva-boyaca.gov.co/sites/beteitivaboyaca/content/files/000654/32661_anexo-2-documento-plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Ricardo Cristancho Fernández",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@beteitiva-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@beteitiva-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Boavita",
+   "dane": "15097",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 264,
+   "gancho": "paginas",
+   "plan_url": "http://www.boavita-boyaca.gov.co/sites/boavitaboyaca/content/files/000762/38075_plan-de-desarrollo-municipio-de-boavita-20242027.pdf",
+   "alcalde": "Alberto Sandoval Valcarcel",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@boavita-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@boavita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Boyacá",
+   "dane": "15104",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 220,
+   "gancho": "paginas",
+   "plan_url": "http://boyaca-boyaca.gov.co/sites/boyacaboyaca/content/files/000968/48380_documento-plan-de-desarrollo-municipal-20242027.pdf",
+   "alcalde": "Rafael Antonio Sora Camargo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@boyaca-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@boyaca-boyaca.gov.co",
+    "secretariagobierno@boyaca-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Briceño",
+   "dane": "15106",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 375,
+   "gancho": "paginas",
+   "plan_url": "http://www.briceno-boyaca.gov.co/sites/bricenoboyaca/content/files/000478/23896_plan-de-desarrollo-todos-por-bricenzo-20242027-28-de-mayo.pdf",
+   "alcalde": "Pedronel Villamil Castro",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@briceno-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@briceno-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Buenavista",
+   "dane": "15109",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 107,
+   "gancho": "paginas",
+   "plan_url": "http://www.buenavista-boyaca.gov.co/sites/buenavistaboyaca/content/files/000431/21544_pts-20242027buenavista.pdf",
+   "alcalde": "Edwin Harvey Espitia Lara",
+   "nombre_confirmado": true,
+   "para": [
+    "secgobierno@buenavista-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@buenavista-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (secgobierno@buenavista-boyaca.gov.co)"
+   ],
+   "faltas": [
+    "confirmar que el PDF (107 págs.) es el plan completo: Acuerdo No.004 — Acuerdo No 004 del (30) de Mayo De Dos mil Veinticuat"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Busbanzá",
+   "dane": "15114",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 201,
+   "gancho": "paginas",
+   "plan_url": "http://www.busbanza-boyaca.gov.co/sites/busbanzaboyaca/content/files/000517/25846_pdm-busbanza-2024-abril-301_compressed.pdf",
+   "alcalde": "Rodolfo Andrés Torres Agudelo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@busbanza-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@busbanza-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «busbanzaboyaca@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Caldas",
+   "dane": "15131",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 452,
+   "gancho": "paginas",
+   "plan_url": "http://www.caldas-boyaca.gov.co/sites/caldasboyaca/content/files/000712/35580_acuerdo-n011-del-2024-plan-de-desarrollo--20242027_compressed.pdf",
+   "alcalde": "Diego Alejandro Lancheros Ruíz",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@caldas-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@caldas-boyaca.gov.co",
+    "gobierno@caldas-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Campohermoso",
+   "dane": "15135",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 126,
+   "gancho": "paginas",
+   "plan_url": "http://www.campohermoso-boyaca.gov.co/sites/campohermosoboyaca/content/files/000980/48996_informe-de-gestion-2024escaneado_compressed.pdf",
+   "alcalde": "Darío Montañez Peña",
+   "nombre_confirmado": false,
+   "para": [
+    "planeacion@campohermoso-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@campohermoso-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (planeacion@campohermoso-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cerinza",
+   "dane": "15162",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 386,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/19uwKlL0DPFsiu6o9QvB2xdpDyLG1KCp6/view?usp=sharing",
+   "alcalde": "Luis Carlos Chía Hernández",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@cerinza-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@cerinza-boyaca.gov.co",
+    "gobierno@cerinza-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chinavita",
+   "dane": "15172",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 367,
+   "gancho": "paginas",
+   "plan_url": "http://www.chinavita-boyaca.gov.co/sites/chinavitaboyaca/content/files/000728/36380_20240523_pmd-20242027-de-la-mano-con-el-pueblo-chinavita--boyaca--version-definitiva.pdf",
+   "alcalde": "Raúl Antonio Cubides Ramírez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chinavita-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@chinavita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chiquinquirá",
+   "dane": "15176",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 430,
+   "gancho": "paginas",
+   "plan_url": "http://chiquinquira-boyaca.gov.co/sites/chiquinquiraboyaca/content/files/000135/6745_plan-de-desarrollo-territorial-2024-2027.pdf",
+   "alcalde": "Jefferson Leonardo Caro Casas",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@chiquinquira-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacionyobraspublicas@chiquinquira-boyaca.gov.co",
+    "desarrolloorganizacional@chiquinquira-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chiscas",
+   "dane": "15180",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 705,
+   "gancho": "paginas",
+   "plan_url": "http://www.chiscas-boyaca.gov.co/sites/chiscasboyaca/content/files/000769/38428_plan-de-desarrollo-trabajo-lealtad-y-compromiso-por-chiscas-2024-2027-final-compimido.pdf",
+   "alcalde": "Reinaldo Torres",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@chiscas-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@chiscas-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chita",
+   "dane": "15183",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 143,
+   "gancho": "paginas",
+   "plan_url": "http://www.chita-boyaca.gov.co/sites/chitaboyaca/content/files/000720/35962_plan-de-desarrollo-chita-merce-mas.pdf",
+   "alcalde": "Vladimir Riscanevo Poblador",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@chita-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@chita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chitaraque",
+   "dane": "15185",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 375,
+   "gancho": "paginas",
+   "plan_url": "http://www.chitaraque-boyaca.gov.co/sites/chitaraqueboyaca/content/files/000616/30757_acuerdo-n-003-de-2024-1_compressed.pdf",
+   "alcalde": "Óscar Fernando Calvo Hurtado",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@chitaraque-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@chitaraque-boyaca.gov.co"
+   ],
+   "notas": [
+    "alcalde: elección atípica 6-jul-2025, 53,35 % (muerte de Carlos Alberto Amador Ramos, 26-mar-2025; Wilson Jesús Parra Abaunza fue encargado); Boyacá 7 Días, 95.6 FM Gobernación"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chivatá",
+   "dane": "15187",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 286,
+   "gancho": "paginas",
+   "plan_url": "http://www.chivata-boyaca.gov.co/sites/chivataboyaca/content/files/001087/54325_plan-de-desarrollo-municipal-20242027.pdf",
+   "alcalde": "Yesid Alexander Bernal Hernández",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@chivata-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@chivata-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ciénega",
+   "dane": "15189",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 219,
+   "gancho": "paginas",
+   "plan_url": "http://www.cienega-boyaca.gov.co/sites/cienegaboyaca/content/files/000821/41028_acuerdo-009-plan-de-desarrollo.pdf",
+   "alcalde": "William Camilo Barreto González",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [
+    "planeacion@cienega-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: hborda30@yahoo.com, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cómbita",
+   "dane": "15204",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 322,
+   "gancho": "paginas",
+   "plan_url": "http://www.combita-boyaca.gov.co/sites/combitaboyaca/content/files/000659/32922_28631_acuerdoyplandedesarrollomunicipal.pdf",
+   "alcalde": "Juan Carlos Sarmiento Sarmiento",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@combita-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@combita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Coper",
+   "dane": "15212",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 230,
+   "gancho": "paginas",
+   "plan_url": "http://www.coper-boyaca.gov.co/sites/coperboyaca/content/files/000898/44872_26885_plandedesarrollocoperboyaca20242027.pdf",
+   "alcalde": "Felkin Iván Castellanos Valbuena",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@coper-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@coper-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Corrales",
+   "dane": "15215",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 380,
+   "gancho": "paginas",
+   "plan_url": "http://corrales-boyaca.gov.co/sites/corralesboyaca/content/files/000745/37235_acuerdo-0072024-plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Donald Arley Agudelo Alfonso",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@corrales-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Covarachía",
+   "dane": "15218",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 189,
+   "gancho": "paginas",
+   "plan_url": "http://www.covarachia-boyaca.gov.co/sites/covarachiaboyaca/content/files/000616/30761_plan-de--desarrollo-mejor-es-posible-20242027--covaprobado.pdf",
+   "alcalde": "Yolanda Salazar Sierra",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@covarachia-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadeplaneacion@covarachia-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «covarachiaboyaca@yahoo.es» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cubará",
+   "dane": "15223",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 377,
+   "gancho": "paginas",
+   "plan_url": "http://www.cubara-boyaca.gov.co/sites/alcaldia-cubara-en-boyaca/content/files/000764/38160_1-documento-tecnico-pdm-union-y-compromiso-por-el-desarrollo-de-cubara-2024-2027.pdf",
+   "alcalde": "Gildardo Murcia Buitrago",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cubara-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cucaita",
+   "dane": "15224",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 207,
+   "gancho": "paginas",
+   "plan_url": "http://www.cucaita-boyaca.gov.co/sites/cucaitaboyaca/content/files/000522/26061_pdm-cucaita-merece-lo-mejor-2024-2027-vf-1.pdf",
+   "alcalde": "Marcos Daniel Borda Parra",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@cucaita-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@cucaita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cuítiva",
+   "dane": "15226",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 268,
+   "gancho": "paginas",
+   "plan_url": "http://www.cuitiva-boyaca.gov.co/sites/cuitivaboyaca/content/files/000730/36497_acuerdo-006-de-2024.pdf",
+   "alcalde": "Jorge Andrés Alarcón Avella",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@cuitiva-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@cuitiva-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chíquiza",
+   "dane": "15232",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 166,
+   "gancho": "paginas",
+   "plan_url": "http://www.chiquiza-boyaca.gov.co/sites/chiquizaboyaca/content/files/000801/40046_plan-de-desarrolllo-20242027.pdf",
+   "alcalde": "Edwin Augusto Almanza Quintero",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chiquiza-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@chiquiza-boyaca.gov.co",
+    "gobierno@chiquiza-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chivor",
+   "dane": "15236",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 346,
+   "gancho": "paginas",
+   "plan_url": "http://www.chivor-boyaca.gov.co/sites/chivorboyaca/content/files/000729/36423_plan-de-desarrollo-chivor-v4-2105.pdf",
+   "alcalde": "Viviana Paola Martín Arévalo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@chivor-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «asercont00@gmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Duitama",
+   "dane": "15238",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 168,
+   "gancho": "paginas",
+   "plan_url": "http://www.duitama-boyaca.gov.co/sites/duitamaboyaca/content/files/001962/98070_r_documento-plan-de-desarrollo-primero-duitama-20242027_opt.pdf",
+   "alcalde": "Ingrith Rocío Bernal Mejía",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@duitama-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@duitama-boyaca.gov.co",
+    "secdesarrollo@duitama-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «planta@semduitama.gov.co» (dominio raro)",
+    "alcalde: elección atípica 4-may-2025 (nulidad de José Luis Bohórquez); Blu Radio. Tenía demanda por inhabilidad"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Cocuy",
+   "dane": "15244",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 393,
+   "gancho": "paginas",
+   "plan_url": "http://www.elcocuy-boyaca.gov.co/sites/elcocuyboyaca/content/files/000815/40732_plande_1.PDF",
+   "alcalde": "Alejandro Muñoz Sandoval",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@elcocuy-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Espino",
+   "dane": "15248",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 250,
+   "gancho": "paginas",
+   "plan_url": "http://www.elespino-boyaca.gov.co/sites/elespinoboyaca/content/files/000654/32699_plan-de-desarrollo-el-espino-20242027--aprobado.pdf",
+   "alcalde": "Armando Tarazona Gallo",
+   "nombre_confirmado": false,
+   "para": [
+    "planeacion@elespino-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (planeacion@elespino-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Firavitoba",
+   "dane": "15272",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 284,
+   "gancho": "paginas",
+   "plan_url": "https://sogamosoboyaca.micolombiadigital.gov.co/sites/sogamosoboyaca/content/files/001002/50084_acuerdo-008-de-2024-pdm-20242027x.pdf",
+   "alcalde": "Luz Amanda Rodríguez Salamanca",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@firavitoba-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@firavitoba-boyaca.gov.co",
+    "planeacion@firavitoba-boyaca.gov.co",
+    "gobierno@firavitoba-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Floresta",
+   "dane": "15276",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 118,
+   "gancho": "paginas",
+   "plan_url": "http://www.floresta-boyaca.gov.co/sites/florestaboyaca/content/files/000385/19228_pdm-floresta-con-tejido-social-2.pdf",
+   "alcalde": "Luis Mario Vargas Bernal",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@floresta-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (118 págs.) es el plan completo: ACUERDO No. 03 POR MEDIO DEL CUAL SE ADOPTA EL PLAN DE DESARROLLO MUNI"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gachantiva",
+   "dane": "15293",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 248,
+   "gancho": "paginas",
+   "plan_url": "http://gachantiva-boyaca.gov.co/sites/gachantivaboyaca/content/files/000521/26022_pa-2024008-plan-de-desarrollo.pdf",
+   "alcalde": "Jaime Armando Gómez Buitrago",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@gachantiva-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@gachantiva-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Gámeza",
+   "dane": "15296",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 295,
+   "gancho": "paginas",
+   "plan_url": "http://gameza-boyaca.gov.co/sites/gamezaboyaca/content/files/000658/32860_plan-de-desarrollo-gameza-un-pueblo-que-nos-une-20242027.pdf",
+   "alcalde": "José Samuel Medina Alfonso",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: alcaldiagameza@gmail.com, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Garagoa",
+   "dane": "15299",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 270,
+   "gancho": "paginas",
+   "plan_url": "http://www.garagoa-boyaca.gov.co/sites/garagoaboyaca/content/files/001143/57128_plan-de-desarrollo-garagoa-20242027.pdf",
+   "alcalde": "Julio Ernesto Sanabria Guerra",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@garagoa-boyaca.gov.co"
+   ],
+   "cc": [
+    "generalygobierno@garagoa-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guacamayas",
+   "dane": "15317",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 220,
+   "gancho": "paginas",
+   "plan_url": "http://www.guacamayas-boyaca.gov.co/sites/guacamayasboyaca/content/files/000655/32721_plan-desarrollo-guacamayas-impresion_09.pdf",
+   "alcalde": "Gloria Edy Gómez López",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guacamayas-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@guacamayas-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guateque",
+   "dane": "15322",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 62,
+   "gancho": "paginas",
+   "plan_url": "http://www.guateque-boyaca.gov.co/sites/guatequeboyaca/content/files/000591/29538_12457_pts_guateque_2024_2027v3.pdf",
+   "alcalde": "David Francisco Morales Castillo",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [
+    "planeacion@guateque-boyaca.gov.co",
+    "gobierno@guateque-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: cocadas2001@yahoo.com, personal)",
+    "confirmar que el PDF (62 págs.) es el plan completo: Proyecto de Acuerdo Plan de Desarrollo 2024-2027 — Conoce aqui el proy"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guayatá",
+   "dane": "15325",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 240,
+   "gancho": "paginas",
+   "plan_url": "http://www.guayata-boyaca.gov.co/sites/guayataboyaca/content/files/000881/44043_acuerdo-008-plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Julio Alberto Romero Camacho",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guayata-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Güicán de la Sierra",
+   "dane": "15332",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 235,
+   "gancho": "paginas",
+   "plan_url": "http://www.guican-boyaca.gov.co/sites/guicanboyaca/content/files/000519/25930_amecigdfo05-documento-25042024-c.pdf",
+   "alcalde": "Carlos Andrés Cocunubo Blanco",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guican-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Iza",
+   "dane": "15362",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 418,
+   "gancho": "paginas",
+   "plan_url": "http://www.iza-boyaca.gov.co/sites/izaboyaca/content/files/001046/52292_plan-de-desarrollo-iza-hagamos-historia-juntos-20242027.pdf",
+   "alcalde": "Edgar Alexander Avella Flórez",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: yolamelo2002@yahoo.com, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jenesano",
+   "dane": "15367",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 401,
+   "gancho": "paginas",
+   "plan_url": "http://jenesano-boyaca.gov.co/sites/jenesanoboyaca/content/files/000513/25622_1-acuerdo-06-de-2024-plan-de-desarrollo-2024--2027.pdf",
+   "alcalde": "Hugo Alexander Reyes Parra",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [
+    "planeacion@jenesano-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: alcaldiajenesano@hotmail.com, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jericó",
+   "dane": "15368",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 208,
+   "gancho": "paginas",
+   "plan_url": "http://www.jerico-boyaca.gov.co/sites/jericoboyaca/content/files/000746/37270_proyecto-de-acuerdo2209.pdf",
+   "alcalde": "Mario Edilberto Siabato Rincón",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@jerico-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Labranzagrande",
+   "dane": "15377",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 84,
+   "gancho": "paginas",
+   "plan_url": "http://labranzagrande-boyaca.gov.co/sites/labranzagrandeboyaca/content/files/000486/24265_acuerdo-n-002-de-2024.pdf",
+   "alcalde": "Jorge Enrique Vanegas Pulido",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@labranzagrande-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@labranzagrande-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (84 págs.) es el plan completo: ACUERDO No. 002 DE 2024 — Mediante el cual se adopta el plan de desarr"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Capilla",
+   "dane": "15380",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 177,
+   "gancho": "paginas",
+   "plan_url": "http://lacapilla-boyaca.gov.co/sites/lacapillaboyaca/content/files/000505/25213_plan-de-desarrollo-definitivo-2022027.pdf",
+   "alcalde": "Álvaro Efraín Rojas Bermúdez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@lacapilla-boyaca.gov.co"
+   ],
+   "cc": [
+    "secplaneacion@lacapilla-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Victoria",
+   "dane": "15401",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 135,
+   "gancho": "paginas",
+   "plan_url": "http://www.lavictoria-boyaca.gov.co/sites/lavictoriaboyaca/content/files/000498/24869_01-pdt_2025_2027_06_08_2025.pdf",
+   "alcalde": "Anatolio José Benito Alvarado",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lavictoria-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Uvita",
+   "dane": "15403",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 334,
+   "gancho": "paginas",
+   "plan_url": "http://www.lauvita-boyaca.gov.co/sites/lauvitaboyaca/content/files/000671/33527_plan-de-desarrollo--la-uvita-20242027-final.pdf",
+   "alcalde": "Luis Guillermo Barrio Hernández",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@lauvita-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@lauvita-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldialauvita1@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villa de Leyva",
+   "dane": "15407",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 285,
+   "gancho": "paginas",
+   "plan_url": "https://www.villadeleyva-boyaca.gov.co/Transparencia/PlaneacionGestionyControl/Plan%20de%20Dasarrollo%20Municipal%20Amor%20por%20Villa%20de%20Leyva%202024%20-%202027.pdf",
+   "alcalde": "Víctor Alfonso Gamboa Chaparro",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@villadeleyva-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@villadeleyva-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Macanal",
+   "dane": "15425",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 358,
+   "gancho": "paginas",
+   "plan_url": "http://macanal-boyaca.gov.co/sites/macanalboyaca/content/files/000651/32543_pdm-macanal-con-oportunidad-para-todos.pdf",
+   "alcalde": "Leidy Patricia Cano Ávila",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@macanal-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadeplaneacion@macanal-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldiamacanal@yahoo.es» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Maripí",
+   "dane": "15442",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Miller Fair Romero Murcia",
+   "nombre_confirmado": false,
+   "para": [
+    "contacto@maripi-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@maripi-boyaca.gov.co",
+    "planeacion@maripi-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (contacto@maripi-boyaca.gov.co)"
+   ],
+   "faltas": [
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Miraflores",
+   "dane": "15455",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 377,
+   "gancho": "paginas",
+   "plan_url": "http://www.miraflores-boyaca.gov.co/sites/mirafloresboyaca/content/files/000972/48554_pdm-miraflores-2024--2027.pdf",
+   "alcalde": "Ledys Soraya Vera Monroy",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@miraflores-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@miraflores-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Mongua",
+   "dane": "15464",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 290,
+   "gancho": "paginas",
+   "plan_url": "http://mongua-boyaca.gov.co/sites/monguaboyaca/content/files/000662/33059_plan-de-desarrollo-sancionado-mongua.pdf",
+   "alcalde": "Miguel Ángel Serrano Cely",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@mogua-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Monguí",
+   "dane": "15466",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 271,
+   "gancho": "paginas",
+   "plan_url": "http://www.mongui-boyaca.gov.co/sites/monguiboyaca/content/files/000701/35023_acuerdo-08-de-2024-plan-de-desarrollo-mongui.pdf",
+   "alcalde": "Edison Fabián Patiño Siabatto",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@mongui-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Moniquirá",
+   "dane": "15469",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 195,
+   "gancho": "paginas",
+   "plan_url": "https://www.moniquira-boyaca.gov.co/Transparencia/PlaneacionGestionyControl/PDT%20Moniquira%202024-2027.pdf",
+   "alcalde": "Fredy Iovanny Pardo Pinzón",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: vacío, sin correo)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Motavita",
+   "dane": "15476",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 201,
+   "gancho": "paginas",
+   "plan_url": "http://www.motavita-boyaca.gov.co/sites/motavitaboyaca/content/files/000830/41472_trabajemos-en-equipo-por-motavita-1.pdf",
+   "alcalde": "Néstor Armando Suárez Cetina",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@motavita-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@motavita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Muzo",
+   "dane": "15480",
+   "indicadores": 185,
+   "plan": "CONSTRUYENDO CON AMOR",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/15480",
+   "alcalde": "Ximena Elizabeth Castañeda de Molina",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@muzo-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@muzo-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «municipiodemuzo@yahoo.es» (personal)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nobsa",
+   "dane": "15491",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 286,
+   "gancho": "paginas",
+   "plan_url": "http://www.nobsa-boyaca.gov.co/sites/nobsaboyaca/content/files/000585/29211_anexo-1-plan-de-desarrollo-nobsa-a-otro-nivel-2024--2027.pdf",
+   "alcalde": "Helver Granados Guauque",
+   "nombre_confirmado": false,
+   "para": [
+    "despacho@nobsa-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@nobsa-boyaca.gov.co",
+    "gestionsocial@nobsa-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Nuevo Colón",
+   "dane": "15494",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 293,
+   "gancho": "paginas",
+   "plan_url": "http://nuevocolon-boyaca.gov.co/sites/nuevocolonboyaca/content/files/000762/38098_pdm-nuevo-colon-2024-2027-cultivando-futuro.pdf",
+   "alcalde": "Edison Alejandro Reyes Muñoz",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@nuevocolon-boyaca.gov.co"
+   ],
+   "cc": [
+    "sgobierno@nuevocolon-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Oicatá",
+   "dane": "15500",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 108,
+   "gancho": "paginas",
+   "plan_url": "http://www.oicata-boyaca.gov.co/sites/oicataboyaca/content/files/000939/46902_plan-de-desarrollo-oicata-merece-mas-2024-completo_final-1.pdf",
+   "alcalde": "Nendy José Fagua Caina",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@oicata-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@oicata-boyaca.gov.co",
+    "gobierno@oicata-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (108 págs.) es el plan completo: PLAN DE DESARROLLO OICATÁ MERECE MÁS 2024 — PLAN DE DESARROLLO \"OICATÁ"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Otanche",
+   "dane": "15507",
+   "indicadores": 103,
+   "plan": "YOCREOENOTANCHE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/15507",
+   "alcalde": "Wiliar Peña Suaterna",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@otanche-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pachavita",
+   "dane": "15511",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 287,
+   "gancho": "paginas",
+   "plan_url": "http://www.pachavita-boyaca.gov.co/sites/pachavitaboyaca/content/files/000641/32028_plan-de-desarrollo-municipal--pachavita-mejor-2024--2027-30-mayo-2024.pdf",
+   "alcalde": "José Jacinto Morales Sanabria",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@pachavita-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@pachavita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Páez",
+   "dane": "15514",
+   "indicadores": 178,
+   "plan": "Unidos por un mejor futuro para Páez",
+   "paginas": 216,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/15514",
+   "alcalde": "Juan Diego Morales Calderón",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [
+    "sec.planeacion@paez-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: alcaldiapaezboy@yahoo.es, personal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Paipa",
+   "dane": "15516",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 173,
+   "gancho": "paginas",
+   "plan_url": "https://www.paipa-boyaca.gov.co/Transparencia/PlaneacionGestionyControl/PLAN%20DE%20DESARROLLO%202024%20-%202027.pdf",
+   "alcalde": "Germán Ricardo Camacho Barrera",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@paipa-boyaca.gov.co"
+   ],
+   "cc": [
+    "desarrolloeconomico@paipa-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pajarito",
+   "dane": "15518",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 153,
+   "gancho": "paginas",
+   "plan_url": "http://pajarito-boyaca.gov.co/sites/pajaritoboyaca/content/files/000602/30099_plan-de-desarrollo-creemos-en-el-cambio.pdf",
+   "alcalde": "René Gustavo Tejedor",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@pajarito-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Panqueba",
+   "dane": "15522",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 198,
+   "gancho": "paginas",
+   "plan_url": "http://www.panqueba-boyaca.gov.co/sites/panquebaboyaca/content/files/000990/49457_2-acuerdofi.pdf",
+   "alcalde": "Jesús Alejandro Puentes Martínez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@panqueba-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@panqueba-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pauna",
+   "dane": "15531",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 336,
+   "gancho": "paginas",
+   "plan_url": "http://www.pauna-boyaca.gov.co/sites/paunaboyaca/content/files/000610/30481_acuerdo-no-050-pdm-2.pdf",
+   "alcalde": "Julio Ramiro Peña Ramírez",
+   "nombre_confirmado": false,
+   "para": [
+    "tics@pauna-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@pauna-boyaca.gov.co",
+    "s-gobierno@pauna-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (tics@pauna-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Paya",
+   "dane": "15533",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 239,
+   "gancho": "paginas",
+   "plan_url": "http://www.paya-boyaca.gov.co/sites/payaboyaca/content/files/000708/35389_acuerdo-no-005-de-2024-plan-de-desarrollo-municipal-20242027.pdf",
+   "alcalde": "Juvenal Pérez Vega",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@paya-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@paya-boyaca.gov.co",
+    "gobierno@paya-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldiapaya@yahoo.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Paz de Río",
+   "dane": "15537",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 489,
+   "gancho": "paginas",
+   "plan_url": "http://www.pazderio-boyaca.gov.co/sites/pazderioboyaca/content/files/000664/33160_plan-de-desarrollo-paz-de-rio-en-marcha-20242027.pdf",
+   "alcalde": "Ezequiel Jiménez Cely",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@pazderio-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@pazderio-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «lucerocontador@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pesca",
+   "dane": "15542",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 251,
+   "gancho": "paginas",
+   "plan_url": "http://www.pesca-boyaca.gov.co/sites/pescaboyaca/content/files/000699/34917_1-documento-pdm-unidad-firmeza-y-confianza-por-pesca-21052024.pdf",
+   "alcalde": "Edgar Ricardo Gamez Amaya",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@pesca-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@pesca-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pisba",
+   "dane": "15550",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 244,
+   "gancho": "paginas",
+   "plan_url": "http://www.pisba-boyaca.gov.co/sites/pisbaboyaca/content/files/000886/44290_acuerdo-002-mayo-292024-plan-de-desarrollo-pisba.pdf",
+   "alcalde": "Manuela Pidiache Ruíz",
+   "nombre_confirmado": false,
+   "para": [
+    "gobierno@pisba-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@pisba-boyaca.gov.co",
+    "planeacion@pisba-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (gobierno@pisba-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puerto Boyacá",
+   "dane": "15572",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 275,
+   "gancho": "paginas",
+   "plan_url": "https://www.puertoboyaca-boyaca.gov.co/Transparencia/PlaneacionGestionyControl/PLAN%20DE%20DESARROLLO%20PUERTO%20BOYAC%C3%81%20POTENCIA%20NACIONAL%20DE%20DESARROLLO%202024-2027.pdf",
+   "alcalde": "Jhon Feiber Urrea Cifuentes",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [
+    "general@puertoboyaca-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: ptoboy@telecom.com.co, dominio raro)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Quípama",
+   "dane": "15580",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 551,
+   "gancho": "paginas",
+   "plan_url": "http://quipama-boyaca.gov.co/sites/quipamaboyaca/content/files/000404/20171_acuerdo-n-05_compressed_compressed.pdf",
+   "alcalde": "Félix Alejandro Gutiérrez Vega",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@quipama-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «contactenos@quipama-boyaca-gov.co» (dominio raro)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ramiriquí",
+   "dane": "15599",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 295,
+   "gancho": "paginas",
+   "plan_url": "http://www.ramiriqui-boyaca.gov.co/sites/ramiriquiboyaca/content/files/000692/34568_plan-de-desarrolo-territorial-ramiriqui-cosecha--2024--2027-vf-07062024-1.pdf",
+   "alcalde": "Camilo Andrés Ávila Márquez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@ramiriqui-boyaca.gov.co"
+   ],
+   "cc": [
+    "secreplaneacion@ramiriqui-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldiaramiriqui@yahoo.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ráquira",
+   "dane": "15600",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 376,
+   "gancho": "paginas",
+   "plan_url": "http://raquira-boyaca.gov.co/sites/raquiraboyaca/content/files/000675/33718_plan-de-desarrollo-raquira--boyaca-2024--2027-definitivo_compressed.pdf",
+   "alcalde": "Julio César Rubiano Casas",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@raquira-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «contactenos@alcaldia-raquira.gov.co» (dominio raro)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Rondón",
+   "dane": "15621",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 221,
+   "gancho": "paginas",
+   "plan_url": "http://www.rondon-boyaca.gov.co/sites/rondonboyaca/content/files/000590/29452_pdm-el-campo-nuestra-mejor-opcion-2024--2027.pdf",
+   "alcalde": "Santiago Alexander Vargas Daza",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@rondon-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@rondon-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Saboyá",
+   "dane": "15632",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 80,
+   "gancho": "paginas",
+   "plan_url": "http://www.saboya-boyaca.gov.co/sites/saboyaboyaca/content/files/001184/59182_acuerdo-006--de-31-de-mayo-de-2024-adopcion-plan-de-desarrollo.pdf",
+   "alcalde": "Juan Carlos González Pineda",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@saboya-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (80 págs.) es el plan completo: ACUERDO 006  DE 31 DE MAYO DE 2024 — POR MEDIO DEL CUAL SE ADOPTA EL P"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sáchica",
+   "dane": "15638",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 165,
+   "gancho": "paginas",
+   "plan_url": "http://www.sachica-boyaca.gov.co/sites/sachicaboyaca/content/files/000699/34925_pdm--comprometidos-con-sachica.pdf",
+   "alcalde": "Héctor David Amado Sierra",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@sachica-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sachica-boyaca.gov.co",
+    "planeacion@sachica-boyaca.gov.co",
+    "gobierno@sachica-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Samacá",
+   "dane": "15646",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 254,
+   "gancho": "paginas",
+   "plan_url": "http://www.samaca-boyaca.gov.co/sites/samacaboyaca/content/files/000925/46223_pdm-porque-samaca-merece-mas-v5-280524.pdf",
+   "alcalde": "Wilson Castiblanco Gil",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@samaca-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Eduardo",
+   "dane": "15660",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 215,
+   "gancho": "paginas",
+   "plan_url": "http://saneduardo-boyaca.gov.co/sites/saneduardoboyaca/content/files/000381/19037_es_plan_de_desarrollo_san_eduardo_20242027.pdf",
+   "alcalde": "Yeison Albeiro Alfonso Gaitán",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@saneduardo-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@saneduardo-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San José de Pare",
+   "dane": "15664",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 180,
+   "gancho": "paginas",
+   "plan_url": "http://www.sanjosedepare-boyaca.gov.co/sites/sanjosedepareboyaca/content/files/001081/54037_plan-de-desarrollo-20242027.pdf",
+   "alcalde": "José Eustasio Ariza Pardo",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanjosedepare-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@sanjosedepare-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Luis de Gaceno",
+   "dane": "15667",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 151,
+   "gancho": "paginas",
+   "plan_url": "http://www.sanluisdegaceno-boyaca.gov.co/sites/sanluisdegacenoboyaca/content/files/000910/45494_documento-tecnico-pdm150300.pdf",
+   "alcalde": "Nelzon Garzón Chitiva",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@sanluisdegaceno-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (gobierno@sanluisdegaceno-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Mateo",
+   "dane": "15673",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 380,
+   "gancho": "paginas",
+   "plan_url": "http://www.sanmateo-boyaca.gov.co/sites/deleted-sanmateoboyaca/content/files/000443/22111_def-plan-de-desarrollo-san-mateo-2024--2027.pdf",
+   "alcalde": "Edgar Gerardo Díaz Angarita",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanmateo-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@sanmateo-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Miguel de Sema",
+   "dane": "15676",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 370,
+   "gancho": "paginas",
+   "plan_url": "http://www.sanmigueldesema-boyaca.gov.co/sites/sanmigueldesemaboyaca/content/files/000619/30943_a--plan-de-desarrollo-territorial-un-gobierno-para-todos2_compressed.pdf",
+   "alcalde": "Mario José Ávila Furque",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanmigueldesema-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sanmigueldesema-boyaca.gov.co",
+    "splaneacion@sanmigueldesema-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Pablo de Borbur",
+   "dane": "15681",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 274,
+   "gancho": "paginas",
+   "plan_url": "http://www.sanpablodeborbur-boyaca.gov.co/sites/sanpablodeborburboyaca/content/files/000805/40237_plan-de-desarrollo-municipal-siempre-contigo-20242027.pdf",
+   "alcalde": "Carlos Alberto Castellanos Gómez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanpablodeborbur-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@sanpablodeborbur-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santana",
+   "dane": "15686",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 230,
+   "gancho": "paginas",
+   "plan_url": "http://www.santana-boyaca.gov.co/sites/santanaboyaca/content/files/000687/34341_4pdtsantana20242027v20240430-1.pdf",
+   "alcalde": "Juan Carlos Sánchez Rincón",
+   "nombre_confirmado": true,
+   "para": [
+    "contacto@santana-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariaplaneacion@santana-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (contacto@santana-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa María",
+   "dane": "15690",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 224,
+   "gancho": "paginas",
+   "plan_url": "http://www.santamaria-boyaca.gov.co/sites/santamariaboyaca/content/files/001035/51734_1-pdm-santa-maria-20242027-d2-30052024.pdf",
+   "alcalde": "Rubén Darío González García",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@santamaria-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@santamaria-boyaca.gov.co",
+    "desarrollo@santamaria-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Rosa de Viterbo",
+   "dane": "15693",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 296,
+   "gancho": "paginas",
+   "plan_url": "http://www.santarosadeviterbo-boyaca.gov.co/sites/santarosadeviterboboyaca/content/files/000467/23309_plan-de-desarrollo-unidos-por-santa-rosa-20242027.pdf",
+   "alcalde": "Juan Alexis Martínez Fajardo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldiamunicipal@santarosadeviterbo-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Sofía",
+   "dane": "15696",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 295,
+   "gancho": "paginas",
+   "plan_url": "http://www.santasofia-boyaca.gov.co/sites/santasofiaboyaca/content/files/000584/29186_plan-de-desarrollo-santa-sofia-20242027-aprobado-1.pdf",
+   "alcalde": "Claudio Alfonso Coy Guerra",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@santasofia-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@santasofia-boyaca.gov.co",
+    "planeacion@santasofia-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sativanorte",
+   "dane": "15720",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 208,
+   "gancho": "paginas",
+   "plan_url": "http://www.sativanorte-boyaca.gov.co/sites/sativanorteboyaca/content/files/000885/44219_plan-de-desarrollo-municipal.pdf",
+   "alcalde": "Cesar Danilo Medina Manrique",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sativanorte-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@sativanorte-boyaca.gov.co",
+    "secretariadegobierno@sativanorte-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sativasur",
+   "dane": "15723",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 267,
+   "gancho": "paginas",
+   "plan_url": "http://www.sativasur-boyaca.gov.co/sites/sativasurboyaca/content/files/000334/16665_2-pdt-20242027sativasur-aprobado-1.pdf",
+   "alcalde": "Marco Aurelio López Gómez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sativasur-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadeplaneacion@sativasur-boyaca.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «tesoreriamunicipalsativasur@yahoo.es» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Siachoque",
+   "dane": "15740",
+   "indicadores": 231,
+   "plan": "TODOS POR UN SIACHOQUE CON PROYECCION SOCIAL",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/15740",
+   "alcalde": "Plinio Hernández Gamba",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@siachoque-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@siachoque-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Soatá",
+   "dane": "15753",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 502,
+   "gancho": "paginas",
+   "plan_url": "http://soata-boyaca.gov.co/sites/soataboyaca/content/files/000725/36226_pdm-soata-20242027.pdf",
+   "alcalde": "Wolbert Vargas Rincón",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@soata-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@soata-boyaca.gov.co",
+    "secgobierno@soata-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Socotá",
+   "dane": "15755",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 196,
+   "gancho": "paginas",
+   "plan_url": "http://www.socota-boyaca.gov.co/sites/socotaboyaca/content/files/000562/28073_plan-de-desarrollo-socota-20242027.pdf",
+   "alcalde": "Adiel Panqueba Chía",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@socota-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacionmunicipal@socota-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Socha",
+   "dane": "15757",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 171,
+   "gancho": "paginas",
+   "plan_url": "http://www.socha-boyaca.gov.co/sites/sochaboyaca/content/files/000482/24062_plan-de-desarrollo-municipio-de-socha--2.pdf",
+   "alcalde": "Óscar Antonio Hurtado Carvajal",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@socha-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sogamoso",
+   "dane": "15759",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 284,
+   "gancho": "paginas",
+   "plan_url": "http://www.sogamoso-boyaca.gov.co/sites/sogamosoboyaca/content/files/001002/50084_acuerdo-008-de-2024-pdm-20242027x.pdf",
+   "alcalde": "Mauricio Barón Granados",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sogamoso-boyaca.gov.co"
+   ],
+   "cc": [
+    "general@sogamoso-boyaca.gov.co",
+    "sugamuxi-educacion@sogamoso-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Somondoco",
+   "dane": "15761",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 303,
+   "gancho": "paginas",
+   "plan_url": "http://www.somondoco-boyaca.gov.co/sites/somondocoboyaca/content/files/000471/23523_acuerdo-n-004-plan-de-desarrollo-municipal--30-05-2024-1comprimido_compressed.pdf",
+   "alcalde": "German Ricardo Robayo Heredia",
+   "nombre_confirmado": true,
+   "para": [
+    "alacaldia@somondoco-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@somondoco-boyaca.gov.co",
+    "planeacion@somondoco-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (alacaldia@somondoco-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sora",
+   "dane": "15762",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 218,
+   "gancho": "paginas",
+   "plan_url": "http://www.sora-boyaca.gov.co/sites/soraboyaca/content/files/000690/34468_proyecto-pd-linea-base1.pdf",
+   "alcalde": "Hernán Alfonso Acosta Medina",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sora-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sora-boyaca.gov.co",
+    "planeacion@sora-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sotaquirá",
+   "dane": "15763",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 238,
+   "gancho": "paginas",
+   "plan_url": "http://www.sotaquira-boyaca.gov.co/sites/sotaquiraboyaca/content/files/000638/31877_pd-sotaquira-final-6-de-junio-2.pdf",
+   "alcalde": "Salomón Buitrago Fonseca",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sotaquira-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sotaquira-boyaca.gov.co",
+    "secplaneacion@sotaquira-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Soracá",
+   "dane": "15764",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 310,
+   "gancho": "paginas",
+   "plan_url": "http://www.soraca-boyaca.gov.co/sites/soracaboyaca/content/files/000751/37541_pdm-soraca.pdf",
+   "alcalde": "Efraín Camilo Bernal Yanquen",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@soraca-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@soraca-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Susacón",
+   "dane": "15774",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 253,
+   "gancho": "paginas",
+   "plan_url": "http://www.susacon-boyaca.gov.co/sites/susaconboyaca/content/files/000260/12972_decreto-no-22-de-07--junio-de-2024-adopcion-pdm-susacon-2024--2027_.pdf",
+   "alcalde": "Pupo Alonso Rincón Rincón",
+   "nombre_confirmado": true,
+   "para": [
+    "secdespacho@susacon-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@susacon-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (secdespacho@susacon-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sutamarchán",
+   "dane": "15776",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 287,
+   "gancho": "paginas",
+   "plan_url": "http://www.sutamarchan-boyaca.gov.co/sites/sutamarchanboyaca/content/files/000735/36713_plan-de-desarrollo-20242027sutamarchaendecreto-045-de-2024mayo-31impresion-4.pdf",
+   "alcalde": "Miguel Andrés Rodríguez Saavedra",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sutamarchan-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sutamarchan-boyaca.gov.co",
+    "secretariagobierno@sutamarchan-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sutatenza",
+   "dane": "15778",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 249,
+   "gancho": "paginas",
+   "plan_url": "http://www.sutatenza-boyaca.gov.co/sites/sutatenzaboyaca/content/files/000483/24109_pdm-creemos-en-sutatenza-20242027.pdf",
+   "alcalde": "Rodrigo Hernán Carrillo Ballesteros",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sutatenza-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariadegobierno@sutatenza-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tasco",
+   "dane": "15790",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 328,
+   "gancho": "paginas",
+   "plan_url": "http://www.tasco-boyaca.gov.co/sites/tascoboyaca/content/files/000878/43860_acuerdo-numero-007-de-2024-plan-de-desarollo-2024--2027.pdf",
+   "alcalde": "Germán Camilo Morales Rincón",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@tasco-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@tasco-boyaca.gov.co",
+    "gobierno@tasco-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tenza",
+   "dane": "15798",
+   "indicadores": 89,
+   "plan": "TRABAJEMOS POR TENZA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/15798",
+   "alcalde": "Mario Fernando Lozano Duarte",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@tenza-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@tenza-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tibaná",
+   "dane": "15804",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 326,
+   "gancho": "paginas",
+   "plan_url": "http://www.tibana-boyaca.gov.co/sites/tibanaboyaca/content/files/000857/42845_plan-de-desarrollo-20242027.pdf",
+   "alcalde": "William Tomás Galindo Borda",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@tibana-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@tibana-boyaca.gov.co",
+    "secretariadeplaneacion@tibana-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tibasosa",
+   "dane": "15806",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 268,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1DLsP2p6cQW09tpp-QNc0Kov9eUdz_kgg/view",
+   "alcalde": "Eduardo Salcedo Velosa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@tibsosa-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tinjacá",
+   "dane": "15808",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 182,
+   "gancho": "paginas",
+   "plan_url": "http://www.tinjaca-boyaca.gov.co/sites/tinjacaboyaca/content/files/000840/41959_acuerdo-004_2024_compressed.pdf",
+   "alcalde": "Ciro Alfonso Castellanos Páez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@tinjaca-boyaca.gov.co"
+   ],
+   "cc": [
+    "secretariagobierno@tinjaca-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tipacoque",
+   "dane": "15810",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 372,
+   "gancho": "paginas",
+   "plan_url": "http://www.tipacoque-boyaca.gov.co/sites/tipacoqueboyaca/content/files/000478/23861_plan-de-desarrollo-tipacoque-20242027.pdf",
+   "alcalde": "Héctor Segundo Ramírez Escobar",
+   "nombre_confirmado": false,
+   "para": [
+    "planeacion@tipacoque-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (planeacion@tipacoque-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Toca",
+   "dane": "15814",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 121,
+   "gancho": "paginas",
+   "plan_url": "http://www.toca-boyaca.gov.co/sites/tocaboyaca/content/files/001095/54749_pdm_toca-por-buen-camino-20242027-1.pdf",
+   "alcalde": "Germán Alonso Becerra López",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@toca-boyaca.gov.co"
+   ],
+   "cc": [
+    "despacho@toca-boyaca.gov.co",
+    "desarrollosocial@toca-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Togüí",
+   "dane": "15816",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 279,
+   "gancho": "paginas",
+   "plan_url": "http://www.togui-boyaca.gov.co/sites/toguiboyaca/content/files/000671/33536_plan-de-desarrollo-por-un-togui-productivo-y-sostenible.pdf",
+   "alcalde": "Diego Fernando Rivera Velandia",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@togui-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tópaga",
+   "dane": "15820",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 348,
+   "gancho": "paginas",
+   "plan_url": "http://www.topaga-boyaca.gov.co/sites/topagaboyaca/content/files/000771/38532_acuerdo-municipal-no-003-de-mayo-30-de-2024.pdf",
+   "alcalde": "José Juvenal Torres Cristancho",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@topaga-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@topaga-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tota",
+   "dane": "15822",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 180,
+   "gancho": "paginas",
+   "plan_url": "http://www.tota-boyaca.gov.co/sites/totaboyaca/content/files/000358/17875_plan-de-desarrollo-municipal-totenses-tejiendo-desarrollo-2024--2027-1.pdf",
+   "alcalde": "Diana Elizabeth Riaño Chaparro",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@tota-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tununguá",
+   "dane": "15832",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 335,
+   "gancho": "paginas",
+   "plan_url": "http://www.tunungua-boyaca.gov.co/sites/tununguaboyaca/content/files/000532/26565_pdttunungua20242027v20240503_1623pdf.pdf",
+   "alcalde": "Elkín Jesús Alfonso Gil",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@tunungua-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Turmequé",
+   "dane": "15835",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 358,
+   "gancho": "paginas",
+   "plan_url": "http://www.turmeque-boyaca.gov.co/sites/turmequeboyaca/content/files/000821/41039_acuerdo-no-008-de-06-de-junio-de-2024.pdf",
+   "alcalde": "Giovanni Vela Bernal",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@turmeque-boyaca.gov.co"
+   ],
+   "cc": [
+    "gobierno@turmeque-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tuta",
+   "dane": "15837",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 320,
+   "gancho": "paginas",
+   "plan_url": "http://www.tuta-boyaca.gov.co/sites/tutaboyaca/content/files/000799/39937_diagnostico-pdm-tuta.pdf",
+   "alcalde": "Wilber Jaime Salamanca Pineda",
+   "nombre_confirmado": true,
+   "para": [
+    "contacto@tuta-boyaca.gov.co"
+   ],
+   "cc": [
+    "alcaldia@tuta-boyaca.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (contacto@tuta-boyaca.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tutazá",
+   "dane": "15839",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 167,
+   "gancho": "paginas",
+   "plan_url": "http://www.tutaza-boyaca.gov.co/sites/tutazaboyaca/content/files/000362/18083_plan-de-desarrollo-tutaza.pdf",
+   "alcalde": "Carlos Raúl Reyes Estupiñán",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@tutaza-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@tutaza-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Úmbita",
+   "dane": "15842",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 267,
+   "gancho": "paginas",
+   "plan_url": "http://www.umbita-boyaca.gov.co/sites/umbitaboyaca/content/files/000508/25387_documento-plan-de-desarrollo--trabajemos-juntos-por-umbita-20242027--ajustes-concejo.pdf",
+   "alcalde": "Yon Fredy González Huertas",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@umbita-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@umbita-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ventaquemada",
+   "dane": "15861",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 277,
+   "gancho": "paginas",
+   "plan_url": "http://www.ventaquemada-boyaca.gov.co/sites/ventaquemadaboyaca/content/files/000781/39045_pdm-de-corazon-por-ventaquemada-v5-30-05-2.pdf",
+   "alcalde": "Óscar Camilo Montañez Bohórquez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@ventaquemada-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Viracachá",
+   "dane": "15879",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 333,
+   "gancho": "paginas",
+   "plan_url": "http://www.viracacha-boyaca.gov.co/sites/viracachaboyaca/content/files/000518/25859_plan-de-desarrollo-territorial--viracacha-20242027v220240424.pdf",
+   "alcalde": "Wilson Francisco Arias Guerra",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@viracacha-boyaca.gov.co"
+   ],
+   "cc": [
+    "planeacion@viracacha-boyaca.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Zetaquira",
+   "dane": "15897",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 437,
+   "gancho": "paginas",
+   "plan_url": "http://www.zetaquira-boyaca.gov.co/sites/zetaquiraboyaca/content/files/000400/19998_acuerdo-006_merged.pdf",
+   "alcalde": "Jorge Alfonso Ramírez Galindo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@zetaquira-boyaca.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  }
+ ]
+}

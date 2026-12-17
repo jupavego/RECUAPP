@@ -7,11 +7,22 @@ import { EXAGERACION } from './comun';
 import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
 import { IndiceOrtofoto, TeselaOrtofoto, rutaOrtofoto } from '../utils/niveles-carga';
 import { LADO, erroresRtin, indicesRtin } from '../utils/rtin';
+import { Corredor, ajustarCorredor, geometriaCorredor, indiceSinCeldas } from '../utils/corredor-vias';
 
 /** Lo que la capa toma del mapa. */
 export type EntornoTerrenoNiveles = Pick<Mapa3dComponent,
-  'aX' | 'aZ' | 'alturas' | 'camara' | 'cantera' | 'capaRelieve' | 'capaTeselas3d' | 'ligero' | 'lienzoConZonas' | 'relieve' |
-  'renderer' | 'teselas' | 'terreno' | 'texturaColor'>;
+  'aX' | 'aZ' | 'alturas' | 'camara' | 'cantera' | 'capaRelieve' | 'capaTeselas3d' | 'enCapa' | 'ligero' | 'lienzoConZonas' | 'rasante' |
+  'relieve' | 'renderer' | 'teselas' | 'terreno' | 'texturaColor'>;
+
+/**
+ * ?aplanar=1 (o 2, 4): celdas del terreno partidas en 4×4 (o 2×2) bajo las vías, ajustadas a la rasante (utils/corredor-vias.ts).
+ * Vale solo con el terreno por niveles; sin el parámetro no cambia nada.
+ */
+function factorAplanar(): number {
+  if (typeof location === 'undefined') return 0;
+  const v = Number(new URLSearchParams(location.search).get('aplanar'));
+  return v === 1 || v === 4 ? 4 : v === 2 ? 2 : 0;
+}
 
 /** Error (m de la escena) de cada nivel del terreno; el 0 es la cuadrícula completa, la de siempre. */
 const ERRORES = [0, 3, 8];
@@ -20,6 +31,8 @@ const PESO_ARRIBA = 3;
 /** Píxeles de desvío aceptados en el terreno y de ampliación de la foto base antes de pedir la completa. */
 const TERRENO_PX = { escritorio: 1, ligero: 1.6 };
 const FOTO_PX = { escritorio: 1.6, ligero: 2.4 };
+/** Hasta qué distancia (m) se dibuja el corredor fino de las vías; más lejos la brecha mide un par de píxeles. */
+const RADIO_CORREDOR = 800;
 const A_LA_VEZ = 4;
 const CADA_MS = 200;
 const ESPERAS_S = [2, 5, 15, 30, 60];
@@ -32,6 +45,9 @@ interface Trozo {
   j0: number;
   anchas: number;
   altas: number;
+  /** malla fina del corredor de las vías (se arma al acercarse; null si la tesela no tiene vías) y la completa con su hueco */
+  parche?: THREE.Mesh | null;
+  hueco?: THREE.BufferGeometry;
 }
 
 interface Foto {
@@ -57,7 +73,8 @@ export class CapaTerrenoNiveles {
   private readonly frustum = new THREE.Frustum();
   private readonly matriz = new THREE.Matrix4();
   /** para las mediciones (?perf) */
-  readonly cifras = { pedidas: 0, puestas: 0, bytes: 0, triangulos: 0, porNivel: [0, 0, 0] };
+  readonly cifras = { pedidas: 0, puestas: 0, bytes: 0, triangulos: 0, porNivel: [0, 0, 0], corredor: null as { celdas: number; muestras: number; ms: number; triangulos: number; teselas: number } | null };
+  private corredor: Corredor | null = null;
 
   usarOrtofoto(id: number | string, indice: IndiceOrtofoto): void {
     this.id = id;
@@ -93,6 +110,57 @@ export class CapaTerrenoNiveles {
       .map(t => ({ malla: t.malla, niveles: [t.malla.geometry, null, null], errores: null, i0: t.i0, j0: t.j0, anchas: t.i1 - t.i0, altas: t.j1 - t.j0 }));
   }
 
+  /**
+   * ?aplanar: parte las celdas que cruzan las vías y deja cada tesela con su hueco (nivel 0) y su parche fino. Se llama cuando la
+   * rasante ya está (y las plazas, niveladas); no cambia el relieve, solo lo que se dibuja de cerca.
+   */
+  prepararCorredores(): void {
+    const factor = factorAplanar();
+    if (!factor || this.corredor || !this.c.rasante || !this.c.terreno || !this.c.capaTeselas3d.activa || !this.c.teselas.length) return;
+    this.trozos ??= this.prepararTrozos();
+    const { nx, ny, bbox } = this.c.relieve;
+    const X0 = this.c.aX(bbox[0]), Z0 = this.c.aZ(bbox[3]);
+    const g = this.c.terreno.geometry;
+    const posicion = g.getAttribute('position') as THREE.BufferAttribute;
+    const y = new Float32Array(posicion.count);
+    for (let k = 0; k < y.length; k++) y[k] = posicion.getY(k);
+    const cantera = this.c.cantera;
+    const co = ajustarCorredor({
+      nx, ny, X0, Z0, dx: (this.c.aX(bbox[2]) - X0) / (nx - 1), dz: (this.c.aZ(bbox[1]) - Z0) / (ny - 1), y, tramos: this.c.rasante.tramos, factor,
+      excluida: cantera ? (i, j) => cantera.hueco(i, j) : undefined,
+    });
+    if (!co) return;
+    this.corredor = co;
+    this.cifras.corredor = { celdas: co.celdas, muestras: co.muestras, ms: Math.round(co.ms), triangulos: 0, teselas: 0 };
+    console.info('[mapa3d] corredores de vías', this.cifras.corredor);
+  }
+
+  /** Arma, la primera vez que la tesela se ve de cerca, su parche fino y la malla completa con el hueco. */
+  private armarParche(t: Trozo): void {
+    const co = this.corredor!, g = this.c.terreno.geometry;
+    const posicion = g.getAttribute('position') as THREE.BufferAttribute;
+    const parche = geometriaCorredor(co, {
+      posicion, normal: g.getAttribute('normal') as THREE.BufferAttribute, uv: g.getAttribute('uv') as THREE.BufferAttribute,
+      cavidad: g.getAttribute('aCavidad') as THREE.BufferAttribute,
+    }, t.i0, t.i0 + t.anchas, t.j0, t.j0 + t.altas);
+    if (!parche) { t.parche = null; return; }
+    const completa = t.niveles[0]!, cantera = this.c.cantera;
+    const hueco = new THREE.BufferGeometry();
+    for (const nombre of Object.keys(completa.attributes)) hueco.setAttribute(nombre, completa.getAttribute(nombre));
+    hueco.setIndex(indiceSinCeldas(co, t.i0, t.i0 + t.anchas, t.j0, t.j0 + t.altas, cantera ? (i, j) => cantera.hueco(i, j) : undefined));
+    hueco.boundingSphere = completa.boundingSphere;
+    t.hueco = hueco;
+    const malla = new THREE.Mesh(parche, t.malla.material);
+    malla.receiveShadow = true;
+    malla.visible = false;
+    this.c.enCapa('terreno/parche de vías', malla);
+    t.parche = malla;
+    if (this.cifras.corredor) {
+      this.cifras.corredor.triangulos += parche.index!.count / 3;
+      this.cifras.corredor.teselas++;
+    }
+  }
+
   private tieneHueco(i0: number, i1: number, j0: number, j1: number): boolean {
     const cantera = this.c.cantera;
     if (!cantera) return false;
@@ -113,10 +181,17 @@ export class CapaTerrenoNiveles {
       const distancia = Math.max(0, completa.boundingSphere!.distanceToPoint(this.c.camara.position));
       let nivel = 0;
       while (nivel + 1 < ERRORES.length && ERRORES[nivel + 1] <= distancia * permitido) nivel++;
-      const g = t.niveles[nivel] ??= this.mallarNivel(t, nivel);
+      // ?aplanar: de cerca, la malla completa con el hueco de las celdas de las vías y, encima, el parche fino
+      const cerca = nivel === 0 && !!this.corredor && distancia < RADIO_CORREDOR;
+      if (cerca && t.parche === undefined) this.armarParche(t);
+      const g = cerca && t.parche ? t.hueco! : (t.niveles[nivel] ??= this.mallarNivel(t, nivel));
       if (t.malla.geometry !== g) t.malla.geometry = g;
       triangulos += g.index!.count / 3;
       porNivel[nivel]++;
+      if (t.parche) {
+        t.parche.visible = cerca;
+        if (cerca) triangulos += t.parche.geometry.index!.count / 3;
+      }
     }
     this.cifras.triangulos = triangulos;
     this.cifras.porNivel = porNivel;
@@ -232,7 +307,7 @@ export class CapaTerrenoNiveles {
     this.corte.abort();
     for (const f of this.fotos ?? []) f.imagen?.close();
     // las mallas de cada nivel que no están puestas en la escena: nadie más las suelta
-    for (const t of this.trozos ?? []) for (const g of t.niveles) g?.dispose();
+    for (const t of this.trozos ?? []) { for (const g of t.niveles) g?.dispose(); t.parche?.geometry.dispose(); t.hueco?.dispose(); }
     this.trozos = this.fotos = null;
   }
 }

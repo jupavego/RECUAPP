@@ -31,6 +31,11 @@ CLASES = {
 IDS_EXCLUIDOS = {1082917732, 1082917733, 1175551339, 1175551340}
 SERVICIO_DESCARTADO = {'parking_aisle', 'driveway', 'drive-through', 'emergency_access'}
 
+# Huecos de OSM que dejan un camino sin tocar la vía a la que llega: el extremo del camino (x, y en enteros de grado × K) se
+# lleva al vértice de la vía. Se aplica solo si ese extremo sigue ahí tras bajar los datos (si OSM ya lo corrigió, no hace nada).
+# E R La Holanda (Girardota): el sendero de la escuela terminaba a 6,6 m de la vía local y sus 49 nodos quedaban aislados.
+UNIONES = [((-7548036, 640433), (-7548035, 640439))]
+
 relieve = json.loads((RAIZ / f'public/data/mapa3d/relieve-{MUNICIPIO}.json').read_text(encoding='utf-8'))
 oeste, sur, este, norte = relieve['bbox']
 M_LON = 111320 * math.cos(math.radians((sur + norte) / 2))
@@ -143,6 +148,30 @@ for e in elementos:
         continue
     for tramo in recortar([(g['lon'], g['lat']) for g in e['geometry']]):
         vias.append([clase] + deltas(simplificar(tramo, 2.0)))
+
+
+def unir_extremos(filas, uniones, tol=1):
+    """Lleva el primer o el último vértice de un tramo (a menos de tol unidades de `origen`) a `destino`."""
+    hechas = 0
+    for origen, destino in uniones:
+        for fila in filas:
+            x, y, pts = fila[1], fila[2], [(fila[1], fila[2])]
+            for i in range(3, len(fila), 2):
+                x, y = x + fila[i], y + fila[i + 1]
+                pts.append((x, y))
+            for j in (0, len(pts) - 1):
+                if abs(pts[j][0] - origen[0]) <= tol and abs(pts[j][1] - origen[1]) <= tol and pts[j] != destino:
+                    pts[j] = destino
+                    fila[1:] = [pts[0][0], pts[0][1]] + [v for (ax, ay), (bx, by) in zip(pts, pts[1:]) for v in (bx - ax, by - ay)]
+                    hechas += 1
+                    break
+            else:
+                continue
+            break
+    return hechas
+
+
+print(f'uniones de extremos aplicadas: {unir_extremos(vias, UNIONES)} de {len(UNIONES)}')
 (SALIDA / f'vias-{MUNICIPIO}.json').write_text(json.dumps({'k': K, 'v': vias}, separators=(',', ':')), encoding='utf-8')
 print(f'vías: {len(vias)} (descartadas {descartadas} que no son calle ni camino)')
 

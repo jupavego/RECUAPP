@@ -8,6 +8,7 @@ import { filter, map } from 'rxjs/operators';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { esRecorrido } from './core/recorrido';
 import { ContadorVisitasService } from './core/services/contador-visitas.service';
+import { AnaliticaService } from './core/services/analitica.service';
 import { JuegoService } from './core/services/juego.service';
 import { AvisoLogroComponent } from './shared/components/aviso-logro/aviso-logro.component';
 
@@ -40,6 +41,8 @@ export class AppComponent {
 
   constructor() {
     inject(ContadorVisitasService).iniciar();
+    // estadísticas de uso: esperan a que se acepte el aviso de privacidad
+    inject(AnaliticaService).iniciar();
     // puntos y logros: arranca con la sesión (registra la visita del día y anuncia lo nuevo)
     inject(JuegoService);
 

@@ -1,0 +1,335 @@
+{
+ "Belmira": {
+  "dep": "Norte",
+  "alcalde": "Darcy Esteban Arboleda Rúa",
+  "para": "alcaldia@belmira-antioquia.gov.co",
+  "cc": []
+ },
+ "Ituango": {
+  "dep": "Norte",
+  "alcalde": "Javier de Jesús Parias Posso",
+  "para": "alcaldia@ituango-antioquia.gov.co",
+  "cc": []
+ },
+ "Valdivia": {
+  "dep": "Norte",
+  "alcalde": "Carlos Danober Molina Betancur",
+  "para": "alcaldia@valdivia-antioquia.gov.co",
+  "cc": []
+ },
+ "Cocorná": {
+  "dep": "Oriente",
+  "alcalde": "David Alejandro Gómez Hoyos",
+  "para": "alcaldia@cocorna-antioquia.gov.co",
+  "cc": [
+   "contactenos@cocorna-antioquia.gov.co"
+  ]
+ },
+ "Concepción": {
+  "dep": "Oriente",
+  "alcalde": "Adrián Henao Carvajal",
+  "para": "alcaldia@concepcion-antioquia.gov.co",
+  "cc": [
+   "planeacion@concepcion-antioquia.gov.co"
+  ]
+ },
+ "El Santuario": {
+  "dep": "Oriente",
+  "alcalde": "Martín Alberto Duque Gallo",
+  "para": "secretariageneralydegobierno@elsantuario-antioquia.gov.co",
+  "cc": []
+ },
+ "Titiribí": {
+  "dep": "Suroeste",
+  "alcalde": "Alex David Restrepo Salazar",
+  "para": "alcaldia@titiribi-antioquia.gov.co",
+  "cc": []
+ },
+ "Amagá": {
+  "dep": "Suroeste",
+  "alcalde": "Wilser Darío Molina Molina",
+  "para": "contactenos@amaga-antioquia.gov.co",
+  "cc": []
+ },
+ "Andes": {
+  "dep": "Suroeste",
+  "alcalde": "Germán Alexander Vélez Orozco",
+  "para": "alcaldia@andes-antioquia.gov.co",
+  "cc": []
+ },
+ "Hispania": {
+  "dep": "Suroeste",
+  "alcalde": "Orlando Arturo Marín Atehortua",
+  "para": "contactenos@hispania-antioquia.gov.co",
+  "cc": []
+ },
+ "Giraldo": {
+  "dep": "Occidente",
+  "alcalde": "María Camila Manco Suárez",
+  "para": "contactenos@giraldo-antioquia.gov.co",
+  "cc": []
+ },
+ "Anzá": {
+  "dep": "Occidente",
+  "alcalde": "Juan Guillermo Hincapié Figueroa",
+  "para": "alcaldia@anza-antioquia.gov.co",
+  "cc": []
+ },
+ "Armenia": {
+  "dep": "Occidente",
+  "alcalde": "Martha Libia Parra Gil",
+  "para": "contactenos@armenia-antioquia.gov.co",
+  "cc": [
+   "gobierno@armenia-antioquia.gov.co"
+  ]
+ },
+ "San Jerónimo": {
+  "dep": "Occidente",
+  "alcalde": "Donaldo Fernán Vivares Gallego",
+  "para": "contactenos@sanjeronimo-antioquia.gov.co",
+  "cc": []
+ },
+ "San Juan de Urabá": {
+  "dep": "Urabá",
+  "alcalde": "Julia Esperanza Medrano Coa",
+  "para": "contactenos@sanjuandeuraba-antioquia.gov.co",
+  "cc": []
+ },
+ "Tarazá": {
+  "dep": "Bajo Cauca",
+  "alcalde": "Yomer Fabián Álvarez Correa",
+  "para": "contactenos@taraza-antioquia.gov.co",
+  "cc": [
+   "gobierno@taraza-antioquia.gov.co",
+   "planeacion@taraza-antioquia.gov.co"
+  ]
+ },
+ "Barichara": {
+  "dep": "Santander",
+  "alcalde": "Milton Edilson Chaparro Jiménez",
+  "para": "secretariagobierno@barichara-santander.gov.co",
+  "cc": []
+ },
+ "Betulia (Santander)": {
+  "dep": "Santander",
+  "alcalde": "Harlley Delgado Martínez",
+  "para": "alcaldia@betulia-santander.gov.co",
+  "cc": []
+ },
+ "Bolívar": {
+  "dep": "Santander",
+  "alcalde": "Roniver Raúl Pérez Galeano",
+  "para": "alcaldia@bolivar-santander.gov.co",
+  "cc": [
+   "secretariadeplaneacion@bolivar-santander.gov.co"
+  ]
+ },
+ "Cepitá": {
+  "dep": "Santander",
+  "alcalde": "Pedro Pablo Carreño Quiñónez",
+  "para": "alcaldia@cepita-santander.gov.co",
+  "cc": []
+ },
+ "Cerrito": {
+  "dep": "Santander",
+  "alcalde": "Luis Felipe Rivera Carvajal",
+  "para": "secre.general@cerrito-santander.gov.co",
+  "cc": []
+ },
+ "Confines": {
+  "dep": "Santander",
+  "alcalde": "Josué Efraín Gómez Medina",
+  "para": "gobierno@confines-santander.gov.co",
+  "cc": []
+ },
+ "Guapotá": {
+  "dep": "Santander",
+  "alcalde": "Edisson Arley Cortés Vallejo",
+  "para": "alcaldia@guapota-santander.gov.co",
+  "cc": []
+ },
+ "Guavatá": {
+  "dep": "Santander",
+  "alcalde": "José Joaquín Cubides Ariza",
+  "para": "alcaldia@guavata-santander.gov.co",
+  "cc": []
+ },
+ "Macaravita": {
+  "dep": "Santander",
+  "alcalde": "Sergio Andrés Vásquez Páez",
+  "para": "sec.gobierno@macaravita-santander.gov.co",
+  "cc": []
+ },
+ "Ocamonte": {
+  "dep": "Santander",
+  "alcalde": "Sergio Andrés Chacón Reyes",
+  "para": "secretariadegobierno@ocamonte-santander.gov.co",
+  "cc": []
+ },
+ "Oiba": {
+  "dep": "Santander",
+  "alcalde": "Elkin Alfonso Reyes Plata",
+  "para": "secretariageneral@oiba-santander.gov.co",
+  "cc": []
+ },
+ "Onzaga": {
+  "dep": "Santander",
+  "alcalde": "Juan Fernando Cáceres Navas",
+  "para": "contactenos@onzaga-santander.gov.co",
+  "cc": []
+ },
+ "Puente Nacional": {
+  "dep": "Santander",
+  "alcalde": "Yicela Pardo Martínez",
+  "para": "gobierno@puentenacional-santander.gov.co",
+  "cc": []
+ },
+ "Puerto Parra": {
+  "dep": "Santander",
+  "alcalde": "Diectesen Téllez Cadavid",
+  "para": "alcaldia@puertoparra-santander.gov.co",
+  "cc": []
+ },
+ "Sabana de Torres": {
+  "dep": "Santander",
+  "alcalde": "Dario Buchenicow Caballero Chiquillo",
+  "para": "contactenos@sabanadetorres-santander.gov.co",
+  "cc": []
+ },
+ "San Vicente de Chucurí": {
+  "dep": "Santander",
+  "alcalde": "Óscar Mauricio Sanmiguel Rodríguez",
+  "para": "contactenos@sanvicentedechucuri-santander.gov.co",
+  "cc": [
+   "gobierno@sanvicentedechucuri-santander.gov.co"
+  ]
+ },
+ "Santa Helena del Opón": {
+  "dep": "Santander",
+  "alcalde": "Alexis Parra Rodríguez",
+  "para": "contactenos@santahelenadelopon-santander.gov.co",
+  "cc": [
+   "gobierno@santahelenadelopon-santander.gov.co"
+  ]
+ },
+ "Maripí": {
+  "dep": "Boyacá",
+  "alcalde": "Miller Fair Romero Murcia",
+  "para": "alcaldia@maripi-boyaca.gov.co",
+  "cc": [
+   "desarrollosocial@maripi-boyaca.gov.co"
+  ]
+ },
+ "Agua de Dios": {
+  "dep": "Cundinamarca",
+  "alcalde": "Eliana Andrea Manzanares Góngora",
+  "para": "alcaldia@aguadedios-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Anapoima": {
+  "dep": "Cundinamarca",
+  "alcalde": "Camilo Andrés Ferro Calderón",
+  "para": "alcaldia@anapoima-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Cajicá": {
+  "dep": "Cundinamarca",
+  "alcalde": "Fabiola Jacome Rincón",
+  "para": "ventanillapqrs-alcaldia@cajica.gov.co",
+  "cc": []
+ },
+ "Chía": {
+  "dep": "Cundinamarca",
+  "alcalde": "Leonardo Donoso Ruiz",
+  "para": "contactenos@chia.gov.co",
+  "cc": []
+ },
+ "Gachetá": {
+  "dep": "Cundinamarca",
+  "alcalde": "Daniel Orlando Beltrán Beltrán",
+  "para": "alcaldia@gacheta-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Girardot": {
+  "dep": "Cundinamarca",
+  "alcalde": "Salomón Said Arias",
+  "para": "atencionalciudadano@girardot-cundinamarca.gov.co",
+  "cc": []
+ },
+ "La Calera": {
+  "dep": "Cundinamarca",
+  "alcalde": "Juan Carlos Hernández Arevalo",
+  "para": "contactenos@lacalera-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Mosquera": {
+  "dep": "Cundinamarca",
+  "alcalde": "Nelson Hernán Parra Laguna",
+  "para": "contactenos@mosquera-cundinamarca.gov.co",
+  "cc": [
+   "secretariadeeducacion@mosquera-cundinamarca.gov.co"
+  ]
+ },
+ "Nocaima": {
+  "dep": "Cundinamarca",
+  "alcalde": "William Alejandro Matiz Flórez",
+  "para": "alcaldia@nocaima-cundinamarca.gov.co",
+  "cc": [
+   "desarrollosocial@nocaima-cundinamarca.gov.co"
+  ]
+ },
+ "Quetame": {
+  "dep": "Cundinamarca",
+  "alcalde": "Elizabeth Sabogal Velásquez",
+  "para": "alcaldia@quetame-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Sesquilé": {
+  "dep": "Cundinamarca",
+  "alcalde": "Elsa Quintero Martínez",
+  "para": "ventanillaunica@sesquile-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Simijaca": {
+  "dep": "Cundinamarca",
+  "alcalde": "Johana Monzón Murcia",
+  "para": "alcaldia@simijaca-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Tenjo": {
+  "dep": "Cundinamarca",
+  "alcalde": "Iván Nemocón Espinosa",
+  "para": "alcalde@tenjo-cundinamarca.gov.co",
+  "cc": [
+   "contactenos@tenjo-cundinamarca.gov.co"
+  ]
+ },
+ "Ubaque": {
+  "dep": "Cundinamarca",
+  "alcalde": "Joanianny Garzón Aguas",
+  "para": "alcaldia@ubaque-cundinamarca.gov.co",
+  "cc": [
+   "secretariadesarrollo@ubaque-cundinamarca.gov.co"
+  ]
+ },
+ "Villeta": {
+  "dep": "Cundinamarca",
+  "alcalde": "Bernardo Olaya Triana",
+  "para": "contactenos@villeta-cundinamarca.gov.co",
+  "cc": []
+ },
+ "Filadelfia": {
+  "dep": "Caldas",
+  "alcalde": "Willian Jairo Noreña Vasquez",
+  "para": "alcaldia@filadelfia-caldas.gov.co",
+  "cc": [
+   "contactenos@filadelfia-caldas.gov.co"
+  ]
+ },
+ "Supía": {
+  "dep": "Caldas",
+  "alcalde": "Hector Mauricio Torres Alvarez",
+  "para": "contactenos@supia-caldas.gov.co",
+  "cc": []
+ }
+}

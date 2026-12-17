@@ -4,11 +4,12 @@ Fuente única: envios.json (un renglón por municipio). Al actualizar basta con 
 renglón `estado`, `fecha_envio`, `hora`, `radicado`, `novedad` y `accion`; este script recalcula
 `llamar` (8 días hábiles) y `vence` (15 días hábiles, Ley 1755 de 2015) y escribe tablero.html.
 
-Estados: Reunión agendada, Respondido, Radicado, Datos enviados, Rebote parcial, Enviado,
+Estados: Reunión agendada, Respondido, Radicado, Datos enviados, Rebote parcial, Rebote total, Enviado,
 Borrador, Sin propuesta. Un borrador puede llevar `fecha_prevista` (AAAA-MM-DD) para estimar sus
 plazos; una reunión va en `reunion` como "AAAA-MM-DD HH:MM" y sale en Próximas fechas.
 
-El mapa usa croquis.json (Antioquia, Santander, Boyacá, Cundinamarca, Caldas, Risaralda y Quindío, ver generar_croquis.py y generar_croquis_santander.py); los nombres que
+El mapa usa croquis.json (Antioquia, Santander, Boyacá, Cundinamarca, Caldas, Risaralda, Quindío, Tolima, Valle del Cauca,
+Córdoba, Sucre, Bolívar, Cesar y Norte de Santander; ver generar_croquis.py y generar_croquis_santander.py); los nombres que
 allí van distinto se cruzan con ALIAS.
 
 Uso:  python -I generar_tablero.py [--corte "3 de diciembre de 2026"]
@@ -28,12 +29,17 @@ ALIAS = {'Carolina del Príncipe': 'Carolina', 'San Andrés de Cuerquia': 'San A
          'San Pedro de los Milagros': 'San Pedro', 'El Retiro': 'Retiro'}
 
 
+# Nombres cortos de la campaña fuera de Antioquia que en el croquis van con su nombre oficial.
+ALIAS_DEPTO = {'Ubaté': 'Villa de San Diego de Ubaté'}
+
 # Código DANE de cada departamento fuera de Antioquia: sus siluetas van en croquis.json como «DANE:NOMBRE».
-DANE_DEPTO = {'Santander': '68', 'Boyacá': '15', 'Cundinamarca': '25', 'Caldas': '17', 'Risaralda': '66', 'Quindío': '63'}
+DANE_DEPTO = {'Santander': '68', 'Boyacá': '15', 'Cundinamarca': '25', 'Caldas': '17', 'Risaralda': '66', 'Quindío': '63',
+              'Tolima': '73', 'Valle del Cauca': '76', 'Córdoba': '23', 'Sucre': '70', 'Bolívar': '13', 'Cesar': '20',
+              'Norte de Santander': '54'}
 
 
 # Estados en los que la alcaldía ya respondió: no se cuentan plazos de llamada ni de vencimiento.
-SIN_PLAZO = {'Respondido', 'Reunión agendada'}
+SIN_PLAZO = {'Respondido', 'Reunión agendada', 'Rebote total'}
 
 
 def habiles(desde, n):
@@ -74,7 +80,8 @@ def main():
     for r in rows:
         dep = r.get('departamento', 'Antioquia')
         if dep in DANE_DEPTO:
-            k = DANE_DEPTO[dep] + ':' + clave(r['municipio'].replace(f' ({dep})', ''))
+            base = r['municipio'].replace(f' ({dep})', '')
+            k = DANE_DEPTO[dep] + ':' + clave(ALIAS_DEPTO.get(base, base))
         else:
             k = clave(ALIAS.get(r['municipio'], r['municipio']))
         if k in croquis['municipios']:

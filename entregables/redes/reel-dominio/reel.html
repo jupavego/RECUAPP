@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECUAPP · reel recuaapp.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Inter:wght@700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #06140A; color: #F5F0EA; font: 600 15px Inter, system-ui, sans-serif; }
+  .vista { min-height: 100vh; display: grid; place-items: center; gap: 12px; padding: 16px 0; }
+  canvas { display: block; height: min(86vh, 1920px); aspect-ratio: 9 / 16; border-radius: 14px; box-shadow: 0 20px 60px -20px #000; }
+  .grabar canvas { height: auto; border-radius: 0; box-shadow: none; }
+  .grabar .vista { padding: 0; }
+  button { font: 700 15px Inter, sans-serif; color: #02300E; background: #C6F06A; border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .grabar button { display: none; }
+</style>
+</head>
+<body>
+<div class="vista">
+  <canvas id="reel" width="1080" height="1920" role="img" aria-label="Reel: el mapa de Girardota se dibuja calle por calle y aparece la dirección recuaapp.com"></canvas>
+  <button type="button" id="play">▶ Reproducir con música</button>
+</div>
+<audio id="audio" src="audio-reel.m4a" preload="auto"></audio>
+<script>
+const P = new URLSearchParams(location.search);
+const GRABAR = P.has('grabar');
+if (GRABAR) document.body.classList.add('grabar');
+const FPS = 30, W = 1080, H = 1920;
+const LIMA = '#C6F06A', BLANCO = '#FFFFFF';
+const lienzo = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const fuera = x => 1 - Math.pow(1 - lim(x), 3);           // ease-out cúbico
+const tramo = (t, t0, d) => lim((t - t0) / d);
+
+let D, G, CAPAS, REEL, X, GRAB, HALO, LOMA_LARGOS;
+
+function largo(el) {
+  let L = 0;
+  for (let i = 5; i < el.length; i += 2) L += Math.hypot(el[i] - el[i - 2], el[i + 1] - el[i - 1]);
+  if (el[2]) L += Math.hypot(el[3] - el[el.length - 2], el[4] - el[el.length - 1]);
+  return L;
+}
+function ruta(el) {
+  const p = new Path2D(); p.moveTo(el[3], el[4]);
+  for (let i = 5; i < el.length; i += 2) p.lineTo(el[i], el[i + 1]);
+  if (el[2]) p.closePath();
+  return p;
+}
+
+function preparar() {
+  CAPAS = D.capas.map(c => {
+    const cache = lienzo(), trabajo = lienzo();
+    const els = c.el.map(e => ({ t0: e[0], fin: e[0] + e[1], dur: e[1], p: ruta(e), L: largo(e) }));
+    for (const ctx of [cache.getContext('2d'), trabajo.getContext('2d')]) {
+      ctx.strokeStyle = D.tinta; ctx.lineWidth = c.ancho; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    }
+    return { ...c, els, cache, trabajo, listos: 0, cx: cache.getContext('2d'), tx: trabajo.getContext('2d') };
+  });
+  REEL = document.getElementById('reel'); X = REEL.getContext('2d');
+  GRAB = lienzo(); HALO = lienzo();
+  // largo de cada anillo del logo (en sus unidades), para dibujarlos como un trazo de pluma
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.style.position = 'absolute'; svg.style.width = 0;
+  document.body.appendChild(svg);
+  LOMA_LARGOS = D.loma.map(d => { const p = document.createElementNS(svg.namespaceURI, 'path'); p.setAttribute('d', d); svg.appendChild(p); return p.getTotalLength(); });
+}
+
+/** Dibuja en la capa `c` todo lo que ya está en pantalla en el instante t (lo terminado queda horneado en su caché). */
+function capaEn(c, t) {
+  if (t < c.ultimo) { c.cx.clearRect(0, 0, W, H); c.listos = 0; }   // se volvió atrás (vista previa): rehacer
+  c.ultimo = t;
+  while (c.listos < c.els.length && c.els[c.listos].fin <= t) { const e = c.els[c.listos++]; c.cx.setLineDash([]); c.cx.stroke(e.p); }
+  const x = c.tx; x.clearRect(0, 0, W, H); x.drawImage(c.cache, 0, 0);
+  for (let i = c.listos; i < c.els.length; i++) {
+    const e = c.els[i]; if (e.t0 > t) continue;
+    const k = lim((t - e.t0) / e.dur);
+    if (k >= 1) { x.setLineDash([]); } else { x.setLineDash([e.L * k, e.L + 2]); }
+    x.stroke(e.p);
+  }
+  x.setLineDash([]);
+  return c.trabajo;
+}
+
+// ── geometría del logo (igual que la foto de perfil, centrada en el parque) ──
+const LADO = W * .36, CX = 540, CY = 760, S = W * .1;
+function enAnillos(x) { x.translate(CX - LADO / 2, CY - LADO / 2); x.scale(LADO / 74, LADO / 74); x.translate(-13, -13); }
+const Y_NOMBRE = CY + LADO / 2 + S * 1.45, Y_DOMINIO = Y_NOMBRE + 168, Y_CHIP = Y_DOMINIO + 98, Y_ARRIBA_BASE = 330;
+
+// Teasers: cuadros fijos del mismo reel con textos propios (?teaser=1, 2 o 3). Cada uno abre una curiosidad que el reel cierra.
+const TEASERS = {
+  1: { t: 5.0, sinLogo: true,
+       arriba: [{ t: 'Algo se está dibujando | en Girardota.', resalta: [3] }] },
+  2: { t: 10.5, sinLogo: true,
+       arriba: [{ t: 'Cada casa tiene su dirección.', resalta: [4] },
+                { t: '¿Y la de RECUAPP?', resalta: [3], y: 900, tam: 112 }] },
+  3: { t: 14.2,
+       arriba: [{ t: '¿Qué letras faltan?', resalta: [2] }],
+       dominio: { entra: -10, huecos: [4, 5] } },
+  // portada del reel (primer cuadro del video y carátula): todo dentro del recorte 3:4 del perfil (y 240–1680)
+  portada: { t: 16.0, doble_a: -10,
+       arriba: [{ t: 'Estrenamos dirección', resalta: [1], y: 420, tam: 84 }],
+       dominio: { entra: -10 } },
+};
+function aplicarTeaser(n) {
+  const T = TEASERS[n], g = D.guion;
+  g.arriba = T.arriba.map(a => ({ entra: -10, sale: 999, ...a }));
+  g.doble_a = g.regreso = 999; g.ruta.entra = 999;
+  if (T.sinLogo) { g.anillos = g.nombre = 999; g.dominio.entra = 999; }
+  if (T.dominio) Object.assign(g.dominio, T.dominio);
+  if (T.doble_a !== undefined) g.doble_a = T.doble_a;
+  return T.t;
+}
+
+function fuente(x, peso, tam, fam, esp = 0) { x.font = `${peso} ${tam}px ${fam}`; x.letterSpacing = (esp * tam) + 'px'; }
+
+/** Texto de arriba: palabras que suben una tras otra; las resaltadas en lima. Devuelve las cajas para el halo. */
+function textoArriba(x, h, a, t) {
+  if (t < a.entra || t > a.sale + .25) return;
+  const salida = 1 - tramo(t, a.sale, .25);
+  const tam = a.tam || 74; fuente(x, 800, tam, 'Nunito'); fuente(h, 800, tam, 'Nunito'); h.lineWidth = tam * .36;
+  const Y_ARRIBA = a.y || Y_ARRIBA_BASE;
+  const pals = a.t.split(' '), esp = x.measureText(' ').width, maxW = 920;
+  const lineas = [[]]; let ancho = 0;
+  pals.forEach((p, i) => {
+    if (p === '|') { lineas.push([]); ancho = 0; return; }   // salto de línea a mano
+    const w = x.measureText(p).width;
+    if (ancho + w > maxW && lineas[lineas.length - 1].length) { lineas.push([]); ancho = 0; }
+    lineas[lineas.length - 1].push({ p, w, i }); ancho += w + esp;
+  });
+  lineas.forEach((ln, j) => {
+    const total = ln.reduce((m, q) => m + q.w, 0) + esp * (ln.length - 1);
+    let px = W / 2 - total / 2; const y = Y_ARRIBA + j * tam * 1.12 - (lineas.length - 1) * tam * .56;
+    ln.forEach(q => {
+      const k = fuera(tramo(t, a.entra + q.i * .07, .22)) * salida;
+      if (k > 0) {
+        const dy = (1 - k) * 26 - (1 - salida) * 10;
+        x.globalAlpha = k; x.fillStyle = a.resalta.includes(q.i) ? LIMA : BLANCO; x.fillText(q.p, px, y + dy);
+        h.globalAlpha = k; h.strokeText(q.p, px, y + dy); h.fillText(q.p, px, y + dy);
+      }
+      px += q.w + esp;
+    });
+  });
+  x.globalAlpha = h.globalAlpha = 1;
+}
+
+/** Dominio que se escribe letra a letra; luego encoge para dejar entrar «/girardota». */
+function dominio(x, h, t) {
+  const g = D.guion, d = g.dominio, r = g.ruta;
+  if (t < d.entra) return;
+  const encoge = fuera(tramo(t, r.entra - .05, .4));
+  const tam = 112 + (70 - 112) * encoge;
+  fuente(x, 800, tam, 'Nunito', .02); fuente(h, 800, tam, 'Nunito', .02);
+  const completo = d.texto + r.texto;
+  const wDom = x.measureText(d.texto).width, wTodo = x.measureText(completo).width;
+  let px = W / 2 - (wDom + (wTodo - wDom) * encoge) / 2;
+  const letras = [...d.texto].map((c, i) => ({ c, t0: d.entra + i * d.paso, lima: d.resalta.includes(i), aa: d.resalta.includes(i) }))
+    .concat([...r.texto].map((c, i) => ({ c, t0: r.entra + .15 + i * r.paso, lima: true })));
+  for (const l of letras) {
+    const w = x.measureText(l.c).width;
+    if (d.huecos && d.huecos.includes(letras.indexOf(l)) && t >= l.t0) {
+      // letra escondida: raya para llenar, en lima, sobre la línea base
+      const bw = w * .8, bh = tam * .085, bx = px + (w - bw) / 2, by = Y_DOMINIO + tam * .03;
+      x.save(); x.fillStyle = LIMA; x.beginPath(); x.roundRect(bx, by, bw, bh, bh / 2); x.fill(); x.restore();
+      h.save(); h.beginPath(); h.roundRect(bx - 10, by - 10, bw + 20, bh + 20, bh); h.fill(); h.restore();
+      px += w; continue;
+    }
+    if (t >= l.t0) {
+      const pop = 1 - fuera(tramo(t, l.t0, .14));
+      let esc = 1 + .28 * pop;
+      if (l.aa) for (const tb of [g.doble_a, g.doble_a + g.pulso, g.doble_a + 2 * g.pulso]) if (t >= tb) esc = Math.max(esc, 1 + .2 * (1 - fuera(tramo(t, tb, .3))));
+      x.save(); x.translate(px + w / 2, Y_DOMINIO); x.scale(esc, esc);
+      x.globalAlpha = lim((t - l.t0) / .06); x.fillStyle = l.lima ? LIMA : BLANCO; x.fillText(l.c, -w / 2, 0); x.restore();
+      h.save(); h.translate(px + w / 2, Y_DOMINIO); h.scale(esc, esc); h.strokeText(l.c, -w / 2, 0); h.fillText(l.c, -w / 2, 0); h.restore();
+    }
+    px += w;
+  }
+  // cursor mientras se escribe
+  const escribiendo = (t < d.entra + d.texto.length * d.paso + .2) || (t >= r.entra && t < r.entra + .15 + r.texto.length * r.paso + .2);
+  if (escribiendo && Math.floor(t * 4) % 2 === 0) { x.fillStyle = LIMA; x.fillRect(px + 6, Y_DOMINIO - tam * .72, Math.max(4, tam * .06), tam * .8); }
+}
+
+function chip(x, h, t) {
+  const t0 = D.guion.doble_a; if (t < t0) return;
+  const k = fuera(tramo(t, t0, .25)), txt = 'CON DOBLE A';
+  fuente(x, 700, 38, 'Inter', .14); const w = x.measureText(txt).width - .14 * 38, pw = w + 64, ph = 70;
+  x.save(); x.translate(W / 2, Y_CHIP); x.scale(.85 + .15 * k, .85 + .15 * k); x.globalAlpha = k;
+  x.fillStyle = LIMA; x.beginPath(); x.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); x.fill();
+  x.fillStyle = '#02300E'; x.textBaseline = 'middle'; x.fillText(txt, -w / 2, 2); x.restore();
+  h.save(); h.globalAlpha = k; h.beginPath(); h.roundRect(W / 2 - pw / 2 - 10, Y_CHIP - ph / 2 - 10, pw + 20, ph + 20, ph); h.fill(); h.restore();
+}
+
+function render(t) {
+  const g = D.guion;
+  // 1. grabado: cada capa con su opacidad, sobre un lienzo propio (así las uniones de los trazos no se suman)
+  const gx = GRAB.getContext('2d'); gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, W, H);
+  for (const c of CAPAS) { const lz = capaEn(c, t); gx.globalAlpha = c.alfa; gx.drawImage(lz, 0, 0); }
+  // destello de las casas recién dibujadas
+  for (const c of CAPAS) if (c.destello) {
+    gx.strokeStyle = D.tinta; gx.lineWidth = c.ancho * 1.4; gx.lineJoin = 'round';
+    for (let i = Math.max(0, c.listos - 400); i < c.els.length; i++) {
+      const e = c.els[i]; if (e.t0 > t) continue;
+      const k = 1 - tramo(t, e.fin, .5); if (k <= 0 || t < e.fin) continue;
+      gx.globalAlpha = c.destello * k; gx.stroke(e.p);
+    }
+  }
+  gx.globalAlpha = 1;
+  // 2. el grabado se abre alrededor del logo cuando este llega
+  const m = fuera(tramo(t, g.anillos - .2, .9));
+  if (m > 0) {
+    gx.globalCompositeOperation = 'destination-out';
+    const r = gx.createRadialGradient(CX, CY, 0, CX, CY, 351);
+    r.addColorStop(0, `rgba(0,0,0,${.45 * m})`); r.addColorStop(.52, `rgba(0,0,0,${.2 * m})`); r.addColorStop(1, 'rgba(0,0,0,0)');
+    gx.fillStyle = r; gx.fillRect(0, 0, W, H);
+  }
+  // 3. halo: lo que va encima (anillos, nombre, textos) borra el grabado a su alrededor
+  const hx = HALO.getContext('2d'); hx.clearRect(0, 0, W, H);
+  hx.strokeStyle = hx.fillStyle = '#000'; hx.lineCap = hx.lineJoin = 'round';
+  // 4. foto: fondo, grabado (late con el bombo) y encima el logo y los textos
+  const f = X.createLinearGradient(0, 0, 0, H); f.addColorStop(0, D.fondo[0]); f.addColorStop(1, D.fondo[1]);
+  X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; X.fillStyle = f; X.fillRect(0, 0, W, H);
+  const capaTextos = lienzo(), tx = capaTextos.getContext('2d'); tx.textBaseline = 'alphabetic';
+  hx.lineWidth = 26;
+  for (const a of g.arriba) textoArriba(tx, hx, a, t);
+  // anillos con pluma
+  const tA = g.anillos;
+  if (t >= tA) {
+    for (const ctx of [tx, hx]) { ctx.save(); enAnillos(ctx); }
+    const grad = tx.createLinearGradient(14, 86, 86, 14);
+    D.anillos.forEach((c, i) => grad.addColorStop(i / (D.anillos.length - 1), c));
+    tx.strokeStyle = grad; tx.lineWidth = 2.1; tx.lineCap = tx.lineJoin = 'round';
+    hx.lineWidth = 2.1 + 2.6 * 2;
+    D.loma.forEach((d, i) => {
+      const k = fuera(tramo(t, tA + i * .16, 1.0)); if (k <= 0) return;
+      const L = LOMA_LARGOS[i], p = new Path2D(d);
+      for (const ctx of [tx, hx]) { ctx.setLineDash(k < 1 ? [L * k, L + 1] : []); ctx.stroke(p); ctx.setLineDash([]); }
+    });
+    tx.restore(); hx.restore();
+  }
+  // nombre bajo los anillos
+  if (t >= g.nombre) {
+    const k = fuera(tramo(t, g.nombre, .3));
+    for (const ctx of [tx, hx]) fuente(ctx, 800, S, 'Nunito', .06);
+    const w = tx.measureText('RECUAPP').width - .06 * S;
+    tx.globalAlpha = k; tx.fillStyle = BLANCO; tx.fillText('RECUAPP', W / 2 - w / 2, Y_NOMBRE + (1 - k) * 18); tx.globalAlpha = 1;
+    hx.globalAlpha = k; hx.lineWidth = 24; hx.strokeText('RECUAPP', W / 2 - w / 2, Y_NOMBRE); hx.fillText('RECUAPP', W / 2 - w / 2, Y_NOMBRE); hx.globalAlpha = 1;
+  }
+  hx.lineWidth = 24;
+  dominio(tx, hx, t);
+  chip(tx, hx, t);
+  // el halo se aplica difuminado sobre el grabado
+  gx.globalCompositeOperation = 'destination-out'; gx.filter = 'blur(5px)'; gx.drawImage(HALO, 0, 0); gx.filter = 'none';
+  gx.globalCompositeOperation = 'source-over';
+  // latido con el bombo (no en el compás de respiro) y destello al volver el drop
+  let pulso = 1;
+  if (t >= g.drop && !(t >= g.pausa_pulso[0] && t < g.pausa_pulso[1])) {
+    const tb = g.drop + Math.floor((t - g.drop) / g.pulso) * g.pulso;
+    pulso = 1 + .007 * Math.exp(-(t - tb) / .13);
+  }
+  // destello en el drop y cuando el drop vuelve
+  let brillo = 1;
+  for (const [t0, a] of [[g.drop, .5], [g.regreso, .35]]) if (t >= t0) brillo = Math.max(brillo, 1 + a * Math.exp(-(t - t0) / .45));
+  X.save(); X.translate(CX, CY); X.scale(pulso, pulso); X.translate(-CX, -CY);
+  X.drawImage(GRAB, 0, 0);
+  if (brillo > 1.01) { X.globalAlpha = brillo - 1; X.globalCompositeOperation = 'lighter'; X.drawImage(GRAB, 0, 0); }
+  X.restore();
+  X.globalAlpha = 1; X.globalCompositeOperation = 'source-over';
+  X.drawImage(capaTextos, 0, 0);
+  // fundido de entrada desde el fondo (primer cuadro limpio) y de salida al final
+  const negro = Math.max(1 - tramo(t, 0, .25), tramo(t, g.fin - .35, .35));
+  if (negro > 0) { X.globalAlpha = negro * .85; X.fillStyle = D.fondo[1]; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
+}
+
+async function iniciar() {
+  D = await fetch('reel-datos.json').then(r => r.json());
+  await Promise.all(['800 74px Nunito', '800 112px Nunito', '700 30px Inter'].map(f => document.fonts.load(f)));
+  preparar();
+  const t = P.get('teaser') ? aplicarTeaser(P.get('teaser')) : parseFloat(P.get('t'));
+  if (!isNaN(t)) {
+    // un solo cuadro (para revisar): las capas se hornean en orden hasta t y luego se dibuja ese instante
+    for (let s = 0; s < t; s += 1 / FPS) for (const c of CAPAS) capaEn(c, s);
+    render(t); document.body.dataset.listo = '1'; return;
+  }
+  if (GRABAR) {
+    const n = Math.ceil(D.guion.fin * FPS);
+    for (let i = 0; i < n; i++) {
+      render(i / FPS);
+      const blob = await new Promise(r => REEL.toBlob(r, 'image/png'));
+      await fetch(`/cuadro/${i}`, { method: 'POST', body: blob });
+    }
+    await fetch('/fin', { method: 'POST' });
+    return;
+  }
+  const audio = document.getElementById('audio');
+  render(0);
+  document.getElementById('play').onclick = () => { audio.currentTime = 0; audio.play(); };
+  // el audio trae medio segundo de más al inicio (la portada del video)
+  const bucle = () => { render(Math.max(0, audio.currentTime - .5)); requestAnimationFrame(bucle); };
+  bucle();
+}
+iniciar();
+</script>
+</body>
+</html>

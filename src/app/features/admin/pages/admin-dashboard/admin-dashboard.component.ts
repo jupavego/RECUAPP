@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { AdminService, AdminStats } from '../../services/admin.service';
 import { ContadorVisitasService, ResumenVisitas } from '../../../../core/services/contador-visitas.service';
+import { AnaliticaService, Conteo, ResumenUso } from '../../../../core/services/analitica.service';
 import { EstadoMensaje, MOTIVOS, Mensaje, MensajesService, ResumenSecretaria } from '../../../../core/services/mensajes.service';
 
 @Component({
@@ -20,6 +21,7 @@ export class AdminDashboardComponent implements OnInit {
 
   private contador = inject(ContadorVisitasService);
   private mensajesSrv = inject(MensajesService);
+  private analitica = inject(AnaliticaService);
 
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
@@ -50,6 +52,53 @@ export class AdminDashboardComponent implements OnInit {
   stats   = signal<AdminStats | null>(null);
   visitas = signal<ResumenVisitas | null>(null);
   loading = signal(true);
+
+  /** estadísticas de uso (029_eventos_uso.sql); null si la migración aún no está aplicada */
+  uso = signal<ResumenUso | null>(null);
+  diasUso = signal(30);
+  readonly opcionesDias = [7, 30, 90];
+
+  /** cada desglose como lista de barras horizontales, en proporción a su mayor valor */
+  desgloses = computed(() => {
+    const u = this.uso();
+    if (!u) return [];
+    const g = (titulo: string, lista: Conteo[], unidad: string) => {
+      const val = (c: Conteo) => c.visitantes ?? c.vistas ?? c.veces ?? 0;
+      const max = Math.max(1, ...lista.map(val));
+      return { titulo, unidad, items: lista.map(c => ({ nombre: c.nombre ?? '—', valor: val(c), pct: Math.round(val(c) / max * 100) })) };
+    };
+    return [
+      g('Páginas más vistas', u.porPagina, 'vistas'),
+      g('De dónde llegan', u.porOrigen, 'visitantes'),
+      g('Dispositivo', u.porDispositivo, 'visitantes'),
+      g('Navegador', u.porNavegador, 'visitantes'),
+      g('Sistema operativo', u.porSistema, 'visitantes'),
+      g('Idioma', u.porIdioma, 'visitantes'),
+      g('Ancho de pantalla (px)', u.porPantalla, 'visitantes'),
+      g('Mapa 3D · acciones', u.mapaAcciones.map(a => ({ ...a, nombre: NOMBRE_ACCION[a.nombre] ?? a.nombre })), 'veces'),
+      g('Mapa 3D · zonas más tocadas', u.mapaZonas, 'veces'),
+      g('Mapa 3D · iconos más abiertos', u.mapaIconos, 'veces'),
+      g('Mapa 3D · capas de la leyenda', u.mapaCapas, 'veces'),
+    ].filter(x => x.items.length);
+  });
+
+  barrasHora = computed(() => {
+    const h = this.uso()?.porHora ?? [];
+    const max = Math.max(1, ...h.map(x => x.vistas));
+    return h.map(x => ({ ...x, alto: Math.round(x.vistas / max * 100) }));
+  });
+
+  barrasUso = computed(() => {
+    const d = this.uso()?.porDia ?? [];
+    const max = Math.max(1, ...d.map(x => x.vistas));
+    return d.map((x, i) => ({ ...x, alto: Math.round(x.vistas / max * 100), fecha: i === d.length - 1 ? 'hoy' : fechaCorta(x.dia) }));
+  });
+
+  async cambiarDiasUso(dias: number): Promise<void> {
+    if (this.diasUso() === dias) return;
+    this.diasUso.set(dias);
+    this.uso.set(await this.analitica.resumen(dias));
+  }
   // Al entrar aquí como admin, este navegador ya quedó fuera del contador.
   excluido = signal(this.contador.excluido);
 
@@ -76,10 +125,11 @@ export class AdminDashboardComponent implements OnInit {
     const q = this.route.snapshot.queryParamMap.get('mensajes');
     if (q === 'nuevo' || q === 'leido' || q === 'respondido') this.filtroEstado.set(q);
 
-    const [stats, visitas] = await Promise.all([
-      this.adminService.getStats(), this.contador.resumen(), this.cargarMensajes(), this.cargarResumen(),
+    const [stats, visitas, uso] = await Promise.all([
+      this.adminService.getStats(), this.contador.resumen(), this.analitica.resumen(this.diasUso()), this.cargarMensajes(), this.cargarResumen(),
     ]);
     this.stats.set(stats);
+    this.uso.set(uso);
     this.visitas.set(visitas);
     this.excluido.set(this.contador.excluido);
     this.loading.set(false);
@@ -145,6 +195,10 @@ export class AdminDashboardComponent implements OnInit {
     }
   }
 }
+
+const NOMBRE_ACCION: Record<string, string> = {
+  mapa3d_aislar: 'Aislar una zona (doble clic)', mapa3d_zona: 'Elegir una zona', mapa3d_icono: 'Abrir un icono', mapa3d_capa: 'Encender o apagar una capa',
+};
 
 /** '2026-11-03' → '3 nov' (sin pasar por zona horaria) */
 function fechaCorta(iso: string): string {

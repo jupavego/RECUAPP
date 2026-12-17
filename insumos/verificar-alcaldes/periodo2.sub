@@ -1,0 +1,20 @@
+Trabajo 20261216-203209-planes-periodo2-62fe en cola; salida en C:\Users\jo\Desktop\JP\TRADINGBOT\v2\data\jobs\out\20261216-203209-planes-periodo2-62fe.log
+[20:32:09 UTC] planes-periodo2: esperando_margen (motivos: CPU del equipo al 100 %)
+[20:32:15 UTC] planes-periodo2: arranca (pid: 13756; nivel: batch; pide_mb: 600)
+[20:39:55 UTC] planes-periodo2: termina (estado: hecho; rc: 0; dur_s: 460.1; pausas: 0; pausado_s: 0.0; pico_ram_mb: 695.4)
+cundinamarca|Tibacuy|sin archivo|232
+cundinamarca|Tibirita|sin prueba|nuevo=0 viejo=0 chars=0|tibirita__31baafe2.pdf
+cundinamarca|Topaipí|sin prueba|nuevo=0 viejo=0 chars=106624|topaipi__45812bee.pdf
+cundinamarca|Ubaque|sin prueba|nuevo=0 viejo=0 chars=0|ubaque__b677d2e2.pdf
+cundinamarca|Ubaté|sin prueba|nuevo=0 viejo=0 chars=0|ubate__7ac2b492.pdf
+cundinamarca|Une|sin prueba|nuevo=0 viejo=0 chars=0|une__07815781.pdf
+cundinamarca|Zipacón|sin archivo|236
+cundinamarca|Zipaquirá|sin prueba|nuevo=0 viejo=0 chars=154198|zipaquira__25f8bfef.pdf
+eje-cafetero|Chinchiná|sin prueba|nuevo=0 viejo=0 chars=0|17174_4d96891a.pdf
+eje-cafetero|La Dorada|sin prueba|nuevo=0 viejo=0 chars=0|la-dorada__1e8cb15c.pdf
+eje-cafetero|Marmato|sin prueba|nuevo=0 viejo=0 chars=0|marmato__9c593836.pdf
+eje-cafetero|Norcasia|sin prueba|nuevo=0 viejo=0 chars=0|norcasia__2f7b0409.pdf
+eje-cafetero|Viterbo|sin archivo|292
+eje-cafetero|Calarcá|sin prueba|nuevo=0 viejo=0 chars=0|calarca__0bf85ad6.pdf
+eje-cafetero|Mistrató|sin prueba|nuevo=0 viejo=0 chars=0|mistrato__7ae4dc48.pdf
+VEREDICTO VERDE · planes-periodo2 · rc=0 · terminó con rc 0 -> C:\Users\jo\Desktop\JP\TRADINGBOT\v2\data\jobs\verdict\20261216-203209-planes-periodo2-62fe.json

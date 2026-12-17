@@ -67,6 +67,23 @@
   &__nota { margin: 0; font-size: .8125rem; color: var(--color-text-secondary); }
 }
 
+// estadísticas de uso: botones de periodo y desgloses en barras horizontales
+.uso {
+  &__dias { display: inline-flex; gap: 6px; margin-left: 10px; vertical-align: middle;
+    button { min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--color-border-tertiary); background: transparent; color: var(--color-text-secondary); font: inherit; font-size: .75rem; font-weight: 400; cursor: pointer;
+      &:hover { background: var(--color-background-secondary); }
+      &.activo { background: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-background-primary); font-weight: 600; } } }
+  &__rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  &__bloque { padding: 10px 12px; border: 1px solid var(--color-border-tertiary); border-radius: 8px; min-width: 0;
+    h3 { margin: 0 0 8px; font-size: .82rem; font-weight: 600; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+    li { display: grid; grid-template-columns: minmax(0, 40%) 1fr auto; align-items: center; gap: 8px; font-size: .78rem; } }
+  &__nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); }
+  &__barra { height: 8px; border-radius: 4px; background: var(--color-background-secondary); overflow: hidden;
+    i { display: block; height: 100%; border-radius: 4px; background: var(--color-text-info); opacity: .8; } }
+  &__valor { font-weight: 600; min-width: 1.5em; text-align: right; }
+}
+
 .mensajes { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;
   &__nuevos { margin-left: 6px; padding: 2px 9px; border-radius: 999px; font-size: .75rem; background: var(--color-background-info); color: var(--color-text-info); }
   &__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

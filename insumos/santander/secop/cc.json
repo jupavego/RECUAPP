@@ -1,0 +1,1432 @@
+[
+ {
+  "municipio": "Aguada",
+  "para": "alcaldia@aguada-santander.gov.co",
+  "cc": [
+   "planeacion@aguada-santander.gov.co",
+   "gobierno@aguada-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@aguada-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@aguada-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": "",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Albania",
+  "para": "alcaldia@albania-santander.gov.co",
+  "cc": [
+   "planeacion@albania-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@albania-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Aratoca",
+  "para": "sistemas@aratoca-santander.gov.co",
+  "cc": [
+   "planeacion@aratoca-santander.gov.co",
+   "gobierno@aratoca-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@aratoca-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ],
+   [
+    "gobierno@aratoca-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Barbosa",
+  "para": "comunicaciones@barbosa-santander.gov.co",
+  "cc": [
+   "planeacion@barbosa-santander.gov.co",
+   "general@barbosa-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@barbosa-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024"
+    }
+   ],
+   [
+    "general@barbosa-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Barrancabermeja",
+  "para": "contactenos@barrancabermeja.gov.co",
+  "cc": [
+   "secretariagobierno@barrancabermeja.gov.co",
+   "secretariadesarrollo@barrancabermeja.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariagobierno@barrancabermeja.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "secretariadesarrollo@barrancabermeja.gov.co",
+    "Educación / Social",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Cabrera",
+  "para": "alcaldia@cabrera-santander.gov.co",
+  "cc": [
+   "sec.planeacion@cabrera-santander.gov.co",
+   "sec.gobierno@cabrera-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "sec.planeacion@cabrera-santander.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    }
+   ],
+   [
+    "sec.gobierno@cabrera-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "California",
+  "para": "alcaldia@california-santander.gov.co",
+  "cc": [
+   "planeacion@california-santander.gov.co",
+   "gobierno@california-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@california-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@california-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Capitanejo",
+  "para": "alcaldia@capitanejo-santander.gov.co",
+  "cc": [
+   "planeacion@capitanejo-santander.gov.co",
+   "gobierno@capitanejo-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@capitanejo-santander.gov.co",
+    "Planeación",
+    {
+     "web": "Función Pública (SIGEP)"
+    }
+   ],
+   [
+    "gobierno@capitanejo-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Carcasí",
+  "para": "gobierno@carcasi-santander.gov.co",
+  "cc": [
+   "planeacion@carcasi-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@carcasi-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Charalá",
+  "para": "contactenos@charala-santander.gov.co",
+  "cc": [
+   "alcaldia@charala-santander.gov.co",
+   "planeacion@charala-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@charala-santander.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    }
+   ],
+   [
+    "planeacion@charala-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Charta",
+  "para": "contactenos@charta-santander.gov.co",
+  "cc": [
+   "alcaldia@charta-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@charta-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Chima",
+  "para": "alcaldia@chima-santander.gov.co",
+  "cc": [
+   "secretariadeplaneacion@chima-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@chima-santander.gov.co",
+    "Planeación",
+    {
+     "web": "Función Pública (SIGEP)"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Chipatá",
+  "para": "alcaldia@chipata-santander.gov.co",
+  "cc": [
+   "planeacion@chipata-santander.gov.co",
+   "gobierno@chipata-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@chipata-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@chipata-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Cimitarra",
+  "para": "alcaldia@cimitarra-santander.gov.co",
+  "cc": [
+   "secretariaplaneacion@cimitarra-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariaplaneacion@cimitarra-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Concepción",
+  "para": "contactenos@concepcion-santander.gov.co",
+  "cc": [
+   "alcaldia@concepcion-santander.gov.co",
+   "gobierno@concepcion-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@concepcion-santander.gov.co",
+    "Despacho",
+    {
+     "web": "Función Pública (SIGEP)"
+    }
+   ],
+   [
+    "gobierno@concepcion-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "Función Pública (SIGEP)"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Contratación",
+  "para": "contactenos@contratacion-santander.gov.co",
+  "cc": [
+   "alcaldia@contratacion-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@contratacion-santander.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Coromoro",
+  "para": "contactenos@coromoro-santander.gov.co",
+  "cc": [
+   "alcaldia@coromoro-santander.gov.co",
+   "planeacion@coromoro-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@coromoro-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "planeacion@coromoro-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Curití",
+  "para": "contactenos@curiti-santander.gov.co",
+  "cc": [
+   "planeacion@curiti-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@curiti-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "El Carmen de Chucurí",
+  "para": "alcaldia@elcarmen-santander.gov.co",
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "El Guacamayo",
+  "para": "alcaldia@elguacamayo-santander.gov.co",
+  "cc": [
+   "planeacion@elguacamayo-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@elguacamayo-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "registro": "",
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "El Peñón",
+  "para": "alcaldia@elpenon-santander.gov.co",
+  "cc": [
+   "despachoalcalde@elpenon-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "despachoalcalde@elpenon-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "El Playón",
+  "para": "contactenos@elplayon-santander.gov.co",
+  "cc": [
+   "alcaldia@elplayon-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@elplayon-santander.gov.co",
+    "Despacho",
+    {
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Encino",
+  "para": "contactenos@encino-santander.gov.co",
+  "cc": [
+   "gobierno@encino-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@encino-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2024",
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Enciso",
+  "para": "alcaldia@enciso-santander.gov.co",
+  "cc": [
+   "secreplaneacion@enciso-santander.gov.co",
+   "secregobierno@enciso-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "secreplaneacion@enciso-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "secregobierno@enciso-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Florián",
+  "para": "contactenos@florian-santander.gov.co",
+  "cc": [
+   "alcaldia@florian-santander.gov.co",
+   "secretariadeplaneacion@florian-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@florian-santander.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    }
+   ],
+   [
+    "secretariadeplaneacion@florian-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Floridablanca",
+  "para": "contactenos@floridablanca.gov.co",
+  "cc": [
+   "alcalde@floridablanca.gov.co",
+   "planeacion@floridablanca.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@floridablanca.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    }
+   ],
+   [
+    "planeacion@floridablanca.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Galán",
+  "para": "alcaldia@galan-santander.gov.co",
+  "cc": [
+   "planeacion@galan-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@galan-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Gámbita",
+  "para": "alcaldia@gambita-santander.gov.co",
+  "cc": [
+   "planeacion@gambita-santander.gov.co",
+   "gobierno@gambita-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@gambita-santander.gov.co",
+    "Planeación",
+    {
+     "web": "otra entidad pública"
+    }
+   ],
+   [
+    "gobierno@gambita-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Girón",
+  "para": "contactenos@giron-santander.gov.co",
+  "cc": [
+   "despacho@giron-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@giron-santander.gov.co",
+    "Despacho",
+    {
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Guaca",
+  "para": "alcaldia@guaca-santander.gov.co",
+  "cc": [
+   "planeacion@guaca-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@guaca-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Guadalupe",
+  "para": "alcaldia@guadalupe-santander.gov.co",
+  "cc": [
+   "contactenos@guadalupe-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "contactenos@guadalupe-santander.gov.co",
+    "Atención",
+    {
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Güepsa",
+  "para": "alcaldia@guepsa-santander.gov.co",
+  "cc": [
+   "planeacion@guepsa-santander.gov.co",
+   "gobierno@guepsa-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@guepsa-santander.gov.co",
+    "Planeación",
+    {
+     "registro": "",
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@guepsa-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Hato",
+  "para": "alcaldia@hato-santander.gov.co",
+  "cc": [
+   "planeacion@hato-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@hato-santander.gov.co",
+    "Planeación",
+    {
+     "registro": "",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Jesús María",
+  "para": "contactenos@jesusmaria-santander.gov.co",
+  "cc": [
+   "alcaldia@jesusmaria-santander.gov.co",
+   "secretariadeplaneacion@jesusmaria-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@jesusmaria-santander.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    }
+   ],
+   [
+    "secretariadeplaneacion@jesusmaria-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Jordán",
+  "para": "contactenos@jordan-santander.gov.co",
+  "cc": [
+   "planeacion@jordan-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@jordan-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "La Belleza",
+  "para": "contactenos@labelleza-santander.gov.co",
+  "cc": [
+   "alcaldia@labelleza-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@labelleza-santander.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": "",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Landázuri",
+  "para": "alcaldia@landazuri-santander.gov.co",
+  "cc": [
+   "planeacion@landazuri-santander.gov.co",
+   "gobierno@landazuri-santander.gov.co",
+   "desarrollosocial@landazuri-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@landazuri-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@landazuri-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "desarrollosocial@landazuri-santander.gov.co",
+    "Educación / Social",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "La Paz",
+  "para": "alcaldia@lapaz-santander.gov.co",
+  "cc": [
+   "planeacion@lapaz-santander.gov.co",
+   "gobierno@lapaz-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@lapaz-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@lapaz-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Lebrija",
+  "para": "alcaldia@lebrija-santander.gov.co",
+  "cc": [
+   "planeacion@lebrija-santander.gov.co",
+   "secretariageneral@lebrija-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@lebrija-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "secretariageneral@lebrija-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Los Santos",
+  "para": "alcaldia@lossantos-santander.gov.co",
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Málaga",
+  "para": "alcaldia@malaga-santander.gov.co",
+  "cc": [
+   "secreplaneacion@malaga-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "secreplaneacion@malaga-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Matanza",
+  "para": "gobierno@matanza-santander.gov.co",
+  "cc": [
+   "alcaldia@matanza-santander.gov.co",
+   "planeacion@matanza-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@matanza-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "planeacion@matanza-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Mogotes",
+  "para": "contactenos@mogotes-santander.gov.co",
+  "cc": [
+   "alcaldia@mogotes-santander.gov.co",
+   "secretariadegobierno@mogotes-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@mogotes-santander.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    }
+   ],
+   [
+    "secretariadegobierno@mogotes-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Molagavita",
+  "para": "alcaldia@molagavita-santander.gov.co",
+  "cc": [
+   "planeacion@molagavita-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@molagavita-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Palmar",
+  "para": "alcaldia@palmar-santander.gov.co",
+  "cc": [
+   "planeacion@palmar-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@palmar-santander.gov.co",
+    "Planeación",
+    {
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Palmas del Socorro",
+  "para": "alcaldia@palmasdelsocorro-santander.gov.co",
+  "cc": [
+   "planeacion@palmasdelsocorro-santander.gov.co",
+   "gobierno@palmasdelsocorro-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@palmasdelsocorro-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ],
+   [
+    "gobierno@palmasdelsocorro-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Páramo",
+  "para": "alcaldia@paramo-santander.gov.co",
+  "cc": [
+   "planeacion@paramo-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@paramo-santander.gov.co",
+    "Planeación",
+    {
+     "web": "Función Pública (SIGEP)"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Piedecuesta",
+  "para": "alcalde@alcaldiadepiedecuesta.gov.co",
+  "cc": [
+   "planeacion@alcaldiadepiedecuesta.gov.co",
+   "general@alcaldiadepiedecuesta.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@alcaldiadepiedecuesta.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    }
+   ],
+   [
+    "general@alcaldiadepiedecuesta.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Pinchote",
+  "para": "gel@pinchote-santander.gov.co",
+  "cc": [
+   "alcaldia@pinchote-santander.gov.co",
+   "planeacion@pinchote-santander.gov.co",
+   "gobierno@pinchote-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@pinchote-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "planeacion@pinchote-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024",
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@pinchote-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Puerto Wilches",
+  "para": "alcaldia@puertowilches-santander.gov.co",
+  "cc": [
+   "secretariadegobierno@puertowilches-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadegobierno@puertowilches-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "Función Pública (SIGEP)"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Rionegro",
+  "para": "contactenos@rionegro-santander.gov.co",
+  "cc": [
+   "secretariaprivada@rionegro-santander.gov.co",
+   "gobierno@rionegro-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariaprivada@rionegro-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@rionegro-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "San Andrés",
+  "para": "contactenos@sanandres-santander.gov.co",
+  "cc": [
+   "planeacion@sanandres-santander.gov.co",
+   "gobierno@sanandres-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@sanandres-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2025",
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@sanandres-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "San Benito",
+  "para": "alcaldia@sanbenito-santander.gov.co",
+  "cc": [
+   "planeacion@sanbenito-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@sanbenito-santander.gov.co",
+    "Planeación",
+    {
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "San Gil",
+  "para": "contactenos@sangil.gov.co",
+  "cc": [
+   "administrativa@sangil.gov.co"
+  ],
+  "detalle": [
+   [
+    "administrativa@sangil.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "San Joaquín",
+  "para": "alcaldia@sanjoaquin-santander.gov.co",
+  "cc": [
+   "secretariadeplaneacion@sanjoaquin-santander.gov.co",
+   "secretariadegobierno@sanjoaquin-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@sanjoaquin-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "secretariadegobierno@sanjoaquin-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": "",
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "San José de Miranda",
+  "para": "contactenos@sanjosedemiranda-santander.gov.co",
+  "cc": [
+   "gobierno@sanjosedemiranda-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@sanjosedemiranda-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "San Miguel",
+  "para": "contactenos@sanmiguel-santander.gov.co",
+  "cc": [
+   "alcaldia@sanmiguel-santander.gov.co",
+   "planeacion@sanmiguel-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sanmiguel-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "planeacion@sanmiguel-santander.gov.co",
+    "Planeación",
+    {
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Santa Bárbara",
+  "para": "contactenos@santabarbara-santander.gov.co",
+  "cc": [
+   "alcaldia@santabarbara-santander.gov.co",
+   "planeacion@santabarbara-santander.gov.co",
+   "gobierno@santabarbara-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@santabarbara-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "planeacion@santabarbara-santander.gov.co",
+    "Planeación",
+    {
+     "web": "otra entidad pública"
+    }
+   ],
+   [
+    "gobierno@santabarbara-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Simacota",
+  "para": "alcaldia@simacota-santander.gov.co",
+  "cc": [
+   "planeacion@simacota-santander.gov.co",
+   "gobierno@simacota-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@simacota-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    }
+   ],
+   [
+    "gobierno@simacota-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Socorro",
+  "para": "alcaldia@socorro-santander.gov.co",
+  "cc": [
+   "planeacion@socorro-santander.gov.co",
+   "gobierno@socorro-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@socorro-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@socorro-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Suaita",
+  "para": "alcaldia@suaita-santander.gov.co",
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sucre",
+  "para": "contactenos@sucre-santander.gov.co",
+  "cc": [
+   "s.planeacion@sucre-santander.gov.co",
+   "s.gobierno@sucre-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "s.planeacion@sucre-santander.gov.co",
+    "Planeación",
+    {
+     "PAA": "2025"
+    }
+   ],
+   [
+    "s.gobierno@sucre-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Suratá",
+  "para": "alcaldia@surata-santander.gov.co",
+  "cc": [
+   "planeacion@surata-santander.gov.co",
+   "gobierno@surata-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@surata-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@surata-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Tona",
+  "para": "secretariadegobierno@tona-santander.gov.co",
+  "cc": [
+   "alcaldia@tona-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@tona-santander.gov.co",
+    "Despacho",
+    {
+     "web": "otra entidad pública"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Valle de San José",
+  "para": "contactenos@valledesanjose-santander.gov.co",
+  "cc": [
+   "alcaldia@valledesanjose-santander.gov.co",
+   "gobierno@valledesanjose-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@valledesanjose-santander.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    }
+   ],
+   [
+    "gobierno@valledesanjose-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025",
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Vélez",
+  "para": "contactanos@velez-santander.gov.co",
+  "cc": [
+   "alcaldia2024@velez-santander.gov.co",
+   "planeacion@velez-santander.gov.co",
+   "gobierno@velez-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia2024@velez-santander.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    }
+   ],
+   [
+    "planeacion@velez-santander.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    }
+   ],
+   [
+    "gobierno@velez-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Vetas",
+  "para": "alcaldia@vetas-santander.gov.co",
+  "cc": [
+   "planeacion@vetas-santander.gov.co",
+   "gobierno@vetas-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@vetas-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "gobierno@vetas-santander.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Villanueva",
+  "para": "gobierno@villanueva-santander.gov.co",
+  "cc": [
+   "planeacion@villanueva-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@villanueva-santander.gov.co",
+    "Planeación",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ]
+  ]
+ },
+ {
+  "municipio": "Zapatoca",
+  "para": "contactenos@zapatoca-santander.gov.co",
+  "cc": [
+   "alcaldia@zapatoca-santander.gov.co",
+   "planeacion@zapatoca-santander.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@zapatoca-santander.gov.co",
+    "Despacho",
+    {
+     "web": "sitio de la alcaldía"
+    }
+   ],
+   [
+    "planeacion@zapatoca-santander.gov.co",
+    "Planeación",
+    {
+     "web": "Función Pública (SIGEP)"
+    }
+   ]
+  ]
+ }
+]

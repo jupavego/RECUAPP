@@ -1,0 +1,1150 @@
+{
+ "departamento": "Eje Cafetero",
+ "municipios": [
+  {
+   "municipio": "Manizales",
+   "departamento": "Caldas",
+   "dane": "17001",
+   "indicadores": 334,
+   "plan": "Plan de Desarrollo Municipal",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/17001",
+   "alcalde": "Jorge Eduardo Rojas Giraldo",
+   "nombre_confirmado": true,
+   "para": [
+    "contacto@manizales.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Aguadas",
+   "departamento": "Caldas",
+   "dane": "17013",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 342,
+   "gancho": "paginas",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/7e9dd855-e36c-4a8a-9a4a-04aab4b1b386/content",
+   "alcalde": "Fabio Gómez Mejía",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@aguadas-caldas.gov.co"
+   ],
+   "cc": [
+    "desarrollo_comunitario@aguadas-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Anserma",
+   "departamento": "Caldas",
+   "dane": "17042",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 351,
+   "gancho": "paginas",
+   "plan_url": "http://ansermacaldas.micolombiadigital.gov.co/sites/ansermacaldas/content/files/001348/67365_bases-del-plan-de-desarollo-anserma-2debate-23-mayo.pdf",
+   "alcalde": "Omar Andrés Reina Muñoz",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@anserma-caldas.gov.co"
+   ],
+   "cc": [
+    "planeacion@anserma-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Aranzazu",
+   "departamento": "Caldas",
+   "dane": "17050",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 332,
+   "gancho": "paginas",
+   "plan_url": "http://aranzazu-caldas.gov.co/sites/aranzazucaldas/content/files/001696/84755_plan-de-desarrollo-2024--2027-aranzazu-1.pdf",
+   "alcalde": "Sebastián Merchán Zuluaga",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@aranzazu-caldas.gov.co"
+   ],
+   "cc": [
+    "desarrollo.comunitario@aranzazu-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Belalcázar",
+   "departamento": "Caldas",
+   "dane": "17088",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 308,
+   "gancho": "paginas",
+   "plan_url": "http://www.belalcazar-caldas.gov.co/sites/belalcazarcaldas/content/files/001175/58735_pdt-belalcazar-2024--2027.pdf",
+   "alcalde": "Fabio Andrés Ramírez Giraldo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@belalcazar-caldas.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chinchiná",
+   "departamento": "Caldas",
+   "dane": "17174",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 229,
+   "gancho": "paginas",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/4d96891a-ac0c-4fce-a616-cd9c93511d15/content",
+   "alcalde": "Carlos Alberto Riveros López",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chinchina-caldas.gov.co"
+   ],
+   "cc": [
+    "alcalde@chinchina-caldas.gov.co",
+    "planeacion@chinchina-caldas.gov.co",
+    "educacion@chinchina-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: el nombre viene de la noticia de su elección (2023)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Filadelfia",
+   "departamento": "Caldas",
+   "dane": "17272",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Willian Jairo Noreña Vasquez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@filadelfia-caldas.gov.co"
+   ],
+   "cc": [
+    "gobierno@filadelfia-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "La Dorada",
+   "departamento": "Caldas",
+   "dane": "17380",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 131,
+   "gancho": "paginas",
+   "plan_url": "http://www.ladorada-caldas.gov.co/sites/ladoradacaldas/content/files/002243/112136_acuerdo-007-de-2024-por-medio-del-cual-se-adopta-el-plan-de-desarrollo-territorial-del-municipio-de-la.pdf",
+   "alcalde": "Jhon Freddy Saldaña Leopardo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@ladorada-caldas.gov.co"
+   ],
+   "cc": [
+    "educacion@ladorada-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Merced",
+   "departamento": "Caldas",
+   "dane": "17388",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 334,
+   "gancho": "paginas",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/4a4efc4d-4bd2-4da6-9d56-15c6e6da0bef/content",
+   "alcalde": "Yeni Fernanda Henao Dávila",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lamerced-caldas.gov.co"
+   ],
+   "cc": [
+    "sec.gobierno@lamerced-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Manzanares",
+   "departamento": "Caldas",
+   "dane": "17433",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 174,
+   "gancho": "paginas",
+   "plan_url": "http://www.manzanares-caldas.gov.co/sites/manzanarescaldas/content/files/001487/74324_01-diagnostico-final.pdf",
+   "alcalde": "Carlos Enrique Botero Álvarez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@manzanares-caldas.gov.co"
+   ],
+   "cc": [
+    "gobierno@manzanares-caldas.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «telentohumano@hospitalsanantoniomanzanares.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Marmato",
+   "departamento": "Caldas",
+   "dane": "17442",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 306,
+   "gancho": "paginas",
+   "plan_url": "http://www.marmato-caldas.gov.co/sites/marmatocaldas/content/files/000722/36093_acuerdo-009-anexo-base-plan-de-desarrollo-marmato-20242027-aprobado-2_11zon.pdf",
+   "alcalde": "Carlos Alberto Cortés Chavarriaga",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@marmato-caldas.gov.co"
+   ],
+   "cc": [
+    "gobierno@marmato-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Marquetalia",
+   "departamento": "Caldas",
+   "dane": "17444",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 328,
+   "gancho": "paginas",
+   "plan_url": "http://www.marquetalia-caldas.gov.co/sites/marquetaliacaldas/content/files/001129/56409_plan-de-desarrollo-territorial-de-marquetalia-20242027-final_compressed.pdf",
+   "alcalde": "Edwin Jesús Sánchez Aristizábal",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@marquetalia-caldas.gov.co"
+   ],
+   "cc": [
+    "gobierno@marquetalia-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Marulanda",
+   "departamento": "Caldas",
+   "dane": "17446",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 108,
+   "gancho": "paginas",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/778bef6c-d5a8-4d56-b2aa-a323195b26fc/content",
+   "alcalde": "Leonardo Andrés Giraldo Botero",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@marulanda-caldas.gov.co"
+   ],
+   "cc": [
+    "gobierno@marulanda-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (108 págs.) es el plan completo: Plan de Desarrollo Municipal Marulanda 2024 - 2027"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Neira",
+   "departamento": "Caldas",
+   "dane": "17486",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 185,
+   "gancho": "paginas",
+   "plan_url": "http://neiracaldas.micolombiadigital.gov.co/sites/neiracaldas/content/files/000633/31630_neira-plan-de-desarrollo-municipal-2024--20273.pdf",
+   "alcalde": "Jhon Jairo Castaño Flórez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@neira-caldas.gov.co"
+   ],
+   "cc": [
+    "subsecretariageneral@neira-caldas.gov.co",
+    "desarrollorural@neira-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Norcasia",
+   "departamento": "Caldas",
+   "dane": "17495",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 143,
+   "gancho": "paginas",
+   "plan_url": "http://norcasiacaldas.micolombiadigital.gov.co/sites/norcasiacaldas/content/files/000830/41467_acuerdo-no-0022024.pdf",
+   "alcalde": "Diego Fernando Olarte Alzate",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@norcasia-caldas.gov.co"
+   ],
+   "cc": [
+    "gobierno@norcasia-caldas.gov.co",
+    "desarrolloproductivo@norcasia-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pácora",
+   "departamento": "Caldas",
+   "dane": "17513",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 436,
+   "gancho": "paginas",
+   "plan_url": "http://www.pacora-caldas.gov.co/sites/pacoracaldas/content/files/000395/19748_acuerdo-005-junio-12-plan_de_desarrollo_municipal_2024__2027_pa_cora-final.pdf",
+   "alcalde": "Juan Camilo Isaza González",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@municipiodepacora.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Palestina",
+   "departamento": "Caldas",
+   "dane": "17524",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 264,
+   "gancho": "paginas",
+   "plan_url": "http://www.palestina-caldas.gov.co/sites/palestinacaldas/content/files/000748/37374_plan-de-desarrollo-territorial-palestina--caldas-20242027.pdf",
+   "alcalde": "Álvaro Andrés Osorio Valencia",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@palestina-caldas.gov.co"
+   ],
+   "cc": [
+    "coordinacionplaneacion@palestina-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pensilvania",
+   "departamento": "Caldas",
+   "dane": "17541",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 365,
+   "gancho": "paginas",
+   "plan_url": "http://pensilvaniacaldas.micolombiadigital.gov.co/sites/pensilvaniacaldas/content/files/000817/40824_plan-de-desarrollo-2024--2027-pensilvania-completo-1.pdf",
+   "alcalde": "Jesús Iván Ospina Atehortúa",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@pensilvania-caldas.gov.co"
+   ],
+   "cc": [
+    "alcaldia@pensilvania-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Riosucio",
+   "departamento": "Caldas",
+   "dane": "17614",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 74,
+   "gancho": "paginas",
+   "plan_url": "https://riosucio-caldas.com/wp/wp-content/uploads/2026/06/plan_desarrollo_2024_2027.pdf",
+   "alcalde": "Abel David Jaramillo Largo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldiamunicipal@riosuciocaldas.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (74 págs.) es el plan completo: Plan de Desarrollo 2024-2027 (enlazado desde el sitio de la alcaldía)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Risaralda",
+   "departamento": "Caldas",
+   "dane": "17616",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 127,
+   "gancho": "paginas",
+   "plan_url": "http://risaraldacaldas.micolombiadigital.gov.co/sites/risaraldacaldas/content/files/000479/23946_plan-de-desarrollo-territorial_risaraldacaldas_2024_2027.pdf",
+   "alcalde": "Alejandro Betancur Morales",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@risaralda-caldas.gov.co"
+   ],
+   "cc": [
+    "secplaneacion@risaralda-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Salamina",
+   "departamento": "Caldas",
+   "dane": "17653",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 183,
+   "gancho": "paginas",
+   "plan_url": "http://salamina-caldas.gov.co/sites/salaminacaldas/content/files/000931/46547_plan-salamina_compressed.pdf",
+   "alcalde": "Manuel Fermín Giraldo Gutiérrez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@salamina-caldas.gov.co"
+   ],
+   "cc": [
+    "planeacion@salamina-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Samaná",
+   "departamento": "Caldas",
+   "dane": "17662",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 76,
+   "gancho": "paginas",
+   "plan_url": "http://www.samana-caldas.gov.co/sites/samanacaldas/content/files/000456/22768_1111-anexo-1--plan-territorial-de-salud.pdf",
+   "alcalde": "Jorge Andrés Arango Tabares",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@samana-caldas.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (76 págs.) es el plan completo: PLAN DE DESARROLLO MUNICIPAL 2024-2027 — PLAN DE DESARROLLO MUNICIPAL "
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San José",
+   "departamento": "Caldas",
+   "dane": "17665",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 274,
+   "gancho": "paginas",
+   "plan_url": "http://sanjosecaldas.micolombiadigital.gov.co/sites/sanjosecaldas/content/files/000738/36883_acuerdo-municipal-nro-601.pdf",
+   "alcalde": "Jorge Andrés Henao Castaño",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanjose-caldas.gov.co"
+   ],
+   "cc": [
+    "planeacion@sanjose-caldas.gov.co",
+    "desarrollo.gobierno@sanjose-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Supía",
+   "departamento": "Caldas",
+   "dane": "17777",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Hector Mauricio Torres Alvarez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@supia-caldas.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Victoria",
+   "departamento": "Caldas",
+   "dane": "17867",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 204,
+   "gancho": "paginas",
+   "plan_url": "http://www.victoria-caldas.gov.co/sites/victoriacaldas/content/files/001056/52757_plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Juan Alberto Vargas Osorio",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@victoria-caldas.gov.co"
+   ],
+   "cc": [
+    "planeacion@victoria-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villamaría",
+   "departamento": "Caldas",
+   "dane": "17873",
+   "indicadores": 260,
+   "plan": "UNIDOS POR VILLAMARIA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/17873",
+   "alcalde": "Jonier Alejandro Ramírez Zuluaga",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@villamaria-caldas.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@villamaria-caldas.gov.co",
+    "educacion@villamaria-caldas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Viterbo",
+   "departamento": "Caldas",
+   "dane": "17877",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 292,
+   "gancho": "paginas",
+   "plan_url": "http://viterbocaldas.micolombiadigital.gov.co/sites/viterbocaldas/content/files/000652/32554_acuerdo-07-de-junio-07-de-2024---pdt-transformando-acciones-en-resultados-20242027.pdf",
+   "alcalde": "Néstor Javier Ospina Grajales",
+   "nombre_confirmado": true,
+   "para": [
+    "despacho@viterbo-caldas.gov.co"
+   ],
+   "cc": [
+    "desarrollocomunitario@viterbo-caldas.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «talentohumano@viterbo-caldas.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Armenia",
+   "departamento": "Quindío",
+   "dane": "63001",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 234,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/17fnp_8598PXLx5uVHZEUjR2QwmXx7fJN/view",
+   "alcalde": "James Padilla García",
+   "nombre_confirmado": true,
+   "para": [
+    "servicioalcliente@armenia.gov.co"
+   ],
+   "cc": [
+    "planeacion@armenia.gov.co",
+    "gobierno@armenia.gov.co",
+    "desarrolloeconomico@armenia.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Buenavista",
+   "departamento": "Quindío",
+   "dane": "63111",
+   "indicadores": 76,
+   "plan": "ES EL MOMENTO DE LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/63111",
+   "alcalde": "Jhon Steban Aristizábal Rendón",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@buenavista-quindio.gov.co"
+   ],
+   "cc": [
+    "alcalde@buenavista-quindio.gov.co",
+    "planeacion@buenavista-quindio.gov.co",
+    "asuntosadministrativos@buenavista-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Calarcá",
+   "departamento": "Quindío",
+   "dane": "63130",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 94,
+   "gancho": "paginas",
+   "plan_url": "http://www.calarca-quindio.gov.co/sites/calarcaquindio/content/files/000836/41800_acuerdo-005_2024_plan-desarrollo-calarca-renace.pdf",
+   "alcalde": "Juan Sebastián Ramos Velasco",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@calarca-quindio.gov.co"
+   ],
+   "cc": [
+    "secretariaadministrativa@calarca-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (94 págs.) es el plan completo: PLAN DE DESARROLLO - CALARCÁ RENACE 2024 -2027 — PLAN DE DESARROLLO - "
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Circasia",
+   "departamento": "Quindío",
+   "dane": "63190",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 382,
+   "gancho": "paginas",
+   "plan_url": "https://www.circasia-quindio.gov.co/Transparencia/PlaneacionGestionyControl/Plan%20de%20Desarrollo%20JUNTOS%20PODEMOS%202024-2027.pdf",
+   "alcalde": "Julián Andrés Peña Sierra",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@circasia-quindio.gov.co"
+   ],
+   "cc": [
+    "administrativa@circasia-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Córdoba",
+   "departamento": "Quindío",
+   "dane": "63212",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 79,
+   "gancho": "paginas",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/ff2f9879-66f1-4a2b-9694-4bf4cef3f156/content",
+   "alcalde": "Guillermo Andrés Valencia Henao",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cordoba-quindio.gov.co"
+   ],
+   "cc": [
+    "gobierno@cordoba-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "confirmar que el PDF (79 págs.) es el plan completo: Plan de Desarrollo Municipal Córdoba “Retomemos el camino” 2024-2027"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Filandia",
+   "departamento": "Quindío",
+   "dane": "63272",
+   "indicadores": 137,
+   "plan": "Por un Filandia con Futuro",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/63272",
+   "alcalde": "Duberney Pareja Giraldo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@filandia-quindio.gov.co"
+   ],
+   "cc": [
+    "planeacion@filandia-quindio.gov.co",
+    "gobierno@filandia-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Génova",
+   "departamento": "Quindío",
+   "dane": "63302",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 382,
+   "gancho": "paginas",
+   "plan_url": "http://www.genova-quindio.gov.co/sites/genovaquindio/content/files/000959/47908_plan-de-desarrollo-final-firmado.pdf",
+   "alcalde": "Diego Fernando Sicua Galvis",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@genova-quindio.gov.co"
+   ],
+   "cc": [
+    "despacho@genova-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Tebaida",
+   "departamento": "Quindío",
+   "dane": "63401",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 410,
+   "gancho": "paginas",
+   "plan_url": "http://latebaidaquindio.micolombiadigital.gov.co/sites/latebaidaquindio/content/files/001103/55103_pdt-2024--2027-para-volver-a-creer-en-la-tebaida.pdf",
+   "alcalde": "Ricardo Alfonso Celis Rojas",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@latebaidaquindio.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Montenegro",
+   "departamento": "Quindío",
+   "dane": "63470",
+   "indicadores": 201,
+   "plan": "AMOR POR MONTENEGRO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/63470",
+   "alcalde": "Gustavo Adolfo Pava Busch",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@montenegro-quindio.gov.co"
+   ],
+   "cc": [
+    "social@montenegro-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pijao",
+   "departamento": "Quindío",
+   "dane": "63548",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 183,
+   "gancho": "paginas",
+   "plan_url": "http://pijaoquindio.micolombiadigital.gov.co/sites/pijaoquindio/content/files/000599/29940_plan-de-desarrollo-pijao-potencia-de-la-cordillera-20242027--final.pdf",
+   "alcalde": "John Jairo Restrepo Gallego",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@pijao-quindio.gov.co"
+   ],
+   "cc": [
+    "gobierno@pijao-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Quimbaya",
+   "departamento": "Quindío",
+   "dane": "63594",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 150,
+   "gancho": "paginas",
+   "plan_url": "http://www.quimbaya-quindio.gov.co/sites/quimbayaquindio/content/files/000660/32975_proyecto--de-acuerdo-pdm-20242027-05062024.pdf",
+   "alcalde": "Juan Manuel Rodríguez Brito",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@quimbaya-quindio.gov.co"
+   ],
+   "cc": [
+    "alcaldias@quimbaya-quindio.gov.co",
+    "serviciosocial@quimbaya-quindio.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Salento",
+   "departamento": "Quindío",
+   "dane": "63690",
+   "indicadores": 176,
+   "plan": "EL COMPROMISO ES DE TODOS, HAGAMOS HISTORIA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/63690",
+   "alcalde": "Santiago Ángel Morales",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@salento-quindio.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pereira",
+   "departamento": "Risaralda",
+   "dane": "66001",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 431,
+   "gancho": "paginas",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/c8c2f081-9927-4576-9ad3-c640dcaac9ff/content",
+   "alcalde": "Mauricio Salazar Peláez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@pereira.gov.co"
+   ],
+   "cc": [
+    "alcaldia@pereira.gov.co",
+    "planeacionestrategica@pereira.gov.co",
+    "desarrollosocial@pereira.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «despachoejecutivo@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Apía",
+   "departamento": "Risaralda",
+   "dane": "66045",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 263,
+   "gancho": "paginas",
+   "plan_url": "http://apiarisaralda.micolombiadigital.gov.co/sites/apiarisaralda/content/files/000974/48656_plan-de-desarrollo-apia-posible-20242027-final.pdf",
+   "alcalde": "Jorge Andrés Hoyos Henao",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@apia-risaralda.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Balboa",
+   "departamento": "Risaralda",
+   "dane": "66075",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 232,
+   "gancho": "paginas",
+   "plan_url": "http://www.balboa-risaralda.gov.co/sites/balboarisaralda/content/files/000693/34614_acuerdono005plandedesarrollo20242027.pdf",
+   "alcalde": "José Ernesto Miranda Márquez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@balboa-risaralda.gov.co"
+   ],
+   "cc": [
+    "alcalde@balboa-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Belén de Umbría",
+   "departamento": "Risaralda",
+   "dane": "66088",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 168,
+   "gancho": "paginas",
+   "plan_url": "http://belendeumbriarisaralda.micolombiadigital.gov.co/sites/belendeumbriarisaralda/content/files/000956/47800_1-pdt-belen-de-umbria-20242027.pdf",
+   "alcalde": "John Fredy Montes Velásquez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@belendeumbria-risaralda.gov.co"
+   ],
+   "cc": [
+    "gobierno@belendeumbria-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: la prensa reporta una revocatoria en trámite"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Dosquebradas",
+   "departamento": "Risaralda",
+   "dane": "66170",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 332,
+   "gancho": "paginas",
+   "plan_url": "https://dosquebradas.gov.co/web/index.php/repositorio?task=download.send&id=11371:plan-de-desarrollo-territorial-2024-2027-transformemos-a-dosquebradas&catid=918",
+   "alcalde": "Roberto Jiménez Naranjo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@dosquebradas.gov.co"
+   ],
+   "cc": [
+    "alcalde@dosquebradas.gov.co",
+    "educacion@dosquebradas.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guática",
+   "departamento": "Risaralda",
+   "dane": "66318",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 556,
+   "gancho": "paginas",
+   "plan_url": "http://www.guatica-risaralda.gov.co/sites/guaticarisaralda/content/files/000540/26951_plan-de-desarrollo-guatica-2024--2027-vf.pdf",
+   "alcalde": "Ferney Castro Colorado",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@guatica-risaralda.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «talento-humano@guatica-risaralda.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Celia",
+   "departamento": "Risaralda",
+   "dane": "66383",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 253,
+   "gancho": "paginas",
+   "plan_url": "http://www.lacelia-risaralda.gov.co/sites/laceliarisaralda/content/files/001004/50152_plan-de-desarrollo-la-celia-20242027.pdf",
+   "alcalde": "Carlos Uriel Isaza Gallego",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lacelia-risaralda.gov.co"
+   ],
+   "cc": [
+    "planeacion@lacelia-risaralda.gov.co",
+    "gobierno@lacelia-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Virginia",
+   "departamento": "Risaralda",
+   "dane": "66400",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 300,
+   "gancho": "paginas",
+   "plan_url": "http://www.lavirginia-risaralda.gov.co/sites/lavirginiarisaralda/content/files/001153/57609_plan-de-desarrollo-unidos-podemos-2024--2027-la-virginia-risaralda.pdf",
+   "alcalde": "Juan Carlos Botero Barón",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@lavirginia-risaralda.gov.co"
+   ],
+   "cc": [
+    "despacho@lavirginia-risaralda.gov.co",
+    "administrativa@lavirginia-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Marsella",
+   "departamento": "Risaralda",
+   "dane": "66440",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 150,
+   "gancho": "paginas",
+   "plan_url": "http://www.marsella-risaralda.gov.co/sites/marsellarisaralda/content/files/000924/46186_acuerdo-00324--plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Alberto Peláez Henao",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@marsella-risaralda.gov.co"
+   ],
+   "cc": [
+    "alcalde@marsella-risaralda.gov.co",
+    "planeacion@marsella-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Mistrató",
+   "departamento": "Risaralda",
+   "dane": "66456",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 137,
+   "gancho": "paginas",
+   "plan_url": "http://mistratorisaralda.micolombiadigital.gov.co/sites/mistratorisaralda/content/files/000815/40745_007-acuerdo-no-plan-de-desarrollo-mistrato.pdf",
+   "alcalde": "Diego Parra Mejía Acevedo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@mistrato-risaralda.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pueblo Rico",
+   "departamento": "Risaralda",
+   "dane": "66572",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 371,
+   "gancho": "paginas",
+   "plan_url": "http://www.pueblorico-risaralda.gov.co/sites/puebloricorisaralda/content/files/000662/33081_plan-de-desarrollo-aprobado.pdf",
+   "alcalde": "Martín Siagama Gutiérrez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@pueblorico-risaralda.gov.co"
+   ],
+   "cc": [
+    "gobierno@pueblorico-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Quinchía",
+   "departamento": "Risaralda",
+   "dane": "66594",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 354,
+   "gancho": "paginas",
+   "plan_url": "http://www.quinchia-risaralda.gov.co/sites/quinchiarisaralda/content/files/001006/50299_acuerdo-007-plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Jader de Jesús Clavijo Bañol",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@quinchia-risaralda.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Rosa de Cabal",
+   "departamento": "Risaralda",
+   "dane": "66682",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 243,
+   "gancho": "paginas",
+   "plan_url": "http://santarosadecabalrisaralda.micolombiadigital.gov.co/sites/santarosadecabalrisaralda/content/files/001159/57946_documento-tecnico-plan-de-desarrollo-20242027-vf-src.pdf",
+   "alcalde": "Paulo César Gómez Hoyos",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@santarosadecabal-risaralda.gov.co"
+   ],
+   "cc": [
+    "secplaneacion@santarosadecabal-risaralda.gov.co",
+    "secgeneral@santarosadecabal-risaralda.gov.co",
+    "desarrollo_social@santarosadecabal-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santuario",
+   "departamento": "Risaralda",
+   "dane": "66687",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 163,
+   "gancho": "paginas",
+   "plan_url": "http://www.santuario-risaralda.gov.co/sites/santuariorisaralda/content/files/000956/47790_plan-de-desarrollo-del-municipio-de-santuario.pdf",
+   "alcalde": "Miguel Antonio Bedoya Jiménez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@santuario-risaralda.gov.co"
+   ],
+   "cc": [
+    "despachoalcalde@santuario-risaralda.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  }
+ ]
+}

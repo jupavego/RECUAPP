@@ -1,0 +1,1154 @@
+{
+ "titulo": "Plan de mejora del mapa 3D",
+ "auditoria": "2026-12-12",
+ "informe": "entregables/auditoria-mapa3d/informe.md",
+ "nota_medicion": "Línea base medida el 12 de diciembre de 2026 en este PC (4 núcleos, GTX 750 Ti, con la captura de TRADINGBOT corriendo). Tiempos y descarga, en recuaapp.com; memoria y cuadros, en localhost:4200. Al terminar una tarea, se vuelve a medir y se anota el valor en «actual».",
+ "metricas": [
+  {
+   "id": "listo",
+   "nombre": "Tiempo hasta ver el mapa completo",
+   "unidad": "s",
+   "antes": 22.3,
+   "meta": 10,
+   "actual": 16.9,
+   "donde": "producción",
+   "como": "Desde que se abre /girardota/mapa3d hasta que desaparece el cargador. 13-dic (T8): 21,1 s en producción local, sin sumar red. 14-dic (T37): 17,6 s. 14-dic (T38): 14,8 s. 14-dic (T10): 16,9 s en la misma franja que main a 15,2 s; el mapa completo llega igual (17,3 s)."
+  },
+  {
+   "id": "primer",
+   "nombre": "Tiempo hasta el primer cuadro (terreno y vías)",
+   "unidad": "s",
+   "antes": 22.3,
+   "meta": 6,
+   "actual": 4.2,
+   "donde": "producción",
+   "como": "Hoy el bucle no dibuja nada hasta terminar de construir, así que es igual al tiempo total. 13-dic (T8): 24,5 s; llega ~2,5 s después de quitar el cargador. 14-dic (T10): 4,2 s."
+  },
+  {
+   "id": "descarga",
+   "nombre": "Datos descargados en la primera visita",
+   "unidad": "MB",
+   "antes": 7.3,
+   "meta": 4,
+   "actual": null,
+   "donde": "producción",
+   "como": "Suma de lo transferido (comprimido) en /data/ al cargar."
+  },
+  {
+   "id": "revalida",
+   "nombre": "Peticiones que se repiten al volver",
+   "unidad": "peticiones",
+   "antes": 29,
+   "meta": 0,
+   "actual": 0,
+   "donde": "producción",
+   "como": "Archivos de /data/mapa3d servidos con max-age=0, que se revalidan en cada visita."
+  },
+  {
+   "id": "pico",
+   "nombre": "Memoria máxima mientras carga",
+   "unidad": "MB",
+   "antes": 3100,
+   "meta": 1000,
+   "actual": null,
+   "donde": "desarrollo, móvil emulado",
+   "como": "usedJSHeapSize durante la construcción; en escritorio se vio 1.233 MB."
+  },
+  {
+   "id": "reposo",
+   "nombre": "Memoria en reposo con el mapa abierto",
+   "unidad": "MB",
+   "antes": 720,
+   "meta": 350,
+   "actual": 252,
+   "donde": "desarrollo",
+   "como": "usedJSHeapSize 20 s después de cargar. 13-dic: 256 MB antes y 252 después midiendo igual; el 720 de la auditoría no se reproduce."
+  },
+  {
+   "id": "fuga",
+   "nombre": "Memoria que queda por cada ida y vuelta al mapa",
+   "unidad": "MB",
+   "antes": 690,
+   "meta": 50,
+   "actual": 13,
+   "donde": "desarrollo",
+   "como": "Salir a /interactuemos y volver: 719 → 1.410 → 1.737 MB (entre +330 y +690 por vuelta). 13-dic (F2, JS tras forzar recolección): +13 MB la 1.ª vuelta, ~0 las siguientes; antes +138 con el mismo método."
+  },
+  {
+   "id": "triangulos",
+   "nombre": "Triángulos por cuadro (vista inicial)",
+   "unidad": "millones",
+   "antes": 10.4,
+   "meta": 3,
+   "actual": null,
+   "donde": "desarrollo",
+   "como": "renderer.info.render.triangles; 5,9 M vienen de mallas que cubren todo el municipio."
+  },
+  {
+   "id": "llamadas",
+   "nombre": "Llamadas de dibujo por cuadro",
+   "unidad": "llamadas",
+   "antes": 640,
+   "meta": 300,
+   "actual": null,
+   "donde": "desarrollo",
+   "como": "renderer.info.render.calls en la vista inicial."
+  },
+  {
+   "id": "cuadro",
+   "nombre": "Tiempo de dibujar un cuadro",
+   "unidad": "ms",
+   "antes": 24,
+   "meta": 12,
+   "actual": null,
+   "donde": "desarrollo, 745×768",
+   "como": "Mediana de 15 render() seguidos con readPixels para esperar a la GPU."
+  },
+  {
+   "id": "ocioso",
+   "nombre": "Cuadros por segundo cuando nadie lo toca",
+   "unidad": "cuadros/s",
+   "antes": 30,
+   "meta": 10,
+   "actual": null,
+   "donde": "código",
+   "como": "El bucle baja a 30 tras 1 s quieto y se queda ahí mientras el mapa esté a la vista."
+  },
+  {
+   "id": "cerradas",
+   "nombre": "Fuentes con licencia no comercial o tomadas de Google",
+   "unidad": "fuentes",
+   "antes": 5,
+   "meta": 0,
+   "actual": 1,
+   "donde": "código y datos",
+   "como": "Ortofoto EOX (CC BY-NC-SA), mapa 2D con la API de Google y tres trazos hechos sobre capturas de Google: cantera, tanques y pines. 13-dic: quedan 4 (cantera, tanques, pines → T3; mapa 2D de Google por decisión del usuario, con alternativa abierta lista). 13-dic tras T3: queda 1 (mapa 2D de Google, por decisión del usuario, con alternativa abierta lista)."
+  },
+  {
+   "id": "movil",
+   "nombre": "Tiempo hasta ver el mapa en teléfono de gama media",
+   "unidad": "s",
+   "antes": 53,
+   "meta": 10,
+   "actual": null,
+   "donde": "producción",
+   "como": "Teléfono emulado (CPU ×4 más lenta, red 4G) hasta que la vista inicial está completa. 53 s medido por T30 el 15-dic. Cuando exista T17, se anota también la cifra del teléfono real."
+  }
+ ],
+ "fases": [
+  {
+   "id": "F1",
+   "nombre": "Licencias y mapas abiertos",
+   "objetivo": "Que todo lo que se ve sea de uso libre, se pueda vender a alcaldías y quede igual o mejor que hoy."
+  },
+  {
+   "id": "F2",
+   "nombre": "Memoria estable",
+   "objetivo": "Que el mapa suelte lo que usa al salir y avise si el navegador lo cierra."
+  },
+  {
+   "id": "F3",
+   "nombre": "Carga más rápida",
+   "objetivo": "Ver el territorio en segundos y no descargar dos veces lo mismo."
+  },
+  {
+   "id": "F4",
+   "nombre": "Dibujo más liviano",
+   "objetivo": "Dibujar solo lo que la cámara ve, con el detalle que la distancia pide."
+  },
+  {
+   "id": "F5",
+   "nombre": "Móvil y batería",
+   "objetivo": "Que un teléfono de gama media abra el mapa sin cerrarse ni calentarse."
+  },
+  {
+   "id": "F6",
+   "nombre": "Orden del código",
+   "objetivo": "Capas separadas que se construyen, se miden y se liberan solas."
+  },
+  {
+   "id": "F7",
+   "nombre": "Accesibilidad y detalles",
+   "objetivo": "Teclado, lector de pantalla y avisos menores."
+  },
+  {
+   "id": "F8",
+   "nombre": "Receta para otros municipios",
+   "objetivo": "Que montar el mapa de otro municipio sea correr una receta probada, no rehacerlo a mano."
+  },
+  {
+   "id": "F9",
+   "nombre": "Nivel motor cartográfico",
+   "objetivo": "Bajar solo lo que la cámara ve, con el detalle que pide la distancia, para que cualquier teléfono abra rápido y el mismo visor sirva para muchos municipios."
+  }
+ ],
+ "tareas": [
+  {
+   "id": "T24",
+   "fase": "F1",
+   "titulo": "Manifiesto de fuentes y licencias",
+   "que": "Hoy las licencias están repartidas entre la biblioteca, los comentarios de los scripts y los créditos.",
+   "como": "Un solo archivo (public/data/fuentes.json) con una entrada por capa: fuente, licencia, si permite uso comercial, atribución exigida, fecha de descarga y script que la produce. La biblioteca y los créditos leen de ahí. Avance 12-dic: 45 capas registradas en la rama claude/t24-manifiesto-fuentes-4df863 (commit 5f7eb9de); unida a main el 12-dic. Hoy: 5 capas no aptas y 10 fuentes sin licencia confirmada (ver T36).",
+   "listo": "Cada archivo de public/data/mapa3d y public/data/mapa tiene su entrada, y ninguna dice no comercial ni Google.",
+   "hallazgos": [
+    1,
+    13
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T25",
+   "fase": "F1",
+   "titulo": "Línea base visual antes de tocar nada",
+   "que": "Para saber si el reemplazo quedó igual o mejor hay que tener contra qué comparar.",
+   "como": "Guardar 8 vistas fijas del mapa 3D (posiciones de cámara en un JSON: vista general, parque, La Holanda, peaje, cantera, una vereda alta, de noche, de cerca) y 4 del mapa 2D. Anotar el peso de la ortofoto y el tiempo de carga. Hecho 12-dic: entregables/linea-base-mapas/2026-12-12 (8 vistas 3D y 4 del 2D) y scripts/linea_base/capturar.py. 3D: 24-26 s hasta la escena completa y pico de 2,7 GB sin interfaz; 2D: 1,9 s y 34 peticiones a Google al abrir.",
+   "listo": "Hay una carpeta con las capturas, las cámaras y las cifras, y un script que repite las capturas.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T26",
+   "fase": "F1",
+   "titulo": "Prueba de fuentes sobre la cabecera",
+   "que": "Antes de procesar todo el municipio, ver cómo se ve cada opción en una zona pequeña.",
+   "como": "Recortar la cabecera con Sentinel-2 de Copernicus (mosaico de la mediana de escenas con poca nube de 2025-2026) y con la ortoimagen del IGAC si está disponible. Ponerlas junto a la actual en las vistas de T25. Herramientas: GDAL y rasterio para leer las escenas como COG desde el catálogo STAC de Copernicus o de Earth Search, sin descargar escenas completas. Avance 12-dic (rama claude/t26-prueba-fuentes-ortofoto-ee0db9): recomienda la candidata A, un mosaico propio de Sentinel-2 2025-2026 con scripts/generar_ortofoto_s2.py; en la cabecera se ve más nítida que la actual. El IGAC 2010 se ve mucho mejor, pero su contrato prohíbe el uso comercial. Falta ajustar el color (percentil 35 y vegetación) y ver la candidata en las vistas 3D. Hecho 13-dic: láminas antes/después de 4 vistas 3D en entregables/prueba-fuentes-ortofoto; unida a main.",
+   "listo": "Hay una comparación lado a lado de 2 o 3 fuentes, con su licencia y su resolución, lista para decidir T1.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Medio",
+   "metricas": [],
+   "depende": [
+    "T25"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T1",
+   "fase": "F1",
+   "titulo": "Elegir la fuente de la foto satelital",
+   "que": "La ortofoto actual (EOX s2cloudless 2020) tiene licencia CC BY-NC-SA: no permite uso comercial.",
+   "como": "Con la prueba de T26 a la vista, elegir. Recomendación: un mosaico propio de Sentinel-2 L2A de Copernicus (2025-2026, sin nubes, uso comercial libre con atribución) para todo el municipio, y ortoimagen del IGAC para la cabecera si existe y mejora el detalle. Decidido 13-dic por el usuario: candidata A, un mosaico propio de Sentinel-2 L2A 2025-2026 (Copernicus, uso comercial con atribución), percentil 35, gamma 0,70 y contraste 0,20.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Bajo",
+   "decide": "Usuario",
+   "metricas": [],
+   "depende": [
+    "T26"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T2",
+   "fase": "F1",
+   "titulo": "Regenerar la ortofoto con la fuente nueva",
+   "que": "Reemplazar public/data/mapa3d/ortofoto-49.jpg.",
+   "como": "Reescribir scripts/generar_ortofoto.py para la fuente elegida: mismo recuadro que el relieve y tamaño de 3072 px o más, corrección de color, y un manifiesto con la fuente, la fecha, la licencia y la huella del archivo. Guardar la ortofoto anterior como respaldo. El procesamiento pesado va por la cola de trabajos (máx. 2 procesos). Al regenerar con scripts/generar_ortofoto_s2.py: (1) suavizar las manchas claras de techos grandes en laderas (la loma del fondo en la vista de calle del parque); (2) conservar los árboles de flor amarilla del parque, que hoy toman su tono de la ortofoto y con la nueva quedan verdes; (3) quitar el interruptor ?ortofoto=s2 de desarrollo; (4) cambiar el crédito «Sentinel-2 © EOX» por «Contiene datos modificados de Copernicus Sentinel 2025-2026». Hecho 13-dic (unido a main): ortofoto propia de Sentinel-2 2025-2026 con crédito de Copernicus, techos de ladera atenuados, guayacanes conservados, tierra descubierta (505 ha, p. ej. el peaje El Trapiche) llevada a un tono tierra apagado; 1,57 MB y la escena carga igual que antes.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [
+    "T1"
+   ],
+   "estado": "Hecho",
+   "listo": "La ortofoto nueva carga en 4200, cubre todo el municipio sin nubes ni costuras visibles y su manifiesto dice uso comercial permitido."
+  },
+  {
+   "id": "T3",
+   "fase": "F1",
+   "titulo": "Volver a trazar lo que salió de Google",
+   "que": "La cantera, los tanques y algunos pines se trazaron sobre capturas de Google Maps.",
+   "como": "Rehacerlos sobre la ortofoto libre o con medición en terreno (generar_cantera.py, generar_tanques.py, generar_puntos.py). Criterio del usuario (13-dic): no mover nada de lo que hoy está ubicado. Las posiciones se mantienen; lo que cambia es la referencia: el conocimiento propio del usuario y el conocimiento general (todo el mundo sabe dónde está el Coliseo o la Plaza de Mercado), OpenStreetMap, la ortofoto propia de Sentinel-2 o una visita en terreno. Volver a trazar solo si una fuente libre muestra un error claro, y sin complicarse. Hecho 13-dic (unido a main): ninguna geometría cambió; referencias nuevas: OSM y conocimiento local para los 6 pines, trazado propio contrastado con Sentinel-2 para cantera y tanques. La cantera conserva su trazo de 2019-2020 aunque hoy cambió (decisión del usuario); actualizarla sería una tarea aparte.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [
+    "T2"
+   ],
+   "estado": "Hecho",
+   "listo": "La cantera, los tanques y los pines salen de la ortofoto libre, de OpenStreetMap o de una fuente oficial; ningún script cita a Google como fuente."
+  },
+  {
+   "id": "T27",
+   "fase": "F1",
+   "titulo": "Comparar y aprobar el resultado",
+   "que": "El reemplazo no se da por bueno hasta verlo junto al de hoy.",
+   "como": "Un interruptor solo en desarrollo para alternar entre la ortofoto vieja y la nueva, y capturas nuevas en las vistas de T25. Revisar nitidez, color, nubes, costuras y cómo asientan vías y casas. Aprobada por el usuario el 15-dic con las capturas de comparar.html de T30.",
+   "listo": "Usted aprueba las capturas nuevas frente a la línea base; si algo queda peor, vuelve a T2.",
+   "decide": "Usuario",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [
+    "T2",
+    "T3"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T28",
+   "fase": "F1",
+   "titulo": "Mapa 2D con MapLibre y teselas abiertas",
+   "que": "El mapa territorial 2D usa la API de Google Maps, con clave y facturación.",
+   "como": "Cambiar a MapLibre GL (licencia BSD) con teselas vectoriales de OpenStreetMap alojadas por nosotros (un recorte PMTiles de Protomaps, ODbL) y un estilo con la paleta de RECUAPP. Pasar los polígonos de municipio, veredas, corregimientos y contexto a capas GeoJSON, y mantener los puntos, las etiquetas al pasar el mouse y el encuadre. Herramientas: maplibre-gl (npm) y la herramienta pmtiles para recortar el mapa base del municipio. Avance 12-dic (rama claude/t28-mapa2d-maplibre-df1325): recorte PMTiles de 10 MiB con su script, glifos y estilo de marca. Hecho 13-dic (unido a main): mapa 2D en MapLibre sin Google; 1,33 s hasta ver el mapa (antes 1,9), 11 peticiones (antes 71) y 346 KB (antes 495). Diferencias: menos nombres de veredas en el mapa base, sin sombreado en «Mapa», «Satélite» solo cubre Girardota, y 3 peticiones a Google Fonts que retira T29. Decisión del usuario 13-dic: por ahora el 2D sigue con Google; MapLibre queda como alternativa lista (componente mapa-libre, environment.mapa2d = 'libre'), que no se descarga mientras se use Google.",
+   "listo": "El 2D en 4200 muestra las mismas capas y el mismo comportamiento que hoy, sin ninguna llamada a Google, con consola limpia y carga igual o más rápida.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [
+    "T25"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T29",
+   "fase": "F1",
+   "titulo": "Retirar Google del proyecto",
+   "que": "Que no quede ninguna dependencia ni clave sin uso.",
+   "como": "Borrar la clave de environment.ts y environment.prod.ts, el servicio google-maps-loader, los permisos de Google en la CSP de vercel.json y los tipos @types/google.maps. Buscar «google» en src y scripts. Desactivar la clave en Google Cloud cuando producción ya no la use. En espera por decisión del usuario (13-dic): el 2D sigue con Google como principal; retirar Google solo cuando se decida pasar a la alternativa de T28. 15-dic: el usuario mantiene la decisión del 13-dic (2D en Google, MapLibre de respaldo); queda en espera.",
+   "listo": "La búsqueda no encuentra Google en código ni en datos, el build pasa y la clave queda desactivada.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [
+    "T28",
+    "T3"
+   ],
+   "estado": "Pendiente"
+  },
+  {
+   "id": "T36",
+   "fase": "F1",
+   "titulo": "Confirmar licencias sin respuesta y pedir autorización del catastro",
+   "que": "El manifiesto dejó 10 fuentes sin licencia confirmada, que tocan 24 capas. La más importante es el catastro del AMVA, de donde salen 13 capas: el servicio no publica términos de uso.",
+   "como": "Pedir a la Alcaldía de Girardota autorización escrita para usar su catastro (puede ir como aporte de la Alcaldía en la propuesta) y confirmar las licencias de EPM, DANE, PBOT, Corantioquia y los directorios. Lo que no se confirme se reemplaza o se retira. Decisión 13-dic: el catastro (y PBOT, Plan de Desarrollo e informes de seguimiento) se cierra con la cláusula C5 «Autorización de uso de la información catastral y pública del Municipio» del contrato, ya en entregables/propuesta-economica-girardota/bosquejo.html (pestaña «Cláusulas del contrato»); sin datos personales de propietarios. Queda cerrado al firmar el contrato; el visto bueno del AMVA como gestor catastral es respaldo opcional. Siguen por confirmar las fuentes nacionales (DANE, EPM, MinEducación, etc.).",
+   "listo": "Ninguna capa queda con licencia desconocida en el manifiesto.",
+   "decide": "Usuario",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [
+    "T24"
+   ],
+   "estado": "Pendiente"
+  },
+  {
+   "id": "T4",
+   "fase": "F1",
+   "titulo": "Créditos completos y nota de supuestos",
+   "que": "El crédito dice «Sentinel-2 © EOX» sin licencia; los supuestos (cebras, carriles del peaje, cantera, pisos) no se dicen.",
+   "como": "Generar los créditos del mapa 3D y del 2D desde el manifiesto de fuentes (T24), con licencia y enlace de cada una, y agregar la línea «Qué es medido y qué es supuesto». Hecho 13-dic (unido a main): scripts/generar_creditos.py escribe src/app/shared/fuentes/creditos.generado.ts desde fuentes.json; línea de créditos y ventana «Fuentes y licencias / Qué es medido y qué es supuesto» en 3D y 2D; muro de datos abiertos con logos en Quiénes somos (para retirar un logo, vaciar su campo logo en fuentes.json y regenerar).",
+   "hallazgos": [
+    1,
+    13
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [
+    "T24"
+   ],
+   "estado": "Hecho",
+   "listo": "Los créditos en pantalla salen del manifiesto y cumplen lo que pide cada licencia (CC BY, ODbL)."
+  },
+  {
+   "id": "T30",
+   "fase": "F1",
+   "titulo": "Verificación final y despliegue",
+   "que": "Cerrar la fase con evidencia y sin sorpresas en producción.",
+   "como": "Build sin errores, consola limpia, prueba en 4200 y en móvil emulado, medir peso y tiempo frente a la línea base, una rama y un commit por tarea, y desplegar en recuaapp.com con respaldo para volver atrás. 13-dic: ya no depende de T29 (Google se queda en el 2D por decisión del usuario). Hecho 15-dic (unido a main y push 7898c318): informe y comparar.html en entregables/linea-base-mapas/t30-final/; avisos de consola corregidos (avión con manejador de error, map undefined, THREE.Timer, lock de Supabase, NG8102); Sentry aparte (paquete 864 -> 695 kB); Worker recuaapp-frente d658757b desplegado y comprobado con curl. Quedan del usuario: T27 (capturas), T29 (Google 2D, en espera por decisión 13-dic) y T17.",
+   "listo": "recuaapp.com muestra los mapas nuevos, la métrica de fuentes cerradas queda en 0 y nada carga más lento que en la línea base.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [
+    "T27",
+    "T4"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T5",
+   "fase": "F2",
+   "titulo": "Encontrar qué retiene la memoria al salir",
+   "que": "Cada ida y vuelta deja entre 330 y 690 MB; la escena vieja sí se libera, así que es otra cosa.",
+   "como": "Dos instantáneas de memoria en DevTools (antes y después de una vuelta) y comparar qué objetos sobreviven. Hecho 13-dic (unido a main): el enrutador de Angular retenía la página anterior con su escena y contexto WebGL; medido con instantáneas de memoria (entregables/linea-base-mapas/f2-memoria/).",
+   "hallazgos": [
+    3
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "fuga"
+   ],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T6",
+   "fase": "F2",
+   "titulo": "Liberar toda la escena al salir",
+   "que": "liberar() deja fuera teselas, árboles, calzada, edificios, bordes, barrios, ríos, puentes y la textura de la ortofoto.",
+   "como": "Recorrer la escena y liberar cada geometría, material y textura; luego renderer.forceContextLoss(). Hecho 13-dic: liberar() recorre toda la escena, forceContextLoss, suelta referencias y corta construcciones pendientes al salir. Fuga por vuelta +138 → +13 MB JS (~0 desde la 2.ª); Chromium fuera del mapa 2.407 → 919 MB; pico 4.422 → 3.236 MB.",
+   "hallazgos": [
+    3
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "fuga",
+    "reposo"
+   ],
+   "depende": [
+    "T5"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T7",
+   "fase": "F2",
+   "titulo": "Avisar si el navegador cierra el mapa",
+   "que": "Sin manejo de webglcontextlost, el mapa se congela en negro sin explicación.",
+   "como": "Escuchar el evento y mostrar «El mapa se cerró por falta de memoria · Volver a cargar». Hecho 13-dic: aviso «El mapa se cerró por falta de memoria · Volver a cargar» (role alertdialog, foco en el botón), probado con WEBGL_lose_context.",
+   "hallazgos": [
+    6
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T8",
+   "fase": "F3",
+   "titulo": "Medir cuánto tarda cada etapa de la carga",
+   "que": "Se sabe que construir toma ~10 s, pero no qué etapa pesa más.",
+   "como": "Una marca performance.mark en cada avanzar() y un resumen con ?perf. Hecho 13-dic (unido a main): utils/medir-carga.ts + ?perf. Producción local (6 cargas): listo 21,1 s, primer cuadro 24,5 s (2,5 s después del cargador por compilar sombreadores y sombras). Etapas más pesadas: cauces 4,3 s, primer cuadro 2,5, quitar industrias 2,3, árboles 2,1, vegetación 1,7, edificios 1,7. Detalle en entregables/linea-base-mapas/t8-etapas/README.md.",
+   "hallazgos": [
+    5
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "listo"
+   ],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T37",
+   "fase": "F3",
+   "titulo": "Cauces precalculados",
+   "que": "Construir los cauces congela la página 4,3 s (la etapa más lenta según T8), aunque el archivo pesa 96 KB.",
+   "como": "Confirmar con dos marcas dentro de construirCauces si el tiempo va en apartarDeVias y drapearCinta, y dejar ese resultado precalculado en el script que genera cauces-49.json. Hecho 14-dic (unido a main): scripts/precalcular_cauces.mjs agrega la planta precalculada (clave p) a cauces-49.json (96→717 KB; gzip 33→111 KB); utils/cauces-cintas.ts compartido; si falta el precálculo, el mapa avisa y hace el cálculo completo. Etapa cauces 4,30 → 0,65 s (meta 0,5: faltaría halo bajo demanda ~0,12 s y veredas por fila ~0,09 s); listo 21,1 → 17,6 s, primer cuadro 24,5 → 20,4 s; geometría idéntica bit a bit. Detalle en entregables/linea-base-mapas/t37-cauces/README.md.",
+   "listo": "La etapa de cauces baja de 4,3 s a menos de 0,5 s sin cambio visual.",
+   "hallazgos": [
+    5
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "listo"
+   ],
+   "depende": [
+    "T8"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T38",
+   "fase": "F3",
+   "titulo": "Industrias del catastro precalculadas",
+   "que": "Quitar las industrias del catastro toma 2,3 s en cada carga y solo depende de los datos.",
+   "como": "Hacer ese filtrado en el script que genera catastro-ordenado-49.json y quitarlo de la carga. Hecho 14-dic (unido a main): scripts/precalcular_sin_industrias.py corre el propio componente con ?precalcular=sin-industrias y guarda en catastro-ordenado-49.json la clave q (1209 construcciones quitadas + firma por partes); utils/sin-industrias.ts comprueba la firma y si no cuadra avisa y hace el cálculo completo. Etapa 2,29 → 0,11 s; listo 17,6 → 14,8 s; primer cuadro 20,4 → 17,0 s; catastro filtrado y 32 de 34 capas idénticos bit a bit. Detalle en entregables/linea-base-mapas/t38-industrias/README.md.",
+   "listo": "La etapa desaparece de la carga y los edificios se ven igual.",
+   "hallazgos": [
+    5
+   ],
+   "gravedad": "Baja",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "listo"
+   ],
+   "depende": [
+    "T8"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T9",
+   "fase": "F3",
+   "titulo": "Rasante y calzada en binario",
+   "que": "rasante (5,0 MB) y calzada (3,5 MB) son JSON de números: pesan y se convierten en el hilo principal.",
+   "como": "Generar .bin con Float32 o Int16 y leerlos con ArrayBuffer; el hilo de calzada los recibe sin copiar. Según T8 (13-dic) no acorta la construcción en local (la conversión cabe en 0,4 s de descarga); su valor está en la red y la memoria de teléfonos: prioridad después de T37, T10 y T38. Hecho 14-dic (unido a main): rasante-49.bin y calzada-49.bin (enteros sin pérdida, gzip dentro, cabecera versionada) con ?v=; el hilo de calzada los recibe por transferencia; respaldo al JSON con aviso. Red 2.138 → 1.617 KB (−24 % frente a gzip, −9 % frente a brotli); pico de memoria 54,8 → 39,3 MB; copia al hilo 30 → 0,5 ms; tiempos iguales. prebuild corre binarizar_rasante_calzada.mjs --comprobar. Geometría y precálculos T37/T38 idénticos. Detalle en entregables/linea-base-mapas/t9-binarios/README.md.",
+   "hallazgos": [
+    2,
+    5
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "descarga",
+    "listo",
+    "pico"
+   ],
+   "depende": [
+    "T8"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T10",
+   "fase": "F3",
+   "titulo": "Dibujar terreno y vías antes de terminar",
+   "que": "El bucle no pinta nada hasta construido = true.",
+   "como": "Empezar a dibujar tras el terreno y las vías; edificios y vegetación aparecen después. Según T8: terreno y vías están listos a ~4,7 s y hoy no se ven hasta 24,5 s; sumar compileAsync de sombreadores durante la carga. Es lo que lleva «primer» hacia 6 s. Hecho 14-dic (unido a main, 354c7601): primer cuadro 17,4 → 4,2 s; mapa completo 17,4 → 17,3 s (marca nueva 'completo'); listo 15,2 → 16,9 s (+1,7 s, aceptado por el usuario: es la compilación de sombreadores y subida a GPU que antes ocurría después del cargador). Salir a mitad de carga sin errores; memoria igual que F2. Detalle en entregables/linea-base-mapas/t10-primer-cuadro/README.md.",
+   "hallazgos": [
+    5
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "primer"
+   ],
+   "depende": [
+    "T8"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T11",
+   "fase": "F3",
+   "titulo": "Caché permanente para los datos del mapa",
+   "que": "Los JSON salen con max-age=0: 29 revalidaciones en cada visita.",
+   "como": "Sufijo de versión en los nombres y Cache-Control immutable para /data/mapa3d en vercel.json y _headers. Hecho 14-dic (unido a main): huella sha256 en ?v= (manifiesto src/app/core/datos/versiones-datos.generado.ts, generado en prebuild por scripts/generar_versiones_datos.mjs), interceptor para HttpClient y urlDatos() para lo demás; immutable en vercel.json solo con ?v=; Cloudflare _headers + Worker. Segunda visita 29 → 0 revalidaciones. Pendiente al desplegar: pegar infra/cloudflare-worker/respaldo.js en Cloudflare y comprobar cache-control con curl. Detalle en entregables/linea-base-mapas/t11-cache/README.md.",
+   "hallazgos": [
+    5
+   ],
+   "gravedad": "Baja",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "revalida"
+   ],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T12",
+   "fase": "F4",
+   "titulo": "Nombrar mallas y grupos por capa",
+   "que": "6.118 objetos sueltos en la escena y casi ninguno con nombre: no se puede medir el costo de cada capa.",
+   "como": "Un THREE.Group con nombre por capa y name en cada malla. Hecho 13-dic (unido a main): 33 capas con nombre, 6.480 mallas, resumen con ?capas. Vista general 9,9 M triángulos · 699 llamadas; cercana 14,0 M · 540. Más pesado: árboles (5,1 M de cerca), aceras+calzada+franjas+ríos 5,8 M en todo encuadre; 88 pájaros = 88 llamadas. Detalle en entregables/linea-base-mapas/t12-capas/README.md.",
+   "hallazgos": [
+    8
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T39",
+   "fase": "F4",
+   "titulo": "Pájaros y niebla en una sola llamada",
+   "que": "88 pájaros son 88 llamadas de dibujo para 3.300 triángulos, y la niebla son 78 sprites (T12).",
+   "como": "Dibujarlos con InstancedMesh (o un solo sistema de partículas) manteniendo su animación. Hecho 14-dic (unido a main): pájaros con una InstancedMesh (aleteo en GPU) y niebla con un cuadrado instanciado que mira a la cámara, ordenado de lejos a cerca. Pájaros 88 → 1 llamada, niebla 78 → 1; llamadas en vista general 700 → 535, cañada con niebla 803 → 631. Aspecto igual de día y de noche; listo sin empeorar. Detalle en entregables/linea-base-mapas/t39-pajaros-niebla/README.md.",
+   "listo": "Pájaros y niebla bajan a 1-2 llamadas cada uno sin cambio visual.",
+   "hallazgos": [
+    8
+   ],
+   "gravedad": "Baja",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "llamadas"
+   ],
+   "depende": [
+    "T12"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T13",
+   "fase": "F4",
+   "titulo": "Partir en teselas las mallas de todo el municipio",
+   "que": "Aceras, calzada y franjas (5,9 M de triángulos) cubren 12,8 × 16,1 km y nunca se descartan.",
+   "como": "Cortarlas con las mismas teselas del terreno para que la cámara descarte las que no ve. Según T12: aceras 1,86 M, calzada 1,60 M, ríos 2,00 M y franjas/parcelas 0,33 M c/u se dibujan completos en todo encuadre (41 % de la vista cercana); orden: aceras, calzada, orilla de ríos, franjas. Hecho 14-dic (unido a main): utils/teselas-cintas.ts reordena cada cinta en teselas de 500 m y dibuja como mucho 3 trozos por malla. Escena: general 9,9 → 8,2 M triángulos; parque 12,1 → 6,4; peaje 10,4 → 5,3; cantera 11,9 → 6,4; calle 14,0 → 9,5 (llamadas +5 a +10). Sin costuras; carga sin empeorar. Detalle en entregables/linea-base-mapas/t13-teselas/README.md.",
+   "hallazgos": [
+    4
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Alto",
+   "metricas": [
+    "triangulos",
+    "llamadas",
+    "cuadro"
+   ],
+   "depende": [
+    "T12"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T14",
+   "fase": "F4",
+   "titulo": "Detalle según la distancia",
+   "que": "Lo lejano se dibuja con el mismo detalle que lo cercano.",
+   "como": "Versión simplificada de teselas de calzada y edificios para lo lejano. Según T12: árboles 5,1 M triángulos y 322 llamadas en vista cercana (37 %), tráfico 1,18 M. Hecho 14-dic (unido a main): árboles con nivel medio (~1,4–3,5 km, modelo del catálogo con la mitad de lados), vehículos fuera del cono descartados y a más de 600 m como caja; umbrales en píxeles según pantalla y FOV; respeta modo ligero T15, reposo T16, fachadas 900/400 m y teselas T13. Escritorio: triángulos de cerca −35 a −42 %, cuadro −10 a −26 %, listo 31,4 → 27,7 s; capturas iguales de cerca. Sin medir en móvil/modo ligero ni conducción a ojo. Siguiente paso posible: edificios y cintas de vías/ríos lejanos simplificados. Detalle en entregables/linea-base-mapas/t14-lod/README.md.",
+   "hallazgos": [
+    4
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "triangulos",
+    "cuadro"
+   ],
+   "depende": [
+    "T13"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T15",
+   "fase": "F5",
+   "titulo": "Perfil ligero para teléfonos",
+   "que": "El teléfono descarga y arma lo mismo que el escritorio (pico de 3,1 GB).",
+   "como": "Si deviceMemory ≤ 4 o el puntero es táctil: sin árboles sueltos ni cercas, fachadas simples, densidad de píxeles 1,5. Hecho 14-dic (unido a main): modo ligero si deviceMemory ≤ 4 o pantalla táctil (forzar con ?ligero=1/0): DPR 1,5, árboles simples y mitad del bosque, sin cercas, mitad de carros y personas, sombras 2048, fachadas con ventanas solo a menos de 400 m (escritorio 900 m). Teléfono emulado: triángulos 46,6 → 13,9 M (−70 %), dibujados de cerca −57 a −60 %, listo 47,4 → 43,9 s; pico de memoria JS sigue ~1,07 GB (las fachadas se arman al cargar). Falta prueba en teléfonos reales (T17); si alguno se queda sin memoria, armar fachadas por zona al acercarse. Detalle en entregables/linea-base-mapas/t15-movil/README.md.",
+   "hallazgos": [
+    2
+   ],
+   "gravedad": "Alta",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "pico",
+    "reposo"
+   ],
+   "depende": [
+    "T6"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T16",
+   "fase": "F5",
+   "titulo": "Bajar el ritmo cuando nadie lo toca",
+   "que": "Con el mapa a la vista y sin interacción sigue a 30 cuadros por segundo.",
+   "como": "Tras 20 s quieto, 10 cuadros por segundo; vuelve a 60 al primer toque. Hecho 14-dic (unido a main): tras 20 s sin gestos baja a 10 fps (REPOSO_FPS; subir a 15 si de cerca se ve a saltos) y con la pestaña oculta no dibuja. Reposo 29,8 → 10,0 fps; CPU de Chromium 76 → 48 % de un núcleo; vuelve en ~1 ms al primer gesto. Modo foto, recorridos, conducción y ?ritmo=pleno/?perf/?capas a ritmo pleno. Falta juicio visual a 10 fps. Detalle en entregables/linea-base-mapas/t16-reposo/README.md.",
+   "hallazgos": [
+    7
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "ocioso"
+   ],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T17",
+   "fase": "F5",
+   "titulo": "Probar en teléfonos reales",
+   "que": "Las cifras de móvil son de emulación.",
+   "como": "Un Android de gama media y un iPhone: tiempo de carga, si se cierra y temperatura tras 5 min. Cerrada por decisión del usuario el 15-dic sin medición en teléfonos reales; las cifras de móvil siguen siendo de emulación. T47 deberá calibrar con un teléfono real.",
+   "hallazgos": [
+    2
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "decide": "Usuario",
+   "metricas": [
+    "listo",
+    "pico"
+   ],
+   "depende": [
+    "T15"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T18",
+   "fase": "F5",
+   "titulo": "Tutorial después del aviso de privacidad",
+   "que": "En la primera visita en móvil salen los dos a la vez, uno encima del otro.",
+   "como": "Abrir el tutorial cuando se acepte el aviso. Hecho 14-dic (unido a main): nuevo ConsentimientoService (misma clave privacy_consent_v1); el aviso lo usa y el mapa 3D empieza a vigilar el tutorial solo cuando el aviso está aceptado. Probado en móvil 375×812 y escritorio, primera visita y repetida; build de producción pasa.",
+   "hallazgos": [],
+   "gravedad": "Baja",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T19a",
+   "fase": "F6",
+   "titulo": "Un módulo por tipo de espacio público",
+   "que": "Canchas, piscinas, parcelas y jardines se construyen dentro de mapa3d.component.ts, y los 124 equipamientos (deporte, educación, salud, cultura, turismo, justicia, patrimonio) salen de una sola función.",
+   "como": "Un módulo por tipo, todos con la misma interfaz (cargar / construir / mostrar / liberar). Se conserva una malla por tipo, no una por sitio, para no subir las llamadas de dibujo. El orden de los números al azar que hoy fija el giro de cada sitio se conserva, o cada sitio toma una semilla propia derivada de su nombre. Es un cambio interno: no cambia cómo se ve ni cómo funciona el mapa. Se comprueba después de cada paso repitiendo las capturas de T25 (scripts/linea_base/capturar.py) y comparándolas píxel a píxel. Hecho 14-dic (unido a main): utils/espacio-publico/ con módulos piscinas, canchas, parcelas, jardines y edificios-publicos (interfaz cargar/construir/mostrar/liberar) y un archivo por categoría de equipamiento; componente 13.227 → 12.793 líneas, equipamientos.ts 1.596 → 834. Volcado antes/después idéntico bit a bit (124 sitios, 67.878 triángulos de equipamientos, 817.138 en total); capturas solo difieren en lo animado; build pasa. Scripts de volcado y comparación reutilizables para T19b y T19 en entregables/linea-base-mapas/t19a-modulos/.",
+   "listo": "Las capturas de T25 salen iguales a la línea base; siguen 124 sitios y unos 68.000 triángulos de espacio público, en las mismas posiciones y giros; consola limpia en 4200.",
+   "hallazgos": [
+    8
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [],
+   "depende": [
+    "T25"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T19b",
+   "fase": "F6",
+   "titulo": "Sitios de Girardota en un archivo de datos",
+   "que": "Lo propio de Girardota está escrito en el código: 55 condiciones por nombre en equipamientos.ts (peaje, catedral, parque principal, Comfama, coliseo, plaza de mercado…) y 27 sitios con coordenadas y giro fijos (SITIOS_FIJOS y PARTES en mapa3d.component.ts).",
+   "como": "Pasarlos a public/data/mapa3d/sitios-49.json, con modelo, posición, giro, medidas y partes de cada sitio, y dejar los modelos genéricos y parametrizados. Otro municipio solo necesita su archivo (encaja con la configuración por municipio de T31). Cambio interno, con la misma comprobación de capturas que T19a. Hecho 14-dic (unido a main): public/data/mapa3d/sitios-49.json con 24 sitios fijos, 2 fusiones, 3 partes de Comfama, puntos de reunión, 2 centrales de camperos, centro colonial y modelos por clave. Volcado idéntico bit a bit (124 sitios, 817.138 triángulos); comprobar_nombres.mjs confirma que el código no nombra sitios. Queda para T31: archivo de tráfico del peaje y veredas de la niebla/avión.",
+   "listo": "equipamientos.ts y mapa3d.component.ts no nombran sitios de Girardota; las capturas de T25 salen iguales a la línea base.",
+   "hallazgos": [
+    8
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [],
+   "depende": [
+    "T19a"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T19",
+   "fase": "F6",
+   "titulo": "Separar el componente por capas",
+   "que": "mapa3d.component.ts tiene 12.147 líneas y ~280 métodos.",
+   "como": "Extraer terreno, vías, edificios, vegetación, agua, tráfico, señalización y fichas, una capa por commit, cada una con construir / visible / liberar. Hecho 15-dic (unido a main): mapa3d.component.ts 12.743 → 2.000 líneas y 308 → 100 métodos; 19 capas en src/app/features/mapa3d/capas/ (relieve, vías, señalización, agua, edificios, industrias, equipamientos, vegetación, tráfico, ambiente, cielo, cámara, conducción, redes, rótulos, interacción, aislamiento, fichas, rendimiento) con Entorno = Pick<Mapa3dComponent,…>; plantilla y estilos a .html/.css. Volcado de 33 capas igual (7.774 mallas, 58,2 M triángulos), espacio público bit a bit; listo 24,6 → 24,8 s (ruido). Deuda: 282 campos compartidos siguen en el componente. Detalle en entregables/linea-base-mapas/t19-capas/README.md.",
+   "hallazgos": [
+    8
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Alto",
+   "metricas": [],
+   "depende": [
+    "T6",
+    "T12",
+    "T19a"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T20",
+   "fase": "F7",
+   "titulo": "Lienzo accesible y lista de lugares",
+   "que": "El lienzo no tiene nombre ni foco; las fichas solo se abren con clic en el 3D.",
+   "como": "role=\"application\" y aria-label en el lienzo, y una lista de veredas y lugares navegable con teclado que abra las mismas fichas. Hecho 14-dic (unido a main): lienzo role=application 'Mapa 3D de Girardota' con foco visible; botón 'Lista de lugares' con buscador sin tildes, veredas/equipamientos/servicios/industrias, abre la misma ficha y vuela la cámara; Escape devuelve el foco. Prueba solo con teclado en producción OK. Detalle en entregables/linea-base-mapas/t20-accesibilidad/README.md.",
+   "hallazgos": [
+    9
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T21",
+   "fase": "F7",
+   "titulo": "Tipo de sombra vigente",
+   "que": "PCFSoftShadowMap ya no existe en three r187 y sale un aviso.",
+   "como": "Cambiar a PCFShadowMap en el mapa y en el catálogo de edificios. Hecho 14-dic: PCFShadowMap en mapa 3D, catálogo de edificios y vista del pueblo; sombras iguales en la comparación.",
+   "hallazgos": [
+    10
+   ],
+   "gravedad": "Baja",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T22",
+   "fase": "F7",
+   "titulo": "Mensajes de depuración solo en desarrollo",
+   "que": "5 console.info llegan a producción.",
+   "como": "Envolverlos en isDevMode(). Hecho 14-dic: 4 console.info solo con isDevMode(); se mantienen las salidas de ?perf, ?capas y del precálculo.",
+   "hallazgos": [
+    14
+   ],
+   "gravedad": "Baja",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T23",
+   "fase": "F7",
+   "titulo": "Analítica de Cloudflare bloqueada",
+   "que": "La CSP bloquea beacon.min.js y deja un error en consola.",
+   "como": "Apagar Web Analytics en Cloudflare o permitir static.cloudflareinsights.com en la CSP.",
+   "hallazgos": [
+    11
+   ],
+   "gravedad": "Baja",
+   "esfuerzo": "Bajo",
+   "decide": "Usuario",
+   "metricas": [],
+   "depende": [],
+   "estado": "Pendiente"
+  },
+  {
+   "id": "T31",
+   "fase": "F8",
+   "titulo": "Configuración por municipio",
+   "que": "Los scripts ya reciben un número de municipio, pero el catastro y algunas capas solo existen para el Valle de Aburrá (AMVA).",
+   "como": "Un archivo por municipio (código DANE, recuadro tomado del límite oficial, fuentes de catastro, PBOT y ortoimagen) y, para municipios fuera del AMVA, una fuente alterna de edificaciones (catastro de la Gobernación o del IGAC, u Overture y OpenStreetMap). 15-dic: por decisión del usuario, la receta para otros municipios empieza cuando F9 haya ajustado el producto (teselas, compresión, teléfono y prueba de rendimiento); T48 va después de T31 porque necesita la configuración por municipio.",
+   "listo": "Los scripts de ortofoto, relieve, vías y catastro corren solo con el código DANE y el archivo de configuración.",
+   "hallazgos": [],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [],
+   "depende": [
+    "T30",
+    "T44",
+    "T45",
+    "T46",
+    "T47",
+    "T49"
+   ],
+   "estado": "Pendiente"
+  },
+  {
+   "id": "T32",
+   "fase": "F8",
+   "titulo": "Una orden que arma todo el municipio",
+   "que": "Hoy la cadena de scripts se corre a mano y en un orden que hay que recordar.",
+   "como": "Un orquestador que corre los scripts en orden, valida cada salida (cobertura, tamaños, que la calzada cuadre con la rasante) y escribe el manifiesto de fuentes. Pasa por la cola de trabajos con 2 procesos como máximo.",
+   "listo": "Con una orden se genera public/data para un municipio nuevo, con su informe de validación.",
+   "hallazgos": [],
+   "gravedad": "Media",
+   "esfuerzo": "Alto",
+   "metricas": [],
+   "depende": [
+    "T31"
+   ],
+   "estado": "Pendiente"
+  },
+  {
+   "id": "T33",
+   "fase": "F8",
+   "titulo": "Comprobador automático de licencias",
+   "que": "Que una fuente no comercial o de Google no vuelva a entrar sin que nadie lo note.",
+   "como": "Un script que revisa el manifiesto y falla si alguna licencia es NC, ND, desconocida o de Google, o si falta su atribución. Corre antes de cada despliegue. Hecho 13-dic (unido a main): scripts/comprobar_licencias.mjs corre en el prebuild (Vercel y Cloudflare usan npm run build); excepciones aprobadas en scripts/licencias-excepciones.json (hoy solo Google 2D); --estricto para cuando cierre T36; 7 pruebas en npm run test:licencias.",
+   "listo": "El comprobador falla con la ortofoto de EOX y pasa con la nueva.",
+   "hallazgos": [
+    1
+   ],
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "cerradas"
+   ],
+   "depende": [
+    "T24"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "id": "T34",
+   "fase": "F8",
+   "titulo": "Habilidad de Claude para montar el mapa de un municipio",
+   "que": "Que el conocimiento no se quede en esta conversación.",
+   "como": "Escribir la skill con el paso a paso, las decisiones (fuentes, licencias, calidad mínima), los errores conocidos y cómo verificar. Debe apoyarse en el orquestador y en el comprobador.",
+   "listo": "La skill existe en .claude/skills y otra sesión puede seguirla sin contexto previo.",
+   "hallazgos": [],
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [],
+   "depende": [
+    "T32",
+    "T33"
+   ],
+   "estado": "Pendiente"
+  },
+  {
+   "id": "T35",
+   "fase": "F8",
+   "titulo": "Prueba con un segundo municipio",
+   "que": "Una receta no está probada hasta usarla en otro lugar.",
+   "como": "Montar el mapa de un segundo municipio (por ejemplo Alejandría, que ya tuvo reunión) siguiendo solo la skill, medir las horas y anotar lo que faltó.",
+   "listo": "El segundo municipio tiene su mapa 3D y 2D con licencias limpias, y las horas medidas alimentan el costeo de las próximas propuestas.",
+   "decide": "Usuario",
+   "hallazgos": [],
+   "gravedad": "Baja",
+   "esfuerzo": "Medio",
+   "metricas": [],
+   "depende": [
+    "T34"
+   ],
+   "estado": "Pendiente"
+  },
+  {
+   "hallazgos": [],
+   "estado": "Hecho",
+   "id": "T40",
+   "fase": "F9",
+   "titulo": "Radiografía de la descarga y de la vista general",
+   "que": "Sabemos que la primera visita baja ~7 MB y que la vista general dibuja 8,2 M triángulos, pero no cuánto aporta cada capa ni qué se ve de verdad desde esa altura.",
+   "como": "Medir por capa: bytes descargados, tiempo de decodificar y armar, triángulos y llamadas en la vista general, en el parque y en un teléfono emulado. Marcar qué se puede pedir después (fuera de cuadro o demasiado lejos para notarse). Sirve de línea base para T41–T49. Separar también cuánto del tiempo es armar en el navegador (calles asentadas, fachadas, árboles, sitios) frente a descargar y dibujar: eso decide cuánto se gana horneando en teselas. Hecho 15-dic (rama claude/t40-radiografia-7a5761, commit 234dd41a, sin unir): el cuello es el armado en el navegador, no la red: 72 % del tiempo en escritorio (13,7 de 19,0 s) y 74 % en teléfono emulado (40,5 de 54,8 s), con 4,8/8,4 s de recolección de basura. Descarga 6,2 MB brotli de /data/ (9,1 MB con portada). Orden para hornear: vías/calzada/aceras, edificios con fachadas, árboles, ríos (≈190 MB de montón retenido por revisar), terreno al final; equipamientos mejor como JSON precalculado. Hornear 1–4 quitaría ~9,5 s en escritorio y ~26,5 s en teléfono. Pueden esperar: tráfico, fachadas, cercas, parcelas, redes, pines, avión y fotos de portada. Informe en entregables/linea-base-mapas/t40-radiografia/README.md; instrumentación solo con ?perf.",
+   "listo": "Tabla por capa con bytes, tiempo y triángulos en 3 vistas, y la lista de lo que puede esperar.",
+   "gravedad": "Media",
+   "esfuerzo": "Bajo",
+   "metricas": [
+    "descarga",
+    "triangulos",
+    "movil"
+   ],
+   "depende": [
+    "T30"
+   ]
+  },
+  {
+   "id": "T50",
+   "fase": "F9",
+   "titulo": "Prueba de concepto con 3D Tiles en la escena",
+   "que": "Antes de escribir el generador hay que confirmar que un tileset convive con la escena actual.",
+   "como": "Una zona pequeña (el parque principal) exportada a mano como 3D Tiles y cargada con 3DTilesRendererJS en coordenadas locales, junto al resto del mapa: comprobar alineación, sombras, niebla, modo foto, halos, clic en sitios y memoria. Si algo no encaja, decidir aquí si se ajusta el cargador o el formato. Ver entregables/auditoria-mapa3d/investigacion-f9.md. Según T40, la zona de prueba debe incluir vías con calzada y aceras y edificios con fachadas, que son lo primero a hornear. Hecho 15-dic (rama claude/t50-poc-3dtiles-2a335c, commit 3587d45f): con ?tiles=poc el parque (400×400 m, 5 GLB: 1 grueso + 4 de 200 m) se ve igual que hoy en 6 vistas; sombras, niebla, noche, modo foto y halos iguales; clic en sitios por _FEATURE_ID_0 (EXT_mesh_features); lista T20 bien; licencias en regla. CPU ~50 ms vs ~150 ms de armar. Reconectado: materiales por grupo/malla, atributos aLuz/aLadrillo, sombra de edificios, clic de equipamientos. No encaja aún: deslizador de año (tesela de un solo año) y memoria (originales ocultas pero cargadas). Sin probar modo ligero ni teléfono. Informe en entregables/linea-base-mapas/t50-poc-3dtiles/README.md (11 decisiones para T41); semilla scripts/hornear_teselas_poc.mjs.",
+   "listo": "La zona de prueba se ve igual que hoy en las capturas, con su clic funcionando, y queda la lista de lo que hay que reconectar.",
+   "hallazgos": [],
+   "gravedad": "Alta",
+   "esfuerzo": "Bajo",
+   "metricas": [],
+   "depende": [
+    "T40"
+   ],
+   "estado": "Hecho"
+  },
+  {
+   "hallazgos": [],
+   "estado": "Hecho",
+   "id": "T41",
+   "fase": "F9",
+   "titulo": "Generador de teselas 3D Tiles",
+   "que": "Los datos del mapa son archivos de todo el municipio: para ver una calle hay que bajar Girardota entera.",
+   "como": "Estándar abierto OGC 3D Tiles 1.1 con contenido glTF (decisión de la investigación previa: no inventar formato). Generador en Node con glTF-Transform que hornea por tesela lo que hoy se arma al abrir: relieve, calzada y aceras asentadas, edificios con fachadas, árboles como instancias glTF (EXT_mesh_gpu_instancing), sitios con su identificador para el clic. Árbol quadtree con error geométrico por nivel; validar con 3d-tiles-tools. pg2b3dm (Geodan) queda como referencia. Por la cola de trabajos, 2 procesos como máximo. Ver entregables/auditoria-mapa3d/investigacion-f9.md. Según T50: horneado a detalle completo pesa 20–40 veces más que los datos de los que se arma (≈60 MB brotli para todo el municipio), así que hacen falta niveles gruesos simplificados y cuantización (meshopt cuantizado −41 %); resolver el deslizador de año (teselas por año o capa de diferencias) y no cargar las mallas originales en la zona horneada. 15-dic (rama claude/t41-generador-teselas-83e970: fc4a34b4, dc622240, 8bd42cdd; sin unir): con ?tiles=1 todo el municipio (vías, calzada, aceras, rayas, 41.074 construcciones con fachadas, 82.720 árboles) carga de teselas, validado contra la escena. Completo 20,9 → 12,8 s; CPU 15,1 → 7,6 s; JS 619 → 316 MB; pico Chromium 2.213 → 1.335 MB. Vista inicial 6,49 → 6,47 MB gzip (las capas no horneadas siguen pidiendo datos: T42). Año resuelto (2018/2025/2050 exactos). Tileset: 1.188 GLB, 209 MB (88,7 MB brotli). Falta decidir dónde guardar el tileset antes de unir. Unido a main 16-dic (af089250): GLB del tileset en Git LFS (activado en Vercel); sin push aún. Pendiente revisar que Cloudflare Pages baje LFS (si no, solo falla ?tiles=1 en el respaldo) y el cupo de LFS de GitHub.",
+   "listo": "public/data trae el índice y las teselas de Girardota; volcar la escena armada desde teselas da los mismos sitios y triángulos que hoy.",
+   "gravedad": "Alta",
+   "esfuerzo": "Alto",
+   "metricas": [
+    "descarga"
+   ],
+   "depende": [
+    "T50"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Hecho",
+   "id": "T42",
+   "fase": "F9",
+   "titulo": "Integrar el cargador 3DTilesRendererJS",
+   "que": "El visor arma todo al abrir y lo guarda todo mientras está abierto.",
+   "como": "Usar 3d-tiles-renderer (NASA-AMMOS, three.js) en vez de escribir un cargador: elige teselas por error en pantalla, cola por prioridad, cancela lo que sale de cuadro y caché LRU con tope de bytes. BatchedTilesPlugin para bajar llamadas de dibujo. Fijar versión (la API cambió entre 0.4 y 0.5), pasar el comprobador de licencias T33 y reconectar sombras, niebla, modo foto, halos, selección con clic y lista accesible de T20. Ver entregables/auditoria-mapa3d/investigacion-f9.md. 16-dic: unido a main (aadd636d). Teselas por defecto y ?tiles=0 para volver atrás. Completo 23,2 → 11,2 s en escritorio y 44,6 → 29,6 s en teléfono emulado; JS 620 → 253 MB; datos de la primera visita 6,19 → 4,99 MB (meta de 4 MB sin alcanzar: ortofoto, jardines y relieve, T43/T46). No se usó BatchedTilesPlugin. Sin probar en teléfono real; conducción, lista accesible y reposo sin revisar uno por uno. Informe en entregables/linea-base-mapas/t42-cargador/. Ajuste tras la revisión (mismo día, unido a main): sin atasco al acercarse (pausa de 1,2 s → 0,15–0,37 s) y reintento de las teselas que fallan. Publicado el 16-dic (458d4160), tras permitir WebAssembly en la CSP: sin ese permiso las teselas no abrían en producción.",
+   "listo": "Al abrir solo se bajan las teselas del encuadre; al recorrer el municipio la memoria no pasa del tope; sin huecos visibles en las capturas de T25.",
+   "gravedad": "Alta",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "descarga",
+    "primer",
+    "pico",
+    "listo"
+   ],
+   "depende": [
+    "T41"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Pendiente",
+   "id": "T43",
+   "fase": "F9",
+   "titulo": "Relieve y ortofoto por niveles",
+   "que": "El terreno y la ortofoto se cargan a una sola resolución para todo el municipio.",
+   "como": "Relieve como teselas glTF por niveles malladas con RTIN («Martini») desde nuestro modelo de elevación, con faldones para que no se abran grietas. Ortofoto propia como pirámide XYZ hecha con GDAL y superpuesta con el plugin de imágenes de 3DTilesRendererJS. Alternativa: terreno quantized-mesh, que el mismo cargador lee. Ver entregables/auditoria-mapa3d/investigacion-f9.md.",
+   "listo": "Desde la vista general se bajan pocas teselas de baja resolución; al acercarse se ve la ortofoto igual que hoy, sin grietas.",
+   "gravedad": "Media",
+   "esfuerzo": "Alto",
+   "metricas": [
+    "descarga",
+    "pico"
+   ],
+   "depende": [
+    "T41"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Pendiente",
+   "id": "T44",
+   "fase": "F9",
+   "titulo": "Vista lejana agrupada (HLOD)",
+   "que": "Desde lejos se siguen dibujando miles de edificios, árboles y cintas de vía por separado: 8,2 M triángulos en la vista general.",
+   "como": "En el generador, cada nivel lejano une su tesela en una malla simplificada (simplificador de meshoptimizer vía glTF-Transform): edificios como volúmenes, árboles como manchas o impostores, vías como textura sobre el terreno. El error geométrico de cada nivel le dice al cargador cuándo cambiar. Es el paso que T14 dejó como siguiente. Ver entregables/auditoria-mapa3d/investigacion-f9.md.",
+   "listo": "Vista general en 3 M triángulos o menos y con menos de 300 llamadas, sin cambio que se note en las capturas.",
+   "gravedad": "Alta",
+   "esfuerzo": "Alto",
+   "metricas": [
+    "triangulos",
+    "llamadas",
+    "cuadro"
+   ],
+   "depende": [
+    "T42"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Pendiente",
+   "id": "T45",
+   "fase": "F9",
+   "titulo": "Geometría y texturas comprimidas",
+   "que": "Las teselas viajan como binario plano y las texturas como imagen común, que en la tarjeta gráfica ocupan su tamaño completo.",
+   "como": "Mallas con meshopt (decodifica rápido y en worker) y texturas KTX2 (siguen comprimidas en la GPU), ambas desde glTF-Transform. Para la ortofoto, comparar ETC1S (liviano, pierde calidad) y UASTC (más pesado) con capturas lado a lado antes de elegir. Ver entregables/auditoria-mapa3d/investigacion-f9.md.",
+   "listo": "Primera visita en 4 MB o menos; memoria de texturas menor; sin pérdida visible.",
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "descarga",
+    "pico"
+   ],
+   "depende": [
+    "T41"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Pendiente",
+   "id": "T46",
+   "fase": "F9",
+   "titulo": "Hornear en teselas lo que hoy se arma al abrir",
+   "que": "En el teléfono emulado el mapa tarda ~53 s: buena parte es trabajo de CPU (decodificar y armar mallas) que congela la página.",
+   "como": "El mayor ahorro en teléfono es dejar de calcular la escena en el navegador: con T41 llega lista. Lo que aún tenga que calcularse (rutas, tráfico, efectos) pasa a Web Workers que devuelven arreglos tipados transferidos sin copiar, y el hilo principal solo arma la malla. Medir con el perfil de T40. Ver entregables/auditoria-mapa3d/investigacion-f9.md.",
+   "listo": "La página responde al tacto mientras carga y el tiempo en teléfono emulado baja a la mitad o menos.",
+   "gravedad": "Alta",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "movil",
+    "listo"
+   ],
+   "depende": [
+    "T40",
+    "T41"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Pendiente",
+   "id": "T47",
+   "fase": "F9",
+   "titulo": "Presupuesto automático según el equipo",
+   "que": "El modo ligero de T15 es un solo perfil; un teléfono de gama baja y uno de gama alta reciben lo mismo.",
+   "como": "Cada perfil se reduce a dos números del cargador: tope de bytes de la caché (límite duro: si no cabe, se queda en teselas gruesas) y error en pantalla aceptado; más sombras y resolución. Elegir el perfil al abrir según memoria del dispositivo, GPU y primeros cuadros, y ajustar en marcha si los cuadros caen. Calibrar con los teléfonos reales de T17. Ver entregables/auditoria-mapa3d/investigacion-f9.md.",
+   "listo": "Tres perfiles calibrados con teléfonos reales y un ajuste en marcha que mantiene 30 cuadros al mover la cámara.",
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "movil",
+    "cuadro"
+   ],
+   "depende": [
+    "T42",
+    "T17"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Pendiente",
+   "id": "T48",
+   "fase": "F9",
+   "titulo": "Servir teselas de muchos municipios",
+   "que": "Hoy cada municipio sería otra copia de public/data dentro de la app.",
+   "como": "Teselas por municipio y versión en Cloudflare R2 (sin cobro de salida; ~$0,015/GB-mes y ~$0,36 por millón de lecturas tras 10 M gratis), detrás del Worker de caché de T11 para que las lecturas repetidas no lleguen a R2, con rutas /teselas/<DANE>/<versión>/ inmutables. El costo depende de las peticiones: teselas no demasiado pequeñas. Ver entregables/auditoria-mapa3d/investigacion-f9.md.",
+   "listo": "Dos municipios servidos desde la CDN sin tocar el paquete de la app; costo mensual estimado por municipio.",
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "decide": "Usuario (almacenamiento y costo)",
+   "metricas": [],
+   "depende": [
+    "T42",
+    "T31"
+   ]
+  },
+  {
+   "hallazgos": [],
+   "estado": "Pendiente",
+   "id": "T49",
+   "fase": "F9",
+   "titulo": "Prueba de rendimiento en cada cambio",
+   "que": "Las cifras se miden a mano al cerrar cada tarea; un cambio puede empeorar la carga sin que nadie lo note.",
+   "como": "Playwright con sesión CDP sobre las vistas fijas de T25: tiempo de CPU por cuadro con performance.now() (no rAF), percentiles 90/95/99, descarga, primer cuadro, listo, triángulos y memoria; falla si pasa la línea base guardada. Con la GPU real de este PC y por la cola de trabajos. Ver entregables/auditoria-mapa3d/investigacion-f9.md.",
+   "listo": "Una orden da el informe de rendimiento y marca en rojo lo que empeoró frente a main.",
+   "gravedad": "Media",
+   "esfuerzo": "Medio",
+   "metricas": [
+    "listo",
+    "primer",
+    "descarga",
+    "triangulos",
+    "pico"
+   ],
+   "depende": [
+    "T40"
+   ]
+  }
+ ]
+}

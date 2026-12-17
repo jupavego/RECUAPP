@@ -52,6 +52,14 @@
 
     <div #barraLey class="barra-ley" role="group" aria-label="Leyenda: tipos de edificio">
       <div class="pista">
+        @if (capasActivas().size) {
+          <button type="button" class="ley limpiar" style="--c:#78909c" aria-label="Quitar todos los iconos seleccionados" (click)="limpiarCapas()">
+            <span class="medalla-ley" aria-hidden="true">✕</span>
+            <span class="cuenta" aria-hidden="true">{{ capasActivas().size }}</span>
+            <span class="ley-nombre" aria-hidden="true"><b>Limpiar selección</b><i>quita los {{ capasActivas().size }} tipos de iconos en el mapa</i></span>
+          </button>
+          <span class="sep" aria-hidden="true"></span>
+        }
         @for (l of leyenda; track l.id) {
           <button type="button" class="ley" [class.activa]="capasActivas().has(l.id)" [attr.aria-pressed]="capasActivas().has(l.id)"
                   [attr.aria-label]="l.nombre" [style.--c]="l.color" (click)="alternarCapa(l.id); mostrarCapa($event, l.id)">

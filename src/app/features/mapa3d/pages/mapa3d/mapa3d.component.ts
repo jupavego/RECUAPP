@@ -58,6 +58,7 @@ import { CapaConduccion } from '../../capas/conduccion';
 import { CapaRedes } from '../../capas/redes';
 import { CapaRotulos } from '../../capas/rotulos';
 import { CapaInteraccion } from '../../capas/interaccion';
+import { AnaliticaService } from '../../../../core/services/analitica.service';
 import { CapaAislamiento } from '../../capas/aislamiento';
 import { CapaFichas } from '../../capas/fichas';
 import { CapaRendimiento } from '../../capas/rendimiento';
@@ -245,6 +246,8 @@ export class Mapa3dComponent implements AfterViewInit {
   readonly ruta = inject(ActivatedRoute);
   readonly enrutador = inject(Router);
   private readonly mapa = inject(MapaService);
+  /** estadísticas de uso anónimas: solo miden con el aviso de privacidad aceptado */
+  readonly analitica = inject(AnaliticaService);
   readonly zona = inject(NgZone);
   readonly destroyRef = inject(DestroyRef);
   private readonly consentimiento = inject(ConsentimientoService);
@@ -507,7 +510,10 @@ export class Mapa3dComponent implements AfterViewInit {
   ];
   /** con una zona elegida solo se ven los pines de esa zona, y solo de los tipos activados en la leyenda */
   readonly pinVisible = (ic: Icono): boolean =>
-    !this.modoFoto() && (this.capasActivas().has(ic.cat) || this.iconosConAgenda.has(ic) || (this.subterraneo() && ic.cat.startsWith('srv-'))) && (this.aisladas.size ? ic.zona !== undefined && this.aisladas.has(ic.zona) : (this.elegida < 0 || ic.zona === this.elegida));
+    !this.modoFoto() && (this.aisladas.size
+      // zona aislada (doble clic): salen todos sus iconos, aunque su tipo esté apagado en la leyenda
+      ? ic.zona !== undefined && this.aisladas.has(ic.zona)
+      : (this.capasActivas().has(ic.cat) || this.iconosConAgenda.has(ic) || (this.subterraneo() && ic.cat.startsWith('srv-'))) && (this.elegida < 0 || ic.zona === this.elegida));
 
   /** Redes de servicios (alta tensión, subestaciones, plantas): un grupo que la barra de controles enciende y apaga. */
   readonly redesVisibles = signal(false);   // el mapa abre sin capas encendidas
@@ -519,7 +525,15 @@ export class Mapa3dComponent implements AfterViewInit {
   }
 
   alternarCapa(id: string): void {
+    const encendida = !this.capasActivas().has(id);
+    this.analitica.evento('mapa3d_capa', { nombre: this.leyenda.find(l => l.id === id)?.nombre ?? id, encendida });
     this.capasActivas.update(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  }
+
+  /** Apaga de una vez todos los tipos de iconos encendidos en la leyenda. */
+  limpiarCapas(): void {
+    this.capasActivas.set(new Set());
+    this.capaInfo.set(null);
   }
 
   // ───────────────── tarjeta de la capa tocada en la barra ─────────────────
@@ -851,6 +865,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (this.destruido) return;
           this.medir.hasta('equipamientos (ubicar)');
           this.capaVias.nivelarPlazas();
+          this.capaTerrenoNiveles.prepararCorredores();   // ?aplanar: celdas finas bajo las vías, ya con la rasante y las plazas
           if (this.rasante) this.calzadaHilo?.alturas(this.rasante);          // después de nivelar: las plazas bajan la rasante
           this.avanzar(48);
           this.medir.hasta('plazas (nivelar)');
@@ -2091,6 +2106,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.capaAgua.seleccionarRio(null, false);
     this.elegida = id;
     this.seleccion.set(this.piezas[id].zona);
+    this.analitica.evento('mapa3d_zona', { nombre: this.piezas[id].zona.n });
     this.capaRelieve.pintarResalte();
     const [lat, lon] = this.piezas[id].zona.p;
     const objetivo = new THREE.Vector3(this.aX(lon), this.alturaEn(lon, lat), this.aZ(lat));
@@ -2119,6 +2135,7 @@ export class Mapa3dComponent implements AfterViewInit {
     const a = id ? this.agendaPorId.get(id) : undefined;
     const ficha = this.pinFicha();
     if (a && ficha) this.pinFicha.set({ ...ficha, agenda: this.capaFichas.fichaAgenda(a) });
+    if (ficha) this.analitica.evento('mapa3d_icono', { nombre: ficha.titulo.slice(0, 80), tipo: ficha.categoria.slice(0, 40) });
   }
   vistaGeneral(): void { return this.capaCamara.vistaGeneral(); }
 
