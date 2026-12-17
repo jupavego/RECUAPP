@@ -47,20 +47,33 @@ export class TeselasCintas {
    * por grupos. La malla debe estar en el origen (las capas lo están) y tener índice. Devuelve la misma malla.
    */
   teselar<T extends THREE.Mesh | null | undefined>(malla: T): T {
-    if (!malla) return malla;
+    for (const _ of this.pasos(malla)) { /* de un tirón */ }
+    return malla;
+  }
+
+  /** T46: lo mismo por tramos: cede el hilo (`ceder`) cada cierto número de triángulos. En el teléfono las cintas de ríos eran 1 s de una tarea. */
+  async teselarPorTramos<T extends THREE.Mesh | null | undefined>(malla: T, ceder: () => Promise<void>): Promise<T> {
+    for (const _ of this.pasos(malla)) await ceder();
+    return malla;
+  }
+
+  /** El trabajo de `teselar`, con un `yield` en cada punto donde se puede ceder el hilo. */
+  private *pasos(malla: THREE.Mesh | null | undefined): Generator<void> {
+    if (!malla) return;
     const geo = malla.geometry as THREE.BufferGeometry, indice = geo.index;
-    if (!indice || Array.isArray(malla.material)) return malla;
+    if (!indice || Array.isArray(malla.material)) return;
     const pos = geo.getAttribute('position') as THREE.BufferAttribute, p = pos.array as ArrayLike<number>;
     const idx = indice.array as Uint16Array | Uint32Array, nt = Math.floor(idx.length / 3);
-    if (nt < 2) return malla;
+    if (nt < 2) return;
     let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
-    for (let v = 0; v < pos.count; v++) { const x = p[v * 3], z = p[v * 3 + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+    for (let v = 0; v < pos.count; v++) { if (!(v & 0xffff)) yield; const x = p[v * 3], z = p[v * 3 + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
     const nx = Math.max(1, Math.ceil((x1 - x0) / LADO_TESELA)), nz = Math.max(1, Math.ceil((z1 - z0) / LADO_TESELA));
     let n = 1;
     while (n < Math.max(nx, nz)) n <<= 1;
     // tesela de cada triángulo por su centro; orden estable dentro de cada tesela (la superposición dentro de ella no cambia)
     const clave = new Uint32Array(nt), conteo = new Uint32Array(n * n + 1);
     for (let t = 0; t < nt; t++) {
+      if (!(t & 0x7fff)) yield;
       const a = idx[t * 3] * 3, b = idx[t * 3 + 1] * 3, c = idx[t * 3 + 2] * 3;
       const cx = Math.min(nx - 1, Math.max(0, Math.floor(((p[a] + p[b] + p[c]) / 3 - x0) / LADO_TESELA)));
       const cz = Math.min(nz - 1, Math.max(0, Math.floor(((p[a + 2] + p[b + 2] + p[c + 2]) / 3 - z0) / LADO_TESELA)));
@@ -71,11 +84,13 @@ export class TeselasCintas {
     for (let k = 0; k < n * n; k++) conteo[k + 1] += conteo[k];
     const lugar = conteo.slice(0, n * n), nuevo = new (idx.constructor as Uint32ArrayConstructor)(idx.length);
     for (let t = 0; t < nt; t++) {
+      if (!(t & 0x7fff)) yield;
       const d = lugar[clave[t]]++ * 3;
       nuevo[d] = idx[t * 3]; nuevo[d + 1] = idx[t * 3 + 1]; nuevo[d + 2] = idx[t * 3 + 2];
     }
     const teselas: Tesela[] = [], punto = new THREE.Vector3();
     for (let k = 0; k < n * n; k++) {
+      if (!(k & 0x3f)) yield;
       const ini = conteo[k], fin = conteo[k + 1];
       if (fin === ini) continue;
       // caja exacta de sus triángulos (los que cruzan el borde de la tesela la agrandan: nunca se descarta algo visible)
@@ -89,7 +104,6 @@ export class TeselasCintas {
     malla.material = [malla.material];
     this.lista.push({ malla, teselas, total: nuevo.length, hueco: Math.max(HUECO_MIN * 3, nuevo.length * 0.02) });
     this.sucio = true;
-    return malla;
   }
 
   /** Deja en cada cinta solo los tramos del índice cuyas teselas ve la cámara. Barato si la cámara no se movió. */

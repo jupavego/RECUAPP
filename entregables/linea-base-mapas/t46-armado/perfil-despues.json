@@ -1,0 +1,327 @@
+{
+ "total_ms": 32219,
+ "propio": [
+  [
+   "(program) · :0",
+   4389
+  ],
+  [
+   "(idle) · :0",
+   4142
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:3131",
+   1355
+  ],
+  [
+   "onFirstUse · chunk-BFJTSJDE.js:27646",
+   1170
+  ],
+  [
+   "teselar · chunk-WSIIXAPZ.js:2325",
+   1016
+  ],
+  [
+   "(garbage collector) · :0",
+   949
+  ],
+  [
+   "setFromBufferAttribute · chunk-BFJTSJDE.js:9013",
+   688
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:5579",
+   647
+  ],
+  [
+   "computeVertexNormals · chunk-BFJTSJDE.js:10769",
+   549
+  ],
+  [
+   "actualizarRotulos · chunk-WSIIXAPZ.js:13861",
+   533
+  ],
+  [
+   "pesoBorde · chunk-WSIIXAPZ.js:19498",
+   467
+  ],
+  [
+   "consultar · chunk-WSIIXAPZ.js:940",
+   398
+  ],
+  [
+   "medirVias · chunk-WSIIXAPZ.js:5555",
+   395
+  ],
+  [
+   "idEn · chunk-WSIIXAPZ.js:19511",
+   392
+  ],
+  [
+   "pintarTerreno · chunk-WSIIXAPZ.js:2670",
+   378
+  ],
+  [
+   "drapearPrecalculado · chunk-WSIIXAPZ.js:5400",
+   331
+  ],
+  [
+   "computeBoundingSphere · chunk-BFJTSJDE.js:10619",
+   329
+  ],
+  [
+   "fromBufferAttribute · chunk-BFJTSJDE.js:2819",
+   319
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:19477",
+   288
+  ],
+  [
+   "getX · chunk-BFJTSJDE.js:9738",
+   258
+  ],
+  [
+   "Float32BufferAttribute · chunk-BFJTSJDE.js:9981",
+   255
+  ],
+  [
+   "updateMatrixWorld · chunk-BFJTSJDE.js:7206",
+   220
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:2903",
+   220
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:5740",
+   209
+  ],
+  [
+   "registrarCapa · chunk-WSIIXAPZ.js:19519",
+   208
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:2906",
+   184
+  ],
+  [
+   "setProgram · chunk-BFJTSJDE.js:34207",
+   183
+  ],
+  [
+   "revoque · chunk-YCOIDQWX.js:1288",
+   170
+  ],
+  [
+   "WebGLRenderer.renderBufferDirect · chunk-BFJTSJDE.js:33614",
+   165
+  ],
+  [
+   "getY · chunk-BFJTSJDE.js:9761",
+   156
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:8221",
+   154
+  ],
+  [
+   "worley · chunk-WSIIXAPZ.js:610",
+   150
+  ],
+  [
+   "unJardin · chunk-WSIIXAPZ.js:2033",
+   148
+  ],
+  [
+   "getZ · chunk-BFJTSJDE.js:9784",
+   146
+  ],
+  [
+   "createBuffer · chunk-BFJTSJDE.js:23496",
+   146
+  ],
+  [
+   "alturaEn · chunk-WSIIXAPZ.js:19444",
+   144
+  ],
+  [
+   "projectObject · chunk-BFJTSJDE.js:33918",
+   135
+  ],
+  [
+   "applyMatrix4 · chunk-BFJTSJDE.js:10407",
+   128
+  ],
+  [
+   "erroresRtin · chunk-WSIIXAPZ.js:3541",
+   115
+  ],
+  [
+   "texturaBocanada · chunk-WSIIXAPZ.js:11073",
+   112
+  ]
+ ],
+ "inclusivo": [
+  [
+   "(root) · :0",
+   32219
+  ],
+  [
+   "runTask · polyfills.js:117",
+   21994
+  ],
+  [
+   "run · polyfills.js:95",
+   15033
+  ],
+  [
+   "drainMicroTaskQueue · polyfills.js:506",
+   14934
+  ],
+  [
+   "onInvoke · chunk-IL4BYYDL.js:9101",
+   14825
+  ],
+  [
+   "onInvokeTask · chunk-IL4BYYDL.js:9087",
+   14675
+  ],
+  [
+   "onInvokeTask · chunk-IL4BYYDL.js:8886",
+   14565
+  ],
+  [
+   "(anónima) · chunk-IL4BYYDL.js:8889",
+   14538
+  ],
+  [
+   "(anónima) · polyfills.js:2003",
+   14344
+  ],
+  [
+   "invokeTask · polyfills.js:425",
+   14043
+  ],
+  [
+   "data.args.<computed> · polyfills.js:1407",
+   13731
+  ],
+  [
+   "ZoneTask.invoke · polyfills.js:420",
+   13693
+  ],
+  [
+   "fulfilled · chunk-NVGGWK7Q.js:63",
+   13672
+  ],
+  [
+   "invokeTask · polyfills.js:354",
+   13052
+  ],
+  [
+   "invoke · polyfills.js:328",
+   7593
+  ],
+  [
+   "timer · polyfills.js:1432",
+   6615
+  ],
+  [
+   "bucle · chunk-WSIIXAPZ.js:19904",
+   6431
+  ],
+  [
+   "renderizar · chunk-WSIIXAPZ.js:19856",
+   4836
+  ],
+  [
+   "WebGLRenderer.render · chunk-BFJTSJDE.js:33810",
+   4737
+  ],
+  [
+   "(program) · :0",
+   4389
+  ],
+  [
+   "(idle) · :0",
+   4142
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:18638",
+   4059
+  ],
+  [
+   "renderScene · chunk-BFJTSJDE.js:33978",
+   2791
+  ],
+  [
+   "renderObjects · chunk-BFJTSJDE.js:34058",
+   2763
+  ],
+  [
+   "renderObject · chunk-BFJTSJDE.js:34072",
+   2734
+  ],
+  [
+   "WebGLRenderer.renderBufferDirect · chunk-BFJTSJDE.js:33614",
+   2711
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:5740",
+   2622
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:3131",
+   2139
+  ],
+  [
+   "setProgram · chunk-BFJTSJDE.js:34207",
+   2126
+  ],
+  [
+   "(anónima) · chunk-WSIIXAPZ.js:8445",
+   1641
+  ],
+  [
+   "colocar2 · chunk-WSIIXAPZ.js:8470",
+   1483
+  ],
+  [
+   "projectObject · chunk-BFJTSJDE.js:33918",
+   1406
+  ],
+  [
+   "computeVertexNormals · chunk-BFJTSJDE.js:10769",
+   1391
+  ],
+  [
+   "ZoneAwarePromise · polyfills.js:2157",
+   1387
+  ],
+  [
+   "(anónima) · chunk-NVGGWK7Q.js:62",
+   1369
+  ],
+  [
+   "__async · chunk-NVGGWK7Q.js:61",
+   1342
+  ],
+  [
+   "WebGLProgram.getUniforms · chunk-BFJTSJDE.js:27693",
+   1195
+  ],
+  [
+   "onFirstUse · chunk-BFJTSJDE.js:27646",
+   1190
+  ],
+  [
+   "teselar · chunk-WSIIXAPZ.js:18069",
+   1055
+  ],
+  [
+   "teselar · chunk-WSIIXAPZ.js:2325",
+   1024
+  ]
+ ]
+}

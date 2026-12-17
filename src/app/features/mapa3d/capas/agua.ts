@@ -1,6 +1,7 @@
 // T19 · Generado al separar mapa3d.component.ts por capas (entregables/linea-base-mapas/t19-capas/separar_capas.cjs); desde aquí se edita a mano.
 import * as THREE from 'three';
 import { CaucesPrecalculados, aplicarMovimientos, precalculoValido, topesAgua } from '../utils/cauces-cintas';
+import { cedente } from '../utils/ceder';
 import { mulberry32 } from '../utils/espacio-publico/espacio';
 import { ANCHO_MIN_CAUCE, COLUMNAS_CAUCE, FACTOR_ANCHO_CAUCE, SOBRE_TERRENO_AGUA } from './comun';
 import type { Cauces, GrupoCinta, Rio } from './tipos';
@@ -43,7 +44,7 @@ export type EntornoAgua = Pick<Mapa3dComponent,
   'haloSistema' | 'halosLagos' | 'idEn' | 'lat0' | 'lienzo' | 'lon0' | 'mLat' | 'mLon' | 'materialesConfluencia' | 
   'pesoBorde' | 'piezas' | 'rasante' | 'registrarCapa' | 'renderer' | 'rioElegido' | 'rioHover' | 'rioSeleccion' | 
   'rios' | 'rotuloRio' | 'seleccion' | 'sistemaHidrico' | 'teselar' | 'texturaRio' | 'texturasConfluencia' | 'tipRio' | 
-  'uSinLuz'>;
+  'uSinLuz' | 'ceder' | 'destruido' | 'teselarPorTramos'>;
 
 /**
  * T19 · Ríos y cauces: la lámina de agua drapeada sobre el relieve (precálculo de T37), los halos y la selección de un río, las confluencias, el color del agua que corre y la ficha flotante del río.
@@ -80,7 +81,8 @@ export class CapaAgua {
    * o el estimado por la cuenca de drenaje, multiplicado por FACTOR_ANCHO_CAUCE para que se lea a esta escala.
    * Los tramos soterrados van tenues, para que el cauce no parezca cortado donde pasa bajo una calle.
    */
-  construirCauces(d: Cauces): void {
+  async construirCauces(d: Cauces): Promise<void> {
+    const ceder = cedente();   // T46: tramos de 10 ms; era una tarea de 1,2–1,7 s en el teléfono
     const agua = this.c.capaVias.nuevoGrupo(), soterrado = this.c.capaVias.nuevoGrupo();
     let sinNombre = 0;
     const lineasMedellin: [number, number][][] = [];      // trazado (x, z) de los tramos del Medellín
@@ -106,6 +108,7 @@ export class CapaAgua {
       return out;
     };
     for (const [c, igac] of entradas) {
+      await ceder();
       const linea = densa(this.c.desdeDeltas(c, d.k, 2));
       const visual = Math.max(ANCHO_MIN_CAUCE, c[0] * FACTOR_ANCHO_CAUCE);
       const par0 = agua.pos.length / 6;
@@ -135,6 +138,7 @@ export class CapaAgua {
       if (largo > rio.anclaLargo) { rio.anclaLargo = largo; rio.ancla = linea[Math.floor(linea.length / 2)]; }
     }
     for (const c of d.t ?? []) {
+      await ceder();
       const visual = Math.max(ANCHO_MIN_CAUCE * 0.7, c[0] * FACTOR_ANCHO_CAUCE * 0.5);
       this.c.capaVias.agregarCinta(soterrado, densa(this.c.desdeDeltas(c, d.k, 2)), visual, visual * 1.8);
     }
@@ -145,13 +149,17 @@ export class CapaAgua {
     const motivo = this.c.rasante ? precalculoValido(d.p, agua.pos, this.c.rasante) : 'sin rasante';
     const pre = motivo ? null : d.p!;
     if (motivo && this.c.rasante) console.warn(`[mapa3d] ${motivo}: los cauces se calculan completos (~2,5 s más)`);
+    await this.c.ceder();
+    if (this.c.destruido) return;
     agua.pos = pre ? this.apartarPrecalculado(agua.pos, pre) : this.c.capaVias.apartarDeVias(agua.pos);
     // agua, orilla y halos siguen el terreno de orilla a orilla (COLUMNAS_CAUCE vértices por corte): planos, los cauces
     // anchos quedaban cortados en línea recta donde la ladera sube por encima de la lámina
+    await this.c.ceder();
     const aguaD = pre ? this.c.capaVias.drapearPrecalculado(agua, SOBRE_TERRENO_AGUA, pre.da) : this.c.capaVias.drapearCinta(agua, SOBRE_TERRENO_AGUA);
     // orilla clara: los mismos puntos del agua 0,3 m más abajo y una columna más a cada lado hasta su borde (1,35 veces más
     // ancha). Con puntos propios, en las laderas empinadas la orilla iba recta por encima del quiebre del agua y asomaba.
     // De la orilla drapeada solo se usan las dos columnas de borde
+    await this.c.ceder();
     const bordes = pre
       ? this.c.capaVias.drapearPrecalculado({ ...agua, pos: aplicarMovimientos(this.c.capaVias.ensanchar(agua.pos, 1.35), pre.bm) }, SOBRE_TERRENO_AGUA - 0.65, pre.db, true)
       : this.c.capaVias.drapearCinta({ ...agua, pos: this.c.capaVias.apartarDeVias(this.c.capaVias.ensanchar(agua.pos, 1.35), true) }, SOBRE_TERRENO_AGUA - 0.65);
@@ -162,6 +170,7 @@ export class CapaAgua {
       ids: new Int32Array(filas * KO) as unknown as number[], uv: new Float64Array(filas * KO * 2) as unknown as number[], pesos: new Float64Array(filas * KO) as unknown as number[],
     };
     for (let r = 0; r < filas; r++) {
+      if (!(r & 0xff)) await ceder();
       const o = r * KO * 3, b0 = r * K * 3, b1 = (r * K + K - 1) * 3, op = orilla.pos;
       op[o] = bordes.pos[b0]; op[o + 1] = bordes.pos[b0 + 1]; op[o + 2] = bordes.pos[b0 + 2];
       for (let c = 0; c < K; c++) {
@@ -184,20 +193,25 @@ export class CapaAgua {
         oi[j] = a; oi[j + 1] = b; oi[j + 2] = a + 1; oi[j + 3] = a + 1; oi[j + 4] = b; oi[j + 5] = b + 1;
       }
     }
-    this.c.enCapa('ríos/orilla', this.c.teselar(this.c.capaVias.crearCinta(orilla, '#d3e2a6', 0, 0)));                                                     // orilla clara
-    this.c.enCapa('ríos/tramo soterrado', this.c.teselar(this.c.capaVias.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5)));
+    await this.c.ceder();
+    if (this.c.destruido) return;
+    this.c.enCapa('ríos/orilla', await this.c.teselarPorTramos(this.c.capaVias.crearCinta(orilla, '#d3e2a6', 0, 0), ceder));                                                     // orilla clara
+    this.c.enCapa('ríos/tramo soterrado', await this.c.teselarPorTramos(this.c.capaVias.crearCinta(soterrado, '#7fbfe6', 0, 1, undefined, 0.5), ceder));
     this.c.texturaRio = this.texturaAgua();
     const malla = this.c.enCapa('ríos/agua', this.c.capaVias.crearCinta(aguaD, '', 0, 2, this.c.texturaRio));
     // el eje de cada par (selección con el cursor, veredas por donde pasa) se toma de la cinta de dos columnas
     this.aguaPos = new THREE.BufferAttribute(new Float32Array(agua.pos), 3);
     this.c.registrarCapa(this.aguaPos, agua.ids, agua.pesos);              // sube con su vereda, como la malla
+    await this.c.ceder();
     this.crearHalos(agua, pre?.dh);
+    await this.c.ceder();
     this.construirConfluencias(lineasMedellin, afluentes);
     if (malla) this.teñirAgua(malla, medellin.map(([a, b]) => [a / 2 * COLUMNAS_CAUCE, b / 2 * COLUMNAS_CAUCE] as [number, number]));
-    this.c.teselar(malla);                                                                  // después del tinte, que cambia su material
+    await this.c.teselarPorTramos(malla, ceder);                                            // después del tinte, que cambia su material
 
     // lagos: superficie plana al nivel medio de su orilla
     for (const l of d.l ?? []) {
+      await ceder();
       const ring = this.c.desdeDeltas(l, d.k, 1);
       const xs = ring.map(q => this.c.aX(q[0])), zs = ring.map(q => this.c.aZ(q[1]));
       const y = ring.reduce((s, q) => s + this.c.alturaEn(q[0], q[1]), 0) / ring.length + 2;

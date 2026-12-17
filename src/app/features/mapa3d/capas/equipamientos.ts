@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Punto } from '../../mapa/services/mapa.service';
 import { CATEGORIA } from '../../mapa/utils/puntos';
 import { Aura, crearAgrupador } from '../utils/aura';
+import { cedente } from '../utils/ceder';
 import { Modelo, modelarEquipamiento } from '../utils/equipamientos';
 import { mulberry32 } from '../utils/espacio-publico/espacio';
 import { AjusteCatastro } from '../utils/espacio-publico/edificios-publicos';
@@ -28,7 +29,7 @@ export type EntornoEquipamientos = Pick<Mapa3dComponent,
   'camara' | 'capaAislamiento' | 'capaTeselas3d' | 'capaVias' | 'ceder' | 'contenedorRotulos' | 'edificiosPublicos' | 'enCapa' | 
   'entornoEspacio' | 'equipHover' | 'equipamientos' | 'fabricas' | 'grupoCapa' | 'iconosEquip' | 'inicioEquip' | 'lat0' | 
   'lon0' | 'mLat' | 'mLon' | 'marcaciones' | 'modoFoto' | 'pinVisible' | 'rasante' | 'raycaster' | 'renderer' | 
-  'rotuloEquip' | 'servicioHover' | 'servicios' | 'sitios'>;
+  'rotuloEquip' | 'servicioHover' | 'servicios' | 'sitios' | 'destruido'>;
 
 /**
  * T19 · Equipamientos (los 124 sitios de espacio público): dónde va cada uno (sitios fijos de T19b, conjuntos deportivos, despeje de vías), su construcción con los módulos de T19a, el neón y los iconos, y su selección y rótulo.
@@ -161,11 +162,14 @@ export class CapaEquipamientos {
       }
     };
     // por tandas de pocos sitios: cada uno busca su hueco libre de vías y el conjunto entero congelaba la página varios segundos
+    const cede = cedente();
     for (let i = 0; i < lista.length; i++) {
       colocar(lista[i], i);
-      if (i % 6 === 5 && await this.c.ceder()) return out;
+      await cede();
+      if (this.c.destruido) return out;
     }
-    this.despejarDeVias(out, holgura);
+    await this.despejarDeVias(out, holgura);
+    if (this.c.destruido) return out;
     // sin edificio propio: el modelo del sitio ya las dibuja; van al final para que el clic sobre la malla no las confunda con el sitio
     for (const p of partes) {
       const parte = partesDe.get(p.n)!, s = sitiosPuestos.get(parte.sitio);
@@ -237,32 +241,35 @@ export class CapaEquipamientos {
    * no basta, se achica de a 5 % hasta DESPEJE_MIN. Los sitios fijos (medidos en la realidad) no se corren: solo se achican sobre
    * su centro, hasta DESPEJE_MIN_FIJO; los que comparten edificio con otros lugares («partes») no se tocan, para no mover sus pines.
    */
-  private despejarDeVias(out: typeof this.c.equipamientos, holgura: (x: number, z: number) => number): void {
+  private async despejarDeVias(out: typeof this.c.equipamientos, holgura: (x: number, z: number) => number): Promise<void> {
+    const ceder = cedente();   // T46: tramos de 10 ms (hecho de un tirón era una tarea de 3 s en el teléfono)
     const borde = (x: number, z: number) => this.c.rasante ? (this.c.rasante.consultar(x, z)?.d ?? 99) : holgura(x, z);
     const conPartes = new Set([...this.c.sitios.partes.values()].map(p => p.sitio));
-    const peor = (x: number, z: number, yaw: number, w: number, d: number) => {
+    // T46: ¿toda la huella está a DESPEJE o más de la calzada? Se detiene en el primer punto que no (antes calculaba los 121 puntos
+    // para quedarse con el mínimo, y casi todos los intentos fallan pronto): mismo resultado, una fracción de las consultas
+    const despejada = (x: number, z: number, yaw: number, w: number, d: number): boolean => {
       const cy = Math.cos(yaw), sn = Math.sin(yaw);
-      let m = Infinity;
       for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
         const a = i / 5 * w / 2, b = j / 5 * d / 2;
-        m = Math.min(m, borde(x + a * cy + b * sn, z - a * sn + b * cy));
+        if (!(borde(x + a * cy + b * sn, z - a * sn + b * cy) >= DESPEJE)) return false;
       }
-      return m;
+      return true;
     };
     const corridas: [number, number][] = [[0, 0]];
     for (let r = 2; r <= DESPEJE_CORRIDA; r += 2) for (let k = 0; k < 16; k++) corridas.push([r * Math.cos(k * Math.PI / 8), r * Math.sin(k * Math.PI / 8)]);
     let arreglados = 0;
     const sinArreglo: string[] = [];
     for (const o of out) {
+      await ceder();
       const m = o.datos.modelo;
       if (!m.piezas.length || m.sobreVia || m.plaza || conPartes.has(o.n)) continue;
       const [w, d] = m.losa ?? m.huella ?? [m.radio * 2, m.radio * 2], yaw = o.yaw ?? 0;
-      if (peor(o.x, o.z, yaw, w, d) >= DESPEJE) continue;
+      if (despejada(o.x, o.z, yaw, w, d)) continue;
       const fijo = this.c.sitios.fijos.has(o.n);
       let hecho: [number, number, number] | null = null;
       for (let f = 1; f >= (fijo ? DESPEJE_MIN_FIJO : DESPEJE_MIN) - 1e-6 && !hecho; f -= 0.05) {
         for (const [dx, dz] of fijo ? [[0, 0] as [number, number]] : corridas) {
-          if (peor(o.x + dx, o.z + dz, yaw, w * f, d * f) >= DESPEJE) { hecho = [dx, dz, f]; break; }
+          if (despejada(o.x + dx, o.z + dz, yaw, w * f, d * f)) { hecho = [dx, dz, f]; break; }
         }
       }
       if (!hecho) { sinArreglo.push(o.n); continue; }
