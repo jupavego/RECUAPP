@@ -348,6 +348,8 @@ _manuales_previos = json.loads((RAIZ / "scripts" / "coordenadas_manuales.json").
 for p in puntos:
     if "lat" in p and p["n"] in _manuales_previos:
         p["lat"], p["lng"] = _manuales_previos[p["n"]][:2]
+        if not (len(_manuales_previos[p["n"]]) > 2 and _manuales_previos[p["n"]][2]):
+            p.pop("a", None)  # coordenada manual exacta: ya no es el centro de la vereda
 
 # ── Vereda o zona donde cae cada punto con coordenadas exactas ─────────────────
 PRECISION_POLY = 1e-4
