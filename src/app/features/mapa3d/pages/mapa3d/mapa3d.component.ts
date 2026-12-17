@@ -520,6 +520,12 @@ export class Mapa3dComponent implements AfterViewInit {
     this.capasActivas.update(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
   }
 
+  /** Apaga de una vez todos los tipos de iconos encendidos en la leyenda. */
+  limpiarCapas(): void {
+    this.capasActivas.set(new Set());
+    this.capaInfo.set(null);
+  }
+
   // ───────────────── tarjeta de la capa tocada en la barra ─────────────────
   /** capa cuya tarjeta de resumen está abierta y centro horizontal de su ícono dentro de la barra */
   readonly capaInfo = signal<{ id: string; x: number } | null>(null);
