@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:453b686ff97a2799aae42886786d15555e7b3b92c3d112060ea9f4c345a51ffe
+// huella del manifiesto: sha256:32906066885c0568dc3a333f2cf360863b37d8ff1d1bc768057abd7d11a08da0
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -411,6 +411,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "id": "terrain",
       "capas": [
         "Relieve (malla de elevación de 25 m, con plataformas y corredores tallados)",
+        "Relieve en binario (las mismas alturas, para abrir el mapa 3D)",
         "Cantera de Girardota (parche fino con bancos)",
         "Rasante de vías (ancho y altura por punto)",
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
@@ -424,6 +425,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "id": "copernicus",
       "capas": [
         "Ortofoto (textura satelital del terreno)",
+        "Ortofoto por niveles (media resolución al abrir; completa, por teselas, de cerca)",
         "Tanques del patio junto al Parque Industrial del Norte"
       ]
     },
@@ -497,6 +499,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "id": "recuapp",
       "capas": [
         "Relieve (malla de elevación de 25 m, con plataformas y corredores tallados)",
+        "Relieve en binario (las mismas alturas, para abrir el mapa 3D)",
         "Cantera de Girardota (parche fino con bancos)",
         "Tanques del patio junto al Parque Industrial del Norte",
         "Señalización (cruces peatonales, semáforos, pare, paraderos)",

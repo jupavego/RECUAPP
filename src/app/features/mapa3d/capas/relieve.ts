@@ -43,6 +43,7 @@ export class CapaRelieve {
   private normalesPendientes = false;
   private filasTerreno = 0;
   private piezasMovidas = new Set<number>();
+  private contorno: Geometria = [];
 
   /** Traza los anillos de una geometría (lat/lon) sobre un canvas que cubre todo el bbox. */
   private trazar(ctx: CanvasRenderingContext2D, g: Geometria, w: number, h: number): void {
@@ -78,30 +79,8 @@ export class CapaRelieve {
     this.c.lienzoLimpio.width = W; this.c.lienzoLimpio.height = H;
     this.c.lienzoLimpio.getContext('2d')!.drawImage(color, 0, 0);
     this.c.lienzoConZonas = color;
-    // encima, un velo muy tenue del color de cada vereda y sus límites finos
-    c.lineJoin = 'round';
-    for (const p of this.c.piezas) {
-      this.trazar(c, p.geometria, W, H);
-      c.globalAlpha = VELO_VEREDA;
-      c.fillStyle = p.color;
-      c.fill('evenodd');
-      // límite de la vereda: punteado espaciado (interlineado), translúcido y grueso (12 px)
-      c.globalAlpha = CONTORNO_ZONA_OPACIDAD;
-      c.lineWidth = CONTORNO_ZONA_GROSOR;
-      c.lineCap = 'round';
-      // rayitas de mapa del tesoro: con la punta redondeada cada raya mide ~2.4 veces el grosor y deja ~1.6 de hueco
-      c.setLineDash([CONTORNO_ZONA_GROSOR * 1.4, CONTORNO_ZONA_GROSOR * 2.6]);
-      c.strokeStyle = '#ffffff';
-      c.stroke();
-      c.setLineDash([]);
-    }
-    c.globalAlpha = 1;
-    c.lineCap = 'butt';
-    this.pintarVecinos(c, contorno, W, H);
-    this.trazar(c, contorno, W, H);
-    c.lineWidth = 4;
-    c.strokeStyle = 'rgba(255,255,255,.95)';
-    c.stroke();
+    this.contorno = contorno;
+    this.pintarEncima(c, contorno, W, H);
 
     this.c.texturaColor = new THREE.CanvasTexture(color);
     this.c.texturaColor.colorSpace = THREE.SRGBColorSpace;
@@ -127,6 +106,55 @@ export class CapaRelieve {
     this.c.texturaResalte = new THREE.CanvasTexture(this.lienzoResalte);
     // sin conversión de color: el shader del terreno la mezcla ya codificada, como lo hacía la capa transparente
     this.c.texturaResalte.colorSpace = THREE.NoColorSpace;
+  }
+
+  /** Lo que va sobre la foto: el velo y el límite de cada vereda, los vecinos apagados y el borde del municipio. */
+  private pintarEncima(c: CanvasRenderingContext2D, contorno: Geometria, W: number, H: number): void {
+    c.save();
+    // encima, un velo muy tenue del color de cada vereda y sus límites finos
+    c.lineJoin = 'round';
+    for (const p of this.c.piezas) {
+      this.trazar(c, p.geometria, W, H);
+      c.globalAlpha = VELO_VEREDA;
+      c.fillStyle = p.color;
+      c.fill('evenodd');
+      // límite de la vereda: punteado espaciado (interlineado), translúcido y grueso (12 px)
+      c.globalAlpha = CONTORNO_ZONA_OPACIDAD;
+      c.lineWidth = CONTORNO_ZONA_GROSOR;
+      c.lineCap = 'round';
+      // rayitas de mapa del tesoro: con la punta redondeada cada raya mide ~2.4 veces el grosor y deja ~1.6 de hueco
+      c.setLineDash([CONTORNO_ZONA_GROSOR * 1.4, CONTORNO_ZONA_GROSOR * 2.6]);
+      c.strokeStyle = '#ffffff';
+      c.stroke();
+      c.setLineDash([]);
+    }
+    c.globalAlpha = 1;
+    c.lineCap = 'butt';
+    this.pintarVecinos(c, contorno, W, H);
+    this.trazar(c, contorno, W, H);
+    c.lineWidth = 4;
+    c.strokeStyle = 'rgba(255,255,255,.95)';
+    c.stroke();
+    c.restore();
+  }
+
+  /**
+   * T43 · Cambia la foto de un rectángulo del croquis por una de más resolución (capas/terreno-niveles.ts), en el limpio
+   * del modo foto y en el de las zonas, donde se vuelve a pintar encima lo de siempre.
+   */
+  ponerFoto(foto: CanvasImageSource, dx: number, dy: number, dw: number, dh: number, zona: { x: number; y: number; w: number; h: number }): void {
+    for (const lienzo of [this.c.lienzoLimpio, this.c.lienzoConZonas]) {
+      const c = lienzo.getContext('2d')!;
+      c.save();
+      c.beginPath();
+      c.rect(zona.x, zona.y, zona.w, zona.h);
+      c.clip();
+      c.filter = TONO_FOTO;
+      c.drawImage(foto, dx, dy, dw, dh);
+      c.filter = 'none';
+      if (lienzo === this.c.lienzoConZonas) this.pintarEncima(c, this.contorno, lienzo.width, lienzo.height);
+      c.restore();
+    }
   }
 
   /**
@@ -248,6 +276,7 @@ export class CapaRelieve {
   /** La foto satelital tal cual, solo aclarada para que el terreno se vea más luminoso. */
   private pintarFoto(c: CanvasRenderingContext2D, w: number, h: number): void {
     c.filter = TONO_FOTO;
+    c.imageSmoothingQuality = 'high';          // T43: al abrir es la foto a media resolución, estirada
     c.drawImage(this.c.foto!, 0, 0, w, h);
     c.filter = 'none';
   }
