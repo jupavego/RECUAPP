@@ -49,16 +49,17 @@ const LADO = [Infinity, 4000, 2000, 1000, 500];
 /**
  * Error geométrico (m) por nivel. Con errorTarget 16 px, lienzo de 900 px y 38° de campo, una tesela se refina a menos de
  * GE × 900 / (16 × 2·tan 19°) ≈ GE × 81,7 m: el nivel 3 (GE 11) da paso a las hojas a ~900 m, la distancia de las
- * fachadas de hoy (DISTANCIA_FACHADA); cada nivel de arriba dobla la distancia, salvo el nivel 1 (GE 40, ~3,3 km en vez
- * de 3,6): así la cámara inicial (a ~3,5 km de la tesela más cercana) no baja el nivel 2.
+ * fachadas de hoy (DISTANCIA_FACHADA); cada nivel de arriba dobla la distancia, salvo el nivel 1 (T44: GE 32, ~2,6 km;
+ * antes 40, ~3,3 km) y la raíz (GE 34, ~2,8 km): la cámara inicial (a 3,23 km de la caja del municipio y 3,45 km de la tesela
+ * más cercana del nivel 1) se queda con la raíz agrupada de scripts/hornear_hlod.mjs, que se corre después de este.
  */
-const ERROR = [88, 40, 22, 11, 0];
+const ERROR = [34, 32, 22, 11, 0];   // T44: raíz 34 y nivel 1 en 32 (antes 88 y 40); la raíz con contenido la añade scripts/hornear_hlod.mjs
 /**
  * Contenido por nivel. cintas: error de simplificación (m, absoluto) o 0 = completo; edificios: 'completo' | 'cajas'
  * (volumen orientado) | 'techos' (solo la tapa del volumen); arboles: versión de T14 ('cercana' | 'media' | 'lejana').
  */
 const POLITICA = [
-  // la raíz no lleva contenido: el cargador siempre baja a sus hijas (se ahorra una copia gruesa de todo el municipio)
+  // la raíz no lleva contenido aquí: scripts/hornear_hlod.mjs (T44) le añade la unión de las 20 teselas del nivel 1
   null,
   // nivel 1 (se ve a más de ~3,3 km): sin aceras (1,5-2 m de ancho, menos de medio píxel) y 1 de cada 8 árboles, más
   // anchos para cubrir la misma copa; sin giro de los árboles en los niveles 1 y 2 (no se distingue a esa distancia)
@@ -729,7 +730,7 @@ async function validar() {
   for (const [n, pn] of porNivel.entries()) {
     if (!pn || !pn.teselas) continue;
     const arboles = Object.entries(pn.porClave).filter(([k]) => k.startsWith('árboles/')).reduce((s, [, v]) => s + v, 0);
-    const cada = POLITICA[n]?.arbolesCada ?? 1;
+    const cada = POLITICA[n === 0 ? 1 : n]?.arbolesCada ?? 1;   // la raíz de T44 lleva lo del nivel 1
     const hoyArboles = juegosDeArboles().reduce((s, j, ji) => { for (let i = 0; i < j.cuenta; i++) if (quedaArbol(ji, i, cada)) s++; return s; }, 0);
     if (arboles !== hoyArboles) falla(`nivel ${n}: ${arboles} árboles y deberían ser ${hoyArboles}${cada > 1 ? ` (1 de cada ${cada} de la escena de hoy)` : ''}`);
   }
