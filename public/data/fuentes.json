@@ -43,6 +43,34 @@
    "nota": "La nivelación bajo equipamientos y vías es procesamiento propio sobre el relieve abierto."
   },
   {
+   "archivo": "data/mapa3d/relieve-49.bin",
+   "capa": "Relieve en binario (las mismas alturas, para abrir el mapa 3D)",
+   "script": "scripts/niveles_relieve.mjs (desde relieve-49.json, sin pérdida)",
+   "fuentes": [
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "entidad": "Mapzen / Linux Foundation (Tilezen), alojado en AWS Open Data",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true,
+     "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
+     "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    }
+   ],
+   "usa": "mapa3d",
+   "fecha_archivo": "2026-12-16",
+   "nota": "La nivelación bajo equipamientos y vías es procesamiento propio sobre el relieve abierto."
+  },
+  {
    "archivo": "data/mapa3d/ortofoto-49.jpg",
    "capa": "Ortofoto (textura satelital del terreno)",
    "script": "scripts/generar_ortofoto_s2.py",
@@ -61,6 +89,26 @@
    ],
    "usa": "mapa3d, mapa-libre («Satélite»)",
    "fecha_archivo": "2026-12-13"
+  },
+  {
+   "archivo": "data/mapa3d/ortofoto/49/*",
+   "capa": "Ortofoto por niveles (media resolución al abrir; completa, por teselas, de cerca)",
+   "script": "scripts/generar_ortofoto_niveles.py (desde ortofoto-49.jpg)",
+   "fuentes": [
+    {
+     "nombre": "Copernicus Sentinel-2 L2A (B02, B03, B04 y SCL), COG de Earth Search en AWS Open Data",
+     "entidad": "Programa Copernicus de la Unión Europea / ESA; procesado por RECUAPP",
+     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true,
+     "atribucion": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+     "credito": "copernicus",
+     "fecha_datos": "2025-2026",
+     "nota": "Aviso legal de datos Copernicus Sentinel (Reglamento Delegado (UE) 1159/2013): acceso libre y gratuito, también para uso comercial, con la atribución «Contains modified Copernicus Sentinel data <años>». Mosaico propio: percentil 35 por píxel de las pasadas más despejadas, máscara de nubes SCL y suavizado de techos claros fuera de la cabecera. Escenas, fechas y parámetros en entregables/ortofoto-s2/ortofoto-49-manifiesto.json. Reemplaza la de EOX 2020 (CC BY-NC-SA, no comercial) desde T2."
+    }
+   ],
+   "usa": "mapa3d",
+   "fecha_archivo": "2026-12-16"
   },
   {
    "archivo": "data/mapa3d/cantera-49.json",

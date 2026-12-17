@@ -45,6 +45,8 @@ for (const ruta of recorrer(join(publico, 'data'))) {
   // T41: los GLB de las teselas ya llevan la huella de su contenido en el nombre y se piden con la del tileset
   // (capas/teselas3d.ts): no entran al manifiesto, que va en el paquete principal (serían cientos de líneas)
   if (/^data\/mapa3d\/teselas\/.*\.glb$/.test(rel)) continue;
+  // T43: lo mismo la pirámide de la ortofoto; la huella de cada archivo va en su indice.json, que sí entra
+  if (/^data\/mapa3d\/ortofoto\/\d+\/.*\.(jpg|webp)$/.test(rel)) continue;
   archivos.set(rel, huella(leer(ruta)));
 }
 const claves = [...archivos.keys()].sort();

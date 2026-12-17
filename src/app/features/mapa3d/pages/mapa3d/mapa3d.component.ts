@@ -4,7 +4,7 @@ import { FuentesLicenciasComponent } from '../../../../shared/components/fuentes
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, ViewChild, computed, effect, inject, signal, untracked } from '@angular/core';
-import { Observable, catchError, firstValueFrom, forkJoin, of, tap } from 'rxjs';
+import { Observable, catchError, firstValueFrom, forkJoin, of, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -41,6 +41,8 @@ import { TeselasCintas } from '../../utils/teselas-cintas';
 import { ALZA_ELEGIDA, ANIOS_POBLACION, CLASES_TRAFICO, DIRECCIONES, EXAGERACION, LIMITE_POLAR, SECTORES, SOL_DIRECCION, TESELA } from '../../capas/comun';
 import type { AjusteIndustria, AutoRed, Avion, Barrios, BloqueArboles, Cauces, Cercas, Compacto, ElementoRed, FabricaMapa, FichaAgenda, Industria, Infraestructura, InstalacionAgua, Nube, PoblacionEdad, PoblacionVeredas, PoseAuto, ProyeccionVereda, ProyectoZona, RedesAgua, RefPin, Rio, Senales, TraficoPeaje, TraficoRed } from '../../capas/tipos';
 import { CapaRelieve } from '../../capas/relieve';
+import { CapaTerrenoNiveles } from '../../capas/terreno-niveles';
+import { cargarIndiceOrtofoto, cargarRelieve, rutaOrtofoto } from '../../utils/niveles-carga';
 import { CapaVias } from '../../capas/vias';
 import { CapaSenalizacion } from '../../capas/senalizacion';
 import { CapaAgua } from '../../capas/agua';
@@ -130,8 +132,10 @@ interface Relieve {
   ny: number;
   min: number;
   max: number;
-  /** alturas en decímetros, Int16 little-endian en base64 */
-  dm: string;
+  /** alturas en decímetros, Int16 little-endian en base64 (relieve-<id>.json) */
+  dm?: string;
+  /** o ya leídas, si llegó en binario (T43, utils/relieve-binario.ts) */
+  alturas?: Int16Array;
 }
 
 /** Vértices que suben y bajan con su vereda cuando esta se levanta. */
@@ -758,10 +762,11 @@ export class Mapa3dComponent implements AfterViewInit {
       catchError(() => this.http.get<Compacto>(`data/mapa3d/catastro-${ID_MUNICIPIO}.json`)), catchError(() => of(null)));
     const pedirCercas = () => this.http.get<Cercas>(`data/mapa3d/cercas-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null)));
     const fuentes = {
-      relieve: this.http.get<Relieve>(`data/mapa3d/relieve-${ID_MUNICIPIO}.json`),
+      // T43: con teselas, el relieve llega en binario y la ortofoto a media resolución (la completa, por partes, de cerca)
+      relieve: teselas ? cargarRelieve<Relieve>(this.http, ID_MUNICIPIO) : this.http.get<Relieve>(`data/mapa3d/relieve-${ID_MUNICIPIO}.json`),
       muni: this.mapa.municipios$,
       terr: this.mapa.territorio(ID_MUNICIPIO),
-      foto: this.cargarImagen(urlDatos(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`)),
+      foto: teselas ? this.cargarFotoPorNiveles() : this.cargarImagen(urlDatos(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`)),
       vias: this.http.get<Compacto>(`data/mapa3d/vias-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       // T41 (?tiles=1): el repintado por estado vial viene horneado en las teselas
       viasEstado: this.capaTeselas3d.activa ? of(null) : this.http.get<Compacto>(`data/mapa3d/vias-estado-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
@@ -1027,7 +1032,7 @@ export class Mapa3dComponent implements AfterViewInit {
    * funciones flecha se quedan; los números y banderas (destruido) también.
    */
   private soltarReferencias(): void {
-    const capas = new Set<unknown>([this.capaRelieve, this.capaVias, this.capaSenalizacion, this.capaAgua, this.capaEdificios, this.capaIndustrias, this.capaEquipamientos, this.capaVegetacion, this.capaTrafico, this.capaAmbiente, this.capaCielo, this.capaCamara, this.capaConduccion, this.capaRedes, this.capaRotulos, this.capaInteraccion, this.capaAislamiento, this.capaFichas, this.capaRendimiento, this.capaTeselas3d]);
+    const capas = new Set<unknown>([this.capaRelieve, this.capaVias, this.capaSenalizacion, this.capaAgua, this.capaEdificios, this.capaIndustrias, this.capaEquipamientos, this.capaVegetacion, this.capaTrafico, this.capaAmbiente, this.capaCielo, this.capaCamara, this.capaConduccion, this.capaRedes, this.capaRotulos, this.capaInteraccion, this.capaAislamiento, this.capaFichas, this.capaRendimiento, this.capaTeselas3d, this.capaTerrenoNiveles]);
     const soltar = (o: object, salvo: Set<unknown>) => {
       const r = o as Record<string, unknown>;
       for (const k of Object.keys(r)) {
@@ -1108,6 +1113,19 @@ export class Mapa3dComponent implements AfterViewInit {
       // al cancelar (se salió del mapa) se corta la descarga de la ortofoto
       return () => { img.onload = img.onerror = null; if (!img.complete) img.src = ''; };
     });
+  }
+
+  /** T43 · La foto base de la pirámide; si falta, la completa de siempre. */
+  private cargarFotoPorNiveles(): Observable<HTMLImageElement | null> {
+    const completa = () => this.cargarImagen(urlDatos(`data/mapa3d/ortofoto-${ID_MUNICIPIO}.jpg`));
+    return cargarIndiceOrtofoto(this.http, ID_MUNICIPIO).pipe(switchMap(indice => {
+      if (!indice) return completa();
+      return this.cargarImagen(rutaOrtofoto(ID_MUNICIPIO, indice.base)).pipe(switchMap(img => {
+        if (!img) return completa();
+        this.capaTerrenoNiveles.usarOrtofoto(ID_MUNICIPIO, indice);
+        return of(img);
+      }));
+    }));
   }
 
   /** Cierra la industria, el río o la red seleccionados (sus fichas tienen el mismo botón de cerrar). */
@@ -1288,10 +1306,13 @@ export class Mapa3dComponent implements AfterViewInit {
 
   private construir(relieve: Relieve, municipios: Municipio[], veredas: Zona[]): void {
     this.relieve = relieve;
-    const bin = atob(relieve.dm);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    this.alturas = new Int16Array(bytes.buffer);
+    if (relieve.alturas) this.alturas = relieve.alturas;
+    else {
+      const bin = atob(relieve.dm!);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      this.alturas = new Int16Array(bytes.buffer);
+    }
 
     const [o, s, e, n] = relieve.bbox;
     this.proyectar(relieve.bbox);
@@ -1934,6 +1955,7 @@ export class Mapa3dComponent implements AfterViewInit {
         if (this.construido) this.capaRendimiento.ajustarResolucion(t, dt);   // a pocos cuadros por segundo creería que la GPU no da abasto
         const t1 = this.perf ? performance.now() : 0;
         this.capaTeselas3d.actualizar();   // T41: solo con ?tiles=1
+        this.capaTerrenoNiveles.actualizar();   // T43: detalle del terreno y de la ortofoto según la cámara
         this.renderizar();
         if (this.construido && !this.vistaCompleta) { this.vistaCompleta = true; this.medir.completo(); }
         if (!this.vistaLista()) {
@@ -2013,6 +2035,7 @@ export class Mapa3dComponent implements AfterViewInit {
     this.texturaResalte?.dispose();
     this.escena.clear();
     this.capaTeselas3d.liberar();
+    this.capaTerrenoNiveles.liberar();
     this.renderer?.dispose();
     // el contexto WebGL no se suelta hasta que el recolector pase por el lienzo; forzarlo devuelve ya la memoria de la GPU
     this.renderer?.forceContextLoss();
@@ -2099,4 +2122,5 @@ export class Mapa3dComponent implements AfterViewInit {
   readonly capaFichas: CapaFichas = new CapaFichas(this);
   readonly capaRendimiento: CapaRendimiento = new CapaRendimiento(this);
   readonly capaTeselas3d: CapaTeselas3d = new CapaTeselas3d(this);
+  readonly capaTerrenoNiveles: CapaTerrenoNiveles = new CapaTerrenoNiveles(this);
 }
