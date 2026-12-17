@@ -1,0 +1,2897 @@
+{
+ "fecha": "2026-12-17 03:17",
+ "commit": "16212a04",
+ "dist": "dist/t49/browser (compilación de producción de main 16212a04; la carpeta de la tarea solo añadió scripts)",
+ "equipo": "DESKTOP-93R810K",
+ "nucleos": 4,
+ "ram_total_mb": 16346,
+ "duracion_total_s": 719,
+ "motivo": "Primera línea base: main 16212a04 (T46 unido), GTX 750 Ti, 5 corridas (teselas) y 3 (tiles0)",
+ "configuraciones": {
+  "escritorio/teselas": {
+   "n": 5,
+   "gl": [
+    "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+   ],
+   "entorno": {
+    "cpu_ajena_media_pct": 60.7,
+    "cpu_ajena_max_pct": 83.0,
+    "ram_libre_min_mb": 1477
+   },
+   "metricas": {
+    "primer_cuadro_s": {
+     "mediana": 3.5,
+     "min": 2.9,
+     "max": 6.9,
+     "valores": [
+      6.9,
+      2.9,
+      3.4,
+      4.1,
+      3.5
+     ],
+     "ruido_rel": 0.2
+    },
+    "listo_s": {
+     "mediana": 7.6,
+     "min": 7.1,
+     "max": 12.3,
+     "valores": [
+      12.3,
+      7.1,
+      7.6,
+      7.5,
+      7.8
+     ],
+     "ruido_rel": 0.039
+    },
+    "completo_s": {
+     "mediana": 7.7,
+     "min": 7.3,
+     "max": 12.5,
+     "valores": [
+      12.5,
+      7.3,
+      7.7,
+      7.6,
+      8.1
+     ],
+     "ruido_rel": 0.065
+    },
+    "reloj_completo_s": {
+     "mediana": 11.3,
+     "min": 9.4,
+     "max": 17.6,
+     "valores": [
+      17.6,
+      9.4,
+      11.3,
+      10.2,
+      14.9
+     ],
+     "ruido_rel": 0.416
+    },
+    "cpu_hilo_s": {
+     "mediana": 6.62,
+     "min": 6.15,
+     "max": 7.96,
+     "valores": [
+      7.3,
+      6.15,
+      6.62,
+      6.31,
+      7.96
+     ],
+     "ruido_rel": 0.15
+    },
+    "tarea_mas_larga_ms": {
+     "mediana": 644,
+     "min": 621,
+     "max": 1705,
+     "valores": [
+      1705,
+      621,
+      644,
+      666,
+      642
+     ],
+     "ruido_rel": 0.037
+    },
+    "tbt_s": {
+     "mediana": 2.91,
+     "min": 2.69,
+     "max": 5.47,
+     "valores": [
+      5.47,
+      2.83,
+      2.69,
+      2.91,
+      3.01
+     ],
+     "ruido_rel": 0.062
+    },
+    "tareas_mayores_1s": {
+     "mediana": 0,
+     "min": 0,
+     "max": 1,
+     "valores": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_total_MB": {
+     "mediana": 6.91,
+     "min": 6.91,
+     "max": 6.91,
+     "valores": [
+      6.91,
+      6.91,
+      6.91,
+      6.91,
+      6.91
+     ],
+     "ruido_rel": 0.0
+    },
+    "peticiones": {
+     "mediana": 86,
+     "min": 86,
+     "max": 86,
+     "valores": [
+      86,
+      86,
+      86,
+      86,
+      86
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_datos_teselas_MB": {
+     "mediana": 3.9,
+     "min": 3.9,
+     "max": 3.9,
+     "valores": [
+      3.9,
+      3.9,
+      3.9,
+      3.9,
+      3.9
+     ],
+     "ruido_rel": 0.0
+    },
+    "heap_tras_gc_mb": {
+     "mediana": 256.6,
+     "min": 256.5,
+     "max": 257.3,
+     "valores": [
+      256.6,
+      256.6,
+      256.5,
+      257.3,
+      256.6
+     ],
+     "ruido_rel": 0.0
+    },
+    "heap_pico_mb": {
+     "mediana": 320.3,
+     "min": 312.9,
+     "max": 358.9,
+     "valores": [
+      320.3,
+      312.9,
+      357.7,
+      313.1,
+      358.9
+     ],
+     "ruido_rel": 0.139
+    },
+    "01-general.triangulos": {
+     "mediana": 2619137,
+     "min": 2619137,
+     "max": 2619139,
+     "valores": [
+      2619139,
+      2619139,
+      2619137,
+      2619137,
+      2619137
+     ],
+     "ruido_rel": 0.0
+    },
+    "01-general.llamadas": {
+     "mediana": 199,
+     "min": 199,
+     "max": 200,
+     "valores": [
+      200,
+      200,
+      199,
+      199,
+      199
+     ],
+     "ruido_rel": 0.005
+    },
+    "01-general.cpu_p50_ms": {
+     "mediana": 2.3,
+     "min": 2.2,
+     "max": 2.5,
+     "valores": [
+      2.5,
+      2.2,
+      2.3,
+      2.4,
+      2.2
+     ],
+     "ruido_rel": 0.087
+    },
+    "01-general.cpu_p90_ms": {
+     "mediana": 2.9,
+     "min": 2.7,
+     "max": 3.2,
+     "valores": [
+      3.2,
+      2.9,
+      2.9,
+      2.9,
+      2.7
+     ],
+     "ruido_rel": 0.0
+    },
+    "01-general.cpu_p95_ms": {
+     "mediana": 3.1,
+     "min": 2.8,
+     "max": 3.4,
+     "valores": [
+      3.4,
+      3.1,
+      2.9,
+      3.3,
+      2.8
+     ],
+     "ruido_rel": 0.129
+    },
+    "01-general.cpu_p99_ms": {
+     "mediana": 3.8,
+     "min": 3.5,
+     "max": 4.3,
+     "valores": [
+      4.3,
+      3.5,
+      3.8,
+      3.9,
+      3.8
+     ],
+     "ruido_rel": 0.026
+    },
+    "01-general.cuadro_gl_p50_ms": {
+     "mediana": 2.7,
+     "min": 2.4,
+     "max": 2.9,
+     "valores": [
+      2.9,
+      2.8,
+      2.7,
+      2.7,
+      2.4
+     ],
+     "ruido_rel": 0.037
+    },
+    "01-general.geometrias": {
+     "mediana": 199,
+     "min": 199,
+     "max": 199,
+     "valores": [
+      199,
+      199,
+      199,
+      199,
+      199
+     ],
+     "ruido_rel": 0.0
+    },
+    "02-parque-catedral.triangulos": {
+     "mediana": 2562721,
+     "min": 2558721,
+     "max": 2563093,
+     "valores": [
+      2562769,
+      2560933,
+      2558721,
+      2563093,
+      2562721
+     ],
+     "ruido_rel": 0.001
+    },
+    "02-parque-catedral.llamadas": {
+     "mediana": 281,
+     "min": 281,
+     "max": 282,
+     "valores": [
+      282,
+      281,
+      281,
+      282,
+      281
+     ],
+     "ruido_rel": 0.004
+    },
+    "02-parque-catedral.cpu_p50_ms": {
+     "mediana": 3.5,
+     "min": 3.4,
+     "max": 3.6,
+     "valores": [
+      3.6,
+      3.5,
+      3.5,
+      3.4,
+      3.6
+     ],
+     "ruido_rel": 0.029
+    },
+    "02-parque-catedral.cpu_p90_ms": {
+     "mediana": 4.1,
+     "min": 3.8,
+     "max": 4.4,
+     "valores": [
+      4.3,
+      4.1,
+      4.1,
+      3.8,
+      4.4
+     ],
+     "ruido_rel": 0.049
+    },
+    "02-parque-catedral.cpu_p95_ms": {
+     "mediana": 4.5,
+     "min": 4,
+     "max": 5.2,
+     "valores": [
+      4.8,
+      4.5,
+      4.5,
+      4,
+      5.2
+     ],
+     "ruido_rel": 0.067
+    },
+    "02-parque-catedral.cpu_p99_ms": {
+     "mediana": 5.2,
+     "min": 4.3,
+     "max": 6.4,
+     "valores": [
+      5.1,
+      5.2,
+      5.3,
+      4.3,
+      6.4
+     ],
+     "ruido_rel": 0.038
+    },
+    "02-parque-catedral.cuadro_gl_p50_ms": {
+     "mediana": 3.2,
+     "min": 3.1,
+     "max": 3.4,
+     "valores": [
+      3.4,
+      3.2,
+      3.3,
+      3.2,
+      3.1
+     ],
+     "ruido_rel": 0.031
+    },
+    "02-parque-catedral.geometrias": {
+     "mediana": 486,
+     "min": 467,
+     "max": 487,
+     "valores": [
+      487,
+      486,
+      467,
+      487,
+      486
+     ],
+     "ruido_rel": 0.002
+    },
+    "03-la-holanda.triangulos": {
+     "mediana": 821849,
+     "min": 821849,
+     "max": 821849,
+     "valores": [
+      821849,
+      821849,
+      821849,
+      821849,
+      821849
+     ],
+     "ruido_rel": 0.0
+    },
+    "03-la-holanda.llamadas": {
+     "mediana": 154,
+     "min": 154,
+     "max": 154,
+     "valores": [
+      154,
+      154,
+      154,
+      154,
+      154
+     ],
+     "ruido_rel": 0.0
+    },
+    "03-la-holanda.cpu_p50_ms": {
+     "mediana": 2,
+     "min": 1.9,
+     "max": 2.2,
+     "valores": [
+      2,
+      2,
+      2.2,
+      1.9,
+      2
+     ],
+     "ruido_rel": 0.0
+    },
+    "03-la-holanda.cpu_p90_ms": {
+     "mediana": 2.4,
+     "min": 2.3,
+     "max": 2.7,
+     "valores": [
+      2.4,
+      2.4,
+      2.7,
+      2.6,
+      2.3
+     ],
+     "ruido_rel": 0.083
+    },
+    "03-la-holanda.cpu_p95_ms": {
+     "mediana": 2.6,
+     "min": 2.5,
+     "max": 3,
+     "valores": [
+      2.5,
+      2.6,
+      3,
+      2.9,
+      2.5
+     ],
+     "ruido_rel": 0.154
+    },
+    "03-la-holanda.cpu_p99_ms": {
+     "mediana": 3.5,
+     "min": 2.6,
+     "max": 3.9,
+     "valores": [
+      2.6,
+      3.5,
+      3.9,
+      3.8,
+      2.8
+     ],
+     "ruido_rel": 0.286
+    },
+    "03-la-holanda.cuadro_gl_p50_ms": {
+     "mediana": 2,
+     "min": 1.8,
+     "max": 2.3,
+     "valores": [
+      2,
+      2,
+      2.3,
+      1.8,
+      2.2
+     ],
+     "ruido_rel": 0.1
+    },
+    "03-la-holanda.geometrias": {
+     "mediana": 433,
+     "min": 419,
+     "max": 436,
+     "valores": [
+      433,
+      432,
+      436,
+      419,
+      436
+     ],
+     "ruido_rel": 0.009
+    },
+    "04-peaje-trapiche.triangulos": {
+     "mediana": 2568513,
+     "min": 2567853,
+     "max": 2568513,
+     "valores": [
+      2568513,
+      2568413,
+      2568513,
+      2567853,
+      2568513
+     ],
+     "ruido_rel": 0.0
+    },
+    "04-peaje-trapiche.llamadas": {
+     "mediana": 307,
+     "min": 306,
+     "max": 307,
+     "valores": [
+      307,
+      307,
+      307,
+      306,
+      307
+     ],
+     "ruido_rel": 0.0
+    },
+    "04-peaje-trapiche.cpu_p50_ms": {
+     "mediana": 3.4,
+     "min": 3,
+     "max": 3.5,
+     "valores": [
+      3,
+      3.3,
+      3.5,
+      3.5,
+      3.4
+     ],
+     "ruido_rel": 0.059
+    },
+    "04-peaje-trapiche.cpu_p90_ms": {
+     "mediana": 3.8,
+     "min": 3.5,
+     "max": 4.4,
+     "valores": [
+      3.5,
+      3.7,
+      4.4,
+      4.1,
+      3.8
+     ],
+     "ruido_rel": 0.105
+    },
+    "04-peaje-trapiche.cpu_p95_ms": {
+     "mediana": 4.1,
+     "min": 3.8,
+     "max": 5.4,
+     "valores": [
+      3.8,
+      4.1,
+      5.4,
+      4.3,
+      3.9
+     ],
+     "ruido_rel": 0.098
+    },
+    "04-peaje-trapiche.cpu_p99_ms": {
+     "mediana": 4.7,
+     "min": 4.5,
+     "max": 6.8,
+     "valores": [
+      4.6,
+      4.7,
+      6.4,
+      6.8,
+      4.5
+     ],
+     "ruido_rel": 0.383
+    },
+    "04-peaje-trapiche.cuadro_gl_p50_ms": {
+     "mediana": 3.3,
+     "min": 2.8,
+     "max": 3.3,
+     "valores": [
+      2.8,
+      3,
+      3.3,
+      3.3,
+      3.3
+     ],
+     "ruido_rel": 0.091
+    },
+    "04-peaje-trapiche.geometrias": {
+     "mediana": 739,
+     "min": 683,
+     "max": 740,
+     "valores": [
+      740,
+      740,
+      722,
+      683,
+      739
+     ],
+     "ruido_rel": 0.024
+    },
+    "05-cantera.triangulos": {
+     "mediana": 3378425,
+     "min": 3378377,
+     "max": 3381784,
+     "valores": [
+      3378377,
+      3378401,
+      3378425,
+      3381784,
+      3378497
+     ],
+     "ruido_rel": 0.0
+    },
+    "05-cantera.llamadas": {
+     "mediana": 289,
+     "min": 289,
+     "max": 290,
+     "valores": [
+      289,
+      289,
+      289,
+      290,
+      289
+     ],
+     "ruido_rel": 0.0
+    },
+    "05-cantera.cpu_p50_ms": {
+     "mediana": 3.3,
+     "min": 3.1,
+     "max": 3.8,
+     "valores": [
+      3.1,
+      3.3,
+      3.8,
+      3.3,
+      3.4
+     ],
+     "ruido_rel": 0.03
+    },
+    "05-cantera.cpu_p90_ms": {
+     "mediana": 4,
+     "min": 3.6,
+     "max": 4.5,
+     "valores": [
+      4,
+      4.1,
+      4.5,
+      3.6,
+      3.7
+     ],
+     "ruido_rel": 0.1
+    },
+    "05-cantera.cpu_p95_ms": {
+     "mediana": 4.3,
+     "min": 3.8,
+     "max": 4.8,
+     "valores": [
+      4.3,
+      4.8,
+      4.7,
+      3.8,
+      3.8
+     ],
+     "ruido_rel": 0.209
+    },
+    "05-cantera.cpu_p99_ms": {
+     "mediana": 5,
+     "min": 4.2,
+     "max": 7.7,
+     "valores": [
+      5.2,
+      7.7,
+      5,
+      4.2,
+      4.8
+     ],
+     "ruido_rel": 0.08
+    },
+    "05-cantera.cuadro_gl_p50_ms": {
+     "mediana": 3.2,
+     "min": 2.8,
+     "max": 3.4,
+     "valores": [
+      2.8,
+      3.4,
+      3.1,
+      3.2,
+      3.3
+     ],
+     "ruido_rel": 0.062
+    },
+    "05-cantera.geometrias": {
+     "mediana": 775,
+     "min": 740,
+     "max": 776,
+     "valores": [
+      776,
+      776,
+      758,
+      740,
+      775
+     ],
+     "ruido_rel": 0.023
+    },
+    "06-vereda-alta-el-yarumo.triangulos": {
+     "mediana": 865467,
+     "min": 865467,
+     "max": 865467,
+     "valores": [
+      865467,
+      865467,
+      865467,
+      865467,
+      865467
+     ],
+     "ruido_rel": 0.0
+    },
+    "06-vereda-alta-el-yarumo.llamadas": {
+     "mediana": 243,
+     "min": 243,
+     "max": 243,
+     "valores": [
+      243,
+      243,
+      243,
+      243,
+      243
+     ],
+     "ruido_rel": 0.0
+    },
+    "06-vereda-alta-el-yarumo.cpu_p50_ms": {
+     "mediana": 2.9,
+     "min": 2.8,
+     "max": 2.9,
+     "valores": [
+      2.8,
+      2.8,
+      2.9,
+      2.9,
+      2.9
+     ],
+     "ruido_rel": 0.034
+    },
+    "06-vereda-alta-el-yarumo.cpu_p90_ms": {
+     "mediana": 3.4,
+     "min": 3.1,
+     "max": 3.4,
+     "valores": [
+      3.4,
+      3.4,
+      3.4,
+      3.4,
+      3.1
+     ],
+     "ruido_rel": 0.0
+    },
+    "06-vereda-alta-el-yarumo.cpu_p95_ms": {
+     "mediana": 3.5,
+     "min": 3.3,
+     "max": 3.7,
+     "valores": [
+      3.6,
+      3.7,
+      3.5,
+      3.5,
+      3.3
+     ],
+     "ruido_rel": 0.029
+    },
+    "06-vereda-alta-el-yarumo.cpu_p99_ms": {
+     "mediana": 3.9,
+     "min": 3.5,
+     "max": 4.7,
+     "valores": [
+      3.9,
+      4.1,
+      4.7,
+      3.8,
+      3.5
+     ],
+     "ruido_rel": 0.077
+    },
+    "06-vereda-alta-el-yarumo.cuadro_gl_p50_ms": {
+     "mediana": 2.8,
+     "min": 2.8,
+     "max": 2.9,
+     "valores": [
+      2.8,
+      2.8,
+      2.8,
+      2.8,
+      2.9
+     ],
+     "ruido_rel": 0.0
+    },
+    "06-vereda-alta-el-yarumo.geometrias": {
+     "mediana": 752,
+     "min": 751,
+     "max": 757,
+     "valores": [
+      757,
+      752,
+      752,
+      752,
+      751
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.triangulos": {
+     "mediana": 5872288,
+     "min": 5868072,
+     "max": 5874888,
+     "valores": [
+      5872704,
+      5870360,
+      5872288,
+      5868072,
+      5874888
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.llamadas": {
+     "mediana": 511,
+     "min": 510,
+     "max": 511,
+     "valores": [
+      511,
+      511,
+      510,
+      511,
+      511
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.cpu_p50_ms": {
+     "mediana": 4.9,
+     "min": 4.6,
+     "max": 5.2,
+     "valores": [
+      4.6,
+      4.6,
+      4.9,
+      5,
+      5.2
+     ],
+     "ruido_rel": 0.082
+    },
+    "08-calle-parque.cpu_p90_ms": {
+     "mediana": 18.3,
+     "min": 17.3,
+     "max": 18.4,
+     "valores": [
+      18.3,
+      18.4,
+      18.4,
+      17.6,
+      17.3
+     ],
+     "ruido_rel": 0.044
+    },
+    "08-calle-parque.cpu_p95_ms": {
+     "mediana": 19.3,
+     "min": 19.1,
+     "max": 19.5,
+     "valores": [
+      19.1,
+      19.3,
+      19.4,
+      19.5,
+      19.1
+     ],
+     "ruido_rel": 0.016
+    },
+    "08-calle-parque.cpu_p99_ms": {
+     "mediana": 34.2,
+     "min": 33.2,
+     "max": 35.4,
+     "valores": [
+      34.9,
+      34.2,
+      34.1,
+      33.2,
+      35.4
+     ],
+     "ruido_rel": 0.023
+    },
+    "08-calle-parque.cuadro_gl_p50_ms": {
+     "mediana": 19,
+     "min": 18.8,
+     "max": 19.2,
+     "valores": [
+      19.2,
+      19.2,
+      19,
+      19,
+      18.8
+     ],
+     "ruido_rel": 0.011
+    },
+    "08-calle-parque.geometrias": {
+     "mediana": 1030,
+     "min": 1030,
+     "max": 1056,
+     "valores": [
+      1056,
+      1030,
+      1030,
+      1030,
+      1030
+     ],
+     "ruido_rel": 0.0
+    },
+    "07-noche-cabecera.triangulos": {
+     "mediana": 3840674,
+     "min": 3840614,
+     "max": 3840794,
+     "valores": [
+      3840614,
+      3840770,
+      3840674,
+      3840614,
+      3840794
+     ],
+     "ruido_rel": 0.0
+    },
+    "07-noche-cabecera.llamadas": {
+     "mediana": 361,
+     "min": 361,
+     "max": 361,
+     "valores": [
+      361,
+      361,
+      361,
+      361,
+      361
+     ],
+     "ruido_rel": 0.0
+    },
+    "07-noche-cabecera.cpu_p50_ms": {
+     "mediana": 4.1,
+     "min": 3.9,
+     "max": 4.3,
+     "valores": [
+      3.9,
+      4.3,
+      4.2,
+      4,
+      4.1
+     ],
+     "ruido_rel": 0.049
+    },
+    "07-noche-cabecera.cpu_p90_ms": {
+     "mediana": 4.9,
+     "min": 4.7,
+     "max": 5.3,
+     "valores": [
+      4.7,
+      5,
+      5.3,
+      4.9,
+      4.7
+     ],
+     "ruido_rel": 0.061
+    },
+    "07-noche-cabecera.cpu_p95_ms": {
+     "mediana": 5.4,
+     "min": 5.1,
+     "max": 5.6,
+     "valores": [
+      5.3,
+      5.6,
+      5.5,
+      5.4,
+      5.1
+     ],
+     "ruido_rel": 0.037
+    },
+    "07-noche-cabecera.cpu_p99_ms": {
+     "mediana": 6.5,
+     "min": 5.7,
+     "max": 8.5,
+     "valores": [
+      8.5,
+      6.8,
+      6.3,
+      6.5,
+      5.7
+     ],
+     "ruido_rel": 0.077
+    },
+    "07-noche-cabecera.cuadro_gl_p50_ms": {
+     "mediana": 4,
+     "min": 4,
+     "max": 4.1,
+     "valores": [
+      4.1,
+      4,
+      4,
+      4,
+      4
+     ],
+     "ruido_rel": 0.0
+    },
+    "07-noche-cabecera.geometrias": {
+     "mediana": 988,
+     "min": 988,
+     "max": 993,
+     "valores": [
+      993,
+      988,
+      988,
+      988,
+      988
+     ],
+     "ruido_rel": 0.0
+    },
+    "pico_chromium_mb": {
+     "mediana": 1910,
+     "min": 1770,
+     "max": 2065,
+     "valores": [
+      2017,
+      1910,
+      2065,
+      1770,
+      1811
+     ],
+     "ruido_rel": 0.108
+    }
+   }
+  },
+  "movil/teselas": {
+   "n": 5,
+   "gl": [
+    "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+   ],
+   "entorno": {
+    "cpu_ajena_media_pct": 39.3,
+    "cpu_ajena_max_pct": 61.7,
+    "ram_libre_min_mb": 1567
+   },
+   "metricas": {
+    "primer_cuadro_s": {
+     "mediana": 9.7,
+     "min": 9.4,
+     "max": 19.6,
+     "valores": [
+      11.5,
+      9.5,
+      19.6,
+      9.4,
+      9.7
+     ],
+     "ruido_rel": 0.206
+    },
+    "listo_s": {
+     "mediana": 24.1,
+     "min": 23.4,
+     "max": 34.2,
+     "valores": [
+      25.9,
+      23.5,
+      34.2,
+      24.1,
+      23.4
+     ],
+     "ruido_rel": 0.1
+    },
+    "completo_s": {
+     "mediana": 24.3,
+     "min": 23.6,
+     "max": 34.4,
+     "valores": [
+      26.1,
+      23.9,
+      34.4,
+      24.3,
+      23.6
+     ],
+     "ruido_rel": 0.091
+    },
+    "reloj_completo_s": {
+     "mediana": 30.5,
+     "min": 29.8,
+     "max": 46.3,
+     "valores": [
+      32.8,
+      30.1,
+      46.3,
+      30.5,
+      29.8
+     ],
+     "ruido_rel": 0.089
+    },
+    "cpu_hilo_s": {
+     "mediana": 8.13,
+     "min": 7.58,
+     "max": 9.72,
+     "valores": [
+      8.13,
+      7.75,
+      9.72,
+      8.22,
+      7.58
+     ],
+     "ruido_rel": 0.058
+    },
+    "tarea_mas_larga_ms": {
+     "mediana": 930,
+     "min": 858,
+     "max": 1168,
+     "valores": [
+      858,
+      903,
+      1168,
+      1004,
+      930
+     ],
+     "ruido_rel": 0.109
+    },
+    "tbt_s": {
+     "mediana": 9.22,
+     "min": 9.13,
+     "max": 10.51,
+     "valores": [
+      9.73,
+      9.22,
+      10.51,
+      9.2,
+      9.13
+     ],
+     "ruido_rel": 0.057
+    },
+    "tareas_mayores_1s": {
+     "mediana": 0,
+     "min": 0,
+     "max": 2,
+     "valores": [
+      0,
+      0,
+      2,
+      1,
+      0
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_total_MB": {
+     "mediana": 6.57,
+     "min": 6.57,
+     "max": 6.57,
+     "valores": [
+      6.57,
+      6.57,
+      6.57,
+      6.57,
+      6.57
+     ],
+     "ruido_rel": 0.0
+    },
+    "peticiones": {
+     "mediana": 79,
+     "min": 79,
+     "max": 79,
+     "valores": [
+      79,
+      79,
+      79,
+      79,
+      79
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_datos_teselas_MB": {
+     "mediana": 3.56,
+     "min": 3.56,
+     "max": 3.56,
+     "valores": [
+      3.56,
+      3.56,
+      3.56,
+      3.56,
+      3.56
+     ],
+     "ruido_rel": 0.0
+    },
+    "acuse_toque_p90_ms": {
+     "mediana": 998,
+     "min": 821,
+     "max": 1482,
+     "valores": [
+      1482,
+      1275,
+      998,
+      963,
+      821
+     ],
+     "ruido_rel": 0.313
+    },
+    "retraso_pagina_toque_p90_ms": {
+     "mediana": 762.4,
+     "min": 460.7,
+     "max": 1037.1,
+     "valores": [
+      1037.1,
+      1033.7,
+      460.7,
+      676.3,
+      762.4
+     ],
+     "ruido_rel": 0.469
+    },
+    "heap_tras_gc_mb": {
+     "mediana": 266.3,
+     "min": 257.2,
+     "max": 267.9,
+     "valores": [
+      258.7,
+      266.3,
+      257.2,
+      267.9,
+      267
+     ],
+     "ruido_rel": 0.031
+    },
+    "heap_pico_mb": {
+     "mediana": 372.8,
+     "min": 364.3,
+     "max": 378.3,
+     "valores": [
+      378.0,
+      378.3,
+      364.3,
+      368.6,
+      372.8
+     ],
+     "ruido_rel": 0.025
+    },
+    "01-general.triangulos": {
+     "mediana": 1795799,
+     "min": 1792488,
+     "max": 1795801,
+     "valores": [
+      1795799,
+      1795801,
+      1792488,
+      1795801,
+      1795799
+     ],
+     "ruido_rel": 0.0
+    },
+    "01-general.llamadas": {
+     "mediana": 147,
+     "min": 146,
+     "max": 148,
+     "valores": [
+      147,
+      148,
+      146,
+      148,
+      147
+     ],
+     "ruido_rel": 0.007
+    },
+    "01-general.cpu_p50_ms": {
+     "mediana": 9.7,
+     "min": 6.1,
+     "max": 10.2,
+     "valores": [
+      10.2,
+      8.8,
+      6.1,
+      9.7,
+      9.7
+     ],
+     "ruido_rel": 0.093
+    },
+    "01-general.cpu_p90_ms": {
+     "mediana": 10.7,
+     "min": 9.7,
+     "max": 12.5,
+     "valores": [
+      10.9,
+      12.5,
+      9.7,
+      10.4,
+      10.7
+     ],
+     "ruido_rel": 0.047
+    },
+    "01-general.cpu_p95_ms": {
+     "mediana": 11,
+     "min": 10.4,
+     "max": 13,
+     "valores": [
+      11.2,
+      13,
+      10.4,
+      10.6,
+      11
+     ],
+     "ruido_rel": 0.055
+    },
+    "01-general.cpu_p99_ms": {
+     "mediana": 11.5,
+     "min": 10.9,
+     "max": 15,
+     "valores": [
+      11.5,
+      15,
+      11.8,
+      10.9,
+      11.3
+     ],
+     "ruido_rel": 0.043
+    },
+    "01-general.cuadro_gl_p50_ms": {
+     "mediana": 9.7,
+     "min": 7.3,
+     "max": 10.1,
+     "valores": [
+      10.1,
+      8.6,
+      7.3,
+      9.7,
+      9.8
+     ],
+     "ruido_rel": 0.124
+    },
+    "01-general.geometrias": {
+     "mediana": 176,
+     "min": 170,
+     "max": 176,
+     "valores": [
+      176,
+      170,
+      176,
+      176,
+      176
+     ],
+     "ruido_rel": 0.0
+    },
+    "02-parque-catedral.triangulos": {
+     "mediana": 2084608,
+     "min": 2084052,
+     "max": 2085164,
+     "valores": [
+      2085152,
+      2084052,
+      2085164,
+      2084608,
+      2084064
+     ],
+     "ruido_rel": 0.001
+    },
+    "02-parque-catedral.llamadas": {
+     "mediana": 190,
+     "min": 190,
+     "max": 190,
+     "valores": [
+      190,
+      190,
+      190,
+      190,
+      190
+     ],
+     "ruido_rel": 0.0
+    },
+    "02-parque-catedral.cpu_p50_ms": {
+     "mediana": 11.5,
+     "min": 8.7,
+     "max": 14.1,
+     "valores": [
+      8.7,
+      13.1,
+      14.1,
+      11.5,
+      9.5
+     ],
+     "ruido_rel": 0.313
+    },
+    "02-parque-catedral.cpu_p90_ms": {
+     "mediana": 14.4,
+     "min": 12.2,
+     "max": 16,
+     "valores": [
+      12.2,
+      14.7,
+      16,
+      14.4,
+      12.8
+     ],
+     "ruido_rel": 0.132
+    },
+    "02-parque-catedral.cpu_p95_ms": {
+     "mediana": 14.8,
+     "min": 12.6,
+     "max": 16.1,
+     "valores": [
+      12.6,
+      15,
+      16.1,
+      14.8,
+      12.9
+     ],
+     "ruido_rel": 0.142
+    },
+    "02-parque-catedral.cpu_p99_ms": {
+     "mediana": 17.9,
+     "min": 14,
+     "max": 19.7,
+     "valores": [
+      18.3,
+      15.5,
+      17.9,
+      19.7,
+      14
+     ],
+     "ruido_rel": 0.156
+    },
+    "02-parque-catedral.cuadro_gl_p50_ms": {
+     "mediana": 12.2,
+     "min": 11.2,
+     "max": 13.3,
+     "valores": [
+      11.2,
+      12,
+      13.3,
+      13.2,
+      12.2
+     ],
+     "ruido_rel": 0.098
+    },
+    "02-parque-catedral.geometrias": {
+     "mediana": 343,
+     "min": 337,
+     "max": 343,
+     "valores": [
+      343,
+      337,
+      343,
+      343,
+      343
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.triangulos": {
+     "mediana": 3209117,
+     "min": 3208073,
+     "max": 3213457,
+     "valores": [
+      3208721,
+      3209637,
+      3208073,
+      3213457,
+      3209117
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.llamadas": {
+     "mediana": 254,
+     "min": 252,
+     "max": 255,
+     "valores": [
+      252,
+      254,
+      252,
+      255,
+      254
+     ],
+     "ruido_rel": 0.008
+    },
+    "08-calle-parque.cpu_p50_ms": {
+     "mediana": 13.9,
+     "min": 12.6,
+     "max": 16.3,
+     "valores": [
+      14.2,
+      12.6,
+      16.3,
+      13.8,
+      13.9
+     ],
+     "ruido_rel": 0.029
+    },
+    "08-calle-parque.cpu_p90_ms": {
+     "mediana": 16.6,
+     "min": 16.3,
+     "max": 17.5,
+     "valores": [
+      16.7,
+      16.4,
+      17.5,
+      16.6,
+      16.3
+     ],
+     "ruido_rel": 0.018
+    },
+    "08-calle-parque.cpu_p95_ms": {
+     "mediana": 17.5,
+     "min": 16.6,
+     "max": 17.8,
+     "valores": [
+      17.5,
+      16.6,
+      17.8,
+      17.6,
+      16.9
+     ],
+     "ruido_rel": 0.04
+    },
+    "08-calle-parque.cpu_p99_ms": {
+     "mediana": 18.8,
+     "min": 17.2,
+     "max": 22.6,
+     "valores": [
+      22.6,
+      17.2,
+      18.8,
+      19.7,
+      17.7
+     ],
+     "ruido_rel": 0.106
+    },
+    "08-calle-parque.cuadro_gl_p50_ms": {
+     "mediana": 15.8,
+     "min": 14.8,
+     "max": 16.6,
+     "valores": [
+      15.8,
+      14.8,
+      16.6,
+      15.4,
+      16.3
+     ],
+     "ruido_rel": 0.057
+    },
+    "08-calle-parque.geometrias": {
+     "mediana": 488,
+     "min": 483,
+     "max": 489,
+     "valores": [
+      488,
+      483,
+      489,
+      489,
+      488
+     ],
+     "ruido_rel": 0.002
+    },
+    "pico_chromium_mb": {
+     "mediana": 1506,
+     "min": 1485,
+     "max": 1552,
+     "valores": [
+      1485,
+      1499,
+      1520,
+      1506,
+      1552
+     ],
+     "ruido_rel": 0.014
+    }
+   }
+  },
+  "escritorio/tiles0": {
+   "n": 3,
+   "gl": [
+    "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+   ],
+   "entorno": {
+    "cpu_ajena_media_pct": 39.0,
+    "cpu_ajena_max_pct": 62.5,
+    "ram_libre_min_mb": 1081
+   },
+   "metricas": {
+    "primer_cuadro_s": {
+     "mediana": 3.0,
+     "min": 3.0,
+     "max": 4.0,
+     "valores": [
+      4.0,
+      3.0,
+      3.0
+     ],
+     "ruido_rel": 0.333
+    },
+    "listo_s": {
+     "mediana": 16.0,
+     "min": 15.9,
+     "max": 17.2,
+     "valores": [
+      17.2,
+      16.0,
+      15.9
+     ],
+     "ruido_rel": 0.081
+    },
+    "completo_s": {
+     "mediana": 16.5,
+     "min": 16.5,
+     "max": 17.7,
+     "valores": [
+      17.7,
+      16.5,
+      16.5
+     ],
+     "ruido_rel": 0.073
+    },
+    "reloj_completo_s": {
+     "mediana": 18.2,
+     "min": 17.7,
+     "max": 20.1,
+     "valores": [
+      20.1,
+      18.2,
+      17.7
+     ],
+     "ruido_rel": 0.132
+    },
+    "cpu_hilo_s": {
+     "mediana": 14.13,
+     "min": 13.9,
+     "max": 14.49,
+     "valores": [
+      14.49,
+      14.13,
+      13.9
+     ],
+     "ruido_rel": 0.042
+    },
+    "tarea_mas_larga_ms": {
+     "mediana": 1787,
+     "min": 1774,
+     "max": 1803,
+     "valores": [
+      1803,
+      1774,
+      1787
+     ],
+     "ruido_rel": 0.016
+    },
+    "tbt_s": {
+     "mediana": 7.37,
+     "min": 7.3,
+     "max": 7.54,
+     "valores": [
+      7.54,
+      7.3,
+      7.37
+     ],
+     "ruido_rel": 0.033
+    },
+    "tareas_mayores_1s": {
+     "mediana": 2,
+     "min": 2,
+     "max": 2,
+     "valores": [
+      2,
+      2,
+      2
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_total_MB": {
+     "mediana": 9.19,
+     "min": 9.19,
+     "max": 9.19,
+     "valores": [
+      9.19,
+      9.19,
+      9.19
+     ],
+     "ruido_rel": 0.0
+    },
+    "peticiones": {
+     "mediana": 76,
+     "min": 76,
+     "max": 76,
+     "valores": [
+      76,
+      76,
+      76
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_datos_teselas_MB": {
+     "mediana": 6.22,
+     "min": 6.22,
+     "max": 6.22,
+     "valores": [
+      6.22,
+      6.22,
+      6.22
+     ],
+     "ruido_rel": 0.0
+    },
+    "heap_tras_gc_mb": {
+     "mediana": 620.9,
+     "min": 620.5,
+     "max": 621.5,
+     "valores": [
+      620.5,
+      620.9,
+      621.5
+     ],
+     "ruido_rel": 0.002
+    },
+    "heap_pico_mb": {
+     "mediana": 1103.4,
+     "min": 922.0,
+     "max": 1120.4,
+     "valores": [
+      1103.4,
+      922.0,
+      1120.4
+     ],
+     "ruido_rel": 0.18
+    },
+    "01-general.triangulos": {
+     "mediana": 8278357,
+     "min": 8278357,
+     "max": 8278357,
+     "valores": [
+      8278357,
+      8278357,
+      8278357
+     ],
+     "ruido_rel": 0.0
+    },
+    "01-general.llamadas": {
+     "mediana": 511,
+     "min": 511,
+     "max": 511,
+     "valores": [
+      511,
+      511,
+      511
+     ],
+     "ruido_rel": 0.0
+    },
+    "01-general.cpu_p50_ms": {
+     "mediana": 6.8,
+     "min": 6.6,
+     "max": 7.8,
+     "valores": [
+      6.8,
+      7.8,
+      6.6
+     ],
+     "ruido_rel": 0.176
+    },
+    "01-general.cpu_p90_ms": {
+     "mediana": 7.3,
+     "min": 7,
+     "max": 8.6,
+     "valores": [
+      7.3,
+      8.6,
+      7
+     ],
+     "ruido_rel": 0.219
+    },
+    "01-general.cpu_p95_ms": {
+     "mediana": 7.5,
+     "min": 7.3,
+     "max": 9,
+     "valores": [
+      7.5,
+      9,
+      7.3
+     ],
+     "ruido_rel": 0.227
+    },
+    "01-general.cpu_p99_ms": {
+     "mediana": 9,
+     "min": 8.1,
+     "max": 10.3,
+     "valores": [
+      9,
+      10.3,
+      8.1
+     ],
+     "ruido_rel": 0.244
+    },
+    "01-general.cuadro_gl_p50_ms": {
+     "mediana": 6.8,
+     "min": 6.5,
+     "max": 7.8,
+     "valores": [
+      6.8,
+      7.8,
+      6.5
+     ],
+     "ruido_rel": 0.191
+    },
+    "01-general.geometrias": {
+     "mediana": 540,
+     "min": 540,
+     "max": 540,
+     "valores": [
+      540,
+      540,
+      540
+     ],
+     "ruido_rel": 0.0
+    },
+    "02-parque-catedral.triangulos": {
+     "mediana": 4039792,
+     "min": 4039308,
+     "max": 4040340,
+     "valores": [
+      4039792,
+      4039308,
+      4040340
+     ],
+     "ruido_rel": 0.0
+    },
+    "02-parque-catedral.llamadas": {
+     "mediana": 286,
+     "min": 285,
+     "max": 286,
+     "valores": [
+      285,
+      286,
+      286
+     ],
+     "ruido_rel": 0.003
+    },
+    "02-parque-catedral.cpu_p50_ms": {
+     "mediana": 6.4,
+     "min": 6.4,
+     "max": 6.5,
+     "valores": [
+      6.4,
+      6.5,
+      6.4
+     ],
+     "ruido_rel": 0.016
+    },
+    "02-parque-catedral.cpu_p90_ms": {
+     "mediana": 7,
+     "min": 6.8,
+     "max": 7.1,
+     "valores": [
+      6.8,
+      7.1,
+      7
+     ],
+     "ruido_rel": 0.043
+    },
+    "02-parque-catedral.cpu_p95_ms": {
+     "mediana": 7.1,
+     "min": 6.9,
+     "max": 7.3,
+     "valores": [
+      6.9,
+      7.3,
+      7.1
+     ],
+     "ruido_rel": 0.056
+    },
+    "02-parque-catedral.cpu_p99_ms": {
+     "mediana": 8.1,
+     "min": 7.5,
+     "max": 8.7,
+     "valores": [
+      7.5,
+      8.7,
+      8.1
+     ],
+     "ruido_rel": 0.148
+    },
+    "02-parque-catedral.cuadro_gl_p50_ms": {
+     "mediana": 6.2,
+     "min": 6.2,
+     "max": 6.8,
+     "valores": [
+      6.8,
+      6.2,
+      6.2
+     ],
+     "ruido_rel": 0.097
+    },
+    "02-parque-catedral.geometrias": {
+     "mediana": 1176,
+     "min": 1175,
+     "max": 1176,
+     "valores": [
+      1175,
+      1176,
+      1176
+     ],
+     "ruido_rel": 0.001
+    },
+    "03-la-holanda.triangulos": {
+     "mediana": 961988,
+     "min": 961988,
+     "max": 961988,
+     "valores": [
+      961988,
+      961988,
+      961988
+     ],
+     "ruido_rel": 0.0
+    },
+    "03-la-holanda.llamadas": {
+     "mediana": 145,
+     "min": 145,
+     "max": 145,
+     "valores": [
+      145,
+      145,
+      145
+     ],
+     "ruido_rel": 0.0
+    },
+    "03-la-holanda.cpu_p50_ms": {
+     "mediana": 5,
+     "min": 5,
+     "max": 5.3,
+     "valores": [
+      5.3,
+      5,
+      5
+     ],
+     "ruido_rel": 0.06
+    },
+    "03-la-holanda.cpu_p90_ms": {
+     "mediana": 5.6,
+     "min": 5.4,
+     "max": 5.8,
+     "valores": [
+      5.6,
+      5.8,
+      5.4
+     ],
+     "ruido_rel": 0.071
+    },
+    "03-la-holanda.cpu_p95_ms": {
+     "mediana": 5.7,
+     "min": 5.4,
+     "max": 5.9,
+     "valores": [
+      5.7,
+      5.9,
+      5.4
+     ],
+     "ruido_rel": 0.088
+    },
+    "03-la-holanda.cpu_p99_ms": {
+     "mediana": 6.2,
+     "min": 5.9,
+     "max": 8.1,
+     "valores": [
+      6.2,
+      8.1,
+      5.9
+     ],
+     "ruido_rel": 0.355
+    },
+    "03-la-holanda.cuadro_gl_p50_ms": {
+     "mediana": 5.2,
+     "min": 4.9,
+     "max": 5.3,
+     "valores": [
+      5.2,
+      5.3,
+      4.9
+     ],
+     "ruido_rel": 0.077
+    },
+    "03-la-holanda.geometrias": {
+     "mediana": 1468,
+     "min": 1467,
+     "max": 1468,
+     "valores": [
+      1467,
+      1468,
+      1468
+     ],
+     "ruido_rel": 0.001
+    },
+    "04-peaje-trapiche.triangulos": {
+     "mediana": 3246601,
+     "min": 3246081,
+     "max": 3247669,
+     "valores": [
+      3246081,
+      3246601,
+      3247669
+     ],
+     "ruido_rel": 0.0
+    },
+    "04-peaje-trapiche.llamadas": {
+     "mediana": 307,
+     "min": 307,
+     "max": 308,
+     "valores": [
+      307,
+      307,
+      308
+     ],
+     "ruido_rel": 0.003
+    },
+    "04-peaje-trapiche.cpu_p50_ms": {
+     "mediana": 6.3,
+     "min": 6.1,
+     "max": 7.3,
+     "valores": [
+      7.3,
+      6.3,
+      6.1
+     ],
+     "ruido_rel": 0.19
+    },
+    "04-peaje-trapiche.cpu_p90_ms": {
+     "mediana": 6.8,
+     "min": 6.5,
+     "max": 7.8,
+     "valores": [
+      7.8,
+      6.8,
+      6.5
+     ],
+     "ruido_rel": 0.191
+    },
+    "04-peaje-trapiche.cpu_p95_ms": {
+     "mediana": 7.2,
+     "min": 6.6,
+     "max": 7.9,
+     "valores": [
+      7.9,
+      7.2,
+      6.6
+     ],
+     "ruido_rel": 0.181
+    },
+    "04-peaje-trapiche.cpu_p99_ms": {
+     "mediana": 8.6,
+     "min": 6.9,
+     "max": 8.7,
+     "valores": [
+      8.6,
+      8.7,
+      6.9
+     ],
+     "ruido_rel": 0.209
+    },
+    "04-peaje-trapiche.cuadro_gl_p50_ms": {
+     "mediana": 6.5,
+     "min": 6.5,
+     "max": 7.4,
+     "valores": [
+      7.4,
+      6.5,
+      6.5
+     ],
+     "ruido_rel": 0.138
+    },
+    "04-peaje-trapiche.geometrias": {
+     "mediana": 1995,
+     "min": 1994,
+     "max": 1995,
+     "valores": [
+      1994,
+      1995,
+      1995
+     ],
+     "ruido_rel": 0.001
+    },
+    "05-cantera.triangulos": {
+     "mediana": 3791957,
+     "min": 3791885,
+     "max": 3791969,
+     "valores": [
+      3791969,
+      3791885,
+      3791957
+     ],
+     "ruido_rel": 0.0
+    },
+    "05-cantera.llamadas": {
+     "mediana": 276,
+     "min": 276,
+     "max": 276,
+     "valores": [
+      276,
+      276,
+      276
+     ],
+     "ruido_rel": 0.0
+    },
+    "05-cantera.cpu_p50_ms": {
+     "mediana": 6.3,
+     "min": 6.2,
+     "max": 7.3,
+     "valores": [
+      7.3,
+      6.3,
+      6.2
+     ],
+     "ruido_rel": 0.175
+    },
+    "05-cantera.cpu_p90_ms": {
+     "mediana": 6.8,
+     "min": 6.6,
+     "max": 7.9,
+     "valores": [
+      7.9,
+      6.8,
+      6.6
+     ],
+     "ruido_rel": 0.191
+    },
+    "05-cantera.cpu_p95_ms": {
+     "mediana": 6.9,
+     "min": 6.7,
+     "max": 8.2,
+     "valores": [
+      8.2,
+      6.9,
+      6.7
+     ],
+     "ruido_rel": 0.217
+    },
+    "05-cantera.cpu_p99_ms": {
+     "mediana": 8,
+     "min": 7.4,
+     "max": 9.1,
+     "valores": [
+      9.1,
+      7.4,
+      8
+     ],
+     "ruido_rel": 0.212
+    },
+    "05-cantera.cuadro_gl_p50_ms": {
+     "mediana": 6.5,
+     "min": 6.5,
+     "max": 7.4,
+     "valores": [
+      7.4,
+      6.5,
+      6.5
+     ],
+     "ruido_rel": 0.138
+    },
+    "05-cantera.geometrias": {
+     "mediana": 2103,
+     "min": 2102,
+     "max": 2103,
+     "valores": [
+      2102,
+      2103,
+      2103
+     ],
+     "ruido_rel": 0.0
+    },
+    "06-vereda-alta-el-yarumo.triangulos": {
+     "mediana": 1378460,
+     "min": 1378460,
+     "max": 1378460,
+     "valores": [
+      1378460,
+      1378460,
+      1378460
+     ],
+     "ruido_rel": 0.0
+    },
+    "06-vereda-alta-el-yarumo.llamadas": {
+     "mediana": 198,
+     "min": 198,
+     "max": 198,
+     "valores": [
+      198,
+      198,
+      198
+     ],
+     "ruido_rel": 0.0
+    },
+    "06-vereda-alta-el-yarumo.cpu_p50_ms": {
+     "mediana": 5.5,
+     "min": 5.4,
+     "max": 5.7,
+     "valores": [
+      5.5,
+      5.4,
+      5.7
+     ],
+     "ruido_rel": 0.055
+    },
+    "06-vereda-alta-el-yarumo.cpu_p90_ms": {
+     "mediana": 6.1,
+     "min": 6,
+     "max": 6.3,
+     "valores": [
+      6.3,
+      6.1,
+      6
+     ],
+     "ruido_rel": 0.049
+    },
+    "06-vereda-alta-el-yarumo.cpu_p95_ms": {
+     "mediana": 6.2,
+     "min": 6.1,
+     "max": 6.4,
+     "valores": [
+      6.4,
+      6.2,
+      6.1
+     ],
+     "ruido_rel": 0.048
+    },
+    "06-vereda-alta-el-yarumo.cpu_p99_ms": {
+     "mediana": 6.5,
+     "min": 6.4,
+     "max": 7.7,
+     "valores": [
+      7.7,
+      6.4,
+      6.5
+     ],
+     "ruido_rel": 0.2
+    },
+    "06-vereda-alta-el-yarumo.cuadro_gl_p50_ms": {
+     "mediana": 5.5,
+     "min": 5.1,
+     "max": 5.7,
+     "valores": [
+      5.5,
+      5.1,
+      5.7
+     ],
+     "ruido_rel": 0.109
+    },
+    "06-vereda-alta-el-yarumo.geometrias": {
+     "mediana": 2397,
+     "min": 2396,
+     "max": 2397,
+     "valores": [
+      2396,
+      2397,
+      2397
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.triangulos": {
+     "mediana": 6235746,
+     "min": 6232270,
+     "max": 6237178,
+     "valores": [
+      6237178,
+      6235746,
+      6232270
+     ],
+     "ruido_rel": 0.001
+    },
+    "08-calle-parque.llamadas": {
+     "mediana": 510,
+     "min": 510,
+     "max": 510,
+     "valores": [
+      510,
+      510,
+      510
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.cpu_p50_ms": {
+     "mediana": 7.4,
+     "min": 7.4,
+     "max": 7.5,
+     "valores": [
+      7.5,
+      7.4,
+      7.4
+     ],
+     "ruido_rel": 0.014
+    },
+    "08-calle-parque.cpu_p90_ms": {
+     "mediana": 8.1,
+     "min": 7.9,
+     "max": 8.3,
+     "valores": [
+      8.3,
+      8.1,
+      7.9
+     ],
+     "ruido_rel": 0.049
+    },
+    "08-calle-parque.cpu_p95_ms": {
+     "mediana": 8.2,
+     "min": 8.2,
+     "max": 8.8,
+     "valores": [
+      8.8,
+      8.2,
+      8.2
+     ],
+     "ruido_rel": 0.073
+    },
+    "08-calle-parque.cpu_p99_ms": {
+     "mediana": 8.9,
+     "min": 8.6,
+     "max": 9,
+     "valores": [
+      9,
+      8.9,
+      8.6
+     ],
+     "ruido_rel": 0.045
+    },
+    "08-calle-parque.cuadro_gl_p50_ms": {
+     "mediana": 7.2,
+     "min": 7,
+     "max": 7.3,
+     "valores": [
+      7.2,
+      7,
+      7.3
+     ],
+     "ruido_rel": 0.042
+    },
+    "08-calle-parque.geometrias": {
+     "mediana": 2558,
+     "min": 2558,
+     "max": 2558,
+     "valores": [
+      2558,
+      2558,
+      2558
+     ],
+     "ruido_rel": 0.0
+    },
+    "07-noche-cabecera.triangulos": {
+     "mediana": 5387960,
+     "min": 5387900,
+     "max": 5388032,
+     "valores": [
+      5387960,
+      5388032,
+      5387900
+     ],
+     "ruido_rel": 0.0
+    },
+    "07-noche-cabecera.llamadas": {
+     "mediana": 423,
+     "min": 423,
+     "max": 423,
+     "valores": [
+      423,
+      423,
+      423
+     ],
+     "ruido_rel": 0.0
+    },
+    "07-noche-cabecera.cpu_p50_ms": {
+     "mediana": 7.4,
+     "min": 7.3,
+     "max": 7.8,
+     "valores": [
+      7.4,
+      7.3,
+      7.8
+     ],
+     "ruido_rel": 0.068
+    },
+    "07-noche-cabecera.cpu_p90_ms": {
+     "mediana": 8.6,
+     "min": 7.9,
+     "max": 8.9,
+     "valores": [
+      8.9,
+      7.9,
+      8.6
+     ],
+     "ruido_rel": 0.116
+    },
+    "07-noche-cabecera.cpu_p95_ms": {
+     "mediana": 9,
+     "min": 8.1,
+     "max": 9.2,
+     "valores": [
+      9.2,
+      8.1,
+      9
+     ],
+     "ruido_rel": 0.122
+    },
+    "07-noche-cabecera.cpu_p99_ms": {
+     "mediana": 9.8,
+     "min": 8.4,
+     "max": 10.2,
+     "valores": [
+      10.2,
+      8.4,
+      9.8
+     ],
+     "ruido_rel": 0.184
+    },
+    "07-noche-cabecera.cuadro_gl_p50_ms": {
+     "mediana": 6.8,
+     "min": 6.7,
+     "max": 7.6,
+     "valores": [
+      6.8,
+      6.7,
+      7.6
+     ],
+     "ruido_rel": 0.132
+    },
+    "07-noche-cabecera.geometrias": {
+     "mediana": 2863,
+     "min": 2863,
+     "max": 2863,
+     "valores": [
+      2863,
+      2863,
+      2863
+     ],
+     "ruido_rel": 0.0
+    },
+    "pico_chromium_mb": {
+     "mediana": 2295,
+     "min": 2292,
+     "max": 2434,
+     "valores": [
+      2434,
+      2292,
+      2295
+     ],
+     "ruido_rel": 0.062
+    }
+   }
+  },
+  "movil/tiles0": {
+   "n": 3,
+   "gl": [
+    "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+   ],
+   "entorno": {
+    "cpu_ajena_media_pct": 33.3,
+    "cpu_ajena_max_pct": 60.3,
+    "ram_libre_min_mb": 1146
+   },
+   "metricas": {
+    "primer_cuadro_s": {
+     "mediana": 11.8,
+     "min": 11.7,
+     "max": 12.4,
+     "valores": [
+      11.7,
+      12.4,
+      11.8
+     ],
+     "ruido_rel": 0.059
+    },
+    "listo_s": {
+     "mediana": 64.4,
+     "min": 64.0,
+     "max": 69.8,
+     "valores": [
+      64.4,
+      64.0,
+      69.8
+     ],
+     "ruido_rel": 0.09
+    },
+    "completo_s": {
+     "mediana": 64.8,
+     "min": 64.3,
+     "max": 70.3,
+     "valores": [
+      64.8,
+      64.3,
+      70.3
+     ],
+     "ruido_rel": 0.093
+    },
+    "reloj_completo_s": {
+     "mediana": 71.7,
+     "min": 69.8,
+     "max": 76.3,
+     "valores": [
+      71.7,
+      69.8,
+      76.3
+     ],
+     "ruido_rel": 0.091
+    },
+    "cpu_hilo_s": {
+     "mediana": 20.68,
+     "min": 20.25,
+     "max": 20.81,
+     "valores": [
+      20.81,
+      20.25,
+      20.68
+     ],
+     "ruido_rel": 0.027
+    },
+    "tarea_mas_larga_ms": {
+     "mediana": 7399,
+     "min": 6880,
+     "max": 7441,
+     "valores": [
+      6880,
+      7399,
+      7441
+     ],
+     "ruido_rel": 0.076
+    },
+    "tbt_s": {
+     "mediana": 25.73,
+     "min": 24.89,
+     "max": 28.2,
+     "valores": [
+      25.73,
+      24.89,
+      28.2
+     ],
+     "ruido_rel": 0.129
+    },
+    "tareas_mayores_1s": {
+     "mediana": 6,
+     "min": 6,
+     "max": 6,
+     "valores": [
+      6,
+      6,
+      6
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_total_MB": {
+     "mediana": 8.92,
+     "min": 8.92,
+     "max": 8.92,
+     "valores": [
+      8.92,
+      8.92,
+      8.92
+     ],
+     "ruido_rel": 0.0
+    },
+    "peticiones": {
+     "mediana": 75,
+     "min": 75,
+     "max": 75,
+     "valores": [
+      75,
+      75,
+      75
+     ],
+     "ruido_rel": 0.0
+    },
+    "descarga_datos_teselas_MB": {
+     "mediana": 5.95,
+     "min": 5.95,
+     "max": 5.95,
+     "valores": [
+      5.95,
+      5.95,
+      5.95
+     ],
+     "ruido_rel": 0.0
+    },
+    "acuse_toque_p90_ms": {
+     "mediana": 1428,
+     "min": 1192,
+     "max": 1521,
+     "valores": [
+      1192,
+      1521,
+      1428
+     ],
+     "ruido_rel": 0.23
+    },
+    "retraso_pagina_toque_p90_ms": {
+     "mediana": 1093.5,
+     "min": 1064.3,
+     "max": 1221,
+     "valores": [
+      1064.3,
+      1221,
+      1093.5
+     ],
+     "ruido_rel": 0.143
+    },
+    "heap_tras_gc_mb": {
+     "mediana": 598.8,
+     "min": 598,
+     "max": 609.2,
+     "valores": [
+      598.8,
+      598,
+      609.2
+     ],
+     "ruido_rel": 0.019
+    },
+    "heap_pico_mb": {
+     "mediana": 926.0,
+     "min": 912.8,
+     "max": 1076.8,
+     "valores": [
+      912.8,
+      1076.8,
+      926.0
+     ],
+     "ruido_rel": 0.177
+    },
+    "01-general.triangulos": {
+     "mediana": 5595386,
+     "min": 5593255,
+     "max": 5595390,
+     "valores": [
+      5595386,
+      5595390,
+      5593255
+     ],
+     "ruido_rel": 0.0
+    },
+    "01-general.llamadas": {
+     "mediana": 331,
+     "min": 321,
+     "max": 333,
+     "valores": [
+      331,
+      333,
+      321
+     ],
+     "ruido_rel": 0.036
+    },
+    "01-general.cpu_p50_ms": {
+     "mediana": 21.6,
+     "min": 19.5,
+     "max": 22.2,
+     "valores": [
+      21.6,
+      22.2,
+      19.5
+     ],
+     "ruido_rel": 0.125
+    },
+    "01-general.cpu_p90_ms": {
+     "mediana": 25.9,
+     "min": 23.9,
+     "max": 26.8,
+     "valores": [
+      25.9,
+      26.8,
+      23.9
+     ],
+     "ruido_rel": 0.112
+    },
+    "01-general.cpu_p95_ms": {
+     "mediana": 27.5,
+     "min": 25.4,
+     "max": 28.3,
+     "valores": [
+      27.5,
+      28.3,
+      25.4
+     ],
+     "ruido_rel": 0.105
+    },
+    "01-general.cpu_p99_ms": {
+     "mediana": 33.2,
+     "min": 29.1,
+     "max": 36.8,
+     "valores": [
+      36.8,
+      33.2,
+      29.1
+     ],
+     "ruido_rel": 0.232
+    },
+    "01-general.cuadro_gl_p50_ms": {
+     "mediana": 21.8,
+     "min": 21.7,
+     "max": 22.1,
+     "valores": [
+      21.8,
+      22.1,
+      21.7
+     ],
+     "ruido_rel": 0.018
+    },
+    "01-general.geometrias": {
+     "mediana": 440,
+     "min": 328,
+     "max": 446,
+     "valores": [
+      440,
+      328,
+      446
+     ],
+     "ruido_rel": 0.268
+    },
+    "02-parque-catedral.triangulos": {
+     "mediana": 1592366,
+     "min": 1592366,
+     "max": 1592378,
+     "valores": [
+      1592366,
+      1592366,
+      1592378
+     ],
+     "ruido_rel": 0.0
+    },
+    "02-parque-catedral.llamadas": {
+     "mediana": 191,
+     "min": 191,
+     "max": 191,
+     "valores": [
+      191,
+      191,
+      191
+     ],
+     "ruido_rel": 0.0
+    },
+    "02-parque-catedral.cpu_p50_ms": {
+     "mediana": 20.7,
+     "min": 20.6,
+     "max": 21.3,
+     "valores": [
+      20.7,
+      20.6,
+      21.3
+     ],
+     "ruido_rel": 0.034
+    },
+    "02-parque-catedral.cpu_p90_ms": {
+     "mediana": 23.1,
+     "min": 22.2,
+     "max": 23.8,
+     "valores": [
+      22.2,
+      23.8,
+      23.1
+     ],
+     "ruido_rel": 0.069
+    },
+    "02-parque-catedral.cpu_p95_ms": {
+     "mediana": 23.7,
+     "min": 23.6,
+     "max": 25.1,
+     "valores": [
+      23.7,
+      25.1,
+      23.6
+     ],
+     "ruido_rel": 0.063
+    },
+    "02-parque-catedral.cpu_p99_ms": {
+     "mediana": 27,
+     "min": 25.4,
+     "max": 28.5,
+     "valores": [
+      28.5,
+      27,
+      25.4
+     ],
+     "ruido_rel": 0.115
+    },
+    "02-parque-catedral.cuadro_gl_p50_ms": {
+     "mediana": 21.6,
+     "min": 21.6,
+     "max": 23.2,
+     "valores": [
+      21.6,
+      23.2,
+      21.6
+     ],
+     "ruido_rel": 0.074
+    },
+    "02-parque-catedral.geometrias": {
+     "mediana": 1049,
+     "min": 962,
+     "max": 1055,
+     "valores": [
+      1049,
+      962,
+      1055
+     ],
+     "ruido_rel": 0.089
+    },
+    "08-calle-parque.triangulos": {
+     "mediana": 2682363,
+     "min": 2682351,
+     "max": 2682387,
+     "valores": [
+      2682363,
+      2682351,
+      2682387
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.llamadas": {
+     "mediana": 317,
+     "min": 317,
+     "max": 317,
+     "valores": [
+      317,
+      317,
+      317
+     ],
+     "ruido_rel": 0.0
+    },
+    "08-calle-parque.cpu_p50_ms": {
+     "mediana": 23.9,
+     "min": 23.3,
+     "max": 24,
+     "valores": [
+      24,
+      23.9,
+      23.3
+     ],
+     "ruido_rel": 0.029
+    },
+    "08-calle-parque.cpu_p90_ms": {
+     "mediana": 26.5,
+     "min": 25.2,
+     "max": 27.9,
+     "valores": [
+      27.9,
+      25.2,
+      26.5
+     ],
+     "ruido_rel": 0.102
+    },
+    "08-calle-parque.cpu_p95_ms": {
+     "mediana": 29.1,
+     "min": 26,
+     "max": 29.9,
+     "valores": [
+      29.1,
+      26,
+      29.9
+     ],
+     "ruido_rel": 0.134
+    },
+    "08-calle-parque.cpu_p99_ms": {
+     "mediana": 35.7,
+     "min": 33,
+     "max": 36.8,
+     "valores": [
+      36.8,
+      33,
+      35.7
+     ],
+     "ruido_rel": 0.106
+    },
+    "08-calle-parque.cuadro_gl_p50_ms": {
+     "mediana": 23.8,
+     "min": 23.4,
+     "max": 24.9,
+     "valores": [
+      23.8,
+      24.9,
+      23.4
+     ],
+     "ruido_rel": 0.063
+    },
+    "08-calle-parque.geometrias": {
+     "mediana": 1121,
+     "min": 1044,
+     "max": 1125,
+     "valores": [
+      1121,
+      1044,
+      1125
+     ],
+     "ruido_rel": 0.072
+    },
+    "pico_chromium_mb": {
+     "mediana": 2253,
+     "min": 2148,
+     "max": 2316,
+     "valores": [
+      2316,
+      2253,
+      2148
+     ],
+     "ruido_rel": 0.075
+    }
+   }
+  }
+ },
+ "historial": []
+}

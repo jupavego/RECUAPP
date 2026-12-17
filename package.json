@@ -8,7 +8,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:licencias": "node --test scripts/comprobar_licencias.test.mjs"
+    "test:licencias": "node --test scripts/comprobar_licencias.test.mjs",
+    "test:rendimiento": "powershell -NoProfile -ExecutionPolicy Bypass -File entregables/linea-base-mapas/t49-rendimiento/correr.ps1"
   },
   "private": true,
   "dependencies": {
