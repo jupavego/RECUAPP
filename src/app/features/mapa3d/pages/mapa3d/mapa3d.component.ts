@@ -864,6 +864,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (this.destruido) return;
           this.medir.hasta('equipamientos (ubicar)');
           this.capaVias.nivelarPlazas();
+          this.capaTerrenoNiveles.prepararCorredores();   // ?aplanar: celdas finas bajo las vías, ya con la rasante y las plazas
           if (this.rasante) this.calzadaHilo?.alturas(this.rasante);          // después de nivelar: las plazas bajan la rasante
           this.avanzar(48);
           this.medir.hasta('plazas (nivelar)');
