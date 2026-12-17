@@ -502,7 +502,10 @@ export class Mapa3dComponent implements AfterViewInit {
   ];
   /** con una zona elegida solo se ven los pines de esa zona, y solo de los tipos activados en la leyenda */
   readonly pinVisible = (ic: Icono): boolean =>
-    !this.modoFoto() && (this.capasActivas().has(ic.cat) || this.iconosConAgenda.has(ic) || (this.subterraneo() && ic.cat.startsWith('srv-'))) && (this.aisladas.size ? ic.zona !== undefined && this.aisladas.has(ic.zona) : (this.elegida < 0 || ic.zona === this.elegida));
+    !this.modoFoto() && (this.aisladas.size
+      // zona aislada (doble clic): salen todos sus iconos, aunque su tipo esté apagado en la leyenda
+      ? ic.zona !== undefined && this.aisladas.has(ic.zona)
+      : (this.capasActivas().has(ic.cat) || this.iconosConAgenda.has(ic) || (this.subterraneo() && ic.cat.startsWith('srv-'))) && (this.elegida < 0 || ic.zona === this.elegida));
 
   /** Redes de servicios (alta tensión, subestaciones, plantas): un grupo que la barra de controles enciende y apaga. */
   readonly redesVisibles = signal(false);   // el mapa abre sin capas encendidas
