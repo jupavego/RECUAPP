@@ -1,11 +1,14 @@
 // T19 · Generado al separar mapa3d.component.ts por capas (entregables/linea-base-mapas/t19-capas/separar_capas.cjs); desde aquí se edita a mano.
 import * as THREE from 'three';
+
 import { LIMITE_POLAR, SOL_DIRECCION, TESELA } from './comun';
 import type { CapaRelieve } from './relieve';
 import type { CapaAgua } from './agua';
 import type { CapaIndustrias } from './industrias';
 import type { CapaAislamiento } from './aislamiento';
 import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
+
+const TAMANO = new THREE.Vector2();   // T46: para leer el tamaño del lienzo sin tocar el diseño de la página
 
 /** Distancia mínima (metros del modelo) entre la cámara y el relieve que tiene debajo. */
 const MARGEN_CAMARA_RELIEVE = 320;
@@ -40,7 +43,9 @@ export class CapaCamara {
    * píxeles en cualquier ventana.
    */
   factorDetalle(): number {
-    const alto = this.c.renderer?.domElement.clientHeight || 900;
+    // T46: el alto que guarda el renderizador (el mismo que se le dio en setSize); domElement.clientHeight obligaba al navegador a
+    // recalcular el diseño de la página en cada llamada, y se llama varias veces por cuadro (árboles, tráfico)
+    const alto = this.c.renderer?.getSize(TAMANO).y || 900;
     return (alto / 900) * Math.tan(THREE.MathUtils.degToRad(19)) / Math.tan(THREE.MathUtils.degToRad(this.c.camara.fov / 2));
   }
 

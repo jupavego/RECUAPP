@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Geometria } from '../../mapa/utils/polyline';
 import { ponerDetalleSuelo } from '../utils/detalle-suelo';
+import { cedente } from '../utils/ceder';
 import { ALZA_ELEGIDA, EXAGERACION, SALTO_ID } from './comun';
 import type { CapaAmbiente } from './ambiente';
 import type { CapaCielo } from './cielo';
@@ -31,7 +32,7 @@ export type EntornoRelieve = Pick<Mapa3dComponent,
   'ctxVecinos' | 'elegida' | 'enCapa' | 'foto' | 'hover' | 'lat0' | 'lienzoConZonas' | 'lienzoIds' | 'lienzoLimpio' | 'ligero' | 
   'lon0' | 'mLat' | 'mLon' | 'mapaIds' | 'modoFoto' | 'pesoBorde' | 'piezas' | 'proxy' | 'registrarCapa' | 'relieve' | 
   'renderer' | 'rtNubes' | 'sombraCantera' | 'sombraSucia' | 'sombraTerreno' | 'terreno' | 'teselas' | 'texturaColor' | 
-  'texturaResalte' | 'uSombraNubes' | 'vecinoHover' | 'vecinos'>;
+  'texturaResalte' | 'uSombraNubes' | 'vecinoHover' | 'vecinos' | 'destruido'>;
 
 /**
  * T19 · Relieve y ortofoto: el croquis pintado sobre el terreno, la malla del relieve (con su faldón y la cantera), el borde del municipio y de los vecinos, el alzado de las veredas y el resalte de la vereda elegida.
@@ -282,13 +283,19 @@ export class CapaRelieve {
     c.filter = 'none';
   }
 
-  construirTerreno(): void {
+  /**
+   * T46: por tramos. Hecho de un tirón era una sola tarea de 4 s en un teléfono (la página no atendía ni un toque); ahora cede el
+   * hilo entre pasos y dentro de cada bucle largo. Devuelve false si se salió del mapa a medias.
+   */
+  async construirTerreno(): Promise<boolean> {
     const { nx, ny, bbox: [o, s, e, n] } = this.c.relieve;
-    const malla = (paso: number, conHueco = false) => {
+    const ceder = cedente();
+    const malla = async (paso: number, conHueco = false) => {
       const cx = Math.floor((nx - 1) / paso), cy = Math.floor((ny - 1) / paso);
       const pos = new Float32Array((cx + 1) * (cy + 1) * 3);
       const uv = new Float32Array((cx + 1) * (cy + 1) * 2);
       for (let j = 0; j <= cy; j++) {
+        await ceder();
         for (let i = 0; i <= cx; i++) {
           const u = Math.min(i * paso, nx - 1) / (nx - 1), v = Math.min(j * paso, ny - 1) / (ny - 1);
           const lon = o + u * (e - o), lat = n - v * (n - s);
@@ -300,6 +307,7 @@ export class CapaRelieve {
       const idx = new Uint32Array(cx * cy * 6);
       let t = 0;
       for (let j = 0; j < cy; j++) {
+        await ceder();
         for (let i = 0; i < cx; i++) {
           // el hueco de la cantera lo llena su parche fino; el terreno de ahí no debe tapar el foso ni sombrearlo
           if (conHueco && this.c.cantera?.hueco(i * paso, j * paso, paso)) continue;
@@ -316,9 +324,11 @@ export class CapaRelieve {
       return { g, cx, cy, pos };
     };
 
-    const fino = malla(1);
-    fino.g.setAttribute('aCavidad', new THREE.BufferAttribute(this.cavidades(fino.pos, fino.cx + 1, fino.cy + 1), 1));
-    this.prepararVertices(fino.g, fino.pos);
+    const fino = await malla(1);
+    if (this.c.destruido) return false;
+    fino.g.setAttribute('aCavidad', new THREE.BufferAttribute(await this.cavidades(fino.pos, fino.cx + 1, fino.cy + 1, ceder), 1));
+    await this.prepararVertices(fino.g, fino.pos, ceder);
+    if (this.c.destruido) return false;
     this.c.capaTerreno = this.c.capas[this.c.capas.length - 1];
     this.filasTerreno = fino.cx + 1;
     this.c.capaCielo.crearTexturaNubes();
@@ -369,6 +379,7 @@ export class CapaRelieve {
     const normal = fino.g.getAttribute('normal'), uv = fino.g.getAttribute('uv'), posicion = fino.g.getAttribute('position');
     const filas = (cx + 1);
     for (let j0 = 0; j0 < cy; j0 += TESELA_TERRENO) {
+      await ceder();
       for (let i0 = 0; i0 < cx; i0 += TESELA_TERRENO) {
         const i1 = Math.min(i0 + TESELA_TERRENO, cx), j1 = Math.min(j0 + TESELA_TERRENO, cy);
         const idx = new Uint32Array((i1 - i0) * (j1 - j0) * 6);
@@ -404,7 +415,8 @@ export class CapaRelieve {
 
     // La sombra del relieve la proyecta una malla a la mitad de resolución (4 veces menos triángulos), un poco
     // más baja para que no sombree la superficie fina. Solo está visible mientras se repinta el mapa de sombras.
-    this.c.sombraTerreno = new THREE.Mesh(malla(2, true).g, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    if (this.c.destruido) return false;
+    this.c.sombraTerreno = new THREE.Mesh((await malla(2, true)).g, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     this.c.sombraTerreno.position.y = -2;
     this.c.sombraTerreno.castShadow = true;
     this.c.sombraTerreno.frustumCulled = false;
@@ -412,10 +424,12 @@ export class CapaRelieve {
     this.c.enCapa('terreno/sombra del relieve', this.c.sombraTerreno);
 
     // malla gruesa fuera de la escena: sirve para elegir con el cursor sin recorrer 600 mil triángulos
-    this.c.proxy = new THREE.Mesh(malla(8).g);
+    this.c.proxy = new THREE.Mesh((await malla(8)).g);
 
-    this.construirCantera(material);
+    if (this.c.destruido) return false;
+    await this.construirCantera(material, ceder);
     this.construirFaldon(fino.pos, fino.cx, fino.cy);
+    return !this.c.destruido;
   }
 
   /**
@@ -424,7 +438,7 @@ export class CapaRelieve {
    * pintan de roca caliza con vetas por altura, y el fondo se oscurece con la profundidad. El lago es una lámina de agua más baja
    * que el fondo del foso.
    */
-  private construirCantera(terreno: THREE.MeshStandardMaterial): void {
+  private async construirCantera(terreno: THREE.MeshStandardMaterial, ceder: () => Promise<void>): Promise<void> {
     const c = this.c.cantera;
     if (!c) return;
     const { nx, ny } = c, [o, s, e, n] = c.bbox, [ro, rs, re, rn] = this.c.relieve.bbox;
@@ -492,7 +506,7 @@ export class CapaRelieve {
     malla.receiveShadow = true;
     this.c.enCapa('cantera/foso', malla);
     // al levantar una vereda el parche sube con ella, como el terreno de al lado
-    this.prepararVertices(g, pos);
+    await this.prepararVertices(g, pos, ceder);
     g.computeBoundingSphere();
     g.boundingSphere!.radius += ALZA_ELEGIDA + 30;
 
@@ -520,18 +534,20 @@ export class CapaRelieve {
   }
 
   /** Registra el croquis de identificadores y agrupa los vértices del terreno por vereda. */
-  private prepararVertices(g: THREE.BufferGeometry, pos: Float32Array): void {
+  private async prepararVertices(g: THREE.BufferGeometry, pos: Float32Array, ceder: () => Promise<void>): Promise<void> {
     const n = pos.length / 3;
     const W = this.c.lienzoIds.width, H = this.c.lienzoIds.height;
     const datos = this.c.ctxIds.getImageData(0, 0, W, H).data;
     this.c.mapaIds = new Uint8Array(W * H);
     for (let q = 0; q < W * H; q++) {
+      if (!(q & 0x3fff)) await ceder();
       const r = datos[q * 4];
       if (r && !datos[q * 4 + 1] && !datos[q * 4 + 2] && !(r % SALTO_ID)) this.c.mapaIds[q] = r / SALTO_ID;
     }
     const uv = g.getAttribute('uv') as THREE.BufferAttribute;
     const ids = new Array<number>(n), pesos = new Float32Array(n);
     for (let k = 0; k < n; k++) {
+      if (!(k & 0x1fff)) await ceder();
       const x = Math.min(W - 1, Math.round(uv.getX(k) * (W - 1)));
       const y = Math.min(H - 1, Math.round((1 - uv.getY(k)) * (H - 1)));
       ids[k] = this.c.mapaIds[y * W + x] - 1;
@@ -546,12 +562,13 @@ export class CapaRelieve {
    * su entorno (~70 m). Las cañadas, quebradas y cortes quedan algo más oscuros, como en la luz real donde llega menos
    * cielo; las lomas no cambian. Promedio por tabla de sumas acumuladas: lineal en el número de vértices.
    */
-  private cavidades(pos: Float32Array, filas: number, cols: number): Float32Array {
+  private async cavidades(pos: Float32Array, filas: number, cols: number, ceder: () => Promise<void>): Promise<Float32Array> {
     const n = filas * cols, out = new Float32Array(n);
     const celda = Math.max(1, Math.hypot(pos[3] - pos[0], pos[5] - pos[2]));
     const r = Math.max(1, Math.round(70 / celda));
     const suma = new Float64Array((filas + 1) * (cols + 1));
     for (let j = 0; j < cols; j++) {
+      await ceder();
       let fila = 0;
       for (let i = 0; i < filas; i++) {
         fila += pos[(j * filas + i) * 3 + 1];
@@ -561,6 +578,7 @@ export class CapaRelieve {
     // hondura (m del modelo) a la que la oclusión es plena y cuánto oscurece como máximo
     const plena = 14 * EXAGERACION, maximo = 0.3;
     for (let j = 0; j < cols; j++) {
+      await ceder();
       const j0 = Math.max(0, j - r), j1 = Math.min(cols - 1, j + r);
       for (let i = 0; i < filas; i++) {
         const i0 = Math.max(0, i - r), i1 = Math.min(filas - 1, i + r);
@@ -790,6 +808,8 @@ export class CapaRelieve {
   }
 
   pintarResalte(): void {
+    // T46: un toque o el puntero que sale del lienzo antes de que se pinte el terreno (carga a medias) llegaba aquí sin lienzo
+    if (!this.lienzoResalte) return;
     const c = this.ctxResalte, w = this.lienzoResalte.width, h = this.lienzoResalte.height;
     c.clearRect(0, 0, w, h);
     c.lineJoin = 'round';

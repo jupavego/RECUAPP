@@ -318,6 +318,11 @@ export class Mapa3dComponent implements AfterViewInit {
     this.escena.onBeforeRender = (_r, _e, cam) => this.teselasCintas.actualizar(cam);
     return this.teselasCintas.teselar(m);
   }
+  /** T46: como `teselar`, cediendo el hilo entre tramos (cintas grandes) */
+  teselarPorTramos<T extends THREE.Mesh | null | undefined>(m: T, ceder: () => Promise<void>): Promise<T> {
+    this.escena.onBeforeRender = (_r, _e, cam) => this.teselasCintas.actualizar(cam);
+    return this.teselasCintas.teselarPorTramos(m, ceder);
+  }
   grupoCapa(nombre: string): THREE.Group {
     let g = this.gruposCapa.get(nombre);
     if (!g) { g = new THREE.Group(); g.name = nombre; this.gruposCapa.set(nombre, g); }
@@ -839,7 +844,7 @@ export class Mapa3dComponent implements AfterViewInit {
             const { lon0, lat0, mLon, mLat } = this;
             this.calzadaHilo = new CalzadaEnHilo(calzada, rasante, { lon0, lat0, mLon, mLat }, EXAGERACION);
           }
-          this.construir(relieve, muni.municipios, terr.v);
+          if (!(await this.construir(relieve, muni.municipios, terr.v))) return;
           this.avanzar(42);
           this.medir.hasta('terreno (construir) y envío al hilo de calzada');
           // ya hay relieve: el mapa empieza a verse y lo demás llega encima (T10)
@@ -850,7 +855,9 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           this.rasante = rasante?.datos.v?.length ? new Rasante(rasante.datos, lon => this.aX(lon), lat => this.aZ(lat), EXAGERACION) : null;
           this.medir.hasta('rasante');
+          if (await this.ceder()) return;
           this.fabricas = this.capaIndustrias.ubicarIndustrias(industrias, vias, industriasCat);
+          if (await this.ceder()) return;
           this.capaIndustrias.despejarFabricas(this.fabricas);
           this.medir.hasta('industrias (ubicar)');
           this.equipamientos = await this.capaEquipamientos.ubicarEquipamientos(puntos, vias, equipamientos.ajustes);
@@ -875,17 +882,20 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           if (USAR_ESTADO_VIAL && viasEstado?.v && !teselas) { await this.capaVias.construirViasEstado(viasEstado); if (this.destruido) return; }
           this.medir.hasta('estado vial');
-          if (cauces?.c) this.capaAgua.construirCauces(cauces);
+          if (cauces?.c) { await this.capaAgua.construirCauces(cauces); if (this.destruido) return; }
           this.avanzar(62);
           this.medir.hasta('cauces');
           this.presentarCapas('Poniendo puentes y señales', true);
           if (await this.ceder()) return;
           this.capaVias.construirEstructurasViales();
           this.medir.hasta('estructuras viales');
+          if (await this.ceder()) return;
           if (vias?.v && cauces?.c) this.capaVias.construirPuentes(vias, cauces);
           this.medir.hasta('puentes');
+          if (await this.ceder()) return;
           this.capaSenalizacion.construirSenalizacion(senales);
           this.medir.hasta('señales');
+          if (await this.ceder()) return;
           if (cauces?.c) this.capaCielo.construirPajaros(cauces);
           this.medir.hasta('pájaros');
           // T42: con teselas, el tráfico se arma cuando la cámara se acerca (desde la vista inicial no se ve)
@@ -896,6 +906,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           this.capaIndustrias.construirIndustrias();
           this.medir.hasta('industrias (modelos)');
+          if (await this.ceder()) return;
           this.capaEquipamientos.construirEquipamientos();
           this.avanzar(72);
           this.medir.hasta('equipamientos (modelos)');
@@ -904,9 +915,11 @@ export class Mapa3dComponent implements AfterViewInit {
           this.tanques = tanques;
           this.capaRedes.construirTanques();
           this.medir.hasta('tanques');
+          if (await this.ceder()) return;
           this.capaRedes.construirInfraestructura(infra);
           this.capaRedes.construirInstalacionesAgua(instalaciones);
           this.medir.hasta('infraestructura e instalaciones de agua');
+          if (await this.ceder()) return;
           this.capaRedes.construirPinesServicios();
           void this.capaFichas.construirBalizas();
           this.avanzar(76);
@@ -1318,7 +1331,8 @@ export class Mapa3dComponent implements AfterViewInit {
 
   // ───────────────────────── construcción ─────────────────────────
 
-  private construir(relieve: Relieve, municipios: Municipio[], veredas: Zona[]): void {
+  /** T46: por tramos (cede el hilo entre pasos). Devuelve false si se salió del mapa a medias. */
+  private async construir(relieve: Relieve, municipios: Municipio[], veredas: Zona[]): Promise<boolean> {
     this.relieve = relieve;
     if (relieve.alturas) this.alturas = relieve.alturas;
     else {
@@ -1347,17 +1361,24 @@ export class Mapa3dComponent implements AfterViewInit {
     }));
 
     this.iniciarRender();
+    if (await this.ceder()) return false;
     this.capaRelieve.pintarTerreno(contorno);
+    if (await this.ceder()) return false;
     this.capaRelieve.muestrearVecinos(contorno);
-    this.capaRelieve.construirTerreno();
+    if (await this.ceder()) return false;
+    if (!(await this.capaRelieve.construirTerreno())) return false;
     this.capaRelieve.construirBorde(contorno, tono);
     this.capaAmbiente.construirLuces();
+    if (await this.ceder()) return false;
     this.capaCielo.construirNubes();
     this.capaCielo.construirNiebla();
+    if (await this.ceder()) return false;
     this.capaCielo.construirAvion();
     this.capaCamara.posicionarCamara();
+    if (await this.ceder()) return false;
     this.capaRotulos.crearRotulos();
     this.arrancar();
+    return true;
   }
 
   private iniciarRender(): void {

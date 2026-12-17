@@ -1,0 +1,327 @@
+{
+ "total_ms": 34938,
+ "propio": [
+  [
+   "(idle) · :0",
+   11293
+  ],
+  [
+   "(program) · :0",
+   6075
+  ],
+  [
+   "onFirstUse · chunk-BFJTSJDE.js:27646",
+   1518
+  ],
+  [
+   "(garbage collector) · :0",
+   1218
+  ],
+  [
+   "consultar · chunk-RUDYANTI.js:940",
+   1016
+  ],
+  [
+   "factorDetalle · chunk-RUDYANTI.js:11795",
+   652
+  ],
+  [
+   "prepararVertices · chunk-RUDYANTI.js:3091",
+   527
+  ],
+  [
+   "teselar · chunk-RUDYANTI.js:2325",
+   359
+  ],
+  [
+   "(anónima) · chunk-RUDYANTI.js:5528",
+   316
+  ],
+  [
+   "idEn · chunk-RUDYANTI.js:19396",
+   306
+  ],
+  [
+   "worley · chunk-RUDYANTI.js:610",
+   274
+  ],
+  [
+   "tanda · chunk-RUDYANTI.js:628",
+   272
+  ],
+  [
+   "(anónima) · chunk-RUDYANTI.js:8152",
+   264
+  ],
+  [
+   "updateMatrixWorld · chunk-BFJTSJDE.js:7206",
+   245
+  ],
+  [
+   "setFromBufferAttribute · chunk-BFJTSJDE.js:9013",
+   202
+  ],
+  [
+   "WebGLRenderer.renderBufferDirect · chunk-BFJTSJDE.js:33614",
+   193
+  ],
+  [
+   "pintarTerreno · chunk-RUDYANTI.js:2652",
+   175
+  ],
+  [
+   "computeVertexNormals · chunk-BFJTSJDE.js:10769",
+   173
+  ],
+  [
+   "setProgram · chunk-BFJTSJDE.js:34207",
+   157
+  ],
+  [
+   "construirCauces · chunk-RUDYANTI.js:5688",
+   155
+  ],
+  [
+   "WebGLRenderer.clear · chunk-BFJTSJDE.js:33493",
+   153
+  ],
+  [
+   "malla · chunk-RUDYANTI.js:2882",
+   152
+  ],
+  [
+   "(anónima) · chunk-RUDYANTI.js:19362",
+   151
+  ],
+  [
+   "fromBufferAttribute · chunk-BFJTSJDE.js:2819",
+   150
+  ],
+  [
+   "projectObject · chunk-BFJTSJDE.js:33918",
+   146
+  ],
+  [
+   "nivelarPlazas · chunk-RUDYANTI.js:4336",
+   136
+  ],
+  [
+   "computeBoundingSphere · chunk-BFJTSJDE.js:10619",
+   130
+  ],
+  [
+   "getExtension · chunk-BFJTSJDE.js:25889",
+   129
+  ],
+  [
+   "pesoBorde · chunk-RUDYANTI.js:19383",
+   127
+  ],
+  [
+   "unJardin · chunk-RUDYANTI.js:2033",
+   123
+  ],
+  [
+   "libre · chunk-RUDYANTI.js:8421",
+   122
+  ],
+  [
+   "medirVias · chunk-RUDYANTI.js:5504",
+   121
+  ],
+  [
+   "drapearPrecalculado · chunk-RUDYANTI.js:5349",
+   119
+  ],
+  [
+   "poner · chunk-RUDYANTI.js:2050",
+   117
+  ],
+  [
+   "registrarCapa · chunk-RUDYANTI.js:19404",
+   113
+  ],
+  [
+   "construirTerreno · chunk-RUDYANTI.js:2880",
+   111
+  ],
+  [
+   "convertBufferAttribute · chunk-BFJTSJDE.js:10842",
+   99
+  ],
+  [
+   "alturaEn · chunk-RUDYANTI.js:19329",
+   96
+  ],
+  [
+   "getY · chunk-BFJTSJDE.js:9761",
+   83
+  ],
+  [
+   "normalizeNormals · chunk-BFJTSJDE.js:10827",
+   81
+  ]
+ ],
+ "inclusivo": [
+  [
+   "(root) · :0",
+   34938
+  ],
+  [
+   "runTask · polyfills.js:117",
+   15474
+  ],
+  [
+   "invokeTask · polyfills.js:425",
+   14580
+  ],
+  [
+   "data.args.<computed> · polyfills.js:1407",
+   12224
+  ],
+  [
+   "ZoneTask.invoke · polyfills.js:420",
+   12197
+  ],
+  [
+   "(idle) · :0",
+   11293
+  ],
+  [
+   "invokeTask · polyfills.js:354",
+   9311
+  ],
+  [
+   "onInvokeTask · chunk-IL4BYYDL.js:9087",
+   8534
+  ],
+  [
+   "onInvokeTask · chunk-IL4BYYDL.js:8886",
+   8461
+  ],
+  [
+   "(anónima) · chunk-IL4BYYDL.js:8889",
+   8458
+  ],
+  [
+   "run · polyfills.js:95",
+   6594
+  ],
+  [
+   "timer · polyfills.js:1432",
+   6552
+  ],
+  [
+   "onInvoke · chunk-IL4BYYDL.js:9101",
+   6487
+  ],
+  [
+   "invoke · polyfills.js:328",
+   6444
+  ],
+  [
+   "drainMicroTaskQueue · polyfills.js:506",
+   6429
+  ],
+  [
+   "bucle · chunk-RUDYANTI.js:19789",
+   6378
+  ],
+  [
+   "(anónima) · polyfills.js:2003",
+   6130
+  ],
+  [
+   "(program) · :0",
+   6075
+  ],
+  [
+   "(anónima) · chunk-RUDYANTI.js:18560",
+   5594
+  ],
+  [
+   "fulfilled · chunk-NVGGWK7Q.js:63",
+   5522
+  ],
+  [
+   "renderizar · chunk-RUDYANTI.js:19741",
+   4567
+  ],
+  [
+   "WebGLRenderer.render · chunk-BFJTSJDE.js:33810",
+   4282
+  ],
+  [
+   "renderScene · chunk-BFJTSJDE.js:33978",
+   3000
+  ],
+  [
+   "renderObjects · chunk-BFJTSJDE.js:34058",
+   2982
+  ],
+  [
+   "renderObject · chunk-BFJTSJDE.js:34072",
+   2945
+  ],
+  [
+   "WebGLRenderer.renderBufferDirect · chunk-BFJTSJDE.js:33614",
+   2893
+  ],
+  [
+   "next · chunk-IL4BYYDL.js:251",
+   2786
+  ],
+  [
+   "_next · chunk-IL4BYYDL.js:281",
+   2747
+  ],
+  [
+   "next · chunk-IL4BYYDL.js:307",
+   2654
+  ],
+  [
+   "ZoneAwarePromise · polyfills.js:2157",
+   2602
+  ],
+  [
+   "__async · chunk-NVGGWK7Q.js:61",
+   2596
+  ],
+  [
+   "(anónima) · chunk-NVGGWK7Q.js:62",
+   2594
+  ],
+  [
+   "invokeTask · polyfills.js:922",
+   2417
+  ],
+  [
+   "globalCallback · polyfills.js:944",
+   2417
+  ],
+  [
+   "globalZoneAwareCallback · polyfills.js:978",
+   2417
+  ],
+  [
+   "onLoad · chunk-CIJGWN6I.js:3238",
+   2409
+  ],
+  [
+   "setProgram · chunk-BFJTSJDE.js:34207",
+   2365
+  ],
+  [
+   "OperatorSubscriber._complete · chunk-IL4BYYDL.js:825",
+   2317
+  ],
+  [
+   "complete · chunk-IL4BYYDL.js:266",
+   2317
+  ],
+  [
+   "_complete · chunk-IL4BYYDL.js:291",
+   2313
+  ]
+ ]
+}
