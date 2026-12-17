@@ -1,5 +1,14 @@
 # T46 · Armado de la escena por tramos (fase F9)
 
+> **ALCANCE: T46 está INCOMPLETA.** El plan pedía hornear en teselas lo que hoy se arma al abrir y mover a Web Workers lo que quede,
+> con el tiempo en teléfono emulado a la mitad o menos. Lo entregado es otra cosa: el armado **por tramos** (cede el hilo cada ~10 ms),
+> que quita las tareas largas y mejora la respuesta al tacto pero **no baja el tiempo total** (queda en 21–24 s antes y después; la meta
+> de «mitad o menos» ya la cumplía `main` frente a los ~53 s, que son de `?tiles=0`). **No se horneó nada más en teselas ni se usó ningún
+> Worker**: jardines (`jardines-49.json`, ~650 KB), ríos, vías, árboles y equipamientos siguen armándose en el navegador. Razón técnica:
+> no se llegó a medir ni intentar; lo que se ve en el perfil como más caro (terreno 1,7 s, ríos 1,2 s, equipamientos 1,0 s) usa objetos de
+> three.js que un Worker no puede crear, así que habría que hornearlo en teselas, no moverlo. Falta: hornear jardines y ríos (palanca
+> hacia los 4 MB de T45) y llevar a Workers lo que no usa three.js. `npm run test:rendimiento` no existe en este árbol.
+
 Recua App · mapa 3D de Girardota. Medido el 17-dic-2026 en este PC (4 núcleos, **sin GPU real**: Chromium con render por software,
 así que el tiempo por cuadro no es el de un teléfono), con el equipo muy cargado por otras sesiones (CPU 80–100 %) y con el vigilante,
 la API en papel y los líderes de TRADINGBOT detenidos (con permiso del usuario) mientras corrían las compilaciones y mediciones; se
