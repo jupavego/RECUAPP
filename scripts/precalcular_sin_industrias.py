@@ -108,7 +108,7 @@ def main():
             pg = ctx.new_page()
             pg.on('console', lambda m: print('[consola]', m.text, flush=True) if m.type in ('error', 'warning') or 'industrias' in m.text else None)
             t0 = time.time()
-            pg.goto(f'http://127.0.0.1:{a.puerto}/mapa3d?precalcular=sin-industrias', wait_until='domcontentloaded')
+            pg.goto(f'http://127.0.0.1:{a.puerto}/mapa3d?tiles=0&precalcular=sin-industrias', wait_until='domcontentloaded')
             pg.wait_for_function('() => window.__sinIndustrias', timeout=300_000, polling=250)
             q = pg.evaluate('() => window.__sinIndustrias')
             print(f'cálculo completo en el navegador: {time.time() - t0:.0f} s', flush=True)

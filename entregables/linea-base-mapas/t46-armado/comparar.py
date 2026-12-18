@@ -9,7 +9,7 @@ salida = AQUI / 'capturas'
 res = {}
 for a in sorted(png.glob('antes-*.png')):
     b = png / a.name.replace('antes-', 'despues2-', 1)
-    if not b.exists() or 't0' in a.name:
+    if not b.exists() or 'inicial' in a.name or 't0' in a.name:
         continue
     x, y = Image.open(a).convert('RGB'), Image.open(b).convert('RGB')
     d = np.abs(np.asarray(x, dtype=np.int16) - np.asarray(y, dtype=np.int16)).max(axis=2)

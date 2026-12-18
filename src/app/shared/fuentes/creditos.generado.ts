@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:32906066885c0568dc3a333f2cf360863b37d8ff1d1bc768057abd7d11a08da0
+// huella del manifiesto: sha256:8bcbfa8671e4df8364a69aa60505148621e6d468820c744cb566f1dc9be05296
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -344,6 +344,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",
         "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Ríos, quebradas y lagos",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)",
@@ -370,6 +371,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "id": "igac",
       "capas": [
         "Estado de las vías sin pavimentar",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Ríos, quebradas y lagos",
         "Tráfico diario estimado por tramo"
       ]
@@ -378,6 +380,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "id": "ani",
       "capas": [
         "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Tráfico diario estimado por tramo",
         "Tráfico proyectado del peaje El Trapiche",
         "Puntos de interés de Girardota"
@@ -392,6 +395,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",
         "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Construcciones del catastro (huellas y pisos)",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)",
@@ -416,6 +420,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Rasante de vías (ancho y altura por punto)",
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Ríos, quebradas y lagos",
         "Construcciones asentadas en la acera",
         "Construcciones ordenadas (puertas, fachadas, garajes)"
@@ -426,13 +431,15 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "capas": [
         "Ortofoto (textura satelital del terreno)",
         "Ortofoto por niveles (media resolución al abrir; completa, por teselas, de cerca)",
-        "Tanques del patio junto al Parque Industrial del Norte"
+        "Tanques del patio junto al Parque Industrial del Norte",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base"
       ]
     },
     {
       "id": "copernicus-2019",
       "capas": [
-        "Cantera de Girardota (parche fino con bancos)"
+        "Cantera de Girardota (parche fino con bancos)",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base"
       ]
     },
     {
@@ -445,6 +452,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "id": "pbot",
       "capas": [
         "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Barrios del casco urbano",
         "Instalaciones de agua (bocatomas, PTAR)",
         "Puntos de interés de Girardota"
@@ -453,6 +461,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
     {
       "id": "corantioquia",
       "capas": [
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Industrias (fuentes fijas de emisiones)",
         "Industrias ancladas a su bodega del catastro"
       ]
@@ -486,6 +495,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
       "id": "directorios",
       "capas": [
         "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Puntos de interés de Girardota"
       ]
     },
@@ -508,6 +518,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",
         "Mapa 3D en OGC 3D Tiles 1.1 + glTF (T41): calzada, aceras, franjas, vías, edificios con fachadas y árboles de todo el municipio, por niveles de detalle",
+        "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
         "Ríos, quebradas y lagos",
         "Construcciones del catastro (huellas y pisos)",
         "Construcciones asentadas en la acera",

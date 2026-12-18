@@ -1,0 +1,85 @@
+{
+ "dia": {
+  "anio": 2025,
+  "momento": "dia",
+  "edificiosDibujados": 40658,
+  "edificiosQuePideElCatastro": 40658,
+  "edificiosFueraDelAnio": 0,
+  "triangulosDeJardinesDibujados": 61679,
+  "mallasDeAgua": 9,
+  "mallasBasicasConColorPorVertice": 13,
+  "colorMaterialAgua": "ffffff",
+  "colorMaterialAceraOrilla": "ffffff",
+  "sinLuz": 1
+ },
+ "anio_2018": {
+  "anio": 2018,
+  "momento": "dia",
+  "edificiosDibujados": 39940,
+  "edificiosQuePideElCatastro": 39940,
+  "edificiosFueraDelAnio": 0,
+  "triangulosDeJardinesDibujados": 61679,
+  "mallasDeAgua": 9,
+  "mallasBasicasConColorPorVertice": 13,
+  "colorMaterialAgua": "ffffff",
+  "colorMaterialAceraOrilla": "ffffff",
+  "sinLuz": 1
+ },
+ "anio_2050": {
+  "anio": 2050,
+  "momento": "dia",
+  "edificiosDibujados": 41063,
+  "edificiosQuePideElCatastro": 41063,
+  "edificiosFueraDelAnio": 0,
+  "triangulosDeJardinesDibujados": 61679,
+  "mallasDeAgua": 9,
+  "mallasBasicasConColorPorVertice": 13,
+  "colorMaterialAgua": "ffffff",
+  "colorMaterialAceraOrilla": "ffffff",
+  "sinLuz": 1
+ },
+ "rio_dia": "Río Medellín",
+ "noche_rio": {
+  "anio": 2025,
+  "momento": "noche",
+  "edificiosDibujados": 40658,
+  "edificiosQuePideElCatastro": 40658,
+  "edificiosFueraDelAnio": 0,
+  "triangulosDeJardinesDibujados": 0,
+  "mallasDeAgua": 9,
+  "mallasBasicasConColorPorVertice": 9,
+  "colorMaterialAgua": "7c7c7c",
+  "colorMaterialAceraOrilla": "7c7c7c",
+  "sinLuz": 0.20007996262684147
+ },
+ "noche_parque": {
+  "anio": 2025,
+  "momento": "noche",
+  "edificiosDibujados": 40658,
+  "edificiosQuePideElCatastro": 40658,
+  "edificiosFueraDelAnio": 0,
+  "triangulosDeJardinesDibujados": 61679,
+  "mallasDeAgua": 9,
+  "mallasBasicasConColorPorVertice": 13,
+  "colorMaterialAgua": "7c7c7c",
+  "colorMaterialAceraOrilla": "7c7c7c",
+  "sinLuz": 0.20007996262684147
+ },
+ "conduccion": {
+  "conduciendo": true
+ },
+ "conduccion_cifras": {
+  "anio": 2025,
+  "momento": "amanecer",
+  "edificiosDibujados": 40658,
+  "edificiosQuePideElCatastro": 40658,
+  "edificiosFueraDelAnio": 0,
+  "triangulosDeJardinesDibujados": 53788,
+  "mallasDeAgua": 21,
+  "mallasBasicasConColorPorVertice": 21,
+  "colorMaterialAgua": "ededed",
+  "colorMaterialAceraOrilla": "ededed",
+  "sinLuz": 0.8499123356237823
+ },
+ "consola": []
+}

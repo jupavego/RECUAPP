@@ -1,0 +1,67 @@
+{
+ "generado": "2026-12-18T13:44:43.360Z",
+ "segundos": 4.6,
+ "errorRaiz": 34,
+ "errorNivel1": 32,
+ "cintas": 0,
+ "raiz": {
+  "archivo": "n0-0-0.42f79e9d3a.glb",
+  "bytes": 1454804,
+  "gzip": 908181,
+  "brotli": 845613,
+  "triangulos": 383319,
+  "vertices": 258484,
+  "primitivas": 25,
+  "instancias": 10537,
+  "porClave": {
+   "calzada/cruces principales": 36,
+   "calzada/calzada principal": 8283,
+   "calzada/calzada local": 43422,
+   "vías/senda peatonal": 207,
+   "vías/senda sendero": 2376,
+   "vías/senda camino": 2365,
+   "vías/senda ciclorruta": 185,
+   "vías/cuneta sin pavimento": 3848,
+   "vías/vía sin pavimento": 3719,
+   "ríos/orilla": 10302,
+   "ríos/agua": 10387,
+   "edificios/tesela": 82128,
+   "calzada/cruces locales": 3,
+   "ríos/tramo soterrado": 3,
+   "árboles/tesela lejana": 10537
+  },
+  "rasgos": 41064,
+  "caja": {
+   "min": [
+    -6439,
+    10,
+    -8099.231251016259
+   ],
+   "max": [
+    6460,
+    2312.2406270354986,
+    8133
+   ]
+  },
+  "nivel1": {
+   "teselas": 20,
+   "calzada/cruces principales": 36,
+   "calzada/calzada principal": 8283,
+   "calzada/calzada local": 43422,
+   "vías/senda peatonal": 207,
+   "vías/senda sendero": 2376,
+   "vías/senda camino": 2365,
+   "vías/senda ciclorruta": 185,
+   "vías/cuneta sin pavimento": 3848,
+   "vías/vía sin pavimento": 3719,
+   "ríos/orilla": 10302,
+   "ríos/agua": 10387,
+   "edificios/tesela": 82128,
+   "árboles/tesela lejana": 10537,
+   "calzada/cruces locales": 3,
+   "ríos/tramo soterrado": 3,
+   "construcciones": 41064
+  }
+ },
+ "errores": []
+}

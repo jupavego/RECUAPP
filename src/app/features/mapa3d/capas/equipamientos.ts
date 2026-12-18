@@ -9,6 +9,9 @@ import { Modelo, modelarEquipamiento } from '../utils/equipamientos';
 import { mulberry32 } from '../utils/espacio-publico/espacio';
 import { AjusteCatastro } from '../utils/espacio-publico/edificios-publicos';
 import { DESPEJE, DESPEJE_CORRIDA, DESPEJE_MIN, DESPEJE_MIN_FIJO } from './comun';
+import { VERSIONES_DATOS } from '../../../core/datos/versiones-datos.generado';
+import { Firma } from '../utils/sin-industrias';
+import type { SitioEquipamiento, ValoresSitio } from '../utils/espacio-publico/edificios-publicos';
 import type { Compacto } from './tipos';
 import type { CapaVias } from './vias';
 import type { CapaAislamiento } from './aislamiento';
@@ -22,6 +25,35 @@ const SOLAPE_DEPORTE = 0.4;
 const HOLGURA_DEPORTE = 0.3;
 /** Canchas y placas de un mismo conjunto: distancia máxima entre ellas (m), holgura a la calle y separación entre una y otra. */
 const CONJUNTO_DEPORTE = 60, ORILLA_DEPORTE = 4, SEPARACION_DEPORTE = 4;
+
+/**
+ * T46 · Ubicación de los equipamientos precalculada (public/data/mapa3d/equipamientos-ubicados-<id>.json).
+ * Con teselas, la malla de los edificios públicos viene horneada: la app no busca el hueco de cada sitio (~2 s en el teléfono), no arma sus
+ * piezas ni las une (~2 s), y solo levanta cajas, neón e iconos con lo guardado aquí. `firma` junta las huellas de los datos de los que
+ * depende y las fábricas ya ubicadas: si no casa (o cambió la lógica: subir VERSION_EQUIPAMIENTOS), la app avisa en la consola, oculta
+ * la malla horneada y ubica y arma todo como antes (se ve igual, ~4 s más en el teléfono).
+ * Se regenera con scripts/precalcular_equipamientos.py (abre `?tiles=0&precalcular=equipamientos`).
+ */
+export const VERSION_EQUIPAMIENTOS = 2;
+
+/** Archivos de los que depende dónde queda cada equipamiento y a qué altura (relieve, vías, calzada y lo que nivela plazas o aparta sitios). */
+const DATOS_UBICACION = ['data/mapa/puntos/49.json', ...[
+  'sitios', 'equipamientos-catastro', 'vias', 'vias-meta', 'rasante', 'relieve', 'calzada', 'industrias', 'industrias-catastro', 'cantera',
+  'canchas', 'piscinas', 'parcelas', 'tanques', 'infraestructura', 'instalaciones-agua', 'cauces',
+].flatMap(n => ['json', 'bin'].map(e => `data/mapa3d/${n}-49.${e}`))];
+
+export interface EquipamientoGuardado {
+  /** índice del punto en la lista de puntos de interés */
+  pi: number;
+  /** texto de la ficha cuando suma el de sitios incluidos (el punto de la lista no lo trae) */
+  ficha?: string;
+  x: number; z: number; lon: number; lat: number; r: number; yaw?: number;
+  pin?: SitioEquipamiento['pin']; sitio?: string;
+  /** del modelo solo lo que usan las demás capas (sin las piezas: vienen horneadas) */
+  modelo: { radio: number; losa?: [number, number]; huella?: [number, number]; sobreVia?: boolean; plaza?: [number, number][] };
+  valor: ValoresSitio;
+}
+export interface EquipamientosUbicados { v: number; firma: string; sitios: EquipamientoGuardado[] }
 
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoEquipamientos = Pick<Mapa3dComponent,
@@ -38,6 +70,44 @@ export class CapaEquipamientos {
   constructor(private readonly c: EntornoEquipamientos) {}
 
   private mallaEquip: THREE.Mesh | null = null;
+  /** T46: lo precalculado que se está usando (la malla viene horneada en las teselas) */
+  private ubicados: EquipamientosUbicados | null = null;
+
+  /** Firma de lo que determina la ubicación: huellas de los datos, fábricas ya ubicadas, proyección y constantes. */
+  firmaUbicacion(): string {
+    const f = new Firma().num(this.c.lon0).num(this.c.lat0).num(this.c.mLon).num(this.c.mLat).num(DESPEJE).num(DESPEJE_CORRIDA).num(DESPEJE_MIN).num(DESPEJE_MIN_FIJO);
+    for (const q of this.c.fabricas) f.num(q.x).num(q.z).num(q.r);
+    const datos = DATOS_UBICACION.map(k => VERSIONES_DATOS[k] ?? '-').join(',');
+    return `${VERSION_EQUIPAMIENTOS}|${datos}|${f.texto()}`;
+  }
+
+  /** Lo que guarda el precálculo, con la escena armada como siempre (?tiles=0). */
+  precalculo(puntos: Punto[]): EquipamientosUbicados {
+    const valores = this.c.edificiosPublicos.valores;
+    return {
+      v: VERSION_EQUIPAMIENTOS, firma: this.firmaUbicacion(),
+      sitios: this.c.equipamientos.map((q, i) => {
+        const { radio, losa, huella, sobreVia, plaza } = q.datos.modelo;
+        const pin = q.pin ? { x: q.pin.x, z: q.pin.z, alto: q.pin.alto, ...(q.pin.nivel ? { nivel: q.pin.nivel } : {}), ...(q.pin.base != null ? { base: q.pin.base } : {}) } : undefined;
+        return { pi: puntos.indexOf(q.datos.p) >= 0 ? puntos.indexOf(q.datos.p) : puntos.findIndex(u => u.n === q.n), ...(puntos.indexOf(q.datos.p) < 0 ? { ficha: q.datos.p.x } : {}), x: q.x, z: q.z, lon: q.lon, lat: q.lat, r: q.r, ...(q.yaw != null ? { yaw: q.yaw } : {}), ...(pin ? { pin } : {}),
+          ...(q.sitio ? { sitio: q.sitio } : {}), modelo: { radio, ...(losa ? { losa } : {}), ...(huella ? { huella } : {}), ...(sobreVia ? { sobreVia } : {}), ...(plaza ? { plaza } : {}) }, valor: valores[i] };
+      }),
+    };
+  }
+
+  /** Los equipamientos del precálculo, o null (y por qué, en la consola) si no sirve y hay que ubicarlos como antes. */
+  desdePrecalculo(pre: EquipamientosUbicados | null | undefined, puntos: Punto[]): typeof this.c.equipamientos | null {
+    const motivo = !pre ? 'sin precálculo de equipamientos (correr scripts/precalcular_equipamientos.py)'
+      : pre.v !== VERSION_EQUIPAMIENTOS ? `precálculo de equipamientos de otra versión (${pre.v})`
+      : pre.firma !== this.firmaUbicacion() ? 'cambiaron los datos de los equipamientos desde el precálculo'
+      : pre.sitios.some(s => !puntos[s.pi]) ? 'la lista de puntos de interés cambió' : null;
+    if (motivo) { console.info(`[mapa3d] ${motivo}: se ubican y arman los equipamientos como antes (~4 s más)`); return null; }
+    this.ubicados = pre!;
+    return pre!.sitios.map(s => ({
+      x: s.x, z: s.z, lon: s.lon, lat: s.lat, n: puntos[s.pi].n, r: s.r, yaw: s.yaw, pin: s.pin ? { ...s.pin } : undefined, sitio: s.sitio,
+      datos: { p: s.ficha != null ? { ...puntos[s.pi], x: s.ficha } : puntos[s.pi], modelo: { ...s.modelo, piezas: [] } },
+    }));
+  }
   /** neón en el círculo de cada equipamiento y su icono flotante */
   private auraEquip: Aura | null = null;
 
@@ -307,11 +377,17 @@ export class CapaEquipamientos {
   construirEquipamientos(): void {
     if (!this.c.equipamientos.length) return;
     const ep = this.c.edificiosPublicos;
-    ep.construir(this.c.equipamientos, this.c.entornoEspacio);
+    if (this.ubicados) {
+      ep.construirHorneado(this.c.equipamientos, this.ubicados.sitios.map(s => s.valor), this.c.entornoEspacio);
+      const q = this.c.equipamientos[0], h0 = this.ubicados.sitios[0].valor.h;
+      if (isDevMode() && Math.abs(this.c.alturaXZ(q.x, q.z) - h0) > 0.05) console.warn('[mapa3d] el terreno en los equipamientos cambió desde el precálculo: rehacer scripts/precalcular_equipamientos.py');
+    } else ep.construir(this.c.equipamientos, this.c.entornoEspacio);
     this.c.inicioEquip = ep.inicio;
     this.c.cajasEquip = ep.cajas;
     this.c.iconosEquip.push(...ep.iconos);
-    if (!ep.malla) return;
+    ep.mostrarHorneado = this.ubicados ? v => this.c.capaTeselas3d.mostrarEquipamientos(v) : null;
+    this.c.capaTeselas3d.usarEquipamientos(!!this.ubicados);
+    if (!ep.malla && !this.ubicados) return;
     this.mallaEquip = ep.malla;
     this.auraEquip = ep.aura;
     for (const ic of this.c.iconosEquip) this.c.enCapa('pines/equipamiento', ic.sprite);
@@ -342,10 +418,10 @@ export class CapaEquipamientos {
   /** Equipamiento bajo el cursor (índice) o -1, igual que con las fábricas. */
   equipBajoCursor(ev: PointerEvent): number {
     const malla = this.mallaEquip;
-    if (!malla) return -1;
+    if (!malla && !this.ubicados) return -1;
     const r = this.c.renderer.domElement.getBoundingClientRect();
     this.c.raycaster.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), this.c.camara);
-    const hit = this.c.raycaster.intersectObject(malla)[0];
+    const hit = malla ? this.c.raycaster.intersectObject(malla)[0] : undefined;
     // edificio público en una tesela, por su rasgo (_FEATURE_ID_0), como en la prueba de T50; en T41 no se hornean (da null)
     const enTesela = this.c.capaTeselas3d.equipEnTeselas(this.c.raycaster);
     let i: number, punto: THREE.Vector3;
