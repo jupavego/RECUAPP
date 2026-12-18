@@ -4,7 +4,7 @@
 // (huella del conjunto). La usa core/datos/url-datos.ts para pedir data/x?v=<huella> (caché immutable, T11).
 
 export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
-  "data/fuentes.json": '3290606688',
+  "data/fuentes.json": '8bcbfa8671',
   "data/mapa/base/girardota.pmtiles": 'e6a95e549e',
   "data/mapa/base/glifos/Noto Sans Italic/0-255.pbf": '43edfca91c',
   "data/mapa/base/glifos/Noto Sans Italic/256-511.pbf": 'a6f9f6574c',
@@ -188,7 +188,7 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/plan/05308.json": 'c5453dbdec',
   "data/plan/girardota-diorama.json": '35e37a7590',
   "data/poblacion/05308-edad.json": '5228ae25e9',
-  "data/": '82195ec39e',
+  "data/": '396428e97d',
   "data/mapa/": '562a8f00d7',
   "data/mapa/base/": 'c8ad4858b9',
   "data/mapa/base/glifos/": 'a7ef62b89e',

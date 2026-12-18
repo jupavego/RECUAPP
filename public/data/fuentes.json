@@ -650,6 +650,212 @@
    ]
   },
   {
+   "archivo": "data/mapa3d/equipamientos-ubicados-49.json",
+   "capa": "Ubicación precalculada de los 124 equipamientos del mapa 3D (T46): dónde queda cada edificio público, su giro, huella y alturas de base",
+   "script": "scripts/precalcular_equipamientos.py (abre ?tiles=0&precalcular=equipamientos; lógica en capas/equipamientos.ts, VERSION_EQUIPAMIENTOS)",
+   "usa": "mapa3d",
+   "fecha_archivo": "2026-12-18",
+   "nota": "Resultado de ubicar los equipamientos en el navegador (despejarlos de las vías, nivelar y medir su altura sobre el relieve), guardado para no repetirlo al abrir el mapa: mismas fuentes que los archivos de los que sale (puntos de interés, sitios, ajustes de catastro de equipamientos, vías, calzada, relieve, industrias, cantera, canchas, piscinas, parcelas, tanques, infraestructura y cauces), sin datos nuevos. Lleva una firma con las huellas de esos archivos: si alguno cambia, la app avisa en la consola y vuelve a ubicarlos como antes.",
+   "fuentes": [
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "entidad": "Mapzen / Linux Foundation (Tilezen), alojado en AWS Open Data",
+     "url": "https://registry.opendata.aws/terrain-tiles/",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true,
+     "atribucion": "Mapzen; SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "credito": "terrain",
+     "nota": "Sin identificador SPDX único: en Colombia las teselas salen de SRTM y GMTED2010 (USGS) y ETOPO1 (NOAA), de dominio público. Texto de atribución tomado de https://github.com/tilezen/joerd/blob/master/docs/attribution.md (servicio alojado de Mapzen)."
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    },
+    {
+     "nombre": "Contornos de la cantera (trazado del equipo RECUAPP)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "fecha_datos": "2026-12-02",
+     "nota": "Foso, lago, corte NE, plataforma O y rampa trazados a ojo por el equipo (conocimiento propio). Contrastados en T3 (2026-12-13) con Copernicus Sentinel-2: coinciden con el estado de 2019-2020 (el lago trazado cae sobre el lago de esa fecha). El mosaico 2025-2026 del mapa muestra que la cantera cambió después (el lago se achicó y pasó al sureste; hay un acopio gris al centro-este). La forma se conserva sin mover, por decisión del usuario."
+    },
+    {
+     "nombre": "Copernicus Sentinel-2 L2A 2019-2020 (recorte de contraste de la cantera)",
+     "entidad": "Programa Copernicus de la Unión Europea / ESA; procesado por RECUAPP",
+     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true,
+     "atribucion": "Contiene datos modificados de Copernicus Sentinel 2019-2020",
+     "credito": "copernicus-2019",
+     "fecha_datos": "2019-2020",
+     "nota": "Solo contraste, no textura: recorte hecho con scripts/generar_ortofoto_s2.py --desde 2019-01-01 --hasta 2020-12-31 (12 pasadas), guardado con su manifiesto y la lámina de comparación en entregables/linea-base-mapas/t3-referencias/. Calibración confirmada: la ortofoto con que se calibró la plantilla y la Sentinel-2 2025-2026 del mapa difieren 4-8 m (correlación de imagen en la cantera, los tanques, el centro y el peaje)."
+    },
+    {
+     "nombre": "Profundidad de la cantera",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "3 bancos de 7 m y lago 7 m más hondo: supuestos (no se ven en una foto cenital)."
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "entidad": "Área Metropolitana del Valle de Aburrá, con datos de la Alcaldía de Girardota (Catastro)",
+     "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+     "credito": "catastro",
+     "fecha_datos": "2021 (versión editada que publica el AMVA)",
+     "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
+    },
+    {
+     "nombre": "Tanques grandes (trazado del equipo RECUAPP)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "fecha_datos": "2026-11-02",
+     "nota": "Posición y diámetro de los tanques grandes trazados a ojo por el equipo, alineados con las bodegas del catastro del Parque Industrial del Norte. Contrastados en T3 (2026-12-13) con la ortofoto Copernicus Sentinel-2 2025-2026 del mapa: caen sobre el patio claro de tanques. A 10 m por píxel no se distinguen uno a uno, así que el diámetro de cada tanque no se puede comprobar con imagen libre."
+    },
+    {
+     "nombre": "Copernicus Sentinel-2 L2A 2025-2026 (ortofoto del mapa, como contraste)",
+     "entidad": "Programa Copernicus de la Unión Europea / ESA; procesado por RECUAPP",
+     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true,
+     "atribucion": "Contiene datos modificados de Copernicus Sentinel 2025-2026",
+     "credito": "copernicus",
+     "fecha_datos": "2025-2026",
+     "nota": "Lámina de contraste en entregables/linea-base-mapas/t3-referencias/."
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+    },
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: drenajes sencillos (servicio DHIME del IDEAM)",
+     "entidad": "IGAC, publicado por IDEAM (DHIME)",
+     "url": "http://dhime.ideam.gov.co/server/rest/services/Cartografia_Basica/Hidrografia/MapServer/0",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true,
+     "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+     "credito": "igac",
+     "nota": "copyrightText del servicio: «IGAC»; licencia por la Resolución IGAC 616 de 2020."
+    },
+    {
+     "nombre": "Ancho estimado de cauces",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Sin etiqueta width de OSM, ancho ≈ 1,2 + 1,8·√(área aportante). Clave «p» (T37): cruces del agua con la rasante de vías ya resueltos en planta (scripts/precalcular_cauces.mjs), para no calcularlos al cargar."
+    },
+    {
+     "nombre": "Ajustes a mano (scripts/equipamientos_manuales.json)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Dato propio: no es medido."
+    },
+    {
+     "nombre": "Ubicación, giro y huella de cada sitio",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Dato propio: conocimiento local del municipio leído sobre la ortofoto propia (Sentinel-2) y las huellas del catastro. Son las cifras que estaban en mapa3d.component.ts hasta T19b; no se movió ningún sitio."
+    },
+    {
+     "nombre": "Inventario de emisiones atmosféricas, base de datos 2021",
+     "entidad": "Corantioquia",
+     "url": "https://www.corantioquia.gov.co",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Fuente: Corantioquia, inventario de emisiones 2021",
+     "credito": "corantioquia",
+     "fecha_datos": "2021",
+     "nota": "No se encontró licencia publicada."
+    },
+    {
+     "nombre": "PBOT de Girardota (revisión y ajuste 2020-2022): figuras y tablas",
+     "entidad": "Municipio de Girardota",
+     "url": "https://www.girardota.gov.co",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Fuente: PBOT de Girardota, Municipio de Girardota",
+     "credito": "pbot",
+     "nota": "Figura 2-78 del documento de formulación 2022, p. 345, georreferenciada con su retícula (± ~25 m)."
+    },
+    {
+     "nombre": "Directorios oficiales de puntos de interés (MinEducación sedes, MinCulturas espacios, RNBP, Mindeporte escenarios, personerías, Policía, REPS/salud, sitios de la Alcaldía)",
+     "entidad": "Varias entidades (datos.gov.co y portales oficiales)",
+     "url": "https://www.datos.gov.co",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido",
+     "atribucion": "Citar cada entidad (campo f de cada punto)",
+     "credito": "directorios",
+     "nota": "Muchos conjuntos de datos.gov.co son CC BY-SA 4.0, pero no se comprobó uno por uno; los Excel están en insumos/."
+    },
+    {
+     "nombre": "Tráfico Vehicular ANI (datos.gov.co 8yi9-t44c)",
+     "entidad": "Agencia Nacional de Infraestructura (ANI)",
+     "url": "https://www.datos.gov.co/Transporte/Tr-fico-Vehicular-ANI/8yi9-t44c",
+     "licencia": "CC-BY-SA-4.0",
+     "uso_comercial": true,
+     "atribucion": "Agencia Nacional de Infraestructura - ANI, Bogotá D.C. (datos.gov.co), CC BY-SA 4.0",
+     "credito": "ani",
+     "nota": "Licencia leída en los metadatos del conjunto (api/views/8yi9-t44c.json, 2026-12-12). Share-alike: lo derivado que se publique va con CC BY-SA 4.0."
+    },
+    {
+     "nombre": "OpenStreetMap (geocodificación con Nominatim)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors, con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "23 puntos ubicados por dirección (marca g)."
+    },
+    {
+     "nombre": "Conocimiento local del equipo RECUAPP (6 puntos sin registro oficial)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Coliseo Metropolitano, Plaza de Mercado, Central de transporte veredal (calle 5B), Parqueadero de buses veredal, Centro comercial (manzana del parque) y Parqueadero Santa Ana (generar_puntos.py, FUENTE_LOCAL y FUENTE_OSM_LOCAL). Contrastados con OpenStreetMap en T3 (2026-12-13): Plaza de Mercado y la central caen sobre sus polígonos de OSM (a menos de 2 m); el Coliseo, a 25 m del polígono de la sede del INDER; los otros tres no tienen objeto en OSM. Coordenadas sin cambio."
+    },
+    {
+     "nombre": "Coordenadas manuales (scripts/coordenadas_manuales.json)",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": "",
+     "nota": "Dato propio: no es medido."
+    }
+   ]
+  },
+  {
    "archivo": "data/mapa3d/cauces-49.json",
    "capa": "Ríos, quebradas y lagos",
    "script": "scripts/generar_cauces.py (+ precalcular_cauces.mjs, después de asentar_vias_edificios.py)",
