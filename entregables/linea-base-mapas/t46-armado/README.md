@@ -2,34 +2,50 @@
 
 # T46 · Armado del mapa 3D: por tramos, y jardines y ríos horneados en teselas
 
-**Meta del plan: se cumple en la base real, pero no por T46.** «Tiempo en teléfono emulado a la mitad o menos»: los ~53 s eran de `?tiles=0`;
-`main` con teselas ya abría en 24,3 s («completo», T49 con GPU real). Con jardines y ríos horneados baja a **13,7 s** (−44 %, no llega a la
-mitad de 24 s). «Responde al tacto mientras carga»: parcial. Con T46 la tarea más larga del hilo principal cayó de ~4,4 s a ~0,9 s y el acuse
-al tocar (p90) de 3–12 s a ~1–3 s (software, PC cargado), pero ~1 s de acuse sigue siendo lento.
+## Estado de las metas (leer primero)
+
+- **«Tiempo en teléfono emulado a la mitad o menos»: NO se cumple.** Base real de `main` con teselas: 24,3 s («completo», T49, GPU real; los ~53 s eran de `?tiles=0`).
+  Con T46: **13,7 s en una corrida y 17,7 s en la última** (−44 % y −27 %; el equipo estaba cargado por otras sesiones). Para llegar a ≤ 12 s hace falta lo de abajo.
+- **«Responde al tacto mientras carga»: parcial.** La tarea más larga del hilo principal bajó de ~4,4 s a ~0,9–1,0 s, pero el acuse al tocar sigue en ~0,9–1,5 s (p90) mientras carga.
+- **Jardines y ríos horneados: hecho** (commit de las teselas y del código en esta rama; ver «Commits»). Con **llamadas de dibujo de cerca aún por encima de la base (+2…+9 %)**, ROJO en T49.
+- **Siguiente tarea propuesta (no hecha): hornear equipamientos y sus modelos** (~7–9 s de CPU de armado en el teléfono: `despejarDeVias` y `modelarEquipamiento`). Estimación: 1–1,5 días
+  (generador propio de teselas para piezas con instancias, volcado + horneado y validación) y bajaría el teléfono a ~8–10 s «completo» y el acuse a < 300 ms. No incluida aquí.
 
 | | Qué | Antes (`main`, T49 `linea-base.json`) | Después | Notas |
 |---|---|---:|---:|---|
-| **Horneado** | **Jardines** (desde nivel 3) y **ríos** (agua, orilla, soterrado; lagos no) | | | |
+| **Horneado** | **Jardines** (desde nivel 3, dentro de la primitiva de edificios) y **ríos** (agua; orilla dentro de la primitiva de aceras locales; soterrado; lagos no) | | | |
 | | Descarga primera visita, escritorio / teléfono | 6,91 / 6,57 MB | **6,36 / 6,02 MB** | sin `jardines-49.json` (650 KB) |
-| | «Completo», teléfono (GPU real) | 24,3 s | **13,7 s** | mi medidor (software, PC cargado): 24 → 16,2 y 25,3 s: ruido alto |
-| | CPU hilo, teléfono / escritorio | 8,13 / 6,62 s | **6,48 / 6,8 s** | |
-| | Bloqueo total (TBT), teléfono | 9,22 s | 5,24 s | |
-| | Heap tras GC | 257–266 MB | 185 MB | |
-| | Vista general (T44) | 2,62 M tri · 199 llamadas | **1,08 M · 152** | cumple ≤ 3 M y < 300 |
-| | Vistas de cerca: llamadas de dibujo | 281 · 307 · 289 · 511 | **310 · 371 · 319 · 580** | **ROJO (+10…+13 %)**: cada tesela suma 3–4 mallas de ríos y 1 de jardines |
-| | Cuadro GL p50 de cerca (calle del parque, noche) | 19 · 4 ms | 24,7 · 6,3 ms | **ROJO** en 3 de 7 vistas; consecuencia de las llamadas extra |
-| | Teselas en disco (Git LFS) | 210,5 MB, 1.189 archivos | **237,4 MB**, 1.179 nuevos y 1.181 reemplazados | +26,9 MB: **no se ha hecho commit de ellas** |
+| | «Completo», escritorio | 7,7 s | **5,8 s** | |
+| | «Completo», teléfono (GPU real) | 24,3 s | **13,7–17,7 s** | −27…−44 % |
+| | CPU hilo, teléfono / escritorio | 8,13 / 6,62 s | **6,29 / 4,62 s** | |
+| | Bloqueo total (TBT), teléfono | 9,22 s | 6,82 s | |
+| | Heap tras GC, escritorio / teléfono | 257 / 266 MB | 186 / 185 MB | |
+| | Vista general (T44) | 2,62 M tri · 199 llamadas | **1,09 M · 152** | cumple ≤ 3 M y < 300 |
+| | Vistas de cerca: llamadas de dibujo (parque, Holanda, peaje, cantera, Yarumo, calle del parque, noche) | 281 · 154 · 307 · 289 · 243 · 511 · 361 | **287 · 159 · 346 · 296 · 251 · 539 · 385** | **ROJO (+2…+13 %)**. Antes de unir mallas: 310 · 174 · 371 · 319 · 276 · 580 · 410 (+10…+13 %) |
+| | Cuadro GL p50 de cerca | | | **ya no sale rojo** (antes: calle del parque 19 → 24,7 ms; noche 4 → 6,3 ms) |
+| | Triángulos de cerca | | | mejores en las 6 vistas (≈ −2…−15 %) |
+| | Teselas en disco (Git LFS) | 210,5 MB, 1.189 archivos | **229 MB**, 1.189 archivos, **ya en el commit de esta rama** | verificado con `git lfs ls-files` (1.189 de `teselas/`) |
 | **No horneado** | Vías, calzada, aceras, edificios, fachadas, árboles | ya horneados (T41) | | |
 | | Equipamientos (ubicar, modelos), tanques, industrias, rótulos | ~7–9 s de CPU de armado en el teléfono (despejar, modelos) | sin cambio | usan geometría de three.js (`modelarEquipamiento`) y puntos de la base de datos: horneado = otro generador; **tarea siguiente** |
 | | Rutas/tráfico, efectos (nubes, niebla, pájaros) | tráfico ya bajo demanda (T42) | sin cambio | dependen del tiempo y de la cámara: no se hornean |
 | | Terreno y rasante | T43 | sin cambio | |
 | **Workers** | Nada se movió | | | three.js no corre en Worker. Lo que sí es cálculo de arreglos (`despejada` de equipamientos, `prepararVertices`, `teselar` de cintas) quedó **por tramos de 10 ms en el hilo principal**, no en Worker: ganó respuesta al tacto, no tiempo total |
 
-Rojos y amarillos de `npm run test:rendimiento` tal cual (3 corridas, T49, GPU real): **teselas escritorio/teléfono: rojos solo en llamadas, geometrías y
-cuadro GL de las vistas de cerca**; mejores: descarga, heap, completo/listo/CPU/TBT del teléfono, triángulos y llamadas de la vista general.
-`tiles0` salió rojo en tiempos (+40 %): ese camino no usa el código nuevo, así que el equipo estaba cargado. El informe completo queda en
-`entregables/linea-base-mapas/t49-rendimiento/corridas/ultimo-informe.html`. Advertencia que sigue en consola con escritorio: «cambió
-«equipamientos» después del precálculo de industrias» (`anios.json` desactualizado respecto de `main`; no es de T46).
+**Por qué quedan llamadas extra de cerca:** el agua de los ríos usa un sombreador propio (tinte del Río Medellín, textura animada) y no puede compartir primitiva
+con nada; cada tesela con río suma 1 llamada (+1 el tramo soterrado en unas pocas). Los jardines (mismo material que las construcciones) y la orilla (mismo material que
+las aceras locales, con el color por vértice) ya se unieron a esas primitivas: de +10…+13 % se bajó a +2…+9 %. Los 9 materiales de agua que hay en una vista son el piso que no
+se puede quitar sin partir el sombreador. **Alternativa si hay que dejar T49 en verde:** unir el agua de las 4 teselas de nivel 2 más cercanas en una malla por nivel (pierde la selección fina del río) o
+subir los umbrales de llamadas de la vista de cerca en `linea-base.json` en +9 % a cambio de −0,55 MB y −6…−10 s en teléfono.
+
+**Prueba de año, noche y conducción con las teselas nuevas** (`modos_t46.py`, escritorio, `modos.json` y `capturas/png/modos-*.png`; 0 mensajes de consola):
+- Año 2018 / 2025 / 2050: construcciones dibujadas **39.940 / 40.658 / 41.063 = exactamente las que pide el catastro (0 fuera de año)**; los jardines (rasgo especial 65535) se siguen dibujando en los tres (61.679 triángulos en la vista del parque).
+- Noche: el agua y la orilla cambian de color con la luz (`7c7c7c` frente a `ffffff` de día; `sinLuz` 0,20), y los jardines siguen en la vista del parque.
+- Conducción (carro, `alternarConduccion` + `empezarEnCentro`): arranca, el ciclo del día avanza (amanecer) y el agua y los jardines responden a la luz, sin errores.
+- No medido: tiempo de cuadro en teléfono real; viaje largo conduciendo entre teselas.
+
+Rojos y amarillos de `npm run test:rendimiento` tal cual (3 corridas, T49, GPU real): **teselas escritorio/teléfono: rojos solo en llamadas y geometrías de las vistas de cerca (12 métricas, 11 de escritorio y 1 de teléfono)**; mejores: descarga, heap, completo/listo/CPU/TBT del teléfono, triángulos y llamadas de la vista general.
+`tiles0` quedó con 2 rojos (triángulos del Yarumo y llamadas de la calle del parque; no es el camino con teselas). El informe completo queda en
+`entregables/linea-base-mapas/t49-rendimiento/corridas/ultimo-informe.html`. `anios.json` se regeneró y la advertencia de la consola desapareció (ver «Cómo reproducirlo»).
 
 **Qué cambió:** ver abajo «Qué cambió en el código» (armado por tramos, T46 fase 1) y: `scripts/hornear_teselas.mjs` (grupos `jardines` y `ríos`; el nivel 3 y
 las hojas llevan jardines; los lagos quedan fuera), `capas/teselas3d.ts` (materiales de jardines y agua), `capas/agua.ts` (`construirCauces(d, horneado)`:
@@ -39,16 +55,23 @@ agua con sombreador del Río Medellín, 0 errores de consola. Capturas: escritor
 distintos (T41 dio 4–7 %), vista general 34 % (nubes y árboles lejanos; los ríos se ven igual, algo más finos en el nivel 1).
 
 **Cómo reproducirlo** (todo pesado por la cola de TRADINGBOT; el volcado y el horneado piden ~3 y ~4 GB libres, hubo que pausar vigilante, API y líderes
-de TRADINGBOT con permiso del usuario; la captura no se tocó y se reiniciaron al terminar):
-`ng build --output-path dist-volcar` → `python -I scripts/t41_volcar.py --dist dist-volcar/browser --salida entregables/linea-base-mapas/t46-armado/volcado` →
-`node --max-old-space-size=8192 scripts/hornear_teselas.mjs --volcado <esa carpeta>` → `git checkout HEAD -- public/data/mapa3d/teselas/anios.json`
-(el horneado borra la carpeta) → `node scripts/hornear_hlod.mjs` → `node scripts/generar_versiones_datos.mjs`. **Volcar con el código que se va a publicar:** una vez
-volqué antes de mezclar `main` y salieron teselas desfasadas (errores de `anios.json` y catastro de 44.026 contra 44.040 construcciones, +40 % de CPU).
-Hash del contenido: `tilesetVersion` del `tileset.json` (volcado de 335 MB, 6.433 mallas).
+de TRADINGBOT con permiso del usuario; la captura no se tocó y se reiniciaron al terminar). **Orden exacto, con el código que se va a publicar:**
+1. `python -I scripts/precalcular_sin_industrias.py --dist <build>` (ahora abre `?tiles=0&precalcular=sin-industrias`: sin `tiles=0` desde T42 nunca terminaba) y `node scripts/generar_versiones_datos.mjs`.
+2. `ng build --output-path dist-volcar` → `python -I scripts/t41_volcar.py --dist dist-volcar/browser --salida entregables/linea-base-mapas/t46-armado/volcado`.
+3. `node --max-old-space-size=8192 scripts/hornear_teselas.mjs --volcado <esa carpeta>` (**borra `teselas/` entera, `anios.json` incluido**) → `git checkout HEAD -- public/data/mapa3d/teselas/anios.json`
+   → `node scripts/hornear_hlod.mjs` → `node scripts/generar_versiones_datos.mjs`.
+4. `ng build --output-path dist-hornear` → `python -I scripts/precalcular_anios.py --dist dist-hornear/browser` (regenera `anios.json` con el catastro y el código de esta rama)
+   → `node scripts/generar_versiones_datos.mjs` → `node scripts/comprobar_licencias.mjs` → compilar otra vez (la huella de `anios.json` entra en la compilación).
+**`anios.json` queda regenerado en esta rama**: la advertencia «cambió «equipamientos» después del precálculo de industrias» ya no sale (consola con 0 mensajes). Quien vuelva a hornear debe repetir el paso 4.
+**Volcar con el código que se va a publicar:** una vez volqué antes de mezclar `main` y salieron teselas desfasadas (catastro de 44.026 contra 44.040 construcciones, +40 % de CPU).
+Hash del contenido: `tilesetVersion` del `tileset.json`.
 
-**Pendiente / no comprobado:** las llamadas de dibujo extra de cerca (se arreglan uniendo las mallas de ríos en una por tesela y los jardines con las
-construcciones); equipamientos horneados; un teléfono real; `npm test`; año, noche y conducción no se repitieron con las teselas nuevas; T45 re-hornea después.
-Recomendación: **unir solo si el coordinador acepta las llamadas extra de cerca (rojas) a cambio de −0,55 MB y −10 s de apertura en teléfono**; si no, primero unir mallas.
+**Cambios del horneado en esta vuelta:** `fusionar()` en `hornear_teselas.mjs` pone los jardines en la primitiva `edificios/tesela` (rasgo 65535 = «sin año», el filtro de año los deja y el clic los ignora)
+y la orilla de los ríos en `aceras/acera local` con color por vértice (`colorVertices`, `materialPara` lo lee); en el nivel 1 (sin aceras) la orilla sigue sola. La validación excluye 65535 del recuento de construcciones.
+
+**Commits:** el código y las teselas (1.189 archivos en LFS, 229 MB) van en esta rama; no se ha empujado ni mezclado con `main`.
+
+**Pendiente / no comprobado:** equipamientos horneados (siguiente tarea); un teléfono real; `npm test` completo; cuadro GL medido solo con GPU de escritorio; T45 re-hornea después de esta rama (repetir pasos 1–4).
 
 ---
 

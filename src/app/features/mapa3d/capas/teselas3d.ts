@@ -320,7 +320,7 @@ export class CapaTeselas3d {
     let k = 0;
     for (let t = 0; t < completo.length; t += 3) {
       const a = completo[t];
-      if (vis && !vis[f[a]]) continue;
+      if (vis && f[a] !== SIN_ANIO && !vis[f[a]]) continue;     // SIN_ANIO: jardines en la primitiva de los edificios
       destino[k] = a; destino[k + 1] = completo[t + 1]; destino[k + 2] = completo[t + 2];
       k += 3;
     }
@@ -350,6 +350,7 @@ export class CapaTeselas3d {
       // es su color medio
       const tex = d.textura ? this.textura(d.textura) : null, textura = sinUV ? null : tex;
       const b = new THREE.MeshBasicMaterial({
+        vertexColors: d.colorVertices,   // T46: la orilla de los ríos y las aceras locales comparten primitiva, con su color por vértice
         color: textura ? '#ffffff' : tex ? colorMedio(tex) : (d.color ?? '#ffffff'), map: textura, side: d.doble ? THREE.DoubleSide : THREE.FrontSide,
         transparent: d.transparente, opacity: d.opacidad, depthWrite: d.escribeProfundidad,
         polygonOffset: d.desfase !== null, polygonOffsetFactor: d.desfase ?? 0, polygonOffsetUnits: d.desfase ?? 0,
@@ -432,7 +433,7 @@ export class CapaTeselas3d {
   /** Construcción de las teselas bajo el rayo: su índice en `edificiosBase`, o null (clic por `_FEATURE_ID_0`). */
   edificioEnTeselas(rayo: THREE.Raycaster): { indice: number; distancia: number; punto: THREE.Vector3 } | null {
     if (!this.tiles) return null;
-    const hit = rayo.intersectObject(this.tiles.group, true).find(h => (h.object as THREE.Mesh).geometry?.getAttribute('_feature_id_0'));
+    const hit = rayo.intersectObject(this.tiles.group, true).find(h => (h.object as THREE.Mesh).geometry?.getAttribute('_feature_id_0') && h.face && rasgosDe(h.object as THREE.Mesh)![h.face.a] !== SIN_ANIO);
     if (!hit || !hit.face) return null;
     const f = rasgosDe(hit.object as THREE.Mesh)![hit.face.a];
     return { indice: f, distancia: hit.distance, punto: hit.point };
@@ -584,6 +585,9 @@ export class CapaTeselas3d {
  * Rasgo de cada vértice (`_FEATURE_ID_0`, Uint16): llega en un búfer intercalado (glTF alinea cada elemento a 4 bytes),
  * así que se copia una vez a un arreglo propio, guardado en la malla.
  */
+/** rasgo de los vértices que no son construcciones (jardines horneados con los edificios) */
+const SIN_ANIO = 65535;
+
 function rasgosDe(m: THREE.Mesh): Uint16Array | null {
   const ud = m.userData as { rasgos?: Uint16Array };
   if (ud.rasgos) return ud.rasgos;

@@ -80,6 +80,8 @@ const POLITICA = [
 /** grupos que se hornean (los ríos se vuelcan, pero en T41 la app aún los arma: ver README) */
 const GRUPOS = new Set(['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos']);
 /** T46: de los ríos se hornean el agua, su orilla y los tramos soterrados; los lagos (pocos y con su marco ámbar propio) los arma la app */
+/** T46: rasgo de los vértices que no son una construcción (los jardines que van en la primitiva de los edificios): el filtro del año los deja siempre */
+const SIN_ANIO = 65535;
 const horneable = m => GRUPOS.has(m.grupo) && m.clave !== 'ríos/lago';
 /** el alzado de veredas (hoy apagado) subía las construcciones hasta ALZA_ELEGIDA + 30 m: las cajas no lo reservan ya */
 const NOMBRE_GLTF = { position: 'POSITION', normal: 'NORMAL', uv: 'TEXCOORD_0', color: 'COLOR_0', aLuz: '_ALUZ', _rasgo: '_FEATURE_ID_0' };
@@ -106,6 +108,44 @@ function leerMalla(m) {
     atr[k] = { n: a.n, datos: f32(a.desde, a.cuenta * a.n) };
   }
   return { clave: m.clave, grupo: m.grupo, material: m.material, sombra: m.sombra, firma: firmaDe(m), atr, indice: u32(m.indice.desde, m.indice.cuenta), vertices: m.atributos.position.cuenta };
+}
+
+/**
+ * T46 · Menos llamadas de dibujo por tesela (cada material distinto en una tesela es una llamada):
+ *  - los jardines (césped, patios y matas) comparten material con las construcciones (MeshStandardMaterial con color de vértice,
+ *    caras planas, doble cara): pasan a la primitiva de `edificios/tesela`, con rasgo SIN_ANIO para que el filtro del año no los quite;
+ *  - la orilla de los ríos es una cinta de color liso con el mismo material que las aceras locales salvo el color: las dos pasan a
+ *    llevar el color por vértice (en lineal, como el color del material) y comparten primitiva. En el nivel sin aceras (1) la orilla
+ *    sigue sola (por eso se conserva la malla original de `ríos/orilla`).
+ */
+function fusionar(mallas) {
+  const edif = mallas.find(m => m.clave === 'edificios/tesela');
+  for (const j of mallas.filter(m => m.clave === 'jardines/tesela')) {
+    if (!edif || JSON.stringify(edif.material) !== JSON.stringify(j.material)) throw new Error('jardines y edificios no comparten material: no se pueden fusionar');
+    j.clave = 'edificios/tesela'; j.firma = edif.firma;
+    j.atr._rasgo = { n: 1, datos: new Float32Array(j.vertices).fill(SIN_ANIO) };
+  }
+  const aceras = mallas.filter(m => m.clave === 'aceras/acera local');
+  const orillas = mallas.filter(m => m.clave === 'ríos/orilla');
+  if (!aceras.length || !orillas.length) return mallas;
+  const base = JSON.stringify({ ...aceras[0].material, color: null });
+  const conColor = (m, hex) => {
+    const [r, g, b] = colorLineal(hex);
+    const c = new Float32Array(m.vertices * 3);
+    for (let i = 0; i < m.vertices; i++) { c[i * 3] = r; c[i * 3 + 1] = g; c[i * 3 + 2] = b; }
+    m.atr.color = { n: 3, datos: c };
+    m.material = { ...m.material, color: '#ffffff', colorVertices: true };
+    m.firma = m.clave + '|' + JSON.stringify(m.material);
+  };
+  for (const a of aceras) { if (JSON.stringify({ ...a.material, color: null }) !== base) throw new Error('aceras locales con materiales distintos'); }
+  const fundidas = orillas.map(o => {
+    if (JSON.stringify({ ...o.material, color: null }) !== base) throw new Error('la orilla y las aceras locales no comparten material: no se pueden fusionar');
+    const f = { ...o, atr: { ...o.atr }, clave: 'aceras/acera local', grupo: 'aceras' };
+    conColor(f, o.material.color);
+    return f;
+  });
+  for (const a of aceras) conColor(a, a.material.color);
+  return [...mallas, ...fundidas];
 }
 
 // ───────────────────────── celdas ─────────────────────────
@@ -164,7 +204,7 @@ function repartir(contenido, nivel, m, indice = m.indice) {
       tris[j] = w;
     }
     const c = contenido.get(k) ?? contenido.set(k, { mallas: new Map(), instancias: [] }).get(k);
-    const firma = m.firma + '|' + Object.keys(m.atr).join(',');
+    const firma = m.firma + '|' + Object.keys(m.atr).sort().join(',');
     const acc = c.mallas.get(firma) ?? c.mallas.set(firma, new Acumulador({ clave: m.clave, grupo: m.grupo, material: m.material, sombra: m.sombra })).get(firma);
     acc.agregar(m, vs, tris);
   }
@@ -431,7 +471,7 @@ async function escribirTesela(nombreBase, mallas, instancias, nivel) {
         if (paso) datos = datos.map(v => (k === 'color' ? Math.min(1, Math.max(0, Math.round(v / paso) * paso)) : Math.round(v / paso) * paso));
         ({ datos, normalizado } = cuantizarAtributo(k, datos));
       }
-      if (k === '_rasgo') for (const r of datos) cifras.rasgos.add(r);
+      if (k === '_rasgo') for (const r of datos) if (r !== SIN_ANIO) cifras.rasgos.add(r);
       prim.setAttribute(gl, doc.createAccessor(gl).setType(TIPO[a.n]).setArray(datos).setNormalized(normalizado));
     }
     prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(m.vertices < 65536 ? Uint16Array.from(m.indice) : m.indice));
@@ -529,7 +569,7 @@ async function hornear() {
   if (existsSync(SALIDA)) rmSync(SALIDA, { recursive: true });
   mkdirSync(SALIDA, { recursive: true });
   const t0 = Date.now();
-  const mallas = manifiesto.mallas.filter(m => horneable(m) && m.tipo === 'malla').map(leerMalla);
+  const mallas = fusionar(manifiesto.mallas.filter(m => horneable(m) && m.tipo === 'malla').map(leerMalla));
   const juegos = juegosDeArboles();
   // color medio (lineal) de la textura de teja (utils/fachadas.ts › crearTexturaTeja), medido en el navegador el 16-dic-2026:
   // en los volúmenes de los niveles gruesos el tejado lleva color de vértice × este promedio, que es lo que da su mip más chico
@@ -548,6 +588,7 @@ async function hornear() {
       if (m.grupo === 'franjas' && !pol.franjas) continue;
       if (m.grupo === 'franjas' && pol.franjas === 'principales' && !m.clave.includes('principales')) continue;
       if (m.grupo === 'aceras' && pol.aceras === false) continue;
+      if (m.clave === 'ríos/orilla' && pol.aceras !== false) continue;     // con aceras locales, la orilla va en su primitiva (fusionar)
       if (m.grupo === 'jardines' && !pol.jardines) continue;
       if (m.grupo === 'edificios' && pol.edificios !== 'completo') continue;
       const cinta = !['edificios', 'fachadas', 'franjas', 'jardines'].includes(m.grupo);   // las rayas no se simplifican: son trazos cortos
@@ -634,7 +675,8 @@ function conteosDelVolcado() {
   for (const m of manifiesto.mallas) {
     if (!horneable(m)) continue;
     if (m.tipo === 'malla') {
-      porClave[m.clave] = (porClave[m.clave] ?? 0) + m.indice.cuenta / 3;
+      const clave = m.clave === 'jardines/tesela' ? 'edificios/tesela' : m.clave === 'ríos/orilla' ? 'aceras/acera local' : m.clave;   // fusionar()
+      porClave[clave] = (porClave[clave] ?? 0) + m.indice.cuenta / 3;
       if (m.atributos._rasgo) for (const r of f32(m.atributos._rasgo.desde, m.atributos._rasgo.cuenta)) rasgos.add(r);
     } else if (m.nivel === 'cercana') porClave[m.clave] = (porClave[m.clave] ?? 0) + manifiesto.instancias[m.instancias].cuenta;
   }
@@ -710,7 +752,7 @@ async function validar() {
             hojas.porClave[clave] = (hojas.porClave[clave] ?? 0) + tri;
             hojas.triangulos += tri;
             const F = prim.getAttribute('_FEATURE_ID_0');
-            if (F) for (const r of F.getArray()) hojas.rasgos.add(r);
+            if (F) for (const r of F.getArray()) if (r !== SIN_ANIO) hojas.rasgos.add(r);
           }
         }
       }
