@@ -1,0 +1,1186 @@
+{
+ "escritorio-teselas": {
+  "corridas": [
+   3,
+   3
+  ],
+  "cpu_ajena_mediana": [
+   0,
+   0
+  ],
+  "descarga_total_MB": {
+   "A": 6.89,
+   "B": 4.83,
+   "pct": -29.9,
+   "rangoA": [
+    6.89,
+    6.89
+   ],
+   "rangoB": [
+    4.83,
+    4.83
+   ]
+  },
+  "peticiones": {
+   "A": 86,
+   "B": 83,
+   "pct": -3.49,
+   "rangoA": [
+    86,
+    86
+   ],
+   "rangoB": [
+    83,
+    83
+   ]
+  },
+  "primer_cuadro_s": {
+   "A": 3.5,
+   "B": 4.1,
+   "pct": 17.14,
+   "rangoA": [
+    3.3,
+    3.7
+   ],
+   "rangoB": [
+    3.5,
+    5.8
+   ]
+  },
+  "listo_s": {
+   "A": 9.3,
+   "B": 9.3,
+   "pct": 0.0,
+   "rangoA": [
+    7.7,
+    10.5
+   ],
+   "rangoB": [
+    9.2,
+    11.4
+   ]
+  },
+  "completo_s": {
+   "A": 9.7,
+   "B": 9.8,
+   "pct": 1.03,
+   "rangoA": [
+    7.9,
+    11.1
+   ],
+   "rangoB": [
+    9.4,
+    11.6
+   ]
+  },
+  "cpu_hilo_s": {
+   "A": 7.23,
+   "B": 6.84,
+   "pct": -5.39,
+   "rangoA": [
+    6.28,
+    8.11
+   ],
+   "rangoB": [
+    6.8,
+    7.24
+   ]
+  },
+  "tarea_mas_larga_ms": {
+   "A": 860,
+   "B": 647,
+   "pct": -24.77,
+   "rangoA": [
+    601,
+    2419
+   ],
+   "rangoB": [
+    641,
+    677
+   ]
+  },
+  "tbt_s": {
+   "A": 4.26,
+   "B": 4.11,
+   "pct": -3.52,
+   "rangoA": [
+    2.96,
+    5.58
+   ],
+   "rangoB": [
+    4.1,
+    4.97
+   ]
+  },
+  "tareas_mayores_1s": {
+   "A": 0,
+   "B": 0,
+   "pct": 0,
+   "rangoA": [
+    0,
+    1
+   ],
+   "rangoB": [
+    0,
+    0
+   ]
+  },
+  "heap_tras_gc_mb": {
+   "A": 256.8,
+   "B": 256.6,
+   "pct": -0.08,
+   "rangoA": [
+    256.5,
+    256.9
+   ],
+   "rangoB": [
+    256.4,
+    256.6
+   ]
+  },
+  "heap_pico_mb": {
+   "A": 314.7,
+   "B": 312.4,
+   "pct": -0.73,
+   "rangoA": [
+    313.8,
+    314.8
+   ],
+   "rangoB": [
+    312.1,
+    320.6
+   ]
+  },
+  "01-general.triangulos": {
+   "A": 2619111,
+   "B": 2619111,
+   "pct": 0.0,
+   "rangoA": [
+    2619111,
+    2619111
+   ],
+   "rangoB": [
+    2619111,
+    2619111
+   ]
+  },
+  "01-general.llamadas": {
+   "A": 199,
+   "B": 199,
+   "pct": 0.0,
+   "rangoA": [
+    199,
+    199
+   ],
+   "rangoB": [
+    199,
+    199
+   ]
+  },
+  "01-general.geometrias": {
+   "A": 199,
+   "B": 199,
+   "pct": 0.0,
+   "rangoA": [
+    199,
+    199
+   ],
+   "rangoB": [
+    199,
+    199
+   ]
+  },
+  "02-parque-catedral.triangulos": {
+   "A": 2563351,
+   "B": 2563043,
+   "pct": -0.01,
+   "rangoA": [
+    2563043,
+    2563859
+   ],
+   "rangoB": [
+    2562499,
+    2563979
+   ]
+  },
+  "02-parque-catedral.llamadas": {
+   "A": 282,
+   "B": 282,
+   "pct": 0.0,
+   "rangoA": [
+    282,
+    282
+   ],
+   "rangoB": [
+    282,
+    282
+   ]
+  },
+  "02-parque-catedral.geometrias": {
+   "A": 487,
+   "B": 487,
+   "pct": 0.0,
+   "rangoA": [
+    487,
+    527
+   ],
+   "rangoB": [
+    468,
+    487
+   ]
+  },
+  "04-peaje-trapiche.triangulos": {
+   "A": 2567307,
+   "B": 2569531,
+   "pct": 0.09,
+   "rangoA": [
+    2567307,
+    2568487
+   ],
+   "rangoB": [
+    2568487,
+    2571427
+   ]
+  },
+  "04-peaje-trapiche.llamadas": {
+   "A": 306,
+   "B": 308,
+   "pct": 0.65,
+   "rangoA": [
+    306,
+    307
+   ],
+   "rangoB": [
+    307,
+    309
+   ]
+  },
+  "04-peaje-trapiche.geometrias": {
+   "A": 722,
+   "B": 722,
+   "pct": 0.0,
+   "rangoA": [
+    722,
+    722
+   ],
+   "rangoB": [
+    722,
+    740
+   ]
+  },
+  "08-calle-parque.triangulos": {
+   "A": 5868458,
+   "B": 5874842,
+   "pct": 0.11,
+   "rangoA": [
+    5867714,
+    5871494
+   ],
+   "rangoB": [
+    5869442,
+    5875266
+   ]
+  },
+  "08-calle-parque.llamadas": {
+   "A": 511,
+   "B": 511,
+   "pct": 0.0,
+   "rangoA": [
+    511,
+    511
+   ],
+   "rangoB": [
+    511,
+    511
+   ]
+  },
+  "08-calle-parque.geometrias": {
+   "A": 1035,
+   "B": 1030,
+   "pct": -0.48,
+   "rangoA": [
+    1010,
+    1051
+   ],
+   "rangoB": [
+    1030,
+    1031
+   ]
+  }
+ },
+ "movil-teselas": {
+  "corridas": [
+   3,
+   3
+  ],
+  "cpu_ajena_mediana": [
+   0,
+   0
+  ],
+  "descarga_total_MB": {
+   "A": 6.55,
+   "B": 4.65,
+   "pct": -29.01,
+   "rangoA": [
+    6.55,
+    6.55
+   ],
+   "rangoB": [
+    4.65,
+    6.76
+   ]
+  },
+  "peticiones": {
+   "A": 79,
+   "B": 76,
+   "pct": -3.8,
+   "rangoA": [
+    79,
+    79
+   ],
+   "rangoB": [
+    76,
+    107
+   ]
+  },
+  "primer_cuadro_s": {
+   "A": 8.8,
+   "B": 8.7,
+   "pct": -1.14,
+   "rangoA": [
+    8.6,
+    20.5
+   ],
+   "rangoB": [
+    7.4,
+    11.8
+   ]
+  },
+  "listo_s": {
+   "A": 19.0,
+   "B": 17.9,
+   "pct": -5.79,
+   "rangoA": [
+    16.6,
+    30.9
+   ],
+   "rangoB": [
+    16.1,
+    21.5
+   ]
+  },
+  "completo_s": {
+   "A": 19.3,
+   "B": 18.1,
+   "pct": -6.22,
+   "rangoA": [
+    16.7,
+    31.0
+   ],
+   "rangoB": [
+    16.3,
+    21.7
+   ]
+  },
+  "cpu_hilo_s": {
+   "A": 8.16,
+   "B": 8.25,
+   "pct": 1.1,
+   "rangoA": [
+    7.75,
+    11.25
+   ],
+   "rangoB": [
+    7.56,
+    8.6
+   ]
+  },
+  "tarea_mas_larga_ms": {
+   "A": 1348,
+   "B": 852,
+   "pct": -36.8,
+   "rangoA": [
+    889,
+    3213
+   ],
+   "rangoB": [
+    722,
+    1213
+   ]
+  },
+  "tbt_s": {
+   "A": 7.67,
+   "B": 6.14,
+   "pct": -19.95,
+   "rangoA": [
+    6.24,
+    8.76
+   ],
+   "rangoB": [
+    6.1,
+    7.74
+   ]
+  },
+  "tareas_mayores_1s": {
+   "A": 1,
+   "B": 0,
+   "pct": -100.0,
+   "rangoA": [
+    0,
+    1
+   ],
+   "rangoB": [
+    0,
+    1
+   ]
+  },
+  "heap_tras_gc_mb": {
+   "A": 257.6,
+   "B": 269.7,
+   "pct": 4.7,
+   "rangoA": [
+    257.2,
+    266.9
+   ],
+   "rangoB": [
+    266.9,
+    282.4
+   ]
+  },
+  "heap_pico_mb": {
+   "A": 359.3,
+   "B": 362.9,
+   "pct": 1.0,
+   "rangoA": [
+    320.6,
+    361.9
+   ],
+   "rangoB": [
+    333.0,
+    363.1
+   ]
+  },
+  "acuse_toque_p90_ms": {
+   "A": 3672,
+   "B": 4122,
+   "pct": 12.25,
+   "rangoA": [
+    1741,
+    10929
+   ],
+   "rangoB": [
+    1635,
+    11337
+   ]
+  },
+  "01-general.triangulos": {
+   "A": 1795773,
+   "B": 1792462,
+   "pct": -0.18,
+   "rangoA": [
+    1767073,
+    1795781
+   ],
+   "rangoB": [
+    1792462,
+    1795779
+   ]
+  },
+  "01-general.llamadas": {
+   "A": 147,
+   "B": 146,
+   "pct": -0.68,
+   "rangoA": [
+    130,
+    151
+   ],
+   "rangoB": [
+    146,
+    150
+   ]
+  },
+  "01-general.geometrias": {
+   "A": 176,
+   "B": 175,
+   "pct": -0.57,
+   "rangoA": [
+    176,
+    176
+   ],
+   "rangoB": [
+    166,
+    176
+   ]
+  },
+  "02-parque-catedral.triangulos": {
+   "A": 2083018,
+   "B": 2082442,
+   "pct": -0.03,
+   "rangoA": [
+    2082546,
+    2084026
+   ],
+   "rangoB": [
+    2081486,
+    2083018
+   ]
+  },
+  "02-parque-catedral.llamadas": {
+   "A": 190,
+   "B": 190,
+   "pct": 0.0,
+   "rangoA": [
+    190,
+    192
+   ],
+   "rangoB": [
+    189,
+    192
+   ]
+  },
+  "02-parque-catedral.geometrias": {
+   "A": 343,
+   "B": 342,
+   "pct": -0.29,
+   "rangoA": [
+    343,
+    345
+   ],
+   "rangoB": [
+    336,
+    345
+   ]
+  },
+  "08-calle-parque.triangulos": {
+   "A": 3210659,
+   "B": 3210523,
+   "pct": -0.0,
+   "rangoA": [
+    3208719,
+    3215650
+   ],
+   "rangoB": [
+    3210471,
+    3215351
+   ]
+  },
+  "08-calle-parque.llamadas": {
+   "A": 254,
+   "B": 254,
+   "pct": 0.0,
+   "rangoA": [
+    252,
+    255
+   ],
+   "rangoB": [
+    253,
+    255
+   ]
+  },
+  "08-calle-parque.geometrias": {
+   "A": 487,
+   "B": 488,
+   "pct": 0.21,
+   "rangoA": [
+    486,
+    489
+   ],
+   "rangoB": [
+    481,
+    489
+   ]
+  }
+ },
+ "escritorio-tiles0": {
+  "corridas": [
+   3,
+   3
+  ],
+  "cpu_ajena_mediana": [
+   0,
+   0
+  ],
+  "descarga_total_MB": {
+   "A": 9.17,
+   "B": 7.36,
+   "pct": -19.74,
+   "rangoA": [
+    9.17,
+    9.17
+   ],
+   "rangoB": [
+    7.36,
+    7.36
+   ]
+  },
+  "peticiones": {
+   "A": 76,
+   "B": 73,
+   "pct": -3.95,
+   "rangoA": [
+    76,
+    76
+   ],
+   "rangoB": [
+    73,
+    73
+   ]
+  },
+  "primer_cuadro_s": {
+   "A": 5.4,
+   "B": 3.9,
+   "pct": -27.78,
+   "rangoA": [
+    4.2,
+    6.3
+   ],
+   "rangoB": [
+    3.7,
+    5.7
+   ]
+  },
+  "listo_s": {
+   "A": 23.8,
+   "B": 22.7,
+   "pct": -4.62,
+   "rangoA": [
+    23.0,
+    24.2
+   ],
+   "rangoB": [
+    22.2,
+    25.3
+   ]
+  },
+  "completo_s": {
+   "A": 24.3,
+   "B": 23.2,
+   "pct": -4.53,
+   "rangoA": [
+    23.4,
+    24.9
+   ],
+   "rangoB": [
+    22.7,
+    25.8
+   ]
+  },
+  "cpu_hilo_s": {
+   "A": 17.72,
+   "B": 18.93,
+   "pct": 6.83,
+   "rangoA": [
+    17.64,
+    17.79
+   ],
+   "rangoB": [
+    18.9,
+    19.16
+   ]
+  },
+  "tarea_mas_larga_ms": {
+   "A": 2137,
+   "B": 2117,
+   "pct": -0.94,
+   "rangoA": [
+    2112,
+    2138
+   ],
+   "rangoB": [
+    2112,
+    3166
+   ]
+  },
+  "tbt_s": {
+   "A": 10.05,
+   "B": 9.88,
+   "pct": -1.69,
+   "rangoA": [
+    9.95,
+    10.64
+   ],
+   "rangoB": [
+    9.58,
+    11.14
+   ]
+  },
+  "tareas_mayores_1s": {
+   "A": 2,
+   "B": 2,
+   "pct": 0.0,
+   "rangoA": [
+    2,
+    2
+   ],
+   "rangoB": [
+    2,
+    2
+   ]
+  },
+  "heap_tras_gc_mb": {
+   "A": 619.4,
+   "B": 620.3,
+   "pct": 0.15,
+   "rangoA": [
+    619.2,
+    623.7
+   ],
+   "rangoB": [
+    619.6,
+    620.5
+   ]
+  },
+  "heap_pico_mb": {
+   "A": 1046.8,
+   "B": 901.1,
+   "pct": -13.92,
+   "rangoA": [
+    928.4,
+    1069.9
+   ],
+   "rangoB": [
+    858.5,
+    1052.7
+   ]
+  },
+  "01-general.triangulos": {
+   "A": 8283079,
+   "B": 8283079,
+   "pct": 0.0,
+   "rangoA": [
+    8283079,
+    8283081
+   ],
+   "rangoB": [
+    8283079,
+    8283081
+   ]
+  },
+  "01-general.llamadas": {
+   "A": 516,
+   "B": 516,
+   "pct": 0.0,
+   "rangoA": [
+    516,
+    517
+   ],
+   "rangoB": [
+    516,
+    517
+   ]
+  },
+  "01-general.geometrias": {
+   "A": 536,
+   "B": 536,
+   "pct": 0.0,
+   "rangoA": [
+    536,
+    536
+   ],
+   "rangoB": [
+    536,
+    536
+   ]
+  },
+  "02-parque-catedral.triangulos": {
+   "A": 3979388,
+   "B": 3980852,
+   "pct": 0.04,
+   "rangoA": [
+    3978980,
+    3982100
+   ],
+   "rangoB": [
+    3980000,
+    3981124
+   ]
+  },
+  "02-parque-catedral.llamadas": {
+   "A": 281,
+   "B": 281,
+   "pct": 0.0,
+   "rangoA": [
+    281,
+    282
+   ],
+   "rangoB": [
+    281,
+    282
+   ]
+  },
+  "02-parque-catedral.geometrias": {
+   "A": 1178,
+   "B": 1178,
+   "pct": 0.0,
+   "rangoA": [
+    1178,
+    1179
+   ],
+   "rangoB": [
+    1178,
+    1179
+   ]
+  },
+  "04-peaje-trapiche.triangulos": {
+   "A": 3208077,
+   "B": 3208597,
+   "pct": 0.02,
+   "rangoA": [
+    3208065,
+    3209257
+   ],
+   "rangoB": [
+    3208065,
+    3209245
+   ]
+  },
+  "04-peaje-trapiche.llamadas": {
+   "A": 309,
+   "B": 309,
+   "pct": 0.0,
+   "rangoA": [
+    309,
+    310
+   ],
+   "rangoB": [
+    309,
+    310
+   ]
+  },
+  "04-peaje-trapiche.geometrias": {
+   "A": 1995,
+   "B": 1995,
+   "pct": 0.0,
+   "rangoA": [
+    1994,
+    1995
+   ],
+   "rangoB": [
+    1994,
+    1995
+   ]
+  },
+  "08-calle-parque.triangulos": {
+   "A": 6230014,
+   "B": 6231362,
+   "pct": 0.02,
+   "rangoA": [
+    6225810,
+    6237422
+   ],
+   "rangoB": [
+    6224706,
+    6232830
+   ]
+  },
+  "08-calle-parque.llamadas": {
+   "A": 524,
+   "B": 524,
+   "pct": 0.0,
+   "rangoA": [
+    524,
+    524
+   ],
+   "rangoB": [
+    524,
+    524
+   ]
+  },
+  "08-calle-parque.geometrias": {
+   "A": 2568,
+   "B": 2568,
+   "pct": 0.0,
+   "rangoA": [
+    2568,
+    2568
+   ],
+   "rangoB": [
+    2568,
+    2568
+   ]
+  }
+ },
+ "movil-tiles0": {
+  "corridas": [
+   3,
+   3
+  ],
+  "cpu_ajena_mediana": [
+   0,
+   0
+  ],
+  "descarga_total_MB": {
+   "A": 8.9,
+   "B": 7.09,
+   "pct": -20.34,
+   "rangoA": [
+    8.9,
+    8.9
+   ],
+   "rangoB": [
+    7.09,
+    7.09
+   ]
+  },
+  "peticiones": {
+   "A": 75,
+   "B": 72,
+   "pct": -4.0,
+   "rangoA": [
+    75,
+    75
+   ],
+   "rangoB": [
+    72,
+    72
+   ]
+  },
+  "primer_cuadro_s": {
+   "A": 14.0,
+   "B": 11.7,
+   "pct": -16.43,
+   "rangoA": [
+    12.0,
+    30.6
+   ],
+   "rangoB": [
+    11.4,
+    15.2
+   ]
+  },
+  "listo_s": {
+   "A": 71.6,
+   "B": 83.5,
+   "pct": 16.62,
+   "rangoA": [
+    53.2,
+    96.9
+   ],
+   "rangoB": [
+    81.4,
+    85.8
+   ]
+  },
+  "completo_s": {
+   "A": 71.9,
+   "B": 83.9,
+   "pct": 16.69,
+   "rangoA": [
+    53.6,
+    97.2
+   ],
+   "rangoB": [
+    81.8,
+    86.4
+   ]
+  },
+  "cpu_hilo_s": {
+   "A": 38.79,
+   "B": 25.31,
+   "pct": -34.75,
+   "rangoA": [
+    22.56,
+    55.23
+   ],
+   "rangoB": [
+    24.66,
+    25.66
+   ]
+  },
+  "tarea_mas_larga_ms": {
+   "A": 4584,
+   "B": 6450,
+   "pct": 40.71,
+   "rangoA": [
+    2366,
+    6687
+   ],
+   "rangoB": [
+    6312,
+    7264
+   ]
+  },
+  "tbt_s": {
+   "A": 18.6,
+   "B": 25.97,
+   "pct": 39.62,
+   "rangoA": [
+    16.74,
+    22.96
+   ],
+   "rangoB": [
+    25.51,
+    27.29
+   ]
+  },
+  "tareas_mayores_1s": {
+   "A": 4,
+   "B": 6,
+   "pct": 50.0,
+   "rangoA": [
+    4,
+    5
+   ],
+   "rangoB": [
+    5,
+    6
+   ]
+  },
+  "heap_tras_gc_mb": {
+   "A": 609.6,
+   "B": 605.7,
+   "pct": -0.64,
+   "rangoA": [
+    605.8,
+    612.4
+   ],
+   "rangoB": [
+    595.9,
+    608.4
+   ]
+  },
+  "heap_pico_mb": {
+   "A": 1073.0,
+   "B": 1076.9,
+   "pct": 0.36,
+   "rangoA": [
+    999.6,
+    1078.7
+   ],
+   "rangoB": [
+    917.3,
+    1085.2
+   ]
+  },
+  "acuse_toque_p90_ms": {
+   "A": 1339,
+   "B": 820,
+   "pct": -38.76,
+   "rangoA": [
+    1334,
+    67178
+   ],
+   "rangoB": [
+    648,
+    1129
+   ]
+  },
+  "01-general.triangulos": {
+   "A": 5573190,
+   "B": 5573190,
+   "pct": 0.0,
+   "rangoA": [
+    5573190,
+    5598585
+   ],
+   "rangoB": [
+    5573190,
+    5573190
+   ]
+  },
+  "01-general.llamadas": {
+   "A": 308,
+   "B": 308,
+   "pct": 0.0,
+   "rangoA": [
+    308,
+    327
+   ],
+   "rangoB": [
+    308,
+    308
+   ]
+  },
+  "01-general.geometrias": {
+   "A": 1501,
+   "B": 445,
+   "pct": -70.35,
+   "rangoA": [
+    448,
+    1595
+   ],
+   "rangoB": [
+    442,
+    827
+   ]
+  },
+  "02-parque-catedral.triangulos": {
+   "A": 1574959,
+   "B": 1576231,
+   "pct": 0.08,
+   "rangoA": [
+    1574187,
+    1575027
+   ],
+   "rangoB": [
+    1576231,
+    1576231
+   ]
+  },
+  "02-parque-catedral.llamadas": {
+   "A": 192,
+   "B": 192,
+   "pct": 0.0,
+   "rangoA": [
+    190,
+    194
+   ],
+   "rangoB": [
+    192,
+    192
+   ]
+  },
+  "02-parque-catedral.geometrias": {
+   "A": 2016,
+   "B": 1060,
+   "pct": -47.42,
+   "rangoA": [
+    1065,
+    2090
+   ],
+   "rangoB": [
+    1057,
+    1417
+   ]
+  },
+  "08-calle-parque.triangulos": {
+   "A": 2689170,
+   "B": 2688634,
+   "pct": -0.02,
+   "rangoA": [
+    2688051,
+    2690315
+   ],
+   "rangoB": [
+    2686403,
+    2692106
+   ]
+  },
+  "08-calle-parque.llamadas": {
+   "A": 321,
+   "B": 320,
+   "pct": -0.31,
+   "rangoA": [
+    320,
+    322
+   ],
+   "rangoB": [
+    319,
+    322
+   ]
+  },
+  "08-calle-parque.geometrias": {
+   "A": 2033,
+   "B": 1132,
+   "pct": -44.32,
+   "rangoA": [
+    1135,
+    2110
+   ],
+   "rangoB": [
+    1128,
+    1450
+   ]
+  }
+ }
+}

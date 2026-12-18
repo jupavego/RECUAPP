@@ -1,0 +1,34 @@
+{
+ "3d-01-general": {
+  "dif_media": 4.93,
+  "pix_cambian_mas_de_24_pct": 4.48
+ },
+ "3d-02-parque-catedral-veredas": {
+  "dif_media": 0.72,
+  "pix_cambian_mas_de_24_pct": 0.57
+ },
+ "3d-02-parque-catedral": {
+  "dif_media": 0.78,
+  "pix_cambian_mas_de_24_pct": 0.59
+ },
+ "3d-04-peaje-trapiche": {
+  "dif_media": 4.21,
+  "pix_cambian_mas_de_24_pct": 2.97
+ },
+ "3d-05-cantera-veredas": {
+  "dif_media": 3.41,
+  "pix_cambian_mas_de_24_pct": 4.18
+ },
+ "3d-05-cantera": {
+  "dif_media": 3.48,
+  "pix_cambian_mas_de_24_pct": 4.25
+ },
+ "3d-08-calle-parque": {
+  "dif_media": 0.58,
+  "pix_cambian_mas_de_24_pct": 0.76
+ },
+ "inicial": {
+  "dif_media": 4.26,
+  "pix_cambian_mas_de_24_pct": 3.55
+ }
+}

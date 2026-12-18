@@ -1,0 +1,295 @@
+{
+ "meta": {
+  "fecha": "2026-12-17 16:30",
+  "commit": "eff34247+cambios",
+  "dist": "C:/Users/jo/Desktop/JP/RECUAPP/.claude/worktrees/t45-A/dist/browser",
+  "equipo": "DESKTOP-93R810K",
+  "nucleos": 4,
+  "ram_total_mb": 16346,
+  "duracion_total_s": 361
+ },
+ "corridas": [
+  {
+   "plataforma": "movil",
+   "variante": "teselas",
+   "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "tareas_largas": [
+    [
+     40775.8,
+     3213
+    ],
+    [
+     34030.1,
+     870
+    ],
+    [
+     38940.7,
+     806
+    ],
+    [
+     29134.3,
+     442
+    ],
+    [
+     33584.9,
+     435
+    ],
+    [
+     40161.8,
+     401
+    ],
+    [
+     39852,
+     297
+    ],
+    [
+     51049,
+     295
+    ]
+   ],
+   "metricas": {
+    "primer_cuadro_s": 20.5,
+    "listo_s": 30.9,
+    "completo_s": 31.0,
+    "reloj_completo_s": 49.0,
+    "cpu_hilo_s": 11.25,
+    "tarea_mas_larga_ms": 3213,
+    "tbt_s": 8.76,
+    "tareas_mayores_1s": 1,
+    "descarga_total_MB": 6.55,
+    "peticiones": 79,
+    "descarga_datos_teselas_MB": 3.56,
+    "acuse_toque_p90_ms": 10929,
+    "retraso_pagina_toque_p90_ms": 5868.4,
+    "heap_tras_gc_mb": 257.6,
+    "heap_pico_mb": 359.3,
+    "01-general.triangulos": 1767073,
+    "01-general.llamadas": 130,
+    "01-general.cpu_p50_ms": 4.8,
+    "01-general.cpu_p90_ms": 8.8,
+    "01-general.cpu_p95_ms": 9,
+    "01-general.cpu_p99_ms": 9.2,
+    "01-general.cuadro_gl_p50_ms": 2.5,
+    "01-general.geometrias": 176,
+    "02-parque-catedral.triangulos": 2083018,
+    "02-parque-catedral.llamadas": 190,
+    "02-parque-catedral.cpu_p50_ms": 9.6,
+    "02-parque-catedral.cpu_p90_ms": 12.4,
+    "02-parque-catedral.cpu_p95_ms": 12.9,
+    "02-parque-catedral.cpu_p99_ms": 13.8,
+    "02-parque-catedral.cuadro_gl_p50_ms": 5.6,
+    "02-parque-catedral.geometrias": 343,
+    "08-calle-parque.triangulos": 3208719,
+    "08-calle-parque.llamadas": 252,
+    "08-calle-parque.cpu_p50_ms": 10,
+    "08-calle-parque.cpu_p90_ms": 12.4,
+    "08-calle-parque.cpu_p95_ms": 13.3,
+    "08-calle-parque.cpu_p99_ms": 14.2,
+    "08-calle-parque.cuadro_gl_p50_ms": 10.1,
+    "08-calle-parque.geometrias": 486,
+    "pico_chromium_mb": 1502
+   },
+   "entorno": {
+    "cpu_sistema_media_pct": 96.8,
+    "cpu_propia_media_pct": 34.2,
+    "cpu_ajena_media_pct": 62.7,
+    "cpu_ajena_p90_pct": 71.9,
+    "ram_libre_min_mb": 3652,
+    "nucleos": 4,
+    "ram_libre_min_guardian_mb": 3652
+   },
+   "consola": [
+    "[error] TypeError: Cannot read properties of undefined (reading '1')\n    at f.desdeDeltas (http://127.0.0.1:4349/chunk-YFZALWIF.js:490:79558)\n    at mi.cajasDesdeTechos (http://127.0.0.1:4349/chunk-YFZALWIF.j"
+   ],
+   "duracion_s": 145
+  },
+  {
+   "plataforma": "movil",
+   "variante": "teselas",
+   "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "tareas_largas": [
+    [
+     21969.6,
+     1348
+    ],
+    [
+     13665.5,
+     817
+    ],
+    [
+     23507.8,
+     723
+    ],
+    [
+     13193.8,
+     447
+    ],
+    [
+     9371,
+     445
+    ],
+    [
+     5903.3,
+     405
+    ],
+    [
+     21221.2,
+     381
+    ],
+    [
+     20852.5,
+     327
+    ]
+   ],
+   "metricas": {
+    "primer_cuadro_s": 8.6,
+    "listo_s": 19.0,
+    "completo_s": 19.3,
+    "reloj_completo_s": 26.3,
+    "cpu_hilo_s": 8.16,
+    "tarea_mas_larga_ms": 1348,
+    "tbt_s": 7.67,
+    "tareas_mayores_1s": 1,
+    "descarga_total_MB": 6.55,
+    "peticiones": 79,
+    "descarga_datos_teselas_MB": 3.56,
+    "acuse_toque_p90_ms": 3672,
+    "retraso_pagina_toque_p90_ms": 1071.3,
+    "heap_tras_gc_mb": 266.9,
+    "heap_pico_mb": 361.9,
+    "01-general.triangulos": 1795781,
+    "01-general.llamadas": 151,
+    "01-general.cpu_p50_ms": 5.9,
+    "01-general.cpu_p90_ms": 8.6,
+    "01-general.cpu_p95_ms": 8.8,
+    "01-general.cpu_p99_ms": 9.2,
+    "01-general.cuadro_gl_p50_ms": 4.3,
+    "01-general.geometrias": 176,
+    "02-parque-catedral.triangulos": 2084026,
+    "02-parque-catedral.llamadas": 190,
+    "02-parque-catedral.cpu_p50_ms": 9.7,
+    "02-parque-catedral.cpu_p90_ms": 13,
+    "02-parque-catedral.cpu_p95_ms": 13.3,
+    "02-parque-catedral.cpu_p99_ms": 14.6,
+    "02-parque-catedral.cuadro_gl_p50_ms": 10.5,
+    "02-parque-catedral.geometrias": 343,
+    "08-calle-parque.triangulos": 3215650,
+    "08-calle-parque.llamadas": 255,
+    "08-calle-parque.cpu_p50_ms": 7,
+    "08-calle-parque.cpu_p90_ms": 10.8,
+    "08-calle-parque.cpu_p95_ms": 11.8,
+    "08-calle-parque.cpu_p99_ms": 25.5,
+    "08-calle-parque.cuadro_gl_p50_ms": 7.8,
+    "08-calle-parque.geometrias": 489,
+    "pico_chromium_mb": 1623
+   },
+   "entorno": {
+    "cpu_sistema_media_pct": 93.7,
+    "cpu_propia_media_pct": 36.0,
+    "cpu_ajena_media_pct": 57.7,
+    "cpu_ajena_p90_pct": 67.8,
+    "ram_libre_min_mb": 3952,
+    "nucleos": 4,
+    "ram_libre_min_guardian_mb": 3952
+   },
+   "consola": [
+    "[error] TypeError: Cannot read properties of undefined (reading '1')\n    at f.desdeDeltas (http://127.0.0.1:4349/chunk-YFZALWIF.js:490:79558)\n    at mi.cajasDesdeTechos (http://127.0.0.1:4349/chunk-YFZALWIF.j"
+   ],
+   "duracion_s": 102
+  },
+  {
+   "plataforma": "movil",
+   "variante": "teselas",
+   "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "tareas_largas": [
+    [
+     13767,
+     889
+    ],
+    [
+     18555.5,
+     820
+    ],
+    [
+     5873.9,
+     612
+    ],
+    [
+     19834.4,
+     500
+    ],
+    [
+     20457.8,
+     479
+    ],
+    [
+     13121,
+     416
+    ],
+    [
+     21244.9,
+     403
+    ],
+    [
+     9351.2,
+     373
+    ]
+   ],
+   "metricas": {
+    "primer_cuadro_s": 8.8,
+    "listo_s": 16.6,
+    "completo_s": 16.7,
+    "reloj_completo_s": 23.2,
+    "cpu_hilo_s": 7.75,
+    "tarea_mas_larga_ms": 889,
+    "tbt_s": 6.24,
+    "tareas_mayores_1s": 0,
+    "descarga_total_MB": 6.55,
+    "peticiones": 79,
+    "descarga_datos_teselas_MB": 3.56,
+    "acuse_toque_p90_ms": 1741,
+    "retraso_pagina_toque_p90_ms": 1201.7,
+    "heap_tras_gc_mb": 257.2,
+    "heap_pico_mb": 320.6,
+    "01-general.triangulos": 1795773,
+    "01-general.llamadas": 147,
+    "01-general.cpu_p50_ms": 7,
+    "01-general.cpu_p90_ms": 10.4,
+    "01-general.cpu_p95_ms": 10.8,
+    "01-general.cpu_p99_ms": 11.2,
+    "01-general.cuadro_gl_p50_ms": 7.8,
+    "01-general.geometrias": 176,
+    "02-parque-catedral.triangulos": 2082546,
+    "02-parque-catedral.llamadas": 192,
+    "02-parque-catedral.cpu_p50_ms": 6.9,
+    "02-parque-catedral.cpu_p90_ms": 10.5,
+    "02-parque-catedral.cpu_p95_ms": 11.5,
+    "02-parque-catedral.cpu_p99_ms": 14,
+    "02-parque-catedral.cuadro_gl_p50_ms": 5.3,
+    "02-parque-catedral.geometrias": 345,
+    "08-calle-parque.triangulos": 3210659,
+    "08-calle-parque.llamadas": 254,
+    "08-calle-parque.cpu_p50_ms": 11.1,
+    "08-calle-parque.cpu_p90_ms": 13.7,
+    "08-calle-parque.cpu_p95_ms": 13.8,
+    "08-calle-parque.cpu_p99_ms": 15,
+    "08-calle-parque.cuadro_gl_p50_ms": 10.6,
+    "08-calle-parque.geometrias": 487,
+    "pico_chromium_mb": 1596
+   },
+   "entorno": {
+    "cpu_sistema_media_pct": 97.2,
+    "cpu_propia_media_pct": 35.8,
+    "cpu_ajena_media_pct": 61.4,
+    "cpu_ajena_p90_pct": 67.8,
+    "ram_libre_min_mb": 3529,
+    "nucleos": 4,
+    "ram_libre_min_guardian_mb": 3491
+   },
+   "consola": [
+    "[error] TypeError: Cannot read properties of undefined (reading '1')\n    at f.desdeDeltas (http://127.0.0.1:4349/chunk-YFZALWIF.js:490:79558)\n    at mi.cajasDesdeTechos (http://127.0.0.1:4349/chunk-YFZALWIF.j"
+   ],
+   "duracion_s": 113
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "medianas": {
+  "cpu x1": {
+   "jpg": {
+    "total_ms": 224.4,
+    "mediana_ms": 4.7,
+    "tareas_largas": 0,
+    "tareas_largas_ms": 0,
+    "bytes": 2118825,
+    "rondas": 3
+   },
+   "avif": {
+    "total_ms": 202.6,
+    "mediana_ms": 4.1,
+    "tareas_largas": 0,
+    "tareas_largas_ms": 0,
+    "bytes": 1077407,
+    "rondas": 3
+   }
+  },
+  "cpu x4": {
+   "jpg": {
+    "total_ms": 279.3,
+    "mediana_ms": 5.7,
+    "tareas_largas": 0,
+    "tareas_largas_ms": 0,
+    "bytes": 2118825,
+    "rondas": 3
+   },
+   "avif": {
+    "total_ms": 243,
+    "mediana_ms": 4.7,
+    "tareas_largas": 0,
+    "tareas_largas_ms": 0,
+    "bytes": 1077407,
+    "rondas": 3
+   }
+  }
+ },
+ "rondas": {
+  "cpu x1": {
+   "jpg": [
+    {
+     "total_ms": 224.40000000596046,
+     "mediana_ms": 4.699999988079071,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 2118825
+    },
+    {
+     "total_ms": 216.2999999821186,
+     "mediana_ms": 4.5,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 2118825
+    },
+    {
+     "total_ms": 227.7999999821186,
+     "mediana_ms": 4.699999988079071,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 2118825
+    }
+   ],
+   "avif": [
+    {
+     "total_ms": 264.89999997615814,
+     "mediana_ms": 4.4000000059604645,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 1077407
+    },
+    {
+     "total_ms": 201.19999998807907,
+     "mediana_ms": 4.0999999940395355,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 1077407
+    },
+    {
+     "total_ms": 202.60000002384186,
+     "mediana_ms": 4.0999999940395355,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 1077407
+    }
+   ]
+  },
+  "cpu x4": {
+   "jpg": [
+    {
+     "total_ms": 276.40000000596046,
+     "mediana_ms": 5.5,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 2118825
+    },
+    {
+     "total_ms": 316.7000000178814,
+     "mediana_ms": 6.300000011920929,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 2118825
+    },
+    {
+     "total_ms": 279.2999999821186,
+     "mediana_ms": 5.699999988079071,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 2118825
+    }
+   ],
+   "avif": [
+    {
+     "total_ms": 236.69999998807907,
+     "mediana_ms": 4.5,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 1077407
+    },
+    {
+     "total_ms": 260.10000002384186,
+     "mediana_ms": 4.899999976158142,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 1077407
+    },
+    {
+     "total_ms": 243,
+     "mediana_ms": 4.700000017881393,
+     "tareas_largas": 0,
+     "tareas_largas_ms": 0,
+     "bytes": 1077407
+    }
+   ]
+  }
+ }
+}

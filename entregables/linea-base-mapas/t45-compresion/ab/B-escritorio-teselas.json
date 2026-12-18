@@ -1,0 +1,409 @@
+{
+ "meta": {
+  "fecha": "2026-12-17 16:19",
+  "commit": "eff34247+cambios",
+  "dist": "C:/Users/jo/Desktop/JP/RECUAPP/.claude/worktrees/t45-B/dist/browser",
+  "equipo": "DESKTOP-93R810K",
+  "nucleos": 4,
+  "ram_total_mb": 16346,
+  "duracion_total_s": 434
+ },
+ "corridas": [
+  {
+   "plataforma": "escritorio",
+   "variante": "teselas",
+   "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "tareas_largas": [
+    [
+     5378.3,
+     641
+    ],
+    [
+     8802.3,
+     489
+    ],
+    [
+     1891.6,
+     450
+    ],
+    [
+     11298.8,
+     347
+    ],
+    [
+     9979.6,
+     315
+    ],
+    [
+     5068.9,
+     304
+    ],
+    [
+     9481.1,
+     298
+    ],
+    [
+     12751,
+     289
+    ]
+   ],
+   "metricas": {
+    "primer_cuadro_s": 4.1,
+    "listo_s": 9.3,
+    "completo_s": 9.8,
+    "reloj_completo_s": 11.7,
+    "cpu_hilo_s": 6.84,
+    "tarea_mas_larga_ms": 641,
+    "tbt_s": 4.1,
+    "tareas_mayores_1s": 0,
+    "descarga_total_MB": 4.83,
+    "peticiones": 83,
+    "descarga_datos_teselas_MB": 3.65,
+    "heap_tras_gc_mb": 256.4,
+    "heap_pico_mb": 312.1,
+    "01-general.triangulos": 2619111,
+    "01-general.llamadas": 199,
+    "01-general.cpu_p50_ms": 2.9,
+    "01-general.cpu_p90_ms": 4.3,
+    "01-general.cpu_p95_ms": 4.7,
+    "01-general.cpu_p99_ms": 7.8,
+    "01-general.cuadro_gl_p50_ms": 4.3,
+    "01-general.geometrias": 199,
+    "02-parque-catedral.triangulos": 2562499,
+    "02-parque-catedral.llamadas": 282,
+    "02-parque-catedral.cpu_p50_ms": 4,
+    "02-parque-catedral.cpu_p90_ms": 5.3,
+    "02-parque-catedral.cpu_p95_ms": 6.2,
+    "02-parque-catedral.cpu_p99_ms": 7.9,
+    "02-parque-catedral.cuadro_gl_p50_ms": 3.3,
+    "02-parque-catedral.geometrias": 487,
+    "03-la-holanda.triangulos": 821823,
+    "03-la-holanda.llamadas": 154,
+    "03-la-holanda.cpu_p50_ms": 2.9,
+    "03-la-holanda.cpu_p90_ms": 4.2,
+    "03-la-holanda.cpu_p95_ms": 5,
+    "03-la-holanda.cpu_p99_ms": 9.4,
+    "03-la-holanda.cuadro_gl_p50_ms": 2.7,
+    "03-la-holanda.geometrias": 433,
+    "04-peaje-trapiche.triangulos": 2571427,
+    "04-peaje-trapiche.llamadas": 308,
+    "04-peaje-trapiche.cpu_p50_ms": 4.4,
+    "04-peaje-trapiche.cpu_p90_ms": 5.7,
+    "04-peaje-trapiche.cpu_p95_ms": 6.7,
+    "04-peaje-trapiche.cpu_p99_ms": 8.6,
+    "04-peaje-trapiche.cuadro_gl_p50_ms": 4.1,
+    "04-peaje-trapiche.geometrias": 722,
+    "05-cantera.triangulos": 3378315,
+    "05-cantera.llamadas": 289,
+    "05-cantera.cpu_p50_ms": 5.1,
+    "05-cantera.cpu_p90_ms": 8.1,
+    "05-cantera.cpu_p95_ms": 8.2,
+    "05-cantera.cpu_p99_ms": 12,
+    "05-cantera.cuadro_gl_p50_ms": 3.7,
+    "05-cantera.geometrias": 758,
+    "06-vereda-alta-el-yarumo.triangulos": 865441,
+    "06-vereda-alta-el-yarumo.llamadas": 243,
+    "06-vereda-alta-el-yarumo.cpu_p50_ms": 3.3,
+    "06-vereda-alta-el-yarumo.cpu_p90_ms": 4.8,
+    "06-vereda-alta-el-yarumo.cpu_p95_ms": 5.4,
+    "06-vereda-alta-el-yarumo.cpu_p99_ms": 7.4,
+    "06-vereda-alta-el-yarumo.cuadro_gl_p50_ms": 3.3,
+    "06-vereda-alta-el-yarumo.geometrias": 752,
+    "08-calle-parque.triangulos": 5875266,
+    "08-calle-parque.llamadas": 511,
+    "08-calle-parque.cpu_p50_ms": 5.3,
+    "08-calle-parque.cpu_p90_ms": 22.5,
+    "08-calle-parque.cpu_p95_ms": 23.6,
+    "08-calle-parque.cpu_p99_ms": 41.1,
+    "08-calle-parque.cuadro_gl_p50_ms": 23,
+    "08-calle-parque.geometrias": 1030,
+    "07-noche-cabecera.triangulos": 3840528,
+    "07-noche-cabecera.llamadas": 361,
+    "07-noche-cabecera.cpu_p50_ms": 4.4,
+    "07-noche-cabecera.cpu_p90_ms": 5.9,
+    "07-noche-cabecera.cpu_p95_ms": 6.2,
+    "07-noche-cabecera.cpu_p99_ms": 11.1,
+    "07-noche-cabecera.cuadro_gl_p50_ms": 4.4,
+    "07-noche-cabecera.geometrias": 988,
+    "pico_chromium_mb": 1961
+   },
+   "entorno": {
+    "cpu_sistema_media_pct": 87.8,
+    "cpu_propia_media_pct": 22.7,
+    "cpu_ajena_media_pct": 65.1,
+    "cpu_ajena_p90_pct": 79.3,
+    "ram_libre_min_mb": 1957,
+    "nucleos": 4,
+    "ram_libre_min_guardian_mb": 1976
+   },
+   "consola": [
+    "[error] TypeError: Cannot read properties of undefined (reading '1')\n    at f.desdeDeltas (http://127.0.0.1:4349/chunk-YFZALWIF.js:490:79558)\n    at mi.cajasDesdeTechos (http://127.0.0.1:4349/chunk-YFZALWIF.j"
+   ],
+   "duracion_s": 141
+  },
+  {
+   "plataforma": "escritorio",
+   "variante": "teselas",
+   "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "tareas_largas": [
+    [
+     6987.3,
+     677
+    ],
+    [
+     11710.4,
+     605
+    ],
+    [
+     3899.7,
+     593
+    ],
+    [
+     10208.7,
+     513
+    ],
+    [
+     12350.3,
+     497
+    ],
+    [
+     6455.8,
+     405
+    ],
+    [
+     11319.1,
+     326
+    ],
+    [
+     14516.7,
+     302
+    ]
+   ],
+   "metricas": {
+    "primer_cuadro_s": 5.8,
+    "listo_s": 11.4,
+    "completo_s": 11.6,
+    "reloj_completo_s": 13.6,
+    "cpu_hilo_s": 6.8,
+    "tarea_mas_larga_ms": 677,
+    "tbt_s": 4.97,
+    "tareas_mayores_1s": 0,
+    "descarga_total_MB": 4.83,
+    "peticiones": 83,
+    "descarga_datos_teselas_MB": 3.65,
+    "heap_tras_gc_mb": 256.6,
+    "heap_pico_mb": 320.6,
+    "01-general.triangulos": 2619111,
+    "01-general.llamadas": 199,
+    "01-general.cpu_p50_ms": 2.7,
+    "01-general.cpu_p90_ms": 4,
+    "01-general.cpu_p95_ms": 4.2,
+    "01-general.cpu_p99_ms": 5.6,
+    "01-general.cuadro_gl_p50_ms": 3.7,
+    "01-general.geometrias": 199,
+    "02-parque-catedral.triangulos": 2563979,
+    "02-parque-catedral.llamadas": 282,
+    "02-parque-catedral.cpu_p50_ms": 4,
+    "02-parque-catedral.cpu_p90_ms": 5.6,
+    "02-parque-catedral.cpu_p95_ms": 6,
+    "02-parque-catedral.cpu_p99_ms": 10.2,
+    "02-parque-catedral.cuadro_gl_p50_ms": 3.6,
+    "02-parque-catedral.geometrias": 487,
+    "03-la-holanda.triangulos": 821823,
+    "03-la-holanda.llamadas": 154,
+    "03-la-holanda.cpu_p50_ms": 2.3,
+    "03-la-holanda.cpu_p90_ms": 3.7,
+    "03-la-holanda.cpu_p95_ms": 4.5,
+    "03-la-holanda.cpu_p99_ms": 6,
+    "03-la-holanda.cuadro_gl_p50_ms": 2.3,
+    "03-la-holanda.geometrias": 437,
+    "04-peaje-trapiche.triangulos": 2569531,
+    "04-peaje-trapiche.llamadas": 309,
+    "04-peaje-trapiche.cpu_p50_ms": 4.2,
+    "04-peaje-trapiche.cpu_p90_ms": 5.9,
+    "04-peaje-trapiche.cpu_p95_ms": 7,
+    "04-peaje-trapiche.cpu_p99_ms": 9.9,
+    "04-peaje-trapiche.cuadro_gl_p50_ms": 3.8,
+    "04-peaje-trapiche.geometrias": 722,
+    "05-cantera.triangulos": 3381710,
+    "05-cantera.llamadas": 290,
+    "05-cantera.cpu_p50_ms": 5,
+    "05-cantera.cpu_p90_ms": 7.1,
+    "05-cantera.cpu_p95_ms": 8.2,
+    "05-cantera.cpu_p99_ms": 11.1,
+    "05-cantera.cuadro_gl_p50_ms": 3.9,
+    "05-cantera.geometrias": 758,
+    "06-vereda-alta-el-yarumo.triangulos": 865441,
+    "06-vereda-alta-el-yarumo.llamadas": 243,
+    "06-vereda-alta-el-yarumo.cpu_p50_ms": 3.3,
+    "06-vereda-alta-el-yarumo.cpu_p90_ms": 4.6,
+    "06-vereda-alta-el-yarumo.cpu_p95_ms": 5.1,
+    "06-vereda-alta-el-yarumo.cpu_p99_ms": 6.8,
+    "06-vereda-alta-el-yarumo.cuadro_gl_p50_ms": 3.7,
+    "06-vereda-alta-el-yarumo.geometrias": 752,
+    "08-calle-parque.triangulos": 5869442,
+    "08-calle-parque.llamadas": 511,
+    "08-calle-parque.cpu_p50_ms": 5.8,
+    "08-calle-parque.cpu_p90_ms": 21.6,
+    "08-calle-parque.cpu_p95_ms": 24.1,
+    "08-calle-parque.cpu_p99_ms": 39.2,
+    "08-calle-parque.cuadro_gl_p50_ms": 22.7,
+    "08-calle-parque.geometrias": 1031,
+    "07-noche-cabecera.triangulos": 3840576,
+    "07-noche-cabecera.llamadas": 361,
+    "07-noche-cabecera.cpu_p50_ms": 4.4,
+    "07-noche-cabecera.cpu_p90_ms": 5.8,
+    "07-noche-cabecera.cpu_p95_ms": 6.1,
+    "07-noche-cabecera.cpu_p99_ms": 7.9,
+    "07-noche-cabecera.cuadro_gl_p50_ms": 4,
+    "07-noche-cabecera.geometrias": 989,
+    "pico_chromium_mb": 2217
+   },
+   "entorno": {
+    "cpu_sistema_media_pct": 89.4,
+    "cpu_propia_media_pct": 21.2,
+    "cpu_ajena_media_pct": 68.3,
+    "cpu_ajena_p90_pct": 80.4,
+    "ram_libre_min_mb": 1887,
+    "nucleos": 4,
+    "ram_libre_min_guardian_mb": 1887
+   },
+   "consola": [
+    "[error] TypeError: Cannot read properties of undefined (reading '1')\n    at f.desdeDeltas (http://127.0.0.1:4349/chunk-YFZALWIF.js:490:79558)\n    at mi.cajasDesdeTechos (http://127.0.0.1:4349/chunk-YFZALWIF.j"
+   ],
+   "duracion_s": 156
+  },
+  {
+   "plataforma": "escritorio",
+   "variante": "teselas",
+   "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "tareas_largas": [
+    [
+     4407.3,
+     647
+    ],
+    [
+     8938.5,
+     622
+    ],
+    [
+     7804.9,
+     483
+    ],
+    [
+     9885.5,
+     473
+    ],
+    [
+     3987,
+     413
+    ],
+    [
+     9598.5,
+     260
+    ],
+    [
+     8503.1,
+     258
+    ],
+    [
+     2179.5,
+     226
+    ]
+   ],
+   "metricas": {
+    "primer_cuadro_s": 3.5,
+    "listo_s": 9.2,
+    "completo_s": 9.4,
+    "reloj_completo_s": 12.5,
+    "cpu_hilo_s": 7.24,
+    "tarea_mas_larga_ms": 647,
+    "tbt_s": 4.11,
+    "tareas_mayores_1s": 0,
+    "descarga_total_MB": 4.83,
+    "peticiones": 83,
+    "descarga_datos_teselas_MB": 3.65,
+    "heap_tras_gc_mb": 256.6,
+    "heap_pico_mb": 312.4,
+    "01-general.triangulos": 2619111,
+    "01-general.llamadas": 199,
+    "01-general.cpu_p50_ms": 2.7,
+    "01-general.cpu_p90_ms": 3.8,
+    "01-general.cpu_p95_ms": 4.3,
+    "01-general.cpu_p99_ms": 5.5,
+    "01-general.cuadro_gl_p50_ms": 2.5,
+    "01-general.geometrias": 199,
+    "02-parque-catedral.triangulos": 2563043,
+    "02-parque-catedral.llamadas": 282,
+    "02-parque-catedral.cpu_p50_ms": 3.8,
+    "02-parque-catedral.cpu_p90_ms": 5.1,
+    "02-parque-catedral.cpu_p95_ms": 5.6,
+    "02-parque-catedral.cpu_p99_ms": 7.7,
+    "02-parque-catedral.cuadro_gl_p50_ms": 4.2,
+    "02-parque-catedral.geometrias": 468,
+    "03-la-holanda.triangulos": 821823,
+    "03-la-holanda.llamadas": 154,
+    "03-la-holanda.cpu_p50_ms": 2.3,
+    "03-la-holanda.cpu_p90_ms": 3.1,
+    "03-la-holanda.cpu_p95_ms": 3.4,
+    "03-la-holanda.cpu_p99_ms": 3.8,
+    "03-la-holanda.cuadro_gl_p50_ms": 2.8,
+    "03-la-holanda.geometrias": 437,
+    "04-peaje-trapiche.triangulos": 2568487,
+    "04-peaje-trapiche.llamadas": 307,
+    "04-peaje-trapiche.cpu_p50_ms": 3.9,
+    "04-peaje-trapiche.cpu_p90_ms": 5.2,
+    "04-peaje-trapiche.cpu_p95_ms": 6,
+    "04-peaje-trapiche.cpu_p99_ms": 8.1,
+    "04-peaje-trapiche.cuadro_gl_p50_ms": 3.3,
+    "04-peaje-trapiche.geometrias": 740,
+    "05-cantera.triangulos": 3378339,
+    "05-cantera.llamadas": 289,
+    "05-cantera.cpu_p50_ms": 4.5,
+    "05-cantera.cpu_p90_ms": 6.4,
+    "05-cantera.cpu_p95_ms": 7.3,
+    "05-cantera.cpu_p99_ms": 9.2,
+    "05-cantera.cuadro_gl_p50_ms": 3.5,
+    "05-cantera.geometrias": 776,
+    "06-vereda-alta-el-yarumo.triangulos": 865441,
+    "06-vereda-alta-el-yarumo.llamadas": 243,
+    "06-vereda-alta-el-yarumo.cpu_p50_ms": 3.4,
+    "06-vereda-alta-el-yarumo.cpu_p90_ms": 5,
+    "06-vereda-alta-el-yarumo.cpu_p95_ms": 5.4,
+    "06-vereda-alta-el-yarumo.cpu_p99_ms": 9.5,
+    "06-vereda-alta-el-yarumo.cuadro_gl_p50_ms": 3.4,
+    "06-vereda-alta-el-yarumo.geometrias": 752,
+    "08-calle-parque.triangulos": 5874842,
+    "08-calle-parque.llamadas": 511,
+    "08-calle-parque.cpu_p50_ms": 5.8,
+    "08-calle-parque.cpu_p90_ms": 22.5,
+    "08-calle-parque.cpu_p95_ms": 24.4,
+    "08-calle-parque.cpu_p99_ms": 44.7,
+    "08-calle-parque.cuadro_gl_p50_ms": 24.1,
+    "08-calle-parque.geometrias": 1030,
+    "07-noche-cabecera.triangulos": 3840552,
+    "07-noche-cabecera.llamadas": 361,
+    "07-noche-cabecera.cpu_p50_ms": 4.5,
+    "07-noche-cabecera.cpu_p90_ms": 6,
+    "07-noche-cabecera.cpu_p95_ms": 6.9,
+    "07-noche-cabecera.cpu_p99_ms": 8.4,
+    "07-noche-cabecera.cuadro_gl_p50_ms": 4.4,
+    "07-noche-cabecera.geometrias": 988,
+    "pico_chromium_mb": 1977
+   },
+   "entorno": {
+    "cpu_sistema_media_pct": 91.1,
+    "cpu_propia_media_pct": 21.7,
+    "cpu_ajena_media_pct": 69.4,
+    "cpu_ajena_p90_pct": 80.6,
+    "ram_libre_min_mb": 2301,
+    "nucleos": 4,
+    "ram_libre_min_guardian_mb": 2273
+   },
+   "consola": [
+    "[error] TypeError: Cannot read properties of undefined (reading '1')\n    at f.desdeDeltas (http://127.0.0.1:4349/chunk-YFZALWIF.js:490:79558)\n    at mi.cajasDesdeTechos (http://127.0.0.1:4349/chunk-YFZALWIF.j"
+   ],
+   "duracion_s": 136
+  }
+ ]
+}

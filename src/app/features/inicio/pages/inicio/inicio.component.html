@@ -11,7 +11,7 @@
 <div class="bg" aria-hidden="true">
   <div class="cam">
     @for (e of escenas; track e.id; let k = $index) {
-      <img class="cp" [class.on]="escena() === k" [src]="e.f" alt="" [attr.fetchpriority]="k === 0 ? 'high' : 'low'" [attr.loading]="k === 0 ? 'eager' : 'lazy'" decoding="async" draggable="false">
+      <img class="cp" [class.on]="escena() === k" [attr.src]="pedidas().has(k) ? e.f : null" alt="" [attr.fetchpriority]="k === 0 ? 'high' : 'low'" [attr.loading]="k === 0 ? 'eager' : 'lazy'" decoding="async" draggable="false">
     }
   </div>
   <div class="velo"></div>

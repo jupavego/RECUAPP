@@ -58,10 +58,10 @@ const VERBOS: Verbo[] = [
 
 /** Escenas del fondo (capturas del visor 3D en public/img/portada): cada una mira el municipio desde un ángulo y con capas distintas. */
 const ESCENAS: Escena[] = [
-  { id: 'instituciones', n: 'Instituciones', f: '/img/portada/instituciones.jpg', t: 'Educación, cultura, salud, turismo, deporte, justicia y patrimonio.' },
-  { id: 'industrias', n: 'Industrias', f: '/img/portada/industrias.jpg', t: 'Empresas con fuentes fijas de emisión, según Corantioquia 2021. Vista a lo largo del valle.' },
-  { id: 'agua', n: 'Agua', f: '/img/portada/agua.jpg', t: 'Ríos y quebradas, bocatomas, tratamiento, tanques y PTAR. Vista sobre el cauce del río.' },
-  { id: 'zonas', n: 'Zonas', f: '/img/portada/zonas.jpg', t: 'Veredas y cabecera con sus nombres y límites. Panorámica del municipio entero.' },
+  { id: 'instituciones', n: 'Instituciones', f: '/img/portada/instituciones.avif', t: 'Educación, cultura, salud, turismo, deporte, justicia y patrimonio.' },
+  { id: 'industrias', n: 'Industrias', f: '/img/portada/industrias.avif', t: 'Empresas con fuentes fijas de emisión, según Corantioquia 2021. Vista a lo largo del valle.' },
+  { id: 'agua', n: 'Agua', f: '/img/portada/agua.avif', t: 'Ríos y quebradas, bocatomas, tratamiento, tanques y PTAR. Vista sobre el cauce del río.' },
+  { id: 'zonas', n: 'Zonas', f: '/img/portada/zonas.avif', t: 'Veredas y cabecera con sus nombres y límites. Panorámica del municipio entero.' },
 ];
 
 /** años que recorre la cápsula de población */
@@ -92,6 +92,8 @@ export class InicioComponent implements OnInit, AfterViewInit {
   /** escena del fondo y si la portada está a la vista (fuera de pantalla la deriva se detiene) */
   readonly escenas = ESCENAS;
   readonly escena = signal(0);
+  /** T45 · tomas ya pedidas: solo la primera baja con la página (AVIF); las demás, cuando alguien elige una escena */
+  readonly pedidas = signal<ReadonlySet<number>>(new Set([0]));
   readonly heroVisible = signal(true);
 
   /** vista con la rueda activa (mapas, pueblo o catálogo): se activa con un clic y se suelta al salir el ratón */
@@ -121,7 +123,10 @@ export class InicioComponent implements OnInit, AfterViewInit {
     el.scrollIntoView({ block: 'start', behavior: this.poco ? 'auto' : 'smooth' });
   }
 
-  elegirEscena(k: number): void { this.escena.set(k); }
+  elegirEscena(k: number): void {
+    this.escena.set(k);
+    if (this.pedidas().size < ESCENAS.length) this.pedidas.set(new Set(ESCENAS.keys()));   // la primera vez se piden todas
+  }
 
   // ── bienvenida: número de visitante ─────────────────────────────────────────
   /** 0 = aún nadie ha contado (solo pasa antes de la primera visita real): la cápsula solo da la bienvenida */
