@@ -405,6 +405,7 @@ export class CapaTeselas3d {
       if (grupo === 'edificios' || grupo === 'árboles' || grupo === 'equipamientos') this.sombraDeCerca.add(m);
       if (grupo === 'equipamientos') {
         this.equipMallas.add(m); m.visible = this.equipDecidido && this.equipLeyenda;
+        this.corregirNormales(m);
       }
       const im = m as THREE.InstancedMesh;
       if (im.isInstancedMesh && im.instanceColor && im.instanceColor.itemSize !== 3) {
@@ -456,6 +457,25 @@ export class CapaTeselas3d {
     const hit = rayo.intersectObject(this.tiles.group, true).find(h => this.equipMallas.has(h.object as THREE.Mesh) && h.face && rasgosDe(h.object as THREE.Mesh));
     if (!hit || !hit.face) return null;
     return { i: rasgosDe(hit.object as THREE.Mesh)![hit.face.a], distancia: hit.distance, punto: hit.point };
+  }
+
+  /**
+   * T46 · La cuantización de posiciones deja una escala de nodo distinta en cada eje (p. ej. 0,1 · 0,05 · 0,1) y three lleva las normales al mundo con la
+   * inversa traspuesta de esa escala: las normales guardadas en metros reales se tuercen en toda cara que no esté alineada con un eje (paredes giradas,
+   * losas con borde, cilindros) y la luz sale distinta de la malla armada en el navegador. Se guardan ya premultiplicadas por la escala (n' ∝ s·n): al
+   * aplicarles la inversa traspuesta vuelven a ser las verdaderas. Cuesta una pasada por los vértices de cada malla.
+   */
+  private corregirNormales(m: THREE.Mesh): void {
+    const N = m.geometry.getAttribute('normal');
+    if (!N) return;
+    const s = new THREE.Vector3().setFromMatrixScale(m.matrix);
+    if (Math.max(s.x, s.y, s.z) / Math.min(s.x, s.y, s.z) < 1.001) return;
+    const f = new Float32Array(N.count * 3);
+    for (let i = 0; i < N.count; i++) {
+      const x = N.getX(i) * s.x, y = N.getY(i) * s.y, z = N.getZ(i) * s.z, l = Math.hypot(x, y, z) || 1;
+      f[i * 3] = x / l; f[i * 3 + 1] = y / l; f[i * 3 + 2] = z / l;
+    }
+    m.geometry.setAttribute('normal', new THREE.BufferAttribute(f, 3));
   }
 
   /** La app usó la ubicación precalculada de los equipamientos: se dibujan los horneados (si no, quedan ocultos y la app arma los suyos). */
