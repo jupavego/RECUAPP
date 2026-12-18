@@ -28,6 +28,14 @@ export interface SitioEquipamiento {
 }
 
 /** Caja redonda de un equipamiento que la cámara no atraviesa: centro, radio, techo y vereda. */
+/**
+ * T46 · Lo que `construir` mide de cada sitio con el terreno (base de la losa, alto del modelo, base compartida del edificio y vereda):
+ * se guarda en public/data/mapa3d/equipamientos-ubicados-<id>.json para no repetir esas cuentas ni armar la malla en el teléfono.
+ * `h` es la altura del terreno en el centro, para comprobar que el terreno no cambió desde el precálculo.
+ */
+export interface ValoresSitio { base: number; alto: number; b: number; id: number; h: number }
+
+/** Caja redonda de un equipamiento que la cámara no atraviesa: centro, radio, techo y vereda. */
 export interface CajaEquipamiento { x: number; z: number; r: number; top: number; id: number }
 
 /** Ladrillo a la vista (catedral): tamaño de cada ladrillo con su junta (m, un poco mayor que el real para que se lea a la distancia del mapa). */
@@ -37,7 +45,7 @@ const LADRILLO_TAM = [0.62, 0.24];
  * Pinta ladrillo a la vista sobre los vértices con `aLadrillo` = 1: hiladas trabadas en coordenadas del mundo (sobre la cara, sin UV),
  * un tono distinto por ladrillo y la junta de mortero clara. De lejos el patrón se funde en el color liso para que no haga muaré.
  */
-function materialConLadrillo(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
+export function materialConLadrillo(m: THREE.MeshStandardMaterial): THREE.MeshStandardMaterial {
   m.onBeforeCompile = shader => {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
@@ -94,6 +102,18 @@ export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Da
   readonly cajas: CajaEquipamiento[] = [];
   /** iconos de los sitios, en su orden; el componente los suma a los demás pines y los cuelga de su capa */
   readonly iconos: Icono[] = [];
+  /** T46: lo medido de cada sitio, en su orden (lo guarda el precálculo) */
+  readonly valores: ValoresSitio[] = [];
+  /** ?tiles=volcar: la malla lleva el índice del sitio en `_rasgo` (así se reconoce al hacer clic en la tesela horneada) */
+  volcado = false;
+  /** T46: con las teselas, la malla viene horneada y esto muestra u oculta sus mallas */
+  mostrarHorneado: ((visible: boolean) => void) | null = null;
+  private matTesela: THREE.MeshStandardMaterial | null = null;
+
+  /** Material de la malla (para las teselas horneadas: el mismo de siempre, con el ladrillo de la catedral). */
+  crearMaterial(): THREE.MeshStandardMaterial {
+    return this.matTesela ??= materialConLadrillo(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
+  }
 
   cargar(http: HttpClient, municipio: number): Observable<DatosEquipamientos> {
     return forkJoin({
@@ -105,7 +125,7 @@ export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Da
   construir(sitios: SitioEquipamiento[] | null, en: EntornoEspacio): void {
     if (!sitios?.length) return;
     const rnd = mulberry32(5150);
-    const geos: THREE.BufferGeometry[] = [], ids: number[] = [], pesos: number[] = [];
+    const geos: THREE.BufferGeometry[] = [], ids: number[] = [], pesos: number[] = [], sitioDe: number[] = [];
     const giro = new THREE.Matrix4();
     const losaColor = new THREE.Color('#9aa0a6');
     const items: ItemAura[] = [];
@@ -138,7 +158,7 @@ export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Da
         geo.setAttribute('aLadrillo', new THREE.BufferAttribute(new Float32Array(cnt).fill(ladrillo ? 1 : 0), 1));
         geo.deleteAttribute('uv');
         geos.push(geo);
-        for (let i = 0; i < cnt; i++) { ids.push(id); pesos.push(peso); }
+        for (let i = 0; i < cnt; i++) { ids.push(id); pesos.push(peso); sitioDe.push(this.inicio.length - 1); }
       };
       if (modelo.losa && sobreVia === null) {                     // losa que se asienta en la ladera
         const prof = base - minimo + 2;
@@ -152,38 +172,59 @@ export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Da
       }
       // una parte de un edificio compartido se apoya en la losa de su sitio (puesto antes) y su icono va sobre su ala, no en el centro
       if (q.sitio === q.n) basesSitio.set(q.n, base);
-      const b = (q.sitio ? basesSitio.get(q.sitio) : undefined) ?? base, cima = q.pin ? b + q.pin.alto : base + alto;
-      if (q.pin) q.pin.base = b;
-      const parteSuelta = !!q.sitio && q.sitio !== q.n;
-      this.cajas.push({ x: q.x, z: q.z, r: q.r, top: parteSuelta ? cima : base + alto, id });
-      const color = CATEGORIA.get(q.datos.p.c)?.color ?? '#ffffff';
-      items.push(q.pin && parteSuelta ? { x: q.x, y: b, z: q.z, radio: q.r + 2, alto: q.pin.alto * 1.15 + 4, color }
-        : { x: q.x, y: base, z: q.z, radio: q.r + 2, alto: alto * 1.15 + 4, color });
-      const icono = crearIcono(q.datos.p.c, color, q.pin?.x ?? q.x, cima, q.pin?.z ?? q.z);
-      icono.ref = { tipo: 'equip', i: items.length - 1 };
-      icono.zona = en.idEn(q.datos.p.lng ?? q.lon, q.datos.p.lat ?? q.lat);
-      this.iconos.push(icono);
+      const b = (q.sitio ? basesSitio.get(q.sitio) : undefined) ?? base;
+      const v = { base, alto, b, id, h: alturas[12] };
+      this.valores.push(v);
+      this.anotar(q, v, items, en);
     }
 
     const geo = mergeGeometries(geos, false);
     geos.forEach(g => g.dispose());
     if (!geo) return;
     this.geo = geo;
-    this.mat = materialConLadrillo(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }));
+    if (this.volcado) geo.setAttribute('_rasgo', new THREE.Float32BufferAttribute(sitioDe, 1));
+    this.mat = this.crearMaterial();
     const malla = new THREE.Mesh(geo, this.mat);
     this.malla = malla;
     malla.castShadow = true;
     malla.receiveShadow = true;
     en.enCapa('equipamientos/edificios públicos', malla);
     en.registrarCapa(geo.getAttribute('position') as THREE.BufferAttribute, ids, pesos);
+    this.armarAuras(items, en);
+  }
+
+  /** Caja, neón e icono de un sitio, con lo medido de él (lo mismo con la malla armada aquí que con la horneada). */
+  private anotar(q: SitioEquipamiento, v: ValoresSitio, items: ItemAura[], en: EntornoEspacio): void {
+    const { base, alto, b, id } = v, cima = q.pin ? b + q.pin.alto : base + alto;
+    if (q.pin) q.pin.base = b;
+    const parteSuelta = !!q.sitio && q.sitio !== q.n;
+    this.cajas.push({ x: q.x, z: q.z, r: q.r, top: parteSuelta ? cima : base + alto, id });
+    const color = CATEGORIA.get(q.datos.p.c)?.color ?? '#ffffff';
+    items.push(q.pin && parteSuelta ? { x: q.x, y: b, z: q.z, radio: q.r + 2, alto: q.pin.alto * 1.15 + 4, color }
+      : { x: q.x, y: base, z: q.z, radio: q.r + 2, alto: alto * 1.15 + 4, color });
+    const icono = crearIcono(q.datos.p.c, color, q.pin?.x ?? q.x, cima, q.pin?.z ?? q.z);
+    icono.ref = { tipo: 'equip', i: items.length - 1 };
+    icono.zona = en.idEn(q.datos.p.lng ?? q.lon, q.datos.p.lat ?? q.lat);
+    this.iconos.push(icono);
+  }
+
+  private armarAuras(items: ItemAura[], en: EntornoEspacio): void {
     this.aura = crearAuras(items);
     this.aura.resaltar(-1);
     en.enCapa('auras/equipamientos', this.aura.grupo);
   }
 
+  /** T46: con la malla horneada en las teselas, solo se arman cajas, neón e iconos con lo medido en el precálculo. */
+  construirHorneado(sitios: SitioEquipamiento[], valores: ValoresSitio[], en: EntornoEspacio): void {
+    const items: ItemAura[] = [];
+    sitios.forEach((q, i) => { this.valores.push(valores[i]); this.anotar(q, valores[i], items, en); });
+    if (items.length) this.armarAuras(items, en);
+  }
+
   /** Muestra u oculta los edificios y su neón (los iconos los gobierna la leyenda del mapa). */
   mostrar(visible: boolean): void {
     if (this.malla) this.malla.visible = visible;
+    this.mostrarHorneado?.(visible);
     if (this.aura) this.aura.grupo.visible = visible;
   }
 

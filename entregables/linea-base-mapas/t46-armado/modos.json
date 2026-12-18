@@ -50,7 +50,7 @@
   "mallasBasicasConColorPorVertice": 9,
   "colorMaterialAgua": "7c7c7c",
   "colorMaterialAceraOrilla": "7c7c7c",
-  "sinLuz": 0.20007996262684158
+  "sinLuz": 0.20007996262684147
  },
  "noche_parque": {
   "anio": 2025,
@@ -63,7 +63,7 @@
   "mallasBasicasConColorPorVertice": 13,
   "colorMaterialAgua": "7c7c7c",
   "colorMaterialAceraOrilla": "7c7c7c",
-  "sinLuz": 0.20007996262684158
+  "sinLuz": 0.20007996262684147
  },
  "conduccion": {
   "conduciendo": true
@@ -79,7 +79,7 @@
   "mallasBasicasConColorPorVertice": 21,
   "colorMaterialAgua": "ededed",
   "colorMaterialAceraOrilla": "ededed",
-  "sinLuz": 0.8499133738209216
+  "sinLuz": 0.8499123356237823
  },
  "consola": []
 }

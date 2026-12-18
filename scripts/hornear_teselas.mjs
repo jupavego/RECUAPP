@@ -74,11 +74,11 @@ const POLITICA = [
   // 2 y 3 sin simplificar (son trazos cortos); las locales, solo en las hojas
   { cintas: 2.5, edificios: 'cajas', fachadas: false, franjas: 'principales', arboles: 'media', giro: false, paso: [0.25, 0.1, 0.25] },
   // T46: los jardines (césped, patios y matas de ~10-30 m) solo desde el nivel 3: a más de ~1,8 km miden menos de 3 píxeles
-  { cintas: 0.6, edificios: 'completo', fachadas: false, franjas: 'principales', arboles: 'media', jardines: true, paso: [0.1, 0.05, 0.1] },
-  { cintas: 0, edificios: 'completo', fachadas: true, franjas: true, arboles: 'cercana', jardines: true },
+  { cintas: 0.6, edificios: 'completo', fachadas: false, franjas: 'principales', arboles: 'media', jardines: true, equipamientos: true, paso: [0.1, 0.05, 0.1] },
+  { cintas: 0, edificios: 'completo', fachadas: true, franjas: true, arboles: 'cercana', jardines: true, equipamientos: true },
 ];
 /** grupos que se hornean (los ríos se vuelcan, pero en T41 la app aún los arma: ver README) */
-const GRUPOS = new Set(['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos']);
+const GRUPOS = new Set(['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos', 'equipamientos']);
 /** T46: de los ríos se hornean el agua, su orilla y los tramos soterrados; los lagos (pocos y con su marco ámbar propio) los arma la app */
 /** T46: rasgo de los vértices que no son una construcción (los jardines que van en la primitiva de los edificios): el filtro del año los deja siempre */
 const SIN_ANIO = 65535;
@@ -471,7 +471,7 @@ async function escribirTesela(nombreBase, mallas, instancias, nivel) {
         if (paso) datos = datos.map(v => (k === 'color' ? Math.min(1, Math.max(0, Math.round(v / paso) * paso)) : Math.round(v / paso) * paso));
         ({ datos, normalizado } = cuantizarAtributo(k, datos));
       }
-      if (k === '_rasgo') for (const r of datos) if (r !== SIN_ANIO) cifras.rasgos.add(r);
+      if (k === '_rasgo' && m.grupo !== 'equipamientos') for (const r of datos) if (r !== SIN_ANIO) cifras.rasgos.add(r);   // los de equipamientos son índices de sitio
       prim.setAttribute(gl, doc.createAccessor(gl).setType(TIPO[a.n]).setArray(datos).setNormalized(normalizado));
     }
     prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(m.vertices < 65536 ? Uint16Array.from(m.indice) : m.indice));
@@ -590,8 +590,9 @@ async function hornear() {
       if (m.grupo === 'aceras' && pol.aceras === false) continue;
       if (m.clave === 'ríos/orilla' && pol.aceras !== false) continue;     // con aceras locales, la orilla va en su primitiva (fusionar)
       if (m.grupo === 'jardines' && !pol.jardines) continue;
+      if (m.grupo === 'equipamientos' && !pol.equipamientos) continue;   // T46: edificios públicos solo desde el nivel 3 (a más de ~1,8 km los marcan su neón y su icono)
       if (m.grupo === 'edificios' && pol.edificios !== 'completo') continue;
-      const cinta = !['edificios', 'fachadas', 'franjas', 'jardines'].includes(m.grupo);   // las rayas no se simplifican: son trazos cortos
+      const cinta = !['edificios', 'fachadas', 'franjas', 'jardines', 'equipamientos'].includes(m.grupo);   // las rayas no se simplifican: son trazos cortos
       const indice = cinta ? simplificar(m, pol.cintas) : m.indice;
       if (indice.length) repartir(contenido, nivel, m, indice);
     }
@@ -677,7 +678,7 @@ function conteosDelVolcado() {
     if (m.tipo === 'malla') {
       const clave = m.clave === 'jardines/tesela' ? 'edificios/tesela' : m.clave === 'ríos/orilla' ? 'aceras/acera local' : m.clave;   // fusionar()
       porClave[clave] = (porClave[clave] ?? 0) + m.indice.cuenta / 3;
-      if (m.atributos._rasgo) for (const r of f32(m.atributos._rasgo.desde, m.atributos._rasgo.cuenta)) rasgos.add(r);
+      if (m.atributos._rasgo && m.grupo !== 'equipamientos') for (const r of f32(m.atributos._rasgo.desde, m.atributos._rasgo.cuenta)) rasgos.add(r);
     } else if (m.nivel === 'cercana') porClave[m.clave] = (porClave[m.clave] ?? 0) + manifiesto.instancias[m.instancias].cuenta;
   }
   return { porClave, rasgos: rasgos.size };
@@ -752,7 +753,7 @@ async function validar() {
             hojas.porClave[clave] = (hojas.porClave[clave] ?? 0) + tri;
             hojas.triangulos += tri;
             const F = prim.getAttribute('_FEATURE_ID_0');
-            if (F) for (const r of F.getArray()) if (r !== SIN_ANIO) hojas.rasgos.add(r);
+            if (F && !clave.startsWith('equipamientos')) for (const r of F.getArray()) if (r !== SIN_ANIO) hojas.rasgos.add(r);
           }
         }
       }

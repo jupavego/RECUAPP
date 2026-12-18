@@ -23,7 +23,7 @@ import { DISTANCIA_SOMBRAS } from './ambiente';
  */
 
 /** grupos de capa (T12) que se vuelcan, en el orden de T40 (los ríos se vuelcan para medir; aún se arman en la app) */
-export const GRUPOS_VOLCAR = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos'] as const;
+export const GRUPOS_VOLCAR = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos', 'equipamientos'] as const;
 /** grupos que con ?tiles=1 llegan en teselas (y no se arman) */
 export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edificios', 'fachadas', 'árboles', 'jardines', 'ríos'] as const;
 
@@ -31,7 +31,7 @@ type Modo = 'teselas' | 'volcar' | null;
 
 export type EntornoTeselas3d = Pick<Mapa3dComponent,
   'ambiente' | 'camara' | 'capaAgua' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
-  'controles' | 'destruido' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'ligero' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
+  'controles' | 'destruido' | 'edificiosPublicos' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'ligero' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
 
 /**
  * T42 · Presupuesto del cargador por perfil: error en pantalla (px) con el que se refina una tesela y tope de la caché LRU
@@ -99,6 +99,11 @@ export class CapaTeselas3d {
   private readonly sombraDeCerca = new Set<THREE.Mesh>();
   /** mallas de construcciones de las teselas cargadas: su índice se filtra por el año */
   private readonly conRasgo = new Set<THREE.Mesh>();
+  /** T46: mallas horneadas de los edificios públicos (su rasgo es el índice del sitio, no de una construcción) */
+  private readonly equipMallas = new Set<THREE.Mesh>();
+  /** se dibujan solo si la app usó la ubicación precalculada (`usarEquipamientos`) y la leyenda los deja ver */
+  private equipDecidido = false;
+  private equipLeyenda = true;
   /** construcción visible en el año elegido, por su índice en `edificiosBase` (null: todas) */
   private visibles: Uint8Array | null = null;
   private datosEdificios: Promise<DatosEdificios | null> | null = null;
@@ -341,6 +346,8 @@ export class CapaTeselas3d {
     else if (grupo === 'árboles') {
       const m = this.c.capaVegetacion.materialesArboles();
       mat = d.rol === 'materialBajas' ? m.materialBajas : d.rol === 'veladoUnaCara' ? m.veladoUnaCara : d.rol === 'veladoBajas' ? m.veladoBajas : m.material;
+    } else if (grupo === 'equipamientos') {
+      mat = this.c.edificiosPublicos.crearMaterial();     // T46: con el ladrillo de la catedral (aLadrillo viene como atributo propio)
     } else if (grupo === 'jardines') {
       // T46 · capas de utils/espacio-publico/jardines.ts: césped, patio y matas con el color de cada vértice
       mat = new THREE.MeshStandardMaterial({ vertexColors: d.colorVertices, flatShading: d.planas, roughness: 1, side: d.doble ? THREE.DoubleSide : THREE.FrontSide });
@@ -395,7 +402,10 @@ export class CapaTeselas3d {
       m.renderOrder = ud.material.orden;
       const grupo = ud.clave.split('/')[0];
       if (ud.sombra) { m.castShadow = ud.sombra[0]; m.receiveShadow = ud.sombra[1]; }
-      if (grupo === 'edificios' || grupo === 'árboles') this.sombraDeCerca.add(m);
+      if (grupo === 'edificios' || grupo === 'árboles' || grupo === 'equipamientos') this.sombraDeCerca.add(m);
+      if (grupo === 'equipamientos') {
+        this.equipMallas.add(m); m.visible = this.equipDecidido && this.equipLeyenda;
+      }
       const im = m as THREE.InstancedMesh;
       if (im.isInstancedMesh && im.instanceColor && im.instanceColor.itemSize !== 3) {
         // los colores de las instancias llegan en RGBA de 8 bits (alineados a 4 bytes): el sombreador de three los lee como RGB
@@ -419,6 +429,7 @@ export class CapaTeselas3d {
     escena.traverse(o => {
       this.sombraDeCerca.delete(o as THREE.Mesh);
       this.conRasgo.delete(o as THREE.Mesh);
+      this.equipMallas.delete(o as THREE.Mesh);
       const im = o as THREE.InstancedMesh;
       if (im.isInstancedMesh) im.dispose();
       const ud = o.userData as { indiceCompleto?: unknown; rasgos?: unknown };
@@ -433,16 +444,25 @@ export class CapaTeselas3d {
   /** Construcción de las teselas bajo el rayo: su índice en `edificiosBase`, o null (clic por `_FEATURE_ID_0`). */
   edificioEnTeselas(rayo: THREE.Raycaster): { indice: number; distancia: number; punto: THREE.Vector3 } | null {
     if (!this.tiles) return null;
-    const hit = rayo.intersectObject(this.tiles.group, true).find(h => (h.object as THREE.Mesh).geometry?.getAttribute('_feature_id_0') && h.face && rasgosDe(h.object as THREE.Mesh)![h.face.a] !== SIN_ANIO);
+    const hit = rayo.intersectObject(this.tiles.group, true).find(h => (h.object as THREE.Mesh).geometry?.getAttribute('_feature_id_0') && !this.equipMallas.has(h.object as THREE.Mesh) && h.face && rasgosDe(h.object as THREE.Mesh)![h.face.a] !== SIN_ANIO);
     if (!hit || !hit.face) return null;
     const f = rasgosDe(hit.object as THREE.Mesh)![hit.face.a];
     return { indice: f, distancia: hit.distance, punto: hit.point };
   }
 
-  /** Edificios públicos: no se hornean en T41 (se arman como hoy), así que el clic no pasa por las teselas. */
-  equipEnTeselas(_rayo: THREE.Raycaster): { i: number; distancia: number; punto: THREE.Vector3 } | null {
-    return null;
+  /** T46 · Edificios públicos horneados: el sitio bajo el rayo por su rasgo (`_FEATURE_ID_0` = índice en `equipamientos`), o null. */
+  equipEnTeselas(rayo: THREE.Raycaster): { i: number; distancia: number; punto: THREE.Vector3 } | null {
+    if (!this.tiles || !this.equipDecidido || !this.equipMallas.size) return null;
+    const hit = rayo.intersectObject(this.tiles.group, true).find(h => this.equipMallas.has(h.object as THREE.Mesh) && h.face && rasgosDe(h.object as THREE.Mesh));
+    if (!hit || !hit.face) return null;
+    return { i: rasgosDe(hit.object as THREE.Mesh)![hit.face.a], distancia: hit.distance, punto: hit.point };
   }
+
+  /** La app usó la ubicación precalculada de los equipamientos: se dibujan los horneados (si no, quedan ocultos y la app arma los suyos). */
+  usarEquipamientos(v: boolean): void { this.equipDecidido = v; this.aplicarEquip(); }
+  /** Capa de equipamientos encendida o apagada en la leyenda. */
+  mostrarEquipamientos(v: boolean): void { this.equipLeyenda = v; this.aplicarEquip(); }
+  private aplicarEquip(): void { for (const m of this.equipMallas) m.visible = this.equipDecidido && this.equipLeyenda; }
 
   /** Triángulos, llamadas, instancias y memoria de geometría de las teselas visibles, y bytes bajados. */
   medirCarga(): CifrasTeselas | null {

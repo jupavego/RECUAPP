@@ -2,13 +2,42 @@
 
 # T46 · Armado del mapa 3D: por tramos, y jardines y ríos horneados en teselas
 
-## Estado de las metas (leer primero)
+## Equipamientos y sus modelos horneados (18-dic-2026, encima de 13c87e61) — leer primero
+
+**Estado: hecho y funcionando; «listo» NO se cumple del todo y hay una diferencia de luz sin explicar (abajo). Recomendación: no mezclar a `main` todavía (ver el final).**
+
+| | Qué | Antes (13c87e61) | Después | Notas |
+|---|---|---:|---:|---|
+| **Horneado** | **Edificios de los equipamientos** (una malla con colores por vértice y el ladrillo de la catedral) en las teselas de nivel 3 y 4 + **ubicación precalculada** de los 124 sitios (`public/data/mapa3d/equipamientos-ubicados-49.json`, 35 kB) | se ubicaban y armaban al abrir | **horneados**; si algo cambia (firma o `VERSION_EQUIPAMIENTOS`) la app avisa en consola y arma todo como antes | `scripts/precalcular_equipamientos.py` abre `?tiles=0&precalcular=equipamientos` |
+| | «equipamientos (ubicar)», teléfono emulado | 2.332 ms | **2 ms** | escritorio: 526 → 2 ms |
+| | «equipamientos (modelos)», teléfono emulado | 968 ms | **486 ms** | escritorio: 183 → 20 ms; lo que queda son cajas, neón e iconos |
+| | «Completo», teléfono (T49, GPU real, 3 corridas) | 13,7–17,7 s (13c87e61; `main`: 24,3 s) | **15,3 s** (−37 % contra `main`) | **«mitad o menos» (≤ 12,2 s) no se cumple** |
+| | CPU hilo, teléfono / escritorio | 6,29 / 4,62 s (`main`: 8,13 / 6,62) | **5,25 / 3,96 s** | |
+| | Acuse al tocar mientras carga (p90, teléfono) | ~0,9–1,5 s | 0,9 s (máx. 1,9 s) | **«< 300 ms» no se cumple**: queda el terreno (4,9 s seguidos, T43) y industrias (1,2 + 0,4 s) |
+| | «Completo», escritorio | 5,8 s (`main`: 7,7) | **5,2 s** | |
+| | Heap tras GC, teléfono | 185 MB | 167 MB | |
+| | Teselas en Git LFS | 229 MB, 1.189 archivos | **238 MB de GLB**, 1.189 archivos (193 cambiaron: niveles 3 y 4, raíz T44) | verificado con `git lfs ls-files` |
+| | Llamadas de dibujo de cerca (7 vistas) | 288·159·346·296·251·539·385 | **294·159·353·304·252·547·394** (+0…+2 %) | cada tesela cercana suma 1–2 mallas de equipamientos |
+| **ROJOS de `test:rendimiento`** (tal cual) | 12 → **18 métricas en rojo** | | | escritorio/teselas: llamadas de las 7 vistas, geometrías de peaje, Yarumo, calle del parque y noche, **cuadro GL de la noche 5,5 ms (umbral 4 ± 1; antes pasaba)**; teléfono: llamadas de parque y calle del parque, geometrías de calle del parque; `?tiles=0`: llamadas de 01-general (517 vs 511) y de calle del parque, triángulos de Yarumo. Contra `main` los triángulos y todo lo de carga salen «mejor». |
+| **Año, noche, conducción** | `modos_t46.py` (escritorio) | | **bien** | 2018 / 2025 / 2050: 39.940 / 40.658 / 41.063 construcciones dibujadas = exactamente las del catastro (0 fuera del año); jardines 61.679 triángulos; noche cambia agua y orilla; conducción (carro) funciona; **0 mensajes de consola** |
+| **Equipamientos: cursor, leyenda, noche** | `equipamientos_t46.py` → `equipamientos.json`, capturas `eq-*.png` | | **bien, con una salvedad** | 6 de 7 sitios responden al cursor con el mismo índice en teselas y en `?tiles=0` (en el 12 solo respondió con teselas); la leyenda oculta/muestra las mallas horneadas; de noche la diferencia media con `?tiles=0` es 1,4 por canal (30) |
+| **No horneado** | Industrias (ubicar 1,2 s + modelos 0,4 s en el teléfono), tanques, rótulos, terreno (4,9 s), señales, puentes | sin cambio | | siguientes candidatos: industrias (mismo patrón) y terreno (T43) |
+
+**Salvedad abierta (no resuelta): luz distinta en algunas superficies.** Comparando el mismo sitio con la malla horneada y con la armada en el navegador (sobre las mismas teselas), la losa gris de la plaza del sitio 80 sale **más clara horneada (152,150,136) que armada (109,113,108)**, y las paredes del colegio se ven algo más pálidas (`capturas/png/eq-teselas-80.png` contra `eq-tiles0-80.png`). Descarté, con pruebas en la página: el color de vértice (idéntico), las normales guardadas (coinciden con la cara de cada triángulo, y pasadas a Float32 no cambia), el material (uno nuevo da lo mismo), las sombras (apagarlas no cambia nada en ninguno de los dos) y el orden de dibujo. Recalcular las normales al cargar cambia el resultado (iguala la plaza pero empeora otros sitios), así que no se dejó. No encontré la causa; la diferencia es de brillo, no de forma ni de color base, y afecta pocos píxeles (1–8 % de la imagen incluyendo el terreno, que también difiere entre `?tiles=0` y teselas).
+
+**Recomendación:** lo seguro de esta rama son 13c87e61 (jardines y ríos) y el armado por tramos. Esta vuelta gana ~1,5 s de «completo» y 1 s de CPU en el teléfono y deja la ubicación lista para industrias, pero **suma 18 rojos de `test:rendimiento` (6 más), no cumple «mitad» ni «< 300 ms» y trae esa diferencia de luz**. Mezclarla solo si el usuario mira `eq-*-80.png` y la acepta, o después de explicarla.
+
+**Qué debe repetir T45 con su conjunto limpio** (esta vuelta toca `teselas/*`, `edificios.json`, `anios.json`, `hornear_teselas.mjs`, `versiones-datos.generado.ts` y añade `equipamientos-ubicados-49.json`): (1) compilar con el conjunto limpio (`ng build --output-path dist-volcar`), (2) `python -I scripts/precalcular_equipamientos.py --dist dist-volcar/browser`, (3) `node scripts/generar_versiones_datos.mjs`, (4) `scripts/t41_volcar.py` y `scripts/hornear_teselas.mjs` (≈ 3 y 4 GB libres), (5) `git checkout HEAD -- public/data/mapa3d/teselas/anios.json` (el horneado lo borra) y regenerarlo con `precalcular_anios.py` si cambió el catastro, (6) `hornear_hlod.mjs` y `generar_versiones_datos.mjs`, (7) compilar y medir. Si cambia algo de lo que lista `DATOS_UBICACION` en `capas/equipamientos.ts` o la lógica de ubicación, hay que repetir el paso 2 (y subir `VERSION_EQUIPAMIENTOS` si cambió la lógica).
+
+**Trampas encontradas:** `precalcular_equipamientos.py` falla si la firma tiene huellas ausentes de más (en Girardota faltan 14 `.bin` que no existen; el umbral es 15); dos sitios usan una ficha armada al vuelo (suma textos de sitios incluidos) y no estaban en la lista de puntos: se guarda su texto (`ficha`) y se busca el punto por nombre; si falla la lectura del precálculo se ve en consola «…se ubican y arman los equipamientos como antes» (así lo descubrí: 2.332 ms de «ubicar» seguían allí); con servicios del bot arriba el volcado se queda sin memoria (la guardiana cierra Chromium).
+
+## Estado de las metas de la vuelta anterior (jardines y ríos)
 
 - **«Tiempo en teléfono emulado a la mitad o menos»: NO se cumple.** Base real de `main` con teselas: 24,3 s («completo», T49, GPU real; los ~53 s eran de `?tiles=0`).
   Con T46: **13,7 s en una corrida y 17,7 s en la última** (−44 % y −27 %; el equipo estaba cargado por otras sesiones). Para llegar a ≤ 12 s hace falta lo de abajo.
 - **«Responde al tacto mientras carga»: parcial.** La tarea más larga del hilo principal bajó de ~4,4 s a ~0,9–1,0 s, pero el acuse al tocar sigue en ~0,9–1,5 s (p90) mientras carga.
 - **Jardines y ríos horneados: hecho** (commit de las teselas y del código en esta rama; ver «Commits»). Con **llamadas de dibujo de cerca aún por encima de la base (+2…+9 %)**, ROJO en T49.
-- **Siguiente tarea propuesta (no hecha): hornear equipamientos y sus modelos** (~7–9 s de CPU de armado en el teléfono: `despejarDeVias` y `modelarEquipamiento`). Estimación: 1–1,5 días
+- **Siguiente tarea propuesta (hecha después; ver arriba): hornear equipamientos y sus modelos** (~7–9 s de CPU de armado en el teléfono: `despejarDeVias` y `modelarEquipamiento`). Estimación: 1–1,5 días
   (generador propio de teselas para piezas con instancias, volcado + horneado y validación) y bajaría el teléfono a ~8–10 s «completo» y el acuse a < 300 ms. No incluida aquí.
 
 | | Qué | Antes (`main`, T49 `linea-base.json`) | Después | Notas |
