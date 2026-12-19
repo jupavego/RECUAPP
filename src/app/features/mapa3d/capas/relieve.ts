@@ -29,7 +29,7 @@ const PASO_MUESTRA_VECINO = 180;
 export type EntornoRelieve = Pick<Mapa3dComponent,
   'aX' | 'aZ' | 'aisladas' | 'alto' | 'alturaEn' | 'alzado' | 'alzadoGpu' | 'ancho' | 'bordeClaves' | 'bordeMunicipio' | 
   'bordesHover' | 'cantera' | 'capaAmbiente' | 'capaCielo' | 'capaTerreno' | 'capas' | 'contenedorRotulos' | 'ctxIds' | 
-  'ctxVecinos' | 'elegida' | 'enCapa' | 'foto' | 'hover' | 'lat0' | 'lienzoConZonas' | 'lienzoIds' | 'lienzoLimpio' | 'ligero' | 
+  'ctxVecinos' | 'elegida' | 'enCapa' | 'foto' | 'hover' | 'lat0' | 'lienzoConZonas' | 'lienzoIds' | 'lienzoLimpio' | 'ligero' | 'perfil' | 
   'lon0' | 'mLat' | 'mLon' | 'mapaIds' | 'modoFoto' | 'pesoBorde' | 'piezas' | 'proxy' | 'registrarCapa' | 'relieve' | 
   'renderer' | 'rtNubes' | 'sombraCantera' | 'sombraSucia' | 'sombraTerreno' | 'terreno' | 'teselas' | 'texturaColor' | 
   'texturaResalte' | 'uSombraNubes' | 'vecinoHover' | 'vecinos' | 'destruido'>;
@@ -63,7 +63,7 @@ export class CapaRelieve {
   }
 
   pintarTerreno(contorno: Geometria): void {
-    const W = ANCHO_TEXTURA, H = Math.round(W * this.c.alto / this.c.ancho);
+    const W = this.c.perfil.anchoTextura, H = Math.round(W * this.c.alto / this.c.ancho);
 
     // textura del terreno
     const color = document.createElement('canvas');
@@ -111,8 +111,11 @@ export class CapaRelieve {
   }
 
   /** Lo que va sobre la foto: el velo y el límite de cada vereda, los vecinos apagados y el borde del municipio. */
-  private pintarEncima(c: CanvasRenderingContext2D, contorno: Geometria, W: number, H: number): void {
+  private pintarEncima(c: CanvasRenderingContext2D, contorno: Geometria, anchoPx: number, altoPx: number): void {
     c.save();
+    // T47: se dibuja siempre en las medidas del croquis completo (grosores y trama iguales) y se escala al del perfil
+    const k = anchoPx / ANCHO_TEXTURA, W = ANCHO_TEXTURA, H = altoPx / k;
+    c.scale(k, k);
     // encima, un velo muy tenue del color de cada vereda y sus límites finos
     c.lineJoin = 'round';
     for (const p of this.c.piezas) {

@@ -11,7 +11,7 @@ import { Corredor, ajustarCorredor, geometriaCorredor, indiceSinCeldas } from '.
 
 /** Lo que la capa toma del mapa. */
 export type EntornoTerrenoNiveles = Pick<Mapa3dComponent,
-  'aX' | 'aZ' | 'alturas' | 'camara' | 'cantera' | 'capaRelieve' | 'capaTeselas3d' | 'enCapa' | 'ligero' | 'lienzoConZonas' | 'rasante' |
+  'aX' | 'aZ' | 'alturas' | 'camara' | 'cantera' | 'capaRelieve' | 'capaTeselas3d' | 'enCapa' | 'lienzoConZonas' | 'perfil' | 'rasante' |
   'relieve' | 'renderer' | 'teselas' | 'terreno' | 'texturaColor'>;
 
 /**
@@ -28,9 +28,6 @@ function factorAplanar(): number {
 const ERRORES = [0, 3, 8];
 /** Cuántas veces cuenta lo que una malla gruesa levantaría sobre el terreno frente a lo que hundiría. */
 const PESO_ARRIBA = 3;
-/** Píxeles de desvío aceptados en el terreno y de ampliación de la foto base antes de pedir la completa. */
-const TERRENO_PX = { escritorio: 1, ligero: 1.6 };
-const FOTO_PX = { escritorio: 1.6, ligero: 2.4 };
 /** Hasta qué distancia (m) se dibuja el corredor fino de las vías; más lejos la brecha mide un par de píxeles. */
 const RADIO_CORREDOR = 800;
 const A_LA_VEZ = 4;
@@ -170,7 +167,7 @@ export class CapaTerrenoNiveles {
 
   private nivelarTerreno(pixel: number): void {
     const trozos = this.trozos ??= this.prepararTrozos();
-    const permitido = pixel * (this.c.ligero ? TERRENO_PX.ligero : TERRENO_PX.escritorio);
+    const permitido = pixel * this.c.perfil.terrenoPx;
     const caja = new THREE.Box3();
     let triangulos = 0;
     const porNivel = [0, 0, 0];
@@ -240,7 +237,7 @@ export class CapaTerrenoNiveles {
     if (enCurso >= A_LA_VEZ) return;
     const [o, , e] = this.c.relieve.bbox;
     const texel = Math.abs(this.c.aX(e) - this.c.aX(o)) / indice.base.ancho;
-    const alcance = texel / (pixel * (this.c.ligero ? FOTO_PX.ligero : FOTO_PX.escritorio));
+    const alcance = texel / (pixel * this.c.perfil.fotoPx);
     this.c.camara.updateMatrixWorld();
     this.frustum.setFromProjectionMatrix(this.matriz.multiplyMatrices(this.c.camara.projectionMatrix, this.c.camara.matrixWorldInverse));
     const candidatas: Foto[] = [];

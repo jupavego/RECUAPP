@@ -54,7 +54,6 @@ const DISTANCIA_ARBOL_SIMPLE = 3500;
  */
 const DISTANCIA_ARBOL_MEDIO = 1400;
 const DETALLE_ARBOL_MEDIO = 0.5;
-const LIGERO_PASO_BOSQUE = 2;
 /** Geometría nueva que reutiliza los buffers de `g` (posición, normal, color, índice): cada tesela añade solo sus atributos por instancia. */
 function compartirGeometria(g: THREE.BufferGeometry): THREE.BufferGeometry {
   const nueva = new THREE.BufferGeometry();
@@ -86,7 +85,7 @@ function ocluirPorAltura(g: THREE.BufferGeometry, y0?: number, y1?: number, mini
 export type EntornoVegetacion = Pick<Mapa3dComponent,
   'aX' | 'aZ' | 'alto' | 'alturaEn' | 'alzadoGpu' | 'ancho' | 'arbolesUrbanos' | 'bloquesArboles' | 'cajasViv' | 
   'camara' | 'cantera' | 'capaCamara' | 'capaEdificios' | 'capaEquipamientos' | 'capaVias' | 'ceder' | 'desdeDeltas' | 
-  'enCapa' | 'equipamientos' | 'fabricas' | 'foto' | 'huellasSub' | 'idEn' | 'lat0' | 'ligero' | 'lon0' | 'mLat' | 
+  'enCapa' | 'equipamientos' | 'fabricas' | 'foto' | 'huellasSub' | 'idEn' | 'lat0' | 'ligero' | 'lon0' | 'mLat' | 'perfil' | 
   'mLon' | 'pesoBorde' | 'rasante' | 'relieve' | 'teselasArboles'>;
 
 /**
@@ -364,7 +363,7 @@ export class CapaVegetacion {
         if (!(g > r + 6 && g > b + 8)) continue;       // no es vegetación
         const lum = 0.3 * r + 0.59 * g + 0.11 * b;
         if (azar() > (lum < 78 ? 1 : lum < 120 ? 0.35 : 0.08)) continue;
-        if (this.c.ligero && ++sembrados % LIGERO_PASO_BOSQUE) continue;   // modo ligero: bosque más ralo
+        if (this.c.perfil.pasoBosque > 1 && ++sembrados % this.c.perfil.pasoBosque) continue;   // modo ligero: bosque más ralo
         const id = this.c.idEn(lon, lat);
         lista.push({
           x, z, y: this.c.alturaEn(lon, lat) - 1, sxz: 10 + azar() * 6, sy: 17 + azar() * 9, tono: azar(),

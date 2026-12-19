@@ -6,12 +6,11 @@ import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
 
 /** Por debajo de esta distancia de cámara, árboles y edificios proyectan sombra. */
 export const DISTANCIA_SOMBRAS = 9000;
-const LIGERO_SOMBRA = 2048;
 
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoAmbiente = Pick<Mapa3dComponent,
   'alzadoGpu' | 'ambiente' | 'ambienteDesde' | 'atlasFachadas' | 'atlasNoche' | 'bloquesArboles' | 'cajasViv' | 'camara' | 
-  'cielo' | 'controles' | 'cumulos' | 'disco' | 'enCapa' | 'escena' | 'host' | 'ligero' | 'lucesPueblo' | 
+  'cielo' | 'controles' | 'cumulos' | 'disco' | 'enCapa' | 'escena' | 'host' | 'lucesPueblo' | 'perfil' | 
   'mallasEdificios' | 'momento' | 'renderer' | 'sol' | 'sombraSucia' | 'teselasArboles' | 'transicionAmbiente' | 
   'uAtlasNoche' | 'uSinLuz' | 'uSombraNubes' | 'uVentanas' | 'ultimaActividad'>;
 
@@ -33,7 +32,7 @@ export class CapaAmbiente {
     this.c.enCapa('luces/hemisférica', this.hemi);
     const sol = new THREE.DirectionalLight('#fff6e8', 1.9);
     sol.castShadow = true;
-    sol.shadow.mapSize.setScalar(this.c.ligero ? LIGERO_SOMBRA : 4096);
+    sol.shadow.mapSize.setScalar(this.c.perfil.sombra);
     sol.shadow.camera.near = 1000;
     sol.shadow.camera.far = 40000;
     sol.shadow.bias = -0.0004;
