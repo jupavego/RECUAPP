@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-18 15:44",
- "commit": "7125d7fd",
+ "fecha": "2026-12-18 19:55",
+ "commit": "401ca0ad",
  "dist": "dist/t49/browser",
  "equipo": "DESKTOP-93R810K",
  "nucleos": 4,
  "ram_total_mb": 16346,
- "duracion_total_s": 2217,
- "motivo": "T45+T46 publicados (main 761fa90a): jardines, rios y equipamientos horneados, ortofoto y portada en AVIF",
+ "duracion_total_s": 396,
+ "motivo": "Completa la linea base tras T45 y T46: escritorio/tiles0 medida sobre main 761fa90a",
  "configuraciones": {
   "escritorio/teselas": {
    "n": 3,
@@ -1338,87 +1338,87 @@
     "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)"
    ],
    "entorno": {
-    "cpu_ajena_media_pct": 39.0,
-    "cpu_ajena_max_pct": 62.5,
-    "ram_libre_min_mb": 1081
+    "cpu_ajena_media_pct": 46.2,
+    "cpu_ajena_max_pct": 73.1,
+    "ram_libre_min_mb": 2923
    },
    "metricas": {
     "primer_cuadro_s": {
-     "mediana": 3.0,
-     "min": 3.0,
-     "max": 4.0,
+     "mediana": 3.9,
+     "min": 3.6,
+     "max": 5.9,
      "valores": [
-      4.0,
-      3.0,
-      3.0
+      5.9,
+      3.6,
+      3.9
      ],
-     "ruido_rel": 0.333
+     "ruido_rel": 0.59
     },
     "listo_s": {
-     "mediana": 16.0,
-     "min": 15.9,
-     "max": 17.2,
+     "mediana": 20.2,
+     "min": 19.4,
+     "max": 21.5,
      "valores": [
-      17.2,
-      16.0,
-      15.9
+      21.5,
+      19.4,
+      20.2
      ],
-     "ruido_rel": 0.081
+     "ruido_rel": 0.104
     },
     "completo_s": {
-     "mediana": 16.5,
-     "min": 16.5,
-     "max": 17.7,
+     "mediana": 20.8,
+     "min": 20.0,
+     "max": 22.1,
      "valores": [
-      17.7,
-      16.5,
-      16.5
+      22.1,
+      20.0,
+      20.8
      ],
-     "ruido_rel": 0.073
+     "ruido_rel": 0.101
     },
     "reloj_completo_s": {
-     "mediana": 18.2,
-     "min": 17.7,
-     "max": 20.1,
+     "mediana": 22.7,
+     "min": 21.7,
+     "max": 24.1,
      "valores": [
-      20.1,
-      18.2,
-      17.7
+      24.1,
+      21.7,
+      22.7
      ],
-     "ruido_rel": 0.132
+     "ruido_rel": 0.106
     },
     "cpu_hilo_s": {
-     "mediana": 14.13,
-     "min": 13.9,
-     "max": 14.49,
+     "mediana": 15.36,
+     "min": 14.83,
+     "max": 15.39,
      "valores": [
-      14.49,
-      14.13,
-      13.9
+      15.39,
+      14.83,
+      15.36
      ],
-     "ruido_rel": 0.042
+     "ruido_rel": 0.036
     },
     "tarea_mas_larga_ms": {
-     "mediana": 1787,
-     "min": 1774,
-     "max": 1803,
+     "mediana": 2100,
+     "min": 2096,
+     "max": 2114,
      "valores": [
-      1803,
-      1774,
-      1787
+      2114,
+      2100,
+      2096
      ],
-     "ruido_rel": 0.016
+     "ruido_rel": 0.009
     },
     "tbt_s": {
-     "mediana": 7.37,
-     "min": 7.3,
-     "max": 7.54,
+     "mediana": 9.54,
+     "min": 9.27,
+     "max": 9.8,
      "valores": [
-      7.54,
-      7.3,
-      7.37
+      9.8,
+      9.27,
+      9.54
      ],
-     "ruido_rel": 0.033
+     "ruido_rel": 0.056
     },
     "tareas_mayores_1s": {
      "mediana": 2,
@@ -1432,24 +1432,24 @@
      "ruido_rel": 0.0
     },
     "descarga_total_MB": {
-     "mediana": 9.19,
-     "min": 9.19,
-     "max": 9.19,
+     "mediana": 7.37,
+     "min": 7.37,
+     "max": 7.37,
      "valores": [
-      9.19,
-      9.19,
-      9.19
+      7.37,
+      7.37,
+      7.37
      ],
      "ruido_rel": 0.0
     },
     "peticiones": {
-     "mediana": 76,
-     "min": 76,
-     "max": 76,
+     "mediana": 73,
+     "min": 73,
+     "max": 73,
      "valores": [
-      76,
-      76,
-      76
+      73,
+      73,
+      73
      ],
      "ruido_rel": 0.0
     },
@@ -1465,387 +1465,387 @@
      "ruido_rel": 0.0
     },
     "heap_tras_gc_mb": {
-     "mediana": 620.9,
-     "min": 620.5,
-     "max": 621.5,
+     "mediana": 620.6,
+     "min": 620.6,
+     "max": 621.3,
      "valores": [
-      620.5,
-      620.9,
-      621.5
+      620.6,
+      620.6,
+      621.3
      ],
-     "ruido_rel": 0.002
+     "ruido_rel": 0.001
     },
     "heap_pico_mb": {
-     "mediana": 1103.4,
-     "min": 922.0,
-     "max": 1120.4,
+     "mediana": 922.1,
+     "min": 878.7,
+     "max": 994.6,
      "valores": [
-      1103.4,
-      922.0,
-      1120.4
+      994.6,
+      922.1,
+      878.7
      ],
-     "ruido_rel": 0.18
+     "ruido_rel": 0.126
     },
     "01-general.triangulos": {
-     "mediana": 8278357,
-     "min": 8278357,
-     "max": 8278357,
+     "mediana": 8283081,
+     "min": 8283081,
+     "max": 8283085,
      "valores": [
-      8278357,
-      8278357,
-      8278357
+      8283085,
+      8283081,
+      8283081
      ],
      "ruido_rel": 0.0
     },
     "01-general.llamadas": {
-     "mediana": 511,
-     "min": 511,
-     "max": 511,
+     "mediana": 517,
+     "min": 517,
+     "max": 519,
      "valores": [
-      511,
-      511,
-      511
+      519,
+      517,
+      517
      ],
-     "ruido_rel": 0.0
+     "ruido_rel": 0.004
     },
     "01-general.cpu_p50_ms": {
-     "mediana": 6.8,
-     "min": 6.6,
-     "max": 7.8,
+     "mediana": 7.8,
+     "min": 7.6,
+     "max": 8.2,
      "valores": [
-      6.8,
+      7.6,
       7.8,
-      6.6
+      8.2
      ],
-     "ruido_rel": 0.176
+     "ruido_rel": 0.077
     },
     "01-general.cpu_p90_ms": {
-     "mediana": 7.3,
-     "min": 7,
-     "max": 8.6,
+     "mediana": 10.6,
+     "min": 10.1,
+     "max": 10.9,
      "valores": [
-      7.3,
-      8.6,
-      7
+      10.1,
+      10.6,
+      10.9
      ],
-     "ruido_rel": 0.219
+     "ruido_rel": 0.075
     },
     "01-general.cpu_p95_ms": {
-     "mediana": 7.5,
-     "min": 7.3,
-     "max": 9,
+     "mediana": 11.3,
+     "min": 10.7,
+     "max": 12.2,
      "valores": [
-      7.5,
-      9,
-      7.3
+      10.7,
+      12.2,
+      11.3
      ],
-     "ruido_rel": 0.227
+     "ruido_rel": 0.133
     },
     "01-general.cpu_p99_ms": {
-     "mediana": 9,
-     "min": 8.1,
-     "max": 10.3,
+     "mediana": 12.3,
+     "min": 11.7,
+     "max": 13.5,
      "valores": [
-      9,
-      10.3,
-      8.1
+      12.3,
+      13.5,
+      11.7
      ],
-     "ruido_rel": 0.244
+     "ruido_rel": 0.146
     },
     "01-general.cuadro_gl_p50_ms": {
-     "mediana": 6.8,
-     "min": 6.5,
-     "max": 7.8,
+     "mediana": 8.1,
+     "min": 7.4,
+     "max": 8.6,
      "valores": [
-      6.8,
-      7.8,
-      6.5
+      7.4,
+      8.1,
+      8.6
      ],
-     "ruido_rel": 0.191
+     "ruido_rel": 0.148
     },
     "01-general.geometrias": {
-     "mediana": 540,
-     "min": 540,
-     "max": 540,
+     "mediana": 536,
+     "min": 536,
+     "max": 536,
      "valores": [
-      540,
-      540,
-      540
+      536,
+      536,
+      536
      ],
      "ruido_rel": 0.0
     },
     "02-parque-catedral.triangulos": {
-     "mediana": 4039792,
-     "min": 4039308,
-     "max": 4040340,
+     "mediana": 3982952,
+     "min": 3981104,
+     "max": 3984504,
      "valores": [
-      4039792,
-      4039308,
-      4040340
+      3982952,
+      3984504,
+      3981104
+     ],
+     "ruido_rel": 0.001
+    },
+    "02-parque-catedral.llamadas": {
+     "mediana": 282,
+     "min": 282,
+     "max": 282,
+     "valores": [
+      282,
+      282,
+      282
      ],
      "ruido_rel": 0.0
     },
-    "02-parque-catedral.llamadas": {
-     "mediana": 286,
-     "min": 285,
-     "max": 286,
-     "valores": [
-      285,
-      286,
-      286
-     ],
-     "ruido_rel": 0.003
-    },
     "02-parque-catedral.cpu_p50_ms": {
-     "mediana": 6.4,
-     "min": 6.4,
-     "max": 6.5,
+     "mediana": 7.5,
+     "min": 7.5,
+     "max": 7.7,
      "valores": [
-      6.4,
-      6.5,
-      6.4
+      7.5,
+      7.7,
+      7.5
      ],
-     "ruido_rel": 0.016
+     "ruido_rel": 0.027
     },
     "02-parque-catedral.cpu_p90_ms": {
-     "mediana": 7,
-     "min": 6.8,
-     "max": 7.1,
+     "mediana": 9.9,
+     "min": 9.6,
+     "max": 10.6,
      "valores": [
-      6.8,
-      7.1,
-      7
+      9.9,
+      10.6,
+      9.6
      ],
-     "ruido_rel": 0.043
+     "ruido_rel": 0.101
     },
     "02-parque-catedral.cpu_p95_ms": {
-     "mediana": 7.1,
-     "min": 6.9,
-     "max": 7.3,
+     "mediana": 10.8,
+     "min": 10.4,
+     "max": 11,
      "valores": [
-      6.9,
-      7.3,
-      7.1
+      10.8,
+      11,
+      10.4
      ],
      "ruido_rel": 0.056
     },
     "02-parque-catedral.cpu_p99_ms": {
-     "mediana": 8.1,
-     "min": 7.5,
-     "max": 8.7,
+     "mediana": 12,
+     "min": 11.4,
+     "max": 12.3,
      "valores": [
-      7.5,
-      8.7,
-      8.1
+      11.4,
+      12.3,
+      12
      ],
-     "ruido_rel": 0.148
+     "ruido_rel": 0.075
     },
     "02-parque-catedral.cuadro_gl_p50_ms": {
-     "mediana": 6.2,
-     "min": 6.2,
-     "max": 6.8,
+     "mediana": 7.8,
+     "min": 7.3,
+     "max": 10.1,
      "valores": [
-      6.8,
-      6.2,
-      6.2
+      7.3,
+      10.1,
+      7.8
      ],
-     "ruido_rel": 0.097
+     "ruido_rel": 0.359
     },
     "02-parque-catedral.geometrias": {
-     "mediana": 1176,
-     "min": 1175,
-     "max": 1176,
+     "mediana": 1179,
+     "min": 1179,
+     "max": 1179,
      "valores": [
-      1175,
-      1176,
-      1176
+      1179,
+      1179,
+      1179
      ],
-     "ruido_rel": 0.001
+     "ruido_rel": 0.0
     },
     "03-la-holanda.triangulos": {
-     "mediana": 961988,
-     "min": 961988,
-     "max": 961988,
+     "mediana": 962433,
+     "min": 962433,
+     "max": 962433,
      "valores": [
-      961988,
-      961988,
-      961988
+      962433,
+      962433,
+      962433
      ],
      "ruido_rel": 0.0
     },
     "03-la-holanda.llamadas": {
-     "mediana": 145,
-     "min": 145,
-     "max": 145,
+     "mediana": 142,
+     "min": 142,
+     "max": 142,
      "valores": [
-      145,
-      145,
-      145
+      142,
+      142,
+      142
      ],
      "ruido_rel": 0.0
     },
     "03-la-holanda.cpu_p50_ms": {
-     "mediana": 5,
+     "mediana": 5.8,
      "min": 5,
-     "max": 5.3,
-     "valores": [
-      5.3,
-      5,
-      5
-     ],
-     "ruido_rel": 0.06
-    },
-    "03-la-holanda.cpu_p90_ms": {
-     "mediana": 5.6,
-     "min": 5.4,
-     "max": 5.8,
-     "valores": [
-      5.6,
-      5.8,
-      5.4
-     ],
-     "ruido_rel": 0.071
-    },
-    "03-la-holanda.cpu_p95_ms": {
-     "mediana": 5.7,
-     "min": 5.4,
      "max": 5.9,
      "valores": [
-      5.7,
-      5.9,
-      5.4
+      5,
+      5.8,
+      5.9
+     ],
+     "ruido_rel": 0.155
+    },
+    "03-la-holanda.cpu_p90_ms": {
+     "mediana": 8.5,
+     "min": 7.9,
+     "max": 8.7,
+     "valores": [
+      7.9,
+      8.5,
+      8.7
+     ],
+     "ruido_rel": 0.094
+    },
+    "03-la-holanda.cpu_p95_ms": {
+     "mediana": 9.1,
+     "min": 8.3,
+     "max": 9.1,
+     "valores": [
+      8.3,
+      9.1,
+      9.1
      ],
      "ruido_rel": 0.088
     },
     "03-la-holanda.cpu_p99_ms": {
-     "mediana": 6.2,
-     "min": 5.9,
-     "max": 8.1,
+     "mediana": 9.9,
+     "min": 9.8,
+     "max": 10.2,
      "valores": [
-      6.2,
-      8.1,
-      5.9
+      9.9,
+      9.8,
+      10.2
      ],
-     "ruido_rel": 0.355
+     "ruido_rel": 0.04
     },
     "03-la-holanda.cuadro_gl_p50_ms": {
-     "mediana": 5.2,
-     "min": 4.9,
-     "max": 5.3,
+     "mediana": 5.4,
+     "min": 5.3,
+     "max": 5.7,
      "valores": [
-      5.2,
       5.3,
-      4.9
+      5.7,
+      5.4
      ],
-     "ruido_rel": 0.077
+     "ruido_rel": 0.074
     },
     "03-la-holanda.geometrias": {
-     "mediana": 1468,
-     "min": 1467,
-     "max": 1468,
+     "mediana": 1465,
+     "min": 1465,
+     "max": 1465,
      "valores": [
-      1467,
-      1468,
-      1468
+      1465,
+      1465,
+      1465
      ],
-     "ruido_rel": 0.001
+     "ruido_rel": 0.0
     },
     "04-peaje-trapiche.triangulos": {
-     "mediana": 3246601,
-     "min": 3246081,
-     "max": 3247669,
+     "mediana": 3209145,
+     "min": 3208597,
+     "max": 3209665,
      "valores": [
-      3246081,
-      3246601,
-      3247669
+      3208597,
+      3209145,
+      3209665
      ],
      "ruido_rel": 0.0
     },
     "04-peaje-trapiche.llamadas": {
-     "mediana": 307,
-     "min": 307,
-     "max": 308,
+     "mediana": 310,
+     "min": 309,
+     "max": 310,
      "valores": [
-      307,
-      307,
-      308
+      309,
+      310,
+      310
      ],
      "ruido_rel": 0.003
     },
     "04-peaje-trapiche.cpu_p50_ms": {
-     "mediana": 6.3,
-     "min": 6.1,
-     "max": 7.3,
+     "mediana": 7.9,
+     "min": 6.9,
+     "max": 8.2,
      "valores": [
-      7.3,
-      6.3,
-      6.1
+      6.9,
+      8.2,
+      7.9
      ],
-     "ruido_rel": 0.19
+     "ruido_rel": 0.165
     },
     "04-peaje-trapiche.cpu_p90_ms": {
-     "mediana": 6.8,
-     "min": 6.5,
-     "max": 7.8,
+     "mediana": 10,
+     "min": 8.9,
+     "max": 10.3,
      "valores": [
-      7.8,
-      6.8,
-      6.5
+      8.9,
+      10.3,
+      10
      ],
-     "ruido_rel": 0.191
+     "ruido_rel": 0.14
     },
     "04-peaje-trapiche.cpu_p95_ms": {
-     "mediana": 7.2,
-     "min": 6.6,
-     "max": 7.9,
+     "mediana": 10.3,
+     "min": 9.2,
+     "max": 10.5,
      "valores": [
-      7.9,
-      7.2,
-      6.6
+      9.2,
+      10.5,
+      10.3
      ],
-     "ruido_rel": 0.181
+     "ruido_rel": 0.126
     },
     "04-peaje-trapiche.cpu_p99_ms": {
-     "mediana": 8.6,
-     "min": 6.9,
-     "max": 8.7,
+     "mediana": 11.2,
+     "min": 10.8,
+     "max": 12.1,
      "valores": [
-      8.6,
-      8.7,
-      6.9
+      10.8,
+      11.2,
+      12.1
      ],
-     "ruido_rel": 0.209
+     "ruido_rel": 0.116
     },
     "04-peaje-trapiche.cuadro_gl_p50_ms": {
-     "mediana": 6.5,
-     "min": 6.5,
-     "max": 7.4,
+     "mediana": 7.6,
+     "min": 7.2,
+     "max": 8.4,
      "valores": [
-      7.4,
-      6.5,
-      6.5
+      7.2,
+      8.4,
+      7.6
      ],
-     "ruido_rel": 0.138
+     "ruido_rel": 0.158
     },
     "04-peaje-trapiche.geometrias": {
      "mediana": 1995,
-     "min": 1994,
+     "min": 1995,
      "max": 1995,
      "valores": [
-      1994,
+      1995,
       1995,
       1995
      ],
-     "ruido_rel": 0.001
+     "ruido_rel": 0.0
     },
     "05-cantera.triangulos": {
-     "mediana": 3791957,
-     "min": 3791885,
-     "max": 3791969,
+     "mediana": 3808610,
+     "min": 3808586,
+     "max": 3808622,
      "valores": [
-      3791969,
-      3791885,
-      3791957
+      3808586,
+      3808622,
+      3808610
      ],
      "ruido_rel": 0.0
     },
@@ -1861,345 +1861,345 @@
      "ruido_rel": 0.0
     },
     "05-cantera.cpu_p50_ms": {
-     "mediana": 6.3,
-     "min": 6.2,
-     "max": 7.3,
-     "valores": [
-      7.3,
-      6.3,
-      6.2
-     ],
-     "ruido_rel": 0.175
-    },
-    "05-cantera.cpu_p90_ms": {
-     "mediana": 6.8,
-     "min": 6.6,
+     "mediana": 7.7,
+     "min": 7.2,
      "max": 7.9,
      "valores": [
-      7.9,
-      6.8,
-      6.6
+      7.2,
+      7.7,
+      7.9
      ],
-     "ruido_rel": 0.191
+     "ruido_rel": 0.091
+    },
+    "05-cantera.cpu_p90_ms": {
+     "mediana": 10.2,
+     "min": 10.1,
+     "max": 10.6,
+     "valores": [
+      10.2,
+      10.6,
+      10.1
+     ],
+     "ruido_rel": 0.049
     },
     "05-cantera.cpu_p95_ms": {
-     "mediana": 6.9,
-     "min": 6.7,
-     "max": 8.2,
+     "mediana": 10.9,
+     "min": 10.4,
+     "max": 11,
      "valores": [
-      8.2,
-      6.9,
-      6.7
+      10.4,
+      10.9,
+      11
      ],
-     "ruido_rel": 0.217
+     "ruido_rel": 0.055
     },
     "05-cantera.cpu_p99_ms": {
-     "mediana": 8,
-     "min": 7.4,
-     "max": 9.1,
+     "mediana": 12.8,
+     "min": 10.9,
+     "max": 14.2,
      "valores": [
-      9.1,
-      7.4,
-      8
+      10.9,
+      14.2,
+      12.8
      ],
-     "ruido_rel": 0.212
+     "ruido_rel": 0.258
     },
     "05-cantera.cuadro_gl_p50_ms": {
-     "mediana": 6.5,
-     "min": 6.5,
-     "max": 7.4,
+     "mediana": 7.5,
+     "min": 7.3,
+     "max": 8,
      "valores": [
-      7.4,
-      6.5,
-      6.5
+      7.3,
+      7.5,
+      8
      ],
-     "ruido_rel": 0.138
+     "ruido_rel": 0.093
     },
     "05-cantera.geometrias": {
-     "mediana": 2103,
-     "min": 2102,
-     "max": 2103,
+     "mediana": 2099,
+     "min": 2099,
+     "max": 2099,
      "valores": [
-      2102,
-      2103,
-      2103
+      2099,
+      2099,
+      2099
      ],
      "ruido_rel": 0.0
     },
     "06-vereda-alta-el-yarumo.triangulos": {
-     "mediana": 1378460,
-     "min": 1378460,
-     "max": 1378460,
+     "mediana": 1414525,
+     "min": 1414525,
+     "max": 1414525,
      "valores": [
-      1378460,
-      1378460,
-      1378460
+      1414525,
+      1414525,
+      1414525
      ],
      "ruido_rel": 0.0
     },
     "06-vereda-alta-el-yarumo.llamadas": {
-     "mediana": 198,
-     "min": 198,
-     "max": 198,
+     "mediana": 199,
+     "min": 199,
+     "max": 199,
      "valores": [
-      198,
-      198,
-      198
+      199,
+      199,
+      199
      ],
      "ruido_rel": 0.0
     },
     "06-vereda-alta-el-yarumo.cpu_p50_ms": {
-     "mediana": 5.5,
-     "min": 5.4,
-     "max": 5.7,
-     "valores": [
-      5.5,
-      5.4,
-      5.7
-     ],
-     "ruido_rel": 0.055
-    },
-    "06-vereda-alta-el-yarumo.cpu_p90_ms": {
      "mediana": 6.1,
-     "min": 6,
-     "max": 6.3,
+     "min": 5.9,
+     "max": 7,
      "valores": [
-      6.3,
-      6.1,
-      6
-     ],
-     "ruido_rel": 0.049
-    },
-    "06-vereda-alta-el-yarumo.cpu_p95_ms": {
-     "mediana": 6.2,
-     "min": 6.1,
-     "max": 6.4,
-     "valores": [
-      6.4,
-      6.2,
+      5.9,
+      7,
       6.1
      ],
-     "ruido_rel": 0.048
+     "ruido_rel": 0.18
+    },
+    "06-vereda-alta-el-yarumo.cpu_p90_ms": {
+     "mediana": 8.7,
+     "min": 8.6,
+     "max": 9.2,
+     "valores": [
+      8.6,
+      9.2,
+      8.7
+     ],
+     "ruido_rel": 0.069
+    },
+    "06-vereda-alta-el-yarumo.cpu_p95_ms": {
+     "mediana": 9.3,
+     "min": 9.2,
+     "max": 9.5,
+     "valores": [
+      9.3,
+      9.5,
+      9.2
+     ],
+     "ruido_rel": 0.032
     },
     "06-vereda-alta-el-yarumo.cpu_p99_ms": {
-     "mediana": 6.5,
-     "min": 6.4,
-     "max": 7.7,
+     "mediana": 10.8,
+     "min": 10.2,
+     "max": 11.6,
      "valores": [
-      7.7,
-      6.4,
-      6.5
+      11.6,
+      10.2,
+      10.8
      ],
-     "ruido_rel": 0.2
+     "ruido_rel": 0.13
     },
     "06-vereda-alta-el-yarumo.cuadro_gl_p50_ms": {
-     "mediana": 5.5,
-     "min": 5.1,
-     "max": 5.7,
+     "mediana": 6.2,
+     "min": 5.9,
+     "max": 8.9,
      "valores": [
-      5.5,
-      5.1,
-      5.7
+      5.9,
+      8.9,
+      6.2
      ],
-     "ruido_rel": 0.109
+     "ruido_rel": 0.484
     },
     "06-vereda-alta-el-yarumo.geometrias": {
-     "mediana": 2397,
-     "min": 2396,
-     "max": 2397,
+     "mediana": 2394,
+     "min": 2394,
+     "max": 2394,
      "valores": [
-      2396,
-      2397,
-      2397
+      2394,
+      2394,
+      2394
      ],
      "ruido_rel": 0.0
     },
     "08-calle-parque.triangulos": {
-     "mediana": 6235746,
-     "min": 6232270,
-     "max": 6237178,
+     "mediana": 6225446,
+     "min": 6220370,
+     "max": 6235306,
      "valores": [
-      6237178,
-      6235746,
-      6232270
+      6225446,
+      6235306,
+      6220370
      ],
-     "ruido_rel": 0.001
+     "ruido_rel": 0.002
     },
     "08-calle-parque.llamadas": {
-     "mediana": 510,
-     "min": 510,
-     "max": 510,
+     "mediana": 524,
+     "min": 524,
+     "max": 524,
      "valores": [
-      510,
-      510,
-      510
+      524,
+      524,
+      524
      ],
      "ruido_rel": 0.0
     },
     "08-calle-parque.cpu_p50_ms": {
-     "mediana": 7.4,
-     "min": 7.4,
-     "max": 7.5,
+     "mediana": 9,
+     "min": 8.7,
+     "max": 10.3,
      "valores": [
-      7.5,
-      7.4,
-      7.4
+      8.7,
+      10.3,
+      9
      ],
-     "ruido_rel": 0.014
+     "ruido_rel": 0.178
     },
     "08-calle-parque.cpu_p90_ms": {
-     "mediana": 8.1,
-     "min": 7.9,
-     "max": 8.3,
+     "mediana": 11.5,
+     "min": 11.2,
+     "max": 13,
      "valores": [
-      8.3,
-      8.1,
-      7.9
+      11.5,
+      13,
+      11.2
      ],
-     "ruido_rel": 0.049
+     "ruido_rel": 0.157
     },
     "08-calle-parque.cpu_p95_ms": {
-     "mediana": 8.2,
-     "min": 8.2,
-     "max": 8.8,
+     "mediana": 12.1,
+     "min": 11.8,
+     "max": 13.8,
      "valores": [
-      8.8,
-      8.2,
-      8.2
+      12.1,
+      13.8,
+      11.8
      ],
-     "ruido_rel": 0.073
+     "ruido_rel": 0.165
     },
     "08-calle-parque.cpu_p99_ms": {
-     "mediana": 8.9,
-     "min": 8.6,
-     "max": 9,
+     "mediana": 13.9,
+     "min": 13,
+     "max": 17.9,
      "valores": [
-      9,
-      8.9,
-      8.6
+      13.9,
+      17.9,
+      13
      ],
-     "ruido_rel": 0.045
+     "ruido_rel": 0.353
     },
     "08-calle-parque.cuadro_gl_p50_ms": {
-     "mediana": 7.2,
-     "min": 7,
-     "max": 7.3,
+     "mediana": 9.1,
+     "min": 9.1,
+     "max": 9.3,
      "valores": [
-      7.2,
-      7,
-      7.3
+      9.3,
+      9.1,
+      9.1
      ],
-     "ruido_rel": 0.042
+     "ruido_rel": 0.022
     },
     "08-calle-parque.geometrias": {
-     "mediana": 2558,
-     "min": 2558,
-     "max": 2558,
+     "mediana": 2568,
+     "min": 2568,
+     "max": 2568,
      "valores": [
-      2558,
-      2558,
-      2558
+      2568,
+      2568,
+      2568
      ],
      "ruido_rel": 0.0
     },
     "07-noche-cabecera.triangulos": {
-     "mediana": 5387960,
-     "min": 5387900,
-     "max": 5388032,
+     "mediana": 5368487,
+     "min": 5368355,
+     "max": 5368535,
      "valores": [
-      5387960,
-      5388032,
-      5387900
+      5368535,
+      5368487,
+      5368355
      ],
      "ruido_rel": 0.0
     },
     "07-noche-cabecera.llamadas": {
-     "mediana": 423,
-     "min": 423,
-     "max": 423,
+     "mediana": 422,
+     "min": 422,
+     "max": 422,
      "valores": [
-      423,
-      423,
-      423
+      422,
+      422,
+      422
      ],
      "ruido_rel": 0.0
     },
     "07-noche-cabecera.cpu_p50_ms": {
-     "mediana": 7.4,
-     "min": 7.3,
-     "max": 7.8,
+     "mediana": 9.1,
+     "min": 8.3,
+     "max": 9.8,
      "valores": [
-      7.4,
-      7.3,
-      7.8
-     ],
-     "ruido_rel": 0.068
-    },
-    "07-noche-cabecera.cpu_p90_ms": {
-     "mediana": 8.6,
-     "min": 7.9,
-     "max": 8.9,
-     "valores": [
-      8.9,
-      7.9,
-      8.6
-     ],
-     "ruido_rel": 0.116
-    },
-    "07-noche-cabecera.cpu_p95_ms": {
-     "mediana": 9,
-     "min": 8.1,
-     "max": 9.2,
-     "valores": [
-      9.2,
-      8.1,
-      9
-     ],
-     "ruido_rel": 0.122
-    },
-    "07-noche-cabecera.cpu_p99_ms": {
-     "mediana": 9.8,
-     "min": 8.4,
-     "max": 10.2,
-     "valores": [
-      10.2,
-      8.4,
+      8.3,
+      9.1,
       9.8
      ],
-     "ruido_rel": 0.184
+     "ruido_rel": 0.165
+    },
+    "07-noche-cabecera.cpu_p90_ms": {
+     "mediana": 11.5,
+     "min": 10.9,
+     "max": 12.5,
+     "valores": [
+      10.9,
+      11.5,
+      12.5
+     ],
+     "ruido_rel": 0.139
+    },
+    "07-noche-cabecera.cpu_p95_ms": {
+     "mediana": 12.2,
+     "min": 12,
+     "max": 12.9,
+     "valores": [
+      12,
+      12.2,
+      12.9
+     ],
+     "ruido_rel": 0.074
+    },
+    "07-noche-cabecera.cpu_p99_ms": {
+     "mediana": 14.5,
+     "min": 14.4,
+     "max": 14.8,
+     "valores": [
+      14.4,
+      14.8,
+      14.5
+     ],
+     "ruido_rel": 0.028
     },
     "07-noche-cabecera.cuadro_gl_p50_ms": {
-     "mediana": 6.8,
-     "min": 6.7,
-     "max": 7.6,
+     "mediana": 8.6,
+     "min": 8.2,
+     "max": 8.9,
      "valores": [
-      6.8,
-      6.7,
-      7.6
+      8.2,
+      8.9,
+      8.6
      ],
-     "ruido_rel": 0.132
+     "ruido_rel": 0.081
     },
     "07-noche-cabecera.geometrias": {
-     "mediana": 2863,
-     "min": 2863,
-     "max": 2863,
+     "mediana": 2875,
+     "min": 2875,
+     "max": 2875,
      "valores": [
-      2863,
-      2863,
-      2863
+      2875,
+      2875,
+      2875
      ],
      "ruido_rel": 0.0
     },
     "pico_chromium_mb": {
-     "mediana": 2295,
-     "min": 2292,
-     "max": 2434,
+     "mediana": 2553,
+     "min": 2480,
+     "max": 2671,
      "valores": [
-      2434,
-      2292,
-      2295
+      2671,
+      2480,
+      2553
      ],
-     "ruido_rel": 0.062
+     "ruido_rel": 0.075
     }
    }
   },
@@ -2662,6 +2662,11 @@
    "fecha": "2026-12-17 03:17",
    "commit": "16212a04",
    "reemplazada_porque": "T45+T46 publicados (main 761fa90a): jardines, rios y equipamientos horneados, ortofoto y portada en AVIF"
+  },
+  {
+   "fecha": "2026-12-18 15:44",
+   "commit": "7125d7fd",
+   "reemplazada_porque": "Completa la linea base tras T45 y T46: escritorio/tiles0 medida sobre main 761fa90a"
   }
  ]
 }
