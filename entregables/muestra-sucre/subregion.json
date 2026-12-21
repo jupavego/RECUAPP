@@ -77,13 +77,15 @@
    "plan_url": "",
    "alcalde": "Dager Manrique Paternina Alquerque",
    "nombre_confirmado": true,
-   "para": [],
+   "para": [
+    "alcaldia@coloso-sucre.gov.co"
+   ],
    "cc": [],
    "notas": [],
    "faltas": [
-    "sin correo oficial (SIGEP: talentohumano@coloso-sucre.gov.co, no apto)"
+    "Para tomado del organigrama del sitio oficial (22-dic); no se probó que reciba correo"
    ],
-   "excluir": "sin correo oficial"
+   "excluir": ""
   },
   {
    "municipio": "Corozal",
@@ -249,14 +251,16 @@
    "plan_url": "",
    "alcalde": "",
    "nombre_confirmado": false,
-   "para": [],
+   "para": [
+    "alcaldia@lospalmitos-sucre.gov.co"
+   ],
    "cc": [],
    "notas": [],
    "faltas": [
     "alcalde sin contrastar: saludo genérico (SIGEP: Gabriel Federico Rey Musa)",
-    "sin correo oficial (SIGEP: alcaldia_los_palmitos@hotmail.com, personal)"
+    "Para tomado de «Mecanismos de contacto» del sitio oficial (22-dic); no se probó que reciba correo"
    ],
-   "excluir": "sin correo oficial"
+   "excluir": ""
   },
   {
    "municipio": "Majagual",

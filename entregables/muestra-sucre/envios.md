@@ -1,13 +1,13 @@
 # Control de envíos — Sucre
 
-Generado por `entregables/campana_dep/dep.py sucre control`. 26 municipios; borradores en Gmail: 24.
+Generado por `entregables/campana_dep/dep.py sucre control`. 26 municipios; borradores en Gmail: 26.
 
 | Municipio | DANE | Indicadores | Alcalde(sa) | Para | Copias (CC) | Estado | Notas |
 |---|---|---|---|---|---|---|---|
 | Sincelejo | 70001 | 537 | Yahir Fernando Acuña Cardales | contactenos@sincelejo-sucre.gov.co |  | borrador 2026-12-21 |  |
 | Buenavista | 70110 | 204 | (genérico) | contactenos@buenavista-sucre.gov.co | despacho@buenavista-sucre.gov.co | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico (SIGEP: Francisco Buenaventura Amell Amell) |  |
 | Caimito | 70124 | 167 | (genérico) | alcaldia@caimito-sucre.gov.co |  | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico (SIGEP: Oscar Mario Heredia Vergara) | Para = Despacho de SECOP II (mismo NIT); SIGEP trae «secgobierno@caimito-sucre.gov.co» (buzón de dependencia) |
-| Colosó | 70204 | 293 | Dager Manrique Paternina Alquerque | — |  | sin borrador: sin correo oficial |  |
+| Colosó | 70204 | 293 | Dager Manrique Paternina Alquerque | alcaldia@coloso-sucre.gov.co |  | borrador 2026-12-21 · Para tomado del organigrama del sitio oficial (22-dic); no se probó que reciba correo |  |
 | Corozal | 70215 | 139 | Bayron Joaquin Ospina Trespalacios | alcaldia@corozal-sucre.gov.co |  | borrador 2026-12-21 |  |
 | Coveñas | 70221 | 144 | Netsky Feria Moreno | alcaldia@covenas-sucre.gov.co | gobierno@covenas-sucre.gov.co | borrador 2026-12-21 |  |
 | Chalán | 70230 | 155 | (genérico) | contactenos@chalan-sucre.gov.co | alcaldia@chalan-sucre.gov.co, secretariadeplaneacion@chalan-sucre.gov.co | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico (SIGEP: Ivone del Carmen Fernandez Gutierrez) |  |
@@ -15,7 +15,7 @@ Generado por `entregables/campana_dep/dep.py sucre control`. 26 municipios; borr
 | Galeras | 70235 | 156 | (genérico) | contactenos@galeras-sucre.gov.co |  | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico (SIGEP: Javier Isaac Castro Jimenez) |  |
 | Guaranda | 70265 | 188 | (genérico) | contactenos@guaranda-sucre.gov.co |  | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico (SIGEP: Robiro Gustavo Diaz Tovar; PEP: NOLBERTO BELTRAN BUENO); confirmar el Para de SECOP | Para de SECOP II; SIGEP trae «alcaldiatesoreriaguaranda@yahoo.es» (personal) |
 | La Unión | 70400 | 339 | (genérico) | alcaldia@launionsucre.gov.co |  | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico |  |
-| Los Palmitos | 70418 | 204 | (genérico) | — |  | sin borrador: sin correo oficial |  |
+| Los Palmitos | 70418 | 204 | (genérico) | alcaldia@lospalmitos-sucre.gov.co |  | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico (SIGEP: Gabriel Federico Rey Musa); Para tomado de «Mecanismos de contacto» del sitio oficial (22-dic); no se probó que reciba correo |  |
 | Majagual | 70429 | 276 | Luis German Sampayo Manrique | contactenos@majagual-sucre.gov.co | alcaldia@majagual-sucre.gov.co | borrador 2026-12-21 |  |
 | Morroa | 70473 | 293 | (genérico) | alcaldia@morroa-sucre.gov.co |  | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico (SIGEP: Luis German Rodriguez Dominguez) |  |
 | Ovejas | 70508 | 201 | (genérico) | alcaldia@ovejasucre.gov.co |  | borrador 2026-12-21 · alcalde sin contrastar: saludo genérico |  |
