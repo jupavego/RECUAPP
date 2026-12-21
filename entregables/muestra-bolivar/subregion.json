@@ -147,13 +147,17 @@
    "plan_url": "",
    "alcalde": "Henrique Ballesteros Peinado",
    "nombre_confirmado": true,
-   "para": [],
+   "para": [
+    "alcaldia@barrancodeloba-bolivar.gov.co"
+   ],
    "cc": [],
-   "notas": [],
+   "notas": [
+    "correo alcaldia@ hallado en Google (dominio del municipio); sin verificar en el sitio oficial"
+   ],
    "faltas": [
     "sin correo oficial (SIGEP: alcaldia.barranco@yahoo.es, personal)"
    ],
-   "excluir": "sin correo oficial"
+   "excluir": ""
   },
   {
    "municipio": "Calamar",
@@ -208,14 +212,18 @@
    "plan_url": "",
    "alcalde": "",
    "nombre_confirmado": false,
-   "para": [],
+   "para": [
+    "alcaldia@cicuco-bolivar.gov.co"
+   ],
    "cc": [],
-   "notas": [],
+   "notas": [
+    "correo alcaldia@ hallado en Google (dominio del municipio); sin verificar en el sitio oficial"
+   ],
    "faltas": [
     "alcalde sin contrastar: saludo genérico (SIGEP: Alberto Viloria Fajardo)",
     "sin correo oficial (SIGEP: rolandocorream@hotmail.com, personal)"
    ],
-   "excluir": "sin correo oficial"
+   "excluir": ""
   },
   {
    "municipio": "Córdoba",
@@ -543,13 +551,17 @@
    "plan_url": "",
    "alcalde": "Carlos Mardonio Tovar Quevedo",
    "nombre_confirmado": true,
-   "para": [],
+   "para": [
+    "alcaldia@pinillos-bolivar.gov.co"
+   ],
    "cc": [],
-   "notas": [],
+   "notas": [
+    "correo alcaldia@ hallado en Google (dominio del municipio); sin verificar en el sitio oficial"
+   ],
    "faltas": [
     "sin correo oficial (SIGEP: alcaldia_municipal@hotmail.com, personal)"
    ],
-   "excluir": "sin correo oficial"
+   "excluir": ""
   },
   {
    "municipio": "Regidor",
@@ -629,13 +641,17 @@
    "plan_url": "",
    "alcalde": "Geninson de Jesus Fernandez Lopez",
    "nombre_confirmado": true,
-   "para": [],
+   "para": [
+    "alcaldia@sanestanislao-bolivar.gov.co"
+   ],
    "cc": [],
-   "notas": [],
+   "notas": [
+    "correo alcaldia@ hallado en Google (dominio del municipio); sin verificar en el sitio oficial"
+   ],
    "faltas": [
     "sin correo oficial (SIGEP: talentohumano@sanestanislao-bolivar.gov.co, no apto)"
    ],
-   "excluir": "sin correo oficial"
+   "excluir": ""
   },
   {
    "municipio": "San Fernando",
