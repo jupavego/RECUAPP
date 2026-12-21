@@ -93,6 +93,14 @@
             <div class="stat-card"><span class="stat-card__value">{{ u.visitantes }}</span><span class="stat-card__label">Visitantes con medición</span></div>
             <div class="stat-card"><span class="stat-card__value">{{ u.recurrentes }}</span><span class="stat-card__label">Que ya habían vuelto</span></div>
             <div class="stat-card"><span class="stat-card__value">{{ u.accionesMapa }}</span><span class="stat-card__label">Acciones en el mapa 3D</span></div>
+            @if (u.visitantesMapa !== undefined) {
+              <div class="stat-card"><span class="stat-card__value">{{ u.visitantesMapa }}</span><span class="stat-card__label">Visitantes que usaron el mapa</span></div>
+              <div class="stat-card"><span class="stat-card__value">{{ u.paginasPorVisita ?? '—' }}</span><span class="stat-card__label">Páginas por visita</span></div>
+              <div class="stat-card"><span class="stat-card__value">{{ u.segundosPorPagina ?? '—' }}<small>{{ u.segundosPorPagina ? ' s' : '' }}</small></span><span class="stat-card__label">Tiempo medio por página</span></div>
+              <div class="stat-card"><span class="stat-card__value">{{ u.rebotePct ?? '—' }}<small>{{ u.rebotePct !== null && u.rebotePct !== undefined ? ' %' : '' }}</small></span><span class="stat-card__label">Se van sin explorar</span></div>
+              <div class="stat-card"><span class="stat-card__value">{{ u.instalada }}</span><span class="stat-card__label">Con la app instalada</span></div>
+              <div class="stat-card"><span class="stat-card__value">{{ u.ahorroDatos }}</span><span class="stat-card__label">Con ahorro de datos</span></div>
+            }
           </div>
 
           <div class="visitas__grafico">
@@ -138,7 +146,8 @@
         }
         <p class="visitas__nota">
           Solo cuentan quienes aceptaron el aviso de privacidad. Datos anónimos y agregados: sin IP, sin nombre y sin cruzar con cuentas.
-          No miden los administradores, los robots ni localhost.
+          La ubicación es aproximada (se deduce de la red y no se guarda la IP): el departamento es fiable; la ciudad suele marcar
+          el nodo del operador (Medellín o Bogotá) y no el municipio real. No miden los administradores, los robots ni localhost.
         </p>
       </section>
 

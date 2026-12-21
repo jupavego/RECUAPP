@@ -28,6 +28,15 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Zona aproximada del visitante (país, departamento, ciudad) según Cloudflare. La IP no se lee, no se
+    // guarda ni se devuelve: solo estos tres textos, que la app envía con las estadísticas (migración 031).
+    if (url.pathname === '/_zona' && request.method === 'GET') {
+      const cf = request.cf || {};
+      return new Response(JSON.stringify({ pais: cf.country || null, region: cf.region || null, ciudad: cf.city || null }), {
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+      });
+    }
+
     const forzar = request.headers.get('x-recuapp-forzar');
     // El cuerpo de un POST solo se puede leer una vez: se guarda para poder repetirlo en el respaldo.
     const cuerpo = ['GET', 'HEAD'].includes(request.method) ? null : await request.arrayBuffer();

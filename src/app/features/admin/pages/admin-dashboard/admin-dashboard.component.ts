@@ -68,8 +68,19 @@ export class AdminDashboardComponent implements OnInit {
       return { titulo, unidad, items: lista.map(c => ({ nombre: c.nombre ?? '—', valor: val(c), pct: Math.round(val(c) / max * 100) })) };
     };
     return [
+      g('Departamento (aprox.)', u.porRegion ?? [], 'visitantes'),
+      g('Ciudad (aproximada)', u.porCiudad ?? [], 'visitantes'),
+      g('País', u.porPais ?? [], 'visitantes'),
       g('Páginas más vistas', u.porPagina, 'vistas'),
+      g('Por dónde entran', u.porEntrada ?? [], 'visitantes'),
+      g('Tiempo medio por página (s)', (u.tiempoPorPagina ?? []).map(t => ({ nombre: t.nombre, veces: t.segundos })), 'segundos'),
       g('De dónde llegan', u.porOrigen, 'visitantes'),
+      g('Cuántos días vuelven', u.porFidelidad ?? [], 'visitantes'),
+      g('Día de la semana', u.porDiaSemana ?? [], 'visitantes'),
+      g('Conexión', u.porConexion ?? [], 'visitantes'),
+      g('Memoria del equipo', u.porMemoria ?? [], 'visitantes'),
+      g('Núcleos del procesador', u.porNucleos ?? [], 'visitantes'),
+      g('Tema de color', u.porTema ?? [], 'visitantes'),
       g('Dispositivo', u.porDispositivo, 'visitantes'),
       g('Navegador', u.porNavegador, 'visitantes'),
       g('Sistema operativo', u.porSistema, 'visitantes'),

@@ -12,7 +12,7 @@ import { ContadorVisitasService } from './contador-visitas.service';
 //  · No miden los navegadores excluidos (donde entró un admin o abiertos con ?no-contar), los robots ni localhost.
 //  · Las rutas de sesión y administración (/auth, /admin) no se registran, y de la dirección se quita lo que
 //    sigue a «?» y «#».
-export type TipoEvento = 'pagina' | 'mapa3d_aislar' | 'mapa3d_icono' | 'mapa3d_capa' | 'mapa3d_zona';
+export type TipoEvento = 'pagina' | 'tiempo' | 'mapa3d_aislar' | 'mapa3d_icono' | 'mapa3d_capa' | 'mapa3d_zona';
 
 const UA_ROBOT = /bot|crawl|spider|slurp|scan|preview|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp|telegram|skype|embedly|quora|pinterest|vkshare|w3c_validator|python|curl|wget|java\/|go-http|node-fetch|axios|phantom|selenium|puppeteer|playwright|gtmetrix|pingdom|uptime|monitor/i;
 
@@ -34,9 +34,11 @@ export class AnaliticaService {
     this.iniciado = true;
     if (!puedeMedir()) return;
     this.fijarOrigen();
-    this.consentimiento.alAceptar(() => {
+    this.consentimiento.alAceptar(async () => {
       this.activo = true;
       marcarPrimeraVisita();
+      this.iniciarReloj();
+      await this.leerZona();            // la primera página vista ya sale con su zona
       this.pagina(this.router.url);
       this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
         .subscribe(e => this.pagina(e.urlAfterRedirects));
@@ -45,15 +47,46 @@ export class AnaliticaService {
 
   /** Registra una acción (etapa 2: mapa 3D). No hace nada si no hay consentimiento o el navegador no mide. */
   evento(tipo: TipoEvento, detalle: Record<string, string | number | boolean> = {}): void {
-    if (!this.activo || this.visitas.excluido) return;
+    this.enviar(tipo, rutaLimpia(this.router.url), detalle);
+  }
+
+  private enviar(tipo: TipoEvento, ruta: string, detalle: Record<string, string | number | boolean> = {}): void {
+    if (!this.activo || this.visitas.excluido || !ruta) return;
     const id = this.visitas.idVisitante;
     if (!id) return;                    // el contador crea el id con el primer gesto de persona; sin él, no se mide
-    const ruta = rutaLimpia(this.router.url);
-    if (!ruta) return;
     this.supabase.rpc('registrar_evento', {
       p_visitante: id, p_tipo: tipo, p_ruta: ruta, p_detalle: detalle,
-      p_cliente: cliente(), p_origen: this.origen,
+      p_cliente: cliente(), p_origen: this.origen, p_zona: this.zona,
     }).then(({ error }) => { if (error) console.warn('No se pudo registrar el uso:', error.message); });
+  }
+
+  /** Zona aproximada que entrega el Worker de Cloudflare (sin IP); queda en memoria, no en el navegador. */
+  private zona: { pais?: string; region?: string; ciudad?: string } = {};
+  private async leerZona(): Promise<void> {
+    try {
+      const r = await fetch('/_zona', { cache: 'no-store' });
+      if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) return;   // fuera de recuaapp.com no hay Worker
+      const z = await r.json();
+      this.zona = { pais: z?.pais ?? undefined, region: z?.region ?? undefined, ciudad: z?.ciudad ?? undefined };
+    } catch { /* sin zona */ }
+  }
+
+  /** Tiempo con la pestaña a la vista en la página actual; se envía al cambiar de página y al ocultarse. */
+  private visibleDesde: number | null = null;
+  private acumuladoMs = 0;
+  private iniciarReloj(): void {
+    this.visibleDesde = document.visibilityState === 'visible' ? Date.now() : null;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') this.cerrarTiempo(this.ultimaRuta);
+      else this.visibleDesde = Date.now();
+    });
+  }
+  private cerrarTiempo(ruta: string): void {
+    if (this.visibleDesde !== null) this.acumuladoMs += Date.now() - this.visibleDesde;
+    const segundos = Math.round(this.acumuladoMs / 1000);
+    this.acumuladoMs = 0;
+    this.visibleDesde = document.visibilityState === 'visible' ? Date.now() : null;
+    if (ruta && segundos >= 1) this.enviar('tiempo', ruta, { segundos });
   }
 
   /** Lectura para el tablero de administración (la base solo la entrega a un admin). */
@@ -66,6 +99,7 @@ export class AnaliticaService {
   private pagina(url: string): void {
     const ruta = rutaLimpia(url);
     if (!ruta || ruta === this.ultimaRuta) return;
+    this.cerrarTiempo(this.ultimaRuta);
     this.ultimaRuta = ruta;
     this.evento('pagina');
   }
@@ -102,7 +136,7 @@ function dispositivo(): 'movil' | 'tableta' | 'escritorio' {
 }
 
 /** Datos técnicos del navegador, en grupos gruesos: nada que identifique a una persona. */
-function cliente(): Record<string, string | boolean> {
+function cliente(): Record<string, string | boolean | undefined> {
   const ua = navigator.userAgent || '';
   const navegador = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet'
     : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\/|CriOS/.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Otro';
@@ -110,10 +144,20 @@ function cliente(): Record<string, string | boolean> {
     : /Mac OS X|Macintosh/.test(ua) ? 'macOS' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'Otro';
   const w = innerWidth;
   const pantalla = w < 480 ? '<480' : w < 768 ? '480-767' : w < 1200 ? '768-1199' : w < 1920 ? '1200-1919' : '1920+';
+  const nav = navigator as Navigator & { connection?: { effectiveType?: string; saveData?: boolean }; deviceMemory?: number; standalone?: boolean };
+  const mem = nav.deviceMemory;
+  const nuc = nav.hardwareConcurrency;
   return {
     dispositivo: dispositivo(), navegador, sistema, pantalla,
     idioma: (navigator.language || 'es').slice(0, 2).toLowerCase(),
     recurrente: esRecurrente(),
+    // grupos gruesos, nunca el valor exacto
+    conexion: nav.connection?.effectiveType,
+    ahorro: nav.connection?.saveData === true,
+    memoria: mem === undefined ? undefined : mem <= 2 ? '≤2 GB' : mem <= 4 ? '4 GB' : '8+ GB',
+    nucleos: !nuc ? undefined : nuc <= 2 ? '1-2' : nuc <= 4 ? '3-4' : nuc <= 8 ? '5-8' : '9+',
+    tema: matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro',
+    instalada: matchMedia('(display-mode: standalone)').matches || nav.standalone === true,
   };
 }
 
@@ -130,6 +174,12 @@ function esRecurrente(): boolean {
 export interface Conteo { nombre: string; visitantes?: number; vistas?: number; veces?: number }
 export interface ResumenUso {
   dias: number; paginasVistas: number; visitantes: number; recurrentes: number; accionesMapa: number;
+  // 031: se muestran solo si la migración está aplicada
+  visitantesMapa?: number; instalada?: number; ahorroDatos?: number;
+  segundosPorPagina?: number | null; paginasPorVisita?: number | null; rebotePct?: number | null;
+  porEntrada?: Conteo[]; tiempoPorPagina?: { nombre: string; segundos: number }[];
+  porPais?: Conteo[]; porRegion?: Conteo[]; porCiudad?: Conteo[]; porConexion?: Conteo[]; porMemoria?: Conteo[];
+  porNucleos?: Conteo[]; porTema?: Conteo[]; porFidelidad?: Conteo[]; porDiaSemana?: Conteo[];
   porPagina: Conteo[]; porDispositivo: Conteo[]; porNavegador: Conteo[]; porSistema: Conteo[]; porIdioma: Conteo[];
   porPantalla: Conteo[]; porOrigen: Conteo[]; porHora: { hora: number; vistas: number }[]; porDia: { dia: string; vistas: number }[];
   mapaAcciones: Conteo[]; mapaZonas: Conteo[]; mapaIconos: Conteo[]; mapaCapas: Conteo[];
