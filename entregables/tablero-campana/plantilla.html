@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campaña RECUAPP a las alcaldías</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Inter:wght@300;400;600&display=swap">
 <style>
   /* Patrón: Analítica operativa. Un solo juego de filtros arriba; todo lo de abajo responde a él.
      Color: el avance de cada solicitud es una escala ordinal de un solo verde (validada con
@@ -326,9 +326,124 @@
     .metricas .cifra-m b { display: inline; }
   }
   @media (forced-colors: active) { .metricas .base, .metricas .actual, .metricas .raya, .decide { forced-color-adjust: none; border: 1px solid CanvasText; } }
+
+  /* ===== Capa zen: oscuro, mucho aire, líneas finas y rótulos en mayúsculas espaciadas (guiño a SpaceX).
+     Color de marca: el verde bosque → lima de las curvas de nivel del logo, y las cuatro barras del icono
+     (verde, lima, dorado, arcilla) como firma: aparecen en los filetes de cada sección y en el fondo. ===== */
+  :root {
+    --canvas: #050907; --surf: #0B110D; --surf2: #121B15; --ink: #EDF3E8; --muted: #8DA091;
+    --line: rgba(210, 236, 114, .10); --line2: rgba(210, 236, 114, .28); --accent: #D2EC72; --focus: #D2EC72;
+    --e1: #40643c; --e2: #527d4d; --e3: #65975f; --e4: #78b172; --e5: #8ccc85; --e6: #a0e898;
+    --aviso: #E8C35A; --rebote: #D9679A; --falta: #E58A6C; --fuera: #1A241D;
+    --on-e1: #FFFFFF; --on-e2: #FFFFFF; --on-e3: #14211A; --on-e4: #14211A; --on-e5: #14211A; --on-e6: #14211A;
+    --on-aviso: #14211A; --on-falta: #14211A; --on-rebote: #14211A;
+    --sombra: none; --r: 2px;
+    --marca: linear-gradient(90deg, #1F3A27 0%, #2F7D45 22%, #66AA33 45%, #D2EC72 68%, #E8C35A 84%, #E58A6C 100%);
+    color-scheme: dark;
+  }
+  body { background: var(--canvas); letter-spacing: .005em; position: relative; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background: radial-gradient(900px 520px at 92% -6%, rgba(102, 170, 51, .18), transparent 62%),
+                radial-gradient(760px 480px at -4% 36%, rgba(47, 125, 69, .16), transparent 64%),
+                radial-gradient(620px 420px at 70% 108%, rgba(232, 195, 90, .07), transparent 66%); }
+  /* Curvas de nivel del logo, enormes y casi invisibles, como un mapa de fondo que respira. */
+  .loma-fondo { position: fixed; z-index: -1; top: -8vmin; right: -14vmin; width: 96vmin; height: 96vmin; opacity: .16; pointer-events: none;
+    animation: respira 60s ease-in-out infinite alternate; }
+  .loma-fondo.b { top: auto; right: auto; bottom: -22vmin; left: -26vmin; width: 80vmin; height: 80vmin; opacity: .09; animation-duration: 80s; animation-direction: alternate-reverse; }
+  @keyframes respira { from { transform: rotate(-5deg) scale(1); } to { transform: rotate(7deg) scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .loma-fondo { animation: none; } }
+
+  main { max-width: none; padding: 40px clamp(20px, 5vw, 88px) 96px; gap: 72px; }
+  h1 { font: 300 clamp(1.5rem, 3.3vw, 2.75rem)/1.2 var(--body); text-transform: uppercase; letter-spacing: .07em; max-width: 26ch; }
+  h2 { font: 600 .75rem/1.3 var(--body); text-transform: uppercase; letter-spacing: .26em; color: var(--ink); display: flex; align-items: center; gap: 14px; }
+  h2::before { content: ""; width: 28px; height: 2px; background: var(--marca); flex: none; }
+  h3 { font: 600 .8rem/1.3 var(--body); text-transform: uppercase; letter-spacing: .16em; }
+  .sec { color: var(--muted); font-size: .875rem; font-weight: 300; max-width: 70ch; }
+
+  .cabeza { gap: 24px; padding-top: 8px; }
+  .marca-cab { display: flex; align-items: center; gap: 14px; font: 800 .8rem/1 var(--display); letter-spacing: .5em; text-transform: uppercase; color: var(--ink); }
+  .marca-cab svg { width: 34px; height: 34px; }
+  .marca-cab .cuatro { display: inline-flex; gap: 4px; align-items: center; margin-left: 4px; }
+  .marca-cab .cuatro i { height: 4px; border-radius: 2px; display: block; }
+  .marca-cab .cuatro i:nth-child(1) { width: 34px; background: #7CC579; } .marca-cab .cuatro i:nth-child(2) { width: 6px; background: #B9DB4A; }
+  .marca-cab .cuatro i:nth-child(3) { width: 12px; background: #E8C35A; } .marca-cab .cuatro i:nth-child(4) { width: 12px; background: #E58A6C; }
+  .cabeza .resumen { font-size: 1.05rem; font-weight: 300; max-width: 62ch; color: var(--ink); }
+  .cabeza .resumen b, .cabeza .resumen strong { font-weight: 600; background: linear-gradient(90deg, #8CCC85, #D2EC72 55%, #E8C35A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cabeza .corte { max-width: 80ch; font-size: .8125rem; font-weight: 300; }
+
+  .pestanas { border-bottom-color: var(--line); }
+  .pestanas [role="tab"] { text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; font-weight: 600; }
+  .pestanas [role="tab"][aria-selected="true"] { border-bottom-color: transparent; border-image: var(--marca) 1; }
+
+  .filtros { margin: -16px calc(-1 * clamp(20px, 5vw, 88px)) 0; padding: 14px clamp(20px, 5vw, 88px); background: rgba(5, 9, 7, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .campo label { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
+  .campo select, .campo input { background: transparent; border: 0; border-bottom: 1px solid var(--line2); border-radius: 0; padding: 0 4px; font-weight: 300; }
+  .campo select:focus, .campo input:focus { border-bottom-color: var(--accent); outline: none; }
+  .campo select option { background: var(--surf); color: var(--ink); }
+  .btn { background: transparent; border: 1px solid var(--line2); border-radius: 0; text-transform: uppercase; letter-spacing: .16em; font-size: .68rem; font-weight: 600; transition: border-color var(--t), color var(--t), background var(--t); }
+  .btn:hover { background: rgba(210, 236, 114, .06); border-color: var(--accent); color: var(--accent); }
+  .btn.texto { border-color: transparent; color: var(--accent); }
+  .btn[aria-pressed="true"] { background: rgba(210, 236, 114, .08); border-color: var(--accent); box-shadow: none; }
+
+  /* Secciones: sin cajas; un filete con el degradado de la marca y aire. */
+  .panel { position: relative; background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 36px 0 0; gap: 24px; }
+  .panel::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--marca); opacity: .55; }
+  .fila { gap: 72px; }
+  .tabla-marco { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  thead th { background: var(--canvas); font-size: .68rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; }
+  tbody tr.fila-mun:hover td, tr.detalle td { background: rgba(210, 236, 114, .04); }
+  .items { border-radius: 0; border-color: var(--line); }
+
+  /* Cifras: números finos y grandes; cada una con su color como un filete luminoso. */
+  .cifras { background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 0; }
+  .cifra { position: relative; padding: 28px 24px 8px 0; border-left: 0; gap: 8px; }
+  .cifra + .cifra { padding-left: 24px; border-left: 1px solid var(--line); }
+  .cifra::before { content: ""; position: absolute; top: 0; left: 0; width: 44px; height: 2px; background: var(--c, var(--accent)); box-shadow: 0 0 14px var(--c, var(--accent)); }
+  .cifra + .cifra::before { left: 24px; }
+  .cifra .nombre { font-size: .68rem; text-transform: uppercase; letter-spacing: .2em; font-weight: 600; }
+  .cifra .valor { font: 200 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--body); letter-spacing: -.02em; }
+  .cifra .marca { display: none; }
+  .cifra .detalle { font-weight: 300; font-size: .8125rem; }
+
+  .embudo span { border-radius: 0; }
+  .muestra, .estado i { border-radius: 50%; }
+  .leyenda button { border-radius: 0; font-weight: 300; }
+  .leyenda button[aria-pressed="true"] { background: rgba(210, 236, 114, .07); border-color: var(--accent); font-weight: 600; }
+  .plazos .tramo { border-radius: 0; height: 6px; top: calc(50% - 3px); }
+  .plazos .tramo i { background: linear-gradient(90deg, #2F7D45, #66AA33); }
+  .plazos li.pronto .tramo i { background: var(--aviso); } .plazos li.vencido .tramo i { background: var(--falta); }
+  .plazos .llamada { background: var(--canvas); border-width: 2px; border-color: var(--accent); }
+  .plazos .hoy-linea { background: var(--accent); width: 1px; }
+  .barras .barra span:last-child { border-radius: 0; }
+  .agenda ul li.reunion { border-left-color: var(--accent); }
+
+  /* Los dos mapas, uno debajo del otro, a todo el ancho. */
+  .fila.mapas-dobles { grid-template-columns: minmax(0, 1fr) !important; gap: 72px; }
+  .panel.mapa2d { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 64px); align-content: start; }
+  .panel.mapa2d > * { grid-column: 1; }
+  .panel.mapa2d > .mapa { grid-column: 2; grid-row: 1 / span 8; align-self: start; }
+  .mapa svg { max-height: min(860px, 92vh); margin: 0 auto; }
+  .mapa path { stroke: var(--canvas); }
+  .mapa text { stroke: var(--canvas); }
+  .mapa circle { stroke: var(--canvas); }
+  .caja3d { height: min(820px, 86vh); min-height: 460px; border-radius: 0; border: 0; box-shadow: 0 0 0 1px var(--line); background: var(--surf); }
+  .nota3d { font-weight: 300; }
+  @media (max-width: 899.98px) {
+    .panel.mapa2d { grid-template-columns: minmax(0, 1fr); }
+    .panel.mapa2d > .mapa { grid-column: 1; grid-row: auto; }
+    .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
+    .cifra + .cifra { padding-left: 0; border-left: 0; } .cifra + .cifra::before { left: 0; }
+    main { gap: 56px; }
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="g-loma" gradientUnits="userSpaceOnUse" x1="14" y1="86" x2="86" y2="14"><stop offset="0" stop-color="#3E8E52"/><stop offset=".5" stop-color="#66AA33"/><stop offset="1" stop-color="#D2EC72"/></linearGradient>
+  <symbol id="loma" viewBox="10 10 80 80"><g fill="none" stroke="url(#g-loma)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32.9 15.8C31.6 16.0 29.7 16.5 28.0 17.3C26.4 18.1 24.7 19.4 23.2 20.9C21.6 22.3 20.1 24.2 18.8 26.1C17.5 28.0 16.3 30.2 15.4 32.3C14.6 34.5 13.8 36.8 13.4 39.0C13.0 41.1 12.9 43.3 13.0 45.3C13.1 47.3 13.5 49.2 14.1 51.0C14.7 52.7 15.6 54.2 16.6 55.6C17.7 57.0 18.9 58.1 20.2 59.2C21.5 60.3 22.9 61.2 24.3 62.0C25.7 62.9 27.2 63.6 28.6 64.4C30.0 65.2 31.4 65.9 32.6 66.6C33.9 67.4 35.1 68.2 36.3 69.1C37.4 70.0 38.5 71.0 39.5 72.0C40.5 73.0 41.4 74.1 42.3 75.2C43.3 76.2 44.1 77.4 45.1 78.4C46.0 79.5 47.0 80.5 48.1 81.4C49.2 82.2 50.3 83.0 51.6 83.4C52.9 83.9 54.3 84.2 55.9 84.2C57.4 84.1 59.1 83.8 60.8 83.2C62.6 82.6 64.5 81.6 66.3 80.4C68.2 79.1 70.2 77.5 72.1 75.8C73.9 74.0 75.8 71.9 77.5 69.8C79.2 67.7 80.8 65.4 82.1 63.1C83.5 60.9 84.6 58.6 85.4 56.4C86.2 54.3 86.8 52.2 87.0 50.4C87.2 48.7 87.1 47.0 86.7 45.8C86.3 44.5 85.5 43.5 84.5 42.8C83.5 42.1 82.1 41.7 80.7 41.6C79.2 41.4 77.5 41.6 75.8 41.9C74.0 42.2 72.1 42.8 70.3 43.3C68.4 43.8 66.5 44.5 64.7 45.0C63.0 45.6 61.3 46.1 59.7 46.4C58.2 46.7 56.8 46.9 55.6 46.7C54.3 46.6 53.3 46.2 52.4 45.6C51.5 44.9 50.7 44.0 50.1 42.8C49.4 41.6 48.9 40.1 48.4 38.5C47.8 36.9 47.4 35.0 46.9 33.2C46.3 31.3 45.8 29.3 45.2 27.5C44.5 25.7 43.8 23.8 42.9 22.3C42.0 20.8 41.0 19.3 39.8 18.3C38.7 17.3 37.1 16.5 35.9 16.1C34.7 15.7 34.2 15.6 32.9 15.8Z"/><path d="M57.8 77.7C56.7 77.8 55.0 77.7 53.7 77.4C52.4 77.0 51.1 76.3 50.0 75.5C48.8 74.7 47.8 73.7 46.7 72.7C45.7 71.6 44.8 70.4 43.7 69.4C42.7 68.3 41.8 67.3 40.7 66.3C39.6 65.4 38.5 64.5 37.3 63.7C36.2 62.9 34.9 62.2 33.7 61.5C32.4 60.8 31.1 60.1 29.9 59.4C28.7 58.6 27.4 57.9 26.2 57.0C25.1 56.1 23.9 55.2 23.0 54.1C22.0 53.1 21.2 51.9 20.5 50.6C19.8 49.4 19.3 48.0 19.0 46.7C18.7 45.3 18.6 43.9 18.6 42.5C18.7 41.1 18.9 39.7 19.2 38.3C19.6 36.9 20.0 35.5 20.6 34.2C21.2 32.8 21.9 31.4 22.6 30.2C23.4 28.9 24.3 27.6 25.3 26.6C26.3 25.6 27.5 24.6 28.7 24.0C29.9 23.5 31.2 23.1 32.5 23.1C33.7 23.1 35.1 23.5 36.2 24.2C37.3 24.8 38.4 25.9 39.2 27.1C40.1 28.3 40.7 29.8 41.2 31.2C41.7 32.6 41.9 34.2 42.3 35.7C42.7 37.1 42.9 38.6 43.3 39.9C43.8 41.2 44.3 42.5 45.0 43.6C45.8 44.8 46.7 45.9 47.8 46.9C48.8 47.8 50.1 48.8 51.3 49.5C52.6 50.2 53.9 50.8 55.2 51.2C56.6 51.5 57.9 51.6 59.3 51.5C60.6 51.5 62.0 51.0 63.4 50.6C64.9 50.2 66.4 49.5 67.9 49.1C69.4 48.7 71.0 48.2 72.5 48.1C73.9 48.0 75.4 48.1 76.5 48.5C77.6 49.0 78.6 49.8 79.1 50.8C79.7 51.8 79.9 53.1 79.8 54.4C79.7 55.7 79.2 57.3 78.6 58.6C78.0 60.0 77.1 61.3 76.3 62.6C75.4 63.8 74.5 65.0 73.6 66.1C72.6 67.2 71.8 68.2 70.8 69.3C69.9 70.3 69.0 71.3 67.9 72.3C66.9 73.3 65.8 74.3 64.6 75.1C63.3 75.9 61.8 76.6 60.6 77.1C59.5 77.5 59.0 77.7 57.8 77.7Z"/><path d="M57.9 71.2C57.2 71.3 56.1 71.2 55.2 71.0C54.3 70.7 53.3 70.3 52.5 69.8C51.6 69.2 50.7 68.5 50.0 67.8C49.2 67.1 48.4 66.2 47.7 65.4C47.0 64.5 46.4 63.6 45.7 62.8C45.0 62.1 44.3 61.3 43.6 60.6C42.8 59.9 42.0 59.3 41.2 58.7C40.3 58.2 39.4 57.7 38.5 57.3C37.5 56.8 36.5 56.4 35.5 55.9C34.6 55.4 33.6 55.0 32.7 54.4C31.7 53.9 30.8 53.3 30.0 52.6C29.2 52.0 28.4 51.3 27.7 50.5C27.0 49.8 26.4 49.0 25.9 48.2C25.4 47.3 25.0 46.4 24.7 45.5C24.4 44.6 24.3 43.5 24.3 42.5C24.3 41.4 24.4 40.3 24.7 39.2C25.0 38.1 25.4 36.9 26.0 35.9C26.5 34.9 27.2 33.9 28.0 33.2C28.7 32.5 29.5 32.0 30.3 31.7C31.1 31.5 31.9 31.5 32.7 31.8C33.4 32.0 34.2 32.6 34.8 33.3C35.5 34.0 36.0 35.0 36.5 36.0C37.0 37.0 37.4 38.1 37.8 39.2C38.1 40.3 38.4 41.4 38.7 42.4C39.0 43.4 39.3 44.4 39.6 45.4C40.0 46.3 40.3 47.2 40.8 48.1C41.3 48.9 41.9 49.8 42.5 50.6C43.2 51.4 44.0 52.2 44.8 52.9C45.6 53.6 46.5 54.3 47.4 54.9C48.3 55.4 49.2 55.9 50.2 56.3C51.1 56.6 52.0 56.9 53.0 57.0C54.0 57.1 55.0 57.1 56.0 57.1C57.1 57.0 58.2 56.8 59.3 56.7C60.5 56.6 61.7 56.4 62.8 56.4C63.9 56.4 65.1 56.3 66.1 56.5C67.0 56.7 67.9 56.9 68.5 57.4C69.0 57.8 69.4 58.5 69.5 59.2C69.6 59.9 69.4 60.8 69.1 61.7C68.8 62.6 68.2 63.7 67.5 64.6C66.8 65.5 66.0 66.5 65.2 67.3C64.3 68.2 63.4 68.9 62.5 69.5C61.6 70.1 60.6 70.6 59.8 70.9C59.0 71.2 58.7 71.2 57.9 71.2Z"/></g></symbol>
+</defs></svg>
+<svg class="loma-fondo" viewBox="10 10 80 80" aria-hidden="true"><use href="#loma"/></svg>
+<svg class="loma-fondo b" viewBox="10 10 80 80" aria-hidden="true"><use href="#loma"/></svg>
 <main>
   <div class="pestanas" role="tablist" aria-label="Secciones del tablero" id="pestanas">
     <button type="button" role="tab" id="tab-campana" aria-controls="p-campana" aria-selected="true">Campaña a alcaldías</button>
@@ -337,6 +452,7 @@
 
   <div class="pestana" id="p-campana" role="tabpanel" aria-labelledby="tab-campana">
   <header class="cabeza">
+    <div class="marca-cab"><svg viewBox="10 10 80 80" aria-hidden="true"><use href="#loma"/></svg><span>Recuapp</span><span class="cuatro" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
     <h1>Campaña RECUAPP a las alcaldías de Antioquia, Santander, Boyacá y Cundinamarca</h1>
     <p class="resumen" id="resumen"></p>
     <p class="corte">Cada correo va como derecho de petición (Ley 1755 de 2015), con la propuesta en PDF. La alcaldía tiene 15 días hábiles para responder. Datos de recuaapp@gmail.com, corte del <span id="corte"></span>.</p>
@@ -352,7 +468,7 @@
   </section>
 
   <div class="fila mapas-dobles">
-    <section class="panel" aria-labelledby="t-mapa">
+    <section class="panel mapa2d" aria-labelledby="t-mapa">
       <header>
         <h2 id="t-mapa">Avance en el territorio</h2>
         <p class="sec">Cada municipio pinta el punto en que va su solicitud: entre más oscuro el verde, más cerca de una reunión. Toque un municipio para ver su ficha, o un estado para filtrar todo el tablero.</p>
@@ -634,7 +750,7 @@ function pintarCifras(filas) {
     ['Sin propuesta', n((r) => r.estado === 'Sin propuesta'), 'Falta el plan de desarrollo', 'falta'],
   ];
   $('cifras').replaceChildren(...cifras.map(([nom, val, det, v]) => {
-    const c = el('div', 'cifra'); const vv = el('span', 'valor'); const mk = el('i', 'marca'); mk.style.background = `var(--${v})`; vv.append(mk, String(val));
+    const c = el('div', 'cifra'); c.style.setProperty('--c', `var(--${v})`); const vv = el('span', 'valor'); const mk = el('i', 'marca'); mk.style.background = `var(--${v})`; vv.append(mk, String(val));
     c.append(el('span', 'nombre', nom), vv, el('span', 'detalle', det)); return c;
   }));
 }
@@ -811,8 +927,8 @@ function enfocar3d() {
   const rango = Math.max(4000, km * 1000 * 1.1) + 2500;   // margen: el centro va a altura 0 y en la cordillera el terreno llega a 2.500–3.000 m
   V3.mapa.flyCameraTo({ endCamera: { center: c, range: rango, tilt: 40, heading: 0 }, durationMillis: 2500 });
   // Solo vectores: borde blanco grueso y rayado diagonal pegado al suelo; sin relleno de color.
-  const borde = new Polygon3DElement({ path: aros[0], altitudeMode: 'CLAMP_TO_GROUND', fillColor: 'rgba(255,255,255,0)', strokeColor: '#FFFFFF', strokeWidth: 5, drawsOccludedSegments: true });
-  const rayas = rayado3d(aros[0], km).map((path) => new Polyline3DElement({ path, altitudeMode: 'CLAMP_TO_GROUND', strokeColor: 'rgba(255,255,255,0.7)', strokeWidth: 2, drawsOccludedSegments: true }));
+  const borde = new Polygon3DElement({ path: aros[0], altitudeMode: 'CLAMP_TO_GROUND', fillColor: 'rgba(255,255,255,0)', strokeColor: '#D2EC72', strokeWidth: 5, drawsOccludedSegments: true });
+  const rayas = rayado3d(aros[0], km).map((path) => new Polyline3DElement({ path, altitudeMode: 'CLAMP_TO_GROUND', strokeColor: 'rgba(210,236,114,0.7)', strokeWidth: 2, drawsOccludedSegments: true }));
   V3.extra = [borde, ...rayas]; V3.extra.forEach((x) => V3.mapa.append(x));
   // El centro parte a altura 0: con el terreno ya cargado se lee su altura y se reapunta (segunda pasada).
   setTimeout(() => {
