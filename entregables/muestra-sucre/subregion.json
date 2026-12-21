@@ -1,0 +1,565 @@
+{
+ "departamento": "Sucre",
+ "municipios": [
+  {
+   "municipio": "Sincelejo",
+   "departamento": "Sucre",
+   "dane": "70001",
+   "indicadores": 537,
+   "plan": "PA´LANTE SINCELEJO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Yahir Fernando Acuña Cardales",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sincelejo-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Buenavista",
+   "departamento": "Sucre",
+   "dane": "70110",
+   "indicadores": 204,
+   "plan": "El progreso lo construimos todos",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@buenavista-sucre.gov.co"
+   ],
+   "cc": [
+    "despacho@buenavista-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Francisco Buenaventura Amell Amell)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Caimito",
+   "departamento": "Sucre",
+   "dane": "70124",
+   "indicadores": 167,
+   "plan": "CAIMITO MÁS SOCIAL",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@caimito-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para = Despacho de SECOP II (mismo NIT); SIGEP trae «secgobierno@caimito-sucre.gov.co» (buzón de dependencia)"
+   ],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Oscar Mario Heredia Vergara)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Colosó",
+   "departamento": "Sucre",
+   "dane": "70204",
+   "indicadores": 293,
+   "plan": "“COLOSÓ, HACIENDO HISTORIA 2024 -2027.”",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Dager Manrique Paternina Alquerque",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: talentohumano@coloso-sucre.gov.co, no apto)"
+   ],
+   "excluir": "sin correo oficial"
+  },
+  {
+   "municipio": "Corozal",
+   "departamento": "Sucre",
+   "dane": "70215",
+   "indicadores": 139,
+   "plan": "Juntos Construimos Oportunidades",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Bayron Joaquin Ospina Trespalacios",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@corozal-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Coveñas",
+   "departamento": "Sucre",
+   "dane": "70221",
+   "indicadores": 144,
+   "plan": "Coveñas + Social",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Netsky Feria Moreno",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@covenas-sucre.gov.co"
+   ],
+   "cc": [
+    "gobierno@covenas-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chalán",
+   "departamento": "Sucre",
+   "dane": "70230",
+   "indicadores": 155,
+   "plan": "PLAN DE DESARROLLO TERRITORIAL DE CHALÁN – SUCRE 2024- 2027 “ LA ESPERANZA HECHA GOBIERNO”",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@chalan-sucre.gov.co"
+   ],
+   "cc": [
+    "alcaldia@chalan-sucre.gov.co",
+    "secretariadeplaneacion@chalan-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Ivone del Carmen Fernandez Gutierrez)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Roble",
+   "departamento": "Sucre",
+   "dane": "70233",
+   "indicadores": 191,
+   "plan": "De la mano con el pueblo",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Carlos Alberto Salgado Atencia",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@elroble-sucre.gov.co"
+   ],
+   "cc": [
+    "alcalde@elroble-sucre.gov.co"
+   ],
+   "notas": [
+    "nombre de PEP/SIGEP (una sola fuente)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Galeras",
+   "departamento": "Sucre",
+   "dane": "70235",
+   "indicadores": 156,
+   "plan": "COMPROMISO SOCIAL, AHORA LE TOCA AL PUEBLO.",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@galeras-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Javier Isaac Castro Jimenez)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guaranda",
+   "departamento": "Sucre",
+   "dane": "70265",
+   "indicadores": 188,
+   "plan": "LIDERAZGO Y GESTIÓN",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@guaranda-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «alcaldiatesoreriaguaranda@yahoo.es» (personal)"
+   ],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Robiro Gustavo Diaz Tovar; PEP: NOLBERTO BELTRAN BUENO)",
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Unión",
+   "departamento": "Sucre",
+   "dane": "70400",
+   "indicadores": 339,
+   "plan": "SIEMPRE CON LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@launionsucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Los Palmitos",
+   "departamento": "Sucre",
+   "dane": "70418",
+   "indicadores": 204,
+   "plan": "PLAN DE DESARROLLO TERRITORIAL AL SERVICIO DE LA GENTE 2024-2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Gabriel Federico Rey Musa)",
+    "sin correo oficial (SIGEP: alcaldia_los_palmitos@hotmail.com, personal)"
+   ],
+   "excluir": "sin correo oficial"
+  },
+  {
+   "municipio": "Majagual",
+   "departamento": "Sucre",
+   "dane": "70429",
+   "indicadores": 276,
+   "plan": "PLAN DE DESARROLLO MUNICIPAL MAJAGUAL SUCRE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Luis German Sampayo Manrique",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@majagual-sucre.gov.co"
+   ],
+   "cc": [
+    "alcaldia@majagual-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Morroa",
+   "departamento": "Sucre",
+   "dane": "70473",
+   "indicadores": 293,
+   "plan": "MORROA TIERRA DE ESPERANZA Y PAZ",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@morroa-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Luis German Rodriguez Dominguez)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ovejas",
+   "departamento": "Sucre",
+   "dane": "70508",
+   "indicadores": 201,
+   "plan": "\"Trabajamos para Transformar a Ovejas\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@ovejasucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Palmito",
+   "departamento": "Sucre",
+   "dane": "70523",
+   "indicadores": 123,
+   "plan": "El Gobierno de la Gente",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanantoniodepalmito-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Luis Camilo Perez Conde)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sampués",
+   "departamento": "Sucre",
+   "dane": "70670",
+   "indicadores": 241,
+   "plan": "EN EQUIPO TODO ES POSIBLE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Javier Andres Geney Perez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sampues-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Benito Abad",
+   "departamento": "Sucre",
+   "dane": "70678",
+   "indicadores": 47,
+   "plan": "PLAN DESARROLLO MUNICIPAL \"FAMILIAS FIRMES\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sanbenitoabad-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Juan de Betulia",
+   "departamento": "Sucre",
+   "dane": "70702",
+   "indicadores": 179,
+   "plan": "¡AVANZAR! UN COMPROMISO DE TODOS”",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanjuandebetulia-sucre.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sanjuandebetulia-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Juan Manuel Hoyos Angulo)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Marcos",
+   "departamento": "Sucre",
+   "dane": "70708",
+   "indicadores": 327,
+   "plan": "PLAN DE DESARROLLO 2024-2027 DE CORAZON POR SAN MARCOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanmarcos-sucre.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sanmarcos-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Bladimir Eduardo Sierra Ochoa)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Onofre",
+   "departamento": "Sucre",
+   "dane": "70713",
+   "indicadores": 329,
+   "plan": "“Lo hacemos con el Corazón”",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Mirla Castellano Melendez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanonofre-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "nombre de PEP/SIGEP (una sola fuente)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Pedro",
+   "departamento": "Sucre",
+   "dane": "70717",
+   "indicadores": 165,
+   "plan": "SAN PEDRO PARA TI",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanpedro-sucre.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sanpedro-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: German Junior Manjarres Hernandez)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Luis de Sincé",
+   "departamento": "Sucre",
+   "dane": "70742",
+   "indicadores": 339,
+   "plan": "UNIDOS AVANZAMOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@since-sucre.gov.co"
+   ],
+   "cc": [
+    "alcaldia@since-sucre.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Luis Miguel Acosta de la Ossa)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sucre",
+   "departamento": "Sucre",
+   "dane": "70771",
+   "indicadores": 272,
+   "plan": "SUCRE, EL MANDATO DE LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sucre-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «recursoshumanos@sucre-sucre.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Assad Elias Cure Hernandez)",
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santiago de Tolú",
+   "departamento": "Sucre",
+   "dane": "70820",
+   "indicadores": 250,
+   "plan": "Plan de Desarrollo Municipal \"EL GOBIERNO DEL PUEBLO\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@santiagodetolu-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Jose de Jesus Chadid Anachury; PEP: WILMER ANTONIO PEREZ PEREZ)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San José de Toluviejo",
+   "departamento": "Sucre",
+   "dane": "70823",
+   "indicadores": 167,
+   "plan": "Unidos Toluviejo Avanza",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@toluviejo-sucre.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Jorge Luis Salcedo Martinez)"
+   ],
+   "excluir": ""
+  }
+ ]
+}

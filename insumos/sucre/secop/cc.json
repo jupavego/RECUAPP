@@ -1,0 +1,405 @@
+[
+ {
+  "municipio": "Sincelejo",
+  "para_sigep": "contactenos@sincelejo-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sincelejo-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Buenavista",
+  "para_sigep": "contactenos@buenavista-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "buenavista-sucre.gov.co"
+  ],
+  "cc": [
+   "despacho@buenavista-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@buenavista-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Caimito",
+  "para_sigep": "secgobierno@caimito-sucre.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "caimito-sucre.gov.co"
+  ],
+  "cc": [
+   "alcaldia@caimito-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@caimito-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Colosó",
+  "para_sigep": "talentohumano@coloso-sucre.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "",
+  "dominio": [],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Corozal",
+  "para_sigep": "alcaldia@corozal-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "corozal-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Coveñas",
+  "para_sigep": "alcaldia@covenas-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "covenas-sucre.gov.co"
+  ],
+  "cc": [
+   "gobierno@covenas-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@covenas-sucre.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Chalán",
+  "para_sigep": "contactenos@chalan-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chalan-sucre.gov.co"
+  ],
+  "cc": [
+   "alcaldia@chalan-sucre.gov.co",
+   "secretariadeplaneacion@chalan-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@chalan-sucre.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariadeplaneacion@chalan-sucre.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Roble",
+  "para_sigep": "contactenos@elroble-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elroble-sucre.gov.co"
+  ],
+  "cc": [
+   "alcalde@elroble-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@elroble-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Galeras",
+  "para_sigep": "contactenos@galeras-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "galeras-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Guaranda",
+  "para_sigep": "alcaldiatesoreriaguaranda@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "contactenos@guaranda-sucre.gov.co",
+  "dominio": [
+   "guaranda-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Unión",
+  "para_sigep": "alcaldia@launionsucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "launionsucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Los Palmitos",
+  "para_sigep": "alcaldia_los_palmitos@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lospalmitos-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Majagual",
+  "para_sigep": "contactenos@majagual-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "majagual-sucre.gov.co"
+  ],
+  "cc": [
+   "alcaldia@majagual-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@majagual-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Morroa",
+  "para_sigep": "alcaldia@morroa-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "morroa-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ovejas",
+  "para_sigep": "alcaldia@ovejasucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ovejasucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Palmito",
+  "para_sigep": "contactenos@sanantoniodepalmito-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanantoniodepalmito-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Sampués",
+  "para_sigep": "alcaldia@sampues-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sampues-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Benito Abad",
+  "para_sigep": "alcaldia@sanbenitoabad-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanbenitoabad-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Juan de Betulia",
+  "para_sigep": "contactenos@sanjuandebetulia-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanjuandebetulia-sucre.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sanjuandebetulia-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sanjuandebetulia-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Marcos",
+  "para_sigep": "contactenos@sanmarcos-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanmarcos-sucre.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sanmarcos-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sanmarcos-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Onofre",
+  "para_sigep": "alcaldia@sanonofre-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanonofre-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Pedro",
+  "para_sigep": "contactenos@sanpedro-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanpedro-sucre.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sanpedro-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sanpedro-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Luis de Sincé",
+  "para_sigep": "contactenos@since-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "since-sucre.gov.co"
+  ],
+  "cc": [
+   "alcaldia@since-sucre.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@since-sucre.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sucre",
+  "para_sigep": "recursoshumanos@sucre-sucre.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "contactenos@sucre-sucre.gov.co",
+  "dominio": [
+   "sucre-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Santiago de Tolú",
+  "para_sigep": "contactenos@santiagodetolu-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santiagodetolu-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San José de Toluviejo",
+  "para_sigep": "contactenos@toluviejo-sucre.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "toluviejo-sucre.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ }
+]

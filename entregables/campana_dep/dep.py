@@ -47,9 +47,13 @@ def leer_csv(nombre):
 
 
 def dominio_ok(correo, muni):
-    """El dominio debe llevar el nombre del municipio (Pradera traía un correo de palmira-valle.gov.co)."""
+    """El dominio debe llevar el nombre del municipio (Pradera traía un correo de palmira-valle.gov.co).
+    Basta una palabra distintiva del nombre (San José de Toluviejo → «toluviejo»; Colosó → «colos»)."""
     d = letras(correo.split('@')[-1]); m = letras(muni)
-    return m in d or m[:6] in d or d.startswith(m[:4]) and len(m) < 6
+    if m in d or m[:6] in d: return True
+    sin = {'san', 'santa', 'santo', 'santiago', 'de', 'del', 'la', 'las', 'los', 'el', 'y'}
+    pal = [letras(w) for w in re.split(r"\s+", unicodedata.normalize('NFD', muni).encode('ascii', 'ignore').decode().lower()) if w not in sin]
+    return any(len(w) >= 4 and w[:max(4, len(w) - 1)] in d for w in pal)
 
 
 def datos():
@@ -143,6 +147,7 @@ def control():
 def gmail(nombres):
     """gmail.js = plantilla RCT + datos RC {d:[[muni, indicadores, alcalde, depto, para, cc], …]} en el ORDEN de la lista impresa (índice = i del fragmento A)."""
     sel = [x for x in san.elegidos(nombres) if (OUT / 'municipios' / f"RECUAPP-propuesta-{camp.slug(x['municipio'])}.pdf").exists()]
+    if not sel: sys.exit('gmail: no hay PDF impresos; corre antes «dep.py <slug> pdf» (por la cola de TRADINGBOT)')
     base = dict(sel[0]); base.update(departamento='{depto}', municipio='{muni}', alcalde='{alcalde}', indicadores='{pags}')
     plantilla = cuerpo((AQUI / 'cuerpo.txt').read_text(encoding='utf-8'), base)
     d = [[x['municipio'], x['indicadores'], x['alcalde'], x['departamento'], ','.join(x['para']), ','.join(x['cc'])] for x in sel]
