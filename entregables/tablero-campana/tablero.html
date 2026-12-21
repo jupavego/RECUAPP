@@ -128,6 +128,12 @@
   .mapa path.en:hover { stroke: var(--ink); stroke-width: 1.6; }
   .mapa path.sel { stroke: var(--ink); stroke-width: 2.6; }
   .mapa path.apagado { opacity: .16; }
+  /* Municipio elegido: contorno grueso con halo blanco y un aro en su centro, para que se vea aun siendo diminuto a escala de país. */
+  .mapa .sel-halo { fill: none; stroke: #fff; stroke-width: 9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .mapa .sel-linea { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .mapa .sel-aro-halo { fill: none; stroke: #fff; stroke-width: 7; vector-effect: non-scaling-stroke; }
+  .mapa .sel-aro { fill: none; stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .fila.mapas-dobles > .panel { align-content: start; }
   .mapa text { pointer-events: none; paint-order: stroke; stroke: var(--surf); stroke-linejoin: round; }
   .mapa text.subreg { font: 700 19px var(--display); fill: var(--muted); text-anchor: middle; stroke-width: 5px; }
   .mapa text.mun { font: 600 16px var(--body); fill: var(--ink); stroke-width: 4px; }
@@ -171,7 +177,7 @@
   .ficha dl { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: .875rem; }
   .ficha dt { color: var(--muted); }
   .ficha dd { margin: 0; overflow-wrap: anywhere; }
-  .caja3d { position: relative; height: 640px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line2); background: var(--surf2); }
+  .caja3d { position: relative; height: min(720px, 80vh); min-height: 420px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line2); background: var(--surf2); }
   .caja3d gmp-map-3d { position: absolute; inset: 0; width: 100%; height: 100%; }
   .caja3d .estado3d { position: absolute; inset: 0; display: grid; place-content: center; padding: 16px; text-align: center; color: var(--muted); font-size: .875rem; }
   .caja3d .estado3d[hidden] { display: none; }
@@ -242,7 +248,7 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (min-width: 768px) {
-    .fila.mapa-agenda { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); }
+    .fila.mapas-dobles { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
     .fila.atencion-barras { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); }
   }
   @media (max-width: 767.98px) {
@@ -345,6 +351,28 @@
     </form>
   </section>
 
+  <div class="fila mapas-dobles">
+    <section class="panel" aria-labelledby="t-mapa">
+      <header>
+        <h2 id="t-mapa">Avance en el territorio</h2>
+        <p class="sec">Cada municipio pinta el punto en que va su solicitud: entre más oscuro el verde, más cerca de una reunión. Toque un municipio para ver su ficha, o un estado para filtrar todo el tablero.</p>
+      </header>
+      <div class="embudo" id="embudo" role="img"></div>
+      <ul class="leyenda" id="leyenda" aria-label="Filtrar por estado"></ul>
+      <div class="mapa"><svg id="mapa" role="img"></svg></div>
+    </section>
+    <section class="panel" aria-labelledby="t-3d">
+    <header class="con-accion">
+      <div class="titulo"><h2 id="t-3d">Vista 3D del territorio</h2><p class="sec" id="sel3d">Toque un municipio del mapa plano y la cámara vuela hasta él.</p></div>
+      <button class="btn texto" type="button" id="general3d" hidden>Vista general</button>
+    </header>
+    <div class="caja3d" id="caja3d"><div class="estado3d" id="msg3d">El 3D se carga al llegar aquí…</div></div>
+    <p class="nota3d">Líneas del municipio según el croquis del tablero, sobre el 3D de Google. En municipios pequeños se ve el relieve, pero los edificios pueden faltar.</p>
+  </section>
+  </div>
+
+  <section class="panel" id="lado" aria-labelledby="t-lado"></section>
+
   <section class="cifras" id="cifras" aria-label="Cifras de la campaña"></section>
 
   <section class="panel" aria-labelledby="t-plazos">
@@ -355,27 +383,6 @@
     <ul class="plazos" id="plazos"></ul>
   </section>
 
-  <div class="fila mapa-agenda">
-    <section class="panel" aria-labelledby="t-mapa">
-      <header>
-        <h2 id="t-mapa">Avance en el territorio</h2>
-        <p class="sec">Cada municipio pinta el punto en que va su solicitud: entre más oscuro el verde, más cerca de una reunión. Toque un municipio para ver su ficha, o un estado para filtrar todo el tablero.</p>
-      </header>
-      <div class="embudo" id="embudo" role="img"></div>
-      <ul class="leyenda" id="leyenda" aria-label="Filtrar por estado"></ul>
-      <div class="mapa"><svg id="mapa" role="img"></svg></div>
-    </section>
-    <section class="panel" id="lado" aria-labelledby="t-lado"></section>
-  </div>
-
-  <section class="panel" aria-labelledby="t-3d">
-    <header class="con-accion">
-      <div class="titulo"><h2 id="t-3d">Vista 3D del territorio</h2><p class="sec" id="sel3d">Toque un municipio del mapa de arriba y la cámara vuela hasta él.</p></div>
-      <button class="btn texto" type="button" id="general3d" hidden>Vista general</button>
-    </header>
-    <div class="caja3d" id="caja3d"><div class="estado3d" id="msg3d">El 3D se carga al llegar aquí…</div></div>
-    <p class="nota3d">Líneas del municipio según el croquis del tablero, sobre el 3D de Google. En municipios pequeños se ve el relieve, pero los edificios pueden faltar.</p>
-  </section>
 
   <div class="fila atencion-barras">
     <section class="panel" aria-labelledby="t-atencion">
@@ -519,6 +526,7 @@ const svg = $('mapa'); svg.setAttribute('viewBox', CROQUIS.viewBox);
   const raya = sv('line', { x1: 1.5, y1: 0, x2: 1.5, y2: 7, 'stroke-width': 3 }); raya.style.stroke = 'var(--e2)';
   pat.append(sv('rect', { width: 7, height: 7, fill: '#fff' }), raya); defs.append(pat); svg.append(defs); }
 const caminos = [];
+const gSel = sv('g', { 'pointer-events': 'none' });
 const gMun = sv('g'), gSub = sv('g'), gNom = sv('g');
 Object.values(CROQUIS.municipios).forEach((m) => {
   const r = m.campana ? porNombre.get(m.campana) : null;
@@ -574,13 +582,21 @@ function seleccionar(nombre) {
   if (abriendo && document.activeElement && document.activeElement.tagName === 'BUTTON' && !$('lado').contains(document.activeElement)) origen = document.activeElement;
   V.sel = abriendo ? nombre : null;
   caminos.forEach(({ p, r }) => { const s = !!r && r.municipio === V.sel; p.classList.toggle('sel', s); if (s) gMun.append(p); });
+  gSel.replaceChildren();
+  const elegido = V.sel && caminos.find((c) => c.r && c.r.municipio === V.sel);
+  if (elegido) {
+    const { d, x, y } = elegido.m;
+    gSel.append(sv('path', { d, class: 'sel-halo' }), sv('path', { d, class: 'sel-linea' }), sv('circle', { cx: x, cy: y, r: 42, class: 'sel-aro-halo' }), sv('circle', { cx: x, cy: y, r: 42, class: 'sel-aro' }));
+    svg.append(gSel);   // al final, para quedar sobre nombres y siluetas
+  }
   document.querySelectorAll('tr.fila-mun').forEach((tr) => tr.classList.toggle('sel', tr.dataset.mun === V.sel));
   pintarLado(); enfocar3d();
   if (V.sel) {
     const h = $('t-lado'); h.tabIndex = -1;
     if (origen) h.focus({ preventScroll: true });
-    // Al elegir un municipio la pantalla baja hasta el visor 3D, donde la cámara vuela a él (su ficha queda junto al mapa plano).
-    $('caja3d').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    // En pantalla ancha los dos mapas se ven a la vez; en móvil (uno debajo del otro) la pantalla baja al 3D.
+    if (matchMedia('(max-width: 767.98px)').matches) $('caja3d').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    else if (origen) $('lado').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   } else if (origen && origen.isConnected) { origen.focus(); origen = null; }
 }
 
@@ -783,7 +799,7 @@ function iniciar3d() {
 function enfocar3d() {
   const r = V.sel ? porNombre.get(V.sel) : null;
   $('general3d').hidden = !r;
-  $('sel3d').textContent = r ? `${r.municipio} · ${r.estado}` : 'Toque un municipio del mapa de arriba y la cámara vuela hasta él.';
+  $('sel3d').textContent = r ? `${r.municipio} · ${r.estado}` : 'Toque un municipio del mapa plano y la cámara vuela hasta él.';
   if (!V3.lib || !V3.mapa) return;
   V3.extra.forEach((x) => x.remove()); V3.extra = [];
   const m = r && Object.values(CROQUIS.municipios).find((x) => x.campana === r.municipio);
