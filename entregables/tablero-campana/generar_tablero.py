@@ -5,7 +5,7 @@ renglón `estado`, `fecha_envio`, `hora`, `radicado`, `novedad` y `accion`; este
 `llamar` (8 días hábiles) y `vence` (15 días hábiles, Ley 1755 de 2015) y escribe tablero.html.
 
 Estados: Reunión agendada, Respondido, Radicado, Datos enviados, Rebote parcial, Rebote total, Enviado,
-Borrador, Sin propuesta. Un borrador puede llevar `fecha_prevista` (AAAA-MM-DD) para estimar sus
+Borrador, Sin propuesta, Retomar en 2027 (dijeron «por ahora no»: lleva `retomar` AAAA-MM-DD, la fecha desde la que se les vuelve a escribir). Un borrador puede llevar `fecha_prevista` (AAAA-MM-DD) para estimar sus
 plazos; una reunión va en `reunion` como "AAAA-MM-DD HH:MM" y sale en Próximas fechas.
 
 El mapa usa croquis.json (Antioquia, Santander, Boyacá, Cundinamarca, Caldas, Risaralda, Quindío, Tolima, Valle del Cauca,
@@ -52,7 +52,7 @@ def clave_maps():
 
 
 # Estados en los que la alcaldía ya respondió: no se cuentan plazos de llamada ni de vencimiento.
-SIN_PLAZO = {'Respondido', 'Reunión agendada', 'Rebote total'}
+SIN_PLAZO = {'Respondido', 'Reunión agendada', 'Rebote total', 'Retomar en 2027'}
 
 
 def habiles(desde, n):

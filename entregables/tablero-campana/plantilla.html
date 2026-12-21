@@ -16,10 +16,10 @@
     --canvas: #F5F0EA; --surf: #FFFFFF; --surf2: #F8F5F0; --ink: #1F3325; --muted: #56665A;
     --line: rgba(41, 66, 47, .14); --line2: rgba(41, 66, 47, .30); --accent: #29422F; --focus: #29422F;
     --e1: #81c779; --e2: #6dad67; --e3: #5b9355; --e4: #497944; --e5: #376133; --e6: #274923;
-    --aviso: #D9A52E; --rebote: #7A1F4B; --falta: #B4533A; --fuera: #E4DED2;
+    --aviso: #D9A52E; --rebote: #7A1F4B; --falta: #B4533A; --fuera: #E4DED2; --retomar: #3E6F8E;
     /* Tinta de las cifras dentro de un color: la de mayor contraste WCAG 2 (todas >= 4.5:1). */
     --on-e1: #14211A; --on-e2: #14211A; --on-e3: #14211A; --on-e4: #FFFFFF; --on-e5: #FFFFFF; --on-e6: #FFFFFF;
-    --on-aviso: #14211A; --on-falta: #FFFFFF; --on-rebote: #FFFFFF;
+    --on-aviso: #14211A; --on-falta: #FFFFFF; --on-rebote: #FFFFFF; --on-retomar: #FFFFFF;
     --sombra: 0 1px 3px rgba(31, 51, 37, .05);
     --display: "Nunito", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
     --r: 8px; --t: 150ms;
@@ -29,9 +29,9 @@
     --canvas: #121A14; --surf: #1A261D; --surf2: #203024; --ink: #E8EFE4; --muted: #A3B5A6;
     --line: rgba(232, 239, 228, .12); --line2: rgba(232, 239, 228, .28); --accent: #B9E07A; --focus: #B9E07A;
     --e1: #40643c; --e2: #527d4d; --e3: #65975f; --e4: #78b172; --e5: #8ccc85; --e6: #a0e898;
-    --aviso: #E8C35A; --rebote: #D9679A; --falta: #E58A6C; --fuera: #2C3A30;
+    --aviso: #E8C35A; --rebote: #D9679A; --falta: #E58A6C; --fuera: #2C3A30; --retomar: #7FB2D4;
     --on-e1: #FFFFFF; --on-e2: #FFFFFF; --on-e3: #14211A; --on-e4: #14211A; --on-e5: #14211A; --on-e6: #14211A;
-    --on-aviso: #14211A; --on-falta: #14211A; --on-rebote: #14211A;
+    --on-aviso: #14211A; --on-falta: #14211A; --on-rebote: #14211A; --on-retomar: #14211A;
     --sombra: inset 0 1px 0 rgba(255, 255, 255, .05);
     color-scheme: dark;
   } }
@@ -75,7 +75,7 @@
   .btn.texto:hover { background: var(--surf2); }
 
   /* Cifras */
-  .cifras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--surf); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sombra); }
+  .cifras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--surf); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sombra); }
   .cifra { padding: 16px 24px 24px; display: grid; gap: 4px; align-content: start; border-left: 1px solid var(--line); }
   .cifra:first-child { border-left: 0; }
   .cifra .nombre { font-size: .875rem; color: var(--muted); }
@@ -335,9 +335,9 @@
     --canvas: #050907; --surf: #0B110D; --surf2: #121B15; --ink: #EDF3E8; --muted: #8DA091;
     --line: rgba(210, 236, 114, .10); --line2: rgba(210, 236, 114, .28); --accent: #D2EC72; --focus: #D2EC72;
     --e1: #40643c; --e2: #527d4d; --e3: #65975f; --e4: #78b172; --e5: #8ccc85; --e6: #a0e898;
-    --aviso: #E8C35A; --rebote: #D9679A; --falta: #E58A6C; --fuera: #1A241D;
+    --aviso: #E8C35A; --rebote: #D9679A; --falta: #E58A6C; --fuera: #1A241D; --retomar: #7FB2D4;
     --on-e1: #FFFFFF; --on-e2: #FFFFFF; --on-e3: #14211A; --on-e4: #14211A; --on-e5: #14211A; --on-e6: #14211A;
-    --on-aviso: #14211A; --on-falta: #14211A; --on-rebote: #14211A;
+    --on-aviso: #14211A; --on-falta: #14211A; --on-rebote: #14211A; --on-retomar: #14211A;
     --sombra: none; --r: 2px; --realce: rgba(210, 236, 114, .07); --velo: rgba(5, 9, 7, .78); --txt-grad: linear-gradient(90deg, #8CCC85, #D2EC72 55%, #E8C35A);
     --marca: linear-gradient(90deg, #1F3A27 0%, #2F7D45 22%, #66AA33 45%, #D2EC72 68%, #E8C35A 84%, #E58A6C 100%);
     color-scheme: dark;
@@ -376,7 +376,9 @@
   .pestanas [role="tab"] { text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; font-weight: 600; }
   .pestanas [role="tab"][aria-selected="true"] { border-bottom-color: transparent; border-image: var(--marca) 1; }
 
-  .filtros { margin: -16px calc(-1 * clamp(20px, 5vw, 88px)) 0; padding: 14px clamp(20px, 5vw, 88px); background: var(--velo); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .filtros { margin: -16px calc(-1 * clamp(20px, 5vw, 88px)) 0; padding: 14px clamp(20px, 5vw, 88px); background: transparent; transition: background var(--t) ease-out, border-color var(--t) ease-out; }
+  /* El velo y el desenfoque solo aparecen cuando la barra se pega arriba: en reposo deja ver la marca de agua del logo sin cortarla. */
+  .filtros.pegado { background: var(--velo); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .campo label { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
   .campo select, .campo input { background: transparent; border: 0; border-bottom: 1px solid var(--line2); border-radius: 0; padding: 0 4px; font-weight: 300; }
   .campo select:focus, .campo input:focus { border-bottom-color: var(--accent); outline: none; }
@@ -442,9 +444,9 @@
     --canvas: #F4F1EA; --surf: #FFFFFF; --surf2: #EEF1E8; --ink: #14211A; --muted: #55665A;
     --line: rgba(31, 58, 39, .13); --line2: rgba(31, 58, 39, .32); --accent: #2F7D45; --focus: #2F7D45;
     --e1: #81c779; --e2: #6dad67; --e3: #5b9355; --e4: #497944; --e5: #376133; --e6: #274923;
-    --aviso: #D9A52E; --rebote: #7A1F4B; --falta: #B4533A; --fuera: #E4DED2;
+    --aviso: #D9A52E; --rebote: #7A1F4B; --falta: #B4533A; --fuera: #E4DED2; --retomar: #3E6F8E;
     --on-e1: #14211A; --on-e2: #14211A; --on-e3: #14211A; --on-e4: #FFFFFF; --on-e5: #FFFFFF; --on-e6: #FFFFFF;
-    --on-aviso: #14211A; --on-falta: #FFFFFF; --on-rebote: #FFFFFF;
+    --on-aviso: #14211A; --on-falta: #FFFFFF; --on-rebote: #FFFFFF; --on-retomar: #FFFFFF;
     --realce: rgba(47, 125, 69, .08); --velo: rgba(244, 241, 234, .82);
     --txt-grad: linear-gradient(90deg, #2F7D45, #4E8F2B 55%, #B98512);
     color-scheme: light;
@@ -599,14 +601,15 @@ const FESTIVOS = new Set(__FESTIVOS__);
 
 // ---------- Estados: avance (ordinal, un solo verde) y problemas (estados reservados) ----------
 const ETAPAS = ['Borrador', 'Enviado', 'Datos enviados', 'Radicado', 'Respondido', 'Reunión agendada'];
+const ESPERA = ['Retomar en 2027'];
 const PROBLEMAS = ['Rebote total', 'Rebote parcial', 'Sin propuesta'];
-const VAR = { 'Borrador': 'e1', 'Enviado': 'e2', 'Datos enviados': 'e3', 'Radicado': 'e4', 'Respondido': 'e5', 'Reunión agendada': 'e6', 'Rebote parcial': 'aviso', 'Rebote total': 'rebote', 'Sin propuesta': 'falta' };
+const VAR = { 'Borrador': 'e1', 'Enviado': 'e2', 'Datos enviados': 'e3', 'Radicado': 'e4', 'Respondido': 'e5', 'Reunión agendada': 'e6', 'Retomar en 2027': 'retomar', 'Rebote parcial': 'aviso', 'Rebote total': 'rebote', 'Sin propuesta': 'falta' };
 // Borrador (aún sin enviar): fondo blanco con rayas verdes, en el mapa (patrón SVG) y en leyenda, barras y marcas (CSS).
 const RAYAS = 'repeating-linear-gradient(135deg, #fff 0 3px, var(--e2) 3px 5px)';
 const color = (e) => e === 'Borrador' ? RAYAS : `var(--${VAR[e] || 'fuera'})`;
 const tinta = (e) => `var(--on-${VAR[e] || 'e1'})`;
 // Avance para ordenar: más avanzado primero. Un rebote parcial sí llegó a la alcaldía.
-const AVANCE = { 'Reunión agendada': 7, 'Respondido': 6, 'Radicado': 5, 'Datos enviados': 4, 'Rebote parcial': 3, 'Rebote total': 3, 'Enviado': 2, 'Borrador': 1, 'Sin propuesta': 0 };
+const AVANCE = { 'Reunión agendada': 7, 'Respondido': 6, 'Radicado': 5, 'Datos enviados': 4, 'Rebote parcial': 3, 'Rebote total': 3, 'Enviado': 2, 'Borrador': 1, 'Retomar en 2027': 2, 'Sin propuesta': 0 };
 const SUBREG = { 'BAJO CAUCA': 'Bajo Cauca', 'MAGDALENA MEDIO': 'Magdalena Medio', 'NORDESTE': 'Nordeste', 'NORTE': 'Norte', 'OCCIDENTE': 'Occidente', 'ORIENTE': 'Oriente', 'SUROESTE': 'Suroeste', 'URABA': 'Urabá', 'VALLE DE ABURRA': 'Valle de Aburrá', 'SANTANDER': 'Santander', 'BOYACA': 'Boyacá', 'CUNDINAMARCA': 'Cundinamarca', 'CALDAS': 'Caldas', 'RISARALDA': 'Risaralda', 'QUINDIO': 'Quindío', 'TOLIMA': 'Tolima', 'VALLE DEL CAUCA': 'Valle del Cauca', 'CORDOBA': 'Córdoba', 'SUCRE': 'Sucre', 'BOLIVAR': 'Bolívar', 'CESAR': 'Cesar', 'NORTE DE SANTANDER': 'Norte de Santander' };
 
 // ---------- Utilidades ----------
@@ -638,7 +641,7 @@ const pasa = (r) => (!V.sub || r.subregion === V.sub) && (!V.est || r.estado ===
   && (!V.q || [r.municipio, r.alcalde, r.para, r.cc, r.radicado, r.estado, r.subregion, r.novedad].join(' ').toLowerCase().includes(V.q));
 const porNombre = new Map(DATOS.map((r) => [r.municipio, r]));
 const subregiones = [...new Set(DATOS.map((r) => r.subregion))];
-const presentes = [...ETAPAS, ...PROBLEMAS].filter((e) => DATOS.some((r) => r.estado === e));
+const presentes = [...ETAPAS, ...ESPERA, ...PROBLEMAS].filter((e) => DATOS.some((r) => r.estado === e));
 
 // ---------- Ayuda flotante ----------
 const tip = $('tip');
@@ -686,7 +689,7 @@ const cent = {};
 Object.values(CROQUIS.municipios).forEach((m) => { const c = cent[m.subregion] ||= [0, 0, 0]; c[0] += +m.x; c[1] += +m.y; c[2]++; });
 Object.entries(cent).forEach(([s, [x, y, k]]) => { const t = sv('text', { x: (x / k).toFixed(0), y: (y / k).toFixed(0), class: 'subreg' }); t.textContent = SUBREG[s] || bonito(s); gSub.append(t); });
 // Rótulos selectivos: solo los municipios que ya respondieron (reunión, respuesta o radicado).
-const conRespuesta = caminos.filter(({ r }) => r && ['Reunión agendada', 'Respondido', 'Radicado', 'Datos enviados'].includes(r.estado));
+const conRespuesta = caminos.filter(({ r }) => r && ['Reunión agendada', 'Respondido', 'Radicado', 'Datos enviados', 'Retomar en 2027'].includes(r.estado));
 const xMed = conRespuesta.reduce((s, { m }) => s + +m.x, 0) / (conRespuesta.length || 1);
 conRespuesta.forEach(({ r, m }) => {
   const izq = conRespuesta.length > 1 && +m.x < xMed;
@@ -769,7 +772,8 @@ function pintarCifras(filas) {
   const cifras = [
     ['Propuestas enviadas', n(enviado), `de ${plural(filas.length, 'municipio', 'municipios')}${V.sub || V.est || V.q ? ' filtrados' : ' en la campaña'}`, 'e2'],
     ['Reuniones agendadas', reus.length, prox ? `Próxima: ${prox.municipio}, ${cuando(prox.reunion)}` : 'Ninguna por ahora', 'e6'],
-    ['Respuestas', n((r) => ['Respondido', 'Radicado', 'Datos enviados'].includes(r.estado)), 'Radicado o carta de la alcaldía', 'e4'],
+    ['Respuestas', n((r) => ['Respondido', 'Radicado', 'Datos enviados', 'Retomar en 2027'].includes(r.estado)), 'Radicado o carta de la alcaldía', 'e4'],
+    ['Retomar en 2027', n((r) => r.estado === 'Retomar en 2027'), 'Dijeron «por ahora no»; volver a escribirles', 'retomar'],
     ['Rebotes por resolver', n((r) => r.estado.startsWith('Rebote')), 'Alguna dirección no recibió el correo', 'aviso'],
     ['Sin propuesta', n((r) => r.estado === 'Sin propuesta'), 'Falta el plan de desarrollo', 'falta'],
   ];
@@ -861,7 +865,7 @@ function pintarEmbudo(filas) {
     li.append(b); return li;
   };
   presentes.forEach((e, i) => {
-    if (i && PROBLEMAS.includes(e) && !PROBLEMAS.includes(presentes[i - 1])) ley.append(el('li', 'sep'));
+    if (i && (PROBLEMAS.includes(e) || ESPERA.includes(e)) && !PROBLEMAS.includes(presentes[i - 1]) && !ESPERA.includes(presentes[i - 1])) ley.append(el('li', 'sep'));
     ley.append(boton(e, filas.filter((r) => r.estado === e).length, color(e)));
   });
   // «Fuera de la campaña» solo explica el gris del mapa: no filtra nada, así que no es un botón.
@@ -1068,6 +1072,8 @@ function pintarAtencion(filas) {
     .map((r) => item(r, [r.reunion ? punto(`Reunión el ${cuando(r.reunion)}`) : '', r.novedad], r.accion)));
   grupo('Respuestas de las alcaldías', de((r) => ['Respondido', 'Radicado', 'Datos enviados'].includes(r.estado)).sort((a, b) => AVANCE[b.estado] - AVANCE[a.estado])
     .map((r) => item(r, [r.estado + (r.radicado ? `: ${r.radicado}` : '') + '.', r.novedad], r.accion)));
+  grupo('Retomar en 2027', de((r) => r.estado === 'Retomar en 2027').sort((a, b) => (a.retomar || '9').localeCompare(b.retomar || '9') || a.municipio.localeCompare(b.municipio))
+    .map((r) => item(r, [r.retomar ? punto(`Volver a escribir desde el ${cuando(r.retomar)}`) : '', r.novedad], r.accion)));
   grupo('Rebotes por resolver', de((r) => r.estado.startsWith('Rebote')).sort((a, b) => b.estado.localeCompare(a.estado)).map((r) => item(r, [r.novedad], r.accion)));
   grupo('Otras novedades', de((r) => r.estado === 'Enviado' && r.novedad && r.accion).map((r) => item(r, [r.novedad], r.accion)));
   // Sin propuesta: un renglón por subregión, porque el siguiente paso es el mismo para todos.

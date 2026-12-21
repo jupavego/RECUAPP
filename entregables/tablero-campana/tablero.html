@@ -376,7 +376,9 @@
   .pestanas [role="tab"] { text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; font-weight: 600; }
   .pestanas [role="tab"][aria-selected="true"] { border-bottom-color: transparent; border-image: var(--marca) 1; }
 
-  .filtros { margin: -16px calc(-1 * clamp(20px, 5vw, 88px)) 0; padding: 14px clamp(20px, 5vw, 88px); background: var(--velo); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .filtros { margin: -16px calc(-1 * clamp(20px, 5vw, 88px)) 0; padding: 14px clamp(20px, 5vw, 88px); background: transparent; transition: background var(--t) ease-out, border-color var(--t) ease-out; }
+  /* El velo y el desenfoque solo aparecen cuando la barra se pega arriba: en reposo deja ver la marca de agua del logo sin cortarla. */
+  .filtros.pegado { background: var(--velo); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .campo label { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
   .campo select, .campo input { background: transparent; border: 0; border-bottom: 1px solid var(--line2); border-radius: 0; padding: 0 4px; font-weight: 300; }
   .campo select:focus, .campo input:focus { border-bottom-color: var(--accent); outline: none; }
