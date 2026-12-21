@@ -1,0 +1,1009 @@
+{
+ "departamento": "Bolívar",
+ "municipios": [
+  {
+   "municipio": "Cartagena de Indias",
+   "departamento": "Bolívar",
+   "dane": "13001",
+   "indicadores": 667,
+   "plan": "CARTAGENA CIUDAD DE DERECHOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldeloc3@cartagena.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para = Despacho de SECOP II (mismo NIT); SIGEP trae «talentohumano@cartagena.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Dumek Jose Turbay Paz)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Achí",
+   "departamento": "Bolívar",
+   "dane": "13006",
+   "indicadores": 378,
+   "plan": "ACHÍ CONSTRUYE UNA SOCIEDAD MÁS HUMANA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@achi-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Dainer Guzman Care)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Altos del Rosario",
+   "departamento": "Bolívar",
+   "dane": "13030",
+   "indicadores": 169,
+   "plan": "Una Nueva Historia, Hará La Diferencia Periodo 2024 - 2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@altosdelrosario-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Jacinto Rodriguez)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Arenal",
+   "departamento": "Bolívar",
+   "dane": "13042",
+   "indicadores": 247,
+   "plan": "Arenal Más Social Y Productivo",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Ramon Zayas Fonseca",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@arenal-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "nombre de PEP/SIGEP (una sola fuente)",
+    "Para de SECOP II; SIGEP trae «alcaldiaarenal@yahoo.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Arjona",
+   "departamento": "Bolívar",
+   "dane": "13052",
+   "indicadores": 278,
+   "plan": "SENSIBILIDAD Y CONFIANZA POR UNA ARJONA CON HECHOS Y NO PALABRAS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@arjona-bolivar.gov.co"
+   ],
+   "cc": [
+    "planeacion@arjona-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Isaias Rafael Simancas Castro)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Arroyohondo",
+   "departamento": "Bolívar",
+   "dane": "13062",
+   "indicadores": 356,
+   "plan": "UN GOBIERNO DE GESTION",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@arroyohondo-bolivar.gov.co"
+   ],
+   "cc": [
+    "planeacion@arroyohondo-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Enildo Jose Diaz Salas; PEP: ZULEIVIS DEL CARMEN CORONEL CANTILLO)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Barranco de Loba",
+   "departamento": "Bolívar",
+   "dane": "13074",
+   "indicadores": 564,
+   "plan": "PLAN DE DESARROLLO TERRITORIAL",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Henrique Ballesteros Peinado",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: alcaldia.barranco@yahoo.es, personal)"
+   ],
+   "excluir": "sin correo oficial"
+  },
+  {
+   "municipio": "Calamar",
+   "departamento": "Bolívar",
+   "dane": "13140",
+   "indicadores": 243,
+   "plan": "PLAN DE DESARROLLO MUNICIPAL \"CALAMAR, UN COMPROMISO QUE TRANFORMA\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@calamar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Alejandro Mario de Jesus Arrázola Sagbini)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cantagallo",
+   "departamento": "Bolívar",
+   "dane": "13160",
+   "indicadores": 183,
+   "plan": "El presente Plan de Desarrollo Territorial “Somos la Renovación” 2024 2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Omar Devanis Esparragoza Ponce",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cantagallo-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para = Despacho de SECOP II (mismo NIT); SIGEP trae «secretariadeplaneacion@cantagallo-bolivar.gov.co» (buzón de dependencia)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cicuco",
+   "departamento": "Bolívar",
+   "dane": "13188",
+   "indicadores": 327,
+   "plan": "Cicuco mejor, un gobierno de unidad",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Alberto Viloria Fajardo)",
+    "sin correo oficial (SIGEP: rolandocorream@hotmail.com, personal)"
+   ],
+   "excluir": "sin correo oficial"
+  },
+  {
+   "municipio": "Córdoba",
+   "departamento": "Bolívar",
+   "dane": "13212",
+   "indicadores": 227,
+   "plan": "CORDOBA ME ENAMORA Y AVANZA HACIA EL DESARROLLO Y LA PAZ",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@cordoba-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Carlos Andres Alvarez Tamara)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Clemencia",
+   "departamento": "Bolívar",
+   "dane": "13222",
+   "indicadores": 198,
+   "plan": "PLAN DE DESARROLLO MUNICIPAL DE CLEMENCIA - UNIDOS CLEMENCIA SIGUE AVANZANDO 2024-2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@clemencia-bolivar.gov.co"
+   ],
+   "cc": [
+    "planeacion@clemencia-bolivar.gov.co"
+   ],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «gibe0728@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico",
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Carmen de Bolívar",
+   "departamento": "Bolívar",
+   "dane": "13244",
+   "indicadores": 506,
+   "plan": "PDT - Plan de Desarrollo Territorial de El Carmen de Bolivar 2024-2027 \"Capacidad para Transformar\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@elcarmen-bolivar.gov.co"
+   ],
+   "cc": [
+    "secretariadeeducacion@elcarmen-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Rafael Gallo Paredes; PEP: PEDRO JOSE VASQUEZ DIAZ)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Guamo",
+   "departamento": "Bolívar",
+   "dane": "13248",
+   "indicadores": 221,
+   "plan": "Independencia + oportunidades fórmula para El Progreso",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@elguamo-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Javier Eduardo Angulo Romero)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Peñón",
+   "departamento": "Bolívar",
+   "dane": "13268",
+   "indicadores": 78,
+   "plan": "EL PEÑON GANA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@elpenon-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Hatillo de Loba",
+   "departamento": "Bolívar",
+   "dane": "13300",
+   "indicadores": 79,
+   "plan": "LLEGÓ EL TIEMPO DE LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@hatillodeloba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Robinso Fernandez Astorga)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Magangué",
+   "departamento": "Bolívar",
+   "dane": "13430",
+   "indicadores": 593,
+   "plan": "Plan De Desarrollo Territorial Magangué Mas Para La Gente",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Pedro Manuel Ali Ali",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@magangue-bolivar.gov.co"
+   ],
+   "cc": [
+    "planeacion@magangue-bolivar.gov.co"
+   ],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «talentohumano@magangue-bolivar.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Mahates",
+   "departamento": "Bolívar",
+   "dane": "13433",
+   "indicadores": 266,
+   "plan": "Mahates Competitivo y Productivo",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Agustin Tercero Palomino Agamez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@mahates-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Margarita",
+   "departamento": "Bolívar",
+   "dane": "13440",
+   "indicadores": 101,
+   "plan": "El Cambio que Nos Une",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@margarita-bolivar.gov.co"
+   ],
+   "cc": [
+    "alcaldia@margarita-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: German Montes)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "María la Baja",
+   "departamento": "Bolívar",
+   "dane": "13442",
+   "indicadores": 240,
+   "plan": "UNIDOS TRANFORMAMOS MARIA LA BAJA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Ramiro Gonzalez Mancilla",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@marialabaja-bolivar.gov.co"
+   ],
+   "cc": [
+    "gobierno@marialabaja-bolivar.gov.co",
+    "educacion@marialabaja-bolivar.gov.co"
+   ],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «alcaldiamunicipal.marialabaja@yahoo.es» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Montecristo",
+   "departamento": "Bolívar",
+   "dane": "13458",
+   "indicadores": 223,
+   "plan": "PRIMERO LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Luis Carlos Baldovino Caro",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@montecristo-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «alcaldiampalmontecristo@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Cruz de Mompox",
+   "departamento": "Bolívar",
+   "dane": "13468",
+   "indicadores": 143,
+   "plan": "Una nueva historia para Mompox",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Juan Nicolas Sinning Ciodaro",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@santacruzdemompos-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "nombre de PEP/SIGEP (una sola fuente)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Morales",
+   "departamento": "Bolívar",
+   "dane": "13473",
+   "indicadores": 186,
+   "plan": "UN GOBIERNO PARA TRANSFORMAR VIDAS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Ecequiel Salcedo Cardozo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@morales-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para = Despacho de SECOP II (mismo NIT); SIGEP trae «secretariadegobierno@morales-bolivar.gov.co» (buzón de dependencia)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Norosí",
+   "departamento": "Bolívar",
+   "dane": "13490",
+   "indicadores": 245,
+   "plan": "Del Lado de la Gente",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@norosi-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «alcanorosi@yahoo.com» (personal)"
+   ],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Jailton Ariza Camacho; PEP: WILBERTO FONSECA ARBELAEZ)",
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pinillos",
+   "departamento": "Bolívar",
+   "dane": "13549",
+   "indicadores": 223,
+   "plan": "Este es el Camino",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Carlos Mardonio Tovar Quevedo",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: alcaldia_municipal@hotmail.com, personal)"
+   ],
+   "excluir": "sin correo oficial"
+  },
+  {
+   "municipio": "Regidor",
+   "departamento": "Bolívar",
+   "dane": "13580",
+   "indicadores": 228,
+   "plan": "REGIDOR UN GOBIERNO DE ESPERANZA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@regidor-bolivar.gov.co"
+   ],
+   "cc": [
+    "secretariadeplaneacion@regidor-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Carlos Alberto Barros Quiñones)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Río Viejo",
+   "departamento": "Bolívar",
+   "dane": "13600",
+   "indicadores": 204,
+   "plan": "SEMBRANDO UN FUTURO MEJOR",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@rioviejo-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Malfren Alberto Padilla Sierra)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Cristóbal",
+   "departamento": "Bolívar",
+   "dane": "13620",
+   "indicadores": 214,
+   "plan": "Por el Rescate del Territorio",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sancristobal-bolivar.gov.co"
+   ],
+   "cc": [
+    "secretariadeplaneacion@sancristobal-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Rafael Antonio Rodriguez Manotas)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Estanislao",
+   "departamento": "Bolívar",
+   "dane": "13647",
+   "indicadores": 105,
+   "plan": "Visión 2027: Construyendo juntos el futuro",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Geninson de Jesus Fernandez Lopez",
+   "nombre_confirmado": true,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: talentohumano@sanestanislao-bolivar.gov.co, no apto)"
+   ],
+   "excluir": "sin correo oficial"
+  },
+  {
+   "municipio": "San Fernando",
+   "departamento": "Bolívar",
+   "dane": "13650",
+   "indicadores": 126,
+   "plan": "San Fernando + Desarrollo",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sanfernando-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Felipe Turizo)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Jacinto",
+   "departamento": "Bolívar",
+   "dane": "13654",
+   "indicadores": 151,
+   "plan": "HECHOS Y SOLUCIONES PARA SAN JACINTO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanjacinto-bolivar.gov.co"
+   ],
+   "cc": [
+    "planeacion@sanjacinto-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Abraham Antonio Kamell Yaspe; PEP: MERLY MILETH VIANA PEREZ, MERLY MILETH VIANA PÉREZ)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Jacinto del Cauca",
+   "departamento": "Bolívar",
+   "dane": "13655",
+   "indicadores": 359,
+   "plan": "SAN JACINTO DEL CAUCA ME ENAMORA CON HECHOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanjacintodelcauca-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Marcial Antonio Chavez Beltram)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Juan Nepomuceno",
+   "departamento": "Bolívar",
+   "dane": "13657",
+   "indicadores": 157,
+   "plan": "PLAN DE DESARROLLO “SAN JUAN NEPOMUCENO SOSTENIBLE Y EQUITATIVO PENSANDO DIFERENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "despachoalcalde@sanjuannepomuceno-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Martín de Loba",
+   "departamento": "Bolívar",
+   "dane": "13667",
+   "indicadores": 198,
+   "plan": "PLAN DE DESARROLLO TERRITORIAL - ES EL TIEMPO DE LA GENTE - SAN MARTIN DE LOBA BOLIVAR 2024-2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanmartindeloba-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Pablo",
+   "departamento": "Bolívar",
+   "dane": "13670",
+   "indicadores": 242,
+   "plan": "San Pablo Mejor",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Jair Acevedo Cavadia",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanpablo-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Catalina",
+   "departamento": "Bolívar",
+   "dane": "13673",
+   "indicadores": 221,
+   "plan": "SANTA CATALINA ME ENAMORA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@santacatalina-bolivar.gov.co"
+   ],
+   "cc": [
+    "alcaldia@santacatalina-bolivar.gov.co",
+    "secretariadeplaneacioneinfraestructura@santacatalina-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Manuel Polo Simancas)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Rosa",
+   "departamento": "Bolívar",
+   "dane": "13683",
+   "indicadores": 318,
+   "plan": "HAGAMOS UNA MEJOR HISTORIA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Harvis Bello Elles",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@santarosadelnorte-bolivar.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@santarosadelnorte-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Rosa del Sur",
+   "departamento": "Bolívar",
+   "dane": "13688",
+   "indicadores": 362,
+   "plan": "\"SANTA ROSA DEL SUR SOMOS TODOS\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Milton Alexis Olaya Santamaria",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@santarosadelsur-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Simití",
+   "departamento": "Bolívar",
+   "dane": "13744",
+   "indicadores": 225,
+   "plan": "Simití Se Proyecta En Grande Alrededor Del Agua",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Wilman Eli Quintana Gonzalez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@simiti-bolivar.gov.co"
+   ],
+   "cc": [
+    "despacho@simiti-bolivar.gov.co",
+    "gestoriasocial@simiti-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Soplaviento",
+   "departamento": "Bolívar",
+   "dane": "13760",
+   "indicadores": 105,
+   "plan": "Plan de Desarrollo Territorial Soplaviento \"CON MEJOR FUTURO\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@soplaviento-bolivar.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Talaigua Nuevo",
+   "departamento": "Bolívar",
+   "dane": "13780",
+   "indicadores": 126,
+   "plan": "PLAN DE DESARROLLO TALAIGUA MERECE MAS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@talaiguanuevo-bolivar.gov.co"
+   ],
+   "cc": [
+    "secretariadeplaneacion@talaiguanuevo-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Angelica Leonor Carpio Quintana)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tiquisio",
+   "departamento": "Bolívar",
+   "dane": "13810",
+   "indicadores": 232,
+   "plan": "COMPROMETIDOS CON TIQUISIO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@tiquisio-bolivar.gov.co"
+   ],
+   "cc": [
+    "alcaldia@tiquisio-bolivar.gov.co",
+    "planeacion@tiquisio-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Neil Enrique Cantillo Nuñez)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Turbaco",
+   "departamento": "Bolívar",
+   "dane": "13836",
+   "indicadores": 412,
+   "plan": "Juntos Construimos Futuro",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Claudia Elena Espinosa Puello",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@turbaco-bolivar.gov.co"
+   ],
+   "cc": [
+    "alcaldia@turbaco-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Turbaná",
+   "departamento": "Bolívar",
+   "dane": "13838",
+   "indicadores": 161,
+   "plan": "TURBANA ACTIVA SOCIAL POR LA VIDA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Maicol Andres Olascuaga Arrieta",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@turbana-bolivar.gov.co"
+   ],
+   "cc": [
+    "alcaldia@turbana-bolivar.gov.co",
+    "secretariadeplaneacion@turbana-bolivar.gov.co",
+    "gobierno@turbana-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villanueva",
+   "departamento": "Bolívar",
+   "dane": "13873",
+   "indicadores": 258,
+   "plan": "POR UNA VILLANUEVA SOCIAL, DIGNA Y SOSTENIBLE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@villanueva-bolivar.gov.co"
+   ],
+   "cc": [
+    "alcaldia@villanueva-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Euripides Orlando Velasco Mendoza)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Zambrano",
+   "departamento": "Bolívar",
+   "dane": "13894",
+   "indicadores": 243,
+   "plan": "GOBIERNO PARA UN BUEN VIVIR",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Gabriel Alberto Murillo Argel",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@zambrano-bolivar.gov.co"
+   ],
+   "cc": [
+    "planeacion@zambrano-bolivar.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  }
+ ]
+}

@@ -1,0 +1,801 @@
+[
+ {
+  "municipio": "Cartagena de Indias",
+  "para_sigep": "talentohumano@cartagena.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "alcalde@cartagena.gov.co",
+  "dominio": [
+   "cartagena.gov.co"
+  ],
+  "cc": [
+   "alcaldeloc3@cartagena.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldeloc3@cartagena.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Achí",
+  "para_sigep": "alcaldia@achi-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "achi-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Altos del Rosario",
+  "para_sigep": "contactenos@altosdelrosario-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "altosdelrosario-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Arenal",
+  "para_sigep": "alcaldiaarenal@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "contactenos@arenal-bolivar.gov.co",
+  "dominio": [
+   "arenal-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Arjona",
+  "para_sigep": "alcaldia@arjona-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "arjona-bolivar.gov.co"
+  ],
+  "cc": [
+   "planeacion@arjona-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@arjona-bolivar.gov.co",
+    "Planeación",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Arroyohondo",
+  "para_sigep": "alcaldia@arroyohondo-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "arroyohondo-bolivar.gov.co"
+  ],
+  "cc": [
+   "planeacion@arroyohondo-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@arroyohondo-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Barranco de Loba",
+  "para_sigep": "alcaldia.barranco@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "barrancodeloba-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Calamar",
+  "para_sigep": "alcaldia@calamar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "calamar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cantagallo",
+  "para_sigep": "secretariadeplaneacion@cantagallo-bolivar.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cantagallo-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@cantagallo-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@cantagallo-bolivar.gov.co",
+    "Despacho",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cicuco",
+  "para_sigep": "rolandocorream@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Córdoba",
+  "para_sigep": "contactenos@cordoba-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cordoba-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Clemencia",
+  "para_sigep": "gibe0728@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@clemencia-bolivar.gov.co",
+  "dominio": [
+   "clemencia-bolivar.gov.co"
+  ],
+  "cc": [
+   "planeacion@clemencia-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@clemencia-bolivar.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Carmen de Bolívar",
+  "para_sigep": "contactenos@elcarmen-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elcarmen-bolivar.gov.co"
+  ],
+  "cc": [
+   "secretariadeeducacion@elcarmen-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeeducacion@elcarmen-bolivar.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Guamo",
+  "para_sigep": "contactenos@elguamo-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elguamo-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "El Peñón",
+  "para_sigep": "contactenos@elpenon-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elpenon-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Hatillo de Loba",
+  "para_sigep": "alcaldia@hatillodeloba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "hatillodeloba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Magangué",
+  "para_sigep": "talentohumano@magangue-bolivar.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "alcaldia@magangue-bolivar.gov.co",
+  "dominio": [
+   "magangue-bolivar.gov.co"
+  ],
+  "cc": [
+   "planeacion@magangue-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@magangue-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Mahates",
+  "para_sigep": "alcaldia@mahates-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "mahates-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Margarita",
+  "para_sigep": "contactenos@margarita-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "margarita-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@margarita-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@margarita-bolivar.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "María la Baja",
+  "para_sigep": "alcaldiamunicipal.marialabaja@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@marialabaja-bolivar.gov.co",
+  "dominio": [
+   "marialabaja-bolivar.gov.co"
+  ],
+  "cc": [
+   "gobierno@marialabaja-bolivar.gov.co",
+   "educacion@marialabaja-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@marialabaja-bolivar.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "educacion@marialabaja-bolivar.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Montecristo",
+  "para_sigep": "alcaldiampalmontecristo@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@montecristo-bolivar.gov.co",
+  "dominio": [
+   "montecristo-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Santa Cruz de Mompox",
+  "para_sigep": "alcaldia@santacruzdemompos-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santacruzdemompos-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Morales",
+  "para_sigep": "secretariadegobierno@morales-bolivar.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "morales-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@morales-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@morales-bolivar.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Norosí",
+  "para_sigep": "alcanorosi@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@norosi-bolivar.gov.co",
+  "dominio": [
+   "norosi-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Pinillos",
+  "para_sigep": "alcaldia_municipal@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Regidor",
+  "para_sigep": "alcaldia@regidor-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "regidor-bolivar.gov.co"
+  ],
+  "cc": [
+   "secretariadeplaneacion@regidor-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@regidor-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Río Viejo",
+  "para_sigep": "alcaldia@rioviejo-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "rioviejo-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Cristóbal",
+  "para_sigep": "alcaldia@sancristobal-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sancristobal-bolivar.gov.co"
+  ],
+  "cc": [
+   "secretariadeplaneacion@sancristobal-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@sancristobal-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Estanislao",
+  "para_sigep": "talentohumano@sanestanislao-bolivar.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "",
+  "dominio": [],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Fernando",
+  "para_sigep": "alcaldia@sanfernando-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanfernando-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Jacinto",
+  "para_sigep": "contactenos@sanjacinto-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanjacinto-bolivar.gov.co"
+  ],
+  "cc": [
+   "planeacion@sanjacinto-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@sanjacinto-bolivar.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Jacinto del Cauca",
+  "para_sigep": "contactenos@sanjacintodelcauca-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanjacintodelcauca-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Juan Nepomuceno",
+  "para_sigep": "despachoalcalde@sanjuannepomuceno-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanjuannepomuceno-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Martín de Loba",
+  "para_sigep": "contactenos@sanmartindeloba-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanmartindeloba-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Pablo",
+  "para_sigep": "contactenos@sanpablo-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanpablo-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Santa Catalina",
+  "para_sigep": "contactenos@santacatalina-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santacatalina-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@santacatalina-bolivar.gov.co",
+   "secretariadeplaneacioneinfraestructura@santacatalina-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@santacatalina-bolivar.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariadeplaneacioneinfraestructura@santacatalina-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Santa Rosa",
+  "para_sigep": "contactenos@santarosadelnorte-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santarosadelnorte-bolivar.gov.co"
+  ],
+  "cc": [
+   "secretariageneral@santarosadelnorte-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneral@santarosadelnorte-bolivar.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Santa Rosa del Sur",
+  "para_sigep": "alcaldia@santarosadelsur-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santarosadelsur-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Simití",
+  "para_sigep": "contactenos@simiti-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "simiti-bolivar.gov.co"
+  ],
+  "cc": [
+   "despacho@simiti-bolivar.gov.co",
+   "gestoriasocial@simiti-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@simiti-bolivar.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "gestoriasocial@simiti-bolivar.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Soplaviento",
+  "para_sigep": "contactenos@soplaviento-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "soplaviento-bolivar.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Talaigua Nuevo",
+  "para_sigep": "alcaldia@talaiguanuevo-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "talaiguanuevo-bolivar.gov.co"
+  ],
+  "cc": [
+   "secretariadeplaneacion@talaiguanuevo-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariadeplaneacion@talaiguanuevo-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tiquisio",
+  "para_sigep": "contactenos@tiquisio-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tiquisio-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@tiquisio-bolivar.gov.co",
+   "planeacion@tiquisio-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@tiquisio-bolivar.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@tiquisio-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Turbaco",
+  "para_sigep": "contactenos@turbaco-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "turbaco-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@turbaco-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@turbaco-bolivar.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Turbaná",
+  "para_sigep": "contactenos@turbana-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "turbana-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@turbana-bolivar.gov.co",
+   "secretariadeplaneacion@turbana-bolivar.gov.co",
+   "gobierno@turbana-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@turbana-bolivar.gov.co",
+    "Despacho",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariadeplaneacion@turbana-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@turbana-bolivar.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Villanueva",
+  "para_sigep": "contactenos@villanueva-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "villanueva-bolivar.gov.co"
+  ],
+  "cc": [
+   "alcaldia@villanueva-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@villanueva-bolivar.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Zambrano",
+  "para_sigep": "contactenos@zambrano-bolivar.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "zambrano-bolivar.gov.co"
+  ],
+  "cc": [
+   "planeacion@zambrano-bolivar.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@zambrano-bolivar.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ }
+]
