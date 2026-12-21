@@ -1,0 +1,1078 @@
+[
+ {
+  "municipio": "Cali",
+  "para_sigep": "hacienda@cali.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cali.gov.co"
+  ],
+  "cc": [
+   "alcaldia@cali.gov.co",
+   "gestionsocial.infra@cali.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@cali.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "gestionsocial.infra@cali.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Alcalá",
+  "para_sigep": "alcaldia.alcala@gmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "despacho@alcala-valle.gov.co",
+  "dominio": [
+   "alcala-valle.gov.co"
+  ],
+  "cc": [
+   "planeacion@alcala-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@alcala-valle.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Andalucía",
+  "para_sigep": "despacho@andalucia.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "andalucia.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ansermanuevo",
+  "para_sigep": "contactenos@ansermanuevo-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ansermanuevo-valle.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Argelia",
+  "para_sigep": "alcaldia@argelia-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "argelia-valle.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Bolívar",
+  "para_sigep": "alcaldia@bolivar-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "bolivar-valle.gov.co"
+  ],
+  "cc": [
+   "despacho@bolivar-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@bolivar-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Buenaventura",
+  "para_sigep": "soporte_net@buenaventura.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "buenaventura.gov.co"
+  ],
+  "cc": [
+   "alcaldiaisla@buenaventura.gov.co",
+   "desarrollo_comunitario@buenaventura.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldiaisla@buenaventura.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "dominio"
+   ],
+   [
+    "desarrollo_comunitario@buenaventura.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guadalajara de Buga",
+  "para_sigep": "alcalde@guadalajaradebuga-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guadalajaradebuga-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@guadalajaradebuga-valle.gov.co",
+   "splaneacion@guadalajaradebuga-valle.gov.co",
+   "sgobierno@guadalajaradebuga-valle.gov.co",
+   "educacion@guadalajaradebuga-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@guadalajaradebuga-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "splaneacion@guadalajaradebuga-valle.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "sgobierno@guadalajaradebuga-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "educacion@guadalajaradebuga-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Bugalagrande",
+  "para_sigep": "despacho@bugalagrande-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "bugalagrande-valle.gov.co"
+  ],
+  "cc": [
+   "desarrolloeconomico@bugalagrande-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "desarrolloeconomico@bugalagrande-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Caicedonia",
+  "para_sigep": "alcaldia@caicedonia-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "caicedonia-valle.gov.co"
+  ],
+  "cc": [
+   "ssadministrativos@caicedonia-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "ssadministrativos@caicedonia-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Calima",
+  "para_sigep": "contactenos@calima-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "calima-valle.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Candelaria",
+  "para_sigep": "alcaldia@candelaria-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "candelaria-valle.gov.co"
+  ],
+  "cc": [
+   "gobierno@candelaria-valle.gov.co",
+   "educacion@candelaria-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@candelaria-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "educacion@candelaria-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Cartago",
+  "para_sigep": "despacho@cartago.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cartago.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Dagua",
+  "para_sigep": "contactenos@dagua-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "dagua-valle.gov.co"
+  ],
+  "cc": [
+   "alcalde@dagua-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@dagua-valle.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Águila",
+  "para_sigep": "gobierno@elaguila-valle.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elaguila-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@elaguila-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@elaguila-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Cairo",
+  "para_sigep": "secgobierno@elcairo-valle.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elcairo-valle.gov.co"
+  ],
+  "cc": [
+   "proteccionsocial@elcairo-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "proteccionsocial@elcairo-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Cerrito",
+  "para_sigep": "desarrollo@elcerrito-valle.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elcerrito-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@elcerrito-valle.gov.co",
+   "direccionadministrativa@elcerrito-valle.gov.co",
+   "educacion@elcerrito-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@elcerrito-valle.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "direccionadministrativa@elcerrito-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "educacion@elcerrito-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "El Dovio",
+  "para_sigep": "contactenos@eldovio-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "eldovio-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@eldovio-valle.gov.co",
+   "gobierno@eldovio-valle.gov.co",
+   "bienestarsocial@eldovio-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@eldovio-valle.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@eldovio-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "bienestarsocial@eldovio-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Florida",
+  "para_sigep": "alcaldia@florida-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "florida-valle.gov.co"
+  ],
+  "cc": [
+   "planeacion@florida-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@florida-valle.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Ginebra",
+  "para_sigep": "secretariagen@ginebra-valle.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ginebra-valle.gov.co"
+  ],
+  "cc": [
+   "despacho@ginebra-valle.gov.co",
+   "planeacion@ginebra-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@ginebra-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@ginebra-valle.gov.co",
+    "Planeación",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guacarí",
+  "para_sigep": "alcaldia@guacari-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "guacari-valle.gov.co"
+  ],
+  "cc": [
+   "despacho@guacari-valle.gov.co",
+   "direccionadministrativa@guacari-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@guacari-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "direccionadministrativa@guacari-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Jamundí",
+  "para_sigep": "contactenos@jamundi.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "jamundi.gov.co"
+  ],
+  "cc": [
+   "despacho@jamundi.gov.co",
+   "planeacion@jamundi.gov.co",
+   "secretaria.desarrollo@jamundi.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@jamundi.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "planeacion@jamundi.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "secretaria.desarrollo@jamundi.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "La Cumbre",
+  "para_sigep": "contactenos@lacumbre-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lacumbre-valle.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Unión",
+  "para_sigep": "alcaldia@launion-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "launion-valle.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Victoria",
+  "para_sigep": "alcaldia@lavictoria-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lavictoria-valle.gov.co"
+  ],
+  "cc": [
+   "planeacion@lavictoria-valle.gov.co",
+   "desarrollosocial@lavictoria-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@lavictoria-valle.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "desarrollosocial@lavictoria-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Obando",
+  "para_sigep": "alcaldia@obando-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "obando-valle.gov.co"
+  ],
+  "cc": [
+   "desarrollocomunitario@obando-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "desarrollocomunitario@obando-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Palmira",
+  "para_sigep": "ventanillaunica@palmira.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "palmira.gov.co"
+  ],
+  "cc": [
+   "integracion.social@palmira.gov.co"
+  ],
+  "detalle": [
+   [
+    "integracion.social@palmira.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Pradera",
+  "para_sigep": "alcaldia@palmira-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "palmira-valle.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Restrepo",
+  "para_sigep": "secretariageneral@restrepo-valle.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "restrepo-valle.gov.co"
+  ],
+  "cc": [
+   "alcalde@restrepo-valle.gov.co",
+   "directorplaneacion@restrepo-valle.gov.co",
+   "directorgobierno@restrepo-valle.gov.co",
+   "educacion@restrepo-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@restrepo-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "directorplaneacion@restrepo-valle.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ],
+   [
+    "directorgobierno@restrepo-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ],
+   [
+    "educacion@restrepo-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Riofrío",
+  "para_sigep": "alcaldiaderiofrio@yahoo.com",
+  "bandera": "personal",
+  "para_alterno_secop": "despacho@riofrio-valle.gov.co",
+  "dominio": [
+   "riofrio-valle.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Roldanillo",
+  "para_sigep": "contactenos@roldanillo-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "roldanillo-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@roldanillo-valle.gov.co",
+   "planeacion@roldanillo-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@roldanillo-valle.gov.co",
+    "Despacho",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@roldanillo-valle.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Pedro",
+  "para_sigep": "contactenos@sanpedro-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanpedro-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sanpedro-valle.gov.co",
+   "educacion@sanpedro-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sanpedro-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "educacion@sanpedro-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sevilla",
+  "para_sigep": "contactenos@sevilla-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sevilla-valle.gov.co"
+  ],
+  "cc": [
+   "alcalde@sevilla-valle.gov.co",
+   "planeacion@sevilla-valle.gov.co",
+   "gobierno@sevilla-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@sevilla-valle.gov.co",
+    "Despacho",
+    {
+     "PAA": "2024"
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@sevilla-valle.gov.co",
+    "Planeación",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "gobierno@sevilla-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Toro",
+  "para_sigep": "alcaldiatoro@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@toro-valle.gov.co",
+  "dominio": [
+   "toro-valle.gov.co"
+  ],
+  "cc": [
+   "gobierno@toro-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@toro-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Trujillo",
+  "para_sigep": "contactenos@trujillo-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "trujillo-valle.gov.co"
+  ],
+  "cc": [
+   "alcalde@trujillo-valle.gov.co",
+   "desarrollocomunitario@trujillo-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@trujillo-valle.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "desarrollocomunitario@trujillo-valle.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tuluá",
+  "para_sigep": "alcalde@tulua.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tulua.gov.co"
+  ],
+  "cc": [
+   "despacho@tulua.gov.co",
+   "planeacion@tulua.gov.co",
+   "gobierno@tulua.gov.co",
+   "educacion@tulua.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@tulua.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@tulua.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "gobierno@tulua.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "educacion@tulua.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Ulloa",
+  "para_sigep": "contactenos@ulloa-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ulloa-valle.gov.co"
+  ],
+  "cc": [
+   "gobierno@ulloa-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@ulloa-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Versalles",
+  "para_sigep": "contactenos@versalles-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "versalles-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@versalles-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@versalles-valle.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Vijes",
+  "para_sigep": "alcaldia@vijes-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "vijes-valle.gov.co"
+  ],
+  "cc": [
+   "desarrolloinstitucional@vijes-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "desarrolloinstitucional@vijes-valle.gov.co",
+    "Educación / Social",
+    {
+     "PAA": "2024",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Yotoco",
+  "para_sigep": "alcaldia@yotoco-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "yotoco-valle.gov.co"
+  ],
+  "cc": [
+   "gobierno@yotoco-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@yotoco-valle.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Yumbo",
+  "para_sigep": "alcaldeyumbo@yumbo.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "yumbo.gov.co"
+  ],
+  "cc": [
+   "planeacion@yumbo.gov.co",
+   "secretaria.general@yumbo.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@yumbo.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ],
+   [
+    "secretaria.general@yumbo.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Zarzal",
+  "para_sigep": "contactenos@zarzal-valle.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "zarzal-valle.gov.co"
+  ],
+  "cc": [
+   "alcaldia@zarzal-valle.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@zarzal-valle.gov.co",
+    "Despacho",
+    {
+     "PAA": "2027",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ }
+]

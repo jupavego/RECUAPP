@@ -1,0 +1,1071 @@
+{
+ "departamento": "Tolima",
+ "municipios": [
+  {
+   "municipio": "Ibagué",
+   "departamento": "Tolima",
+   "dane": "73001",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Johana Ximena Aranda Rivera",
+   "nombre_confirmado": false,
+   "para": [
+    "alcalde@alcaldiadeibague.gov.co"
+   ],
+   "cc": [
+    "planeacion@alcaldiadeibague.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Alpujarra",
+   "departamento": "Tolima",
+   "dane": "73024",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 271,
+   "gancho": "paginas",
+   "plan_url": "http://alpujarra-tolima.gov.co/sites/alpujarratolima/content/files/000668/33392_plan-de-desarrollo-municipal-alpujarra-una-nueva-historia.pdf",
+   "alcalde": "David Ramiro Tovar Guerrero",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@alpujarra-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Alvarado",
+   "departamento": "Tolima",
+   "dane": "73026",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@alvarado-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Ambalema",
+   "departamento": "Tolima",
+   "dane": "73030",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 226,
+   "gancho": "paginas",
+   "plan_url": "http://ambalema-tolima.gov.co/sites/ambalematolima/content/files/000956/47756_acuerdo-no-004-de-2024-pdm-plan-de-desarrollo-2024--2027-sancionado-ocr.pdf",
+   "alcalde": "Marco Tulio Velasquez Pulido",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@ambalema-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Anzoátegui",
+   "departamento": "Tolima",
+   "dane": "73043",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@anzoatequi-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Armero",
+   "departamento": "Tolima",
+   "dane": "73055",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 420,
+   "gancho": "paginas",
+   "plan_url": "http://armerotolima.micolombiadigital.gov.co/sites/armerotolima/content/files/000880/43952_pdt-armero-2024--2027--sancionado.pdf",
+   "alcalde": "Mauricio Cuellar Arias",
+   "nombre_confirmado": false,
+   "para": [
+    "municipio@armeroguayabal-tolima.gov.co"
+   ],
+   "cc": [
+    "gobierno@armeroguayabal-tolima.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (municipio@armeroguayabal-tolima.gov.co)"
+   ],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ataco",
+   "departamento": "Tolima",
+   "dane": "73067",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Hector Fabio Muñoz Briñez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@ataco-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Cajamarca",
+   "departamento": "Tolima",
+   "dane": "73124",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 314,
+   "gancho": "paginas",
+   "plan_url": "http://cajamarcatolima.micolombiadigital.gov.co/sites/cajamarcatolima/content/files/000637/31834_acuerdo-007-plan-de-desarrollo-20242027.pdf",
+   "alcalde": "Camilo Ernesto Valencia Agudelo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@cajamarca-tolima.gov.co"
+   ],
+   "cc": [
+    "planeacion@cajamarca-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Carmen de Apicalá",
+   "departamento": "Tolima",
+   "dane": "73148",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Luis Angel Gutierrez Ortiz",
+   "nombre_confirmado": false,
+   "para": [],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "sin correo oficial (SIGEP: alcaldiacarmen@hotmail.com, personal)",
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Casabianca",
+   "departamento": "Tolima",
+   "dane": "73152",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 443,
+   "gancho": "paginas",
+   "plan_url": "http://casabiancatolima.micolombiadigital.gov.co/sites/casabiancatolima/content/files/000373/18635_acuerdo-009-de-2024-plan-de-desarrollo-municipal.pdf",
+   "alcalde": "Willian Cardona Orozco",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@casabianca-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chaparral",
+   "departamento": "Tolima",
+   "dane": "73168",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Helver Gonzalez Mora",
+   "nombre_confirmado": false,
+   "para": [
+    "administrativa@chaparral-tolima.gov.co"
+   ],
+   "cc": [
+    "alcaldia@chaparral-tolima.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (administrativa@chaparral-tolima.gov.co)"
+   ],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Coello",
+   "departamento": "Tolima",
+   "dane": "73200",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 172,
+   "gancho": "paginas",
+   "plan_url": "http://coellotolima.micolombiadigital.gov.co/sites/coellotolima/content/files/000785/39230_plan-de-desarrllo-coello-20242027_compressed.pdf",
+   "alcalde": "Santiago Herrera Yepes",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@coello-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: nombre de un aviso judicial de la Rama Judicial (nulidad electoral); SIGEP no lo trae"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Coyaima",
+   "departamento": "Tolima",
+   "dane": "73217",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Luis Orlando Ortiz Caycedo",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@coyaima-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Cunday",
+   "departamento": "Tolima",
+   "dane": "73226",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 137,
+   "gancho": "paginas",
+   "plan_url": "http://www.cunday-tolima.gov.co/sites/cundaytolima/content/files/000648/32374_plan-de-desarrollo-2024--2027_compressed-2.pdf",
+   "alcalde": "William Escobar Lopez",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@cunday-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Dolores",
+   "departamento": "Tolima",
+   "dane": "73236",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 315,
+   "gancho": "paginas",
+   "plan_url": "http://www.dolores-tolima.gov.co/sites/dolorestolima/content/files/000574/28689_vf-pdt-dolores-pueblo-vivo-y-de-paz-20242027.pdf",
+   "alcalde": "John Armando Vergel Rodriguez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@dolores-tolima.gov.co"
+   ],
+   "cc": [
+    "gobierno@dolores-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Espinal",
+   "departamento": "Tolima",
+   "dane": "73268",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Wilson Gutierrez Montaña",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@elespinal-tolima.gov.co"
+   ],
+   "cc": [
+    "alcaldiaespinal@elespinal-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Falan",
+   "departamento": "Tolima",
+   "dane": "73270",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 53,
+   "gancho": "paginas",
+   "plan_url": "http://www.falan-tolima.gov.co/sites/falantolima/content/files/001030/51492_plan-de-desarrollo-2024_compressed-2.pdf",
+   "alcalde": "Forney Munevar",
+   "nombre_confirmado": false,
+   "para": [
+    "contacto@falan-tolima.gov.co"
+   ],
+   "cc": [
+    "alcaldia@falan-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "confirmar que el PDF (53 págs.) es el plan completo: PLAN DE DESARROLLO 2024-2027 — PLAN DE DESARROLLO ECONOMICO Y SOCIAL, "
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Flandes",
+   "departamento": "Tolima",
+   "dane": "73275",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Ana Judith Gamboa Mantilla",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@flandes-tolima.gov.co"
+   ],
+   "cc": [
+    "sec.gobierno@flandes-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Fresno",
+   "departamento": "Tolima",
+   "dane": "73283",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 430,
+   "gancho": "paginas",
+   "plan_url": "http://fresnotolima.micolombiadigital.gov.co/sites/fresnotolima/content/files/000581/29022_plan-de-desarrollo-fresno-2024--2027.pdf",
+   "alcalde": "Carlos Enrique Quiroga Calderón",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@fresno-tolima.gov.co"
+   ],
+   "cc": [
+    "accionsocial@fresno-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: nombre del plan firmado por el alcalde (SIGEP dice Jorge Alexander Mejía Castellanos)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guamo",
+   "departamento": "Tolima",
+   "dane": "73319",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 413,
+   "gancho": "paginas",
+   "plan_url": "http://guamotolima.micolombiadigital.gov.co/sites/guamotolima/content/files/000962/48086_plan-de-desarrollo-guamo-20242027-sancionado.pdf",
+   "alcalde": "Álvaro Augusto Prada Rueda",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@elguamo-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Herveo",
+   "departamento": "Tolima",
+   "dane": "73347",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 218,
+   "gancho": "paginas",
+   "plan_url": "http://www.herveo-tolima.gov.co/sites/herveotolima/content/files/000976/48763_herveo_plan_de_desarrollo_20242027.pdf",
+   "alcalde": "Gina Vanesa Silva Buritica",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@herveo-tolima.gov.co"
+   ],
+   "cc": [
+    "secretariageneralydegobierno@herveo-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Honda",
+   "departamento": "Tolima",
+   "dane": "73349",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 287,
+   "gancho": "paginas",
+   "plan_url": "http://www.honda-tolima.gov.co/sites/municipio-de-honda/content/files/000165/8218_plan-de-desarrollo-20242027-final1.pdf",
+   "alcalde": "Juan Enrique Rondón García",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@honda-tolima.gov.co"
+   ],
+   "cc": [
+    "despachoalcalde@honda-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Icononzo",
+   "departamento": "Tolima",
+   "dane": "73352",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Hugo Nelson Jimenez Quinche",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@icononzo-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Lérida",
+   "departamento": "Tolima",
+   "dane": "73408",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 165,
+   "gancho": "paginas",
+   "plan_url": "http://www.lerida-tolima.gov.co/sites/leridatolima/content/files/000970/48478_acuerdo-013-de-2024-adopcion-plan-de-desarrollo-municipal-de-lerida-202420271.pdf",
+   "alcalde": "Luis Carlos Amezquita Cardenas",
+   "nombre_confirmado": false,
+   "para": [
+    "secretariadehacienda@lerida-tolima.gov.co"
+   ],
+   "cc": [
+    "alcaldia@lerida-tolima.gov.co",
+    "secretariadeplaneacion@lerida-tolima.gov.co",
+    "secretariadegobierno@lerida-tolima.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (secretariadehacienda@lerida-tolima.gov.co)"
+   ],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Líbano",
+   "departamento": "Tolima",
+   "dane": "73411",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Jesus Antonio Giraldo Vega",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@libano-tolima.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@libano-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "San Sebastián de Mariquita",
+   "departamento": "Tolima",
+   "dane": "73443",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Martha Lucia Amaya Diaz",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sansebastiandemariquita-tolima.gov.co"
+   ],
+   "cc": [
+    "alcalde@sansebastiandemariquita-tolima.gov.co",
+    "general@sansebastiandemariquita-tolima.gov.co",
+    "educacion@sansebastiandemariquita-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Melgar",
+   "departamento": "Tolima",
+   "dane": "73449",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 307,
+   "gancho": "paginas",
+   "plan_url": "http://www.melgar-tolima.gov.co/sites/melgartolima/content/files/001525/76210_acuerdo-011-plan-de-desarrollo-constancia-de-publicacion_compressed.pdf",
+   "alcalde": "Rodrigo Hernández Lozano",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@melgar-tolima.gov.co"
+   ],
+   "cc": [
+    "planeacion@melgar-tolima.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «talentohumano@melgar-tolima.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP",
+    "alcalde por confirmar: nombre del plan (SIGEP dice Agustín Manrique Galeano)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Murillo",
+   "departamento": "Tolima",
+   "dane": "73461",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 323,
+   "gancho": "paginas",
+   "plan_url": "http://murillotolima.micolombiadigital.gov.co/sites/murillotolima/content/files/000829/41408_pdt-municipio-de-murillo-24-mayo-acuerdo-nro-05-de-fecha-30-mayo-de-2024-por-medio-del-cual-se-aprueba.pdf",
+   "alcalde": "Maria Camila Sanchez Velasquez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@murillo-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Natagaima",
+   "departamento": "Tolima",
+   "dane": "73483",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 203,
+   "gancho": "paginas",
+   "plan_url": "https://repositoriocdim.esap.edu.co/bitstreams/900077f0-e55b-4a38-a0f2-64c5db8b9820/download",
+   "alcalde": "Astrid Pava Yara",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@natagaima-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado del encabezado del proyecto de acuerdo (SIGEP trae alcaldia@natagaimatolima.gov.co)"
+   ],
+   "faltas": [
+    "alcalde por confirmar: Astrid Pava Yara sale de un aviso judicial y prensa; SIGEP dice David Mauricio Andrade Ramírez; el plan es un proyecto de acuerdo (ESAP)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ortega",
+   "departamento": "Tolima",
+   "dane": "73504",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 343,
+   "gancho": "paginas",
+   "plan_url": "http://ortega-tolima.gov.co/sites/alcaldia-municipal-de-ortega/content/files/000135/6732_plan-de-desarrollo-ortega-20242027.pdf",
+   "alcalde": "Diego Arbey Matiz Garzon",
+   "nombre_confirmado": false,
+   "para": [
+    "despachoalcalde@ortega-tolima.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@ortega-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Palocabildo",
+   "departamento": "Tolima",
+   "dane": "73520",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 299,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1P_EXWPsbIkXCkkmOeZHVaTtT7Z95oEjk/view?usp=sharing",
+   "alcalde": "Leonardo Maldonado Sanchez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@palocabildo-tolima.gov.co"
+   ],
+   "cc": [
+    "gobierno@palocabildo-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Piedras",
+   "departamento": "Tolima",
+   "dane": "73547",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 581,
+   "gancho": "paginas",
+   "plan_url": "http://www.piedras-tolima.gov.co/sites/piedrastolima/content/files/000570/28475_acuerdo-n06_plan-de-desarrollo-1-1.pdf",
+   "alcalde": "Julio Cesar Gongora Sanchez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@piedras-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Planadas",
+   "departamento": "Tolima",
+   "dane": "73555",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 397,
+   "gancho": "paginas",
+   "plan_url": "http://www.planadas-tolima.gov.co/sites/planadastolima/content/files/000700/34975_acuerdo-no0142024-plan-de-desarrollo_compressed1.pdf",
+   "alcalde": "Jhon Jairo Hueje",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@planadas-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Prado",
+   "departamento": "Tolima",
+   "dane": "73563",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 397,
+   "gancho": "paginas",
+   "plan_url": "http://www.planadas-tolima.gov.co/sites/planadastolima/content/files/000700/34975_acuerdo-no0142024-plan-de-desarrollo_compressed1.pdf",
+   "alcalde": "Jose Jadel Florez Serrato",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@prado-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldiapradotolima@yahoo.es» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP",
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Purificación",
+   "departamento": "Tolima",
+   "dane": "73585",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Cristhian Andres Barragan Correcha",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@purificacion-tolima.gov.co"
+   ],
+   "cc": [
+    "secretariaplaneacion@purificacion-tolima.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «gestionhumana@purificacion-tolima.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP",
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Rioblanco",
+   "departamento": "Tolima",
+   "dane": "73616",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 381,
+   "gancho": "paginas",
+   "plan_url": "http://rioblancotolima.micolombiadigital.gov.co/sites/rioblancotolima/content/files/000624/31160_plan-de-desarrollo-juntos-lo-haremos-realidad-20242027-29m.pdf",
+   "alcalde": "Daniel Eduardo Rodriguez Rayo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@rioblanco-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Roncesvalles",
+   "departamento": "Tolima",
+   "dane": "73622",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 364,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1Mud0egfwAz9Zj5G4-tNQXigrfxQy-Hwd/view?usp=sharing",
+   "alcalde": "Edisson Eduardo Grajales Gutiérrez",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@roncesvalles-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "el Para es un buzón de dependencia (gobierno@roncesvalles-tolima.gov.co)"
+   ],
+   "faltas": [
+    "alcalde por confirmar: nombre del plan (SIGEP dice Omar Ricardo Espinosa Álvarez)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Rovira",
+   "departamento": "Tolima",
+   "dane": "73624",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 417,
+   "gancho": "paginas",
+   "plan_url": "http://roviratolima.micolombiadigital.gov.co/sites/roviratolima/content/files/000680/33960_proyecto-de-acuerdo-no04--abril-30-de-2024--completo-con-anexos.pdf",
+   "alcalde": "Victor Alfonso Gualtero Gomez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@rovira-tolima.gov.co"
+   ],
+   "cc": [
+    "secretariageneral@rovira-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Saldaña",
+   "departamento": "Tolima",
+   "dane": "73671",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Hernan Rivera",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@saldana-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "San Antonio",
+   "departamento": "Tolima",
+   "dane": "73675",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 112,
+   "gancho": "paginas",
+   "plan_url": "http://www.sanantonio-tolima.gov.co/sites/sanantoniotolima/content/files/000704/35169_plan-de-desarrollo-1.pdf",
+   "alcalde": "Jose Dayler Lasso Mosquera",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sanantonio-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "confirmar que el PDF (112 págs.) es el plan completo: PLAN DE DESARROLLO JUNTOS CRECEMOS MÁS 2024 - 2027 — la administración"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Luis",
+   "departamento": "Tolima",
+   "dane": "73678",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 121,
+   "gancho": "paginas",
+   "plan_url": "http://www.sanluis-tolima.gov.co/sites/sanluistolima/content/files/000472/23559_plan-de-desarrollo-municipal-san-luis-tolima--compri_removed.pdf",
+   "alcalde": "Guillermo Ignacio Alvira Acosta",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sanluis-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Santa Isabel",
+   "departamento": "Tolima",
+   "dane": "73686",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 245,
+   "gancho": "paginas",
+   "plan_url": "http://santaisabeltolima.micolombiadigital.gov.co/sites/santaisabeltolima/content/files/000631/31533_plan-de-desarrollo-parte-1-y-2--version-decreto-1.pdf",
+   "alcalde": "Diana Magaly Caro Galindo",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@santaisabel-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Suárez",
+   "departamento": "Tolima",
+   "dane": "73770",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 0,
+   "gancho": "",
+   "plan_url": "",
+   "alcalde": "Lucelly Villalba Suarez",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@suarez-tolima.gov.co"
+   ],
+   "cc": [
+    "gobierno@suarez-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar",
+    "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+   ],
+   "excluir": "sin plan: ni SisPT ni el PDF del Plan de Desarrollo"
+  },
+  {
+   "municipio": "Valle de San Juan",
+   "departamento": "Tolima",
+   "dane": "73854",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 233,
+   "gancho": "paginas",
+   "plan_url": "http://www.valledesanjuan-tolima.gov.co/sites/valledesanjuantolima/content/files/000898/44898_plan-de-desarrollo-avanzando-por-la-gente-2024--2027.pdf",
+   "alcalde": "John Anderson Bonilla Cortes",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@valledesanjuan-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Venadillo",
+   "departamento": "Tolima",
+   "dane": "73861",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 741,
+   "gancho": "paginas",
+   "plan_url": "https://drive.google.com/file/d/1WOfy2RtPmAs__TVeslsmI1CRzLj3DRMQ/view?usp=sharing",
+   "alcalde": "Rolando Gomez Reyes",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@venadillo-tolima.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villahermosa",
+   "departamento": "Tolima",
+   "dane": "73870",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 271,
+   "gancho": "paginas",
+   "plan_url": "http://www.villahermosa-tolima.gov.co/sites/villahermosatolima/content/files/000549/27440_plan-de-desarrollo-municipal-juntos-lo-haremos-posibile-villahermosa-20242027.pdf",
+   "alcalde": "Ivan Mauricio Pulido Rodriguez",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@villahermosa-tolima.gov.co"
+   ],
+   "cc": [
+    "alcalde@villahermosa-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Villarrica",
+   "departamento": "Tolima",
+   "dane": "73873",
+   "indicadores": 0,
+   "plan": "",
+   "paginas": 451,
+   "gancho": "paginas",
+   "plan_url": "http://villarricatolima.micolombiadigital.gov.co/sites/villarricatolima/content/files/000502/25079_proyecto-de-acuerdo-plan-de-desarrollo-municipal-20242027-1.pdf",
+   "alcalde": "Javier Orlando Montilla Ortiz",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@villarrica-tolima.gov.co"
+   ],
+   "cc": [
+    "sgobierno@villarrica-tolima.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  }
+ ]
+}

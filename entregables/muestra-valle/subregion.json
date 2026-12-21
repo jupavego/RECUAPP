@@ -1,0 +1,941 @@
+{
+ "departamento": "Valle del Cauca",
+ "municipios": [
+  {
+   "municipio": "Cali",
+   "departamento": "Valle del Cauca",
+   "dane": "76001",
+   "indicadores": 353,
+   "plan": "Cali, Capital Pacífica de Colombia",
+   "paginas": 501,
+   "gancho": "indicadores",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/c826d5d0-0947-4352-a86e-4ba161b4aa38/content",
+   "alcalde": "Alvaro Alejandro Eder Garces",
+   "nombre_confirmado": true,
+   "para": [
+    "hacienda@cali.gov.co"
+   ],
+   "cc": [
+    "alcaldia@cali.gov.co",
+    "gestionsocial.infra@cali.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (hacienda@cali.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Alcalá",
+   "departamento": "Valle del Cauca",
+   "dane": "76020",
+   "indicadores": 135,
+   "plan": "ALCALA PARA LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Gustavo Adolfo Hernandez Cardona",
+   "nombre_confirmado": false,
+   "para": [
+    "despacho@alcala-valle.gov.co"
+   ],
+   "cc": [
+    "planeacion@alcala-valle.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldia.alcala@gmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP",
+    "alcalde por confirmar: SIGEP dice Gustavo Adolfo Hernández Cardona; la prensa de 2023 (BluRadio, El Tiempo) dice Javier Andrés Herrera Hurtado",
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Andalucía",
+   "departamento": "Valle del Cauca",
+   "dane": "76036",
+   "indicadores": 123,
+   "plan": "UNIDOS HACIA LA TRANSFORMACIÓN DE ANDALUCIA 2024 - 2027.",
+   "paginas": 138,
+   "gancho": "indicadores",
+   "plan_url": "https://drive.google.com/file/d/1S396dV8eOhKMCTJFycHHsW5SEx2SQUti/view?usp=drive_link",
+   "alcalde": "Fernando Girón Vanderhuk",
+   "nombre_confirmado": true,
+   "para": [
+    "despacho@andalucia.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ansermanuevo",
+   "departamento": "Valle del Cauca",
+   "dane": "76041",
+   "indicadores": 150,
+   "plan": "DE LA MANO CON EL PUEBLO, UN CAMINO HACIA LA PAZ",
+   "paginas": 297,
+   "gancho": "indicadores",
+   "plan_url": "http://www.ansermanuevo-valle.gov.co/sites/ansermanuevovalledelcauca/content/files/000716/35752_acuerdo-n-393-plan-de-desarrollo.pdf",
+   "alcalde": "Lubin Ramirez Peña",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@ansermanuevo-valle.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Argelia",
+   "departamento": "Valle del Cauca",
+   "dane": "76054",
+   "indicadores": 126,
+   "plan": "ARGELIA COMPROMISO DE TODOS",
+   "paginas": 53,
+   "gancho": "indicadores",
+   "plan_url": "http://www.argelia-valle.gov.co/sites/argeliavalledelcauca/content/files/000436/21797_acuerdo-06-de-2024.pdf",
+   "alcalde": "Wilson Vanegas Villa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@argelia-valle.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Bolívar",
+   "departamento": "Valle del Cauca",
+   "dane": "76100",
+   "indicadores": 173,
+   "plan": "JUNTOS PODEMOS",
+   "paginas": 728,
+   "gancho": "indicadores",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/9a7c3837-ddaf-4efd-ac55-3554eb8a4de1/content",
+   "alcalde": "Nodier de Jesus Cardona Patiño",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@bolivar-valle.gov.co"
+   ],
+   "cc": [
+    "despacho@bolivar-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: SIGEP dice Nodier de Jesús Cardona Patiño; BluRadio 2023 dice Julián Muriel Andrade",
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Buenaventura",
+   "departamento": "Valle del Cauca",
+   "dane": "76109",
+   "indicadores": 322,
+   "plan": "Plan de Desarrollo Distrital de Buenaventura \"JUNTOS, ¡sÍ es posible!\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Ligia del Carmen Cordoba Martinez",
+   "nombre_confirmado": true,
+   "para": [
+    "soporte_net@buenaventura.gov.co"
+   ],
+   "cc": [
+    "alcaldiaisla@buenaventura.gov.co",
+    "desarrollo_comunitario@buenaventura.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (soporte_net@buenaventura.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guadalajara de Buga",
+   "departamento": "Valle del Cauca",
+   "dane": "76111",
+   "indicadores": 361,
+   "plan": "Buga merece avanzar",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Julián Latorre Herrada",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@guadalajaradebuga-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@guadalajaradebuga-valle.gov.co",
+    "splaneacion@guadalajaradebuga-valle.gov.co",
+    "sgobierno@guadalajaradebuga-valle.gov.co",
+    "educacion@guadalajaradebuga-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: SIGEP no trae representante; BluRadio 2023 dice Karol Vanessa Martínez y la prensa de 2026 habla de Julián Latorre Herrada tras un cambio a mitad de periodo"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Bugalagrande",
+   "departamento": "Valle del Cauca",
+   "dane": "76113",
+   "indicadores": 234,
+   "plan": "TRABAJEMOS POR BUGALAGRANDE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Jorge Eliecer Rojas",
+   "nombre_confirmado": true,
+   "para": [
+    "despacho@bugalagrande-valle.gov.co"
+   ],
+   "cc": [
+    "desarrolloeconomico@bugalagrande-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Caicedonia",
+   "departamento": "Valle del Cauca",
+   "dane": "76122",
+   "indicadores": 137,
+   "plan": "JUNTOS POR CAICEDONIA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Liliana Patricia Fernandez Duque",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@caicedonia-valle.gov.co"
+   ],
+   "cc": [
+    "ssadministrativos@caicedonia-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Calima",
+   "departamento": "Valle del Cauca",
+   "dane": "76126",
+   "indicadores": 158,
+   "plan": "DE LA MANO CON LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Alejandro Antonio Cadavid Pinilla",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@calima-valle.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Candelaria",
+   "departamento": "Valle del Cauca",
+   "dane": "76130",
+   "indicadores": 302,
+   "plan": "JUNTOS PODEMOS TRANSFORMAR A CANDELARIA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Gessica Vallejo Valencia",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@candelaria-valle.gov.co"
+   ],
+   "cc": [
+    "gobierno@candelaria-valle.gov.co",
+    "educacion@candelaria-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cartago",
+   "departamento": "Valle del Cauca",
+   "dane": "76147",
+   "indicadores": 296,
+   "plan": "MAS PROGRESO MEJOR FUTURO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Juan David Piedrahita Lopez",
+   "nombre_confirmado": true,
+   "para": [
+    "despacho@cartago.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Dagua",
+   "departamento": "Valle del Cauca",
+   "dane": "76233",
+   "indicadores": 180,
+   "plan": "Para el Dagua Que Queremos",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Karol Villarejo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@dagua-valle.gov.co"
+   ],
+   "cc": [
+    "alcalde@dagua-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Águila",
+   "departamento": "Valle del Cauca",
+   "dane": "76243",
+   "indicadores": 99,
+   "plan": "PARA VOLVER A CREER",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Andres Fernando Herrera Duque",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@elaguila-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@elaguila-valle.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (gobierno@elaguila-valle.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Cairo",
+   "departamento": "Valle del Cauca",
+   "dane": "76246",
+   "indicadores": 161,
+   "plan": "DEL LADO DE LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Orlain Salazar Ramirez",
+   "nombre_confirmado": true,
+   "para": [
+    "secgobierno@elcairo-valle.gov.co"
+   ],
+   "cc": [
+    "proteccionsocial@elcairo-valle.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (secgobierno@elcairo-valle.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Cerrito",
+   "departamento": "Valle del Cauca",
+   "dane": "76248",
+   "indicadores": 157,
+   "plan": "POR EL CERRITO QUE NOS MERECEMOS",
+   "paginas": 306,
+   "gancho": "indicadores",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/8f92b73d-3ed1-4643-8cd1-cbb885f7eefa/content",
+   "alcalde": "Jose Arles Tobon Giron",
+   "nombre_confirmado": true,
+   "para": [
+    "desarrollo@elcerrito-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@elcerrito-valle.gov.co",
+    "direccionadministrativa@elcerrito-valle.gov.co",
+    "educacion@elcerrito-valle.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (desarrollo@elcerrito-valle.gov.co)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "El Dovio",
+   "departamento": "Valle del Cauca",
+   "dane": "76250",
+   "indicadores": 200,
+   "plan": "DE CORAZON POR EL DOVIO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Héctor Enrique de la Torre Benítez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@eldovio-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@eldovio-valle.gov.co",
+    "gobierno@eldovio-valle.gov.co",
+    "bienestarsocial@eldovio-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Florida",
+   "departamento": "Valle del Cauca",
+   "dane": "76275",
+   "indicadores": 174,
+   "plan": "PLAN DE DESARROLLO TERRITORIAL FLORIDA VALLE DEL CAUCA",
+   "paginas": 424,
+   "gancho": "indicadores",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/bcba0de0-b806-4886-a3ca-09a0ecc1f535/content",
+   "alcalde": "Dimas Antonio Martinez Toro",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@florida-valle.gov.co"
+   ],
+   "cc": [
+    "planeacion@florida-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ginebra",
+   "departamento": "Valle del Cauca",
+   "dane": "76306",
+   "indicadores": 183,
+   "plan": "UNIDOS PARA AVANZAR",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Alvaro Alfonso Dominguez Villamil",
+   "nombre_confirmado": false,
+   "para": [
+    "secretariagen@ginebra-valle.gov.co"
+   ],
+   "cc": [
+    "despacho@ginebra-valle.gov.co",
+    "planeacion@ginebra-valle.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (secretariagen@ginebra-valle.gov.co)"
+   ],
+   "faltas": [
+    "alcalde por confirmar: SIGEP dice Álvaro Alfonso Domínguez Villamil; la prensa de 2023 dice Jesús Fernando Martínez Cardona",
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Guacarí",
+   "departamento": "Valle del Cauca",
+   "dane": "76318",
+   "indicadores": 141,
+   "plan": "JUNTOS CONSTRUIMOS FUTURO",
+   "paginas": 430,
+   "gancho": "indicadores",
+   "plan_url": "http://www.guacari-valle.gov.co/sites/guacarivalledelcauca/content/files/001269/63402_diagnostico-pd-version-final.pdf",
+   "alcalde": "Oscar Hernan Sanclemente Toro",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@guacari-valle.gov.co"
+   ],
+   "cc": [
+    "despacho@guacari-valle.gov.co",
+    "direccionadministrativa@guacari-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: SIGEP dice Oscar Hernán Sanclemente Toro; BluRadio 2023 dice Leonor Abadía",
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Jamundí",
+   "departamento": "Valle del Cauca",
+   "dane": "76364",
+   "indicadores": 222,
+   "plan": "Jamundí se Transforma",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Paola Andrea Castillo Gutierrez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@jamundi.gov.co"
+   ],
+   "cc": [
+    "despacho@jamundi.gov.co",
+    "planeacion@jamundi.gov.co",
+    "secretaria.desarrollo@jamundi.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Cumbre",
+   "departamento": "Valle del Cauca",
+   "dane": "76377",
+   "indicadores": 141,
+   "plan": "Juntos Construyendo Futuro",
+   "paginas": 297,
+   "gancho": "indicadores",
+   "plan_url": "http://www.lacumbre-valle.gov.co/sites/lacumbrevalledelcauca/content/files/000620/30990_pdm-20242027-la-cumbre-ok.pdf",
+   "alcalde": "Victor Alfonso Collazos Cifuentes",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@lacumbre-valle.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Unión",
+   "departamento": "Valle del Cauca",
+   "dane": "76400",
+   "indicadores": 159,
+   "plan": "PLAN DE DESARROLLO DEL MUNICIPIO DE LA UNIÓN VALLE DEL CAUCA 2024 - 2027",
+   "paginas": 406,
+   "gancho": "indicadores",
+   "plan_url": "http://www.launion-valle.gov.co/sites/launionvalledelcauca/content/files/001183/59127_acuerdo-05-plan-de-desarrollo-20242027-1.pdf",
+   "alcalde": "German Alfonso Villaquiran Hurtado",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@launion-valle.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Victoria",
+   "departamento": "Valle del Cauca",
+   "dane": "76403",
+   "indicadores": 200,
+   "plan": "PLAN DE DESARROLLO TERRITORIAL DEL MUNICIPIO DE LA VICTORIA VALLE 2024-2027",
+   "paginas": 254,
+   "gancho": "indicadores",
+   "plan_url": "http://www.lavictoria-valle.gov.co/sites/lavictoriavalledelcauca/content/files/000837/41812_plan-de-desarrollo-la-victoria-20242027.pdf",
+   "alcalde": "Marco Aurelio Cardona Ortiz",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@lavictoria-valle.gov.co"
+   ],
+   "cc": [
+    "planeacion@lavictoria-valle.gov.co",
+    "desarrollosocial@lavictoria-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Obando",
+   "departamento": "Valle del Cauca",
+   "dane": "76497",
+   "indicadores": 404,
+   "plan": "AMOR POR LO NUESTRO",
+   "paginas": 322,
+   "gancho": "indicadores",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/36b11bef-4ee0-4263-bb83-ca2368c59a88/content",
+   "alcalde": "Diego Armando Ortiz Buitrago",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@obando-valle.gov.co"
+   ],
+   "cc": [
+    "desarrollocomunitario@obando-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Palmira",
+   "departamento": "Valle del Cauca",
+   "dane": "76520",
+   "indicadores": 174,
+   "plan": "Palmira Ejemplar - Palmira para Todos",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Victor Manuel Ramos Vergara",
+   "nombre_confirmado": true,
+   "para": [
+    "ventanillaunica@palmira.gov.co"
+   ],
+   "cc": [
+    "integracion.social@palmira.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pradera",
+   "departamento": "Valle del Cauca",
+   "dane": "76563",
+   "indicadores": 108,
+   "plan": "PRADERA CIUDAD PRÓSPERA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Francisco Javier Guzman Figueroa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@palmira-valle.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Restrepo",
+   "departamento": "Valle del Cauca",
+   "dane": "76606",
+   "indicadores": 162,
+   "plan": "Desarrollo integral, sostenible e incluyente",
+   "paginas": 266,
+   "gancho": "indicadores",
+   "plan_url": "https://drive.google.com/file/d/13NzpRMTsqM85JvvXNXrEWfmm8ngxmBgI/view?usp=drive_link",
+   "alcalde": "Armando Velez Velez",
+   "nombre_confirmado": false,
+   "para": [
+    "secretariageneral@restrepo-valle.gov.co"
+   ],
+   "cc": [
+    "alcalde@restrepo-valle.gov.co",
+    "directorplaneacion@restrepo-valle.gov.co",
+    "directorgobierno@restrepo-valle.gov.co",
+    "educacion@restrepo-valle.gov.co"
+   ],
+   "notas": [
+    "el Para es un buzón de dependencia (secretariageneral@restrepo-valle.gov.co)"
+   ],
+   "faltas": [
+    "alcalde por confirmar: SIGEP dice Armando Vélez Vélez; sin otra fuente (ni plan, ni SECOP, ni prensa)",
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Riofrío",
+   "departamento": "Valle del Cauca",
+   "dane": "76616",
+   "indicadores": 181,
+   "plan": "RIOFRIO NOS MUEVE, COMPROMISO DE TODOS",
+   "paginas": 118,
+   "gancho": "indicadores",
+   "plan_url": "http://riofrio-valle.gov.co/sites/riofriovalledelcauca/content/files/000850/42495_1-acuerdo-0052024_.pdf",
+   "alcalde": "Viviana Patricia Mena Zapata",
+   "nombre_confirmado": true,
+   "para": [
+    "despacho@riofrio-valle.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldiaderiofrio@yahoo.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Roldanillo",
+   "departamento": "Valle del Cauca",
+   "dane": "76622",
+   "indicadores": 122,
+   "plan": "Roldanillo Tierra del Alma",
+   "paginas": 373,
+   "gancho": "indicadores",
+   "plan_url": "https://drive.google.com/file/d/1WyIWDoRr0hRszUtku1rZ3-Cvy-lheojc/view?usp=sharing",
+   "alcalde": "Jaime Ríos Álvarez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@roldanillo-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@roldanillo-valle.gov.co",
+    "planeacion@roldanillo-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Pedro",
+   "departamento": "Valle del Cauca",
+   "dane": "76670",
+   "indicadores": 97,
+   "plan": "Para empezar a transformar",
+   "paginas": 250,
+   "gancho": "indicadores",
+   "plan_url": "http://www.sanpedro-valle.gov.co/sites/sanpedrovalledelcauca/content/files/000728/36364_anexo01_diagnasticopdt.pdf",
+   "alcalde": "Diego Fernando Mendoza Tascón",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanpedro-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sanpedro-valle.gov.co",
+    "educacion@sanpedro-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sevilla",
+   "departamento": "Valle del Cauca",
+   "dane": "76736",
+   "indicadores": 161,
+   "plan": "SEVILLA VALLE DEL CAUCA, CAPITAL CAFETERA DE COLOMBIA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Manuel Felipe Quintero Ceballos",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sevilla-valle.gov.co"
+   ],
+   "cc": [
+    "alcalde@sevilla-valle.gov.co",
+    "planeacion@sevilla-valle.gov.co",
+    "gobierno@sevilla-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Toro",
+   "departamento": "Valle del Cauca",
+   "dane": "76823",
+   "indicadores": 139,
+   "plan": "RUTA DE LA RENOVACION",
+   "paginas": 352,
+   "gancho": "indicadores",
+   "plan_url": "http://www.toro-valle.gov.co/sites/torovalledelcauca/content/files/000869/43405_pdm-toro-ruta-de-la-renovacion-20202024.pdf",
+   "alcalde": "Jhon Fredy Valencia Bedoya",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@toro-valle.gov.co"
+   ],
+   "cc": [
+    "gobierno@toro-valle.gov.co"
+   ],
+   "notas": [
+    "Para tomado de SECOP II (mismo NIT); SIGEP trae «alcaldiatoro@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Trujillo",
+   "departamento": "Valle del Cauca",
+   "dane": "76828",
+   "indicadores": 86,
+   "plan": "Gestión y Compromiso Social con Trujillo",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Diego Fernando Guerrero Quiceno",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@trujillo-valle.gov.co"
+   ],
+   "cc": [
+    "alcalde@trujillo-valle.gov.co",
+    "desarrollocomunitario@trujillo-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde por confirmar: SIGEP dice Diego Fernando Guerrero Quiceno; BluRadio 2023 dice José Luis Duque",
+    "alcalde tomado de SIGEP, sin contrastar"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tuluá",
+   "departamento": "Valle del Cauca",
+   "dane": "76834",
+   "indicadores": 245,
+   "plan": "PARA SER FELICES",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Gustavo Adolfo Velez Roman",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@tulua.gov.co"
+   ],
+   "cc": [
+    "despacho@tulua.gov.co",
+    "planeacion@tulua.gov.co",
+    "gobierno@tulua.gov.co",
+    "educacion@tulua.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ulloa",
+   "departamento": "Valle del Cauca",
+   "dane": "76845",
+   "indicadores": 107,
+   "plan": "PRIMERO LA GENTE UNA APUESTA A LA SEGURIDAD Y JUSTICIA SOCIAL",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Miguel Antonio Mateus Bedoya",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@ulloa-valle.gov.co"
+   ],
+   "cc": [
+    "gobierno@ulloa-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Versalles",
+   "departamento": "Valle del Cauca",
+   "dane": "76863",
+   "indicadores": 129,
+   "plan": "VERSALLES, HACIA UNA CULTURA DEL BUEN VIVIR, LA LEGALIDAD Y LA PAZ",
+   "paginas": 320,
+   "gancho": "indicadores",
+   "plan_url": "https://repositoriocdim.esap.edu.co/server/api/core/bitstreams/fb0522d4-f496-46ac-849e-feacf8658397/content",
+   "alcalde": "Alba Marina Gomez Angel",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@versalles-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@versalles-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Vijes",
+   "departamento": "Valle del Cauca",
+   "dane": "76869",
+   "indicadores": 113,
+   "plan": "VIJES DE LA GENTE",
+   "paginas": 851,
+   "gancho": "indicadores",
+   "plan_url": "http://vijes-valle.gov.co/sites/vijesvalledelcauca/content/files/000929/46431_proyecto-acuerdo-plan-de-desarrollo-vijes-de-la-gente-2024--2027_compressed.pdf",
+   "alcalde": "Oscar Fernando Muñoz Perlaza",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@vijes-valle.gov.co"
+   ],
+   "cc": [
+    "desarrolloinstitucional@vijes-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Yotoco",
+   "departamento": "Valle del Cauca",
+   "dane": "76890",
+   "indicadores": 303,
+   "plan": "Yotoco, en marcha",
+   "paginas": 320,
+   "gancho": "indicadores",
+   "plan_url": "http://www.yotoco-valle.gov.co/sites/yotocovalledelcauca/content/files/001318/65857_diagnostico-ultimo.pdf",
+   "alcalde": "Luis Mario Valens Bedoya",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@yotoco-valle.gov.co"
+   ],
+   "cc": [
+    "gobierno@yotoco-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Yumbo",
+   "departamento": "Valle del Cauca",
+   "dane": "76892",
+   "indicadores": 445,
+   "plan": "PLAN DE DESARROLLO ECONÓMICO, SOCIAL, AMBIENTAL Y DE INVERSIONES DEL MUNICIPIO DE YUMBO – VALLE DEL CAUCA PARA EL PERIODO 2024 – 2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Edgar Alexander Ruiz Garcia",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldeyumbo@yumbo.gov.co"
+   ],
+   "cc": [
+    "planeacion@yumbo.gov.co",
+    "secretaria.general@yumbo.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Zarzal",
+   "departamento": "Valle del Cauca",
+   "dane": "76895",
+   "indicadores": 179,
+   "plan": "ZARZAL SIEMPRE PRESENTE",
+   "paginas": 273,
+   "gancho": "indicadores",
+   "plan_url": "http://www.zarzal-valle.gov.co/sites/zarzalvalledelcauca/content/files/001242/62093_documento-del-plan-de-desarrollo.pdf",
+   "alcalde": "Alexander Gómez Salazar",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@zarzal-valle.gov.co"
+   ],
+   "cc": [
+    "alcaldia@zarzal-valle.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  }
+ ]
+}

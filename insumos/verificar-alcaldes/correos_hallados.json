@@ -1,0 +1,44 @@
+[
+ {
+  "municipio": "Armero",
+  "departamento": "Tolima",
+  "estado": "Rebote parcial",
+  "sitio": "https://www.armeroguayabal-tolima.gov.co",
+  "rebotadas": [
+   "municipio@armeroguayabal-tolima.gov.co"
+  ],
+  "vivas": [
+   "gobierno@armeroguayabal-tolima.gov.co",
+   "municipio@armeroguayabal-tolima.gov.co"
+  ],
+  "candidatos": []
+ },
+ {
+  "municipio": "Falan",
+  "departamento": "Tolima",
+  "estado": "Rebote parcial",
+  "sitio": "https://www.falan-tolima.gov.co",
+  "rebotadas": [
+   "contacto@falan-tolima.gov.co"
+  ],
+  "vivas": [
+   "alcaldia@falan-tolima.gov.co",
+   "contacto@falan-tolima.gov.co"
+  ],
+  "candidatos": []
+ },
+ {
+  "municipio": "Rovira",
+  "departamento": "Tolima",
+  "estado": "Rebote parcial",
+  "sitio": "https://www.rovira-tolima.gov.co",
+  "rebotadas": [
+   "secretariageneral@rovira-tolima.gov.co"
+  ],
+  "vivas": [
+   "alcaldia@rovira-tolima.gov.co",
+   "secretariageneral@rovira-tolima.gov.co"
+  ],
+  "candidatos": []
+ }
+]

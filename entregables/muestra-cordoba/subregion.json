@@ -1,0 +1,648 @@
+{
+ "departamento": "Córdoba",
+ "municipios": [
+  {
+   "municipio": "Montería",
+   "departamento": "Córdoba",
+   "dane": "23001",
+   "indicadores": 370,
+   "plan": "Una Sola Montería",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Hugo Fernando Kerguelen Garcia",
+   "nombre_confirmado": true,
+   "para": [
+    "atencionalciudadano@alcaldiamonteria.gov.co"
+   ],
+   "cc": [
+    "serviciosadministrativos@monteria.gov.co"
+   ],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «vacío» (sin correo)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ayapel",
+   "departamento": "Córdoba",
+   "dane": "23068",
+   "indicadores": 179,
+   "plan": "OPORTUNIDADES PARA TODOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Hugo Armando Pinedo Contreras",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@ayapel-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcaldia@ayapel-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Buenavista",
+   "departamento": "Córdoba",
+   "dane": "23079",
+   "indicadores": 222,
+   "plan": "Unidos Dejando Huellas",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@buenavista-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Jhon Mario Berrio Soto)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Canalete",
+   "departamento": "Córdoba",
+   "dane": "23090",
+   "indicadores": 274,
+   "plan": "JUNTOS PLANEAMOS UN NUEVO CANALETE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Yeis Lenis Simanca Morales",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@canalete-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "el Para es un buzón de dependencia (gobierno@canalete-cordoba.gov.co)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cereté",
+   "departamento": "Córdoba",
+   "dane": "23162",
+   "indicadores": 242,
+   "plan": "CAMBIANDO EL RUMBO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Said David Bitar Castilla",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cerete-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chimá",
+   "departamento": "Córdoba",
+   "dane": "23168",
+   "indicadores": 243,
+   "plan": "CHIMÁ AVANZA POR LA VIDA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Felipe Rafael Coronado Guerra",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chima-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Chinú",
+   "departamento": "Córdoba",
+   "dane": "23182",
+   "indicadores": 164,
+   "plan": "UNIDOS CON LA FUERZA DEL PUEBLO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Roberto Carlos Ramirez Trujillo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@chinu-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "nombre de PEP/SIGEP (una sola fuente)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Ciénaga de Oro",
+   "departamento": "Córdoba",
+   "dane": "23189",
+   "indicadores": 245,
+   "plan": "CON DIOS Y EL PUEBLO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Alejandro Javier Mejia Castaño",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cienagadeoro-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Cotorra",
+   "departamento": "Córdoba",
+   "dane": "23300",
+   "indicadores": 188,
+   "plan": "\"Cotorra Revive\"",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@cotorra-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "La Apartada",
+   "departamento": "Córdoba",
+   "dane": "23350",
+   "indicadores": 202,
+   "plan": "OPORTUNIDAD PARA TODOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Oscar Miguel Calao Lopez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@laapartada-cordoba.gov.co"
+   ],
+   "cc": [
+    "splaneacionyobraspublicas@laapartada-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Lorica",
+   "departamento": "Córdoba",
+   "dane": "23417",
+   "indicadores": 235,
+   "plan": "TODOS SOMOS LORICA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@santacruzdelorica-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Los Córdobas",
+   "departamento": "Córdoba",
+   "dane": "23419",
+   "indicadores": 281,
+   "plan": "Plan de Desarrollo Municipal “Vida, Libertad y Futuro”",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Juan Carlos Yances Padilla",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@loscordobas-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «alcaldialoscordobas@hotmail.com» (personal)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Momil",
+   "departamento": "Córdoba",
+   "dane": "23464",
+   "indicadores": 143,
+   "plan": "MOMIL CAMBIA CONTIGO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@momil-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcaldia@momil-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Efren Jose Puche Carrascal)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Montelíbano",
+   "departamento": "Córdoba",
+   "dane": "23466",
+   "indicadores": 220,
+   "plan": "PROGRESO SEGURO PARA QUE MONTELIBANO SEA DIFERENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Gabriel Alberto Calle Demoya",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@montelibano-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcaldia@montelibano-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Moñitos",
+   "departamento": "Córdoba",
+   "dane": "23500",
+   "indicadores": 442,
+   "plan": "PLAN DE DESARROLLO MUNICIPAL",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Jose Felix Martinez Bravo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@monitos-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Planeta Rica",
+   "departamento": "Córdoba",
+   "dane": "23555",
+   "indicadores": 261,
+   "plan": "PLAN DE DESARROLLO 2024-2027 PRIMERO  LA GENTE",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Ramón Eduardo Calle Cadavid",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@planetarica-cordoba.gov.co"
+   ],
+   "cc": [
+    "infraestructurayplaneacion@planetarica-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Pueblo Nuevo",
+   "departamento": "Córdoba",
+   "dane": "23570",
+   "indicadores": 190,
+   "plan": "PUEBLO NUEVO PROGRESA 2024-2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@pueblonuevo-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Ovidio Miguel Hoyos Paternina)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puerto Escondido",
+   "departamento": "Córdoba",
+   "dane": "23574",
+   "indicadores": 186,
+   "plan": "UNIDOS AVANZAMOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Ivya Judtih Marzola Redondo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@puertoescondido-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [
+    "Para de SECOP II; SIGEP trae «recursoshumanos@puertoescondido-cordoba.gov.co» (no apto)"
+   ],
+   "faltas": [
+    "confirmar el Para de SECOP"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Puerto Libertador",
+   "departamento": "Córdoba",
+   "dane": "23580",
+   "indicadores": 143,
+   "plan": "DE NUEVO CON EL CAMPO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@puertolibertador-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcalde@puertolibertador-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Maria Camila Zuñiga Perea; PEP: RAMON ALBERTO RUBIO DURANGO)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Purísima de la Concepción",
+   "departamento": "Córdoba",
+   "dane": "23586",
+   "indicadores": 252,
+   "plan": "PURÍSIMA EL CAMBIO ES DE TODOS",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@purisima-cordoba.gov.co"
+   ],
+   "cc": [
+    "despacho@purisima-cordoba.gov.co",
+    "planeacion@purisima-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Cesar Carlos Casarrubia Conde)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Sahagún",
+   "departamento": "Córdoba",
+   "dane": "23660",
+   "indicadores": 300,
+   "plan": "SAHAGÚN, ES CON SERVICIO.",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Jairo Andres Balmaceda Otero",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sahagun-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Andrés de Sotavento",
+   "departamento": "Córdoba",
+   "dane": "23670",
+   "indicadores": 172,
+   "plan": "Plan de Desarrollo Territorial 2024 - 2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Barnaby Julio Urango Almanza",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanandresdesotavento-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sanandresdesotavento-cordoba.gov.co"
+   ],
+   "notas": [
+    "nombre de PEP/SIGEP (una sola fuente)"
+   ],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Antero",
+   "departamento": "Córdoba",
+   "dane": "23672",
+   "indicadores": 316,
+   "plan": "UNIDOS LO CONSTRUIMOS, AHORA LO HAREMOS REALIDAD",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Dennys Chica Fuentes",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@sanantero-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "el Para sale de una carta de la CRC de la administración anterior (mismo dominio); SIGEP solo trae archivo@"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Bernardo del Viento",
+   "departamento": "Córdoba",
+   "dane": "23675",
+   "indicadores": 433,
+   "plan": "PLAN DE DESARROLLO MUNICIPAL",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sanbernardodelviento-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Mauro Alfonso Oliveros Genes)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Carlos",
+   "departamento": "Córdoba",
+   "dane": "23678",
+   "indicadores": 174,
+   "plan": "PLAN DE DESARROLLO POR UN FUTURO MEJOR- SAN CARLOS CORDOBA",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sancarlos-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcaldia@sancarlos-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Fray Domingo Monterrosa Jaramillo)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San José de Uré",
+   "departamento": "Córdoba",
+   "dane": "23682",
+   "indicadores": 201,
+   "plan": "TRABAJEMOS POR SAN JOSÉ DE URÉ",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "alcaldia@sanjosedeure-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Luis José Gonzalez Acosta)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "San Pelayo",
+   "departamento": "Córdoba",
+   "dane": "23686",
+   "indicadores": 280,
+   "plan": "San Pelayo Merece +",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@sanpelayo-cordoba.gov.co"
+   ],
+   "cc": [],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Harving Vladimir Espitia Arteaga)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tierralta",
+   "departamento": "Córdoba",
+   "dane": "23807",
+   "indicadores": 286,
+   "plan": "Tierralta Justa, Biodiversa, Productiva y Sostenible",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "Jesus David Contreras Rodriguez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@tierralta-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcalde@tierralta-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [],
+   "excluir": ""
+  },
+  {
+   "municipio": "Tuchín",
+   "departamento": "Córdoba",
+   "dane": "23815",
+   "indicadores": 141,
+   "plan": "NUESTRO COMPROMISO ES CON EL PUEBLO",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contactenos@tuchin-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcaldia@tuchin-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Eligio Antonio Pestana Rojas)"
+   ],
+   "excluir": ""
+  },
+  {
+   "municipio": "Valencia",
+   "departamento": "Córdoba",
+   "dane": "23855",
+   "indicadores": 184,
+   "plan": "DE LA MANO DEL PUEBLO 2024-2027",
+   "paginas": 0,
+   "gancho": "indicadores",
+   "plan_url": "",
+   "alcalde": "",
+   "nombre_confirmado": false,
+   "para": [
+    "contacto@valencia-cordoba.gov.co"
+   ],
+   "cc": [
+    "alcaldia@valencia-cordoba.gov.co"
+   ],
+   "notas": [],
+   "faltas": [
+    "alcalde sin contrastar: saludo genérico (SIGEP: Angel Dario Suarez Martinez)"
+   ],
+   "excluir": ""
+  }
+ ]
+}

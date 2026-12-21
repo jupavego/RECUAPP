@@ -1,0 +1,799 @@
+[
+ {
+  "municipio": "Ibagué",
+  "para_sigep": "alcalde@alcaldiadeibague.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "alcaldiadeibague.gov.co"
+  ],
+  "cc": [
+   "planeacion@alcaldiadeibague.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@alcaldiadeibague.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Alpujarra",
+  "para_sigep": "alcaldia@alpujarra-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "alpujarra-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Alvarado",
+  "para_sigep": "alcaldia@alvarado-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "alvarado-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ambalema",
+  "para_sigep": "alcaldia@ambalema-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ambalema-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Anzoátegui",
+  "para_sigep": "alcaldia@anzoatequi-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "anzoatequi-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Armero",
+  "para_sigep": "municipio@armeroguayabal-tolima.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "armeroguayabal-tolima.gov.co"
+  ],
+  "cc": [
+   "gobierno@armeroguayabal-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@armeroguayabal-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Ataco",
+  "para_sigep": "alcaldia@ataco-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ataco-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cajamarca",
+  "para_sigep": "alcaldia@cajamarca-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cajamarca-tolima.gov.co"
+  ],
+  "cc": [
+   "planeacion@cajamarca-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@cajamarca-tolima.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Carmen de Apicalá",
+  "para_sigep": "alcaldiacarmen@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "",
+  "dominio": [
+   "alcaldiacarmendeapicala-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Casabianca",
+  "para_sigep": "alcaldia@casabianca-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "casabianca-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Chaparral",
+  "para_sigep": "administrativa@chaparral-tolima.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chaparral-tolima.gov.co"
+  ],
+  "cc": [
+   "alcaldia@chaparral-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@chaparral-tolima.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Coello",
+  "para_sigep": "contactenos@coello-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "coello-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Coyaima",
+  "para_sigep": "contactenos@coyaima-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "coyaima-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cunday",
+  "para_sigep": "contactenos@cunday-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cunday-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Dolores",
+  "para_sigep": "alcaldia@dolores-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "dolores-tolima.gov.co"
+  ],
+  "cc": [
+   "gobierno@dolores-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@dolores-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Espinal",
+  "para_sigep": "contactenos@elespinal-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elespinal-tolima.gov.co"
+  ],
+  "cc": [
+   "alcaldiaespinal@elespinal-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldiaespinal@elespinal-tolima.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Falan",
+  "para_sigep": "contacto@falan-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "falan-tolima.gov.co"
+  ],
+  "cc": [
+   "alcaldia@falan-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@falan-tolima.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Flandes",
+  "para_sigep": "alcaldia@flandes-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "flandes-tolima.gov.co"
+  ],
+  "cc": [
+   "sec.gobierno@flandes-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "sec.gobierno@flandes-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Fresno",
+  "para_sigep": "contactenos@fresno-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "fresno-tolima.gov.co"
+  ],
+  "cc": [
+   "accionsocial@fresno-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "accionsocial@fresno-tolima.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Guamo",
+  "para_sigep": "alcaldia@elguamo-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "elguamo-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Herveo",
+  "para_sigep": "alcaldia@herveo-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "herveo-tolima.gov.co"
+  ],
+  "cc": [
+   "secretariageneralydegobierno@herveo-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneralydegobierno@herveo-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Honda",
+  "para_sigep": "contactenos@honda-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "honda-tolima.gov.co"
+  ],
+  "cc": [
+   "despachoalcalde@honda-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "despachoalcalde@honda-tolima.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Icononzo",
+  "para_sigep": "alcaldia@icononzo-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "icononzo-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Lérida",
+  "para_sigep": "secretariadehacienda@lerida-tolima.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "lerida-tolima.gov.co"
+  ],
+  "cc": [
+   "alcaldia@lerida-tolima.gov.co",
+   "secretariadeplaneacion@lerida-tolima.gov.co",
+   "secretariadegobierno@lerida-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@lerida-tolima.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariadeplaneacion@lerida-tolima.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "secretariadegobierno@lerida-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Líbano",
+  "para_sigep": "alcaldia@libano-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "libano-tolima.gov.co"
+  ],
+  "cc": [
+   "secretariageneral@libano-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneral@libano-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2027"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Sebastián de Mariquita",
+  "para_sigep": "contactenos@sansebastiandemariquita-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sansebastiandemariquita-tolima.gov.co"
+  ],
+  "cc": [
+   "alcalde@sansebastiandemariquita-tolima.gov.co",
+   "general@sansebastiandemariquita-tolima.gov.co",
+   "educacion@sansebastiandemariquita-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@sansebastiandemariquita-tolima.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "general@sansebastiandemariquita-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "educacion@sansebastiandemariquita-tolima.gov.co",
+    "Educación / Social",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Melgar",
+  "para_sigep": "talentohumano@melgar-tolima.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "contactenos@melgar-tolima.gov.co",
+  "dominio": [
+   "melgar-tolima.gov.co"
+  ],
+  "cc": [
+   "planeacion@melgar-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "planeacion@melgar-tolima.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Murillo",
+  "para_sigep": "alcaldia@murillo-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "murillo-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Natagaima",
+  "para_sigep": "alcaldia@natagaimatolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "natagaimatolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ortega",
+  "para_sigep": "despachoalcalde@ortega-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ortega-tolima.gov.co"
+  ],
+  "cc": [
+   "secretariageneral@ortega-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneral@ortega-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Palocabildo",
+  "para_sigep": "alcaldia@palocabildo-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "palocabildo-tolima.gov.co"
+  ],
+  "cc": [
+   "gobierno@palocabildo-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@palocabildo-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Piedras",
+  "para_sigep": "alcaldia@piedras-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "piedras-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Planadas",
+  "para_sigep": "alcaldia@planadas-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "planadas-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Prado",
+  "para_sigep": "alcaldiapradotolima@yahoo.es",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@prado-tolima.gov.co",
+  "dominio": [
+   "prado-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Purificación",
+  "para_sigep": "gestionhumana@purificacion-tolima.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "contactenos@purificacion-tolima.gov.co",
+  "dominio": [
+   "purificacion-tolima.gov.co"
+  ],
+  "cc": [
+   "secretariaplaneacion@purificacion-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariaplaneacion@purificacion-tolima.gov.co",
+    "Planeación",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Rioblanco",
+  "para_sigep": "alcaldia@rioblanco-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "rioblanco-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Roncesvalles",
+  "para_sigep": "gobierno@roncesvalles-tolima.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "roncesvalles-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Rovira",
+  "para_sigep": "alcaldia@rovira-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "rovira-tolima.gov.co"
+  ],
+  "cc": [
+   "secretariageneral@rovira-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "secretariageneral@rovira-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2025"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Saldaña",
+  "para_sigep": "alcaldia@saldana-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "saldana-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Antonio",
+  "para_sigep": "alcaldia@sanantonio-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanantonio-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Luis",
+  "para_sigep": "alcaldia@sanluis-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanluis-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Santa Isabel",
+  "para_sigep": "alcaldia@santaisabel-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santaisabel-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Suárez",
+  "para_sigep": "alcaldia@suarez-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "suarez-tolima.gov.co"
+  ],
+  "cc": [
+   "gobierno@suarez-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "gobierno@suarez-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Valle de San Juan",
+  "para_sigep": "alcaldia@valledesanjuan-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "valledesanjuan-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Venadillo",
+  "para_sigep": "alcaldia@venadillo-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "venadillo-tolima.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Villahermosa",
+  "para_sigep": "contactenos@villahermosa-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "villahermosa-tolima.gov.co"
+  ],
+  "cc": [
+   "alcalde@villahermosa-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@villahermosa-tolima.gov.co",
+    "Despacho",
+    {
+     "PAA": "2026",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Villarrica",
+  "para_sigep": "contactenos@villarrica-tolima.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "villarrica-tolima.gov.co"
+  ],
+  "cc": [
+   "sgobierno@villarrica-tolima.gov.co"
+  ],
+  "detalle": [
+   [
+    "sgobierno@villarrica-tolima.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,486 @@
+[
+ {
+  "municipio": "Montería",
+  "para_sigep": "",
+  "bandera": "sin correo",
+  "para_alterno_secop": "atencionalciudadano@alcaldiamonteria.gov.co",
+  "dominio": [
+   "alcaldiamonteria.gov.co",
+   "monteria.gov.co"
+  ],
+  "cc": [
+   "serviciosadministrativos@monteria.gov.co"
+  ],
+  "detalle": [
+   [
+    "serviciosadministrativos@monteria.gov.co",
+    "Gobierno / Administrativa",
+    {
+     "PAA": "2026"
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Ayapel",
+  "para_sigep": "contactenos@ayapel-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "ayapel-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcaldia@ayapel-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@ayapel-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Buenavista",
+  "para_sigep": "contactenos@buenavista-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "buenavista-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Canalete",
+  "para_sigep": "gobierno@canalete-cordoba.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "canalete-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cereté",
+  "para_sigep": "alcaldia@cerete-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cerete-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Chimá",
+  "para_sigep": "alcaldia@chima-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chima-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Chinú",
+  "para_sigep": "alcaldia@chinu-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "chinu-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Ciénaga de Oro",
+  "para_sigep": "alcaldia@cienagadeoro-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cienagadeoro-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Cotorra",
+  "para_sigep": "contactenos@cotorra-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "cotorra-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "La Apartada",
+  "para_sigep": "alcaldia@laapartada-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "laapartada-cordoba.gov.co"
+  ],
+  "cc": [
+   "splaneacionyobraspublicas@laapartada-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "splaneacionyobraspublicas@laapartada-cordoba.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Lorica",
+  "para_sigep": "contactenos@santacruzdelorica-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "santacruzdelorica-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Los Córdobas",
+  "para_sigep": "alcaldialoscordobas@hotmail.com",
+  "bandera": "personal",
+  "para_alterno_secop": "alcaldia@loscordobas-cordoba.gov.co",
+  "dominio": [
+   "loscordobas-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Momil",
+  "para_sigep": "contactenos@momil-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "momil-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcaldia@momil-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@momil-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Montelíbano",
+  "para_sigep": "contactenos@montelibano-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "montelibano-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcaldia@montelibano-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@montelibano-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Moñitos",
+  "para_sigep": "alcaldia@monitos-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "monitos-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Planeta Rica",
+  "para_sigep": "alcaldia@planetarica-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "planetarica-cordoba.gov.co"
+  ],
+  "cc": [
+   "infraestructurayplaneacion@planetarica-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "infraestructurayplaneacion@planetarica-cordoba.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "dominio"
+   ]
+  ]
+ },
+ {
+  "municipio": "Pueblo Nuevo",
+  "para_sigep": "alcaldia@pueblonuevo-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "pueblonuevo-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Puerto Escondido",
+  "para_sigep": "recursoshumanos@puertoescondido-cordoba.gov.co",
+  "bandera": "no apto",
+  "para_alterno_secop": "alcalde@puertoescondido-cordoba.gov.co",
+  "dominio": [
+   "puertoescondido-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Puerto Libertador",
+  "para_sigep": "contactenos@puertolibertador-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "puertolibertador-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcalde@puertolibertador-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@puertolibertador-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Purísima de la Concepción",
+  "para_sigep": "contactenos@purisima-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "purisima-cordoba.gov.co"
+  ],
+  "cc": [
+   "despacho@purisima-cordoba.gov.co",
+   "planeacion@purisima-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "despacho@purisima-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ],
+   [
+    "planeacion@purisima-cordoba.gov.co",
+    "Planeación",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Sahagún",
+  "para_sigep": "alcaldia@sahagun-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sahagun-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Andrés de Sotavento",
+  "para_sigep": "contactenos@sanandresdesotavento-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanandresdesotavento-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sanandresdesotavento-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sanandresdesotavento-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San Antero",
+  "para_sigep": "archivo@sanantero-cordoba.gov.co",
+  "bandera": "buzón de dependencia",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanantero-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Bernardo del Viento",
+  "para_sigep": "alcaldia@sanbernardodelviento-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanbernardodelviento-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Carlos",
+  "para_sigep": "contactenos@sancarlos-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sancarlos-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcaldia@sancarlos-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@sancarlos-cordoba.gov.co",
+    "Despacho",
+    {
+     "PAA": "2025",
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "San José de Uré",
+  "para_sigep": "alcaldia@sanjosedeure-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanjosedeure-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "San Pelayo",
+  "para_sigep": "contactenos@sanpelayo-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "sanpelayo-cordoba.gov.co"
+  ],
+  "cc": [],
+  "detalle": []
+ },
+ {
+  "municipio": "Tierralta",
+  "para_sigep": "contactenos@tierralta-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tierralta-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcalde@tierralta-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcalde@tierralta-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Tuchín",
+  "para_sigep": "contactenos@tuchin-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "tuchin-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcaldia@tuchin-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@tuchin-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ },
+ {
+  "municipio": "Valencia",
+  "para_sigep": "contacto@valencia-cordoba.gov.co",
+  "bandera": "ok",
+  "para_alterno_secop": "",
+  "dominio": [
+   "valencia-cordoba.gov.co"
+  ],
+  "cc": [
+   "alcaldia@valencia-cordoba.gov.co"
+  ],
+  "detalle": [
+   [
+    "alcaldia@valencia-cordoba.gov.co",
+    "Despacho",
+    {
+     "registro": ""
+    },
+    "mismo NIT"
+   ]
+  ]
+ }
+]

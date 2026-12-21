@@ -1,0 +1,932 @@
+{
+ "departamento": "varios",
+ "municipios": [
+  {
+   "municipio": "Belmira",
+   "dane": "05088",
+   "indicadores": 288,
+   "plan": "Juntos Construimos",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Darcy Esteban Arboleda Rúa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@belmira-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Norte",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05088"
+  },
+  {
+   "municipio": "Ituango",
+   "dane": "05361",
+   "indicadores": 319,
+   "plan": "Plan de Desarrollo 2024- 2027 ¨ Ituango Nos Une y Merece salir adelante¨",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Javier de Jesús Parias Posso",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@ituango-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Norte",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05361"
+  },
+  {
+   "municipio": "Valdivia",
+   "dane": "05854",
+   "indicadores": 219,
+   "plan": "ES EL MOMENTO DEL CAMPO Y NUESTRA GENTE",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Carlos Danober Molina Betancur",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@valdivia-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Norte",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05854"
+  },
+  {
+   "municipio": "Cocorná",
+   "dane": "05197",
+   "indicadores": 208,
+   "plan": "Juntos por Cocorná",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "David Alejandro Gómez Hoyos",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cocorna-antioquia.gov.co"
+   ],
+   "cc": [
+    "contactenos@cocorna-antioquia.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Oriente",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05197"
+  },
+  {
+   "municipio": "Concepción",
+   "dane": "05206",
+   "indicadores": 134,
+   "plan": "EN CONCEPCIÓN EL PROGRESO CONTINÚA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Adrián Henao Carvajal",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@concepcion-antioquia.gov.co"
+   ],
+   "cc": [
+    "planeacion@concepcion-antioquia.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Oriente",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05206"
+  },
+  {
+   "municipio": "El Santuario",
+   "dane": "05697",
+   "indicadores": 138,
+   "plan": "Plan de Desarrollo Municipal Unidos con la gente para Seguir Avanzando",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Martín Alberto Duque Gallo",
+   "nombre_confirmado": true,
+   "para": [
+    "secretariageneralydegobierno@elsantuario-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Oriente",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05697"
+  },
+  {
+   "municipio": "Titiribí",
+   "dane": "05809",
+   "indicadores": 175,
+   "plan": "Somos Titiribí",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Alex David Restrepo Salazar",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@titiribi-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Suroeste",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05809"
+  },
+  {
+   "municipio": "Amagá",
+   "dane": "05030",
+   "indicadores": 181,
+   "plan": "Amaga Enamora",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Wilser Darío Molina Molina",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@amaga-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Suroeste",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05030"
+  },
+  {
+   "municipio": "Andes",
+   "dane": "05034",
+   "indicadores": 173,
+   "plan": "PLAN DE DESARROLLO “FIRMES POR ANDES”",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Germán Alexander Vélez Orozco",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@andes-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Suroeste",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05034"
+  },
+  {
+   "municipio": "Hispania",
+   "dane": "05353",
+   "indicadores": 172,
+   "plan": "Plan de Desarrollo - Hispania de Corazón 2024-2027",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Orlando Arturo Marín Atehortua",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@hispania-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Suroeste",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05353"
+  },
+  {
+   "municipio": "Giraldo",
+   "dane": "05306",
+   "indicadores": 125,
+   "plan": "“Giraldo social e incluyente”",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "María Camila Manco Suárez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@giraldo-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Occidente",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05306"
+  },
+  {
+   "municipio": "Anzá",
+   "dane": "05044",
+   "indicadores": 170,
+   "plan": "Cultivando un Anzá para todos",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Juan Guillermo Hincapié Figueroa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@anza-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Occidente",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05044"
+  },
+  {
+   "municipio": "Armenia",
+   "dane": "63001",
+   "indicadores": 288,
+   "plan": "Armenia con + oportunidades",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Martha Libia Parra Gil",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@armenia-antioquia.gov.co"
+   ],
+   "cc": [
+    "gobierno@armenia-antioquia.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Occidente",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/63001"
+  },
+  {
+   "municipio": "San Jerónimo",
+   "dane": "05656",
+   "indicadores": 215,
+   "plan": "Juntos hacemos más",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Donaldo Fernán Vivares Gallego",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanjeronimo-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Occidente",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05656"
+  },
+  {
+   "municipio": "San Juan de Urabá",
+   "dane": "05659",
+   "indicadores": 190,
+   "plan": "PLAN DE DESARROLLO MUNICIPIO SAN JUAN DE URABA \" PARA TODOS... VOLVIÓ LA ESPERANZA\"",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Julia Esperanza Medrano Coa",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanjuandeuraba-antioquia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Urabá",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05659"
+  },
+  {
+   "municipio": "Tarazá",
+   "dane": "05790",
+   "indicadores": 158,
+   "plan": "CON EL CORAZON POR TARAZA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Yomer Fabián Álvarez Correa",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@taraza-antioquia.gov.co"
+   ],
+   "cc": [
+    "gobierno@taraza-antioquia.gov.co",
+    "planeacion@taraza-antioquia.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Bajo Cauca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/05790"
+  },
+  {
+   "municipio": "Barichara",
+   "dane": "68079",
+   "indicadores": 210,
+   "plan": "PLAN DE DESARROLLO JUNTOS POR LA BARICHARA QUE SOÑAMOS",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Milton Edilson Chaparro Jiménez",
+   "nombre_confirmado": true,
+   "para": [
+    "secretariagobierno@barichara-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68079"
+  },
+  {
+   "municipio": "Bolívar",
+   "dane": "68101",
+   "indicadores": 250,
+   "plan": "El Cambio que nos UNE",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Roniver Raúl Pérez Galeano",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@bolivar-santander.gov.co"
+   ],
+   "cc": [
+    "secretariadeplaneacion@bolivar-santander.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68101"
+  },
+  {
+   "municipio": "Cepitá",
+   "dane": "68160",
+   "indicadores": 155,
+   "plan": "RENACE EL PROGRESO Y FUTURO DE CEPITA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Pedro Pablo Carreño Quiñónez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@cepita-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68160"
+  },
+  {
+   "municipio": "Cerrito",
+   "dane": "68162",
+   "indicadores": 172,
+   "plan": "CERRITO EN MANOS RESPONSABLES",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Luis Felipe Rivera Carvajal",
+   "nombre_confirmado": true,
+   "para": [
+    "secre.general@cerrito-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68162"
+  },
+  {
+   "municipio": "Confines",
+   "dane": "68209",
+   "indicadores": 227,
+   "plan": "Plan de Desarrollo Territorial \"Confines de Corazón\"",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Josué Efraín Gómez Medina",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@confines-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68209"
+  },
+  {
+   "municipio": "Guapotá",
+   "dane": "68322",
+   "indicadores": 134,
+   "plan": "Plan de Desarrollo Territorial \"Guapotá para progresar",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Edisson Arley Cortés Vallejo",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@guapota-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68322"
+  },
+  {
+   "municipio": "Guavatá",
+   "dane": "68324",
+   "indicadores": 185,
+   "plan": "Guavata Emprendedora  Turistica y Espiritual",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "José Joaquín Cubides Ariza",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@guavata-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68324"
+  },
+  {
+   "municipio": "Macaravita",
+   "dane": "68425",
+   "indicadores": 121,
+   "plan": "Unidos Avanzando por el futuro de Macaravita",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Sergio Andrés Vásquez Páez",
+   "nombre_confirmado": true,
+   "para": [
+    "sec.gobierno@macaravita-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68425"
+  },
+  {
+   "municipio": "Ocamonte",
+   "dane": "68498",
+   "indicadores": 161,
+   "plan": "CREER, CONFIAR Y AVANZAR",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Sergio Andrés Chacón Reyes",
+   "nombre_confirmado": true,
+   "para": [
+    "secretariadegobierno@ocamonte-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68498"
+  },
+  {
+   "municipio": "Oiba",
+   "dane": "68500",
+   "indicadores": 132,
+   "plan": "¡Es Con Hechos!",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Elkin Alfonso Reyes Plata",
+   "nombre_confirmado": true,
+   "para": [
+    "secretariageneral@oiba-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68500"
+  },
+  {
+   "municipio": "Onzaga",
+   "dane": "68502",
+   "indicadores": 161,
+   "plan": "PLAN DE DESARROLLO TERRITORIAL ONZAGA AVANZA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Juan Fernando Cáceres Navas",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@onzaga-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68502"
+  },
+  {
+   "municipio": "Puente Nacional",
+   "dane": "68572",
+   "indicadores": 312,
+   "plan": "¡Por un PUENTE hacia el DESARROLLO!",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Yicela Pardo Martínez",
+   "nombre_confirmado": true,
+   "para": [
+    "gobierno@puentenacional-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68572"
+  },
+  {
+   "municipio": "Puerto Parra",
+   "dane": "68573",
+   "indicadores": 242,
+   "plan": "PRIMERO PUERTO PARRA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Diectesen Téllez Cadavid",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@puertoparra-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68573"
+  },
+  {
+   "municipio": "Sabana de Torres",
+   "dane": "68655",
+   "indicadores": 192,
+   "plan": "Lo Hacemos con el Pueblo",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Dario Buchenicow Caballero Chiquillo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sabanadetorres-santander.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68655"
+  },
+  {
+   "municipio": "San Vicente de Chucurí",
+   "dane": "68689",
+   "indicadores": 223,
+   "plan": "Hagámoslo por San Vicente",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Óscar Mauricio Sanmiguel Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@sanvicentedechucuri-santander.gov.co"
+   ],
+   "cc": [
+    "gobierno@sanvicentedechucuri-santander.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68689"
+  },
+  {
+   "municipio": "Santa Helena del Opón",
+   "dane": "68720",
+   "indicadores": 115,
+   "plan": "SI PODEMOS SANTA HELENA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Alexis Parra Rodríguez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@santahelenadelopon-santander.gov.co"
+   ],
+   "cc": [
+    "gobierno@santahelenadelopon-santander.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Santander",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/68720"
+  },
+  {
+   "municipio": "Maripí",
+   "dane": "15442",
+   "indicadores": 176,
+   "plan": "YO SOY MARIPENSE 2024-2027",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Miller Fair Romero Murcia",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@maripi-boyaca.gov.co"
+   ],
+   "cc": [
+    "desarrollosocial@maripi-boyaca.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Boyacá",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/15442"
+  },
+  {
+   "municipio": "Agua de Dios",
+   "dane": "25001",
+   "indicadores": 242,
+   "plan": "PROYECCION Y SENTIDO SOCIAL",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Eliana Andrea Manzanares Góngora",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@aguadedios-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25001"
+  },
+  {
+   "municipio": "Anapoima",
+   "dane": "25035",
+   "indicadores": 216,
+   "plan": "ANAPOIMA EN MARCHA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Camilo Andrés Ferro Calderón",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@anapoima-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25035"
+  },
+  {
+   "municipio": "Cajicá",
+   "dane": "25126",
+   "indicadores": 491,
+   "plan": "CAJICA IDEAL",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Fabiola Jácome Rincón",
+   "nombre_confirmado": true,
+   "para": [
+    "ventanillapqrs-alcaldia@cajica.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25126"
+  },
+  {
+   "municipio": "Chía",
+   "dane": "25175",
+   "indicadores": 292,
+   "plan": "PLAN DE DESARROLLO CHÍA - CUNDINAMARCA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Leonardo Donoso Ruiz",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@chia.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25175"
+  },
+  {
+   "municipio": "Gachetá",
+   "dane": "25297",
+   "indicadores": 152,
+   "plan": "Plan de Desarrollo Municipal \"El Poder es para Servir\"",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Daniel Orlando Beltrán Beltrán",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@gacheta-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25297"
+  },
+  {
+   "municipio": "Girardot",
+   "dane": "25307",
+   "indicadores": 325,
+   "plan": "Girardot Socialmente Justa",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Salomón Said Arias",
+   "nombre_confirmado": true,
+   "para": [
+    "atencionalciudadano@girardot-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25307"
+  },
+  {
+   "municipio": "La Calera",
+   "dane": "25377",
+   "indicadores": 194,
+   "plan": "La Calera Un Lugar Para Todos",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Juan Carlos Hernández Arévalo",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@lacalera-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25377"
+  },
+  {
+   "municipio": "Mosquera",
+   "dane": "25473",
+   "indicadores": 278,
+   "plan": "\"MOSQUERA CONECTA\"",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Nelson Hernán Parra Laguna",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@mosquera-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretariadeeducacion@mosquera-cundinamarca.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25473"
+  },
+  {
+   "municipio": "Nocaima",
+   "dane": "25491",
+   "indicadores": 178,
+   "plan": "NOCAIMA UNA TAREA DE TODOS",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "William Alejandro Matiz Flórez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@nocaima-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "desarrollosocial@nocaima-cundinamarca.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25491"
+  },
+  {
+   "municipio": "Quetame",
+   "dane": "25594",
+   "indicadores": 273,
+   "plan": "ES NUESTRO MOMENTO, QUETAME MERECE MAS",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Elizabeth Sabogal Velásquez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@quetame-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25594"
+  },
+  {
+   "municipio": "Sesquilé",
+   "dane": "25736",
+   "indicadores": 228,
+   "plan": "Gestión, Progreso y Buen Gobierno",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Elsa Quintero Martínez",
+   "nombre_confirmado": true,
+   "para": [
+    "ventanillaunica@sesquile-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25736"
+  },
+  {
+   "municipio": "Simijaca",
+   "dane": "25745",
+   "indicadores": 214,
+   "plan": "SIMIJACA SOMOS TODOS",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Johana Monzón Murcia",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@simijaca-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25745"
+  },
+  {
+   "municipio": "Tenjo",
+   "dane": "25799",
+   "indicadores": 331,
+   "plan": "AHORA ES EL TIEMPO DE TENJO",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Iván David Nemocón Espinosa",
+   "nombre_confirmado": true,
+   "para": [
+    "alcalde@tenjo-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "contactenos@tenjo-cundinamarca.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25799"
+  },
+  {
+   "municipio": "Ubaque",
+   "dane": "25841",
+   "indicadores": 234,
+   "plan": "UBAQUE ES HORA DE HACERNOS GRANDES",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Joanianny Garzón Aguas",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@ubaque-cundinamarca.gov.co"
+   ],
+   "cc": [
+    "secretariadesarrollo@ubaque-cundinamarca.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25841"
+  },
+  {
+   "municipio": "Villeta",
+   "dane": "25875",
+   "indicadores": 227,
+   "plan": "Plan Municipal de Desarrollo \"2024 - 2028\"",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Bernardo Olaya Triana",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@villeta-cundinamarca.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Cundinamarca",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/25875"
+  },
+  {
+   "municipio": "Filadelfia",
+   "dane": "17272",
+   "indicadores": 168,
+   "plan": "FILADELFIA TERRITORIO DE OPORTUNIDADES",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Willian Jairo Noreña Vasquez",
+   "nombre_confirmado": true,
+   "para": [
+    "alcaldia@filadelfia-caldas.gov.co"
+   ],
+   "cc": [
+    "contactenos@filadelfia-caldas.gov.co"
+   ],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Caldas",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/17272"
+  },
+  {
+   "municipio": "Supía",
+   "dane": "17777",
+   "indicadores": 133,
+   "plan": "PLAN DE DESARROLLO MUNICIPAL DE SUPIA",
+   "gancho": "indicadores",
+   "paginas": 0,
+   "alcalde": "Hector Mauricio Torres Alvarez",
+   "nombre_confirmado": true,
+   "para": [
+    "contactenos@supia-caldas.gov.co"
+   ],
+   "cc": [],
+   "excluir": "",
+   "faltas": [],
+   "dep": "Caldas",
+   "plan_url": "https://sispt.dnp.gov.co/api/pu/PDT/Excel/Entidad/17777"
+  }
+ ]
+}

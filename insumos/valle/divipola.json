@@ -1,0 +1,380 @@
+[
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76001",
+  "nom_mpio": "SANTIAGO DE CALI",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,52133",
+  "latitud": "3,413686"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76020",
+  "nom_mpio": "ALCALÁ",
+  "tipo_municipio": "Municipio",
+  "longitud": "-75,779792",
+  "latitud": "4,674994"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76036",
+  "nom_mpio": "ANDALUCÍA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,167925",
+  "latitud": "4,171713"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76041",
+  "nom_mpio": "ANSERMANUEVO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-75,992003",
+  "latitud": "4,794984"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76054",
+  "nom_mpio": "ARGELIA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,119905",
+  "latitud": "4,726945"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76100",
+  "nom_mpio": "BOLÍVAR",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,183583",
+  "latitud": "4,337846"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76109",
+  "nom_mpio": "BUENAVENTURA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-77,01074",
+  "latitud": "3,875708"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76111",
+  "nom_mpio": "GUADALAJARA DE BUGA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,298979",
+  "latitud": "3,900736"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76113",
+  "nom_mpio": "BUGALAGRANDE",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,15682",
+  "latitud": "4,208358"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76122",
+  "nom_mpio": "CAICEDONIA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-75,830594",
+  "latitud": "4,334808"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76126",
+  "nom_mpio": "CALIMA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,484132",
+  "latitud": "3,933664"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76130",
+  "nom_mpio": "CANDELARIA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,346519",
+  "latitud": "3,408354"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76147",
+  "nom_mpio": "CARTAGO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-75,924374",
+  "latitud": "4,742192"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76233",
+  "nom_mpio": "DAGUA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,68886",
+  "latitud": "3,657318"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76243",
+  "nom_mpio": "EL ÁGUILA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,042779",
+  "latitud": "4,906062"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76246",
+  "nom_mpio": "EL CAIRO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,221611",
+  "latitud": "4,760874"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76248",
+  "nom_mpio": "EL CERRITO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,311972",
+  "latitud": "3,684229"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76250",
+  "nom_mpio": "EL DOVIO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,237084",
+  "latitud": "4,510452"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76275",
+  "nom_mpio": "FLORIDA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,234199",
+  "latitud": "3,324118"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76306",
+  "nom_mpio": "GINEBRA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,268068",
+  "latitud": "3,724181"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76318",
+  "nom_mpio": "GUACARÍ",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,330911",
+  "latitud": "3,761815"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76364",
+  "nom_mpio": "JAMUNDÍ",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,538472",
+  "latitud": "3,258751"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76377",
+  "nom_mpio": "LA CUMBRE",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,56805",
+  "latitud": "3,649268"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76400",
+  "nom_mpio": "LA UNIÓN",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,099661",
+  "latitud": "4,533869"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76403",
+  "nom_mpio": "LA VICTORIA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,036529",
+  "latitud": "4,523603"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76497",
+  "nom_mpio": "OBANDO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-75,974709",
+  "latitud": "4,575712"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76520",
+  "nom_mpio": "PALMIRA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,298846",
+  "latitud": "3,531544"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76563",
+  "nom_mpio": "PRADERA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,241799",
+  "latitud": "3,419793"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76606",
+  "nom_mpio": "RESTREPO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,523329",
+  "latitud": "3,821351"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76616",
+  "nom_mpio": "RIOFRÍO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,288313",
+  "latitud": "4,156908"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76622",
+  "nom_mpio": "ROLDANILLO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,152277",
+  "latitud": "4,413601"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76670",
+  "nom_mpio": "SAN PEDRO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,228692",
+  "latitud": "3,995073"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76736",
+  "nom_mpio": "SEVILLA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-75,931629",
+  "latitud": "4,270714"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76823",
+  "nom_mpio": "TORO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,076859",
+  "latitud": "4,608085"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76828",
+  "nom_mpio": "TRUJILLO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,318818",
+  "latitud": "4,212037"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76834",
+  "nom_mpio": "TULUÁ",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,197731",
+  "latitud": "4,085399"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76845",
+  "nom_mpio": "ULLOA",
+  "tipo_municipio": "Municipio",
+  "longitud": "-75,737808",
+  "latitud": "4,703623"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76863",
+  "nom_mpio": "VERSALLES",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,199203",
+  "latitud": "4,575019"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76869",
+  "nom_mpio": "VIJES",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,441804",
+  "latitud": "3,698686"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76890",
+  "nom_mpio": "YOTOCO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,382698",
+  "latitud": "3,861241"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76892",
+  "nom_mpio": "YUMBO",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,499893",
+  "latitud": "3,540097"
+ },
+ {
+  "cod_dpto": "76",
+  "dpto": "VALLE DEL CAUCA",
+  "cod_mpio": "76895",
+  "nom_mpio": "ZARZAL",
+  "tipo_municipio": "Municipio",
+  "longitud": "-76,070795",
+  "latitud": "4,392658"
+ }
+]

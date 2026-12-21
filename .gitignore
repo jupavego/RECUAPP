@@ -111,3 +111,13 @@ entregables/linea-base-mapas/t42-cargador/capturas/png/
 # PDF grandes de planes y datos SECOP (no versionar)
 insumos/*/planes/pdf*/
 insumos/eje-cafetero/secop/
+# Campañas Tolima, Valle, Córdoba (2026-12): PDF de propuestas (~9 MB c/u), datos SECOP regenerables y planes descargados
+/entregables/muestra-tolima/municipios/*.pdf
+/entregables/muestra-valle/municipios/*.pdf
+/entregables/muestra-cordoba/municipios/*.pdf
+/entregables/muestra-sispt/**/*.pdf
+/insumos/*/secop/contactos.json
+/insumos/*/secop/paa.json
+/insumos/tolima/planes/
+/insumos/valle/planes/
+/insumos/campana_dep/pep_alcaldes.json
