@@ -171,6 +171,12 @@
   .ficha dl { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: .875rem; }
   .ficha dt { color: var(--muted); }
   .ficha dd { margin: 0; overflow-wrap: anywhere; }
+  .caja3d { position: relative; height: 640px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line2); background: var(--surf2); }
+  .caja3d gmp-map-3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .caja3d .estado3d { position: absolute; inset: 0; display: grid; place-content: center; padding: 16px; text-align: center; color: var(--muted); font-size: .875rem; }
+  .caja3d .estado3d[hidden] { display: none; }
+  .nota3d { margin: 8px 0 0; color: var(--muted); font-size: .75rem; }
+  @media (max-width: 767.98px) { .caja3d { height: 460px; } }
   .ficha .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .estado { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; white-space: nowrap; }
@@ -361,6 +367,15 @@
     </section>
     <section class="panel" id="lado" aria-labelledby="t-lado"></section>
   </div>
+
+  <section class="panel" aria-labelledby="t-3d">
+    <header class="con-accion">
+      <div class="titulo"><h2 id="t-3d">Vista 3D del territorio</h2><p class="sec" id="sel3d">Toque un municipio del mapa de arriba y la cámara vuela hasta él.</p></div>
+      <button class="btn texto" type="button" id="general3d" hidden>Vista general</button>
+    </header>
+    <div class="caja3d" id="caja3d"><div class="estado3d" id="msg3d">El 3D se carga al llegar aquí…</div></div>
+    <p class="nota3d">Líneas del municipio según el croquis del tablero, sobre el 3D de Google. En municipios pequeños se ve el relieve, pero los edificios pueden faltar.</p>
+  </section>
 
   <div class="fila atencion-barras">
     <section class="panel" aria-labelledby="t-atencion">
@@ -560,11 +575,12 @@ function seleccionar(nombre) {
   V.sel = abriendo ? nombre : null;
   caminos.forEach(({ p, r }) => { const s = !!r && r.municipio === V.sel; p.classList.toggle('sel', s); if (s) gMun.append(p); });
   document.querySelectorAll('tr.fila-mun').forEach((tr) => tr.classList.toggle('sel', tr.dataset.mun === V.sel));
-  pintarLado();
+  pintarLado(); enfocar3d();
   if (V.sel) {
     const h = $('t-lado'); h.tabIndex = -1;
     if (origen) h.focus({ preventScroll: true });
-    if (origen || matchMedia('(max-width: 767.98px)').matches) $('lado').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    // Al elegir un municipio la pantalla baja hasta el visor 3D, donde la cámara vuela a él (su ficha queda junto al mapa plano).
+    $('caja3d').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   } else if (origen && origen.isConnected) { origen.focus(); origen = null; }
 }
 
@@ -703,6 +719,93 @@ function pintarMapa(filas) {
   caminos.forEach(({ p, r }) => p.classList.toggle('apagado', filtrado && (!r || !vis.has(r.municipio))));
   svg.setAttribute('aria-label', `Mapa de Antioquia, Santander, Boyacá, Cundinamarca, Caldas, Risaralda, Quindío, Tolima, Valle del Cauca, Córdoba, Sucre, Bolívar, Cesar y Norte de Santander: ${DATOS.length} municipios en la campaña y ${fuera} fuera de ella. La tabla de abajo tiene los mismos datos.`);
 }
+
+
+// ---------- Vista 3D de Google: siempre visible; se carga al acercarse a ella y la cámara sigue al municipio elegido ----------
+const V3 = { listo: null, lib: null, mapa: null, caja: $('caja3d'), msg: $('msg3d'), extra: [], iniciado: false };
+const GENERAL = { center: { lat: 6.3, lng: -74.6, altitude: 0 }, range: 1050000, tilt: 0, heading: 0 };
+function aros3d(d) {
+  const [a, b, c, e] = CROQUIS.proy; const aros = [];
+  (d.match(/M[^Z]+Z/g) || []).forEach((tr) => {
+    const pts = tr.slice(1, -1).split('L').map((xy) => { const [x, y] = xy.trim().split(/\s+/).map(Number); return { lat: (y - e) / c, lng: (x - b) / a, altitude: 0 }; });
+    if (pts.length > 2) aros.push(pts);
+  });
+  return aros.sort((p, q) => q.length - p.length);   // el aro mayor es el municipio; los demás, islas
+}
+function cargar3d() {
+  if (V3.listo) return V3.listo;
+  V3.listo = new Promise((ok, mal) => {
+    if (!CROQUIS.clave3d) return mal(new Error('Falta la clave de Maps.'));
+    window.gm_authFailure = () => { const e = new Error('Google rechazó la clave para esta dirección (' + location.origin + '): hay que autorizarla en la clave de Maps.'); mal(e); V3.msg.hidden = false; V3.msg.textContent = 'No se pudo abrir el 3D. ' + e.message; };
+    window.__m3d = () => google.maps.importLibrary('maps3d').then(ok, mal);
+    const s = document.createElement('script');
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(CROQUIS.clave3d) + '&v=beta&loading=async&callback=__m3d';
+    s.onerror = () => mal(new Error('No se pudo cargar Google Maps (¿sin conexión?).'));
+    document.head.append(s);
+  });
+  V3.listo.catch(() => { V3.listo = null; V3.iniciado = false; });
+  return V3.listo;
+}
+// Rayado a 45° dentro del contorno: se recorta cada recta contra el polígono (par-impar) en metros locales y se parte en tramos
+// cortos para que la línea siga el relieve al pegarse al suelo.
+function rayado3d(aro, km) {
+  const lat0 = aro.reduce((s, p) => s + p.lat, 0) / aro.length, kx = Math.cos(lat0 * Math.PI / 180) * 111320, ky = 110574;
+  const P = aro.map((p) => [p.lng * kx, p.lat * ky]);
+  const paso = Math.max(150, km * 1000 / 26);                      // ~26 rayas a lo ancho del municipio
+  const U = (p) => (p[0] + p[1]) / Math.SQRT2, W = (p) => (p[1] - p[0]) / Math.SQRT2;
+  const us = P.map(U), u0 = Math.min(...us), u1 = Math.max(...us), salida = [];
+  for (let u = u0 + paso / 2; u < u1 && salida.length < 400; u += paso) {
+    const cortes = [];
+    P.forEach((a, i) => { const b = P[(i + 1) % P.length], ua = U(a), ub = U(b); if ((ua <= u) !== (ub <= u)) { const f = (u - ua) / (ub - ua); cortes.push(W(a) + f * (W(b) - W(a))); } });
+    cortes.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < cortes.length; i += 2) {
+      const n = Math.max(1, Math.ceil((cortes[i + 1] - cortes[i]) / 250)), tramo = [];
+      for (let j = 0; j <= n; j++) { const w = cortes[i] + (cortes[i + 1] - cortes[i]) * j / n; tramo.push({ lat: ((u + w) / Math.SQRT2) / ky, lng: ((u - w) / Math.SQRT2) / kx, altitude: 0 }); }
+      salida.push(tramo);
+    }
+  }
+  return salida;
+}
+function iniciar3d() {
+  if (V3.iniciado) return; V3.iniciado = true;
+  if (location.protocol === 'file:') { V3.msg.textContent = 'El 3D de Google no funciona al abrir el archivo directamente. Ábrelo en http://localhost:4250/tablero.html (servidor del tablero).'; V3.iniciado = false; return; }
+  V3.msg.hidden = false; V3.msg.textContent = 'Cargando el mapa 3D…';
+  cargar3d().then((lib) => {
+    V3.lib = lib;
+    V3.mapa = new lib.Map3DElement({ ...GENERAL, mode: 'HYBRID' }); V3.caja.prepend(V3.mapa);
+    // Silueta de cada departamento, siempre a la vista, para ubicarse en la vista general.
+    Object.values(CROQUIS.departamentos || {}).forEach((d) => aros3d(d).forEach((aro) => {
+      V3.mapa.append(new lib.Polyline3DElement({ path: [...aro, aro[0]], altitudeMode: 'CLAMP_TO_GROUND', strokeColor: 'rgba(255,255,255,0.8)', strokeWidth: 2 }));
+    }));
+    V3.msg.hidden = true; enfocar3d();
+  }).catch((e) => { V3.msg.hidden = false; V3.msg.textContent = 'No se pudo abrir el 3D. ' + e.message; });
+}
+function enfocar3d() {
+  const r = V.sel ? porNombre.get(V.sel) : null;
+  $('general3d').hidden = !r;
+  $('sel3d').textContent = r ? `${r.municipio} · ${r.estado}` : 'Toque un municipio del mapa de arriba y la cámara vuela hasta él.';
+  if (!V3.lib || !V3.mapa) return;
+  V3.extra.forEach((x) => x.remove()); V3.extra = [];
+  const m = r && Object.values(CROQUIS.municipios).find((x) => x.campana === r.municipio);
+  if (!m) { V3.mapa.flyCameraTo({ endCamera: GENERAL, durationMillis: 2500 }); return; }
+  const aros = aros3d(m.d), { Polygon3DElement, Polyline3DElement } = V3.lib;
+  const lats = aros[0].map((p) => p.lat), lngs = aros[0].map((p) => p.lng);
+  const c = { lat: (Math.min(...lats) + Math.max(...lats)) / 2, lng: (Math.min(...lngs) + Math.max(...lngs)) / 2, altitude: 0 };
+  const km = Math.hypot((Math.max(...lats) - Math.min(...lats)) * 111, (Math.max(...lngs) - Math.min(...lngs)) * 111 * Math.cos(c.lat * Math.PI / 180));
+  const rango = Math.max(4000, km * 1000 * 1.1) + 2500;   // margen: el centro va a altura 0 y en la cordillera el terreno llega a 2.500–3.000 m
+  V3.mapa.flyCameraTo({ endCamera: { center: c, range: rango, tilt: 40, heading: 0 }, durationMillis: 2500 });
+  // Solo vectores: borde blanco grueso y rayado diagonal pegado al suelo; sin relleno de color.
+  const borde = new Polygon3DElement({ path: aros[0], altitudeMode: 'CLAMP_TO_GROUND', fillColor: 'rgba(255,255,255,0)', strokeColor: '#FFFFFF', strokeWidth: 5, drawsOccludedSegments: true });
+  const rayas = rayado3d(aros[0], km).map((path) => new Polyline3DElement({ path, altitudeMode: 'CLAMP_TO_GROUND', strokeColor: 'rgba(255,255,255,0.7)', strokeWidth: 2, drawsOccludedSegments: true }));
+  V3.extra = [borde, ...rayas]; V3.extra.forEach((x) => V3.mapa.append(x));
+  // El centro parte a altura 0: con el terreno ya cargado se lee su altura y se reapunta (segunda pasada).
+  setTimeout(() => {
+    const alt = V3.mapa.center && V3.mapa.center.altitude;
+    if (V.sel === r.municipio && alt > 300) V3.mapa.flyCameraTo({ endCamera: { center: { ...c, altitude: alt }, range: rango, tilt: 40, heading: 0 }, durationMillis: 1500 });
+  }, 3500);
+}
+$('general3d').addEventListener('click', () => { if (V.sel) seleccionar(V.sel); });
+new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { iniciar3d(); ob.disconnect(); } }, { rootMargin: '300px' }).observe(V3.caja);
 
 function pintarLado(filas = DATOS.filter(pasa)) {
   const lado = $('lado'); lado.replaceChildren();

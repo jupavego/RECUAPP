@@ -38,6 +38,19 @@ DANE_DEPTO = {'Santander': '68', 'Boyacá': '15', 'Cundinamarca': '25', 'Caldas'
               'Norte de Santander': '54'}
 
 
+# Proyección del croquis (x = a·lon + b, y = c·lat + d), recuperada de los centroides de Antioquia
+# (ver generar_croquis_santander.py). Sirve para llevar cada silueta a coordenadas reales en el panel 3D.
+PROY = [308.10043588599666, 23762.894884063033, -310.39238831126477, 2754.571851714705]
+
+
+def clave_maps():
+    """Clave de Maps JavaScript API de la app (environment.ts); el panel 3D solo carga al pulsar «Ver en 3D»."""
+    import re
+    f = aqui.parents[1] / 'src' / 'environments' / 'environment.ts'
+    m = re.search(r"googleMapsApiKey:\s*'([^']+)'", f.read_text(encoding='utf-8')) if f.exists() else None
+    return m.group(1) if m else ''
+
+
 # Estados en los que la alcaldía ya respondió: no se cuentan plazos de llamada ni de vencimiento.
 SIN_PLAZO = {'Respondido', 'Reunión agendada', 'Rebote total'}
 
@@ -90,6 +103,7 @@ def main():
             sin_silueta.append(r['municipio'])
     if sin_silueta:
         print('sin silueta en el mapa:', ', '.join(sin_silueta))
+    croquis['proy'] = PROY; croquis['clave3d'] = clave_maps()
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = (aqui / 'plantilla.html').read_text(encoding='utf-8')
     html = html.replace('__DATOS__', js(rows), 1).replace('__CROQUIS__', js(croquis), 1).replace('__CORTE__', corte, 1)
