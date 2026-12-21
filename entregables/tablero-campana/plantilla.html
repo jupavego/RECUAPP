@@ -6,6 +6,7 @@
 <title>Campaña RECUAPP a las alcaldías</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&family=Inter:wght@300;400;600&display=swap">
+<script>try { document.documentElement.dataset.tema = localStorage.getItem('tablero-tema') === 'claro' ? 'claro' : 'oscuro'; } catch (e) { document.documentElement.dataset.tema = 'oscuro'; }</script>
 <style>
   /* Patrón: Analítica operativa. Un solo juego de filtros arriba; todo lo de abajo responde a él.
      Color: el avance de cada solicitud es una escala ordinal de un solo verde (validada con
@@ -337,7 +338,7 @@
     --aviso: #E8C35A; --rebote: #D9679A; --falta: #E58A6C; --fuera: #1A241D;
     --on-e1: #FFFFFF; --on-e2: #FFFFFF; --on-e3: #14211A; --on-e4: #14211A; --on-e5: #14211A; --on-e6: #14211A;
     --on-aviso: #14211A; --on-falta: #14211A; --on-rebote: #14211A;
-    --sombra: none; --r: 2px;
+    --sombra: none; --r: 2px; --realce: rgba(210, 236, 114, .07); --velo: rgba(5, 9, 7, .78); --txt-grad: linear-gradient(90deg, #8CCC85, #D2EC72 55%, #E8C35A);
     --marca: linear-gradient(90deg, #1F3A27 0%, #2F7D45 22%, #66AA33 45%, #D2EC72 68%, #E8C35A 84%, #E58A6C 100%);
     color-scheme: dark;
   }
@@ -368,22 +369,22 @@
   .marca-cab .cuatro i:nth-child(1) { width: 34px; background: #7CC579; } .marca-cab .cuatro i:nth-child(2) { width: 6px; background: #B9DB4A; }
   .marca-cab .cuatro i:nth-child(3) { width: 12px; background: #E8C35A; } .marca-cab .cuatro i:nth-child(4) { width: 12px; background: #E58A6C; }
   .cabeza .resumen { font-size: 1.05rem; font-weight: 300; max-width: 62ch; color: var(--ink); }
-  .cabeza .resumen b, .cabeza .resumen strong { font-weight: 600; background: linear-gradient(90deg, #8CCC85, #D2EC72 55%, #E8C35A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cabeza .resumen b, .cabeza .resumen strong { font-weight: 600; background: var(--txt-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .cabeza .corte { max-width: 80ch; font-size: .8125rem; font-weight: 300; }
 
   .pestanas { border-bottom-color: var(--line); }
   .pestanas [role="tab"] { text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; font-weight: 600; }
   .pestanas [role="tab"][aria-selected="true"] { border-bottom-color: transparent; border-image: var(--marca) 1; }
 
-  .filtros { margin: -16px calc(-1 * clamp(20px, 5vw, 88px)) 0; padding: 14px clamp(20px, 5vw, 88px); background: rgba(5, 9, 7, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .filtros { margin: -16px calc(-1 * clamp(20px, 5vw, 88px)) 0; padding: 14px clamp(20px, 5vw, 88px); background: var(--velo); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .campo label { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
   .campo select, .campo input { background: transparent; border: 0; border-bottom: 1px solid var(--line2); border-radius: 0; padding: 0 4px; font-weight: 300; }
   .campo select:focus, .campo input:focus { border-bottom-color: var(--accent); outline: none; }
   .campo select option { background: var(--surf); color: var(--ink); }
   .btn { background: transparent; border: 1px solid var(--line2); border-radius: 0; text-transform: uppercase; letter-spacing: .16em; font-size: .68rem; font-weight: 600; transition: border-color var(--t), color var(--t), background var(--t); }
-  .btn:hover { background: rgba(210, 236, 114, .06); border-color: var(--accent); color: var(--accent); }
+  .btn:hover { background: var(--realce); border-color: var(--accent); color: var(--accent); }
   .btn.texto { border-color: transparent; color: var(--accent); }
-  .btn[aria-pressed="true"] { background: rgba(210, 236, 114, .08); border-color: var(--accent); box-shadow: none; }
+  .btn[aria-pressed="true"] { background: var(--realce); border-color: var(--accent); box-shadow: none; }
 
   /* Secciones: sin cajas; un filete con el degradado de la marca y aire. */
   .panel { position: relative; background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 36px 0 0; gap: 24px; }
@@ -391,7 +392,7 @@
   .fila { gap: 72px; }
   .tabla-marco { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
   thead th { background: var(--canvas); font-size: .68rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; }
-  tbody tr.fila-mun:hover td, tr.detalle td { background: rgba(210, 236, 114, .04); }
+  tbody tr.fila-mun:hover td, tr.detalle td { background: var(--realce); }
   .items { border-radius: 0; border-color: var(--line); }
 
   /* Cifras: números finos y grandes; cada una con su color como un filete luminoso. */
@@ -408,7 +409,7 @@
   .embudo span { border-radius: 0; }
   .muestra, .estado i { border-radius: 50%; }
   .leyenda button { border-radius: 0; font-weight: 300; }
-  .leyenda button[aria-pressed="true"] { background: rgba(210, 236, 114, .07); border-color: var(--accent); font-weight: 600; }
+  .leyenda button[aria-pressed="true"] { background: var(--realce); border-color: var(--accent); font-weight: 600; }
   .plazos .tramo { border-radius: 0; height: 6px; top: calc(50% - 3px); }
   .plazos .tramo i { background: linear-gradient(90deg, #2F7D45, #66AA33); }
   .plazos li.pronto .tramo i { background: var(--aviso); } .plazos li.vencido .tramo i { background: var(--falta); }
@@ -435,6 +436,28 @@
     .cifra + .cifra { padding-left: 0; border-left: 0; } .cifra + .cifra::before { left: 0; }
     main { gap: 56px; }
   }
+
+  /* Tono claro: mismas formas, papel cálido y la paleta de la marca en verde profundo (el lima no se lee sobre claro). */
+  :root[data-tema="claro"] {
+    --canvas: #F4F1EA; --surf: #FFFFFF; --surf2: #EEF1E8; --ink: #14211A; --muted: #55665A;
+    --line: rgba(31, 58, 39, .13); --line2: rgba(31, 58, 39, .32); --accent: #2F7D45; --focus: #2F7D45;
+    --e1: #81c779; --e2: #6dad67; --e3: #5b9355; --e4: #497944; --e5: #376133; --e6: #274923;
+    --aviso: #D9A52E; --rebote: #7A1F4B; --falta: #B4533A; --fuera: #E4DED2;
+    --on-e1: #14211A; --on-e2: #14211A; --on-e3: #14211A; --on-e4: #FFFFFF; --on-e5: #FFFFFF; --on-e6: #FFFFFF;
+    --on-aviso: #14211A; --on-falta: #FFFFFF; --on-rebote: #FFFFFF;
+    --realce: rgba(47, 125, 69, .08); --velo: rgba(244, 241, 234, .82);
+    --txt-grad: linear-gradient(90deg, #2F7D45, #4E8F2B 55%, #B98512);
+    color-scheme: light;
+  }
+  :root[data-tema="claro"] body::before { background: radial-gradient(900px 520px at 92% -6%, rgba(102, 170, 51, .16), transparent 62%),
+      radial-gradient(760px 480px at -4% 36%, rgba(47, 125, 69, .10), transparent 64%), radial-gradient(620px 420px at 70% 108%, rgba(232, 195, 90, .14), transparent 66%); }
+  :root[data-tema="claro"] .loma-fondo { opacity: .2; }
+  :root[data-tema="claro"] .loma-fondo.b { opacity: .12; }
+  :root[data-tema="claro"] .plazos .tramo i { background: linear-gradient(90deg, #66AA33, #2F7D45); }
+  :root[data-tema="claro"] .sel-halo, :root[data-tema="claro"] .sel-aro-halo { stroke: #fff; }
+  :root[data-tema="claro"] .cifra .valor { font-weight: 300; }
+  #tema { position: absolute; top: 0; right: 0; min-height: 36px; padding: 0 14px; }
+  .cabeza { position: relative; }
 </style>
 </head>
 <body>
@@ -452,6 +475,7 @@
 
   <div class="pestana" id="p-campana" role="tabpanel" aria-labelledby="tab-campana">
   <header class="cabeza">
+    <button type="button" class="btn" id="tema" aria-pressed="false"></button>
     <div class="marca-cab"><svg viewBox="10 10 80 80" aria-hidden="true"><use href="#loma"/></svg><span>Recuapp</span><span class="cuatro" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
     <h1>Campaña RECUAPP a las alcaldías de Antioquia, Santander, Boyacá y Cundinamarca</h1>
     <p class="resumen" id="resumen"></p>
@@ -852,6 +876,15 @@ function pintarMapa(filas) {
   svg.setAttribute('aria-label', `Mapa de Antioquia, Santander, Boyacá, Cundinamarca, Caldas, Risaralda, Quindío, Tolima, Valle del Cauca, Córdoba, Sucre, Bolívar, Cesar y Norte de Santander: ${DATOS.length} municipios en la campaña y ${fuera} fuera de ella. La tabla de abajo tiene los mismos datos.`);
 }
 
+
+
+// ---------- Tono claro / oscuro (se recuerda en este navegador) ----------
+{
+  const raiz = document.documentElement, b = $('tema');
+  const aplicar = (t) => { raiz.dataset.tema = t; b.textContent = t === 'claro' ? '◐ Tono oscuro' : '◑ Tono claro'; b.setAttribute('aria-label', t === 'claro' ? 'Cambiar a tono oscuro' : 'Cambiar a tono claro'); b.setAttribute('aria-pressed', String(t === 'claro')); };
+  aplicar(raiz.dataset.tema === 'claro' ? 'claro' : 'oscuro');
+  b.addEventListener('click', () => { const t = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro'; aplicar(t); try { localStorage.setItem('tablero-tema', t); } catch (e) { /* sin almacenamiento */ } });
+}
 
 // ---------- Vista 3D de Google: siempre visible; se carga al acercarse a ella y la cámara sigue al municipio elegido ----------
 const V3 = { listo: null, lib: null, mapa: null, caja: $('caja3d'), msg: $('msg3d'), extra: [], iniciado: false };
