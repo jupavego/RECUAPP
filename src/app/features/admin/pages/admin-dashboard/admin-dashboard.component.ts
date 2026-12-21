@@ -63,16 +63,31 @@ export class AdminDashboardComponent implements OnInit {
     const u = this.uso();
     if (!u) return [];
     const g = (titulo: string, lista: Conteo[], unidad: string) => {
-      const val = (c: Conteo) => c.visitantes ?? c.vistas ?? c.veces ?? 0;
+      // se muestra la medida que dice la unidad (antes, si había visitantes, ganaba siempre sobre vistas o veces)
+      const val = (c: Conteo) => (unidad === 'vistas' ? c.vistas : unidad === 'visitantes' ? c.visitantes : c.veces) ?? 0;
       const max = Math.max(1, ...lista.map(val));
       return { titulo, unidad, items: lista.map(c => ({ nombre: c.nombre ?? '—', valor: val(c), pct: Math.round(val(c) / max * 100) })) };
+    };
+    // las fichas de responsables (/responsables/<dependencia>/…) cuentan como una sola fila
+    const FICHAS = '/responsables/… (fichas)';
+    const agrupar = (lista: Conteo[]): Conteo[] => {
+      const salida: Conteo[] = [];
+      let fichas: Conteo | null = null;
+      for (const c of lista) {
+        if (!/^\/responsables\/.+/.test(c.nombre ?? '')) { salida.push(c); continue; }
+        if (!fichas) { fichas = { nombre: FICHAS, vistas: 0, visitantes: 0, veces: 0 }; salida.push(fichas); }
+        fichas.vistas = (fichas.vistas ?? 0) + (c.vistas ?? 0);
+        fichas.visitantes = (fichas.visitantes ?? 0) + (c.visitantes ?? 0);
+        fichas.veces = (fichas.veces ?? 0) + (c.veces ?? 0);
+      }
+      return salida.sort((a, b) => (b.vistas ?? b.visitantes ?? b.veces ?? 0) - (a.vistas ?? a.visitantes ?? a.veces ?? 0));
     };
     return [
       g('Departamento (aprox.)', u.porRegion ?? [], 'visitantes'),
       g('Ciudad (aproximada)', u.porCiudad ?? [], 'visitantes'),
       g('País', u.porPais ?? [], 'visitantes'),
-      g('Páginas más vistas', u.porPagina, 'vistas'),
-      g('Por dónde entran', u.porEntrada ?? [], 'visitantes'),
+      g('Páginas más vistas', agrupar(u.porPagina), 'vistas'),
+      g('Por dónde entran', agrupar(u.porEntrada ?? []), 'visitantes'),
       g('Tiempo medio por página (s)', (u.tiempoPorPagina ?? []).map(t => ({ nombre: t.nombre, veces: t.segundos })), 'segundos'),
       g('De dónde llegan', u.porOrigen, 'visitantes'),
       g('Cuántos días vuelven', u.porFidelidad ?? [], 'visitantes'),
