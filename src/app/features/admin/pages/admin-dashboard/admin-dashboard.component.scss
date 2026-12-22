@@ -113,3 +113,24 @@
       &:hover { background: var(--color-background-secondary); } } }
   &__estado { font-weight: 600; }
 }
+
+// tablero de uso: cifras compactas, pestañas y nombres que no se cortan
+.uso {
+  &__cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  &__cifra { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--color-border-tertiary); border-radius: 10px;
+    strong { font-size: 1.5rem; line-height: 1.1; font-weight: 700; }
+    span { font-size: .75rem; color: var(--color-text-secondary); } }
+  &__apoyo { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--color-text-secondary);
+    strong { color: var(--color-text-primary); font-weight: 600; } }
+  &__tabs { display: flex; gap: 4px; margin: 6px 0 14px; overflow-x: auto; border-bottom: 1px solid var(--color-border-tertiary);
+    button { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--color-text-secondary); font: inherit; font-size: .85rem; cursor: pointer;
+      &:hover { color: var(--color-text-primary); }
+      &.activo { color: var(--color-text-primary); border-bottom-color: var(--color-text-info); font-weight: 600; } } }
+  &__zona { margin-top: 10px; }
+  // el nombre ocupa las líneas que necesite; el departamento va debajo de la ciudad
+  &__bloque li { align-items: start; }
+  &__nombre { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25;
+    small { display: block; font-size: .7rem; opacity: .75; } }
+  &__barra { margin-top: 5px; }
+  &__valor { margin-top: 0; }
+}

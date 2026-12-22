@@ -88,59 +88,69 @@
           </span>
         </h2>
         @if (uso(); as u) {
-          <div class="stats-grid">
-            <div class="stat-card"><span class="stat-card__value">{{ u.paginasVistas }}</span><span class="stat-card__label">Páginas vistas</span></div>
-            <div class="stat-card"><span class="stat-card__value">{{ u.visitantes }}</span><span class="stat-card__label">Visitantes con medición</span></div>
-            <div class="stat-card"><span class="stat-card__value">{{ u.recurrentes }}</span><span class="stat-card__label">Que ya habían vuelto</span></div>
-            <div class="stat-card"><span class="stat-card__value">{{ u.accionesMapa }}</span><span class="stat-card__label">Acciones en el mapa 3D</span></div>
-            @if (u.visitantesMapa !== undefined) {
-              <div class="stat-card"><span class="stat-card__value">{{ u.visitantesMapa }}</span><span class="stat-card__label">Visitantes que usaron el mapa</span></div>
-              <div class="stat-card"><span class="stat-card__value">{{ u.paginasPorVisita ?? '—' }}</span><span class="stat-card__label">Páginas por visita</span></div>
-              <div class="stat-card"><span class="stat-card__value">{{ u.segundosPorPagina ?? '—' }}<small>{{ u.segundosPorPagina ? ' s' : '' }}</small></span><span class="stat-card__label">Tiempo medio por página</span></div>
-              <div class="stat-card"><span class="stat-card__value">{{ u.rebotePct ?? '—' }}<small>{{ u.rebotePct !== null && u.rebotePct !== undefined ? ' %' : '' }}</small></span><span class="stat-card__label">Se van sin explorar</span></div>
-              <div class="stat-card"><span class="stat-card__value">{{ u.instalada }}</span><span class="stat-card__label">Con la app instalada</span></div>
-              <div class="stat-card"><span class="stat-card__value">{{ u.ahorroDatos }}</span><span class="stat-card__label">Con ahorro de datos</span></div>
+          <div class="uso__cifras">
+            @for (c of cifras().principales; track c.etiqueta) {
+              <div class="uso__cifra"><strong>{{ c.valor }}</strong><span>{{ c.etiqueta }}</span></div>
+            }
+          </div>
+          @if (cifras().apoyo.length) {
+            <ul class="uso__apoyo">
+              @for (c of cifras().apoyo; track c.etiqueta) { <li><strong>{{ c.valor }}</strong> {{ c.etiqueta }}</li> }
+            </ul>
+          }
+
+          <div class="uso__tabs" role="tablist" aria-label="Secciones del uso de la plataforma">
+            @for (p of pestanasUso; track p.k) {
+              <button type="button" role="tab" [attr.aria-selected]="pestanaUso() === p.k" [class.activo]="pestanaUso() === p.k" (click)="pestanaUso.set(p.k)">{{ p.n }}</button>
             }
           </div>
 
-          <div class="visitas__grafico">
-            <div class="visitas__barras" role="img" aria-label="Páginas vistas por día">
-              @for (b of barrasUso(); track b.dia) {
-                <span class="visitas__dia" [title]="b.fecha + ': ' + b.vistas + ' vistas'">
-                  @if (b.vistas > 0) { <span class="visitas__barra" [style.height.%]="b.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
-                </span>
-              }
-            </div>
-            <div class="visitas__eje" aria-hidden="true"><span>{{ barrasUso()[0]?.fecha }}</span><span>páginas vistas por día</span><span>hoy</span></div>
-          </div>
+          @if (pestanaUso() === 'resumen') {
 
-          <div class="visitas__grafico">
-            <div class="visitas__barras" role="img" aria-label="Páginas vistas por hora del día">
-              @for (h of barrasHora(); track h.hora) {
-                <span class="visitas__dia" [title]="h.hora + ':00 · ' + h.vistas + ' vistas'">
-                  @if (h.vistas > 0) { <span class="visitas__barra" [style.height.%]="h.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
-                </span>
-              }
+            <div class="visitas__grafico">
+              <div class="visitas__barras" role="img" aria-label="Páginas vistas por día">
+                @for (b of barrasUso(); track b.dia) {
+                  <span class="visitas__dia" [title]="b.fecha + ': ' + b.vistas + ' vistas'">
+                    @if (b.vistas > 0) { <span class="visitas__barra" [style.height.%]="b.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
+                  </span>
+                }
+              </div>
+              <div class="visitas__eje" aria-hidden="true"><span>{{ barrasUso()[0]?.fecha }}</span><span>páginas vistas por día</span><span>hoy</span></div>
             </div>
-            <div class="visitas__eje" aria-hidden="true"><span>0 h</span><span>hora del día (Colombia)</span><span>23 h</span></div>
-          </div>
+
+            <div class="visitas__grafico">
+              <div class="visitas__barras" role="img" aria-label="Páginas vistas por hora del día">
+                @for (h of barrasHora(); track h.hora) {
+                  <span class="visitas__dia" [title]="h.hora + ':00 · ' + h.vistas + ' vistas'">
+                    @if (h.vistas > 0) { <span class="visitas__barra" [style.height.%]="h.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
+                  </span>
+                }
+              </div>
+              <div class="visitas__eje" aria-hidden="true"><span>0 h</span><span>hora del día (Colombia)</span><span>23 h</span></div>
+            </div>
+          }
 
           <div class="uso__rejilla">
-            @for (g of desgloses(); track g.titulo) {
+            @for (g of bloquesUso(); track g.titulo) {
               <div class="uso__bloque">
                 <h3>{{ g.titulo }}</h3>
                 <ul>
-                  @for (it of g.items; track it.nombre) {
-                    <li [title]="it.nombre + ': ' + it.valor + ' ' + g.unidad">
-                      <span class="uso__nombre">{{ it.nombre }}</span>
+                  @for (it of g.items; track it.nombre + it.sub) {
+                    <li [title]="it.nombre + (it.sub ? ' (' + it.sub + ')' : '') + ': ' + it.valor + ' ' + g.unidad">
+                      <span class="uso__nombre">{{ it.nombre }}@if (it.sub) { <small>{{ it.sub }}</small> }</span>
                       <span class="uso__barra"><i [style.width.%]="it.pct"></i></span>
                       <span class="uso__valor">{{ it.valor }}</span>
                     </li>
                   }
                 </ul>
               </div>
+            } @empty {
+              <p class="visitas__nota">Todavía no hay datos en esta sección.</p>
             }
           </div>
+          @if (pestanaUso() === 'procedencia' && notaZona()) {
+            <p class="visitas__nota uso__zona">{{ notaZona() }}</p>
+          }
         } @else {
           <p class="visitas__nota">Aún no hay estadísticas de uso: aplica la migración 029_eventos_uso.sql en Supabase o espera a que lleguen las primeras visitas medidas.</p>
         }

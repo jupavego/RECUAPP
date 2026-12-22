@@ -58,54 +58,126 @@ export class AdminDashboardComponent implements OnInit {
   diasUso = signal(30);
   readonly opcionesDias = [7, 30, 90];
 
+  /** pestañas del tablero de uso: cada una agrupa los bloques de un mismo tema */
+  readonly pestanasUso = [
+    { k: 'resumen', n: 'Resumen' }, { k: 'procedencia', n: 'Procedencia' }, { k: 'audiencia', n: 'Audiencia' },
+    { k: 'comportamiento', n: 'Comportamiento' }, { k: 'mapa', n: 'Mapa 3D' },
+  ] as const;
+  pestanaUso = signal<'resumen' | 'procedencia' | 'audiencia' | 'comportamiento' | 'mapa'>('resumen');
+
+  /** las seis cifras que mandan arriba y las de apoyo en fichas pequeñas */
+  cifras = computed(() => {
+    const u = this.uso();
+    if (!u) return { principales: [], apoyo: [] };
+    const hay = u.visitantesMapa !== undefined;   // la migración 031 trae lo demás
+    const num = (v: number | null | undefined, sufijo = '') => (v === null || v === undefined ? '—' : v + sufijo);
+    return {
+      principales: [
+        { valor: num(u.visitantes), etiqueta: 'Visitantes con medición' },
+        { valor: num(u.paginasVistas), etiqueta: 'Páginas vistas' },
+        ...(hay ? [
+          { valor: num(u.paginasPorVisita), etiqueta: 'Páginas por visita' },
+          { valor: u.segundosPorPagina ? this.duracion(u.segundosPorPagina) : '—', etiqueta: 'Tiempo medio por página' },
+          { valor: num(u.visitantesMapa), etiqueta: 'Usaron el mapa 3D' },
+        ] : [{ valor: num(u.accionesMapa), etiqueta: 'Acciones en el mapa 3D' }]),
+        { valor: num(u.recurrentes), etiqueta: 'Ya habían vuelto' },
+      ],
+      apoyo: hay ? [
+        { valor: num(u.accionesMapa), etiqueta: 'acciones en el mapa 3D' },
+        { valor: num(u.rebotePct, ' %'), etiqueta: 'se van sin explorar' },
+        { valor: num(u.instalada), etiqueta: 'con la app instalada' },
+        { valor: num(u.ahorroDatos), etiqueta: 'con ahorro de datos' },
+      ] : [],
+    };
+  });
+
+  private duracion(s: number): string { return s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`; }
+
+  /** aviso bajo los bloques de ubicación: lo que no se pudo ubicar y lo que viene de fuera de Colombia */
+  notaZona = computed(() => {
+    const paises = this.uso()?.porPais ?? [];
+    if (!paises.length) return '';
+    const v = (c: Conteo) => c.visitantes ?? 0;
+    const sin = paises.filter(c => c.nombre === 'sin ubicar').reduce((s, c) => s + v(c), 0);
+    const fuera = paises.filter(c => c.nombre !== 'sin ubicar' && c.nombre !== 'CO').reduce((s, c) => s + v(c), 0);
+    const partes: string[] = [];
+    if (sin) partes.push(`${sin} visitante${sin === 1 ? '' : 's'} sin ubicar (entraron antes de que existiera la medición de zona o sin pasar por recuaapp.com).`);
+    if (fuera) partes.push(`${fuera} desde fuera de Colombia: puede ser un servidor o un robot de vista previa y no una persona.`);
+    return partes.join(' ');
+  });
+
   /** cada desglose como lista de barras horizontales, en proporción a su mayor valor */
   desgloses = computed(() => {
     const u = this.uso();
     if (!u) return [];
-    const g = (titulo: string, lista: Conteo[], unidad: string) => {
-      // se muestra la medida que dice la unidad (antes, si había visitantes, ganaba siempre sobre vistas o veces)
-      const val = (c: Conteo) => (unidad === 'vistas' ? c.vistas : unidad === 'visitantes' ? c.visitantes : c.veces) ?? 0;
-      const max = Math.max(1, ...lista.map(val));
-      return { titulo, unidad, items: lista.map(c => ({ nombre: c.nombre ?? '—', valor: val(c), pct: Math.round(val(c) / max * 100) })) };
+    type Fila = { nombre: string; sub?: string; valor: number };
+    const medida = (unidad: string) => (c: Conteo) => (unidad === 'vistas' ? c.vistas : unidad === 'visitantes' ? c.visitantes : c.veces) ?? 0;
+    // se juntan los nombres que quedan iguales tras normalizar (p. ej. «Bogota D.C.» y «Bogotá D.C.»)
+    const juntar = (filas: Fila[]): Fila[] => {
+      const m = new Map<string, Fila>();
+      for (const f of filas) {
+        const k = f.nombre + '|' + (f.sub ?? '');
+        const x = m.get(k);
+        if (x) x.valor += f.valor; else m.set(k, { ...f });
+      }
+      return [...m.values()].sort((a, b) => b.valor - a.valor);
+    };
+    const g = (grupo: GrupoUso, titulo: string, lista: Conteo[], unidad: string, opciones: { resumen?: boolean; sinUbicar?: boolean; normalizar?: (c: Conteo) => Fila } = {}) => {
+      const val = medida(unidad);
+      let filas: Fila[] = lista
+        .filter(c => !(opciones.sinUbicar && c.nombre === 'sin ubicar'))
+        .map(c => opciones.normalizar ? opciones.normalizar(c) : { nombre: c.nombre ?? '—', valor: val(c) });
+      filas = juntar(filas);
+      const max = Math.max(1, ...filas.map(f => f.valor));
+      return { grupo, titulo, unidad, resumen: !!opciones.resumen, items: filas.map(f => ({ ...f, pct: Math.round(f.valor / max * 100) })) };
     };
     // las fichas de responsables (/responsables/<dependencia>/…) cuentan como una sola fila
-    const FICHAS = '/responsables/… (fichas)';
     const agrupar = (lista: Conteo[]): Conteo[] => {
       const salida: Conteo[] = [];
       let fichas: Conteo | null = null;
       for (const c of lista) {
         if (!/^\/responsables\/.+/.test(c.nombre ?? '')) { salida.push(c); continue; }
-        if (!fichas) { fichas = { nombre: FICHAS, vistas: 0, visitantes: 0, veces: 0 }; salida.push(fichas); }
+        if (!fichas) { fichas = { nombre: '/responsables/… (fichas)', vistas: 0, visitantes: 0, veces: 0 }; salida.push(fichas); }
         fichas.vistas = (fichas.vistas ?? 0) + (c.vistas ?? 0);
         fichas.visitantes = (fichas.visitantes ?? 0) + (c.visitantes ?? 0);
         fichas.veces = (fichas.veces ?? 0) + (c.veces ?? 0);
       }
-      return salida.sort((a, b) => (b.vistas ?? b.visitantes ?? b.veces ?? 0) - (a.vistas ?? a.visitantes ?? a.veces ?? 0));
+      return salida;
     };
+    const vis = medida('visitantes');
     return [
-      g('Departamento (aprox.)', u.porRegion ?? [], 'visitantes'),
-      g('Ciudad (aproximada)', u.porCiudad ?? [], 'visitantes'),
-      g('País', u.porPais ?? [], 'visitantes'),
-      g('Páginas más vistas', agrupar(u.porPagina), 'vistas'),
-      g('Por dónde entran', agrupar(u.porEntrada ?? []), 'visitantes'),
-      g('Tiempo medio por página (s)', (u.tiempoPorPagina ?? []).map(t => ({ nombre: t.nombre, veces: t.segundos })), 'segundos'),
-      g('De dónde llegan', u.porOrigen, 'visitantes'),
-      g('Cuántos días vuelven', u.porFidelidad ?? [], 'visitantes'),
-      g('Día de la semana', u.porDiaSemana ?? [], 'visitantes'),
-      g('Conexión', u.porConexion ?? [], 'visitantes'),
-      g('Memoria del equipo', u.porMemoria ?? [], 'visitantes'),
-      g('Núcleos del procesador', u.porNucleos ?? [], 'visitantes'),
-      g('Tema de color', u.porTema ?? [], 'visitantes'),
-      g('Dispositivo', u.porDispositivo, 'visitantes'),
-      g('Navegador', u.porNavegador, 'visitantes'),
-      g('Sistema operativo', u.porSistema, 'visitantes'),
-      g('Idioma', u.porIdioma, 'visitantes'),
-      g('Ancho de pantalla (px)', u.porPantalla, 'visitantes'),
-      g('Mapa 3D · acciones', u.mapaAcciones.map(a => ({ ...a, nombre: NOMBRE_ACCION[a.nombre] ?? a.nombre })), 'veces'),
-      g('Mapa 3D · zonas más tocadas', u.mapaZonas, 'veces'),
-      g('Mapa 3D · iconos más abiertos', u.mapaIconos, 'veces'),
-      g('Mapa 3D · capas de la leyenda', u.mapaCapas, 'veces'),
+      g('procedencia', 'Departamento (aprox.)', u.porRegion ?? [], 'visitantes', { resumen: true, sinUbicar: true,
+        normalizar: c => ({ nombre: regionEs(c.nombre), valor: vis(c) }) }),
+      g('procedencia', 'Ciudad (aproximada)', u.porCiudad ?? [], 'visitantes', { sinUbicar: true,
+        normalizar: c => { const m = /^(.*) \((.*)\)$/.exec(c.nombre ?? ''); return m ? { nombre: m[1], sub: regionEs(m[2]), valor: vis(c) } : { nombre: c.nombre, valor: vis(c) }; } }),
+      g('procedencia', 'País', u.porPais ?? [], 'visitantes', { sinUbicar: true, normalizar: c => ({ nombre: paisEs(c.nombre), valor: vis(c) }) }),
+      g('procedencia', 'De dónde llegan', u.porOrigen, 'visitantes', { resumen: true }),
+      g('comportamiento', 'Páginas más vistas', agrupar(u.porPagina), 'vistas', { resumen: true }),
+      g('comportamiento', 'Por dónde entran', agrupar(u.porEntrada ?? []), 'visitantes'),
+      g('comportamiento', 'Tiempo medio por página (segundos)', (u.tiempoPorPagina ?? []).map(t => ({ nombre: t.nombre, veces: t.segundos })), 'segundos'),
+      g('comportamiento', 'Cuántos días vuelven', u.porFidelidad ?? [], 'visitantes'),
+      g('comportamiento', 'Día de la semana', u.porDiaSemana ?? [], 'visitantes'),
+      g('audiencia', 'Dispositivo', u.porDispositivo, 'visitantes'),
+      g('audiencia', 'Navegador', u.porNavegador, 'visitantes'),
+      g('audiencia', 'Sistema operativo', u.porSistema, 'visitantes'),
+      g('audiencia', 'Idioma', u.porIdioma, 'visitantes'),
+      g('audiencia', 'Ancho de pantalla (px)', u.porPantalla, 'visitantes'),
+      g('audiencia', 'Conexión', u.porConexion ?? [], 'visitantes'),
+      g('audiencia', 'Memoria del equipo', u.porMemoria ?? [], 'visitantes'),
+      g('audiencia', 'Núcleos del procesador', u.porNucleos ?? [], 'visitantes'),
+      g('audiencia', 'Tema de color', u.porTema ?? [], 'visitantes'),
+      g('mapa', 'Acciones', u.mapaAcciones.map(a => ({ ...a, nombre: NOMBRE_ACCION[a.nombre] ?? a.nombre })), 'veces'),
+      g('mapa', 'Zonas más tocadas', u.mapaZonas, 'veces'),
+      g('mapa', 'Iconos más abiertos', u.mapaIconos, 'veces'),
+      g('mapa', 'Capas de la leyenda', u.mapaCapas, 'veces'),
     ].filter(x => x.items.length);
+  });
+
+  /** los bloques de la pestaña activa; el resumen trae solo los cinco primeros de los bloques más útiles */
+  bloquesUso = computed(() => {
+    const p = this.pestanaUso();
+    if (p === 'resumen') return this.desgloses().filter(b => b.resumen).map(b => ({ ...b, items: b.items.slice(0, 5) }));
+    return this.desgloses().filter(b => b.grupo === p);
   });
 
   barrasHora = computed(() => {
@@ -220,6 +292,25 @@ export class AdminDashboardComponent implements OnInit {
       this.resumenSec.update(r => r?.map(x => x.dependencia === m.dependencia ? { ...x, nuevos: x.nuevos + antes + despues } : x) ?? null);
     }
   }
+}
+
+type GrupoUso = 'procedencia' | 'audiencia' | 'comportamiento' | 'mapa';
+
+/** departamentos que Cloudflare entrega en inglés o sin tildes → como se escriben en Colombia */
+const DEPARTAMENTOS: Record<string, string> = {
+  'bogota d.c.': 'Bogotá D. C.', 'bogota': 'Bogotá D. C.', 'atlantico': 'Atlántico', 'bolivar': 'Bolívar', 'boyaca': 'Boyacá',
+  'caqueta': 'Caquetá', 'choco': 'Chocó', 'cordoba': 'Córdoba', 'quindio': 'Quindío', 'narino': 'Nariño', 'guainia': 'Guainía',
+  'vaupes': 'Vaupés', 'archipelago of san andres, providencia and santa catalina': 'San Andrés y Providencia',
+  'san andres and providencia': 'San Andrés y Providencia', 'san andres': 'San Andrés y Providencia',
+};
+function regionEs(r: string | undefined): string {
+  const s = (r ?? '').replace(/\s+(Department|Province|State)$/i, '').trim();
+  const clave = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return DEPARTAMENTOS[clave] ?? s;
+}
+/** «CO» → «Colombia», «US» → «Estados Unidos» */
+function paisEs(codigo: string | undefined): string {
+  try { return new Intl.DisplayNames(['es'], { type: 'region' }).of((codigo ?? '').toUpperCase()) ?? (codigo ?? '—'); } catch { return codigo ?? '—'; }
 }
 
 const NOMBRE_ACCION: Record<string, string> = {
