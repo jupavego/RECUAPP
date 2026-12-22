@@ -191,8 +191,8 @@ BEGIN
                  COUNT(*) AS visitantes
           FROM vis GROUP BY 1 ORDER BY MIN(dias_activos)) t), '[]'::json),
       'porDiaSemana', COALESCE((
-        SELECT json_agg(json_build_object('nombre', n, 'visitantes', COALESCE(v.n, 0)) ORDER BY i)
-        FROM (VALUES (1,'lunes'),(2,'martes'),(3,'miércoles'),(4,'jueves'),(5,'viernes'),(6,'sábado'),(7,'domingo')) AS d(i, n)
+        SELECT json_agg(json_build_object('nombre', d.etiqueta, 'visitantes', COALESCE(v.n, 0)) ORDER BY i)
+        FROM (VALUES (1,'lunes'),(2,'martes'),(3,'miércoles'),(4,'jueves'),(5,'viernes'),(6,'sábado'),(7,'domingo')) AS d(i, etiqueta)
         LEFT JOIN (SELECT EXTRACT(ISODOW FROM dia)::INT AS i, COUNT(*) AS n FROM vd GROUP BY 1) v USING (i)
       ), '[]'::json),
       'porHora', COALESCE((
