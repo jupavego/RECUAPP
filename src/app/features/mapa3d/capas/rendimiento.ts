@@ -95,13 +95,15 @@ export class CapaRendimiento {
   /** T47 · ajuste en marcha (utils/ajuste-cuadros.ts). `?ajuste=0` lo apaga para medir o comparar. */
   private readonly ajuste = new AjusteCuadros();
   private readonly ajustable = typeof location === 'undefined' || new URLSearchParams(location.search).get('ajuste') !== '0';
+  /** `?ajuste=1`: el ajuste actúa aunque `?perf` o `?ritmo=pleno` estén puestos (para medirlo; sin esto las mediciones no lo ejercitan). */
+  private readonly ajusteForzado = typeof location !== 'undefined' && new URLSearchParams(location.search).get('ajuste') === '1';
   /** momento del cuadro anterior si la cámara ya se movía (0: estaba quieta) */
   private cuadroAnterior = 0;
   private moviendo = false;
 
   /** escalón de calidad vigente (0: la del perfil). En modo fotografía y en grabaciones no se baja nada. */
   get escalon(): number {
-    return this.ajustable && !this.c.ritmoPleno && !this.c.modoFoto() ? this.ajuste.escalon : 0;
+    return this.ajustable && (this.ajusteForzado || !this.c.ritmoPleno) && !this.c.modoFoto() ? this.ajuste.escalon : 0;
   }
 
   private ultimaSombra = 0;
@@ -128,7 +130,7 @@ export class CapaRendimiento {
     this.camaraAnterior.copy(this.c.camara.position);
     this.objetivoAnterior.copy(this.c.controles.target);
     this.moviendo = moviendo;
-    const activo = this.ajustable && !this.c.ritmoPleno && !this.c.modoFoto();
+    const activo = this.ajustable && (this.ajusteForzado || !this.c.ritmoPleno) && !this.c.modoFoto();
     if (moviendo && activo && this.cuadroAnterior) this.ajuste.muestra(ahora - this.cuadroAnterior);
     this.cuadroAnterior = moviendo ? ahora : 0;
     if (moviendo) {
