@@ -922,8 +922,9 @@
                 "T32",
                 "T33"
             ],
-            "estado": "Pendiente",
-            "destino": "Otros municipios (no cambia el mapa de Girardota)"
+            "estado": "Hecho",
+            "destino": "Otros municipios (no cambia el mapa de Girardota)",
+            "nota": " 2026-12-22: hecha en la rama claude/clever-heyrovsky-364084 (commit 396b9725), SIN UNIR a main. La skill montar-municipio-mapa3d se copió a .claude/skills/ del repositorio principal (esa carpeta está en .gitignore, como las demás skills; la copia en la rama usa git add -f y no se unió). NO cumple del todo el «listo»: la lectura en frío con un subagente sin contexto solo cubrió la parte local en seco (borrador de configuración de 05002 y orquestador en seco); el armado real, las trampas y la verificación nadie las siguió en frío (T35). Deducidos sin probar: los archivos de un municipio nuevo no tendrían entrada en public/data/fuentes.json y el prebuild de licencias los rechazaría; el id 0 de un borrador puede fallar en algún script; posible texto corrupto en el campo notas del borrador (quizá solo la consola). Informe: entregables/auditoria-mapa3d/t34-informe.md."
         },
         {
             "id": "T35",
