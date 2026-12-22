@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:e27e4be8884bc350237d36fa51c765aa9bfc64d1715d2da6a6284e0379af6272
+// huella del manifiesto: sha256:791ce7a0b51c6d74dcea943c17db825c7b1a069f13e0608254d46a25fb7e8671
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -95,7 +95,7 @@ export const CREDITOS: Record<string, Credito> = {
     "titular": "Alcaldía de Girardota, publicado por el Área Metropolitana del Valle de Aburrá",
     "texto": "Catastro © Alcaldía de Girardota (geoportal del Área Metropolitana del Valle de Aburrá)",
     "corto": "Catastro © Alcaldía de Girardota",
-    "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+    "url": "https://www.metropol.gov.co",
     "licencias": [
       {
         "nombre": "Información pública oficial; términos de uso por confirmar con la entidad",
@@ -147,7 +147,7 @@ export const CREDITOS: Record<string, Credito> = {
     "titular": "Empresas Públicas de Medellín (EPM)",
     "texto": "© EPM, geoportal público de redes",
     "corto": "",
-    "url": "https://services1.arcgis.com/lHSB5M3vxFT82S7P/ArcGIS/rest/services/",
+    "url": "https://www.epm.com.co",
     "licencias": [
       {
         "nombre": "Información pública oficial; términos de uso por confirmar con la entidad",
@@ -839,6 +839,16 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "aviso_marca": ""
   },
   {
+    "id": "catastro",
+    "marca": "Área Metropolitana del Valle de Aburrá",
+    "sigla": "AM",
+    "detalle": "Catastro de Girardota",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
+  },
+  {
     "id": "terrain",
     "marca": "Mapzen Terrain Tiles",
     "sigla": "MZ",
@@ -857,6 +867,66 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "logo_con_nombre": true,
     "logo_alto": 0,
     "aviso_marca": "Copernicus es una marca de la Unión Europea; su uso no implica respaldo de la UE."
+  },
+  {
+    "id": "epm",
+    "marca": "EPM",
+    "sigla": "EP",
+    "detalle": "Redes de acueducto y alcantarillado",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
+  },
+  {
+    "id": "pbot",
+    "marca": "Alcaldía de Girardota",
+    "sigla": "AG",
+    "detalle": "PBOT, planes e informes de seguimiento",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
+  },
+  {
+    "id": "corantioquia",
+    "marca": "Corantioquia",
+    "sigla": "CO",
+    "detalle": "Inventario de emisiones industriales",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
+  },
+  {
+    "id": "dane",
+    "marca": "DANE",
+    "sigla": "DA",
+    "detalle": "Población, censo y veredas",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
+  },
+  {
+    "id": "veredal",
+    "marca": "Gobernación de Antioquia",
+    "sigla": "GA",
+    "detalle": "Veredas y límites (Planeación)",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
+  },
+  {
+    "id": "directorios",
+    "marca": "Directorios oficiales",
+    "sigla": "DO",
+    "detalle": "Colegios, cultura, deporte y salud",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
   },
   {
     "id": "avion",

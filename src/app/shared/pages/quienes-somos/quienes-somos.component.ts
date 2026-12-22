@@ -94,8 +94,8 @@ import { CREDITOS, MURO_DATOS_ABIERTOS } from '../../fuentes/creditos.generado';
         <div class="muro__cab">
           <span class="muro__ojo">Créditos</span>
           <h2 id="sec-muro-t">Construido con datos abiertos</h2>
-          <p class="muro__intro">El mapa de RECUAPP se levanta sobre datos que estas comunidades y entidades publican con licencia abierta.
-            Las citamos como pide cada licencia.</p>
+          <p class="muro__intro">El mapa de RECUAPP se levanta sobre datos que estas comunidades y entidades publican.
+            Las citamos como pide cada licencia; bajo cada nombre va la licencia de sus datos o, si aún no está confirmada, la nota «por confirmar».</p>
           <p class="muro__nota">No son socias ni clientes de RECUAPP y su mención no implica que respalden el proyecto. Los nombres y
             marcas son de sus titulares. La lista completa, con todas las licencias, está en «Fuentes y licencias» de cada mapa.</p>
           @for (a of avisosMarca; track a) { <p class="muro__nota muro__nota--marca">{{ a }}</p> }
