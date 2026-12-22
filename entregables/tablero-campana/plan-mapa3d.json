@@ -866,7 +866,8 @@
                 "T49"
             ],
             "estado": "Hecho",
-            "nota": " 2026-12-22: hecha en la rama claude/objective-pike-ecc08b (commits ac21b459, ad829566), SIN UNIR a main. Hecho: scripts/municipios/05308.json + scripts/municipio.py; ~30 scripts aceptan DANE o número; 21 de 21 scripts dan los mismos archivos antes y después (Girardota no cambió); 8 pruebas y build en verde. NO cumple del todo el «listo»: falta la lectura del catastro de la Gobernación/IGAC (solo modo arcgis tipo AMVA y overture sin pisos/uso, este último probado en seco); ningún script corrió con otro municipio (T35); los scripts de red no se ejecutaron de punta a punta; un municipio nuevo pide a mano vias.igac, calzada_zona y exclusiones OSM; la app sigue fija a Girardota (T48/T35). Aviso: el bundle inicial pasa el tope de 700 kB por 3,19 kB (no medido en main). Informe: entregables/auditoria-mapa3d/t31-informe.md. Revisar contra el main actual antes de unir."
+            "nota": " 2026-12-22: hecha en la rama claude/objective-pike-ecc08b (commits ac21b459, ad829566), SIN UNIR a main. Hecho: scripts/municipios/05308.json + scripts/municipio.py; ~30 scripts aceptan DANE o número; 21 de 21 scripts dan los mismos archivos antes y después (Girardota no cambió); 8 pruebas y build en verde. NO cumple del todo el «listo»: falta la lectura del catastro de la Gobernación/IGAC (solo modo arcgis tipo AMVA y overture sin pisos/uso, este último probado en seco); ningún script corrió con otro municipio (T35); los scripts de red no se ejecutaron de punta a punta; un municipio nuevo pide a mano vias.igac, calzada_zona y exclusiones OSM; la app sigue fija a Girardota (T48/T35). Aviso: el bundle inicial pasa el tope de 700 kB por 3,19 kB (no medido en main). Informe: entregables/auditoria-mapa3d/t31-informe.md. Revisar contra el main actual antes de unir.",
+            "destino": "Otros municipios (no cambia el mapa de Girardota)"
         },
         {
             "id": "T32",
@@ -882,7 +883,8 @@
             "depende": [
                 "T31"
             ],
-            "estado": "Pendiente"
+            "estado": "Pendiente",
+            "destino": "Otros municipios (no cambia el mapa de Girardota)"
         },
         {
             "id": "T33",
@@ -919,7 +921,8 @@
                 "T32",
                 "T33"
             ],
-            "estado": "Pendiente"
+            "estado": "Pendiente",
+            "destino": "Otros municipios (no cambia el mapa de Girardota)"
         },
         {
             "id": "T35",
@@ -936,7 +939,8 @@
             "depende": [
                 "T34"
             ],
-            "estado": "Pendiente"
+            "estado": "Pendiente",
+            "destino": "Otros municipios (no cambia el mapa de Girardota)"
         },
         {
             "hallazgos": [],
@@ -1112,7 +1116,8 @@
                 "T42",
                 "T17"
             ],
-            "nota": "Opción a evaluar aquí: KTX2/ETC1S de la ortofoto solo en el perfil de gama baja (ver nota de T45). Medir antes la memoria de GPU en teléfonos reales (T17). | 2026-12-22: hecha en la rama claude/hungry-hellman-f23f5d (commits b8596bb7, 5a40818f, 6aba60e5, 527d8b5e), SIN UNIR a main. Hecho: tres perfiles (bajo/medio/alto) y ajuste en marcha; build completo en verde; pruebas de perfiles 7/7; revisado en 4200. Perfil bajo: textura de terreno 60,5 → 26,9 MB. NO cumple el «listo»: sin calibración con teléfonos reales (umbrales del perfil bajo sin verificar) y sin demostrar los 30 cuadros (con CPU×8 el ajuste actúa pero no mejora de forma consistente; medición ruidosa por CPU ajena). Rojo sin resolver: movil/teselas cpu_p99_ms 10,2 → 16,5 ms. Pendiente: medir y calibrar en 2–3 teléfonos reales y repetir T49 movil/teselas con el equipo libre. Informe: entregables/linea-base-mapas/t47-perfiles/README.md. Antes de unir, revisar contra el main actual (la rama se aparta mucho)."
+            "nota": "Opción a evaluar aquí: KTX2/ETC1S de la ortofoto solo en el perfil de gama baja (ver nota de T45). Medir antes la memoria de GPU en teléfonos reales (T17). | 2026-12-22: hecha en la rama claude/hungry-hellman-f23f5d (commits b8596bb7, 5a40818f, 6aba60e5, 527d8b5e), SIN UNIR a main. Hecho: tres perfiles (bajo/medio/alto) y ajuste en marcha; build completo en verde; pruebas de perfiles 7/7; revisado en 4200. Perfil bajo: textura de terreno 60,5 → 26,9 MB. NO cumple el «listo»: sin calibración con teléfonos reales (umbrales del perfil bajo sin verificar) y sin demostrar los 30 cuadros (con CPU×8 el ajuste actúa pero no mejora de forma consistente; medición ruidosa por CPU ajena). Rojo sin resolver: movil/teselas cpu_p99_ms 10,2 → 16,5 ms. Pendiente: medir y calibrar en 2–3 teléfonos reales y repetir T49 movil/teselas con el equipo libre. Informe: entregables/linea-base-mapas/t47-perfiles/README.md. Antes de unir, revisar contra el main actual (la rama se aparta mucho).",
+            "destino": "Girardota (perfiles según el equipo; mejora de fluidez sin demostrar)"
         },
         {
             "hallazgos": [],
@@ -1131,7 +1136,8 @@
                 "T42",
                 "T31"
             ],
-            "nota": "DECISIÓN DEL USUARIO (2026-12-18): se aprueba servir teselas desde Cloudflare R2 con el Worker de caché de T11. Tope de gasto propuesto 10 USD/mes con alerta de facturación (propuesta mía; confirmar). Sigue después de T31 y de que F9 cierre. Activar R2 y crear el cubo/claves lo hace el usuario. Sin decidir aún: sacar también las teselas de Girardota de Git LFS (recomendado, en el mismo cambio). Antes de ejecutar: verificar precios vigentes y medir peticiones reales por visita. Cifras en entregables/auditoria-mapa3d/decision-t48-almacenamiento-costo.md."
+            "nota": "DECISIÓN DEL USUARIO (2026-12-18): se aprueba servir teselas desde Cloudflare R2 con el Worker de caché de T11. Tope de gasto propuesto 10 USD/mes con alerta de facturación (propuesta mía; confirmar). Sigue después de T31 y de que F9 cierre. Activar R2 y crear el cubo/claves lo hace el usuario. Sin decidir aún: sacar también las teselas de Girardota de Git LFS (recomendado, en el mismo cambio). Antes de ejecutar: verificar precios vigentes y medir peticiones reales por visita. Cifras en entregables/auditoria-mapa3d/decision-t48-almacenamiento-costo.md.",
+            "destino": "Ambos: sirve teselas de varios municipios; evaluar con T49 si cambia algo en Girardota antes de aplicarlo"
         },
         {
             "hallazgos": [],
@@ -1155,5 +1161,6 @@
                 "T40"
             ]
         }
-    ]
+    ],
+    "nota_destino": "2026-12-22: las tareas T31, T32, T34 y T35 preparan llevar el mapa a otros municipios y NO cambian el mapa de Girardota ni su rendimiento (T31 se comprobó: 21 de 21 scripts dan los mismos archivos). Solo T47 (y quizá T48) tocan la versión actual de Girardota; la mejora de fluidez de T47 sigue sin demostrar y pide calibrar en teléfonos reales. No contarlas como mejora de rendimiento al evaluar F9."
 }
