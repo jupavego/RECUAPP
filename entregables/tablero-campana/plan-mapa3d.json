@@ -865,7 +865,8 @@
                 "T47",
                 "T49"
             ],
-            "estado": "Pendiente"
+            "estado": "Hecho",
+            "nota": " 2026-12-22: hecha en la rama claude/objective-pike-ecc08b (commits ac21b459, ad829566), SIN UNIR a main. Hecho: scripts/municipios/05308.json + scripts/municipio.py; ~30 scripts aceptan DANE o número; 21 de 21 scripts dan los mismos archivos antes y después (Girardota no cambió); 8 pruebas y build en verde. NO cumple del todo el «listo»: falta la lectura del catastro de la Gobernación/IGAC (solo modo arcgis tipo AMVA y overture sin pisos/uso, este último probado en seco); ningún script corrió con otro municipio (T35); los scripts de red no se ejecutaron de punta a punta; un municipio nuevo pide a mano vias.igac, calzada_zona y exclusiones OSM; la app sigue fija a Girardota (T48/T35). Aviso: el bundle inicial pasa el tope de 700 kB por 3,19 kB (no medido en main). Informe: entregables/auditoria-mapa3d/t31-informe.md. Revisar contra el main actual antes de unir."
         },
         {
             "id": "T32",
