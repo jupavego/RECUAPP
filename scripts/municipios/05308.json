@@ -1,0 +1,27 @@
+{
+  "esquema": 1,
+  "dane": "05308",
+  "id": 49,
+  "nombre": "Girardota",
+  "departamento": "Antioquia",
+  "relieve": {"margen_grados": 0.012, "zoom": 13, "paso_m": 25},
+  "ortofoto": {"fuente": "sentinel-2", "epsg": 32618, "ancho": 3072, "desde": "2025-01-01", "hasta": "2026-12-10"},
+  "vias": {
+    "igac": "insumos/geografia/igac_vias_girardota.geojson",
+    "osm_ids_excluidos": [1082917732, 1082917733, 1175551339, 1175551340],
+    "uniones": [[[-7548036, 640433], [-7548035, 640439]]],
+    "calzada_zona": [170.0, -60.0, 900.0]
+  },
+  "edificios": {"fuente": "overture"},
+  "catastro": {
+    "tipo": "arcgis",
+    "servicio": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+    "capas": {"urbanas": 4, "rurales": 5},
+    "campos": {"predio": "PK_PREDIOS", "uso": "USO", "pisos": "NO_PISOS", "tipo": "TIPO", "no_convencional": "NO_CONVENC", "sotanos": "NO_SOTANOS"},
+    "codigos": {"piscina": "020", "cancha": "077", "lote": "L", "usos": {"C": 1, "I": 2}},
+    "canchas_cubiertas": [[6.378671, -75.443635], [6.375174, -75.444422], [6.376022, -75.447863]],
+    "zonas_urbanizacion": [[-75.4513, -75.4486, 6.3705, 6.3727]],
+    "creditos": "Área Metropolitana del Valle de Aburrá, «Girardota_Catastro», © Alcaldía de Girardota, Catastro"
+  },
+  "pbot": {"documento": "Revisión y ajuste del PBOT 2020", "anio": 2020}
+}
