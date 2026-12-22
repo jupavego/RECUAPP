@@ -14,7 +14,7 @@ Fuentes, por orden de confianza:
 
 Uso: python scripts/red_vial_unificada.py && python scripts/generar_vias_meta.py && python scripts/red_vial_estado.py
 """
-import json, math
+import json, math, sys
 from pathlib import Path
 
 from shapely.geometry import LineString
@@ -22,6 +22,8 @@ from shapely.ops import unary_union
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / 'public/data/mapa3d'
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+ID_MUNICIPIO = municipio.desde_argv().id
 K = 1000000
 ESTADOS = {'afirmada': 1, 'sin_pavimentar': 2}
 CLASES = {'principal': 0, 'local': 1}
@@ -44,7 +46,7 @@ def fila(estado, clase, pts):
 
 
 # la geometría sale de la rasante (los ejes ya suavizados y partidos en los cruces en T, que son los que dibuja el mapa), no de vias-49.json
-rasante = json.loads((DATOS / 'rasante-49.json').read_text(encoding='utf-8'))
+rasante = json.loads((DATOS / f'rasante-{ID_MUNICIPIO}.json').read_text(encoding='utf-8'))
 filas, km = [], {1: 0.0, 2: 0.0}
 fuente = {'osm': 0.0, 'igac': 0.0}
 con_dato = []                            # geometrías (m) de las vías con `surface` en OSM, de cualquier tipo
@@ -66,7 +68,7 @@ for v, mr in zip(rasante['v'], rasante['m']):
         km[e] += largo; fuente['osm'] += largo
 resta = unary_union(con_dato).buffer(TOLERANCIA_M)
 
-for f in json.loads((DATOS / 'red-vial-49-unificada.geojson').read_text(encoding='utf-8'))['features']:
+for f in json.loads((DATOS / f'red-vial-{ID_MUNICIPIO}-unificada.geojson').read_text(encoding='utf-8'))['features']:
     p = f['properties']
     if p['fuente'] != 'igac+osm' or p['estado'] not in ESTADOS or p.get('clase_osm') not in CLASES:
         continue
@@ -77,5 +79,5 @@ for f in json.loads((DATOS / 'red-vial-49-unificada.geojson').read_text(encoding
         pts = [(x / M_LON, y / M_LAT) for x, y in t.coords]
         filas.append(fila(ESTADOS[p['estado']], CLASES[p['clase_osm']], pts))
         km[ESTADOS[p['estado']]] += t.length / 1000; fuente['igac'] += t.length / 1000
-(DATOS / 'vias-estado-49.json').write_text(json.dumps({'k': K, 'v': filas}, separators=(',', ':')), encoding='utf-8')
+(DATOS / f'vias-estado-{ID_MUNICIPIO}.json').write_text(json.dumps({'k': K, 'v': filas}, separators=(',', ':')), encoding='utf-8')
 print(f"{len(filas)} tramos: mixta {km[1]:.1f} km, sin pavimentar {km[2]:.1f} km (OSM {fuente['osm']:.1f} km, IGAC sin dato en OSM {fuente['igac']:.1f} km)")

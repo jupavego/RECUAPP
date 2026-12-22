@@ -16,7 +16,8 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
-ID = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+ID = municipio.desde_argv().id
 DATOS = RAIZ / 'public/data/mapa3d'
 TESELA, MARGEN = 512, 16       # el margen es múltiplo del bloque de 16 px del JPEG: así recomprimir casi no pierde
 CALIDAD_BASE = 80        # WebP: es lo que se baja al abrir

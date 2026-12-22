@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 BLOQUE = 5          # se promedia en bloques de 5x5: ~125 m; un fondo no necesita más detalle
 CADA = 50           # una curva cada 50 m
 MAESTRA = 5         # cada 5 curvas (250 m), una más gruesa

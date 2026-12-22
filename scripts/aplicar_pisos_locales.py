@@ -35,7 +35,8 @@ from shapely.geometry import Point, Polygon, shape
 from shapely.strtree import STRtree
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 ENTRADA = RAIZ / f'insumos/pisos-locales/pisos-locales-{MUNICIPIO}.json'
 ALTO_PISO = 3.0          # m, el mismo de generar_catastro_3d.py
 CERCA = 8                # m: si el punto no cae dentro de ninguna construcción, la más cercana a menos de esto

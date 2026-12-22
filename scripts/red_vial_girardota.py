@@ -13,7 +13,7 @@ Uso:  python scripts/red_vial_girardota.py
   estado_superficie se validó contra la etiqueta surface de OSM (ver comentarios de DICCIONARIO_SUPERFICIE); tipo_via y
   accesibilidad siguen siendo SUPUESTOS: confírmelos con la ficha técnica del IGAC antes de publicar. Cambiar un significado solo exige editar el diccionario.
 """
-import json, math
+import json, math, sys
 from pathlib import Path
 
 import pyproj
@@ -21,11 +21,15 @@ from shapely.geometry import LineString, Polygon, mapping
 from shapely.ops import transform, unary_union
 
 RAIZ = Path(__file__).resolve().parent.parent
-IGAC = RAIZ / 'insumos/geografia/igac_vias_girardota.geojson'
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+_M = municipio.desde_argv()   # T31: código DANE o número en la línea de órdenes; sin él, Girardota
+if not _M.vias['igac']:
+    sys.exit(f'{_M.nombre}: scripts/municipios/{_M.dane}.json no tiene vias.igac; sin red oficial del IGAC no hay red vial unificada')
+IGAC = RAIZ / _M.vias['igac']
 MUNICIPIOS = RAIZ / 'public/data/mapa/municipios.json'
-ID_MUNICIPIO = 49
+ID_MUNICIPIO = _M.id
 HOLGURA_LIMITE_M = 100  # el límite del mapa está simplificado (~10 m)
-OSM = RAIZ / 'public/data/mapa3d/vias-49.json'
+OSM = RAIZ / f'public/data/mapa3d/vias-{ID_MUNICIPIO}.json'
 SALIDA = RAIZ / 'public/data/mapa3d'
 BUFFER_M = 25          # un tramo OSM se considera "la misma vía" si queda a menos de esto del eje IGAC (el IGAC es 1:100.000)
 CONCORDA = 0.7         # fracción del eje IGAC cubierta por OSM para decir que concuerda
@@ -154,7 +158,7 @@ def main():
 
     salida = {'type': 'FeatureCollection', 'crs_nota': 'WGS84', 'leyenda': {'estado': ESTILO_ESTADO, 'fuente': ESTILO_FUENTE},
               'features': feats}
-    (SALIDA / 'red-vial-49.geojson').write_text(json.dumps(salida, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (SALIDA / f'red-vial-{ID_MUNICIPIO}.geojson').write_text(json.dumps(salida, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
     sin_par = [f['properties'] for f in feats if f['properties']['fuente'] == 'igac']
     informe = {
@@ -165,7 +169,7 @@ def main():
         'discrepancia_jerarquia': [{'id': f['properties']['id'], 'tipo': f['properties']['tipo'], 'osm': f['properties']['clases_osm']}
                                     for f in feats if f['properties']['fuente'] == 'igac+osm' and f['properties']['tipo'].startswith('Camino') and 'principal' in f['properties']['clases_osm']],
     }
-    (SALIDA / 'red-vial-49-informe.json').write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding='utf-8')
+    (SALIDA / f'red-vial-{ID_MUNICIPIO}-informe.json').write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding='utf-8')
     escribir_vista(salida)
     print(json.dumps({k: informe[k] for k in ('igac_tramos', 'igac_km', 'km_por_estado_y_fuente', 'osm_km_no_oficial')}, ensure_ascii=False, indent=1))
     print('IGAC sin par en OSM:', len(sin_par))
@@ -193,7 +197,7 @@ D.features.forEach(f=>{const s=f.properties.estilo,ll=f.geometry.coordinates.map
   .bindPopup(Object.entries(f.properties).filter(([k])=>k!='estilo').map(([k,v])=>k+': '+v).join('<br>'));});
 m.fitBounds(cap.getBounds());
 </script>"""
-    (SALIDA / 'red-vial-49-vista.html').write_text(html.replace('__DATOS__', json.dumps(datos, ensure_ascii=False, separators=(',', ':'))), encoding='utf-8')
+    (SALIDA / f'red-vial-{ID_MUNICIPIO}-vista.html').write_text(html.replace('__DATOS__', json.dumps(datos, ensure_ascii=False, separators=(',', ':'))), encoding='utf-8')
 
 
 GOOGLE_HTML = r"""<!doctype html><meta charset="utf-8"><title>Red vial Girardota vs Google Maps</title>
@@ -238,7 +242,7 @@ function ini(){
 
 def overture():
     """Vías de Overture que no están en OSM (scripts/red_vial_overture.py); [] si todavía no se generó."""
-    ruta = SALIDA / 'red-vial-49-overture.json'
+    ruta = SALIDA / f'red-vial-{ID_MUNICIPIO}-overture.json'
     if not ruta.exists():
         return []
     d = json.loads(ruta.read_text(encoding='utf-8'))
@@ -257,7 +261,7 @@ def overture():
 
 def unificada():
     """Red unificada (scripts/red_vial_unificada.py) como [estilo, [[lon, lat], ...], fuente]; [] si todavía no se generó."""
-    ruta = SALIDA / 'red-vial-49-unificada.geojson'
+    ruta = SALIDA / f'red-vial-{ID_MUNICIPIO}-unificada.geojson'
     if not ruta.exists():
         return []
     return [[f['properties']['estilo'], [[round(x, 5), round(y, 5)] for x, y in f['geometry']['coordinates']], f['properties']['fuente']]
@@ -270,8 +274,8 @@ def escribir_vista_google():
         python -m http.server 8000 --directory insumos/geografia   →   http://localhost:8000/red-vial-49-google.html"""
     import re
     clave = re.search(r"googleMapsApiKey:\s*'([^']+)'", (RAIZ / 'src/environments/environment.ts').read_text(encoding='utf-8')).group(1)
-    datos = json.loads((SALIDA / 'red-vial-49.geojson').read_text(encoding='utf-8'))
-    out = RAIZ / 'insumos/geografia/red-vial-49-google.html'
+    datos = json.loads((SALIDA / f'red-vial-{ID_MUNICIPIO}.geojson').read_text(encoding='utf-8'))
+    out = RAIZ / f'insumos/geografia/red-vial-{ID_MUNICIPIO}-google.html'
     out.write_text(GOOGLE_HTML.replace('__DATOS__', json.dumps(datos, separators=(',', ':'))).replace('__OSM__', json.dumps([[c, [[round(x, 5), round(y, 5)] for x, y in g.coords]] for c, g in leer_osm()], separators=(',', ':'))).replace('__UNIFICADA__', json.dumps(unificada(), separators=(',', ':'))).replace('__OVERTURE__', json.dumps(overture())).replace('__KEY__', clave), encoding='utf-8')
     print('Vista Google:', out)
 

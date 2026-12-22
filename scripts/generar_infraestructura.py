@@ -14,7 +14,8 @@ import json, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 SALIDA = RAIZ / f'public/data/mapa3d/infraestructura-{MUNICIPIO}.json'
 oeste, sur, este, norte = json.loads((RAIZ / f'public/data/mapa3d/relieve-{MUNICIPIO}.json').read_text(encoding='utf-8'))['bbox']
 BBOX = f'{sur},{oeste},{norte},{este}'

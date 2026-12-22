@@ -10,15 +10,16 @@ import numpy as np
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
-Z = 13               # ~19 m por píxel; la fuente real es de ~30 m
-MARGEN = 0.012       # grados alrededor del municipio, para que el relieve vecino rodee la "isla"
-PASO_M = 25          # separación de la cuadrícula resultante, en metros
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+M = municipio.desde_argv()
+MUNICIPIO = M.id
+# T31: zoom, margen y paso salen de scripts/municipios/<DANE>.json (relieve); el recuadro, del límite oficial más ese margen
+Z = M.relieve['zoom']               # 13: ~19 m por píxel; la fuente real es de ~30 m
+PASO_M = M.relieve['paso_m']        # separación de la cuadrícula resultante, en metros
 
 datos = json.loads((RAIZ / 'public/data/mapa/municipios.json').read_text(encoding='utf-8'))
-m = next(x for x in datos['municipios'] if x['id'] == MUNICIPIO)
-oeste, sur, este, norte = m['b']
-oeste -= MARGEN; sur -= MARGEN; este += MARGEN; norte += MARGEN
+m = M.limite
+oeste, sur, este, norte = M.recuadro_con_margen
 
 
 def px(lon, lat):

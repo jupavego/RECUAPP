@@ -12,7 +12,7 @@ UMBRALES = (10, 25, 50)
 limite = R.limite_municipal()
 v3d = [(c, t) for c, g in R.leer_osm() for t in R.partes_lineales(transform(R.to_m, g).intersection(limite))]
 red = [(f['properties'], transform(R.to_m, LineString(f['geometry']['coordinates'])))
-       for f in json.loads((R.SALIDA / 'red-vial-49.geojson').read_text(encoding='utf-8'))['features'] if f['properties']['fuente'] != 'osm']
+       for f in json.loads((R.SALIDA / f'red-vial-{R.ID_MUNICIPIO}.geojson').read_text(encoding='utf-8'))['features'] if f['properties']['fuente'] != 'osm']
 u3d, ured = unary_union([t for _, t in v3d]), unary_union([g for _, g in red])
 km3d, kred = u3d.length / 1000, ured.length / 1000
 sal = {'km_red_modelada': round(kred, 1), 'km_mapa3d': round(km3d, 1), 'umbrales': {}}
@@ -38,5 +38,5 @@ for p, g in red:
         q = g.interpolate(s); dist = u3d.distance(q)
         if dist <= 25: d.append(dist)
 sal['desfase_m'] = {'mediana': round(float(np.median(d)), 1), 'p90': round(float(np.percentile(d, 90)), 1)}
-(R.SALIDA / 'red-vial-49-comparacion.json').write_text(json.dumps(sal, ensure_ascii=False, indent=1), encoding='utf-8')
+(R.SALIDA / f'red-vial-{R.ID_MUNICIPIO}-comparacion.json').write_text(json.dumps(sal, ensure_ascii=False, indent=1), encoding='utf-8')
 print(json.dumps(sal, ensure_ascii=False, indent=1))
