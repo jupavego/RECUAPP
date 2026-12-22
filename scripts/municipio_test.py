@@ -34,7 +34,8 @@ class Girardota(unittest.TestCase):
     def test_vias(self):
         self.assertEqual(set(self.M.vias['osm_ids_excluidos']), {1082917732, 1082917733, 1175551339, 1175551340})
         self.assertEqual([(tuple(a), tuple(b)) for a, b in self.M.vias['uniones']], [((-7548036, 640433), (-7548035, 640439))])
-        self.assertEqual(self.M.vias['calzada_zona'], [170.0, -60.0, 900.0])
+        # T32: 900 era el radio por omisión del código, pero lo publicado (319/2525/6547 polígonos) se generó con un radio que abarca todo el municipio
+        self.assertEqual(self.M.vias['calzada_zona'], [170.0, -60.0, 100000.0])
         self.assertEqual(self.M.vias['igac'], 'insumos/geografia/igac_vias_girardota.geojson')
 
     def test_catastro(self):

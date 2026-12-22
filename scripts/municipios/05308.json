@@ -10,7 +10,7 @@
     "igac": "insumos/geografia/igac_vias_girardota.geojson",
     "osm_ids_excluidos": [1082917732, 1082917733, 1175551339, 1175551340],
     "uniones": [[[-7548036, 640433], [-7548035, 640439]]],
-    "calzada_zona": [170.0, -60.0, 900.0]
+    "calzada_zona": [170.0, -60.0, 100000.0]
   },
   "edificios": {"fuente": "overture"},
   "catastro": {

@@ -23,6 +23,8 @@ Esquema (esquema = 1). Lo marcado «obligatorio» debe estar; el resto tiene el 
                     municipios.json (Mapa Veredal Digital de Antioquia, DAP Gobernación) más el margen; no se copia a mano.
     ortofoto        {fuente: 'sentinel-2', epsg: 32618, ancho: 3072, desde: '2025-01-01', hasta: '2026-12-10'}
     vias            {igac: ruta|null, osm_ids_excluidos: [], uniones: [], calzada_zona: [x, z, radio_m]|null}
+                    calzada_zona: centro del casco y radio donde generar_calzada une todas las vías. Un radio mayor que el municipio
+                    (100000 en Girardota, como se publicó) lo cubre entero; con 900 solo quedaba el casco (T32).
     edificios       {fuente: 'overture'}
     catastro        tipo 'arcgis': {servicio, capas: {urbanas: n, rurales: n}, campos: {predio, uso, pisos, tipo,
                     no_convencional, sotanos}, codigos: {piscina, cancha, lote, usos}, canchas_cubiertas: [[lat, lon]],
