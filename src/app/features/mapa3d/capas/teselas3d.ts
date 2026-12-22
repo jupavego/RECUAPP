@@ -30,21 +30,11 @@ export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edifici
 type Modo = 'teselas' | 'volcar' | null;
 
 export type EntornoTeselas3d = Pick<Mapa3dComponent,
-  'ambiente' | 'camara' | 'capaAgua' | 'capaAmbiente' | 'capaEdificios' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
-  'controles' | 'destruido' | 'edificiosPublicos' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'ligero' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
+  'ambiente' | 'camara' | 'capaAgua' | 'capaAmbiente' | 'capaEdificios' | 'capaRendimiento' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
+  'controles' | 'destruido' | 'edificiosPublicos' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'perfil' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
 
-/**
- * T42 · Presupuesto del cargador por perfil: error en pantalla (px) con el que se refina una tesela y tope de la caché LRU
- * (bytes de geometría de las teselas cargadas, como los cuenta 3d-tiles-renderer). Por encima de `minMB`, las teselas que
- * la cámara ya no usa se sueltan; `maxMB` es el tope duro (solo lo pasa lo que la vista actual necesita a la vez).
- * El error geométrico de cada nivel se calculó para 16 px en un lienzo de 900 px de alto (scripts/hornear_teselas.mjs).
- * En el modo ligero de T15 (teléfonos y equipos de ≤ 4 GB) el lienzo es más alto en píxeles y la memoria es menos: se
- * pide más error (las hojas aparecen más cerca) y la caché es más chica.
- */
-export const PRESUPUESTO_TESELAS = {
-  escritorio: { errorTarget: 16, minMB: 160, maxMB: 256 },
-  ligero: { errorTarget: 24, minMB: 64, maxMB: 112 },
-} as const;
+/** T47 · Con el ajuste en marcha en el escalón 2 o más, se acepta este múltiplo del error en pantalla del perfil. */
+const ERROR_AL_AJUSTAR = 1.6;
 
 /**
  * T42 · Distancia de la cámara a su objetivo (m) por debajo de la cual se pide lo que solo se ve de cerca (tráfico, cercas,
@@ -151,8 +141,9 @@ export class CapaTeselas3d {
     tiles.group.updateMatrixWorld(true);
     tiles.setCamera(this.c.camara);
     tiles.setResolutionFromRenderer(this.c.camara, this.c.renderer);
-    // T42: error en pantalla y caché LRU según el perfil
-    const p = this.c.ligero ? PRESUPUESTO_TESELAS.ligero : PRESUPUESTO_TESELAS.escritorio;
+    // T42/T47: error en pantalla (px) y caché LRU según el perfil. Por encima de minMB se sueltan las teselas que la cámara
+    // ya no usa; maxMB es el tope duro. El error de cada nivel se calculó para 16 px en 900 px de alto.
+    const p = this.c.perfil;
     tiles.errorTarget = p.errorTarget;
     tiles.lruCache.minBytesSize = p.minMB * 1048576;
     tiles.lruCache.maxBytesSize = p.maxMB * 1048576;
@@ -210,6 +201,7 @@ export class CapaTeselas3d {
   actualizar(): void {
     if (!this.tiles) return;
     this.tiles.setResolutionFromRenderer(this.c.camara, this.c.renderer);
+    this.tiles.errorTarget = this.c.perfil.errorTarget * (this.c.capaRendimiento.escalon >= 2 ? ERROR_AL_AJUSTAR : 1);
     this.tiles.update();
     const distancia = this.c.camara.position.distanceTo(this.c.controles.target);
     const cerca = distancia < DISTANCIA_SOMBRAS;

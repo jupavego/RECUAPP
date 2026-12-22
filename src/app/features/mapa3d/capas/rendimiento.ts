@@ -1,12 +1,13 @@
 // T19 · Generado al separar mapa3d.component.ts por capas (entregables/linea-base-mapas/t19-capas/separar_capas.cjs); desde aquí se edita a mano.
 import * as THREE from 'three';
 import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
+import { AjusteCuadros } from '../utils/ajuste-cuadros';
 
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoRendimiento = Pick<Mapa3dComponent,
   'bloquesArboles' | 'camara' | 'construido' | 'controles' | 'destroyRef' | 'destruido' | 'escena' | 'flota' | 
-  'flotaSimple' | 'gruposCapa' | 'mallasCercas' | 'mallasEdificios' | 'mallasFachadas' | 'mallasGente' | 'perf' | 
-  'ratioMax' | 'renderer' | 'teselasArboles' | 'teselasCintas' | 'ultimoMovimiento'>;
+  'flotaSimple' | 'gruposCapa' | 'mallasCercas' | 'mallasEdificios' | 'mallasFachadas' | 'mallasGente' | 'modoFoto' | 'perf' | 'perfil' | 
+  'ratioMax' | 'renderer' | 'ritmoPleno' | 'teselasArboles' | 'teselasCintas' | 'ultimoMovimiento'>;
 
 /**
  * T19 · Rendimiento: resolución adaptable, panel ?perf y resumen por capa (T12, ?capas).
@@ -91,23 +92,54 @@ export class CapaRendimiento {
   private promedioMs = 16;
   private camaraAnterior = new THREE.Vector3();
   private objetivoAnterior = new THREE.Vector3();
+  /** T47 · ajuste en marcha (utils/ajuste-cuadros.ts). `?ajuste=0` lo apaga para medir o comparar. */
+  private readonly ajuste = new AjusteCuadros();
+  private readonly ajustable = typeof location === 'undefined' || new URLSearchParams(location.search).get('ajuste') !== '0';
+  /** `?ajuste=1`: el ajuste actúa aunque `?perf` o `?ritmo=pleno` estén puestos (para medirlo; sin esto las mediciones no lo ejercitan). */
+  private readonly ajusteForzado = typeof location !== 'undefined' && new URLSearchParams(location.search).get('ajuste') === '1';
+  /** momento del cuadro anterior si la cámara ya se movía (0: estaba quieta) */
+  private cuadroAnterior = 0;
+  private moviendo = false;
+
+  /** escalón de calidad vigente (0: la del perfil). En modo fotografía y en grabaciones no se baja nada. */
+  get escalon(): number {
+    return this.ajustable && (this.ajusteForzado || !this.c.ritmoPleno) && !this.c.modoFoto() ? this.ajuste.escalon : 0;
+  }
+
+  private ultimaSombra = 0;
+  /**
+   * Con las sombras pendientes de repintar: ¿se dejan para después? Sí mientras la cámara se mueve en el escalón 3 o más,
+   * pero a lo sumo 2 s (al conducir no para nunca y las sombras quedarían atrás).
+   */
+  pausarSombras(): boolean {
+    const ahora = performance.now();
+    if (this.moviendo && this.escalon >= 3 && ahora - this.ultimaSombra < 2000) return true;
+    this.ultimaSombra = ahora;
+    return false;
+  }
 
   /**
    * Resolución dinámica: si la máquina no da abasto mientras la cámara se mueve, baja la densidad de píxeles
    * hasta que se detiene; en reposo siempre vuelve a la máxima, así la imagen quieta no pierde nitidez.
+   * T47: además mide cada cuadro en movimiento y, si no llega a 30 por segundo, sube un escalón de ajuste.
    */
   ajustarResolucion(ahora: number, dt: number): void {
-    if (this.c.ratioMax <= 1.25) return;
     this.promedioMs += (dt * 1000 - this.promedioMs) * 0.1;
     const moviendo = this.c.camara.position.distanceToSquared(this.camaraAnterior) > 1e-3
       || this.c.controles.target.distanceToSquared(this.objetivoAnterior) > 1e-3;
     this.camaraAnterior.copy(this.c.camara.position);
     this.objetivoAnterior.copy(this.c.controles.target);
+    this.moviendo = moviendo;
+    const activo = this.ajustable && (this.ajusteForzado || !this.c.ritmoPleno) && !this.c.modoFoto();
+    if (moviendo && activo && this.cuadroAnterior) this.ajuste.muestra(ahora - this.cuadroAnterior);
+    this.cuadroAnterior = moviendo ? ahora : 0;
     if (moviendo) {
       this.c.ultimoMovimiento = ahora;
-      if (!this.degradado && this.promedioMs > 20) {
+      const escalon = this.escalon;
+      const ratio = Math.min(this.c.ratioMax, escalon >= 4 ? 0.75 : escalon >= 1 ? 1 : this.promedioMs > 20 ? 1.25 : this.c.ratioMax);
+      if (ratio < this.c.renderer.getPixelRatio()) {
         this.degradado = true;
-        this.c.renderer.setPixelRatio(1.25);
+        this.c.renderer.setPixelRatio(ratio);
       }
     } else if (this.degradado && ahora - this.c.ultimoMovimiento > 250) {
       this.degradado = false;
@@ -165,7 +197,7 @@ export class CapaRendimiento {
       `CPU actualizar ${(p.msActualizar / p.cuadros).toFixed(2)} ms · render ${(p.msRender / p.cuadros).toFixed(2)} ms`,
       `llamadas ${i.render.calls} · triángulos ${(i.render.triangles / 1000).toFixed(0)} k`,
       `geometrías ${i.memory.geometries} · texturas ${i.memory.textures}`,
-      `ratio ${this.c.renderer.getPixelRatio()}${this.degradado ? ' (bajado)' : ''} · mapas de sombra ${(p.sombras / p.acumulado).toFixed(1)}/s`,
+      `perfil ${this.c.perfil.nombre} · escalón ${this.escalon} · ratio ${this.c.renderer.getPixelRatio()}${this.degradado ? ' (bajado)' : ''} · mapas de sombra ${(p.sombras / p.acumulado).toFixed(1)}/s`,
     ].filter(Boolean).join('\n');
     p.acumulado = p.cuadros = p.sombras = p.msActualizar = p.msRender = 0;
   }

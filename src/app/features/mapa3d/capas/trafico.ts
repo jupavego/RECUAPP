@@ -18,7 +18,6 @@ import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
  * dibujan (antes se dibujaban todos: 1,18 M de triángulos en cualquier vista cercana).
  */
 const DISTANCIA_VEHICULO_SIMPLE = 600;
-const LIGERO_FACTOR_TRAFICO = 2;
 /** Desfase lateral (m) del carril de cada auto: en una calzada de un solo sentido, uno de dos carriles de 3,5 m. */
 const CARRILES_UNICO = [-1.75, 1.75];
 /** En una vía de doble sentido, el auto va por el centro de su carril derecho. */
@@ -102,7 +101,7 @@ interface Peaton { ancla?: boolean; arista: number; s: number; i: number; dir: 1
 export type EntornoTrafico = Pick<Mapa3dComponent,
   'aX' | 'aZ' | 'alzado' | 'autos' | 'autosRed' | 'camara' | 'capaCamara' | 'capaRedes' | 'capaVias' | 'conduciendo' | 
   'controles' | 'desdeDeltas' | 'elementosFlujo' | 'enCapa' | 'flota' | 'flotaSimple' | 'geoAutos' | 'geoGente' | 
-  'grupoFlujo' | 'idEn' | 'lat0' | 'ligero' | 'lon0' | 'mLat' | 'mLon' | 'mallasGente' | 'matAutos' | 'matGente' | 
+  'grupoFlujo' | 'idEn' | 'lat0' | 'lon0' | 'perfil' | 'mLat' | 'mLon' | 'mallasGente' | 'matAutos' | 'matGente' | 
   'pesoBorde' | 'piezas' | 'rasante' | 'sitios' | 'viasMeta'>;
 
 /**
@@ -300,7 +299,7 @@ export class CapaTrafico {
       let veredales = 0;
       for (let i = 0; i < d.x.length; i += 4) if (this.esRural(d.x[i], d.z[i])) veredales++;
       const rural = veredales / Math.ceil(d.x.length / 4) > 0.7;
-      const n = Math.max(1, Math.round(d.largo / (TRAFICO_ESPACIO * (this.c.ligero ? LIGERO_FACTOR_TRAFICO : 1))));
+      const n = Math.max(1, Math.round(d.largo / (TRAFICO_ESPACIO * this.c.perfil.factorTrafico)));
       for (let a = 0; a < n; a++) {
         const tipo = elegir(true, rural);
         this.c.autos.push({
@@ -313,7 +312,7 @@ export class CapaTrafico {
     this.viasPermitidas = FLOTA.map((_, t) => this.aristas.flatMap((e, i) => this.admite(t, e) ? [i] : []));
     // en el pueblo, autos repartidos por las aristas según su largo
     const total = this.aristas.reduce((t, e) => t + e.largo, 0);
-    const nRed = Math.round(total / (TRAFICO_ESPACIO_PUEBLO * (this.c.ligero ? LIGERO_FACTOR_TRAFICO : 1)));
+    const nRed = Math.round(total / (TRAFICO_ESPACIO_PUEBLO * this.c.perfil.factorTrafico));
     const acumulado: number[] = [];
     this.aristas.reduce((t, e, i) => (acumulado[i] = t + e.largo), 0);
     for (let a = 0; a < nRed; a++) {
@@ -415,7 +414,7 @@ export class CapaTrafico {
     const acumulado: number[] = [];
     aceras.reduce((t, i, k) => (acumulado[k] = t + this.aristas[i].largo), 0);
     const porTipo = GENTE.map(() => 0);
-    for (let a = 0, n = Math.min(GENTE_MAX, Math.round(total / (GENTE_ESPACIO * (this.c.ligero ? LIGERO_FACTOR_TRAFICO : 1)))); a < n; a++) {
+    for (let a = 0, n = Math.min(GENTE_MAX, Math.round(total / (GENTE_ESPACIO * this.c.perfil.factorTrafico))); a < n; a++) {
       const q = rnd() * total;
       const arista = aceras[Math.max(0, acumulado.findIndex(c => c >= q))];
       const e = this.aristas[arista];

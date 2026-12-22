@@ -57,7 +57,6 @@ const ZOCALO_MIN = 0.4;
 const SOTANO_MIN = 2.4;
 /** Cuánto puede quedar el piso de una casa sobre el punto más alto de su huella (m en pantalla; una acera con bordillo da ~0,4). */
 const TOPE_PISO_SOBRE_TERRENO = 1.5;
-const LIGERO_DISTANCIA_FACHADA = 400;
 /** fachadas detalladas: lado (m) de la tesela, distancia de la cámara a la que se dibujan, ancho de un hueco y lado mínimo */
 const TESELA_FACHADA = 400;
 const DISTANCIA_FACHADA = 900;
@@ -117,7 +116,7 @@ export type EntornoEdificios = Pick<Mapa3dComponent,
   'aX' | 'aZ' | 'acolchar' | 'alto' | 'alturaEn' | 'alturaSuelo' | 'alzado' | 'ambiente' | 'ancho' | 'atlasFachadas' | 
   'avanzar' | 'cajasViv' | 'camara' | 'capaAmbiente' | 'capaEquipamientos' | 'capaFichas' | 'capaVias' | 'capas' | 
   'capasEdificios' | 'ceder' | 'claveTesela' | 'datosPorVereda' | 'desdeDeltas' | 'destruido' | 'edificiosBase' | 
-  'enCapa' | 'equipamientos' | 'fabricas' | 'huellasSub' | 'idEn' | 'lat0' | 'ligero' | 'lon0' | 'mLat' | 'mLon' | 
+  'enCapa' | 'equipamientos' | 'fabricas' | 'huellasSub' | 'idEn' | 'lat0' | 'ligero' | 'lon0' | 'mLat' | 'mLon' | 'perfil' | 
   'mallasCercas' | 'mallasEdificios' | 'mallasFachadas' | 'matCercas' | 'matFachadas' | 'matTejado' | 'pesoBorde' | 
   'piezas' | 'poblacion' | 'progreso' | 'rasante' | 'registrarCapa' | 'sitios' | 'tanques' | 'texCercas' | 'uAtlasNoche' | 
   'uVentanas'>;
@@ -915,7 +914,7 @@ export class CapaEdificios {
   actualizarFachadas(): void {
     // corre en cada cuadro: distancia al cuadrado y sin Math.hypot de 3 argumentos, que reservaba memoria en cada llamada
     const cam = this.c.camara.position, cx = cam.x, cy = cam.y, cz = cam.z;
-    const lim = this.c.ligero ? LIGERO_DISTANCIA_FACHADA : DISTANCIA_FACHADA, lim2 = lim * lim;
+    const lim = this.c.perfil.distanciaFachada ?? DISTANCIA_FACHADA, lim2 = lim * lim;
     const fachadas = this.c.mallasFachadas;
     for (let i = 0; i < fachadas.length; i++) {
       const f = fachadas[i], c = f.centro;

@@ -62,6 +62,7 @@ import { AnaliticaService } from '../../../../core/services/analitica.service';
 import { CapaAislamiento } from '../../capas/aislamiento';
 import { CapaFichas } from '../../capas/fichas';
 import { CapaRendimiento } from '../../capas/rendimiento';
+import { CLAVE_CONTEXTO_PERDIDO, detectarPerfil } from '../../utils/perfil-equipo';
 import { CapaTeselas3d } from '../../capas/teselas3d';
 
 /** Municipio de la prueba de concepto (mismo id que en public/data/mapa). */
@@ -80,23 +81,6 @@ const RAMPA_BORDE = 30;
 const CODIGO_DANE = '05308';
 const ANIO_INICIAL = 2025;
 
-/**
- * Modo ligero (T15) para teléfonos y equipos modestos: densidad de píxeles hasta LIGERO_RATIO_MAX, árboles siempre en la
- * versión simple y uno de cada LIGERO_PASO_BOSQUE del bosque (los urbanos todos), sin cercas (ni se descargan), fachadas
- * detalladas solo a menos de LIGERO_DISTANCIA_FACHADA (más lejos, la pared lisa con su color), la mitad de autos y de gente,
- * y mapa de sombras de 2048.
- * Nada de lo ubicado cambia de sitio.
- */
-const LIGERO_RATIO_MAX = 1.5;
-/** Equipo modesto: `navigator.deviceMemory` ≤ 4 GB o puntero táctil. `?ligero=1` o `?ligero=0` lo fuerzan para probar. */
-function detectarLigero(): boolean {
-  if (typeof location === 'undefined' || typeof navigator === 'undefined') return false;
-  const pedido = new URLSearchParams(location.search).get('ligero');
-  if (pedido === '1') return true;
-  if (pedido === '0') return false;
-  const memoria = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-  return (memoria !== undefined && memoria <= 4) || matchMedia('(pointer: coarse)').matches;
-}
 /**
  * Suelta la memoria de GPU de todo lo que cuelga de `raiz`: cada geometría, material y textura (las de los mapas del
  * material y las que van en uniforms de un ShaderMaterial), una sola vez aunque se compartan.
@@ -425,8 +409,13 @@ export class Mapa3dComponent implements AfterViewInit {
    */
   ritmoPleno = typeof location !== 'undefined'
     && (['perf', 'capas'].some(k => new URLSearchParams(location.search).has(k)) || new URLSearchParams(location.search).get('ritmo') === 'pleno');
-  /** Modo ligero para teléfonos y equipos modestos (T15, ver detectarLigero); se decide una vez al abrir el mapa. */
-  readonly ligero = detectarLigero();
+  /** T47 · Presupuesto según el equipo (utils/perfil-equipo.ts); se decide una vez al abrir el mapa. */
+  readonly perfil = detectarPerfil();
+  /**
+   * Modo ligero (T15, perfiles `medio` y `bajo`): árboles siempre en la versión simple, bosque más ralo, sin cercas (ni se
+   * descargan), fachadas detalladas solo de cerca, menos autos y gente. Nada de lo ubicado cambia de sitio.
+   */
+  readonly ligero = this.perfil.nombre !== 'alto';
   private proximoCuadro = 0;
   private lienzoVisible = true;
   private camaraRitmo = new THREE.Vector3();
@@ -1393,10 +1382,10 @@ export class Mapa3dComponent implements AfterViewInit {
 
   private iniciarRender(): void {
     const el = this.lienzo.nativeElement;
-    this.ratioMax = Math.min(window.devicePixelRatio, this.ligero ? LIGERO_RATIO_MAX : 2);
+    this.ratioMax = Math.min(window.devicePixelRatio, this.perfil.ratioMax);
     // con densidad ≥ 1,5 los píxeles ya son tan finos que el suavizado por hardware (MSAA) casi no se nota y
     // multiplica la memoria y el ancho de banda de cada cuadro; solo se pide en pantallas de densidad baja
-    this.renderer = new THREE.WebGLRenderer({ antialias: this.ratioMax < 1.5, alpha: true });
+    this.renderer = new THREE.WebGLRenderer({ antialias: this.perfil.suavizado ?? this.ratioMax < 1.5, alpha: true });
     this.renderer.setPixelRatio(this.ratioMax);
     this.renderer.setSize(el.clientWidth, el.clientHeight);
     this.renderer.shadowMap.enabled = true;
@@ -1414,6 +1403,8 @@ export class Mapa3dComponent implements AfterViewInit {
       ev.preventDefault();
       if (this.destruido) return;
       cancelAnimationFrame(this.animacion);
+      // T47: al volver a cargar en esta pestaña se abre con el perfil más liviano
+      try { sessionStorage.setItem(CLAVE_CONTEXTO_PERDIDO, '1'); } catch { /* almacenamiento bloqueado */ }
       this.zona.run(() => this.contextoPerdido.set(true));
       setTimeout(() => this.btnRecargar?.nativeElement.focus());
     };
@@ -1875,8 +1866,9 @@ export class Mapa3dComponent implements AfterViewInit {
   /** Repinta el mapa de sombras solo si hace falta; la malla fina del relieve se sustituye por la gruesa. */
   private renderizar(): void {
     this.capaCielo.pintarNubes();
-    const repintar = this.sombraSucia;
-    this.sombraSucia = false;
+    // T47: si no da abasto, las sombras no se repintan mientras la cámara se mueve (quedan pendientes para al parar)
+    const repintar = this.sombraSucia && !this.capaRendimiento.pausarSombras();
+    if (repintar) this.sombraSucia = false;
     this.renderer.shadowMap.needsUpdate = repintar;
     if (this.sombraTerreno) this.sombraTerreno.visible = repintar;
     if (this.sombraCantera) this.sombraCantera.visible = repintar;
