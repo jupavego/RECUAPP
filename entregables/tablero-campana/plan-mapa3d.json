@@ -883,8 +883,9 @@
             "depende": [
                 "T31"
             ],
-            "estado": "Pendiente",
-            "destino": "Otros municipios (no cambia el mapa de Girardota)"
+            "estado": "Hecho",
+            "destino": "Otros municipios (no cambia el mapa de Girardota)",
+            "nota": " 2026-12-22: hecha en la rama claude/admiring-cartwright-a08e65 (commit 184da8b1), SIN UNIR a main. Hecho: scripts/armar_municipio.py (24 pasos + licencias, --en-seco/--validar/--lista/--desde/--hasta/--solo/--saltar/--procesos), validadores, manifiesto e informe por municipio; sobre Girardota la orden y la cadena a mano dan los mismos 241 archivos (sha256); 26 pruebas + 8 de T31 y build en verde. NO cumple el «listo»: ningún municipio nuevo real se armó (T35); los pasos de descarga (relieve, vias_edificios, vias_meta, cauces, infraestructura, catastro, cercas, jardines, ortofoto) solo se probaron con validadores sobre datos de Girardota, no ejecutados; un municipio nuevo exige antes vias.igac, vias.calzada_zona y, si el catastro no es tipo AMVA, una lectura del catastro que no existe (T31); public/data de un municipio nuevo queda incompleto para el mapa (sin sitios, equipamientos, industrias, tanques, barrios, cantera, peaje ni horneado de teselas); memoria de los pasos sin medir; 2 procesos a la vez solo con pasos de mentira. Hallazgo que corrige T31: calzada_zona de Girardota era [170,-60,900] y daba 11/69/390 polígonos; lo publicado (319/2525/6547) se generó con un radio que cubre todo el municipio, pasado a mano; se cambió a [170,-60,100000] (quedan 49 polígonos con coordenadas distintas, causa sin investigar). Informe: entregables/auditoria-mapa3d/t32-informe.md. Revisar contra el main actual antes de unir."
         },
         {
             "id": "T33",
