@@ -8,7 +8,7 @@
 export const ESCALON_MAX = 4;
 /** muestras por decisión (~0,8 s a 30 cuadros por segundo) */
 const VENTANA = 24;
-/** mediana (ms) por encima de la cual no se llega a 30 cuadros (33,3 ms en una pantalla de 60 Hz, con holgura) */
+/** el cuadro (ms) que 7 de cada 10 cuadros no pasan: por encima no se llega a 30 por segundo (33,3 ms en 60 Hz, con holgura) */
 const LENTO_MS = 36;
 /** mediana (ms) por debajo de la cual va sobrado (60 cuadros) */
 const HOLGADO_MS = 19;
@@ -27,7 +27,7 @@ export class AjusteCuadros {
 
   /**
    * Un cuadro dibujado `ms` después del anterior, los dos con la cámara en movimiento. Devuelve true si cambió el escalón.
-   * Un tirón suelto (una tesela que llega, un sombreador que se compila) no pesa: se decide con la mediana.
+   * Un tirón suelto (una tesela que llega, un sombreador que se compila) no pesa: se decide con el percentil 70 de la ventana.
    */
   muestra(ms: number): boolean {
     if (this.descartar > 0) { this.descartar--; return false; }
@@ -35,9 +35,10 @@ export class AjusteCuadros {
     if (this.muestras.length < VENTANA) return false;
     const orden = this.muestras.sort((a, b) => a - b);
     const mediana = (orden[VENTANA / 2 - 1] + orden[VENTANA / 2]) / 2;
+    const p70 = orden[Math.floor(VENTANA * 0.7)];
     this.muestras = [];
     this.desdeSubida++;
-    if (mediana > LENTO_MS) {
+    if (p70 > LENTO_MS) {
       this.holgadas = 0;
       if (this.desdeSubida <= 3) this.piso = Math.min(ESCALON_MAX, this.escalon + 1);
       this.desdeSubida = Infinity;
