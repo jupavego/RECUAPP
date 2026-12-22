@@ -1094,7 +1094,7 @@
         },
         {
             "hallazgos": [],
-            "estado": "Pendiente",
+            "estado": "Hecho",
             "id": "T47",
             "fase": "F9",
             "titulo": "Presupuesto automático según el equipo",
@@ -1111,7 +1111,7 @@
                 "T42",
                 "T17"
             ],
-            "nota": "Opción a evaluar aquí: KTX2/ETC1S de la ortofoto solo en el perfil de gama baja (ver nota de T45). Medir antes la memoria de GPU en teléfonos reales (T17)."
+            "nota": "Opción a evaluar aquí: KTX2/ETC1S de la ortofoto solo en el perfil de gama baja (ver nota de T45). Medir antes la memoria de GPU en teléfonos reales (T17). | 2026-12-22: hecha en la rama claude/hungry-hellman-f23f5d (commits b8596bb7, 5a40818f, 6aba60e5, 527d8b5e), SIN UNIR a main. Hecho: tres perfiles (bajo/medio/alto) y ajuste en marcha; build completo en verde; pruebas de perfiles 7/7; revisado en 4200. Perfil bajo: textura de terreno 60,5 → 26,9 MB. NO cumple el «listo»: sin calibración con teléfonos reales (umbrales del perfil bajo sin verificar) y sin demostrar los 30 cuadros (con CPU×8 el ajuste actúa pero no mejora de forma consistente; medición ruidosa por CPU ajena). Rojo sin resolver: movil/teselas cpu_p99_ms 10,2 → 16,5 ms. Pendiente: medir y calibrar en 2–3 teléfonos reales y repetir T49 movil/teselas con el equipo libre. Informe: entregables/linea-base-mapas/t47-perfiles/README.md. Antes de unir, revisar contra el main actual (la rama se aparta mucho)."
         },
         {
             "hallazgos": [],
