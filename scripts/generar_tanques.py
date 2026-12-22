@@ -21,7 +21,8 @@ from shapely import transform
 from shapely.geometry import shape
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 SALIDA = RAIZ / f'public/data/mapa3d/tanques-{MUNICIPIO}.json'
 CENTRO_PX, CENTRO_LL, M_PX = (761, 490), (6.3834887, -75.4559916), 0.556
 DESPLAZAR = (70.0, -76.0)       # m (este, norte): calibrado con las esquinas de las bodegas del Parque Industrial del Norte (catastro)

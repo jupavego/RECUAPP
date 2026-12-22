@@ -14,6 +14,8 @@ from shapely.ops import transform, unary_union
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / 'public/data/mapa3d'
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+ID_MUNICIPIO = municipio.desde_argv().id
 BUFFER_M = 15           # un tramo de Overture se considera ya presente en OSM si queda a menos de esto
 LARGO_MINIMO_M = 40
 K = 100000
@@ -31,7 +33,7 @@ def lineas(g):
 
 
 def leer_osm():
-    d = json.loads((DATOS / 'vias-49.json').read_text(encoding='utf-8'))
+    d = json.loads((DATOS / f'vias-{ID_MUNICIPIO}.json').read_text(encoding='utf-8'))
     k, sal = d['k'], []
     for v in d['v']:
         x, y, pts = v[1], v[2], [(v[1] / k, v[2] / k)]
@@ -43,7 +45,7 @@ def leer_osm():
 
 
 def main():
-    relieve = json.loads((DATOS / 'relieve-49.json').read_text(encoding='utf-8'))
+    relieve = json.loads((DATOS / f'relieve-{ID_MUNICIPIO}.json').read_text(encoding='utf-8'))
     o, s, e, n = relieve['bbox']
     with tempfile.TemporaryDirectory() as tmp:
         bruto = Path(tmp) / 'segmentos.geojson'
@@ -69,7 +71,7 @@ def main():
             salida.append(fila)
             km['otra_fuente' if otra else 'solo_osm_reciente'] += t.length / 1000
     resumen = {'tramos': len(salida), 'km_otra_fuente': round(km['otra_fuente'], 1), 'km_osm_posterior': round(km['solo_osm_reciente'], 1)}
-    (DATOS / 'red-vial-49-overture.json').write_text(json.dumps({'k': K, 'o': salida, 'resumen': resumen}, separators=(',', ':')), encoding='utf-8')
+    (DATOS / f'red-vial-{ID_MUNICIPIO}-overture.json').write_text(json.dumps({'k': K, 'o': salida, 'resumen': resumen}, separators=(',', ':')), encoding='utf-8')
     print(resumen)
 
 

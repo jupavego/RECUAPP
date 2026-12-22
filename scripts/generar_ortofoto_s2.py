@@ -51,8 +51,8 @@ from rasterio.warp import transform_bounds, reproject
 from PIL import Image, ImageFilter
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
 STAC = 'https://earth-search.aws.element84.com/v1'
-UTM = CRS.from_epsg(32618)  # Girardota y casi toda Antioquia occidental/central: zona 18N. Ver --epsg.
 RES = 10.0
 MALAS_SCL = {0, 1, 3, 8, 9, 10}  # sin dato, saturado, sombra de nube, nube media, nube alta, cirro
 NUBE_SCL = {8, 9, 10}
@@ -68,19 +68,19 @@ os.environ.setdefault('VSI_CACHE', 'TRUE')
 
 def args():
     p = argparse.ArgumentParser()
-    p.add_argument('municipio', nargs='?', type=int, default=49)
+    p.add_argument('municipio', nargs='?', default=municipio.DEFECTO, help='código DANE o número del municipio (scripts/municipios/)')
     p.add_argument('--recuadro', nargs=4, type=float, metavar=('OESTE', 'SUR', 'ESTE', 'NORTE'))
-    p.add_argument('--ancho', type=int, default=3072)
+    p.add_argument('--ancho', type=int, help='por defecto el de la configuración del municipio (ortofoto.ancho)')
     p.add_argument('--salida')
-    p.add_argument('--desde', default='2025-01-01')
-    p.add_argument('--hasta', default='2026-12-10')
+    p.add_argument('--desde', help='por defecto el de la configuración del municipio (ortofoto.desde)')
+    p.add_argument('--hasta', help='por defecto el de la configuración del municipio (ortofoto.hasta)')
     p.add_argument('--nube-escena', type=float, default=60, help='%% máximo de nube de la escena completa')
     p.add_argument('--max-escenas', type=int, default=36)
     p.add_argument('--percentil', type=float, default=35,
                    help='percentil por píxel (50 = mediana; 30-40 quita la bruma fina que la SCL no marca)')
     p.add_argument('--min-despejado', type=float, default=0.15, help='fracción mínima despejada del recuadro')
     p.add_argument('--margen-nube', type=int, default=3, help='píxeles de 10 m que se crece la máscara de nube')
-    p.add_argument('--epsg', type=int, default=32618)
+    p.add_argument('--epsg', type=int, help='por defecto el de la configuración del municipio (ortofoto.epsg; 32618 = zona 18N)')
     p.add_argument('--hilos', type=int, default=6, help='lecturas HTTP simultáneas (no son procesos)')
     p.add_argument('--cache', default=str(Path(tempfile.gettempdir()) / 'recuapp-ortofoto-s2'))
     p.add_argument('--solo-color', action='store_true', help='usar la mediana ya guardada en la caché')
@@ -112,7 +112,13 @@ def args():
                    help='calidad JPG; 76 deja la imagen en ~1,5 MB sin pérdida visible frente a 88')
     p.add_argument('--manifiesto', help='ruta del JSON con escenas, fechas y parámetros (por defecto junto a la salida, '
                                         'o entregables/ortofoto-s2/ si la salida está en public/)')
-    return p.parse_args()
+    a = p.parse_args()
+    M = municipio.cargar(a.municipio)
+    a.municipio = M.id
+    for k in ('ancho', 'desde', 'hasta', 'epsg'):
+        if getattr(a, k) is None:
+            setattr(a, k, M.ortofoto[k])
+    return a
 
 
 def crecer(mascara, n):

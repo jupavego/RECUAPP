@@ -21,7 +21,8 @@ from shapely.ops import unary_union
 
 RAIZ = Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-MUNICIPIO = int(args[0]) if args else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 SALIDA = sys.argv[sys.argv.index('--salida') + 1] if '--salida' in sys.argv else None
 DATOS = RAIZ / 'public/data/mapa3d'
 

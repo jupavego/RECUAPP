@@ -34,7 +34,8 @@ from scipy.sparse import coo_matrix, vstack, identity, csr_matrix
 from scipy.sparse.linalg import lsqr
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 DATOS = RAIZ / 'public/data/mapa3d'
 ASENT = RAIZ / 'insumos/asentamiento'
 PASO = 4.0            # m entre muestras del eje

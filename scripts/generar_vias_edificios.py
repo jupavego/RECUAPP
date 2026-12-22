@@ -16,7 +16,9 @@ import json, math, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+M = municipio.desde_argv()
+MUNICIPIO = M.id
 K = 100000
 TOLERANCIA = 1.0          # m, simplificación de las huellas
 AREA_MINIMA = 15          # m², se descartan casetas y ruido
@@ -27,14 +29,14 @@ CLASES = {
     'residential': 1, 'unclassified': 1, 'service': 1, 'living_street': 1,
     'track': 2, 'footway': 2, 'path': 2, 'steps': 2, 'bridleway': 2, 'cycleway': 2, 'pedestrian': 2,
 }
-# vías de OSM que no son calle (circulación interna de la cancha junto a la quebrada La Ferrería, en Girardota)
-IDS_EXCLUIDOS = {1082917732, 1082917733, 1175551339, 1175551340}
+# vías de OSM que no son calle (en Girardota, circulación interna de la cancha junto a la quebrada La Ferrería): vias.osm_ids_excluidos
+IDS_EXCLUIDOS = set(M.vias['osm_ids_excluidos'])
 SERVICIO_DESCARTADO = {'parking_aisle', 'driveway', 'drive-through', 'emergency_access'}
 
 # Huecos de OSM que dejan un camino sin tocar la vía a la que llega: el extremo del camino (x, y en enteros de grado × K) se
 # lleva al vértice de la vía. Se aplica solo si ese extremo sigue ahí tras bajar los datos (si OSM ya lo corrigió, no hace nada).
-# E R La Holanda (Girardota): el sendero de la escuela terminaba a 6,6 m de la vía local y sus 49 nodos quedaban aislados.
-UNIONES = [((-7548036, 640433), (-7548035, 640439))]
+# (En Girardota, E R La Holanda: el sendero de la escuela terminaba a 6,6 m de la vía local y sus 49 nodos quedaban aislados.) vias.uniones
+UNIONES = [(tuple(a), tuple(b)) for a, b in M.vias['uniones']]
 
 relieve = json.loads((RAIZ / f'public/data/mapa3d/relieve-{MUNICIPIO}.json').read_text(encoding='utf-8'))
 oeste, sur, este, norte = relieve['bbox']

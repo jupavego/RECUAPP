@@ -44,19 +44,25 @@ from shapely.ops import unary_union
 
 RAIZ = Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-MUNICIPIO = int(args[0]) if args else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+M = municipio.desde_argv()
+MUNICIPIO = M.id
 REFRESCAR = '--refrescar' in sys.argv
-SERVICIO = 'https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer'
-CAPAS = {'urbanas': 4, 'rurales': 5}
-CAMPOS = 'PK_PREDIOS,USO,NO_PISOS,TIPO,NO_CONVENC,NO_SOTANOS'
-PISCINA = '020'           # NO_CONVENC de las piscinas (de 13 a 60 m², casi todas en fincas de recreo)
+# T31: la fuente del catastro y sus códigos salen de scripts/municipios/<DANE>.json (catastro). Con tipo «overture» (sin catastro) no se
+# baja nada: todo el municipio queda con las huellas de edificios-<id>.json (sin pisos ni uso) y sin piscinas, canchas ni parcelas.
+CAT = M.catastro_arcgis()
+SERVICIO = CAT['servicio'] if CAT else None
+CAPAS = dict(CAT['capas']) if CAT else {}
+F = CAT['campos'] if CAT else {}      # nombre de cada campo en el servicio
+CAMPOS = ','.join(F[k] for k in ('predio', 'uso', 'pisos', 'tipo', 'no_convencional', 'sotanos')) if CAT else ''
+PISCINA = CAT['codigos']['piscina'] if CAT else None   # NO_CONVENC de las piscinas (de 13 a 60 m², casi todas en fincas de recreo)
 AREA_MIN_PISCINA = 4      # m²
 SALIDA_PISCINAS = RAIZ / f'public/data/mapa3d/piscinas-{MUNICIPIO}.json'
-CANCHA = '077'            # NO_CONVENC de las canchas y placas deportivas (casi todas de ~30 × 18 m; las del INDER, de 6.000 m²)
+CANCHA = CAT['codigos']['cancha'] if CAT else None            # NO_CONVENC de las canchas y placas deportivas (casi todas de ~30 × 18 m; las del INDER, de 6.000 m²)
 AREA_GRAMA = 2000         # m²: desde aquí es un campo de fútbol de grama, no una placa
 # La mayoría de las canchas son abiertas (revisadas en la foto satelital, 2026-12-01: 12 de 15). Las que tienen techo, por un punto
 # dentro de ellas; el catastro no lo distingue (todas traen 1 piso).
-CANCHAS_CUBIERTAS = [(6.378671, -75.443635), (6.375174, -75.444422), (6.376022, -75.447863)]
+CANCHAS_CUBIERTAS = [tuple(c) for c in CAT['canchas_cubiertas']] if CAT else []
 SALIDA_CANCHAS = RAIZ / f'public/data/mapa3d/canchas-{MUNICIPIO}.json'
 CRUDO = RAIZ / 'insumos/catastro'
 SALIDA = RAIZ / f'public/data/mapa3d/catastro-{MUNICIPIO}.json'
@@ -64,14 +70,14 @@ K = 1_000_000
 ALTO_PISO = 3.0           # m
 MAX_PISOS = 15            # el catastro trae algún registro de 19-20 pisos que es un error
 AREA_MINIMA = 10          # m²
-LOTE = 'L'                # TIPO de los lotes de parcelación (vienen con 0 pisos): no son construcciones
+LOTE = CAT['codigos']['lote'] if CAT else None                # TIPO de los lotes de parcelación (vienen con 0 pisos): no son construcciones
 SALIDA_PARCELAS = RAIZ / f'public/data/mapa3d/parcelas-{MUNICIPIO}.json'
 CELDA_COBERTURA = 250     # m, celda con al menos MIN_COBERTURA construcciones del catastro = zona cubierta
 MIN_COBERTURA = 2
 SIMPLIFICAR = 0.35        # m
 TRASLAPE_MINIMO = 2        # m², traslapes menores se ignoran
 UNIR = 0.1                # m, huellas del mismo predio a menos de esto se funden
-USOS = {'C': 1, 'I': 2}
+USOS = CAT['codigos']['usos'] if CAT else {}
 MODULOS_MINIMOS = 3       # huellas de un predio que, con área mediana de AREA_MODULO m² o más, se dejan como módulos sueltos (bodegas en hilera)
 AREA_MODULO = 150
 
@@ -151,19 +157,19 @@ for nombre, capa in CAPAS.items():
             continue
         p = f['properties']
         # el catastro urbano las trae con 0 pisos y el rural con 1; la única 020 de 2 pisos (95 m²) es un edificio y se queda
-        if (p.get('NO_CONVENC') or '').strip() == PISCINA and (p.get('NO_PISOS') or 0) <= 1:
-            piscinas[p['PK_PREDIOS']].append(make_valid(a_metros(shape(f['geometry']))))
+        if (p.get(F['no_convencional']) or '').strip() == PISCINA and (p.get(F['pisos']) or 0) <= 1:
+            piscinas[p[F['predio']]].append(make_valid(a_metros(shape(f['geometry']))))
             continue
-        if (p.get('NO_CONVENC') or '').strip() == CANCHA:
+        if (p.get(F['no_convencional']) or '').strip() == CANCHA:
             canchas.append(make_valid(a_metros(shape(f['geometry']))))
             continue
-        if (p.get('TIPO') or '').strip() == LOTE and not p.get('NO_PISOS'):
+        if (p.get(F['tipo']) or '').strip() == LOTE and not p.get(F['pisos']):
             lotes.append(make_valid(a_metros(shape(f['geometry']))))
             continue
-        pisos = min(max(int(p.get('NO_PISOS') or 1), 1), MAX_PISOS)
-        clave = (p['PK_PREDIOS'], pisos, USOS.get(p.get('USO'), 0))
+        pisos = min(max(int(p.get(F['pisos']) or 1), 1), MAX_PISOS)
+        clave = (p[F['predio']], pisos, USOS.get(p.get(F['uso']), 0))
         grupos[clave].append(make_valid(a_metros(shape(f['geometry']))))
-        sotanos[clave] = max(sotanos.get(clave, 0), min(int(p.get('NO_SOTANOS') or 0), 2))
+        sotanos[clave] = max(sotanos.get(clave, 0), min(int(p.get(F['sotanos']) or 0), 2))
     for clave, gs in grupos.items():
         _, pisos, uso = clave
         # una hilera de bodegas de un mismo predio (parque industrial en propiedad horizontal) se queda en módulos, uno al lado del otro
@@ -214,7 +220,7 @@ def centro_delta(a, k):
 # Urbanizaciones en propiedad horizontal que el catastro no trae como construcciones (Llano Azul, junto a la unidad deportiva). Ahí no se
 # toman las huellas de Overture/OSM (agrupan las hileras en bloques informes): se arman los bloques de casas adosadas de 2 pisos a ambos lados
 # de las calles locales de la zona, como en la imagen satelital. (oeste, este, sur, norte) en grados.
-ZONAS_URBANIZACION = [(-75.4513, -75.4486, 6.3705, 6.3727)]
+ZONAS_URBANIZACION = [tuple(z) for z in CAT['zonas_urbanizacion']] if CAT else []
 ANCHO_VIA = [34, 13, 6]    # m, ancho con que el mapa dibuja las vías de cada clase (ANCHO_VIA en mapa3d.component.ts)
 RETIRO, FONDO_CASA = 3.0, 10.0
 LARGO_BLOQUE, PASAJE = (28, 44), (4, 6)   # m: largo de un bloque de casas adosadas y pasaje entre bloques

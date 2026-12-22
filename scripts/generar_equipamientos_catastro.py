@@ -35,7 +35,8 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 CRUDO = RAIZ / 'insumos/catastro'
 SALIDA = RAIZ / f'public/data/mapa3d/equipamientos-catastro-{MUNICIPIO}.json'
 INFORME = CRUDO / f'equipamientos-informe-{MUNICIPIO}.json'

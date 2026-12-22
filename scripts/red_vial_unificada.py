@@ -148,14 +148,14 @@ def main():
 
     for k, f in enumerate(feats):
         f['properties']['id'] = f'u-{k}'
-    (R.SALIDA / 'red-vial-49-unificada.geojson').write_text(
+    (R.SALIDA / f'red-vial-{R.ID_MUNICIPIO}-unificada.geojson').write_text(
         json.dumps({'type': 'FeatureCollection', 'features': feats}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     informe = {'tramos': len(feats), 'km_total': round(sum(km.values()), 1),
                'km_con_atributos_igac': round(sum(v for (f, _), v in km.items() if f == 'igac+osm'), 1),
                'km_base_3d': round(sum(g.length for _, g in base) / 1000, 1),
                'km_igac_agregado_sin_par': round(sum(v for (f, _), v in km.items() if f == 'igac'), 1),
                'km_por_fuente_y_estado': {f'{a}|{b}': round(v, 1) for (a, b), v in sorted(km.items())}}
-    (R.SALIDA / 'red-vial-49-unificada-informe.json').write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding='utf-8')
+    (R.SALIDA / f'red-vial-{R.ID_MUNICIPIO}-unificada-informe.json').write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(informe, ensure_ascii=False, indent=1))
 
 

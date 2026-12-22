@@ -17,7 +17,8 @@ import json, math, statistics, sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 PISOS_MAX = 7
 RADIO = 40          # m
 ALTO_PISO = 3.0     # m, el mismo de generar_catastro_3d.py

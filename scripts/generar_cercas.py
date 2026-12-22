@@ -30,8 +30,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from corredores_viales import calzadas, marco  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 49
-SERVICIO = 'https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer'
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
+_CAT = municipio.cargar(MUNICIPIO).catastro_arcgis()
+if not _CAT:
+    sys.exit('Este municipio no tiene catastro por servicio ArcGIS (scripts/municipios/): no hay cercas ni jardines por catastro')
+SERVICIO = _CAT['servicio']
 CRUDO = RAIZ / 'insumos/catastro'
 SALIDA = RAIZ / f'public/data/mapa3d/cercas-{MUNICIPIO}.json'
 K = 1_000_000

@@ -38,7 +38,9 @@ from shapely.geometry import Polygon, LineString, Point, MultiPolygon
 
 t0 = time.time()
 RAIZ = Path(__file__).resolve().parent.parent
-MUNICIPIO = int(sys.argv[1]) if len(sys.argv) > 1 else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+M = municipio.desde_argv()
+MUNICIPIO = M.id
 DATOS = RAIZ / 'public/data/mapa3d'
 
 RADIO = 5.0            # m: radio del bordillo curvo de las esquinas (cierre morfológico)
@@ -48,7 +50,11 @@ CORTE_MAX = 30.0       # m: lo más que se recorta la cinta de una vía en un cr
 CUBIERTO = 0.97        # fracción de la sección cubierta por las otras vías para seguir recortando
 LEVANTE_MAX = 0.3      # m: una vía levantada más que esto (rampa de un paso a desnivel) sigue como cinta
 # zona de la unión: (x, z) del modelo del mapa 3D y radio (m); fuera de ella las vías siguen como cintas con cruces propios
-ZONA = (170.0, -60.0, float(sys.argv[2]) if len(sys.argv) > 2 else 900.0)
+# T31: vias.calzada_zona de scripts/municipios/<DANE>.json; el radio se puede cambiar con el segundo argumento sin «--»
+_pos = [a for a in sys.argv[1:] if not a.startswith('--')]
+if not M.vias['calzada_zona']:
+    sys.exit(f'{M.nombre}: falta vias.calzada_zona [x, z, radio_m] en scripts/municipios/{M.dane}.json (centro del casco urbano en el modelo del mapa)')
+ZONA = (float(M.vias['calzada_zona'][0]), float(M.vias['calzada_zona'][1]), float(_pos[1]) if len(_pos) > 1 else float(M.vias['calzada_zona'][2]))
 Q = 4                  # segmentos por cuarto de círculo en los buffers
 
 ras = json.loads((DATOS / f'rasante-{MUNICIPIO}.json').read_text(encoding='utf-8'))

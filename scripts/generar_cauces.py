@@ -32,7 +32,8 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-MUNICIPIO = int(args[0]) if args else 49
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import municipio
+MUNICIPIO = municipio.desde_argv().id
 CACHE = Path(sys.argv[sys.argv.index('--cache') + 1]) if '--cache' in sys.argv else None
 IGAC = Path(sys.argv[sys.argv.index('--igac') + 1]) if '--igac' in sys.argv else None
 K = 100000
