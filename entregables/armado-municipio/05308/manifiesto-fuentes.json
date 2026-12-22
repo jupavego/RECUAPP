@@ -1,0 +1,674 @@
+{
+ "municipio": {
+  "dane": "05308",
+  "id": 49,
+  "nombre": "Girardota",
+  "departamento": "Antioquia"
+ },
+ "generado": "2026-12-22 15:39:58",
+ "configuracion": {
+  "relieve": {
+   "margen_grados": 0.012,
+   "zoom": 13,
+   "paso_m": 25
+  },
+  "ortofoto": {
+   "fuente": "sentinel-2",
+   "epsg": 32618,
+   "ancho": 3072,
+   "desde": "2025-01-01",
+   "hasta": "2026-12-10"
+  },
+  "edificios": {
+   "fuente": "overture"
+  },
+  "pbot": {
+   "documento": "Revisión y ajuste del PBOT 2020",
+   "anio": 2020
+  },
+  "catastro": {
+   "tipo": "arcgis",
+   "servicio": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+   "creditos": "Área Metropolitana del Valle de Aburrá, «Girardota_Catastro», © Alcaldía de Girardota, Catastro"
+  },
+  "vias_igac": "insumos/geografia/igac_vias_girardota.geojson"
+ },
+ "recuadro_oficial": [
+  -75.492,
+  6.3154,
+  -75.4003,
+  6.4373
+ ],
+ "recuadro_con_margen": [
+  -75.504,
+  6.303400000000001,
+  -75.3883,
+  6.449299999999999
+ ],
+ "fuentes_json": "public/data/fuentes.json (una entrada por patrón de archivo; las licencias y créditos viven allí)",
+ "sin_entrada_en_fuentes": [],
+ "archivos": [
+  {
+   "archivo": "public/data/mapa3d/relieve-49.json",
+   "bytes": 883889,
+   "sha256": "09363fca8e149afdd65b0436189c6bdc4ad3d81a22c1057ca144c50fd9122dcb",
+   "paso": "relieve",
+   "entrada_en_fuentes": "data/mapa3d/relieve-49.json",
+   "fuentes": [
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/vias-49.json",
+   "bytes": 250889,
+   "sha256": "04ff5b29eadeb3a5e242cf42b7644b13ef50c5f95f87d5107704a9b1a370b686",
+   "paso": "vias_edificios",
+   "entrada_en_fuentes": "data/mapa3d/vias-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/edificios-49.json",
+   "bytes": 1775784,
+   "sha256": "e4b8d594375946a7c00b80ccfd08836a1c74eeba18c09acf50d233363be87f83",
+   "paso": "vias_edificios",
+   "entrada_en_fuentes": "data/mapa3d/edificios-49.json",
+   "fuentes": [
+    {
+     "nombre": "Overture Maps, tema buildings",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/vias-meta-49.json",
+   "bytes": 69305,
+   "sha256": "5ba34f5e1ac0ac1a1229b4ec338dc5449ce2c9621f39ee81235bd8cd3caa3535",
+   "paso": "vias_meta",
+   "entrada_en_fuentes": "data/mapa3d/vias-meta-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/senales-49.json",
+   "bytes": 5622,
+   "sha256": "75a510aba301a4c05779b2e2c98ae3c96eebe82259ed8b8fb47793858ab9ce4c",
+   "paso": "vias_meta",
+   "entrada_en_fuentes": "data/mapa3d/senales-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Cebras supuestas en esquinas urbanas",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": true
+  },
+  {
+   "archivo": "public/data/mapa3d/cauces-49.json",
+   "bytes": 734704,
+   "sha256": "a5958373c8949ccbc1dea0c8736764fd0e1601f80176e1e545642293ad2570fd",
+   "paso": "cauces",
+   "entrada_en_fuentes": "data/mapa3d/cauces-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: drenajes sencillos (servicio DHIME del IDEAM)",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Ancho estimado de cauces",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/infraestructura-49.json",
+   "bytes": 11471,
+   "sha256": "559d6f014fa006a5652504a5a3e74528e9bfe463b8e693f59dd719fbfdfb74b4",
+   "paso": "infraestructura",
+   "entrada_en_fuentes": "data/mapa3d/infraestructura-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/catastro-49.json",
+   "bytes": 2839483,
+   "sha256": "eeac09168a8fc826d26ab6a162fcb42ef89dc45e1693ea33ac2dce0d88deb771",
+   "paso": "catastro",
+   "entrada_en_fuentes": "data/mapa3d/catastro-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Overture Maps, tema buildings",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Pisos locales y correcciones de pisos imposibles",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": true
+  },
+  {
+   "archivo": "public/data/mapa3d/piscinas-49.json",
+   "bytes": 33640,
+   "sha256": "9c4b3f670e0089c6da6159973997559d5c617751cb8c97c2db3e1e0700ab482a",
+   "paso": "catastro",
+   "entrada_en_fuentes": "data/mapa3d/piscinas-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/canchas-49.json",
+   "bytes": 3837,
+   "sha256": "4469a7ecb3ce87a5257c53c25a318aa4247eeeabd078be01c1713ae4a1d1e968",
+   "paso": "catastro",
+   "entrada_en_fuentes": "data/mapa3d/canchas-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/parcelas-49.json",
+   "bytes": 5597,
+   "sha256": "9442df235e4da4db1fdbfdee8669549fb6fcb3a563590b3068876abc10733815",
+   "paso": "catastro",
+   "entrada_en_fuentes": "data/mapa3d/parcelas-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/ortofoto-49.jpg",
+   "bytes": 1566331,
+   "sha256": "328d12a878f7c1af79d9a3eefe5c6cd208c8d3ade892b8160f22ea2b56dcb8b4",
+   "paso": "ortofoto",
+   "entrada_en_fuentes": "data/mapa3d/ortofoto-49.jpg",
+   "fuentes": [
+    {
+     "nombre": "Copernicus Sentinel-2 L2A (B02, B03, B04 y SCL), COG de Earth Search en AWS Open Data",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/ortofoto/49/indice.json",
+   "bytes": 4509,
+   "sha256": "8c4a981f1ee79fb170230fdcf08676cde043390e4ac670e34f0c8843247a049c",
+   "paso": "ortofoto_niveles",
+   "entrada_en_fuentes": "data/mapa3d/ortofoto/49/*",
+   "fuentes": [
+    {
+     "nombre": "Copernicus Sentinel-2 L2A (B02, B03, B04 y SCL), COG de Earth Search en AWS Open Data",
+     "licencia": "LicenseRef-Copernicus-Sentinel",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/rasante-49.json",
+   "bytes": 5050013,
+   "sha256": "716ba60734123e96c3612456003d70cb40560e0fedbf8e07387a4e448773f39a",
+   "paso": "asentar",
+   "entrada_en_fuentes": "data/mapa3d/rasante-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/catastro-asentado-49.json",
+   "bytes": 3078709,
+   "sha256": "fcc2a2416ea76902b5a821473524572f479f0546f840b45a7499c302e81929f3",
+   "paso": "asentar",
+   "entrada_en_fuentes": "data/mapa3d/catastro-asentado-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Overture Maps, tema buildings",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Pisos locales",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": true
+  },
+  {
+   "archivo": "insumos/asentamiento/conflictos-49.geojson",
+   "bytes": 168578,
+   "sha256": "0d670a8c07e23a56ae71bf734b8f30dda57ec05bc2730fe23eec2b54a8538446",
+   "paso": "asentar",
+   "entrada_en_fuentes": null,
+   "fuentes": [],
+   "supuesto": null
+  },
+  {
+   "archivo": "insumos/asentamiento/relieve-49-sin-corredores.json",
+   "bytes": 883869,
+   "sha256": "451c2d7464e7bfa32570bd4ec0b5505b739f1bf612fa74384bc0a6caf600ca72",
+   "paso": "tallar",
+   "entrada_en_fuentes": null,
+   "fuentes": [],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/red-vial-49.geojson",
+   "bytes": 768008,
+   "sha256": "91129349a8be4a475b722327cf3a280abe6bfd732a72d7276d7251daa8bb0b4e",
+   "paso": "red_vial",
+   "entrada_en_fuentes": "data/mapa3d/red-vial-49.geojson",
+   "fuentes": [
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: red vial",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": true
+  },
+  {
+   "archivo": "public/data/mapa3d/red-vial-49-informe.json",
+   "bytes": 1604,
+   "sha256": "dc22f42ac7585e862fc9958d16d40a251e54b00ddbe9e7a56c99f8719e8eac0c",
+   "paso": "red_vial",
+   "entrada_en_fuentes": "data/mapa3d/red-vial-49-informe.json",
+   "fuentes": [
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: red vial",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/red-vial-49-vista.html",
+   "bytes": 769946,
+   "sha256": "214926fe4197bff363d2d12ce2e9cfb4497cffd7738f6ba4915ccd24255d660b",
+   "paso": "red_vial",
+   "entrada_en_fuentes": "data/mapa3d/red-vial-49-vista.html",
+   "fuentes": [
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: red vial",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Teselas de tile.openstreetmap.org",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/red-vial-49-unificada.geojson",
+   "bytes": 991001,
+   "sha256": "705795738633a8cff7d10f16ca0904608e051bfaaf8ec8c4c1b964b3dd07983e",
+   "paso": "red_vial_unificada",
+   "entrada_en_fuentes": "data/mapa3d/red-vial-49-unificada.geojson",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: red vial",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/red-vial-49-unificada-informe.json",
+   "bytes": 431,
+   "sha256": "d01115c0062432dce24237507b5f9cfc0f0c323fffbd4e4384d20356bfa8ef20",
+   "paso": "red_vial_unificada",
+   "entrada_en_fuentes": "data/mapa3d/red-vial-49-unificada-informe.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: red vial",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/vias-estado-49.json",
+   "bytes": 169037,
+   "sha256": "8f1b507631431863d691f8d448a05b1be36c194b72b104ef0de5426f2b5be451",
+   "paso": "red_vial_estado",
+   "entrada_en_fuentes": "data/mapa3d/vias-estado-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Cartografía básica IGAC 1:100.000: red vial",
+     "licencia": "CC-BY-4.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/catastro-ordenado-49.json",
+   "bytes": 3433428,
+   "sha256": "72bd784120d41de978afb65ae736b5485e345d57d111cf33c109876357df4741",
+   "paso": "ordenar_viviendas",
+   "entrada_en_fuentes": "data/mapa3d/catastro-ordenado-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Overture Maps, tema buildings",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Pisos locales",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": true
+  },
+  {
+   "archivo": "insumos/asentamiento/ordenar-49.json",
+   "bytes": 23705,
+   "sha256": "7f66d40906aa6c02222689ba30fbc70162782f805e0f06301b01615d2653e872",
+   "paso": "ordenar_viviendas",
+   "entrada_en_fuentes": null,
+   "fuentes": [],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/cercas-49.json",
+   "bytes": 792354,
+   "sha256": "e32119fc46186e22da5a3b223be79bab958e1bc09f18ec035ae585cd3044e053",
+   "paso": "cercas",
+   "entrada_en_fuentes": "data/mapa3d/cercas-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/jardines-49.json",
+   "bytes": 1831399,
+   "sha256": "029437b7749fda238916334a37110432aa65f58a9d00416c88fbee6055259025",
+   "paso": "jardines",
+   "entrada_en_fuentes": "data/mapa3d/jardines-49.json",
+   "fuentes": [
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Siembra de árboles y matas",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": true
+  },
+  {
+   "archivo": "public/data/mapa3d/calzada-49.json",
+   "bytes": 3507794,
+   "sha256": "0c08921b0d6cd78fdef537bfa9e82551ac08867ca0b58d45f63f2774f6a124fa",
+   "paso": "calzada",
+   "entrada_en_fuentes": "data/mapa3d/calzada-49.json",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/rasante-49.bin",
+   "bytes": 585263,
+   "sha256": "caae1293102e5dbfa04cc259bc933dab8096681da607c29d2e43ef12b83c2bfb",
+   "paso": "binarizar",
+   "entrada_en_fuentes": "data/mapa3d/rasante-49.bin",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/calzada-49.bin",
+   "bytes": 1070693,
+   "sha256": "adcc74a76c5bc2b29eed408c62c95c1e3e6d0b527bd87ad344071ce2693d5297",
+   "paso": "binarizar",
+   "entrada_en_fuentes": "data/mapa3d/calzada-49.bin",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+     "licencia": "desconocido",
+     "uso_comercial": "desconocido"
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  },
+  {
+   "archivo": "public/data/mapa3d/relieve-49.bin",
+   "bytes": 272920,
+   "sha256": "729fa0fb15bb3284bd3d7bd08422815a0369f3fb07b5e24e2412f2704f64f75e",
+   "paso": "relieve_niveles",
+   "entrada_en_fuentes": "data/mapa3d/relieve-49.bin",
+   "fuentes": [
+    {
+     "nombre": "Terrain Tiles en AWS (Terrarium, ~30 m)",
+     "licencia": "LicenseRef-Terrain-Tiles",
+     "uso_comercial": true
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "licencia": "propia",
+     "uso_comercial": true
+    }
+   ],
+   "supuesto": null
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "resultados": {
+  "relieve": {
+   "metricas": {
+    "bbox": [
+     -75.504,
+     6.303400000000001,
+     -75.3883,
+     6.449299999999999
+    ],
+    "dif_bbox_grados": 0.0,
+    "celdas": [
+     513,
+     646
+    ],
+    "alt_min": 1302.1,
+    "alt_max": 2712.0,
+    "paso_m": 25.0,
+    "tallado": true
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "vias_edificios": {
+   "metricas": {
+    "vias": 3196,
+    "edificios": 44735,
+    "vias_fuera_del_recuadro": 0.0,
+    "vias_cobertura": 0.963,
+    "edificios_fuera_del_recuadro": 0.0,
+    "edificios_cobertura": 0.952
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "vias_meta": {
+   "metricas": {
+    "filas_vias": 3196,
+    "filas_meta": 3196
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "cauces": {
+   "metricas": {
+    "cauces": 317,
+    "lagos": 6
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "infraestructura": {
+   "metricas": {
+    "lineas": 19,
+    "subs": 3,
+    "plantas": 4
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "catastro": {
+   "metricas": {
+    "construcciones": 45675,
+    "tipo": "arcgis",
+    "cobertura": 0.952,
+    "pisos_max": 7,
+    "pisos_medio": 0.72
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "senalizacion": {
+   "metricas": {
+    "senales": 218
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "ortofoto": {
+   "metricas": {
+    "bytes": 1566331,
+    "px": [
+     3072,
+     3872
+    ],
+    "proporcion_esperada": 1.26,
+    "proporcion": 1.26,
+    "fraccion_vacia": 0.0007
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "ortofoto_niveles": {
+   "metricas": {
+    "origen": "328d12a878",
+    "archivos": 49
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "asentar": {
+   "metricas": {
+    "filas_rasante": 3658,
+    "construcciones": 45675
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "tallar": {
+   "metricas": {
+    "tallado": true,
+    "celdas_cambiadas": 137956,
+    "cambio_max_m": 12.6
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "asentar_2": {
+   "metricas": {
+    "filas_rasante": 3658,
+    "construcciones": 45675,
+    "brecha_mediana_m": 1.3,
+    "brecha_p95_m": 2.7,
+    "brecha_p99_m": 3.75
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "red_vial": {
+   "metricas": {
+    "tramos": 1329
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "red_vial_unificada": {
+   "metricas": {
+    "tramos": 1937
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "red_vial_estado": {
+   "metricas": {
+    "tramos_sin_pavimentar": 394
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "ordenar_viviendas": {
+   "metricas": {
+    "antes": 45675,
+    "despues": 45249,
+    "conservadas": 0.9907
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "cercas": {
+   "metricas": {
+    "claves": [
+     "u",
+     "r"
+    ]
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "jardines": {
+   "metricas": {
+    "jardines": 7612,
+    "arboles": 7612
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "pisos_imposibles": {
+   "metricas": {
+    "pisos_max_catastro": 7,
+    "pisos_max_catastro-asentado": 7,
+    "pisos_max_catastro-ordenado": 7
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "pisos_locales": {
+   "metricas": {
+    "pisos_max_catastro": 7,
+    "pisos_max_catastro-asentado": 7,
+    "pisos_max_catastro-ordenado": 7
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "calzada": {
+   "metricas": {
+    "principal": 319,
+    "local": 2525,
+    "acera": 6547,
+    "cobertura_municipio": 0.9954,
+    "cobertura_rasante": 0.9949,
+    "vertices_medidos": 43233
+   },
+   "errores": [],
+   "avisos": []
+  },
+  "binarizar": {
+   "metricas": {},
+   "errores": [],
+   "avisos": []
+  },
+  "relieve_niveles": {
+   "metricas": {},
+   "errores": [],
+   "avisos": []
+  },
+  "precalcular_cauces": {
+   "metricas": {
+    "con_precalculo": true
+   },
+   "errores": [],
+   "avisos": []
+  }
+ },
+ "configuracion": {
+  "errores": [],
+  "avisos": []
+ }
+}
