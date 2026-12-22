@@ -551,14 +551,24 @@
      "nota": "Dato propio: conocimiento local del municipio leído sobre la ortofoto propia (Sentinel-2) y las huellas del catastro. Son las cifras que estaban en mapa3d.component.ts hasta T19b; no se movió ningún sitio."
     },
     {
-     "nombre": "Directorios oficiales de puntos de interés (MinEducación sedes, MinCulturas espacios, RNBP, Mindeporte escenarios, personerías, Policía, REPS/salud, sitios de la Alcaldía)",
-     "entidad": "Varias entidades (datos.gov.co y portales oficiales)",
+     "nombre": "Directorios oficiales de puntos de interés en datos.gov.co (MinEducación sedes tgsp-kujm y cfw5-qzt5, MinCulturas espacios te39-v28f, Mindeporte escenarios 4iyy-8sme, MinSalud REPS c36g-9fc2)",
+     "entidad": "MinEducación, Gobernación de Antioquia, MinCulturas, Mindeporte y MinSalud (datos.gov.co)",
+     "url": "https://www.datos.gov.co",
+     "licencia": "CC-BY-SA-4.0",
+     "uso_comercial": true,
+     "atribucion": "Citar cada entidad (campo f de cada punto)",
+     "credito": "directorios",
+     "nota": "Licencia leída del propio portal (API de datos.gov.co, campo licenseId = CC_40_BY_SA) el 2026-12-22. Compartir igual: la capa de puntos derivada queda bajo CC BY-SA 4.0 (aceptado por el usuario el 2026-12-22). Ver entregables/auditoria-mapa3d/t36-fuentes-nacionales.md."
+    },
+    {
+     "nombre": "Directorios oficiales de puntos de interés sin licencia confirmada (RNBP, Policía, personerías, puntos de salud con vereda, sitios de la Alcaldía)",
+     "entidad": "Varias entidades (portales oficiales)",
      "url": "https://www.datos.gov.co",
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Citar cada entidad (campo f de cada punto)",
      "credito": "directorios",
-     "nota": "Muchos conjuntos de datos.gov.co son CC BY-SA 4.0, pero no se comprobó uno por uno; los Excel están en insumos/."
+     "nota": "No se encontraron en datos.gov.co y los Excel de insumos/ no traen licencia. Buscar el portal de origen de cada uno (2026-12-22)."
     },
     {
      "nombre": "Tráfico Vehicular ANI (datos.gov.co 8yi9-t44c)",
@@ -806,14 +816,24 @@
      "nota": "Figura 2-78 del documento de formulación 2022, p. 345, georreferenciada con su retícula (± ~25 m)."
     },
     {
-     "nombre": "Directorios oficiales de puntos de interés (MinEducación sedes, MinCulturas espacios, RNBP, Mindeporte escenarios, personerías, Policía, REPS/salud, sitios de la Alcaldía)",
-     "entidad": "Varias entidades (datos.gov.co y portales oficiales)",
+     "nombre": "Directorios oficiales de puntos de interés en datos.gov.co (MinEducación sedes tgsp-kujm y cfw5-qzt5, MinCulturas espacios te39-v28f, Mindeporte escenarios 4iyy-8sme, MinSalud REPS c36g-9fc2)",
+     "entidad": "MinEducación, Gobernación de Antioquia, MinCulturas, Mindeporte y MinSalud (datos.gov.co)",
+     "url": "https://www.datos.gov.co",
+     "licencia": "CC-BY-SA-4.0",
+     "uso_comercial": true,
+     "atribucion": "Citar cada entidad (campo f de cada punto)",
+     "credito": "directorios",
+     "nota": "Licencia leída del propio portal (API de datos.gov.co, campo licenseId = CC_40_BY_SA) el 2026-12-22. Compartir igual: la capa de puntos derivada queda bajo CC BY-SA 4.0 (aceptado por el usuario el 2026-12-22). Ver entregables/auditoria-mapa3d/t36-fuentes-nacionales.md."
+    },
+    {
+     "nombre": "Directorios oficiales de puntos de interés sin licencia confirmada (RNBP, Policía, personerías, puntos de salud con vereda, sitios de la Alcaldía)",
+     "entidad": "Varias entidades (portales oficiales)",
      "url": "https://www.datos.gov.co",
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Citar cada entidad (campo f de cada punto)",
      "credito": "directorios",
-     "nota": "Muchos conjuntos de datos.gov.co son CC BY-SA 4.0, pero no se comprobó uno por uno; los Excel están en insumos/."
+     "nota": "No se encontraron en datos.gov.co y los Excel de insumos/ no traen licencia. Buscar el portal de origen de cada uno (2026-12-22)."
     },
     {
      "nombre": "Tráfico Vehicular ANI (datos.gov.co 8yi9-t44c)",
@@ -2182,14 +2202,24 @@
    "script": "scripts/generar_puntos.py",
    "fuentes": [
     {
-     "nombre": "Directorios oficiales de puntos de interés (MinEducación sedes, MinCulturas espacios, RNBP, Mindeporte escenarios, personerías, Policía, REPS/salud, sitios de la Alcaldía)",
-     "entidad": "Varias entidades (datos.gov.co y portales oficiales)",
+     "nombre": "Directorios oficiales de puntos de interés en datos.gov.co (MinEducación sedes tgsp-kujm y cfw5-qzt5, MinCulturas espacios te39-v28f, Mindeporte escenarios 4iyy-8sme, MinSalud REPS c36g-9fc2)",
+     "entidad": "MinEducación, Gobernación de Antioquia, MinCulturas, Mindeporte y MinSalud (datos.gov.co)",
+     "url": "https://www.datos.gov.co",
+     "licencia": "CC-BY-SA-4.0",
+     "uso_comercial": true,
+     "atribucion": "Citar cada entidad (campo f de cada punto)",
+     "credito": "directorios",
+     "nota": "Licencia leída del propio portal (API de datos.gov.co, campo licenseId = CC_40_BY_SA) el 2026-12-22. Compartir igual: la capa de puntos derivada queda bajo CC BY-SA 4.0 (aceptado por el usuario el 2026-12-22). Ver entregables/auditoria-mapa3d/t36-fuentes-nacionales.md."
+    },
+    {
+     "nombre": "Directorios oficiales de puntos de interés sin licencia confirmada (RNBP, Policía, personerías, puntos de salud con vereda, sitios de la Alcaldía)",
+     "entidad": "Varias entidades (portales oficiales)",
      "url": "https://www.datos.gov.co",
      "licencia": "desconocido",
      "uso_comercial": "desconocido",
      "atribucion": "Citar cada entidad (campo f de cada punto)",
      "credito": "directorios",
-     "nota": "Muchos conjuntos de datos.gov.co son CC BY-SA 4.0, pero no se comprobó uno por uno; los Excel están en insumos/."
+     "nota": "No se encontraron en datos.gov.co y los Excel de insumos/ no traen licencia. Buscar el portal de origen de cada uno (2026-12-22)."
     },
     {
      "nombre": "Tráfico Vehicular ANI (datos.gov.co 8yi9-t44c)",

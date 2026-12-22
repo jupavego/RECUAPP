@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:8bcbfa8671e4df8364a69aa60505148621e6d468820c744cb566f1dc9be05296
+// huella del manifiesto: sha256:e27e4be8884bc350237d36fa51c765aa9bfc64d1715d2da6a6284e0379af6272
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -240,6 +240,10 @@ export const CREDITOS: Record<string, Credito> = {
     "corto": "",
     "url": "https://www.datos.gov.co",
     "licencias": [
+      {
+        "nombre": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+      },
       {
         "nombre": "Información pública oficial; términos de uso por confirmar con la entidad",
         "url": ""
