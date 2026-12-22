@@ -1,0 +1,82 @@
+﻿
+> recuapp@0.0.0 test:rendimiento
+> powershell -NoProfile -ExecutionPolicy Bypass -File entregables/linea-base-mapas/t49-rendimiento/correr.ps1 -Perfil rapido
+
+node.exe : Trabajo 20261222-040639-recuapp-t49-compilar-5e40 en cola; salida en 
+C:\Users\jo\Desktop\JP\TRADINGBOT\v2\data\jobs\out\20261222-040639-recuapp-t49-compilar-5e40.log
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Trabajo 2026122...mpilar-5e40.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[04:11:17 UTC] pruebas-carril-ligero: esperando_margen (motivos: CPU del equipo al 100 %)
+[04:11:22 UTC] pruebas-carril-ligero: arranca (pid: 24680; nivel: batch; pide_mb: 800)
+[04:13:07 UTC] pruebas-carril-ligero: termina (estado: fallido; rc: 1; dur_s: 105.0; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 184.6)
+[04:13:09 UTC] recuapp-t49-compilar: arranca (pid: 21840; nivel: batch; pide_mb: 2000)
+[04:13:44 UTC] recuapp-t49-compilar: termina (estado: hecho; rc: 0; dur_s: 35.0; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 1177.6)
+[04:13:46 UTC] render-fl-base-receta-house: arranca (pid: 11488; nivel: batch; pide_mb: 2500)
+[04:13:51 UTC] render-fl-base-receta-house: termina (estado: fallido; rc: 1; dur_s: 5.0; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 0.3)
+[04:13:53 UTC] stems-BLESSD-RYAN-CASTRO-FUMAN: arranca (pid: 5956; nivel: batch; pide_mb: 3000)
+[04:19:38 UTC] stems-BLESSD-RYAN-CASTRO-FUMAN: termina (estado: hecho; rc: 0; dur_s: 345.1; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 2035.4)
+[04:19:39 UTC] gate-ruff: esperando_margen (motivos: CPU del equipo al 98 %)
+[04:19:44 UTC] gate-ruff: arranca (pid: 6000; nivel: batch; pide_mb: 0)
+[04:19:49 UTC] gate-ruff: termina (estado: hecho; rc: 0; dur_s: 5.0; pausas: 0; pausado_s: 0.0; pico_ram_mb: 0.1)
+[04:19:51 UTC] pruebas-carril-ligero: arranca (pid: 15736; nivel: batch; pide_mb: 800)
+[04:23:26 UTC] pruebas-carril-ligero: termina (estado: fallido; rc: 1; dur_s: 215.1; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 230.8)
+[04:23:28 UTC] render-fl-base-receta-house: arranca (pid: 4668; nivel: batch; pide_mb: 2500)
+[04:23:43 UTC] render-fl-base-receta-house: termina (estado: hecho; rc: 0; dur_s: 15.1; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 0.3)
+[04:23:45 UTC] stems-COMO-OREO-BLESSD-FUERZA-: arranca (pid: 11072; nivel: batch; pide_mb: 3000)
+[04:29:30 UTC] stems-COMO-OREO-BLESSD-FUERZA-: termina (estado: hecho; rc: 0; dur_s: 345.4; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 1831.2)
+[04:29:31 UTC] gate-pruebas-1: esperando_margen (motivos: CPU del equipo al 98 %)
+[04:29:37 UTC] gate-pruebas-1: arranca (pid: 2196; nivel: batch; pide_mb: 0)
+[04:37:53 UTC] gate-pruebas-1: termina (estado: hecho; rc: 0; dur_s: 495.4; pausas: 0; pausado_s: 0.0; pico_ram_mb: 
+423.7)
+[04:37:54 UTC] pruebas-carril-ligero2: arranca (pid: 12600; nivel: batch; pide_mb: 800)
+[04:38:59 UTC] pruebas-carril-ligero2: termina (estado: fallido; rc: 1; dur_s: 65.0; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 64.3)
+[04:39:01 UTC] stems-Cupido-No-Sabes-Mentir: arranca (pid: 20204; nivel: batch; pide_mb: 3000)
+[04:47:17 UTC] stems-Cupido-No-Sabes-Mentir: termina (estado: hecho; rc: 0; dur_s: 495.3; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 2310.6)
+[04:47:18 UTC] pruebas-carril-ligero3: esperando_margen (motivos: CPU del equipo al 99 %)
+[04:47:24 UTC] pruebas-carril-ligero3: arranca (pid: 14012; nivel: batch; pide_mb: 800)
+[04:51:34 UTC] pruebas-carril-ligero3: termina (estado: hecho; rc: 0; dur_s: 250.1; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 197.0)
+[04:51:36 UTC] stems-DELLAFUENTE-C-Tangana-Gu: arranca (pid: 3008; nivel: batch; pide_mb: 3000)
+[04:59:06 UTC] stems-DELLAFUENTE-C-Tangana-Gu: termina (estado: hecho; rc: 0; dur_s: 450.3; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 2209.8)
+
+VEREDICTO VERDE · recuapp-t49-compilar · rc=0 · terminó con rc 0 -> C:\Users\jo\Desktop\JP\TRADINGBOT\v2\data\jobs\verdict\20261222-040639-recuapp-t49-compilar-5e40.json
+Trabajo 20261222-045910-recuapp-t49-rendimiento-7be3 en cola; salida en 
+C:\Users\jo\Desktop\JP\TRADINGBOT\v2\data\jobs\out\20261222-045910-recuapp-t49-rendimiento-7be3.log
+[04:59:10 UTC] recuapp-t49-rendimiento: esperando_margen (motivos: CPU del equipo al 85 %)
+[04:59:16 UTC] recuapp-t49-rendimiento: arranca (pid: 20536; nivel: batch; pide_mb: 2500)
+[05:08:52 UTC] recuapp-t49-rendimiento: termina (estado: fallido; rc: 1; dur_s: 575.9; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 1605.5)
+[05:08:53 UTC] stems-Feid-J-Balvin-Que-Raro: arranca (pid: 12512; nivel: batch; pide_mb: 3000)
+[05:17:24 UTC] stems-Feid-J-Balvin-Que-Raro: termina (estado: hecho; rc: 0; dur_s: 510.3; pausas: 0; pausado_s: 0.0; 
+pico_ram_mb: 2291.5)
+[90mcpu_hilo_s                                    5.11      5.21    ±1.18  ok [0m
+[90mdescarga_total_MB                             4.11      4.12    ±0.05  ok [0m
+[90m01-general.triangulos                       842293    842293 ±8422.93  ok [0m
+[90m01-general.cpu_p90_ms                          8.9      10.4    ±3.56  ok [0m
+[31;1m01-general.cpu_p99_ms                         10.2      16.5     ±4.2  ROJO [0m
+[90m02-parque-catedral.triangulos              1985895   1985895±19858.95  ok [0m
+[90m02-parque-catedral.cpu_p90_ms                 14.2      13.9     ±7.6  ok [0m
+[90m02-parque-catedral.cpu_p99_ms                   16      17.2     ±6.6  ok [0m
+[90m08-calle-parque.triangulos                 2886647   2883308±28866.47  ok [0m
+[90m08-calle-parque.cpu_p90_ms                    17.2      16.9    ±6.88  ok [0m
+[90m08-calle-parque.cpu_p99_ms                    18.6      21.5     ±9.6  ok [0m
+[90mpico_chromium_mb                              1279      1242   ±226.0  ok [0m
+
+[31;1mEMPEORÓ: 1 métricas en rojo[0m: movil/teselas 01-general.cpu_p99_ms
+[t49] informe: C:\Users\jo\Desktop\JP\RECUAPP\.claude\worktrees\hungry-hellman-f23f5d\entregables\linea-base-mapas\t49-
+rendimiento\corridas\ultimo-informe.html · 574 s en total
+VEREDICTO ROJO · recuapp-t49-rendimiento · rc=1 · terminó con rc 1 ([t49] informe: C:\Users\jo\Desktop\JP\RECUAPP\.claude\worktrees\hungry-hellman-f23f5d\entregables\linea-base-mapas\t49-rendimiento\corridas\ultimo-informe.html · 574 s en total) -> C:\Users\jo\Desktop\JP\TRADINGBOT\v2\data\jobs\verdict\20261222-045910-recuapp-t49-rendimiento-7be3.json

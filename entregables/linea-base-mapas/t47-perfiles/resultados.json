@@ -1,0 +1,746 @@
+{
+ "escritorio-alto": {
+  "config": "escritorio-alto",
+  "freno_cpu": 1,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 4.6,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1211316,
+    "llamadas": 161,
+    "mover": {
+     "cuadros": 818,
+     "p50_ms": 16.7,
+     "p90_ms": 18.2,
+     "fps_mediana": 59.9,
+     "pct_cuadros_mas_de_36ms": 0.6
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 404,
+     "p50_ms": 16.8,
+     "p90_ms": 18.6,
+     "fps_mediana": 59.5,
+     "pct_cuadros_mas_de_36ms": 1.0
+    },
+    "escalon": 0
+   },
+   "02-parque-catedral": {
+    "triangulos": 2672448,
+    "llamadas": 303,
+    "mover": {
+     "cuadros": 826,
+     "p50_ms": 16.7,
+     "p90_ms": 18.2,
+     "fps_mediana": 59.9,
+     "pct_cuadros_mas_de_36ms": 0.2
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 418,
+     "p50_ms": 16.7,
+     "p90_ms": 18.1,
+     "fps_mediana": 59.9,
+     "pct_cuadros_mas_de_36ms": 0.0
+    },
+    "escalon": 0
+   },
+   "08-calle-parque": {
+    "triangulos": 5704612,
+    "llamadas": 555,
+    "mover": {
+     "cuadros": 666,
+     "p50_ms": 17.3,
+     "p90_ms": 26.3,
+     "fps_mediana": 57.8,
+     "pct_cuadros_mas_de_36ms": 2.0
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 369,
+     "p50_ms": 17,
+     "p90_ms": 22.3,
+     "fps_mediana": 58.8,
+     "pct_cuadros_mas_de_36ms": 1.9
+    },
+    "escalon": 0
+   }
+  },
+  "estado": {
+   "perfil": "alto",
+   "ratioMax": 1,
+   "sombra": 4096,
+   "textura": [
+    3072,
+    3872
+   ],
+   "textura_terreno_MB": 60.5,
+   "cache": {
+    "cacheMB": 63.5,
+    "topeMB": 256,
+    "minMB": 160,
+    "teselas": 69,
+    "descargadas": 101
+   }
+  },
+  "heap_tras_gc_mb": 366.6,
+  "pico_chromium_mb": 1754,
+  "entorno": {
+   "cpu_sistema_media_pct": 59.1,
+   "cpu_propia_media_pct": 29.2,
+   "cpu_ajena_media_pct": 29.9,
+   "cpu_ajena_p90_pct": 59.7,
+   "ram_libre_min_mb": 5586,
+   "nucleos": 4
+  },
+  "errores": []
+ },
+ "movil-medio": {
+  "config": "movil-medio",
+  "freno_cpu": 4,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 9.7,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1034311,
+    "llamadas": 124,
+    "mover": {
+     "cuadros": 695,
+     "p50_ms": 18.5,
+     "p90_ms": 27.9,
+     "fps_mediana": 54.1,
+     "pct_cuadros_mas_de_36ms": 2.4
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 372,
+     "p50_ms": 17.5,
+     "p90_ms": 24.5,
+     "fps_mediana": 57.1,
+     "pct_cuadros_mas_de_36ms": 1.9
+    },
+    "escalon": 0
+   },
+   "02-parque-catedral": {
+    "triangulos": 2177981,
+    "llamadas": 207,
+    "mover": {
+     "cuadros": 589,
+     "p50_ms": 21,
+     "p90_ms": 35.5,
+     "fps_mediana": 47.6,
+     "pct_cuadros_mas_de_36ms": 8.3
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 304,
+     "p50_ms": 20.1,
+     "p90_ms": 32.2,
+     "fps_mediana": 49.8,
+     "pct_cuadros_mas_de_36ms": 7.2
+    },
+    "escalon": 0
+   },
+   "08-calle-parque": {
+    "triangulos": 3077121,
+    "llamadas": 277,
+    "mover": {
+     "cuadros": 430,
+     "p50_ms": 31.9,
+     "p90_ms": 45.4,
+     "fps_mediana": 31.3,
+     "pct_cuadros_mas_de_36ms": 33.0
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 196,
+     "p50_ms": 34.7,
+     "p90_ms": 44.8,
+     "fps_mediana": 28.8,
+     "pct_cuadros_mas_de_36ms": 39.8
+    },
+    "escalon": 3
+   }
+  },
+  "estado": {
+   "perfil": "medio",
+   "ratioMax": 1.5,
+   "sombra": 2048,
+   "textura": [
+    3072,
+    3872
+   ],
+   "textura_terreno_MB": 60.5,
+   "cache": {
+    "cacheMB": 45.6,
+    "topeMB": 112,
+    "minMB": 64,
+    "teselas": 41,
+    "descargadas": 50
+   }
+  },
+  "heap_tras_gc_mb": 313.3,
+  "pico_chromium_mb": 1503,
+  "entorno": {
+   "cpu_sistema_media_pct": 75.0,
+   "cpu_propia_media_pct": 37.2,
+   "cpu_ajena_media_pct": 37.8,
+   "cpu_ajena_p90_pct": 60.4,
+   "ram_libre_min_mb": 5761,
+   "nucleos": 4
+  },
+  "errores": []
+ },
+ "movil-medio-sin-ajuste": {
+  "config": "movil-medio-sin-ajuste",
+  "freno_cpu": 4,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 10.6,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1034311,
+    "llamadas": 124,
+    "mover": {
+     "cuadros": 714,
+     "p50_ms": 17.8,
+     "p90_ms": 27.7,
+     "fps_mediana": 56.2,
+     "pct_cuadros_mas_de_36ms": 2.1
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 387,
+     "p50_ms": 17.1,
+     "p90_ms": 24.7,
+     "fps_mediana": 58.5,
+     "pct_cuadros_mas_de_36ms": 1.3
+    },
+    "escalon": 0
+   },
+   "02-parque-catedral": {
+    "triangulos": 2177981,
+    "llamadas": 207,
+    "mover": {
+     "cuadros": 624,
+     "p50_ms": 18.5,
+     "p90_ms": 34.4,
+     "fps_mediana": 54.1,
+     "pct_cuadros_mas_de_36ms": 8.2
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 283,
+     "p50_ms": 20.9,
+     "p90_ms": 38.3,
+     "fps_mediana": 47.8,
+     "pct_cuadros_mas_de_36ms": 11.7
+    },
+    "escalon": 0
+   },
+   "08-calle-parque": {
+    "triangulos": 3078845,
+    "llamadas": 277,
+    "mover": {
+     "cuadros": 534,
+     "p50_ms": 22.3,
+     "p90_ms": 39.9,
+     "fps_mediana": 44.8,
+     "pct_cuadros_mas_de_36ms": 15.5
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 286,
+     "p50_ms": 20.3,
+     "p90_ms": 38.2,
+     "fps_mediana": 49.3,
+     "pct_cuadros_mas_de_36ms": 11.9
+    },
+    "escalon": 0
+   }
+  },
+  "estado": {
+   "perfil": "medio",
+   "ratioMax": 1.5,
+   "sombra": 2048,
+   "textura": [
+    3072,
+    3872
+   ],
+   "textura_terreno_MB": 60.5,
+   "cache": {
+    "cacheMB": 48.3,
+    "topeMB": 112,
+    "minMB": 64,
+    "teselas": 45,
+    "descargadas": 50
+   }
+  },
+  "heap_tras_gc_mb": 319.8,
+  "pico_chromium_mb": 1493,
+  "entorno": {
+   "cpu_sistema_media_pct": 79.8,
+   "cpu_propia_media_pct": 34.5,
+   "cpu_ajena_media_pct": 45.3,
+   "cpu_ajena_p90_pct": 70.9,
+   "ram_libre_min_mb": 5756,
+   "nucleos": 4
+  },
+  "errores": []
+ },
+ "movil-bajo": {
+  "config": "movil-bajo",
+  "freno_cpu": 4,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 10.1,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1021315,
+    "llamadas": 125,
+    "mover": {
+     "cuadros": 698,
+     "p50_ms": 17.9,
+     "p90_ms": 28.8,
+     "fps_mediana": 55.9,
+     "pct_cuadros_mas_de_36ms": 3.6
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 333,
+     "p50_ms": 17.9,
+     "p90_ms": 33.5,
+     "fps_mediana": 55.9,
+     "pct_cuadros_mas_de_36ms": 6.3
+    },
+    "escalon": 0
+   },
+   "02-parque-catedral": {
+    "triangulos": 2160473,
+    "llamadas": 206,
+    "mover": {
+     "cuadros": 516,
+     "p50_ms": 26.4,
+     "p90_ms": 36.2,
+     "fps_mediana": 37.9,
+     "pct_cuadros_mas_de_36ms": 10.1
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 251,
+     "p50_ms": 26.2,
+     "p90_ms": 36.2,
+     "fps_mediana": 38.2,
+     "pct_cuadros_mas_de_36ms": 10.4
+    },
+    "escalon": 0
+   },
+   "08-calle-parque": {
+    "triangulos": 3108161,
+    "llamadas": 281,
+    "mover": {
+     "cuadros": 590,
+     "p50_ms": 20.7,
+     "p90_ms": 36.8,
+     "fps_mediana": 48.3,
+     "pct_cuadros_mas_de_36ms": 11.2
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 283,
+     "p50_ms": 21.6,
+     "p90_ms": 39.8,
+     "fps_mediana": 46.3,
+     "pct_cuadros_mas_de_36ms": 14.5
+    },
+    "escalon": 0
+   }
+  },
+  "estado": {
+   "perfil": "bajo",
+   "ratioMax": 1.25,
+   "sombra": 1024,
+   "textura": [
+    2048,
+    2581
+   ],
+   "textura_terreno_MB": 26.9,
+   "cache": {
+    "cacheMB": 48.3,
+    "topeMB": 80,
+    "minMB": 40,
+    "teselas": 45,
+    "descargadas": 45
+   }
+  },
+  "heap_tras_gc_mb": 312.7,
+  "pico_chromium_mb": 1334,
+  "entorno": {
+   "cpu_sistema_media_pct": 86.8,
+   "cpu_propia_media_pct": 33.4,
+   "cpu_ajena_media_pct": 53.4,
+   "cpu_ajena_p90_pct": 71.2,
+   "ram_libre_min_mb": 5084,
+   "nucleos": 4
+  },
+  "errores": []
+ },
+ "movil-bajo-sin-ajuste": {
+  "config": "movil-bajo-sin-ajuste",
+  "freno_cpu": 4,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 11.5,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1021313,
+    "llamadas": 124,
+    "mover": {
+     "cuadros": 697,
+     "p50_ms": 18.2,
+     "p90_ms": 29.3,
+     "fps_mediana": 54.9,
+     "pct_cuadros_mas_de_36ms": 2.3
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 346,
+     "p50_ms": 18.3,
+     "p90_ms": 29.8,
+     "fps_mediana": 54.6,
+     "pct_cuadros_mas_de_36ms": 2.6
+    },
+    "escalon": 0
+   },
+   "02-parque-catedral": {
+    "triangulos": 2159917,
+    "llamadas": 206,
+    "mover": {
+     "cuadros": 647,
+     "p50_ms": 18.7,
+     "p90_ms": 31.4,
+     "fps_mediana": 53.5,
+     "pct_cuadros_mas_de_36ms": 4.5
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 316,
+     "p50_ms": 19,
+     "p90_ms": 31.6,
+     "fps_mediana": 52.6,
+     "pct_cuadros_mas_de_36ms": 4.4
+    },
+    "escalon": 0
+   },
+   "08-calle-parque": {
+    "triangulos": 3105718,
+    "llamadas": 282,
+    "mover": {
+     "cuadros": 587,
+     "p50_ms": 20.8,
+     "p90_ms": 35.5,
+     "fps_mediana": 48.1,
+     "pct_cuadros_mas_de_36ms": 9.4
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 262,
+     "p50_ms": 26.9,
+     "p90_ms": 37.9,
+     "fps_mediana": 37.2,
+     "pct_cuadros_mas_de_36ms": 13.0
+    },
+    "escalon": 0
+   }
+  },
+  "estado": {
+   "perfil": "bajo",
+   "ratioMax": 1.25,
+   "sombra": 1024,
+   "textura": [
+    2048,
+    2581
+   ],
+   "textura_terreno_MB": 26.9,
+   "cache": {
+    "cacheMB": 48.3,
+    "topeMB": 80,
+    "minMB": 40,
+    "teselas": 45,
+    "descargadas": 44
+   }
+  },
+  "heap_tras_gc_mb": 307.4,
+  "pico_chromium_mb": 1489,
+  "entorno": {
+   "cpu_sistema_media_pct": 83.8,
+   "cpu_propia_media_pct": 32.8,
+   "cpu_ajena_media_pct": 51.0,
+   "cpu_ajena_p90_pct": 69.3,
+   "ram_libre_min_mb": 5420,
+   "nucleos": 4
+  },
+  "errores": []
+ },
+ "movil-medio-cpu8": {
+  "config": "movil-medio-cpu8",
+  "freno_cpu": 8,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 13.3,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1034311,
+    "llamadas": 124,
+    "mover": {
+     "cuadros": 449,
+     "p50_ms": 26.9,
+     "p90_ms": 56.2,
+     "fps_mediana": 37.2,
+     "pct_cuadros_mas_de_36ms": 33.2
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 210,
+     "p50_ms": 31.7,
+     "p90_ms": 59.1,
+     "fps_mediana": 31.5,
+     "pct_cuadros_mas_de_36ms": 39.0
+    },
+    "escalon": 4
+   },
+   "02-parque-catedral": {
+    "triangulos": 2177981,
+    "llamadas": 207,
+    "mover": {
+     "cuadros": 291,
+     "p50_ms": 43.9,
+     "p90_ms": 79.4,
+     "fps_mediana": 22.8,
+     "pct_cuadros_mas_de_36ms": 58.8
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 141,
+     "p50_ms": 48.2,
+     "p90_ms": 84.1,
+     "fps_mediana": 20.7,
+     "pct_cuadros_mas_de_36ms": 59.6
+    },
+    "escalon": 4
+   },
+   "08-calle-parque": {
+    "triangulos": 3128336,
+    "llamadas": 284,
+    "mover": {
+     "cuadros": 440,
+     "p50_ms": 23.3,
+     "p90_ms": 61.4,
+     "fps_mediana": 42.9,
+     "pct_cuadros_mas_de_36ms": 27.7
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 231,
+     "p50_ms": 21.8,
+     "p90_ms": 61.3,
+     "fps_mediana": 45.9,
+     "pct_cuadros_mas_de_36ms": 22.5
+    },
+    "escalon": 3
+   }
+  },
+  "estado": {
+   "perfil": "medio",
+   "ratioMax": 1.5,
+   "sombra": 2048,
+   "textura": [
+    3072,
+    3872
+   ],
+   "textura_terreno_MB": 60.5,
+   "cache": {
+    "cacheMB": 45.6,
+    "topeMB": 112,
+    "minMB": 64,
+    "teselas": 41,
+    "descargadas": 28
+   }
+  },
+  "heap_tras_gc_mb": 314.2,
+  "pico_chromium_mb": 1432,
+  "entorno": {
+   "cpu_sistema_media_pct": 79.7,
+   "cpu_propia_media_pct": 30.0,
+   "cpu_ajena_media_pct": 49.8,
+   "cpu_ajena_p90_pct": 70.2,
+   "ram_libre_min_mb": 5640,
+   "nucleos": 4
+  },
+  "errores": []
+ },
+ "movil-medio-cpu8-sin-ajuste": {
+  "config": "movil-medio-cpu8-sin-ajuste",
+  "freno_cpu": 8,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 15.4,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1034319,
+    "llamadas": 128,
+    "mover": {
+     "cuadros": 409,
+     "p50_ms": 31.9,
+     "p90_ms": 60.6,
+     "fps_mediana": 31.3,
+     "pct_cuadros_mas_de_36ms": 41.6
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 187,
+     "p50_ms": 35.3,
+     "p90_ms": 63.4,
+     "fps_mediana": 28.3,
+     "pct_cuadros_mas_de_36ms": 48.7
+    },
+    "escalon": 0
+   },
+   "02-parque-catedral": {
+    "triangulos": 2177937,
+    "llamadas": 207,
+    "mover": {
+     "cuadros": 495,
+     "p50_ms": 20.5,
+     "p90_ms": 52.2,
+     "fps_mediana": 48.8,
+     "pct_cuadros_mas_de_36ms": 22.2
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 215,
+     "p50_ms": 25.5,
+     "p90_ms": 58.8,
+     "fps_mediana": 39.2,
+     "pct_cuadros_mas_de_36ms": 29.8
+    },
+    "escalon": 0
+   },
+   "08-calle-parque": {
+    "triangulos": 3079421,
+    "llamadas": 277,
+    "mover": {
+     "cuadros": 345,
+     "p50_ms": 32.1,
+     "p90_ms": 77.8,
+     "fps_mediana": 31.2,
+     "pct_cuadros_mas_de_36ms": 43.2
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 151,
+     "p50_ms": 36.9,
+     "p90_ms": 82,
+     "fps_mediana": 27.1,
+     "pct_cuadros_mas_de_36ms": 51.7
+    },
+    "escalon": 0
+   }
+  },
+  "estado": {
+   "perfil": "medio",
+   "ratioMax": 1.5,
+   "sombra": 2048,
+   "textura": [
+    3072,
+    3872
+   ],
+   "textura_terreno_MB": 60.5,
+   "cache": {
+    "cacheMB": 48.3,
+    "topeMB": 112,
+    "minMB": 64,
+    "teselas": 45,
+    "descargadas": 50
+   }
+  },
+  "heap_tras_gc_mb": 316.6,
+  "pico_chromium_mb": 1427,
+  "entorno": {
+   "cpu_sistema_media_pct": 76.7,
+   "cpu_propia_media_pct": 31.3,
+   "cpu_ajena_media_pct": 45.4,
+   "cpu_ajena_p90_pct": 63.7,
+   "ram_libre_min_mb": 5582,
+   "nucleos": 4
+  },
+  "errores": []
+ },
+ "movil-bajo-cpu8": {
+  "config": "movil-bajo-cpu8",
+  "freno_cpu": 8,
+  "gl": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "completo_s": 11,
+  "vistas": {
+   "01-general": {
+    "triangulos": 1021313,
+    "llamadas": 124,
+    "mover": {
+     "cuadros": 479,
+     "p50_ms": 19.3,
+     "p90_ms": 44.4,
+     "fps_mediana": 51.8,
+     "pct_cuadros_mas_de_36ms": 20.9
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 203,
+     "p50_ms": 20.9,
+     "p90_ms": 45.8,
+     "fps_mediana": 47.8,
+     "pct_cuadros_mas_de_36ms": 23.6
+    },
+    "escalon": 1
+   },
+   "02-parque-catedral": {
+    "triangulos": 2160485,
+    "llamadas": 206,
+    "mover": {
+     "cuadros": 464,
+     "p50_ms": 21.9,
+     "p90_ms": 57.3,
+     "fps_mediana": 45.7,
+     "pct_cuadros_mas_de_36ms": 28.9
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 154,
+     "p50_ms": 44.3,
+     "p90_ms": 65,
+     "fps_mediana": 22.6,
+     "pct_cuadros_mas_de_36ms": 66.2
+    },
+    "escalon": 4
+   },
+   "08-calle-parque": {
+    "triangulos": 3112610,
+    "llamadas": 247,
+    "mover": {
+     "cuadros": 360,
+     "p50_ms": 33.9,
+     "p90_ms": 68.9,
+     "fps_mediana": 29.5,
+     "pct_cuadros_mas_de_36ms": 47.8
+    },
+    "mover_segunda_mitad": {
+     "cuadros": 161,
+     "p50_ms": 44,
+     "p90_ms": 68.9,
+     "fps_mediana": 22.7,
+     "pct_cuadros_mas_de_36ms": 60.2
+    },
+    "escalon": 4
+   }
+  },
+  "estado": {
+   "perfil": "bajo",
+   "ratioMax": 1.25,
+   "sombra": 1024,
+   "textura": [
+    2048,
+    2581
+   ],
+   "textura_terreno_MB": 26.9,
+   "cache": {
+    "cacheMB": 45.6,
+    "topeMB": 80,
+    "minMB": 40,
+    "teselas": 41,
+    "descargadas": 16
+   }
+  },
+  "heap_tras_gc_mb": 304.4,
+  "pico_chromium_mb": 1342,
+  "entorno": {
+   "cpu_sistema_media_pct": 72.6,
+   "cpu_propia_media_pct": 31.0,
+   "cpu_ajena_media_pct": 41.6,
+   "cpu_ajena_p90_pct": 67.7,
+   "ram_libre_min_mb": 5648,
+   "nucleos": 4
+  },
+  "errores": []
+ }
+}
