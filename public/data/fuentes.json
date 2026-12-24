@@ -2436,10 +2436,12 @@
     "marca": "Área Metropolitana del Valle de Aburrá",
     "sigla": "AM",
     "detalle": "Catastro de Girardota",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/amva.png",
+    "logo_con_nombre": true,
     "aviso_marca": "",
-    "logo_alto": 0
+    "logo_alto": 0,
+    "logo_origen": "https://www.metropol.gov.co (logo de la cabecera del sitio)",
+    "permiso": "Entidad pública colombiana; se muestra sin modificar solo como agradecimiento por sus datos abiertos, sin implicar respaldo. Decisión del usuario (2026-12-24). Retirar (vaciar «logo») si la entidad lo pide."
    }
   },
   "terrain": {
@@ -2495,10 +2497,12 @@
     "marca": "EPM",
     "sigla": "EP",
     "detalle": "Redes de acueducto y alcantarillado",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/epm.svg",
+    "logo_con_nombre": true,
     "aviso_marca": "",
-    "logo_alto": 0
+    "logo_alto": 0,
+    "logo_origen": "https://www.epm.com.co (logo de la cabecera, epm.com.co/content/dam/epm/iconos/logo.svg)",
+    "permiso": "Entidad pública colombiana; se muestra sin modificar solo como agradecimiento por sus datos abiertos, sin implicar respaldo. Decisión del usuario (2026-12-24). Retirar (vaciar «logo») si la entidad lo pide."
    }
   },
   "pbot": {
@@ -2511,10 +2515,12 @@
     "marca": "Alcaldía de Girardota",
     "sigla": "AG",
     "detalle": "PBOT, planes e informes de seguimiento",
-    "logo": "",
+    "logo": "img/creditos/girardota.png",
     "logo_con_nombre": false,
     "aviso_marca": "",
-    "logo_alto": 0
+    "logo_alto": 0,
+    "logo_origen": "https://www.girardota.gov.co (escudo del municipio, SiteAssets/V3/assets/img/escudo-municipio.png)",
+    "permiso": "Entidad pública colombiana; se muestra sin modificar solo como agradecimiento por sus datos abiertos, sin implicar respaldo. Decisión del usuario (2026-12-24). Retirar (vaciar «logo») si la entidad lo pide."
    }
   },
   "corantioquia": {
@@ -2527,10 +2533,12 @@
     "marca": "Corantioquia",
     "sigla": "CO",
     "detalle": "Inventario de emisiones industriales",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/corantioquia.jpg",
+    "logo_con_nombre": true,
     "aviso_marca": "",
-    "logo_alto": 0
+    "logo_alto": 0,
+    "logo_origen": "https://www.corantioquia.gov.co (Logo-Corantioquia-700px-x-450px-JPG.jpg)",
+    "permiso": "Entidad pública colombiana; se muestra sin modificar solo como agradecimiento por sus datos abiertos, sin implicar respaldo. Decisión del usuario (2026-12-24). Retirar (vaciar «logo») si la entidad lo pide."
    }
   },
   "dane": {
@@ -2543,10 +2551,12 @@
     "marca": "DANE",
     "sigla": "DA",
     "detalle": "Población, censo y veredas",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/dane.svg",
+    "logo_con_nombre": true,
     "aviso_marca": "",
-    "logo_alto": 0
+    "logo_alto": 0,
+    "logo_origen": "https://commons.wikimedia.org/wiki/File:Colombia_Dane_logo.svg (el sitio dane.gov.co no respondió)",
+    "permiso": "Entidad pública colombiana; se muestra sin modificar solo como agradecimiento por sus datos abiertos, sin implicar respaldo. Decisión del usuario (2026-12-24). Retirar (vaciar «logo») si la entidad lo pide."
    }
   },
   "gobernacion-poblacion": {
@@ -2566,10 +2576,12 @@
     "marca": "Gobernación de Antioquia",
     "sigla": "GA",
     "detalle": "Veredas y límites (Planeación)",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/gobernacion-antioquia.png",
+    "logo_con_nombre": true,
     "aviso_marca": "",
-    "logo_alto": 0
+    "logo_alto": 0,
+    "logo_origen": "https://www.antioquia.gov.co (images/logos/Logo-gob-antioquia-ant.png)",
+    "permiso": "Entidad pública colombiana; se muestra sin modificar solo como agradecimiento por sus datos abiertos, sin implicar respaldo. Decisión del usuario (2026-12-24). Retirar (vaciar «logo») si la entidad lo pide."
    }
   },
   "alcaldia-plan": {

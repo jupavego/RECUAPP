@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:791ce7a0b51c6d74dcea943c17db825c7b1a069f13e0608254d46a25fb7e8671
+// huella del manifiesto: sha256:bd25709d082cd1da90b8947bdebe57a68bb14b73a4063fc0338c3fba11dfb176
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -843,8 +843,8 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Área Metropolitana del Valle de Aburrá",
     "sigla": "AM",
     "detalle": "Catastro de Girardota",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/amva.png",
+    "logo_con_nombre": true,
     "logo_alto": 0,
     "aviso_marca": ""
   },
@@ -873,8 +873,8 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "EPM",
     "sigla": "EP",
     "detalle": "Redes de acueducto y alcantarillado",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/epm.svg",
+    "logo_con_nombre": true,
     "logo_alto": 0,
     "aviso_marca": ""
   },
@@ -883,7 +883,7 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Alcaldía de Girardota",
     "sigla": "AG",
     "detalle": "PBOT, planes e informes de seguimiento",
-    "logo": "",
+    "logo": "img/creditos/girardota.png",
     "logo_con_nombre": false,
     "logo_alto": 0,
     "aviso_marca": ""
@@ -893,8 +893,8 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Corantioquia",
     "sigla": "CO",
     "detalle": "Inventario de emisiones industriales",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/corantioquia.jpg",
+    "logo_con_nombre": true,
     "logo_alto": 0,
     "aviso_marca": ""
   },
@@ -903,8 +903,8 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "DANE",
     "sigla": "DA",
     "detalle": "Población, censo y veredas",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/dane.svg",
+    "logo_con_nombre": true,
     "logo_alto": 0,
     "aviso_marca": ""
   },
@@ -913,8 +913,8 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Gobernación de Antioquia",
     "sigla": "GA",
     "detalle": "Veredas y límites (Planeación)",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/gobernacion-antioquia.png",
+    "logo_con_nombre": true,
     "logo_alto": 0,
     "aviso_marca": ""
   },
