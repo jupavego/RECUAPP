@@ -102,4 +102,11 @@ export class MensajesService {
     const { error } = await this.supabase.from('mensajes').update({ estado }).eq('id', id);
     return !error;
   }
+
+  /** Solo admin (032_mensajes_borrar.sql): borra el mensaje para siempre. */
+  async eliminar(id: string): Promise<boolean> {
+    const { data, error } = await this.supabase.from('mensajes').delete().eq('id', id).select('id');
+    if (error) { console.error('Error al eliminar el mensaje:', error.message); return false; }
+    return (data?.length ?? 0) > 0; // 0 filas = la política no lo dejó borrar
+  }
 }

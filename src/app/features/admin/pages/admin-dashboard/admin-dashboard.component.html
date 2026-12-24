@@ -210,6 +210,7 @@
                       @if (m.estado !== 'leido') { <button type="button" (click)="marcar(m, 'leido')">Marcar leído</button> }
                       @if (m.estado !== 'respondido') { <button type="button" (click)="marcar(m, 'respondido')">Marcar respondido</button> }
                       @if (m.estado !== 'nuevo') { <span class="mensaje__estado">{{ m.estado === 'leido' ? 'Leído' : 'Respondido' }}</span> }
+                      <button type="button" class="mensaje__borrar" (click)="eliminar(m)" [attr.aria-label]="'Eliminar el mensaje de ' + m.nombre">Eliminar</button>
                     </span>
                   </div>
                 </li>

@@ -292,6 +292,18 @@ export class AdminDashboardComponent implements OnInit {
       this.resumenSec.update(r => r?.map(x => x.dependencia === m.dependencia ? { ...x, nuevos: x.nuevos + antes + despues } : x) ?? null);
     }
   }
+
+  async eliminar(m: Mensaje): Promise<void> {
+    if (!confirm(`¿Eliminar para siempre el mensaje de ${m.nombre}? No se puede deshacer.`)) return;
+    if (!(await this.mensajesSrv.eliminar(m.id))) {
+      alert('No se pudo eliminar el mensaje. Si es la primera vez, falta aplicar la migración 032 en Supabase.');
+      return;
+    }
+    this.mensajes.update(l => (l ?? []).filter(x => x.id !== m.id));
+    this.totalFiltrados.update(n => Math.max(0, n - 1));
+    this.resumenSec.update(r => r?.map(x => x.dependencia === m.dependencia
+      ? { ...x, total: Math.max(0, x.total - 1), nuevos: Math.max(0, x.nuevos - (m.estado === 'nuevo' ? 1 : 0)) } : x) ?? null);
+  }
 }
 
 type GrupoUso = 'procedencia' | 'audiencia' | 'comportamiento' | 'mapa';
