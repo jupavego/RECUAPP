@@ -316,6 +316,15 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
   .pestanas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pest { min-height: 48px; font-size: .88rem; gap: 8px; padding-right: 10px; &__insig { width: 32px; height: 32px; } &::before { display: none; } }
 }
+// con siete pestañas (las que tienen «Malla vial») se ajustan a su texto para caber en una sola fila
+@media (min-width: 600px) {
+  .pestanas--muchas { display: flex; flex-wrap: wrap; gap: 4px;
+    .pest { flex: 1 1 auto; gap: 7px; padding: 8px 9px 8px 7px; font-size: .86rem; }
+    .pest__insig { width: 28px; height: 28px; border-radius: 9px; svg { width: 15px; height: 15px; } }
+    .pest__n { min-width: 22px; padding: 1px 6px; } }
+}
+// en el celular ocupan cuatro filas: no se quedan pegadas, para no tapar el mapa
+@media (max-width: 599px) { .pestanas--muchas { position: static; } }
 @media (prefers-reduced-motion: reduce) { .pest, .pest__insig, .pest::before, .pest::after { transition: none; } }
 .detalle > [class^='oficial'], .detalle > .equipo, .detalle > .personas, .detalle > .tabla-marco, .detalle > .prod-cab { margin-top: 2px; }
 
@@ -330,8 +339,9 @@ h3 { margin: 0 0 8px; font-size: .9rem; color: var(--dark-700, #334155); }
 .v-seguir { --c: #3D78A3; }
 .v-convocar { --c: #CF4F7A; }
 .v-retar { --c: #1F8A72; }
+.v-malla { --c: #5B72B8; }
 :host(.tema-oscuro) {
-  .v-conocer { --c: #9CCB82; } .v-vigilar { --c: #E2C072; } .v-entender { --c: #B5ADE6; } .v-seguir { --c: #8DC0E6; } .v-convocar { --c: #EE9AB6; } .v-retar { --c: #6FCBB2; }
+  .v-conocer { --c: #9CCB82; } .v-vigilar { --c: #E2C072; } .v-entender { --c: #B5ADE6; } .v-seguir { --c: #8DC0E6; } .v-convocar { --c: #EE9AB6; } .v-retar { --c: #6FCBB2; } .v-malla { --c: #A3B6EE; }
 }
 
 .portada {

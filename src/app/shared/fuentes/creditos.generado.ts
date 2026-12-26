@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:bd25709d082cd1da90b8947bdebe57a68bb14b73a4063fc0338c3fba11dfb176
+// huella del manifiesto: sha256:52b1e95e5edf2752502b55a4d89eada05435277bfe089e3f2331825d1d32b017
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -25,6 +25,19 @@ export interface CreditoEnVista { id: string; /** capas de esa vista que usan la
 export interface Supuesto { tema: string; medido: string; supuesto: string; }
 
 export const CREDITOS: Record<string, Credito> = {
+  "mapillary": {
+    "titulo": "Mapillary (fotos de calle)",
+    "titular": "Colaboradores de Mapillary",
+    "texto": "Fotos de calle: colaboradores de Mapillary, CC BY-SA 4.0",
+    "corto": "Fotos de calle: Mapillary (CC BY-SA)",
+    "url": "https://www.mapillary.com",
+    "licencias": [
+      {
+        "nombre": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es"
+      }
+    ]
+  },
   "osm": {
     "titulo": "OpenStreetMap",
     "titular": "Colaboradores de OpenStreetMap",

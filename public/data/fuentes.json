@@ -14,6 +14,87 @@
   "muro": "en «creditos»: tarjeta del muro de Quiénes somos. «logo» = ruta bajo public/, solo con permiso de uso de la marca («permiso» dice cuál y «logo_origen» de dónde salió el archivo; nunca recolorear). «logo_con_nombre»: el logo ya trae el nombre. «aviso_marca»: aviso que pide el titular de la marca. «logo_alto»: alto en px para logos verticales (0 = el de siempre)."
  },
  "capas": [
+    {
+      "archivo": "data/mapa3d/malla-vial-49.json",
+      "capa": "Malla vial: tramos por barrio y vereda (submódulo de las fichas de Planeación, Infraestructura y Tránsito)",
+      "script": "scripts/generar_malla_vial.py",
+      "fuentes": [
+        {
+          "nombre": "OpenStreetMap (Overpass API)",
+          "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+          "url": "https://www.openstreetmap.org/copyright",
+          "licencia": "ODbL-1.0",
+          "uso_comercial": true,
+          "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+          "credito": "osm",
+          "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+        },
+        {
+          "nombre": "Cartografía básica IGAC 1:100.000: red vial",
+          "entidad": "Instituto Geográfico Agustín Codazzi (IGAC)",
+          "url": "https://www.colombiaenmapas.gov.co",
+          "licencia": "CC-BY-4.0",
+          "uso_comercial": true,
+          "atribucion": "Fuente: Instituto Geográfico Agustín Codazzi (IGAC)",
+          "credito": "igac",
+          "nota": "Resolución IGAC 616 de 2020 adopta CC BY 4.0 para sus datos abiertos. Copia en insumos/geografia/igac_vias_girardota.geojson."
+        },
+        {
+          "nombre": "Girardota_Catastro (MapServer): construcciones, predios y manzanas",
+          "entidad": "Área Metropolitana del Valle de Aburrá, con datos de la Alcaldía de Girardota (Catastro)",
+          "url": "https://portalidem.metropol.gov.co/server/rest/services/Girardota_Catastro/MapServer",
+          "licencia": "desconocido",
+          "uso_comercial": "desconocido",
+          "atribucion": "Catastro © Alcaldía de Girardota (copyrightText del servicio: «Alcaldia de Girardota,Catastro»)",
+          "credito": "catastro",
+          "fecha_datos": "2021 (versión editada que publica el AMVA)",
+          "nota": "Sin licencia confirmada: el servicio solo declara copyrightText, no términos de uso (consultado 2026-12-12). Pedir autorización escrita a la Alcaldía o al AMVA; la Alcaldía es el cliente."
+        },
+        {
+          "nombre": "PBOT de Girardota (revisión y ajuste 2020-2022): figuras y tablas",
+          "entidad": "Municipio de Girardota",
+          "url": "https://www.girardota.gov.co",
+          "licencia": "desconocido",
+          "uso_comercial": "desconocido",
+          "atribucion": "Fuente: PBOT de Girardota, Municipio de Girardota",
+          "credito": "pbot",
+          "nota": "Nombres: PBOT 2020, figura 1-2 y tabla 1-1."
+        },
+        {
+          "nombre": "CNPV 2018 y Marco Geoestadístico Nacional (secciones rurales, veredas 2020, zona urbana)",
+          "entidad": "DANE",
+          "url": "https://geoportal.dane.gov.co/servicios/descarga-y-metadatos/datos-geoestadisticos/",
+          "licencia": "desconocido",
+          "uso_comercial": "desconocido",
+          "atribucion": "Fuente: DANE, CNPV 2018 y MGN",
+          "credito": "dane",
+          "fecha_datos": "2018 (veredas 2020)",
+          "nota": "No se pudo confirmar la licencia: la página de términos del DANE no respondió (2026-12-12). Información pública oficial; probablemente uso libre citando la fuente, sin confirmar."
+        },
+        {
+          "nombre": "Fotos de calle de Mapillary (cuenta Girardota_FN360): lo visto en algunos puntos",
+          "entidad": "Colaboradores de Mapillary",
+          "url": "https://www.mapillary.com",
+          "licencia": "CC-BY-SA-4.0",
+          "uso_comercial": true,
+          "atribucion": "Fotos de calle: Mapillary (CC BY-SA 4.0)",
+          "credito": "mapillary",
+          "nota": "No se copian fotos: se anota a mano lo observado (insumos/malla-vial/observaciones-fotos-49.json)."
+        },
+        {
+          "nombre": "Procesamiento y supuestos de RECUAPP",
+          "entidad": "Equipo RECUAPP",
+          "url": "",
+          "licencia": "propia",
+          "uso_comercial": true,
+          "atribucion": "",
+          "nota": "Anchos, andenes y demarcación ilustrativos; superficie supuesta donde falta el dato."
+        }
+      ],
+      "usa": "ficha de secretaría: Malla vial",
+      "supuesto": true,
+      "fecha_archivo": "2026-12-26"
+    },
   {
    "archivo": "data/mapa3d/relieve-49.json",
    "capa": "Relieve (malla de elevación de 25 m, con plataformas y corredores tallados)",
@@ -2336,6 +2417,13 @@
   }
  },
  "creditos": {
+    "mapillary": {
+      "titulo": "Mapillary (fotos de calle)",
+      "titular": "Colaboradores de Mapillary",
+      "texto": "Fotos de calle: colaboradores de Mapillary, CC BY-SA 4.0",
+      "corto": "Fotos de calle: Mapillary (CC BY-SA)",
+      "url": "https://www.mapillary.com"
+    },
   "osm": {
    "titulo": "OpenStreetMap",
    "titular": "Colaboradores de OpenStreetMap",

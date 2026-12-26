@@ -1,0 +1,107 @@
+<section class="malla" aria-label="Malla vial">
+  <header class="malla__cab">
+    <h3>Malla vial de Girardota</h3>
+    <p>{{ pregunta() }}</p>
+  </header>
+
+  @if (error()) { <p class="malla__error" role="alert">{{ error() }}</p> }
+
+  @if (datos()) {
+    <div class="malla__cuerpo">
+      <div class="panel">
+        <div class="filtros">
+          <label class="campo">Barrio o vereda
+            <select #sel (change)="elegirZona(sel.value)">
+              <option value="" [selected]="zona() === null">Todo el municipio</option>
+              @for (g of zonasPorTipo(); track g.titulo) {
+                <optgroup [label]="g.titulo">
+                  @for (z of g.zonas; track z.i) { <option [value]="z.i" [selected]="zona() === z.i">{{ z.n }}</option> }
+                </optgroup>
+              }
+            </select>
+          </label>
+          <label class="campo">Buscar vía, cruce o código
+            <input #q type="search" placeholder="Carrera 15, Calle 8…" autocomplete="off" [value]="texto()" (input)="buscar(q.value)" />
+          </label>
+          <div class="casillas">
+            <label><input #con type="checkbox" [checked]="conexiones()" [disabled]="zona() === null" (change)="marcar('conexiones', con.checked)" /> Incluir vías que bordean o llegan</label>
+            <label><input #sen type="checkbox" [checked]="senderos()" (change)="marcar('senderos', sen.checked)" /> Senderos y caminos</label>
+          </div>
+        </div>
+
+        <div class="resumen">
+          <div class="resumen__cab">
+            <h4>{{ zonaActual() ? (zonaActual()!.t === 'b' ? 'Barrio ' : 'Vereda ') + zonaActual()!.n : 'Todo Girardota' }}</h4>
+            <button type="button" class="boton" (click)="descargar()">Descargar CSV</button>
+          </div>
+          <dl class="cifras">
+            @for (c of cifras(); track c[1]) { <div><dt>{{ c[1] }}</dt><dd>{{ c[0] }}</dd></div> }
+          </dl>
+          @if (zonaActual()?.medio) { <p class="aviso">El nombre o el límite de este barrio falta confirmarlo con Planeación.</p> }
+        </div>
+
+        <ul class="lista" #listaEl (mouseleave)="sobre(null)">
+          @for (f of filas(); track f.i) {
+            @if (f.corte) { <li class="lista__corte">Vías que bordean o llegan a la zona</li> }
+            @if (f.via; as v) {
+              <li class="via" [class.sel]="viaElegida() === v.nombre">
+                <button type="button" [attr.aria-pressed]="viaElegida() === v.nombre" (click)="elegirVia(v.nombre)">
+                  <b>{{ v.nombre }}</b><span>{{ v.tramos }} tramos · {{ longitud(v.metros) }} · ver toda</span>
+                </button>
+              </li>
+            }
+            <li [class.sel]="elegido() === f.i" [class.hijo]="f.hijo">
+              <button type="button" class="tramo" [attr.data-i]="f.i" [attr.aria-expanded]="elegido() === f.i" (click)="elegir(f.i)" (mouseenter)="sobre(f.i)">
+                <i [style.background]="color(f.t)"></i>
+                <span>
+                  <b>{{ nombreDe(f.t) }}</b>
+                  <small>{{ f.t.de && f.t.a ? 'entre ' + f.t.de + ' y ' + f.t.a : (f.t.de || f.t.a) ? 'cruza con ' + (f.t.de || f.t.a) : f.t.tipo }}</small>
+                </span>
+                <em>{{ longitud(f.t.L) }}<small>{{ f.t.cod }}</small></em>
+              </button>
+              @if (elegido() === f.i && detalle(); as d) {
+                <dl class="ficha">
+                  @for (x of d.datos; track x[0]) { <div><dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd></div> }
+                </dl>
+                @if (d.obs) { <p class="visto"><b>Visto en foto de calle ({{ d.obs.fecha }}), en un punto del tramo:</b> {{ d.obs.nota }}</p> }
+                <p class="extra"><a class="boton boton--foto" [href]="d.foto" target="_blank" rel="noopener">Ver foto de calle ↗</a>
+                  <small>Abre Mapillary en este punto: toque un punto verde sobre la vía. No todas las vías tienen foto.</small></p>
+                <p class="extra"><b>Se conecta con:</b> {{ d.conecta }}</p>
+                @if (d.t.igac) { <p class="extra aviso">Está en la cartografía del IGAC y no en OpenStreetMap: conviene verificarlo en campo.</p> }
+              }
+            </li>
+          } @empty {
+            <li class="lista__vacia">Ningún tramo con esos filtros.</li>
+          }
+          @if (cuantos() > filas().length) {
+            <li class="lista__mas"><button type="button" class="boton" (click)="verMas()">Ver más ({{ cuantos() - filas().length }} tramos)</button></li>
+          }
+        </ul>
+      </div>
+
+      <div class="mapa">
+        <canvas #lienzo aria-label="Mapa 3D de la malla vial"></canvas>
+        @if (!mapaListo()) { <p class="mapa__cargando">Cargando el mapa…</p> }
+        <div class="flota mapa__herr">
+          <div class="modos" role="group" aria-label="Forma de ver las vías">
+            @for (m of modos; track m.m) { <button type="button" [attr.aria-pressed]="modo() === m.m" (click)="modo.set(m.m)">{{ m.t }}</button> }
+          </div>
+          <label><input #cas type="checkbox" [checked]="casas()" (change)="marcar('casas', cas.checked)" /> Casas</label>
+          <button type="button" class="boton" (click)="encuadrar()">Encuadrar</button>
+        </div>
+        <div class="flota mapa__leyenda">
+          @for (l of leyenda(); track l[0]) { <span><i [style.background]="l[1]"></i>{{ l[0] }}</span> }
+          @if (modo() === 'real') { <small>Sin dato de superficie: asfalto en el casco urbano y afirmado en veredas (supuesto). Anchos, andenes y líneas son ilustrativos.</small> }
+        </div>
+      </div>
+    </div>
+
+    <p class="malla__fuentes">
+      No es el inventario vial oficial. Vías: © colaboradores de OpenStreetMap (ODbL) y cartografía del IGAC. Veredas: DANE. Barrios:
+      catastro AMVA y PBOT de Girardota. Fotos de calle: Mapillary (CC BY-SA). Imagen: contiene datos modificados de Copernicus Sentinel.
+      Relieve: Mapzen, USGS, NOAA. Los códigos de tramo son provisionales.
+    </p>
+  } @else if (!error()) {
+    <p class="malla__cargando">Cargando la malla vial…</p>
+  }
+</section>

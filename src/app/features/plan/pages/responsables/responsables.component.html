@@ -161,9 +161,9 @@
           </div>
         </header>
 
-        <div class="pestanas" id="secciones" role="tablist" aria-label="Secciones del responsable">
+        <div class="pestanas" [class.pestanas--muchas]="tieneMalla()" id="secciones" role="tablist" aria-label="Secciones del responsable">
           @for (s of secciones; track s.p) {
-            @if ((s.p !== 'plan' || planResumen()) && (s.p !== 'retos' || tieneRetos())) {
+            @if ((s.p !== 'plan' || planResumen()) && (s.p !== 'retos' || tieneRetos()) && (s.p !== 'malla' || tieneMalla())) {
               <button type="button" role="tab" [class]="'pest ' + s.color" [attr.aria-selected]="pestana() === s.p" [class.on]="pestana() === s.p" (click)="abrir(s.p)">
                 <span class="pest__insig" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="s.d" /></svg></span>{{ s.p === 'retos' && r.dep.id === 'des' ? 'Desafíos' : s.pestana }}
                 @if (s.p === 'productos') { <span class="pest__n">{{ cantidad(r) }}</span> }
@@ -513,6 +513,14 @@
 
         @if (pestana() === 'retos') {
           <app-retos [depId]="r.dep.id" [atm]="atm" />
+        }
+
+        @if (pestana() === 'malla' && tieneMalla()) {
+          @defer (on immediate) {
+            <app-malla-vial [depId]="r.dep.id" [dane]="p.dane" />
+          } @placeholder {
+            <p>Cargando la malla vial…</p>
+          }
         }
 
         @if (pestana() === 'equipo') {

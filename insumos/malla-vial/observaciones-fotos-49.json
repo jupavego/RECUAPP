@@ -1,0 +1,9 @@
+{
+  "descripcion": "Lo que se vio en fotos de calle en un punto de la vía. Vale para ese punto: el generador lo anota en el tramo que pasa por ahí. Fotos de Mapillary (CC BY-SA 4.0), cuenta Girardota_FN360, revisadas el 2026-12-26.",
+  "observaciones": [
+    { "lat": 6.377813, "lon": -75.446391, "fecha": "2025-05-31", "superficie": "pavimentada", "anden": true, "lineas": false, "nota": "Calzada con andén; no se ven líneas en este punto." },
+    { "lat": 6.370954, "lon": -75.444461, "fecha": "2025-05-31", "superficie": "pavimentada", "lineas": true, "nota": "Línea central amarilla y cebra." },
+    { "lat": 6.370836, "lon": -75.444998, "fecha": "2025-05-31", "superficie": "pavimentada", "anden": true, "lineas": false, "nota": "Fondo sin salida contra una zona verde; se usa para parquear." },
+    { "lat": 6.364441, "lon": -75.480006, "fecha": "2025-06-27", "superficie": "huellas", "anden": false, "lineas": false, "nota": "Camino angosto con dos franjas para las llantas y pasto en medio." }
+  ]
+}
