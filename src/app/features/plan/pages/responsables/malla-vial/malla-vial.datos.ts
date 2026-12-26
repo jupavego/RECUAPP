@@ -94,6 +94,17 @@ export const nombreDe = (t: Tramo): string => t.nom || (t.j === 3 ? t.tipo : 'VÃ
 
 export const longitud = (m: number): string => m < 1000 ? `${m} m` : `${(m / 1000).toLocaleString('es-CO', { maximumFractionDigits: 1 })} km`;
 
+/** el punto (x, z) cae dentro de alguno de los contornos [x0, z0, x1, z1â€¦] */
+export function dentroDe(contornos: number[][], x: number, z: number): boolean {
+  return contornos.some(p => {
+    let si = false;
+    for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+      if (p[i + 1] > z !== p[j + 1] > z && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) si = !si;
+    }
+    return si;
+  });
+}
+
 /** enlace al mapa de fotos de calle (Mapillary) centrado en la mitad del tramo */
 export function fotoDeCalle(t: Tramo, geo: MallaVial['geo']): string {
   const p = t.p, largos: number[] = [];

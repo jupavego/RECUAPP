@@ -1,4 +1,4 @@
-<section class="malla" aria-label="Malla vial">
+<section class="malla" aria-label="Malla vial" (keydown.escape)="escapar()">
   <header class="malla__cab">
     <h3>Malla vial de Girardota</h3>
     <p>{{ pregunta() }}</p>
@@ -32,6 +32,7 @@
         <div class="resumen">
           <div class="resumen__cab">
             <h4>{{ zonaActual() ? (zonaActual()!.t === 'b' ? 'Barrio ' : 'Vereda ') + zonaActual()!.n : 'Todo Girardota' }}</h4>
+            @if (zona() !== null) { <button type="button" class="boton boton--quitar" (click)="quitarZona()">✕ Quitar zona</button> }
             <button type="button" class="boton" (click)="descargar()">Descargar CSV</button>
           </div>
           <dl class="cifras">
@@ -88,6 +89,12 @@
           </div>
           <label><input #cas type="checkbox" [checked]="casas()" (change)="marcar('casas', cas.checked)" /> Casas</label>
           <button type="button" class="boton" (click)="encuadrar()">Encuadrar</button>
+          @if (elegido() !== null || viaElegida() !== null) {
+            <button type="button" class="boton boton--quitar" (click)="quitarSeleccion()">✕ Quitar selección</button>
+          }
+          @if (zona() !== null) {
+            <button type="button" class="boton boton--quitar" (click)="quitarZona()">✕ Quitar zona</button>
+          }
         </div>
         <div class="flota mapa__leyenda">
           @for (l of leyenda(); track l[0]) { <span><i [style.background]="l[1]"></i>{{ l[0] }}</span> }

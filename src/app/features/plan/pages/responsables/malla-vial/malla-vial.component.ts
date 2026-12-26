@@ -7,7 +7,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { catchError, filter, forkJoin, of, switchMap, take } from 'rxjs';
 import { urlDatos } from '../../../../../core/datos/url-datos';
 import { cargarRelieve } from '../../../../mapa3d/utils/niveles-carga';
-import { LEYENDAS, MallaVial, ModoVias, SUPERFICIES, Tramo, colorDe, fotoDeCalle, longitud, nombreDe } from './malla-vial.datos';
+import { LEYENDAS, MallaVial, ModoVias, SUPERFICIES, Tramo, colorDe, dentroDe, fotoDeCalle, longitud, nombreDe } from './malla-vial.datos';
 import { EscenaMallaVial, RelieveMalla } from './malla-vial.escena';
 
 /** qué cuenta primero cada secretaría */
@@ -200,7 +200,7 @@ export class MallaVialComponent {
       this.zonaNg.runOutsideAngular(() => {
         const escena = new EscenaMallaVial(lienzo, lienzo.parentElement!, d, this.relieve()!, urlDatos('data/mapa3d/ortofoto-49.jpg'),
           () => this.zonaNg.run(() => this.mapaListo.set(true)),
-          i => this.zonaNg.run(() => this.tocar(i)));
+          (i, x, z) => this.zonaNg.run(() => this.tocar(i, x, z)));
         // vista de arranque: el casco urbano y su entorno
         const centro = d.zonas.findIndex(z => z.n === 'Centro');
         escena.volarA(d.tramos.filter(t => t.z === centro).map(t => t.p), 2600, true);
@@ -263,8 +263,33 @@ export class MallaVialComponent {
     this.tope.update(n => n + 300);
   }
 
+  /** apaga el tramo o la vía iluminados; el filtro de zona se queda */
+  quitarSeleccion(): void {
+    this.elegido.set(null);
+    this.viaElegida.set(null);
+    this.escena()?.sobre(null);
+  }
+
+  quitarZona(): void {
+    this.elegirZona('');
+  }
+
+  /** Esc: primero apaga el tramo y, si no hay ninguno, la zona */
+  escapar(): void {
+    if (this.elegido() !== null || this.viaElegida() !== null) this.quitarSeleccion();
+    else if (this.zona() !== null) this.quitarZona();
+  }
+
   /** clic en el mapa: muestra el tramo en el listado, cambiando de zona si hace falta */
-  private tocar(i: number): void {
+  private tocar(i: number, x: number, z: number): void {
+    // tocar otra vez el tramo iluminado lo apaga; donde no hay vía, apaga la selección o, fuera de la zona, la zona
+    if (i === this.elegido()) { this.quitarSeleccion(); return; }
+    if (i < 0) {
+      const zona = this.zonaActual();
+      if (this.elegido() !== null || this.viaElegida() !== null) this.quitarSeleccion();
+      else if (zona && !dentroDe(zona.c, x, z)) this.quitarZona();
+      return;
+    }
     const t = this.datos()!.tramos[i];
     if (!this.visibles().some(x => x.i === i)) {
       this.zona.set(t.z < 0 ? null : t.z);

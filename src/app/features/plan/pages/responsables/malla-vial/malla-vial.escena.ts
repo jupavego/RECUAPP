@@ -5,7 +5,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import { MallaVial, ModoVias, colorDe, piso } from './malla-vial.datos';
+import { MallaVial, ModoVias, colorDe, dentroDe, piso } from './malla-vial.datos';
 
 const EXAG = 1.6;
 
@@ -56,7 +56,7 @@ export class EscenaMallaVial {
     private readonly relieve: RelieveMalla,
     urlFoto: string,
     alCargar: () => void,
-    alTocar: (tramo: number) => void,
+    alTocar: (tramo: number, x: number, z: number) => void,
   ) {
     const [o, s, e, n] = relieve.bbox;
     this.ancho = (e - o) * datos.geo[2];
@@ -209,16 +209,9 @@ export class EscenaMallaVial {
   /** las casas de fuera de la zona se apagan */
   private atenuarCasas(contornos: number[][] | null): void {
     const tonos = [0xe9e2d6, 0xd9cfc0, 0xf2ede4, 0xc98f74, 0xbfc4c9], c = new THREE.Color(), sombra = new THREE.Color(0x27313f);
-    const dentro = (x: number, z: number) => contornos!.some(p => {
-      let si = false;
-      for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
-        if (p[i + 1] > z !== p[j + 1] > z && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) si = !si;
-      }
-      return si;
-    });
     for (let i = 0; i < this.casas.count; i++) {
       c.setHex(tonos[(i * 7) % tonos.length]);
-      if (contornos && !dentro(this.casasXZ[i * 6], this.casasXZ[i * 6 + 1])) c.lerp(sombra, 0.65);
+      if (contornos && !dentroDe(contornos, this.casasXZ[i * 6], this.casasXZ[i * 6 + 1])) c.lerp(sombra, 0.65);
       this.casas.setColorAt(i, c);
     }
     this.casas.instanceColor!.needsUpdate = true;
@@ -460,7 +453,7 @@ export class EscenaMallaVial {
     this.pedirCuadro();
   }
 
-  private escucharToques(lienzo: HTMLCanvasElement, alTocar: (tramo: number) => void): void {
+  private escucharToques(lienzo: HTMLCanvasElement, alTocar: (tramo: number, x: number, z: number) => void): void {
     const rayo = new THREE.Raycaster();
     let abajo: [number, number] | null = null;
     lienzo.addEventListener('pointerdown', e => { abajo = [e.clientX, e.clientY]; });
@@ -481,7 +474,7 @@ export class EscenaMallaVial {
           if (d < dm) { dm = d; mejor = i; }
         }
       });
-      if (mejor >= 0) alTocar(mejor);
+      alTocar(mejor, x, z);   // -1: toque donde no hay vía
     });
   }
 

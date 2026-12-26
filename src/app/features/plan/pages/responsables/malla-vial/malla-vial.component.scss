@@ -25,6 +25,8 @@ input[type=checkbox] { accent-color: var(--acento); }
 
 .boton { border: 1px solid var(--linea); background: var(--fondo); border-radius: 8px; padding: 4px 10px; font-size: .8rem; white-space: nowrap; }
 
+.boton--quitar { border-color: var(--marca); color: var(--marca); font-weight: 600; }
+
 .panel { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--linea); }
 .filtros { display: grid; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--linea); }
 .campo { display: grid; gap: 3px; font-size: .75rem; font-weight: 600; color: var(--gris);
@@ -34,8 +36,8 @@ input[type=checkbox] { accent-color: var(--acento); }
   label { display: flex; gap: 6px; align-items: center; } }
 
 .resumen { padding: 8px 14px; border-bottom: 1px solid var(--linea); }
-.resumen__cab { display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  h4 { margin: 0; font-size: 1rem; } }
+.resumen__cab { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px;
+  h4 { margin: 0 auto 0 0; font-size: 1rem; } }
 .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0 0;
   div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 5px 8px; border-radius: 10px;
     background: color-mix(in srgb, var(--tinta) 5%, transparent); }
