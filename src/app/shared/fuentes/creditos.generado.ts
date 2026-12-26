@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:0d5693b3db19459d941786b78a1ab8dc6a93b8d73ca07f522bbd42f77371a262
+// huella del manifiesto: sha256:691ace8c8c7b6c8fd7e16af107c05b2f2ef5f63a69183c73c16c692a157016b5
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -806,10 +806,10 @@ export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
     "marca": "Mapillary",
     "sigla": "MPL",
     "detalle": "Fotos de calle",
-    "logo": "",
-    "logo_con_nombre": false,
+    "logo": "img/creditos/mapillary.png",
+    "logo_con_nombre": true,
     "logo_alto": 0,
-    "aviso_marca": ""
+    "aviso_marca": "Mapillary es una marca de Meta; se usa para citar y enlazar la fuente de las fotos de calle y no implica respaldo."
   },
   {
     "id": "osm",

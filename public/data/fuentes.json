@@ -2427,11 +2427,11 @@
         "marca": "Mapillary",
         "sigla": "MPL",
         "detalle": "Fotos de calle",
-        "logo": "",
-        "logo_con_nombre": false,
-        "logo_origen": "",
-        "aviso_marca": "",
-        "permiso": "",
+        "logo": "img/creditos/mapillary.png",
+        "logo_con_nombre": true,
+        "logo_origen": "https://github.com/mapillary/mapillary_press/releases/download/v0.0.4/logos.zip (logos/mapillary/mapillary_logo_dark@2x.png)",
+        "aviso_marca": "Mapillary es una marca de Meta; se usa para citar y enlazar la fuente de las fotos de calle y no implica respaldo.",
+        "permiso": "Kit de prensa oficial (https://www.mapillary.com/press-kit) y sus normas de logotipo: versión permitida, sin modificar. Sin permiso escrito. Revisado 2026-12-26.",
         "logo_alto": 0
       }
     },
