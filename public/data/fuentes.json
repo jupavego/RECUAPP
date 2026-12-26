@@ -2422,7 +2422,18 @@
       "titular": "Colaboradores de Mapillary",
       "texto": "Fotos de calle: colaboradores de Mapillary, CC BY-SA 4.0",
       "corto": "Fotos de calle: Mapillary (CC BY-SA)",
-      "url": "https://www.mapillary.com"
+      "url": "https://www.mapillary.com",
+      "muro": {
+        "marca": "Mapillary",
+        "sigla": "MPL",
+        "detalle": "Fotos de calle",
+        "logo": "",
+        "logo_con_nombre": false,
+        "logo_origen": "",
+        "aviso_marca": "",
+        "permiso": "",
+        "logo_alto": 0
+      }
     },
   "osm": {
    "titulo": "OpenStreetMap",

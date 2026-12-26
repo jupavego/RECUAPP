@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:52b1e95e5edf2752502b55a4d89eada05435277bfe089e3f2331825d1d32b017
+// huella del manifiesto: sha256:0d5693b3db19459d941786b78a1ab8dc6a93b8d73ca07f522bbd42f77371a262
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -801,6 +801,16 @@ export interface TarjetaMuro {
 }
 
 export const MURO_DATOS_ABIERTOS: TarjetaMuro[] = [
+  {
+    "id": "mapillary",
+    "marca": "Mapillary",
+    "sigla": "MPL",
+    "detalle": "Fotos de calle",
+    "logo": "",
+    "logo_con_nombre": false,
+    "logo_alto": 0,
+    "aviso_marca": ""
+  },
   {
     "id": "osm",
     "marca": "OpenStreetMap",
