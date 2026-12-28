@@ -15,6 +15,26 @@
  },
  "capas": [
     {
+      "archivo": "data/mapa/colombia-municipios.json",
+      "capa": "Municipios y departamentos de Colombia (mapa de visitas del panel de administración)",
+      "script": "scripts/generar_municipios_colombia.py",
+      "fuentes": [
+        {
+          "nombre": "Marco Geoestadístico Nacional (MGN) 2018, municipios por clase",
+          "entidad": "DANE",
+          "url": "https://geoportal.dane.gov.co/servicios/descarga-y-metadatos/datos-geoestadisticos/",
+          "licencia": "desconocido",
+          "uso_comercial": "desconocido",
+          "atribucion": "Fuente: DANE, CNPV 2018 y MGN",
+          "credito": "dane",
+          "fecha_datos": "2018",
+          "nota": "No se pudo confirmar la licencia: la página de términos del DANE no respondió (2026-12-12). Información pública oficial; probablemente uso libre citando la fuente, sin confirmar."
+        }
+      ],
+      "usa": "(panel de administración, /admin/visitas)",
+      "fecha_archivo": "2026-12-28"
+    },
+    {
       "archivo": "data/mapa3d/malla-vial-49.json",
       "capa": "Malla vial: tramos por barrio y vereda (submódulo de las fichas de Planeación, Infraestructura y Tránsito)",
       "script": "scripts/generar_malla_vial.py",

@@ -222,6 +222,13 @@ export const routes: Routes = [
           import('./features/admin/pages/users-list/users-list.component')
             .then(m => m.UsersListComponent),
       },
+      // todo lo que se capta de quien visita el sitio, con el mapa de Colombia por municipio
+      {
+        path: 'visitas',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-visitas/admin-visitas.component')
+            .then(m => m.AdminVisitasComponent),
+      },
       // gamificación: catálogo de logros, puntos manuales e indicadores; bandeja de aportes
       {
         path: 'juego',

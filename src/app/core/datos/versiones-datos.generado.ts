@@ -4,7 +4,7 @@
 // (huella del conjunto). La usa core/datos/url-datos.ts para pedir data/x?v=<huella> (caché immutable, T11).
 
 export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
-  "data/fuentes.json": '691ace8c8c',
+  "data/fuentes.json": '0709f1bc87',
   "data/mapa/base/girardota.pmtiles": 'e6a95e549e',
   "data/mapa/base/glifos/Noto Sans Italic/0-255.pbf": '43edfca91c',
   "data/mapa/base/glifos/Noto Sans Italic/256-511.pbf": 'a6f9f6574c',
@@ -16,6 +16,7 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/mapa/base/glifos/Noto Sans Regular/256-511.pbf": '2eca7561f9',
   "data/mapa/base/glifos/Noto Sans Regular/8192-8447.pbf": '8ea977a587',
   "data/mapa/base/glifos/OFL.txt": '7713cfc8e3',
+  "data/mapa/colombia-municipios.json": '5cf0f142a3',
   "data/mapa/municipios.json": '52c3555a8f',
   "data/mapa/poblacion/veredas-05308.geojson": '434ecc481d',
   "data/mapa/puntos/49.json": '53a218e125',
@@ -238,8 +239,8 @@ export const VERSIONES_DATOS: Readonly<Record<string, string>> = {
   "data/plan/05308.json": 'c5453dbdec',
   "data/plan/girardota-diorama.json": '35e37a7590',
   "data/poblacion/05308-edad.json": '5228ae25e9',
-  "data/": '774641b00d',
-  "data/mapa/": '562a8f00d7',
+  "data/": '822f23e92d',
+  "data/mapa/": '74eda4d5ff',
   "data/mapa/base/": 'c8ad4858b9',
   "data/mapa/base/glifos/": 'a7ef62b89e',
   "data/mapa/base/glifos/Noto Sans Italic/": '708e514221',

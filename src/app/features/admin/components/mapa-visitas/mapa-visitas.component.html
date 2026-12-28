@@ -1,0 +1,72 @@
+<div class="mv__barra">
+  <div class="mv__franjas" role="group" aria-label="Mostrar u ocultar visitas según su antigüedad">
+    @for (f of franjas; track f.k) {
+      <button type="button" [attr.aria-pressed]="encendidas().has(f.k)" (click)="alternar(f.k)">
+        <i [style.background]="oscuro() ? f.oscuro : f.color"></i>{{ f.n }} <b>{{ numero(totales()[f.k]) }}</b>
+      </button>
+    }
+  </div>
+  <button type="button" class="mv__pais" (click)="verPais()">Ver todo el país</button>
+</div>
+
+<div class="mv__cuerpo">
+  <div class="mv__mapa">
+    <div #lienzo class="mv__lienzo" role="region" aria-label="Mapa de Colombia por municipio con las visitas de los últimos 30 días"></div>
+    @if (error()) { <p class="mv__error" role="alert">{{ error() }}</p> }
+    @if (pista(); as p) {
+      <div class="mv__pista" [class.mv__pista--izq]="p.izq" [style.left.px]="p.x" [style.top.px]="p.y">
+        <strong>{{ p.f.n }}</strong><span>{{ p.f.d }}</span>
+        @if (p.f.total) {
+          <ul>
+            @for (f of franjas; track f.k) {
+              @if (p.f.franjas[f.k]) { <li><i [style.background]="oscuro() ? f.oscuro : f.color"></i>{{ f.n }}<b>{{ p.f.franjas[f.k] }}</b></li> }
+            }
+          </ul>
+          <span>{{ p.f.paginas }} páginas vistas · {{ duracion(p.f.segundos) }} en total</span>
+        } @else { <span>Sin visitas en 30 días</span> }
+      </div>
+    }
+    <small class="mv__credito">Límites: DANE, MGN 2018</small>
+  </div>
+
+  <div class="mv__lista">
+    <h3>{{ numero(enMapa()) }} {{ enMapa() === 1 ? 'visita' : 'visitas' }} en {{ numero(tabla().length) }} {{ tabla().length === 1 ? 'municipio' : 'municipios' }}</h3>
+    <div class="mv__marco" tabindex="0" role="region" aria-label="Visitas por municipio">
+      <table>
+        <thead><tr>
+          <th scope="col">Municipio</th>
+          @for (f of franjas; track f.k) { <th scope="col" [title]="f.n"><i [style.background]="oscuro() ? f.oscuro : f.color"></i>{{ f.corto }}</th> }
+          <th scope="col">Total</th>
+        </tr></thead>
+        <tbody>
+          @for (f of tabla(); track f.c) {
+            <tr>
+              <th scope="row"><button type="button" (click)="irA(f.c)">{{ f.n }}<small>{{ f.d }}</small></button></th>
+              @for (n of f.franjas; track $index) { <td [class.apagada]="!encendidas().has($index) || !n">{{ n }}</td> }
+              <td><b>{{ f.visibles }}</b></td>
+            </tr>
+          } @empty { <tr><td colspan="6" class="mv__vacio">No hay visitas ubicadas en las fechas encendidas.</td></tr> }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (sinPunto().length) {
+  <div class="mv__sin">
+    <h3>Visitas de estos 30 días que no tienen punto en el mapa</h3>
+    <ul>
+      @for (s of sinPunto(); track s.n) {
+        <li><b>{{ numero(s.visitas) }}</b> {{ s.n }}.
+          @if (s.lista.length) { <span>@for (x of s.lista; track x.nombre) { {{ x.nombre }} ({{ x.visitas }}){{ $last ? '. ' : '; ' }} }</span> }
+          @if (s.detalle) { <span>{{ s.detalle }}</span> }
+        </li>
+      }
+    </ul>
+  </div>
+}
+<p class="mv__nota">
+  Cada punto es una visita: un navegador en un día. Donde se juntan varias el color se ve más intenso; al acercar el mapa o elegir el municipio en la lista, se separan. El municipio se deduce de la red y puede ser el del nodo del operador (con
+  frecuencia Medellín o Bogotá), no el de la persona. Dentro del municipio los puntos se reparten alrededor de la cabecera para que
+  se puedan contar: no señalan una dirección.
+</p>

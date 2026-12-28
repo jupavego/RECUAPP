@@ -1,0 +1,168 @@
+<div class="vis">
+  <header class="vis__cab">
+    <div>
+      <h1>Visitas</h1>
+      <p>Todo lo que se capta de quienes entran a Recua App y aceptan el aviso de privacidad.</p>
+    </div>
+    <a routerLink="/admin/dashboard" class="btn-back">Volver al panel</a>
+  </header>
+
+  <nav class="vis__nav" aria-label="Periodo y secciones">
+    <div class="vis__periodo" role="group" aria-label="Periodo">
+      @for (p of periodos; track p) {
+        <button type="button" [attr.aria-pressed]="dias() === p" (click)="cargar(p)">{{ p === 365 ? '1 año' : p + ' días' }}</button>
+      }
+    </div>
+    @if (datos()) {
+      <div class="vis__indice">
+        @for (s of secciones; track s.id) { <button type="button" (click)="irA(s.id)">{{ s.n }}</button> }
+      </div>
+    }
+  </nav>
+
+  @if (datos(); as d) {
+    <div class="vis__datos" [class.vis__datos--espera]="cargando()" [attr.aria-busy]="cargando()">
+      <section aria-label="Cifras del periodo">
+        <dl class="vis__cifras">
+          @for (c of cifras(); track c.n) {
+            <div><dt>{{ c.n }}</dt><dd>{{ c.v }}@if (c.c) { <small>{{ c.c }}</small> }</dd></div>
+          }
+        </dl>
+        <p class="vis__nota">
+          Una visita es un navegador en un día. El contador del sitio también suma a quien no aceptó el aviso; de esas personas no se
+          mide nada más.
+          @if (comparable()) { Los cambios comparan con los {{ d.dias }} días anteriores. }
+          @else if (desde()) { Se mide desde el {{ desde() }}, así que todavía no hay un periodo anterior completo para comparar. }
+        </p>
+      </section>
+
+      <section id="v-mapa">
+        <h2>De dónde nos visitan <small>últimos 30 días</small></h2>
+        <app-mapa-visitas [lugares]="d.lugares" />
+      </section>
+
+      <section id="v-dias">
+        <h2>Días y horas</h2>
+        <div class="vis__metricas" role="group" aria-label="Dato que muestra la gráfica">
+          @for (m of metricas; track m.k) {
+            <button type="button" [attr.aria-pressed]="metrica() === m.k" (click)="metrica.set(m.k)">{{ m.n }}</button>
+          }
+        </div>
+        <div class="vis__panel">
+          <div class="vis__barras" role="img" [attr.aria-label]="nombreMetrica() + ' por día; los valores están en la tabla de abajo'">
+            @for (b of barras(); track b.dia) {
+              <span class="vis__dia" [title]="b.texto">
+                @if (b.cifra) { <em>{{ b.cifra }}</em> }
+                <span class="vis__barra" [style.height.%]="b.alto"><i [style.height.%]="b.vuelven"></i></span>
+              </span>
+            }
+          </div>
+          <div class="vis__eje" aria-hidden="true">@for (e of eje(); track $index) { <span>{{ e }}</span> }</div>
+          @if (metrica() === 'visitas') {
+            <p class="vis__leyenda"><span><i></i>Primera vez</span><span><i class="oscura"></i>Ya había venido</span></p>
+          }
+        </div>
+        <details class="vis__panel">
+          <summary>Ver los datos de cada día</summary>
+          <div class="vis__marco"><table>
+            <thead><tr><th scope="col">Día</th><th scope="col">Visitas medidas</th><th scope="col">Ya habían venido</th><th scope="col">Contador del sitio</th><th scope="col">Páginas vistas</th><th scope="col">Acciones en el mapa 3D</th><th scope="col">Tiempo total</th></tr></thead>
+            <tbody>
+              @for (f of tablaDias(); track f.dia) {
+                <tr><th scope="row">{{ f.fecha }}</th><td>{{ f.visitas }}</td><td>{{ f.vuelven }}</td><td>{{ f.sitio }}</td><td>{{ f.paginas }}</td><td>{{ f.acciones }}</td><td>{{ duracion(f.segundos) }}</td></tr>
+              }
+            </tbody>
+          </table></div>
+        </details>
+
+        <div class="vis__panel">
+          <h3>Páginas vistas por día de la semana y hora de Colombia</h3>
+          <div class="vis__marco"><table class="vis__calor">
+            <thead><tr><td></td>@for (h of horas; track h) { <th scope="col">{{ h }}</th> }<th scope="col">Total</th></tr></thead>
+            <tbody>
+              @for (f of horario(); track f.n) {
+                <tr><th scope="row">{{ f.n }}</th>
+                  @for (c of f.celdas; track c.hora) {
+                    <td [title]="c.texto" [class.fuerte]="c.fuerza > 55" [style.--f]="c.fuerza + '%'">{{ c.vistas || '' }}</td>
+                  }
+                  <td class="total">{{ f.total }}</td></tr>
+              }
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="v-procedencia">
+        <h2>Procedencia</h2>
+        <div class="vis__rejilla">
+          @for (g of procedencia(); track g.campo) { <app-tabla-segmento [titulo]="g.titulo" [columna]="g.columna" [datos]="g.datos" /> } @empty { <p class="vis__nota">Sin datos en este periodo.</p> }
+        </div>
+      </section>
+
+      <section id="v-comportamiento">
+        <h2>Comportamiento</h2>
+        <div class="vis__rejilla">
+          @for (g of comportamiento(); track g.campo) { <app-tabla-segmento [titulo]="g.titulo" [columna]="g.columna" [datos]="g.datos" /> } @empty { <p class="vis__nota">Sin datos en este periodo.</p> }
+        </div>
+      </section>
+
+      <section id="v-paginas">
+        <h2>Páginas <small>{{ d.paginas.length }} distintas</small></h2>
+        <div class="vis__panel">
+          <div class="vis__marco"><table>
+            <thead><tr><th scope="col">Página</th><th scope="col">Vistas</th><th scope="col">Visitantes</th><th scope="col">Entraron por aquí</th><th scope="col">Terminaron aquí</th><th scope="col">Tiempo medio</th><th scope="col">Tiempo total</th></tr></thead>
+            <tbody>
+              @for (p of paginas(); track p.ruta) {
+                <tr><th scope="row">{{ p.ruta }}</th><td><b>{{ numero(p.vistas) }}</b></td><td>{{ numero(p.visitantes) }}</td><td>{{ numero(p.entradas) }}</td><td>{{ numero(p.salidas) }}</td><td>{{ duracion(p.segundos) }}</td><td>{{ duracion(p.total) }}</td></tr>
+              } @empty { <tr><td colspan="7">Sin páginas vistas en este periodo.</td></tr> }
+            </tbody>
+          </table></div>
+          @if (d.paginas.length > 20) {
+            <button type="button" class="vis__mas" (click)="todasPaginas.set(!todasPaginas())">{{ todasPaginas() ? 'Ver solo las primeras 20' : 'Ver las ' + d.paginas.length }}</button>
+          }
+        </div>
+      </section>
+
+      <section id="v-equipos">
+        <h2>Equipos</h2>
+        <div class="vis__rejilla">
+          @for (g of equipos(); track g.campo) { <app-tabla-segmento [titulo]="g.titulo" [columna]="g.columna" [datos]="g.datos" /> } @empty { <p class="vis__nota">Sin datos en este periodo.</p> }
+        </div>
+      </section>
+
+      <section id="v-mapa3d">
+        <h2>Qué tocan en el mapa 3D</h2>
+        <div class="vis__rejilla">
+          @for (a of mapa3d(); track a.tipo) {
+            <div class="vis__panel">
+              <h3>{{ a.titulo }} <small>{{ numero(a.total) }} veces</small></h3>
+              <div class="vis__marco vis__marco--alto" tabindex="0" role="region" [attr.aria-label]="a.titulo"><table>
+                <thead><tr><th scope="col">Nombre</th><th scope="col">Veces</th><th scope="col">Visitantes</th></tr></thead>
+                <tbody>
+                  @for (x of a.filas; track $index) {
+                    <tr><th scope="row">{{ x.nombre }}@if (x.categoria && x.categoria !== x.nombre) { <small>{{ x.categoria }}</small> }</th><td><b>{{ x.veces }}</b></td><td>{{ x.visitantes }}</td></tr>
+                  }
+                </tbody>
+              </table></div>
+            </div>
+          } @empty { <p class="vis__nota">Nadie ha usado el mapa 3D en este periodo.</p> }
+        </div>
+      </section>
+
+      <p class="vis__nota">
+        Los datos se muestran como totales. No se guarda la IP, el nombre ni la cuenta, y no miden los administradores, los robots ni
+        las pruebas en localhost.
+      </p>
+    </div>
+  } @else if (cargando()) {
+    <div class="vis__espera"><span class="spinner"></span></div>
+  } @else {
+    <div class="vis__panel" role="alert">
+      @if (faltaMigracion()) {
+        <p>Falta un paso en Supabase: pega y ejecuta <code>supabase/migrations/033_detalle_visitas.sql</code> en el SQL Editor. Solo añade la consulta de esta vista; los datos ya guardados no cambian.</p>
+      } @else {
+        <p>No se pudieron leer las visitas. Revisa la conexión y vuelve a intentarlo.</p>
+      }
+      <button type="button" class="vis__mas" (click)="cargar(dias())">Volver a intentar</button>
+    </div>
+  }
+</div>

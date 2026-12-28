@@ -1,0 +1,62 @@
+@mixin pildora { min-height: 36px; padding: 0 13px; border: 1px solid var(--color-border-tertiary); border-radius: 999px; background: var(--color-background-primary); color: var(--color-text-primary); font: inherit; font-size: .8rem; white-space: nowrap; cursor: pointer;
+  &:hover { background: var(--color-background-secondary); }
+  &[aria-pressed='true'] { background: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-background-primary); font-weight: 600; } }
+
+.vis { display: flex; flex-direction: column; gap: 18px; max-width: 1320px; margin: 0 auto; padding: 2rem;
+  @media (max-width: 767.98px) { padding: 1rem; } }
+.vis__cab { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+  h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+  p { margin: 4px 0 0; font-size: .9rem; color: var(--color-text-secondary); } }
+
+.vis__nav { position: sticky; top: var(--alto-barra); z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 10px 0; background: var(--color-page-bg, var(--color-background-secondary)); border-bottom: 1px solid var(--color-border-tertiary); }
+.vis__periodo, .vis__indice, .vis__metricas { display: flex; gap: 6px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.vis__periodo button, .vis__metricas button { @include pildora; }
+.vis__indice button { min-height: 36px; padding: 0 9px; border: 0; background: transparent; color: var(--color-text-secondary); font: inherit; font-size: .82rem; white-space: nowrap; cursor: pointer;
+  &:hover { color: var(--color-text-primary); text-decoration: underline; } }
+
+.vis__datos { display: flex; flex-direction: column; gap: 34px; transition: opacity .15s; &--espera { opacity: .5; } }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; scroll-margin-top: calc(var(--alto-barra) + 74px);
+  @media (max-width: 1100px) { scroll-margin-top: calc(var(--alto-barra) + 110px); } }
+h2 { margin: 0; font-size: 1.15rem; font-weight: 700; small { margin-left: 6px; font-size: .8rem; font-weight: 400; color: var(--color-text-secondary); } }
+h3 { margin: 0 0 10px; font-size: .9rem; font-weight: 600; small { margin-left: 4px; font-weight: 400; color: var(--color-text-secondary); } }
+
+.vis__cifras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0;
+  @media (max-width: 1023px) { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+  div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 3px; padding: 11px 13px; border: 1px solid var(--color-border-tertiary); border-radius: 10px; background: var(--color-background-primary); }
+  dt { font-size: .76rem; color: var(--color-text-secondary); }
+  dd { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+  small { margin-left: 7px; font-size: .74rem; font-weight: 500; color: var(--color-text-secondary); } }
+.vis__nota { margin: 0; max-width: 85ch; font-size: .8125rem; color: var(--color-text-secondary); }
+.vis__panel { min-width: 0; padding: 12px 14px; border: 1px solid var(--color-border-tertiary); border-radius: 10px; background: var(--color-background-primary);
+  summary { font-size: .85rem; font-weight: 600; cursor: pointer; }
+  p { margin: 0 0 10px; } }
+.vis__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); align-items: start; gap: 14px; }
+.vis__mas { @include pildora; margin-top: 8px; }
+.vis__espera { display: grid; place-content: center; min-height: 40vh; }
+
+// barras por día: la parte oscura son las visitas de quienes ya habían venido
+.vis__barras { display: flex; align-items: flex-end; gap: 3px; height: 170px; padding-top: 18px; border-bottom: 1px solid var(--color-border-tertiary); }
+.vis__dia { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; height: 100%;
+  em { margin-bottom: 3px; font-size: .7rem; font-style: normal; line-height: 1; color: var(--color-text-secondary); } }
+.vis__barra { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; max-width: 30px; min-height: 1px; border-radius: 3px 3px 0 0; overflow: hidden; background: color-mix(in srgb, var(--color-brand-primary) 45%, var(--color-background-primary));
+  i { display: block; background: var(--color-brand-primary); } }
+.vis__eje { display: flex; justify-content: space-between; margin-top: 5px; font-size: .72rem; color: var(--color-text-secondary); }
+.vis__panel .vis__leyenda { display: flex; gap: 16px; margin: 8px 0 0; font-size: .76rem; color: var(--color-text-secondary);
+  span { display: inline-flex; align-items: center; gap: 6px; }
+  i { width: 10px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--color-brand-primary) 45%, var(--color-background-primary)); &.oscura { background: var(--color-brand-primary); } } }
+
+.vis__marco { overflow-x: auto; &--alto { max-height: 420px; overflow-y: auto; } }
+table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-tertiary); text-align: right; }
+thead th { font-size: .72rem; font-weight: 500; color: var(--color-text-secondary); vertical-align: bottom; }
+th:first-child { padding-left: 0; text-align: left; }
+tbody th { min-width: 130px; font-weight: 500; overflow-wrap: anywhere; small { display: block; font-size: .7rem; font-weight: 400; color: var(--color-text-secondary); } }
+tbody tr:last-child > * { border-bottom: 0; }
+
+.vis__calor { min-width: 820px; table-layout: fixed; border-collapse: separate; border-spacing: 2px;
+  th, td { padding: 0; border: 0; text-align: center; font-size: .7rem; }
+  thead td:first-child { width: 78px; }
+  tbody th { min-width: 0; text-align: left; font-size: .78rem; }
+  tbody td { height: 28px; border-radius: 4px; background: color-mix(in srgb, var(--color-brand-primary) var(--f, 0%), var(--color-background-secondary)); }
+  tbody td.fuerte { color: var(--color-background-primary); }
+  tbody td.total { padding-left: 8px; background: none; font-weight: 600; } }

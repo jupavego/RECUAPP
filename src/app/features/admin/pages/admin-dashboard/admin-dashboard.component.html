@@ -80,85 +80,26 @@
       </section>
 
       <section class="visitas uso">
-        <h2 class="visitas__titulo">Uso de la plataforma
-          <span class="uso__dias" role="group" aria-label="Periodo">
-            @for (d of opcionesDias; track d) {
-              <button type="button" [class.activo]="diasUso() === d" (click)="cambiarDiasUso(d)">{{ d }} días</button>
-            }
-          </span>
-        </h2>
-        @if (uso(); as u) {
+        <h2 class="visitas__titulo">Uso de la plataforma <small>últimos 30 días</small></h2>
+        @if (uso()) {
           <div class="uso__cifras">
-            @for (c of cifras().principales; track c.etiqueta) {
+            @for (c of cifras(); track c.etiqueta) {
               <div class="uso__cifra"><strong>{{ c.valor }}</strong><span>{{ c.etiqueta }}</span></div>
             }
           </div>
-          @if (cifras().apoyo.length) {
-            <ul class="uso__apoyo">
-              @for (c of cifras().apoyo; track c.etiqueta) { <li><strong>{{ c.valor }}</strong> {{ c.etiqueta }}</li> }
-            </ul>
-          }
-
-          <div class="uso__tabs" role="tablist" aria-label="Secciones del uso de la plataforma">
-            @for (p of pestanasUso; track p.k) {
-              <button type="button" role="tab" [attr.aria-selected]="pestanaUso() === p.k" [class.activo]="pestanaUso() === p.k" (click)="pestanaUso.set(p.k)">{{ p.n }}</button>
-            }
-          </div>
-
-          @if (pestanaUso() === 'resumen') {
-
-            <div class="visitas__grafico">
-              <div class="visitas__barras" role="img" aria-label="Páginas vistas por día">
-                @for (b of barrasUso(); track b.dia) {
-                  <span class="visitas__dia" [title]="b.fecha + ': ' + b.vistas + ' vistas'">
-                    @if (b.vistas > 0) { <span class="visitas__barra" [style.height.%]="b.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
-                  </span>
-                }
-              </div>
-              <div class="visitas__eje" aria-hidden="true"><span>{{ barrasUso()[0]?.fecha }}</span><span>páginas vistas por día</span><span>hoy</span></div>
-            </div>
-
-            <div class="visitas__grafico">
-              <div class="visitas__barras" role="img" aria-label="Páginas vistas por hora del día">
-                @for (h of barrasHora(); track h.hora) {
-                  <span class="visitas__dia" [title]="h.hora + ':00 · ' + h.vistas + ' vistas'">
-                    @if (h.vistas > 0) { <span class="visitas__barra" [style.height.%]="h.alto"></span> } @else { <span class="visitas__barra visitas__barra--cero"></span> }
-                  </span>
-                }
-              </div>
-              <div class="visitas__eje" aria-hidden="true"><span>0 h</span><span>hora del día (Colombia)</span><span>23 h</span></div>
-            </div>
-          }
-
-          <div class="uso__rejilla">
-            @for (g of bloquesUso(); track g.titulo) {
-              <div class="uso__bloque">
-                <h3>{{ g.titulo }}</h3>
-                <ul>
-                  @for (it of g.items; track it.nombre + it.sub) {
-                    <li [title]="it.nombre + (it.sub ? ' (' + it.sub + ')' : '') + ': ' + it.valor + ' ' + g.unidad">
-                      <span class="uso__nombre">{{ it.nombre }}@if (it.sub) { <small>{{ it.sub }}</small> }</span>
-                      <span class="uso__barra"><i [style.width.%]="it.pct"></i></span>
-                      <span class="uso__valor">{{ it.valor }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
-            } @empty {
-              <p class="visitas__nota">Todavía no hay datos en esta sección.</p>
-            }
-          </div>
-          @if (pestanaUso() === 'procedencia' && notaZona()) {
-            <p class="visitas__nota uso__zona">{{ notaZona() }}</p>
-          }
         } @else {
-          <p class="visitas__nota">Aún no hay estadísticas de uso: aplica la migración 029_eventos_uso.sql en Supabase o espera a que lleguen las primeras visitas medidas.</p>
+          <p class="visitas__nota">No se pudieron leer las estadísticas de uso.</p>
         }
-        <p class="visitas__nota">
-          Solo cuentan quienes aceptaron el aviso de privacidad. Datos anónimos y agregados: sin IP, sin nombre y sin cruzar con cuentas.
-          La ubicación es aproximada (se deduce de la red y no se guarda la IP): el departamento es fiable; la ciudad suele marcar
-          el nodo del operador (Medellín o Bogotá) y no el municipio real. No miden los administradores, los robots ni localhost.
-        </p>
+        <a routerLink="/admin/visitas" class="admin-action-card">
+          <span class="admin-action-card__icon admin-action-card__icon--purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </span>
+          <div class="admin-action-card__content">
+            <span class="admin-action-card__label">Ver todas las visitas</span>
+            <span class="admin-action-card__desc">Mapa de Colombia por municipio, días y horas, procedencia, páginas y equipos</span>
+          </div>
+          <span class="admin-action-card__arrow">→</span>
+        </a>
       </section>
 
       <section class="mensajes" id="mensajes">

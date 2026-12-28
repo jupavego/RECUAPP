@@ -1,0 +1,13 @@
+:host { display: block; min-width: 0; padding: 12px 14px; border: 1px solid var(--color-border-tertiary); border-radius: 10px; background: var(--color-background-primary); }
+h3 { margin: 0 0 8px; font-size: .9rem; font-weight: 600; }
+.tabla-seg__marco { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px; border-bottom: 1px solid var(--color-border-tertiary); text-align: right; vertical-align: top; }
+thead th { font-size: .7rem; font-weight: 500; line-height: 1.25; color: var(--color-text-secondary); vertical-align: bottom; }
+td { white-space: nowrap; }
+th:first-child { text-align: left; padding-left: 0; }
+tbody th { min-width: 120px; font-weight: 500; overflow-wrap: anywhere; }
+tbody th i { display: block; height: 4px; min-width: 2px; margin-top: 4px; border-radius: 2px; background: var(--color-text-info); opacity: .75; }
+tbody tr:last-child > * { border-bottom: 0; }
+.tabla-seg__mas { min-height: 36px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--color-border-tertiary); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .78rem; cursor: pointer;
+  &:hover { background: var(--color-background-secondary); } }
