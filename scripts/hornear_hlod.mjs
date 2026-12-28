@@ -17,6 +17,7 @@
 //
 // Uso:  node scripts/hornear_hlod.mjs [--salida <carpeta del tileset>] [--informe <archivo.json>] [--cintas <m>]
 //         --cintas  error (m) con que se vuelven a simplificar las cintas al unirlas (0 = no: se conservan las del nivel 1)
+//       Después: node scripts/compartir_arboles.mjs (saca los modelos de árbol de la raíz nueva)
 //       Se puede repetir: quita la raíz anterior y la rehace desde el nivel 1.
 import { readFileSync, writeFileSync, existsSync, rmSync, readdirSync, mkdirSync } from 'node:fs';
 import { gzipSync, brotliCompressSync, constants as zc } from 'node:zlib';
@@ -26,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { Document, NodeIO, Extension } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization, EXTMeshGPUInstancing } from '@gltf-transform/extensions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import { leerModelos, primitivaDe } from './modelos_arboles.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
@@ -112,14 +114,14 @@ function concatenar(lista) {
 }
 
 /** Lee un GLB del nivel 1 y suelta sus nodos como «partes» (mallas con posiciones ya en metros de la escena, o instancias). */
-async function leerTesela(ruta) {
+async function leerTesela(ruta, modelos) {
   const doc = await io.readBinary(readFileSync(ruta));
   const partes = [];
   for (const n of doc.getRoot().listNodes()) {
     const malla = n.getMesh();
     if (!malla) continue;
-    const ex = n.getExtras();
-    const prim = malla.listPrimitives()[0];
+    const { modelo, ...ex } = n.getExtras();
+    const prim = primitivaDe(n, malla.listPrimitives()[0], modelos);   // con los modelos ya compartidos, la raíz vuelve a llevarlos
     const inst = n.getExtension('EXT_mesh_gpu_instancing');
     const semanticas = prim.listSemantics().sort();
     const meta = Object.fromEntries(semanticas.map(s => { const a = prim.getAttribute(s); return [s, { tipo: a.getType(), normalizado: a.getNormalized(), ctor: a.getArray().constructor.name }]; }));
@@ -165,7 +167,8 @@ const COMPONENTES = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 async function unirNivel1(carpeta, archivos) {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready]);
   const grupos = new Map();   // firma → partes
-  for (const a of archivos) for (const p of await leerTesela(join(carpeta, a))) (grupos.get(p.firma) ?? grupos.set(p.firma, []).get(p.firma)).push(p);
+  const modelos = await leerModelos(io, carpeta);
+  for (const a of archivos) for (const p of await leerTesela(join(carpeta, a), modelos)) (grupos.get(p.firma) ?? grupos.set(p.firma, []).get(p.firma)).push(p);
 
   const doc = new Document();
   doc.createBuffer();

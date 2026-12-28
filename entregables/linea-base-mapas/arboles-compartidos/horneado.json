@@ -1,0 +1,89 @@
+{
+ "generado": "2026-12-28T19:47:53.998Z",
+ "antesMB": 227.1,
+ "despuesMB": 143.88,
+ "teselas": 1189,
+ "conArboles": 1189,
+ "porNivel": {
+  "n0": {
+   "antesMB": 1.39,
+   "despuesMB": 1.37
+  },
+  "n1": {
+   "antesMB": 2.02,
+   "despuesMB": 1.8
+  },
+  "n2": {
+   "antesMB": 13.5,
+   "despuesMB": 10.33
+  },
+  "n3": {
+   "antesMB": 45.67,
+   "despuesMB": 36.08
+  },
+  "n4": {
+   "antesMB": 164.52,
+   "despuesMB": 94.3
+  }
+ },
+ "modelos": [
+  {
+   "id": "04a40b4966",
+   "triangulos": 44
+  },
+  {
+   "id": "317c8d596e",
+   "triangulos": 424
+  },
+  {
+   "id": "3d57d31271",
+   "triangulos": 36
+  },
+  {
+   "id": "70fbaddba5",
+   "triangulos": 184
+  },
+  {
+   "id": "71e05dab86",
+   "triangulos": 36
+  },
+  {
+   "id": "7b7799fc43",
+   "triangulos": 696
+  },
+  {
+   "id": "7ece5bb3a6",
+   "triangulos": 248
+  },
+  {
+   "id": "89273db336",
+   "triangulos": 5
+  },
+  {
+   "id": "9751180ab8",
+   "triangulos": 656
+  },
+  {
+   "id": "c0ed8718ec",
+   "triangulos": 36
+  },
+  {
+   "id": "c2445ce8c7",
+   "triangulos": 736
+  },
+  {
+   "id": "dc20966806",
+   "triangulos": 36
+  },
+  {
+   "id": "f64e2f8f16",
+   "triangulos": 376
+  },
+  {
+   "id": "fcbf23e084",
+   "triangulos": 1228
+  }
+ ],
+ "arbolesKB": 157.6,
+ "comparadas": 1189
+}

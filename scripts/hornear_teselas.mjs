@@ -22,6 +22,7 @@
 // o solo su techo, y los árboles en su versión media o lejana (las mismas de T14).
 //
 // Uso:  node scripts/hornear_teselas.mjs [--volcado <carpeta>] [--salida <carpeta>] [--informe <archivo>]
+//       Después: node scripts/hornear_hlod.mjs y node scripts/compartir_arboles.mjs (un solo juego de modelos de árbol)
 //       (memoria: ~3 GB con el volcado completo; en este equipo por la cola de TRADINGBOT)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { gzipSync, brotliCompressSync, constants as zc } from 'node:zlib';
@@ -31,6 +32,7 @@ import { fileURLToPath } from 'node:url';
 import { Document, NodeIO, Extension } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization, EXTMeshGPUInstancing } from '@gltf-transform/extensions';
 import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import { ARCHIVO_MODELOS, leerModelos, primitivaDe } from './modelos_arboles.mjs';
 import { Matrix4, Vector3, Quaternion } from 'three';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -692,6 +694,7 @@ function conteosDelVolcado() {
  */
 async function validar() {
   await MeshoptDecoder.ready;
+  const modelos = await leerModelos(io, SALIDA);
   const tileset = JSON.parse(readFileSync(join(SALIDA, 'tileset.json'), 'utf8'));
   const errores = [];
   const falla = m => { if (errores.length < 50) errores.push(m); };
@@ -728,7 +731,8 @@ async function validar() {
         if (!me) continue;
         const clave = n.getExtras().clave;
         const inst = n.getExtension('EXT_mesh_gpu_instancing');
-        for (const prim of me.listPrimitives()) {
+        for (const propia of me.listPrimitives()) {
+          const prim = primitivaDe(n, propia, modelos);
           const tri = prim.getIndices().getCount() / 3;
           if (inst) {
             const T = inst.getAttribute('TRANSLATION'), cnt = T.getCount();
@@ -762,7 +766,7 @@ async function validar() {
     for (const h of t.children ?? []) await recorrer(h, nivel + 1, { ge: t.geometricError, caja: c });
   };
   await recorrer(tileset.root, 0, null);
-  for (const f of readdirSync(SALIDA)) if (f.endsWith('.glb') && !usados.has(f)) falla(`${f} sobra (no está en el tileset)`);
+  for (const f of readdirSync(SALIDA)) if (f.endsWith('.glb') && f !== ARCHIVO_MODELOS && !usados.has(f)) falla(`${f} sobra (no está en el tileset)`);
   // las hojas cubren todo el municipio: lo que hay en ellas tiene que ser exactamente la escena de hoy
   const hoy = conteosDelVolcado();
   // las hojas que no existen porque su padre de 1 km no tenía hijas no pasan aquí: se comparan las hojas más los niveles
