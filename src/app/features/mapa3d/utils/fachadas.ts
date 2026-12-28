@@ -602,6 +602,30 @@ export function celdaLocal(i: number): [number, number, number, number] {
   return [(x0 + m) / ATLAS_W, 1 - (y0 + CELDA_H - m) / ATLAS_H, (x0 + LOCAL_W - m) / ATLAS_W, 1 - (y0 + m) / ATLAS_H];
 }
 
+/**
+ * Pone al derecho los letreros de las teselas ya horneadas: en los muros cuyo contorno corre al revés, la celda del atlas quedó en
+ * espejo. Se voltea la u de cada triángulo en espejo (cada uno toca los dos bordes de su celda). En las teselas que se horneen con
+ * `agregarFachada` ya corregida no cambia nada.
+ */
+export function enderezarFachadas(geo: THREE.BufferGeometry): void {
+  const P = geo.getAttribute('position'), U = geo.getAttribute('uv'), N = geo.getAttribute('normal'), I = geo.index;
+  if (!P || !U || !N || !I) return;
+  const u = new Float32Array(U.count), hecho = new Uint8Array(U.count);
+  for (let i = 0; i < U.count; i++) u[i] = U.getX(i);
+  let cambio = false;
+  for (let k = 0; k < I.count; k += 3) {
+    const a = I.getX(k), b = I.getX(k + 1), c = I.getX(k + 2);
+    const x = P.getX(a), y = P.getY(a), z = P.getZ(a);
+    const x1 = P.getX(b) - x, y1 = P.getY(b) - y, z1 = P.getZ(b) - z, x2 = P.getX(c) - x, y2 = P.getY(c) - y, z2 = P.getZ(c) - z;
+    const afuera = (y1 * z2 - z1 * y2) * N.getX(a) + (z1 * x2 - x1 * z2) * N.getY(a) + (x1 * y2 - y1 * x2) * N.getZ(a);
+    const enUv = (u[b] - u[a]) * (U.getY(c) - U.getY(a)) - (u[c] - u[a]) * (U.getY(b) - U.getY(a));
+    if (afuera * enUv >= 0) continue;
+    const suma = Math.min(u[a], u[b], u[c]) + Math.max(u[a], u[b], u[c]);
+    for (const i of [a, b, c]) if (!hecho[i]) { hecho[i] = 1; U.setX(i, suma - u[i]); cambio = true; }
+  }
+  if (cambio) U.needsUpdate = true;
+}
+
 /** Textura de teja de barro que se repite sobre los techos del mapa (3 tejas por repetición). */
 export function crearTexturaTeja(): THREE.CanvasTexture {
   const [c, x] = lienzo(288, 288);

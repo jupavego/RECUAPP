@@ -3,6 +3,7 @@ import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
 import { urlDatos } from '../../../core/datos/url-datos';
 import { VERSIONES_DATOS } from '../../../core/datos/versiones-datos.generado';
 import { DISTANCIA_SOMBRAS } from './ambiente';
+import { enderezarFachadas } from '../utils/fachadas';
 
 /**
  * T41 · Mapa 3D desde teselas OGC 3D Tiles 1.1 + glTF (fase F9). Sucede a la prueba de T50 (`?tiles=poc`).
@@ -394,6 +395,7 @@ export class CapaTeselas3d {
       m.renderOrder = ud.material.orden;
       const grupo = ud.clave.split('/')[0];
       if (ud.sombra) { m.castShadow = ud.sombra[0]; m.receiveShadow = ud.sombra[1]; }
+      if (grupo === 'fachadas') enderezarFachadas(m.geometry);
       if (grupo === 'edificios' || grupo === 'árboles' || grupo === 'equipamientos') this.sombraDeCerca.add(m);
       if (grupo === 'equipamientos') {
         this.equipMallas.add(m); m.visible = this.equipDecidido && this.equipLeyenda;

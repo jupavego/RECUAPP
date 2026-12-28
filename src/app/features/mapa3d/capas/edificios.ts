@@ -800,12 +800,16 @@ export class CapaEdificios {
     const kGaraje = kPuerta < 0 || nb < 2 || b.vari * 13 % 1 >= b.garaje ? -1 : kPuerta < nb / 2 ? nb - 1 : 0;
     // oclusión al pie de la fachada (como en los muros) y, de noche, si la ventana de este cuadro está encendida
     const ao = (y: number) => 1 - (1 - AO_PIE) * (1 - THREE.MathUtils.smoothstep(y - b.suelo, 0, 3.2));
+    // el muro va en el orden del contorno: si ese orden corre de derecha a izquierda visto desde la calle, la celda se voltea para
+    // que el letrero no salga en espejo
+    const espejo = l.dx * l.nz - l.dz * l.nx < 0;
     let semillaLuz = b.n * 7.13 + b.hash * 31;
     const cuadro = (u: [number, number, number, number], a: number, c: number, y0: number, y1: number) => {
       const ax = l.x0 + l.dx * a + l.nx * eps, az = l.z0 + l.dz * a + l.nz * eps, bx = l.x0 + l.dx * c + l.nx * eps, bz = l.z0 + l.dz * c + l.nz * eps;
       const v = t!.pos.length / 3;
       t!.pos.push(ax, y0, az, bx, y0, bz, bx, y1, bz, ax, y1, az);
-      t!.uv.push(u[0], u[1], u[2], u[1], u[2], u[3], u[0], u[3]);
+      const ua = espejo ? u[2] : u[0], ub = espejo ? u[0] : u[2];
+      t!.uv.push(ua, u[1], ub, u[1], ub, u[3], ua, u[3]);
       const k0 = ao(y0), k1 = ao(y1);
       t!.col.push(k0, k0, k0, k0, k0, k0, k1, k1, k1, k1, k1, k1);
       // locales casi siempre encendidos; en las viviendas, algo más de la mitad de las ventanas, con brillo desigual
