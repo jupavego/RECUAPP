@@ -71,8 +71,8 @@ export interface CifrasTeselas {
 /** Carpeta del tileset del municipio (scripts/hornear_teselas.mjs). */
 const CARPETA = 'data/mapa3d/teselas/';
 
-/** ?faldones=1: cierra los bordes de calzadas y andenes con bordillo, canto y talud (utils/faldones.ts). Sin el parámetro no cambia nada. */
-const CON_FALDONES = typeof location !== 'undefined' && new URLSearchParams(location.search).get('faldones') === '1';
+/** Cierra los bordes de calzadas y andenes con bordillo, canto y talud (utils/faldones.ts). ?faldones=0 los apaga. */
+const CON_FALDONES = typeof location !== 'undefined' && new URLSearchParams(location.search).get('faldones') !== '0';
 /** ms por cuadro para armarlos */
 const MS_FALDONES = 5;
 const FALDON = 'faldón de vía';

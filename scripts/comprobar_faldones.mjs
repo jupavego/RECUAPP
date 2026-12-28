@@ -1,4 +1,4 @@
-// Comprueba que los faldones de las vías (utils/faldones.ts, ?faldones=1) no tapen nada: ríos, otras vías y senderos, ni fachadas y puertas.
+// Comprueba que los faldones de las vías (utils/faldones.ts) no tapen nada: ríos, otras vías y senderos, ni fachadas y puertas.
 //
 //   agua, calzada, senderos   m² de talud que queda por encima de la superficie (hasta 4,5 m) en planta
 //   fachadas                  paños de fachada con el talud más de 0,2 m por encima de su piso, justo al frente; «a la calle» son

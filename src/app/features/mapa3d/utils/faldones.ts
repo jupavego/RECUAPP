@@ -1,5 +1,5 @@
 /**
- * Faldones de las vías (?faldones=1): la calzada y el andén son láminas sin espesor, así que por sus bordes se ve el vacío que
+ * Faldones de las vías (?faldones=0 los apaga): la calzada y el andén son láminas sin espesor, así que por sus bordes se ve el vacío que
  * queda hasta la calzada vecina o hasta el terreno. Aquí se buscan los bordes libres de esas láminas en cada tesela ya horneada
  * (lados que pertenecen a un solo triángulo) y de cada uno se baja una cara:
  *   - andén junto a calzada: la cara vertical del bordillo;

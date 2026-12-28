@@ -28,12 +28,12 @@ function tipoSenda(tipo: string, superficie: number): string {
 /** Puentes: solo donde el cauce dibujado mide al menos esto (metros del modelo); tablero, barandas y su amarillo. */
 const ANCHO_MIN_PUENTE = 20;
 /**
- * Medidas (m) de los puentes genéricos. Las de siempre se pensaron para que se vieran desde lejos; a la altura de un carro la baranda
- * mide tres pisos. ?puentes=escala las dibuja a escala de carros y personas, con la calzada del mismo ancho que su vía.
+ * Medidas (m) de los puentes genéricos: a escala de carros y personas, con la calzada del mismo ancho que su vía. ?puentes=lejos
+ * vuelve a las anteriores, pensadas para verse desde lejos (a la altura de un carro, su baranda medía tres pisos).
  */
 const PUENTE_LEJOS = { acera: 2.4, kerb: 1.2, pasamanos: [8.2, 2.4], travesano: [4.2, 1.8], poste: [2.6, 9.4], cada: 24 };
 const PUENTE_ESCALA = { acera: 1.5, kerb: 0.24, pasamanos: [1.3, 0.18], travesano: [0.7, 0.12], poste: [0.2, 1.3], cada: 4 };
-const A_ESCALA = typeof location !== 'undefined' && new URLSearchParams(location.search).get('puentes') === 'escala';
+const A_ESCALA = typeof location !== 'undefined' && new URLSearchParams(location.search).get('puentes') !== 'lejos';
 const COLOR_BARANDA = '#f6c312';
 /** Escaleras peatonales (highway=steps): ancho libre supuesto entre las casas y sus pasamanos (alto y separación de postes, m). */
 const ANCHO_ESCALERA = 4.5, ALTO_PASAMANOS = 1.1, PASO_POSTES = 3;

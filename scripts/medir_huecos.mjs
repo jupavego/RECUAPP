@@ -11,7 +11,7 @@
 // Además, `enterrado`: puntos de las superficies que quedan por debajo del terreno (el terreno las tapa).
 //
 // Uso:  node --experimental-transform-types scripts/medir_huecos.mjs [--salida informe.json] [--faldones] [--corredor]
-//   --faldones  suma las caras de utils/faldones.ts, como las arma la app con ?faldones=1
+//   --faldones  suma las caras de utils/faldones.ts, como las arma la app
 //   --corredor  usa como terreno la malla fina de utils/corredor-vias.ts (?aplanar=1)
 // Un proceso, ~1 min, < 1 GB. Metros de la escena; en vertical, 1 m real = 1,6 de la escena.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
