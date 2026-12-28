@@ -131,22 +131,22 @@ export class InicioComponent implements OnInit, AfterViewInit {
   // ── bienvenida: número de visitante ─────────────────────────────────────────
   /** 0 = aún nadie ha contado (solo pasa antes de la primera visita real): la cápsula solo da la bienvenida */
   readonly contador = inject(ContadorVisitasService);
-  /** número que se ve mientras sube hasta el del visitante */
+  /** número que se ve mientras sube hasta el total de dispositivos */
   readonly cuenta = signal(0);
   readonly cuentaTexto = computed(() => this.cuenta().toLocaleString('es-CO'));
   private confetiHecho = false;
   /** sin respuesta de la base en 8 s, la cápsula solo da la bienvenida */
   readonly numeroFallo = signal(false);
   readonly bienvenidaTexto = computed(() => {
-    const n = this.contador.numero();
-    return !n ? '¡Bienvenido a RECUAPP!' : `¡Bienvenido! Eres el visitante número ${n.toLocaleString('es-CO')}`;
+    const n = this.contador.total();
+    return !n ? '¡Bienvenido a RECUAPP!' : `¡Bienvenido! Ya nos han visitado desde ${n.toLocaleString('es-CO')} dispositivos`;
   });
   /** cada ráfaga vuelve a dibujar las piezas (y con ello reinicia su animación) */
   readonly rafaga = signal(0);
   readonly piezas = signal<Pieza[]>([]);
 
   private readonly animarNumero = effect(() => {
-    const n = this.contador.numero();
+    const n = this.contador.total();
     if (!n) return;
     this.numeroFallo.set(false);
     if (this.poco || typeof requestAnimationFrame === 'undefined') { this.cuenta.set(n); return; }
@@ -296,7 +296,7 @@ export class InicioComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.destroy.onDestroy(() => { this.relojes.forEach(clearTimeout); if (this.intervalo) clearInterval(this.intervalo); });
-    this.relojes.push(setTimeout(() => { if (this.contador.numero() == null) this.numeroFallo.set(true); }, 8000));
+    this.relojes.push(setTimeout(() => { if (this.contador.total() == null) this.numeroFallo.set(true); }, 8000));
     if (!this.poco) this.mostrar(0);
     this.cargarPoblacion();
   }

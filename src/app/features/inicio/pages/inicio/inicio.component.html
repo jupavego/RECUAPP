@@ -32,7 +32,7 @@
     </button>
   </div>
 
-  <!-- bienvenida: el número de visitante sube hasta el suyo y, al llegar, el cono suelta confeti -->
+  <!-- bienvenida: el número sube hasta el total de dispositivos y, al llegar, el cono suelta confeti -->
   <p class="leyenda bienvenida" [attr.aria-label]="bienvenidaTexto()">
     <span class="confeti" aria-hidden="true">
       <svg class="confeti__ico" [class.pum]="rafaga() > 0" viewBox="0 0 24 24">
@@ -48,8 +48,8 @@
       }
     </span>
     <span aria-hidden="true">
-      @if (numeroFallo() || !contador.numero()) { ¡Bienvenido a RECUAPP! }
-      @else { ¡Bienvenido! Eres el visitante número <b class="bienvenida__n">{{ cuentaTexto() }}</b> }
+      @if (numeroFallo() || !contador.total()) { ¡Bienvenido a RECUAPP! }
+      @else { ¡Bienvenido! Ya nos han visitado desde <b class="bienvenida__n">{{ cuentaTexto() }}</b> dispositivos }
     </span>
   </p>
 

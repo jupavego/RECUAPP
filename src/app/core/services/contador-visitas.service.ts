@@ -4,14 +4,15 @@ import { SessionService } from './session.service';
 
 // Contador de visitantes (supabase/migrations/007_visitas.sql y 009_numero_visitante.sql).
 // Cada navegador lleva un id aleatorio, sin datos personales, suma una visita por día de Colombia y
-// recibe un número fijo de visitante en orden de llegada (lo muestra la cápsula de bienvenida del inicio).
+// recibe un número en orden de llegada. La bienvenida del inicio muestra a todos el mismo total (el último número
+// entregado), no el turno de cada uno: verlo distinto en cada equipo confundía.
 // No cuentan: los navegadores donde entró un admin (quedan marcados para siempre), los abiertos una
 // vez con ?no-contar en la dirección, localhost (las pruebas de desarrollo), los robots y navegadores
 // automatizados, y los navegadores nuevos que no hacen ningún gesto de persona (mover el ratón, tocar,
 // desplazarse o teclear): así no suman los rastreadores ni los antivirus que abren los enlaces del correo.
 const CLAVE_ID      = 'recuapp_visitante';
 const CLAVE_EXCLUIR = 'recuapp_no_contar';
-const CLAVE_NUMERO  = 'recuapp_numero';
+const CLAVE_TOTAL   = 'recuapp_total';
 
 export interface ResumenVisitas {
   hoy: number;
@@ -29,14 +30,20 @@ export class ContadorVisitasService {
   private iniciado = false;
   private pedido = false;
 
-  /** Número de visitante de este navegador; quien no cuenta ve el último entregado. Arranca con el último
-   *  que recibió este navegador (así la bienvenida no espera a la base); null si nunca ha recibido uno. */
-  readonly numero = signal<number | null>(numeroGuardado());
+  /** Dispositivos que han visitado la página, el mismo dato para todos. Arranca con el último que vio este
+   *  navegador (así la bienvenida no espera a la base); null si nunca ha recibido uno. */
+  readonly total = signal<number | null>(totalGuardado());
 
   private fijar(n: number): void {
     if (!Number.isFinite(n) || n <= 0) return;
-    this.numero.set(n);
-    guardar(CLAVE_NUMERO, String(n));
+    this.total.set(n);
+    guardar(CLAVE_TOTAL, String(n));
+  }
+
+  private leerTotal(): void {
+    this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
+      if (!error && data != null) this.fijar(Number(data));
+    });
   }
 
   iniciar(): void {
@@ -89,29 +96,15 @@ export class ContadorVisitasService {
     if (this.pedido) return;
     this.pedido = true;
 
-    if (this.excluido || esLocal()) {
-      this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
-        if (!error && data != null) this.fijar(Number(data));
-      });
-      return;
-    }
-
-    // Robots declarados o navegadores automatizados: ven el número, no suman.
-    if (esRobot()) {
-      this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
-        if (!error && data != null) this.fijar(Number(data));
-      });
-      return;
-    }
+    // Tampoco suman los robots declarados ni los navegadores automatizados: solo ven el total.
+    if (this.excluido || esLocal() || esRobot()) { this.leerTotal(); return; }
 
     // Quien ya tiene id pasó antes la prueba de persona: suma su visita del día enseguida.
     if (leer(CLAVE_ID)) { this.enviarVisita(); return; }
 
     // Navegador nuevo: los rastreadores y los antivirus de correo cargan la página sin tocarla.
-    // Mientras no haya un gesto de persona se muestra el número que le tocaría; al primer gesto se registra.
-    this.supabase.rpc('contar_visitantes').then(({ data, error }) => {
-      if (!error && data != null && leer(CLAVE_ID) == null) this.fijar(Number(data) + 1);
-    });
+    // Mientras no haya un gesto de persona se muestra el total; al primer gesto se registra.
+    this.leerTotal();
     // sin 'scroll': también lo dispara el desplazamiento que hace la propia página al cargar
     const gestos = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'] as const;
     const alPrimerGesto = (e: Event) => {
@@ -126,9 +119,8 @@ export class ContadorVisitasService {
     let id = leer(CLAVE_ID);
     if (!id) { id = crypto.randomUUID(); guardar(CLAVE_ID, id); }
 
-    this.supabase.rpc('registrar_visita', { p_visitante: id }).then(({ data, error }) => {
-      if (!error && data != null) this.fijar(Number(data));
-    });
+    // el total se lee después de registrar, para que ya incluya a este navegador
+    this.supabase.rpc('registrar_visita', { p_visitante: id }).then(() => this.leerTotal());
   }
 }
 
@@ -155,7 +147,7 @@ function guardar(clave: string, valor: string): void {
 function borrar(clave: string): void {
   try { localStorage.removeItem(clave); } catch { /* idem */ }
 }
-function numeroGuardado(): number | null {
-  const n = Number(leer(CLAVE_NUMERO));
+function totalGuardado(): number | null {
+  const n = Number(leer(CLAVE_TOTAL));
   return Number.isFinite(n) && n > 0 ? n : null;
 }
