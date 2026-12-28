@@ -91,7 +91,7 @@ function leerGlb(ruta) {
   const mallas = [];
   for (const n of j.nodes) {
     const clave = n.extras?.clave;
-    if (!clave || n.mesh === undefined || (!tipoDe(clave) && !(CON_FALDONES && clave === 'ríos/agua'))) continue;
+    if (!clave || n.mesh === undefined || (!tipoDe(clave) && !(CON_FALDONES && (clave === 'ríos/agua' || clave.startsWith('vías/'))))) continue;
     const t = n.translation ?? [0, 0, 0], e = n.scale ?? [1, 1, 1];
     for (const p of j.meshes[n.mesh].primitives) {
       const pos = acc(p.attributes.POSITION);

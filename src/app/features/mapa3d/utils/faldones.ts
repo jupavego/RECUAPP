@@ -40,10 +40,10 @@ const CELDA = 6, SOLDAR = 20;
 /** colores lineales: bordillo de concreto y canto de asfalto */
 const CONCRETO = [0.29, 0.29, 0.28], ASFALTO = [0.05, 0.054, 0.06];
 
-type Tipo = 'acera' | 'calzada' | 'franja' | 'agua';
+type Tipo = 'acera' | 'calzada' | 'franja' | 'agua' | 'senda';
 export function tipoVia(clave: string): Tipo | null {
   return clave.startsWith('aceras/') ? 'acera' : clave.startsWith('calzada/') ? 'calzada' : clave.startsWith('franjas/') ? 'franja'
-    : clave === 'ríos/agua' ? 'agua' : null;
+    : clave === 'ríos/agua' ? 'agua' : clave.startsWith('vías/') ? 'senda' : null;
 }
 
 /** Triángulos en planta con una rejilla, para preguntar la altura de una superficie en un punto. */
@@ -101,20 +101,20 @@ export function armarFaldones(mallas: MallaVia[], e: EntornoFaldones): Faldones 
 export function* pasosFaldones(mallas: MallaVia[], e: EntornoFaldones): Generator<void, Faldones> {
   let pasos = 0;
   const salida: Faldones = { bordillo: { pos: [], idx: [], color: [] }, talud: { pos: [], idx: [], color: [] } };
-  const plantas: Record<Tipo, Planta> = { acera: new Planta(), calzada: new Planta(), franja: new Planta(), agua: new Planta() };
+  const plantas: Record<Tipo, Planta> = { acera: new Planta(), calzada: new Planta(), franja: new Planta(), agua: new Planta(), senda: new Planta() };
   // lados por superficie: [veces, ax, ay, az, bx, by, bz, cx, cz]
   const lados: Record<'acera' | 'calzada' | 'franja', Map<string, number[]>> = { acera: new Map(), calzada: new Map(), franja: new Map() };
   for (const m of mallas) {
     const tipo = tipoVia(m.clave);
     if (!tipo) continue;
-    const p = m.pos, n = p.length / 3, claves: string[] = new Array(tipo === 'agua' ? 0 : n);
+    const p = m.pos, n = p.length / 3, claves: string[] = new Array(tipo === 'agua' || tipo === 'senda' ? 0 : n);
     // soldadura por posición (5 cm): cada pieza trae sus propios vértices
     for (let k = 0; k < claves.length; k++) claves[k] = Math.round(p[k * 3] * SOLDAR) + ',' + Math.round(p[k * 3 + 1] * SOLDAR) + ',' + Math.round(p[k * 3 + 2] * SOLDAR);
     for (let k = 0; k + 2 < m.idx.length; k += 3) {
       const t = [m.idx[k], m.idx[k + 1], m.idx[k + 2]];
       plantas[tipo].agregar(p, t[0], t[1], t[2]);
       if (++pasos % 300 === 0) yield;
-      if (tipo === 'agua') continue;
+      if (tipo === 'agua' || tipo === 'senda') continue;
       const c0 = claves[t[0]], c1 = claves[t[1]], c2 = claves[t[2]];
       if (c0 === c1 || c1 === c2 || c0 === c2) continue;
       for (let q = 0; q < 3; q++) {
@@ -137,7 +137,7 @@ export function* pasosFaldones(mallas: MallaVia[], e: EntornoFaldones): Generato
     if (haciaAfuera) g.idx.push(v, v + 2, v + 1, v + 1, v + 2, v + 3); else g.idx.push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
   };
 
-  const { acera, calzada, franja, agua } = plantas;
+  const { acera, calzada, franja, agua, senda } = plantas;
   /** la calzada a la altura más cercana a y: la unificada o la cinta */
   const via = (x: number, z: number, y: number): number => {
     const h = calzada.en(x, z, y), f = franja.en(x, z, y);
@@ -205,12 +205,14 @@ export function* pasosFaldones(mallas: MallaVia[], e: EntornoFaldones): Generato
     const ca = canto(a, ha), cb = canto(b, hb);
     cara(salida.bordillo, a, b, ca, cb, nx, nz, color);
     if (soloCanto || alto + HUNDE_SUELO <= CANTO) return;
-    // el talud avanza 1 a 1; si al pie pasa otra vía o hay agua, baja vertical (muro) para no taparla
+    // el talud avanza 1 a 1; si por ahí pasa otra vía o un sendero, o hay agua, baja vertical (muro) para no taparla
     let avance = Math.min(AVANCE_MAX, alto);
-    for (const f of [avance, avance / 2]) {
-      const px = x + nx * f, pz = z + nz * f, q = e.ras?.consultar(px, pz);
+    const tope = avance;
+    for (let k = 0; k < 6 && avance; k++) {
+      const f = k < 3 ? tope : tope / 2, t = (k % 3) / 2;
+      const px = a[0] + (b[0] - a[0]) * t + nx * f, pz = a[2] + (b[2] - a[2]) * t + nz * f, q = e.ras?.consultar(px, pz);
       const ocupa = !!q && q.d < Math.max(0, (q.s >= 0 ? q.aa - q.wa : q.ab - q.wb)) + 0.3;
-      if (ocupa || !Number.isNaN(acera.en(px, pz, y)) || !Number.isNaN(via(px, pz, y)) || !Number.isNaN(agua.en(px, pz, y))) avance = 0;
+      if (ocupa || [acera.en(px, pz, y), via(px, pz, y), agua.en(px, pz, y), senda.en(px, pz, y)].some(h => !Number.isNaN(h))) avance = 0;
     }
     const pie = (q: number[], c: number[]): number[] => {
       const px = q[0] + nx * avance, pz = q[2] + nz * avance;

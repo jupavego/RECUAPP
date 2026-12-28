@@ -304,7 +304,15 @@ export class CapaTeselas3d {
         g.setAttribute('aCavidad', new THREE.BufferAttribute(new Float32Array(n).fill(1), 1));
       }
       g.setIndex(c.idx);
-      if (!c.color.length) g.computeVertexNormals();
+      if (!c.color.length) {
+        // la normal se acerca a la vertical: el terreno de al lado es más plano y, con la luz rasante, el talud saldría de otro color
+        g.computeVertexNormals();
+        const nor = g.getAttribute('normal');
+        for (let k = 0; k < n; k++) {
+          const x = nor.getX(k), y = Math.abs(nor.getY(k)) + 2, z = nor.getZ(k), l = Math.hypot(x, y, z);
+          nor.setXYZ(k, x / l, y / l, z / l);
+        }
+      }
       const m = new THREE.Mesh(g, mat);
       m.name = FALDON;
       m.receiveShadow = true;

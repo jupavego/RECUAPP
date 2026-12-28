@@ -27,6 +27,13 @@ function tipoSenda(tipo: string, superficie: number): string {
 }
 /** Puentes: solo donde el cauce dibujado mide al menos esto (metros del modelo); tablero, barandas y su amarillo. */
 const ANCHO_MIN_PUENTE = 20;
+/**
+ * Medidas (m) de los puentes genéricos. Las de siempre se pensaron para que se vieran desde lejos; a la altura de un carro la baranda
+ * mide tres pisos. ?puentes=escala las dibuja a escala de carros y personas, con la calzada del mismo ancho que su vía.
+ */
+const PUENTE_LEJOS = { acera: 2.4, kerb: 1.2, pasamanos: [8.2, 2.4], travesano: [4.2, 1.8], poste: [2.6, 9.4], cada: 24 };
+const PUENTE_ESCALA = { acera: 1.5, kerb: 0.24, pasamanos: [1.3, 0.18], travesano: [0.7, 0.12], poste: [0.2, 1.3], cada: 4 };
+const A_ESCALA = typeof location !== 'undefined' && new URLSearchParams(location.search).get('puentes') === 'escala';
 const COLOR_BARANDA = '#f6c312';
 /** Escaleras peatonales (highway=steps): ancho libre supuesto entre las casas y sus pasamanos (alto y separación de postes, m). */
 const ANCHO_ESCALERA = 4.5, ALTO_PASAMANOS = 1.1, PASO_POSTES = 3;
@@ -945,7 +952,8 @@ export class CapaVias {
       }
       perfil = perfil.map((v, k) => (k < 2 || k > n - 3) ? enrase[k] : Math.max(v, suelo[k] + 3.2));
 
-      const ancho = b.anchoVia * 1.15, acera = Math.max(2.4, ancho * 0.08), kerb = 1.2, viga = 4.5;
+      const M = A_ESCALA ? PUENTE_ESCALA : PUENTE_LEJOS, { acera, kerb } = M, viga = 4.5;
+      const ancho = A_ESCALA ? b.anchoVia + 2 * acera : b.anchoVia * 1.15;
       /** Cinta que sigue el eje: de (lat0, h0) a (lat1, h1), con la altura relativa al perfil. */
       const cinta = (g: Grupo, lat0: number, h0: number, lat1: number, h1: number, uv = false) => {
         const pos: number[] = [], uvs: number[] = [], idx: number[] = [];
@@ -972,31 +980,33 @@ export class CapaVias {
         cinta(amarillo, lat + m, h - m, lat + m, h + m);       // lado exterior
       };
 
-      const calzada = ancho / 2 - acera;
-      cinta(asfalto, -calzada, 0.25, calzada, 0.25, true);                         // asfalto con sus rayas
+      const calzada = ancho / 2 - acera, base = A_ESCALA ? 0 : 0.25;
+      cinta(asfalto, -calzada, base, calzada, base, true);                         // asfalto con sus rayas
       for (const lado of [-1, 1]) {
         cinta(concreto, lado * calzada, kerb, lado * ancho / 2, kerb);             // acera
-        cinta(concreto, lado * calzada, 0.25, lado * calzada, kerb);               // bordillo
+        cinta(concreto, lado * calzada, base, lado * calzada, kerb);               // bordillo
         cinta(concreto, lado * ancho / 2, kerb, lado * ancho / 2, -viga);          // viga lateral
         const lat = lado * (ancho / 2 - acera * 0.45);
-        barra(lat, kerb + 8.2, 2.4);                                               // pasamanos
-        barra(lat, kerb + 4.2, 1.8);                                               // travesaño
+        barra(lat, kerb + M.pasamanos[0], M.pasamanos[1]);                                               // pasamanos
+        barra(lat, kerb + M.travesano[0], M.travesano[1]);                                               // travesaño
       }
       cinta(concreto, -ancho / 2, -viga, ancho / 2, -viga);                        // fondo del tablero
 
-      // postes: uno cada 3 muestras, orientados con el eje
-      const m4 = new THREE.Matrix4();
-      for (let k = 0; k < n; k += 3) {
+      // postes: repartidos a lo largo del eje y orientados con él
+      const m4 = new THREE.Matrix4(), porTramo = PASO / M.cada;
+      for (let q = 0; q <= Math.floor((n - 1) * porTramo); q++) {
+        const r = q / porTramo, k = Math.floor(r), f = r - k, k1 = Math.min(n - 1, k + 1), mezcla = (u: number, v: number) => u + (v - u) * f;
+        const px = mezcla(pts[k][0], pts[k1][0]), pz = mezcla(pts[k][1], pts[k1][1]), py = mezcla(perfil[k], perfil[k1]), ex = mezcla(tx[k], tx[k1]), ez = mezcla(tz[k], tz[k1]);
         for (const lado of [-1, 1]) {
           const lat = lado * (ancho / 2 - acera * 0.45);
-          const g = new THREE.BoxGeometry(2.6, 9.4, 2.6);
+          const g = new THREE.BoxGeometry(M.poste[0], M.poste[1], M.poste[0]);
           g.applyMatrix4(m4.compose(
-            new THREE.Vector3(pts[k][0] - tz[k] * lat, perfil[k] + kerb + 4.7, pts[k][1] + tx[k] * lat),
-            new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(-tz[k], tx[k])), new THREE.Vector3(1, 1, 1),
+            new THREE.Vector3(px - ez * lat, py + kerb + M.poste[1] / 2, pz + ex * lat),
+            new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(-ez, ex)), new THREE.Vector3(1, 1, 1),
           ));
           amarillo.geos.push(g);
           const cuenta = g.getAttribute('position').count;
-          for (let q = 0; q < cuenta; q++) { amarillo.ids.push(id); amarillo.pesos.push(peso); }
+          for (let w = 0; w < cuenta; w++) { amarillo.ids.push(id); amarillo.pesos.push(peso); }
         }
       }
     }

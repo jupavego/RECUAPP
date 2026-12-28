@@ -1,6 +1,6 @@
 # Auditoría: huecos entre andén, calzada y terreno (mapa 3D)
 
-Fecha: 2026-12-28. **Estado: diagnóstico, medición y camino elegido. El prototipo no está conectado a la app y no hay imágenes de antes y después.**
+Fecha: 2026-12-28. **Estado: prototipo conectado y apagado; se enciende con `?faldones=1`. Sin unir a `main` ni publicar.**
 
 Las medidas son metros de la escena; en vertical, 1,6 m de la escena equivalen a 1 m real. Se midió lo que el mapa muestra por defecto: las 884 hojas horneadas (`teselas/n4-*.glb`) sobre la malla del relieve.
 
@@ -22,10 +22,10 @@ En las esquinas (a menos de 14 m de un nudo) las uniones empeoran: 45,3 % se not
 |---|---|---|---|---|
 | Hoy | 89,7 % | 95,7 % | 0,03 % | - |
 | A. Corredor `?aplanar=1` solo | 82,1 % | 87,5 % | **26,5 %** (9,8 % por más de 20 cm) | ~570 mil triángulos con 10 teselas (medido el 17-dic) |
-| **B. Faldones** (primera versión) | **1,1 %** | **8,0 %** | 0,03 % | 1,89 M de triángulos en todo el municipio; 22 ms por hoja de media y 504 ms la peor, en Node |
+| **B. Faldones** (`?faldones=1`) | **1,0 %** | **7,9 %** | 0,03 % | 2,02 M de triángulos en todo el municipio, pero solo se arman las hojas cercanas (~7 a 9 mil por hoja) |
 | C. Malla única con triangulación restringida | no medido | no medido | no medido | Rehacer relieve y hornear de nuevo |
 
-Con B, calzada-terreno baja a 25,0 % y uniones a 7,1 %. Son cifras de cálculo sobre la geometría, no de lo visto en pantalla.
+Con B, calzada-terreno baja a 21,2 % y uniones a 5,0 %. Son cifras de cálculo sobre la geometría; lo visto en pantalla está más abajo.
 
 **Recomendado: B.** Desde cada borde libre baja una cara: bordillo entre andén y calzada; canto y talud de tierra hacia el terreno. No mueve lo existente, no exige hornear y se puede apagar. El corredor no conviene como base porque sube el terreno por encima de la calzada.
 
@@ -60,10 +60,33 @@ No se copió código de ninguna.
 | [CARLA, modo OpenDRIVE](https://carla.readthedocs.io/en/0.9.9/adv_opendrive/) | MIT (código) | Muros en los bordes de la vía y altura fija de andén |
 | [A/B Street](https://github.com/a-b-street/abstreet) | Apache-2.0 | Solo se comprobó la licencia |
 
+## Comprobación del prototipo
+
+Imágenes con las mismas cámaras (arriba sin faldones, abajo con ellos): [ciudad](huecos-antes-despues-1.jpg) · [intercambio, puente, ladera y desnivel](huecos-antes-despues-2.jpg).
+
+**Que no tape nada** (`scripts/comprobar_faldones.mjs`, todo el municipio, 2,20 millones de m² de talud en planta):
+
+| Qué | Tapado |
+|---|---|
+| Ríos y quebradas | 228 m² |
+| Otras calzadas | 6 m² |
+| Senderos y vías sin pavimento | 212 m² |
+| Paños de fachada a ras de su andén (donde van las puertas), de 4.074 | 9, el peor 1,4 m |
+| Los demás paños (costados, traseras, sótanos y pisos altos), de 327.483 | 3.260 tienen el talud más de 0,2 m por encima de su base |
+
+**Rendimiento** (este equipo, 540 x 960 a densidad doble, cámara quieta y girando; una corrida de cada una):
+
+| Lugar | Cuadro, mediana sin / con | Dibujo, mediana sin / con | Triángulos sin / con |
+|---|---|---|---|
+| Centro | 16,7 / 16,7 ms | 9,5 / 9,8 ms | 2,06 / 2,10 M |
+| Ladera | 16,7 / 16,7 ms | 6,3 / 6,8 ms | 1,02 / 1,04 M |
+| Puente | 16,7 / 16,7 ms | 7,9 / 7,8 ms | 1,51 / 1,55 M |
+
+Se mantiene en 60 cuadros por segundo. Armarlos cuesta ~90 ms de procesador por hoja, repartidos en cuadros de 5 ms, con un paso suelto de hasta 64 ms. La memoria de JavaScript subió entre 89 y 157 MB en esta corrida (incluye basura sin recoger). **No se probó en un teléfono.**
+
 ## Pendiente
 
-1. Terminar `utils/faldones.ts`: la copia actual quedó a medio editar y no compila (partir los lados largos y repartir el armado entre cuadros).
-2. Conectarlo en `capas/teselas3d.ts` detrás de `?faldones=1` y volver a medir con `scripts/medir_huecos.mjs --faldones` (hoy ese script no arranca, porque importa el archivo anterior).
-3. Compilar, y comparar con las mismas cámaras: Calle 7, parque, Calle 6, retorno, intercambio, vereda en ladera, puente y cruce a desnivel.
-4. Comprobar puentes, puertas, ríos, tráfico y rendimiento. **Nada de esto se ha comprobado.**
-5. Decidir con el usuario qué hacer con lo que pisa el andén y con las barandas de los puentes.
+1. Calzada-terreno: queda visible en el 21 % de esos 101 km; no se revisó caso por caso.
+2. En la ladera hay un cruce cuya calzada sale en picos (x -4053, z 2968). Ya estaba así: es la forma horneada de la calzada y los faldones no la arreglan.
+3. Bajar la memoria y el paso suelto de 64 ms, y probar en un teléfono, antes de activarlo por defecto.
+4. Decidir con el usuario si se activa por defecto, y qué hacer con lo que pisa el andén y con las barandas de los puentes.
