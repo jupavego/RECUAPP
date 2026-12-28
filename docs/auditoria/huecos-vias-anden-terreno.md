@@ -1,6 +1,6 @@
 # Auditoría: huecos entre andén, calzada y terreno (mapa 3D)
 
-Fecha: 2026-12-28. **Estado: prototipo conectado y apagado; se enciende con `?faldones=1`. Sin unir a `main` ni publicar.**
+Fecha: 2026-12-28. **Estado: prototipo conectado y apagado; se enciende con `?faldones=1` (y los puentes a escala, con `?puentes=escala`). Sin unir a `main` ni publicar.**
 
 Las medidas son metros de la escena; en vertical, 1,6 m de la escena equivalen a 1 m real. Se midió lo que el mapa muestra por defecto: las 884 hojas horneadas (`teselas/n4-*.glb`) sobre la malla del relieve.
 
@@ -43,7 +43,7 @@ Medido con `scripts/medir_invasiones.mjs` contra la rasante, desde 20 cm de inva
 Los otros cuatro equipamientos: 6.375578, -75.453576 (3,5 m); 6.408246, -75.428772 (3,2 m); 6.327952, -75.424567 (3,2 m); 6.369359, -75.446395 (1,4 m). No se midieron copas de árboles, fábricas, postes ni señales.
 
 - Calzada: 9 m de mediana en principales y 7 m en locales. Hay 47 cambios bruscos de ancho (más de 1 m, a razón de más de 25 cm por metro de vía) en 164.769 puntos.
-- Puentes genéricos (`construirPuentes`): el pasamanos mide 2,4 m de grueso y termina a 9,4 m sobre el andén; una casa de un piso mide 3 m. Es lo más desproporcionado que se halló en el código. **No se cambió: hay que preguntarlo**, porque el usuario pidió que esos puentes se vean.
+- Puentes genéricos (`construirPuentes`): tenían medidas para verse desde lejos (baranda de 9,4 m de alto, pasamanos de 2,4 m de grueso, bordillo de 1,2 m, calzada de 5,5 m en una vía de 9 m). Con `?puentes=escala`, apagado por defecto, van a escala: baranda de 1,4 m, postes de 0,2 m cada 4 m y calzada del ancho de la vía. [Antes y después](puente-antes-despues.jpg), con los faldones también encendidos. La altura del tablero y la viga de 4,5 m no cambian.
 
 ## Fuentes y licencias
 
@@ -89,4 +89,5 @@ Se mantiene en 60 cuadros por segundo. Armarlos cuesta ~90 ms de procesador por 
 1. Calzada-terreno: queda visible en el 21 % de esos 101 km; no se revisó caso por caso.
 2. En la ladera hay un cruce cuya calzada sale en picos (x -4053, z 2968). Ya estaba así: es la forma horneada de la calzada y los faldones no la arreglan.
 3. Bajar la memoria y el paso suelto de 64 ms, y probar en un teléfono, antes de activarlo por defecto.
-4. Decidir con el usuario si se activa por defecto, y qué hacer con lo que pisa el andén y con las barandas de los puentes.
+4. En el puente de la entrada los peatones caminan por el andén de la vía de abajo, no por el tablero. Ya pasaba; con el puente a escala, más ancho, la viga tapa en parte a alguno.
+5. Decidir con el usuario si se activan los faldones y los puentes a escala, y qué hacer con lo que pisa el andén.
