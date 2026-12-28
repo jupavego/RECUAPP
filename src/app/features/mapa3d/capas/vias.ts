@@ -33,6 +33,8 @@ const ANCHO_MIN_PUENTE = 20;
  */
 const PUENTE_LEJOS = { acera: 2.4, kerb: 1.2, pasamanos: [8.2, 2.4], travesano: [4.2, 1.8], poste: [2.6, 9.4], cada: 24 };
 const PUENTE_ESCALA = { acera: 1.5, kerb: 0.24, pasamanos: [1.3, 0.18], travesano: [0.7, 0.12], poste: [0.2, 1.3], cada: 4 };
+/** Un punto sobre el tablero de un puente a escala (CapaVias.tableroEn). */
+export interface Tablero { y: number; media: number; anden: number; baranda: number; kerb: number; qx: number; qz: number; d: number }
 const A_ESCALA = typeof location !== 'undefined' && new URLSearchParams(location.search).get('puentes') !== 'lejos';
 const COLOR_BARANDA = '#f6c312';
 /** Escaleras peatonales (highway=steps): ancho libre supuesto entre las casas y sus pasamanos (alto y separación de postes, m). */
@@ -60,21 +62,22 @@ export class CapaVias {
 
   /**
    * Tablero del puente genérico que pasa por (x, z) en la dirección (tx, tz), o null. La dirección descarta las vías que lo cruzan
-   * por debajo. `anden` = distancia del eje al centro del paso peatonal, entre el bordillo y la baranda.
+   * por debajo; con (0, 0) no se mira. `anden` = distancia del eje al centro del paso peatonal, entre el bordillo y la baranda; `baranda`, hasta esta;
+   * (qx, qz) = punto del eje más cercano y `d` = distancia a él. `alcance` = hasta dónde del eje se busca (m).
    */
-  tableroEn(x: number, z: number, tx: number, tz: number): { y: number; media: number; anden: number } | null {
-    let mejor: { y: number; media: number; anden: number } | null = null, d2 = 9;
+  tableroEn(x: number, z: number, tx: number, tz: number, alcance = 3): Tablero | null {
+    let mejor: Tablero | null = null, d2 = alcance * alcance;
     for (const { pts, y, media, caja } of this.tableros) {
-      if (x < caja[0] || x > caja[1] || z < caja[2] || z > caja[3]) continue;
+      if (x < caja[0] - alcance || x > caja[1] + alcance || z < caja[2] - alcance || z > caja[3] + alcance) continue;
       for (let k = 1; k < pts.length; k++) {
         const [ax, az] = pts[k - 1], ux = pts[k][0] - ax, uz = pts[k][1] - az, l2 = ux * ux + uz * uz;
         if (l2 < 1e-6) continue;
         const t = ((x - ax) * ux + (z - az) * uz) / l2;
         if (t < 0 || t > 1) continue;
         const e = (x - ax - ux * t) ** 2 + (z - az - uz * t) ** 2;
-        if (e >= d2 || Math.abs(ux * tx + uz * tz) < 0.8 * Math.sqrt(l2)) continue;
+        if (e >= d2 || ((tx || tz) && Math.abs(ux * tx + uz * tz) < 0.8 * Math.sqrt(l2))) continue;
         d2 = e;
-        mejor = { y: y[k - 1] + (y[k] - y[k - 1]) * t, media, anden: media + PUENTE_ESCALA.acera * 0.25 };
+        mejor = { y: y[k - 1] + (y[k] - y[k - 1]) * t, media, anden: media + PUENTE_ESCALA.acera * 0.25, baranda: media + PUENTE_ESCALA.acera * 0.55, kerb: PUENTE_ESCALA.kerb, qx: ax + ux * t, qz: az + uz * t, d: Math.sqrt(e) };
       }
     }
     return mejor;
@@ -980,7 +983,7 @@ export class CapaVias {
       const ancho = A_ESCALA ? b.anchoVia + 2 * acera : b.anchoVia * 1.15;
       if (A_ESCALA) {
         const xs = pts.map(q => q[0]), zs = pts.map(q => q[1]);
-        this.tableros.push({ pts, y: perfil, media: b.anchoVia / 2, caja: [Math.min(...xs) - 3, Math.max(...xs) + 3, Math.min(...zs) - 3, Math.max(...zs) + 3] });
+        this.tableros.push({ pts, y: perfil, media: b.anchoVia / 2, caja: [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)] });
       }
       /** Cinta que sigue el eje: de (lat0, h0) a (lat1, h1), con la altura relativa al perfil. */
       const cinta = (g: Grupo, lat0: number, h0: number, lat1: number, h1: number, uv = false) => {

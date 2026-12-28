@@ -86,10 +86,12 @@ Se mantiene en 60 cuadros por segundo. Armarlos cuesta ~90 ms de procesador por 
 
 **Peatones y tráfico en los puentes:** antes cruzaban por la vía de abajo, tapada por el puente. Ahora siguen el tablero (`vias.ts` › `tableroEn`) en los 21 puentes genéricos: 539 puntos de recorrido, todos a la altura del tablero, hasta 5,4 m más arriba que antes. [Antes y después](puente-peatones.jpg).
 
+**Conducir uno mismo:** el carro va por el tablero (`conduccion.ts` › `tablero`) y no atraviesa la baranda. Probado con las teclas en los 21 puentes, ida y vuelta: llega siempre y no se hunde; en el de 6.37947, -75.46548 da un salto de ~2,5 m si corta la curva de la entrada. La vía inferior que se pudo recorrer pasa por debajo sin saltar al tablero; otras dos no se probaron. [Antes y después](puente-conduciendo.jpg). La avioneta toma también el tablero como suelo (sin probar).
+
 ## Pendiente
 
 1. Calzada-terreno: queda visible en el 21 % de esos 101 km; no se revisó caso por caso.
 2. En la ladera hay un cruce cuya calzada sale en picos (x -4053, z 2968). Ya estaba así: es la forma horneada de la calzada y los faldones no la arreglan.
 3. Bajar la memoria y el paso suelto de 64 ms, y probar en un teléfono, antes de publicar.
-4. Al conducir uno mismo, `conduccion.ts` toma la altura de la vía de abajo y no la del tablero: probablemente el carro pasa por debajo. No se probó ni se cambió.
+4. El puente de 6.35808, -75.49879 tiene un extremo a ~9 m de la vía más cercana y ~3 m sobre el terreno: quien llegue por esa vía pasa por debajo. Es su trazado de siempre; no se cambió.
 5. Decidir con el usuario cuándo publicar, y qué hacer con lo que pisa el andén.
