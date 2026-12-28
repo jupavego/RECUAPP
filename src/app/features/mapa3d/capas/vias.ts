@@ -55,6 +55,30 @@ export class CapaVias {
   private puentesOsm: [number, number][] = [];
   /** cuántos puentes genéricos sobre cauces dibujó construirPuentes (para revisar en lote) */
   private puentesCauce = 0;
+  /** tableros de los puentes a escala: eje, altura de la calzada y media calzada (m) */
+  private readonly tableros: { pts: [number, number][]; y: number[]; media: number; caja: [number, number, number, number] }[] = [];
+
+  /**
+   * Tablero del puente genérico que pasa por (x, z) en la dirección (tx, tz), o null. La dirección descarta las vías que lo cruzan
+   * por debajo. `anden` = distancia del eje al centro del paso peatonal, entre el bordillo y la baranda.
+   */
+  tableroEn(x: number, z: number, tx: number, tz: number): { y: number; media: number; anden: number } | null {
+    let mejor: { y: number; media: number; anden: number } | null = null, d2 = 9;
+    for (const { pts, y, media, caja } of this.tableros) {
+      if (x < caja[0] || x > caja[1] || z < caja[2] || z > caja[3]) continue;
+      for (let k = 1; k < pts.length; k++) {
+        const [ax, az] = pts[k - 1], ux = pts[k][0] - ax, uz = pts[k][1] - az, l2 = ux * ux + uz * uz;
+        if (l2 < 1e-6) continue;
+        const t = ((x - ax) * ux + (z - az) * uz) / l2;
+        if (t < 0 || t > 1) continue;
+        const e = (x - ax - ux * t) ** 2 + (z - az - uz * t) ** 2;
+        if (e >= d2 || Math.abs(ux * tx + uz * tz) < 0.8 * Math.sqrt(l2)) continue;
+        d2 = e;
+        mejor = { y: y[k - 1] + (y[k] - y[k - 1]) * t, media, anden: media + PUENTE_ESCALA.acera * 0.25 };
+      }
+    }
+    return mejor;
+  }
 
   nuevoGrupo(): GrupoCinta {
     return { pos: [], idx: [], ids: [], uv: [], pesos: [] };
@@ -954,6 +978,10 @@ export class CapaVias {
 
       const M = A_ESCALA ? PUENTE_ESCALA : PUENTE_LEJOS, { acera, kerb } = M, viga = 4.5;
       const ancho = A_ESCALA ? b.anchoVia + 2 * acera : b.anchoVia * 1.15;
+      if (A_ESCALA) {
+        const xs = pts.map(q => q[0]), zs = pts.map(q => q[1]);
+        this.tableros.push({ pts, y: perfil, media: b.anchoVia / 2, caja: [Math.min(...xs) - 3, Math.max(...xs) + 3, Math.min(...zs) - 3, Math.max(...zs) + 3] });
+      }
       /** Cinta que sigue el eje: de (lat0, h0) a (lat1, h1), con la altura relativa al perfil. */
       const cinta = (g: Grupo, lat0: number, h0: number, lat1: number, h1: number, uv = false) => {
         const pos: number[] = [], uvs: number[] = [], idx: number[] = [];

@@ -84,10 +84,12 @@ Imágenes con las mismas cámaras (arriba sin faldones, abajo con ellos): [ciuda
 
 Se mantiene en 60 cuadros por segundo. Armarlos cuesta ~90 ms de procesador por hoja, repartidos en cuadros de 5 ms, con un paso suelto de hasta 64 ms. La memoria de JavaScript subió entre 89 y 157 MB en esta corrida (incluye basura sin recoger). **No se probó en un teléfono.**
 
+**Peatones y tráfico en los puentes:** antes cruzaban por la vía de abajo, tapada por el puente. Ahora siguen el tablero (`vias.ts` › `tableroEn`) en los 21 puentes genéricos: 539 puntos de recorrido, todos a la altura del tablero, hasta 5,4 m más arriba que antes. [Antes y después](puente-peatones.jpg).
+
 ## Pendiente
 
 1. Calzada-terreno: queda visible en el 21 % de esos 101 km; no se revisó caso por caso.
 2. En la ladera hay un cruce cuya calzada sale en picos (x -4053, z 2968). Ya estaba así: es la forma horneada de la calzada y los faldones no la arreglan.
 3. Bajar la memoria y el paso suelto de 64 ms, y probar en un teléfono, antes de publicar.
-4. En el puente de la entrada los peatones caminan por el andén de la vía de abajo, no por el tablero. Ya pasaba; con el puente a escala, más ancho, la viga tapa en parte a alguno.
+4. Al conducir uno mismo, `conduccion.ts` toma la altura de la vía de abajo y no la del tablero: probablemente el carro pasa por debajo. No se probó ni se cambió.
 5. Decidir con el usuario cuándo publicar, y qué hacer con lo que pisa el andén.
