@@ -4,13 +4,16 @@
 //     reconocen por trozo conexo, comparado con la rasante de ANTES, que es con la que se hornearon;
 //   · recorta el andén de las vías vecinas donde pisa la calzada de una obra que llega al suelo (al pie de una rampa);
 //   · sube o baja las vías a nivel que empalman, lo mismo que cambió su rasante.
-// Lo demás (edificios, árboles, vías de abajo) queda idéntico. Solo los niveles 2 a 4: los niveles 0 y 1 se ven a más de 2,6 km.
+// Lo demás (edificios, árboles, vías de abajo) queda idéntico. Va en dos pasadas, cada una con su sello en tileset.json: los niveles 2
+// a 4 y, con --lejos, el nivel 1 (se ve a más de 2,6 km). El nivel 1 no lleva las rayas, y las vías que solo se dibujan con ellas (el
+// enlace de la autopista con el viaducto) faltaban de lejos: esa pasada pone además una cinta de calzada, sacada de la rasante, en las
+// vías que empalman y que el nivel no dibuja. Después: hornear_hlod.mjs (rehace el nivel 0 desde el 1) y compartir_arboles.mjs.
 // La huella del nombre y tileset.json se actualizan y el GLB viejo se borra (queda en git).
 //
 // Un horneado nuevo y completo (hornear_teselas.mjs) ya parte de la rasante perfilada y deja fuera esas filas: tras él, este sobra.
 // Para probar otras cotas: devolver las teselas a su versión de git (git checkout -- public/data/mapa3d/teselas), perfilar y correr esto.
 //
-// Uso:  node scripts/ajustar_teselas_desniveles.mjs --antes <rasante con la que se hornearon> [id_municipio=49] [--ver]
+// Uso:  node scripts/ajustar_teselas_desniveles.mjs --antes <rasante con la que se hornearon> [id_municipio=49] [--ver] [--lejos]
 //       la de antes sale de git:  git show <commit>:public/data/mapa3d/rasante-49.json > antes.json      (~5 s, <500 MB)
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -22,7 +25,7 @@ import { EXTMeshGPUInstancing, EXTMeshoptCompression, KHRMeshQuantization } from
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const args = process.argv.slice(2), VER = args.includes('--ver'), iA = args.indexOf('--antes');
+const args = process.argv.slice(2), VER = args.includes('--ver'), LEJOS = args.includes('--lejos'), iA = args.indexOf('--antes');
 const ANTES = iA >= 0 ? args[iA + 1] : null;
 const ID = args.find((a, i) => !a.startsWith('--') && i !== iA + 1) ?? '49';
 if (!ANTES || !existsSync(ANTES)) throw new Error('falta --antes <rasante con la que se hornearon las teselas>');
@@ -143,7 +146,7 @@ const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuanti
   .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
 
 /** Quita y mueve en un nodo de cinta. Devuelve [triángulos quitados, vértices movidos, subida mayor] o null si no cambió. */
-function ajustarNodo(nodo) {
+function ajustarNodo(nodo, rejilla) {
   const prim = nodo.getMesh().listPrimitives()[0], pos = prim.getAttribute('POSITION'), idx = prim.getIndices().getArray(), nv = pos.getCount();
   const T = nodo.getTranslation(), S = nodo.getScale(), q = pos.getArray(), paso = q.length / nv, P = new Float64Array(nv * 3);
   let cerca = false;
@@ -198,7 +201,8 @@ function ajustarNodo(nodo) {
   if (movidos) {        // la altura se vuelve a cuantizar con su nuevo recorrido
     let a = Infinity, b = -Infinity;
     for (let i = 0; i < nv; i++) if (usado[i]) { a = Math.min(a, Y[i]); b = Math.max(b, Y[i]); }
-    const e = Math.max(1e-6, b - a) / 65535, out = q.slice();
+    if (rejilla) a = Math.floor(a / S[1]) * S[1];       // el nivel 1 va en pasos fijos, los mismos en todas sus teselas
+    const e = rejilla ? S[1] : Math.max(1e-6, b - a) / 65535, out = q.slice();
     for (let i = 0; i < nv; i++) out[i * paso + 1] = usado[i] ? Math.round((Y[i] - a) / e) : 0;
     pos.setArray(out); nodo.setTranslation([T[0], a, T[2]]).setScale([S[0], e, S[2]]);
   }
@@ -224,25 +228,76 @@ function ajustarNodo(nodo) {
   return [quitados, movidos, mayor, recortado];
 }
 
+/** Puntos que bastan para dibujar la vía de lejos: los que se apartan más de `tol` m (en planta o en altura) de la recta entre sus vecinos. */
+function aligerar(t, tol) {
+  const y = t.ya.map((v, i) => (v + t.yb[i]) / 2), deja = new Set([0, t.x.length - 1]);
+  (function partirEn(a, b) {
+    let peor = tol, k = -1;
+    for (let i = a + 1; i < b; i++) {
+      const ux = t.x[b] - t.x[a], uz = t.z[b] - t.z[a], f = Math.min(1, Math.max(0, ((t.x[i] - t.x[a]) * ux + (t.z[i] - t.z[a]) * uz) / (ux * ux + uz * uz || 1)));
+      const d = Math.hypot(t.x[i] - t.x[a] - ux * f, y[i] - y[a] - (y[b] - y[a]) * f, t.z[i] - t.z[a] - uz * f);
+      if (d > peor) { peor = d; k = i; }
+    }
+    if (k > 0) { deja.add(k); partirEn(a, k); partirEn(k, b); }
+  })(0, t.x.length - 1);
+  return [...deja].sort((a, b) => a - b);
+}
+/** Añade a la calzada principal las vías que empalman y que ella no dibuja (menos de la mitad de su eje tiene asfalto). Devuelve [fila, triángulos]. */
+function ponerEnlaces(nodo) {
+  const prim = nodo.getMesh().listPrimitives()[0], pos = prim.getAttribute('POSITION'), q = pos.getArray(), nv = pos.getCount(), paso = q.length / nv, T = nodo.getTranslation(), S = nodo.getScale();
+  if (prim.listSemantics().length !== 1) throw new Error('la calzada del nivel 1 trae más atributos que la posición: no soportado');
+  const idx = [...prim.getIndices().getArray()], v = i => [0, 1, 2].map(k => q[i * paso + k] * S[k] + T[k]), tris = [];
+  for (let i = 0; i < idx.length; i += 3) { const t = [v(idx[i]), v(idx[i + 1]), v(idx[i + 2])]; if (t.some(p => dentro(zona, p[0], p[2]))) tris.push(t); }
+  const cubre = (x, y, z) => tris.some(([a, b, c]) => {
+    const D = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2]);
+    if (Math.abs(D) < 1e-6) return false;
+    const u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / D, w = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / D;
+    return u >= 0 && w >= 0 && u + w <= 1 && Math.abs(u * a[1] + w * b[1] + (1 - u - w) * c[1] - y) < 3;
+  });
+  const P = [], puestas = [];
+  for (const i of cambiadas) {
+    const t = despues.tramos[i], n = t.x.length;
+    if (obras.has(i) || t.clase !== 0) continue;
+    if (t.x.filter((x, k) => cubre(x, (t.ya[k] + t.yb[k]) / 2, t.z[k])).length > n / 2) continue;
+    const ks = aligerar(t, 1), base = nv + P.length / 3;
+    ks.forEach((k, j) => {
+      const a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1), l = Math.hypot(t.x[b] - t.x[a], t.z[b] - t.z[a]) || 1, tx = (t.x[b] - t.x[a]) / l, tz = (t.z[b] - t.z[a]) / l;
+      P.push(t.x[k] - tz * t.wa[k], t.ya[k], t.z[k] + tx * t.wa[k], t.x[k] + tz * t.wb[k], t.yb[k], t.z[k] - tx * t.wb[k]);
+      if (j) { const c = base + j * 2; idx.push(c - 2, c, c - 1, c - 1, c, c + 1); }
+    });
+    puestas.push([i, (ks.length - 1) * 2]);
+  }
+  if (!puestas.length) return puestas;
+  const o = T.map((t, k) => { let m = t; for (let i = k; i < P.length; i += 3) m = Math.min(m, t + Math.floor((P[i] - t) / S[k]) * S[k]); return m; });
+  const out = new Uint16Array((nv + P.length / 3) * paso);
+  for (let i = 0; i < nv; i++) for (let k = 0; k < 3; k++) out[i * paso + k] = q[i * paso + k] + Math.round((T[k] - o[k]) / S[k]);
+  for (let i = 0; i < P.length / 3; i++) for (let k = 0; k < 3; k++) out[(nv + i) * paso + k] = Math.round((P[i * 3 + k] - o[k]) / S[k]);
+  pos.setArray(out); nodo.setTranslation(o);
+  prim.getIndices().setArray((out.length / paso < 65536 ? Uint16Array : Uint32Array).from(idx));
+  return puestas;
+}
+
+const SELLO = LEJOS ? 'desnivelesLejos' : 'desniveles';
 const rutaT = join(TESELAS, 'tileset.json'), tileset = leer(rutaT), sello = createHash('sha256').update(readFileSync(rutaNueva)).digest('hex').slice(0, 10);
-if (tileset.extras.desniveles) {
-  console.log(tileset.extras.desniveles === sello ? 'las teselas ya están al día' : 'las teselas ya se ajustaron a otra rasante: devuélvalas primero a la versión de git');
-  process.exit(tileset.extras.desniveles === sello ? 0 : 1);
+if (tileset.extras[SELLO]) {
+  console.log(tileset.extras[SELLO] === sello ? 'las teselas ya están al día' : 'las teselas ya se ajustaron a otra rasante: devuélvalas primero a la versión de git');
+  process.exit(tileset.extras[SELLO] === sello ? 0 : 1);
 }
 const viejos = [];
 async function recorrer(t, nivel) {
   for (const h of t.children ?? []) await recorrer(h, nivel + 1);
   const b = t.boundingVolume.box;
-  if (!t.content || nivel < 2 || b[0] + b[3] < zona[0] || b[0] - b[3] > zona[1] || -b[1] + b[7] < zona[2] || -b[1] - b[7] > zona[3]) return;
+  if (!t.content || (LEJOS ? nivel !== 1 : nivel < 2) || b[0] + b[3] < zona[0] || b[0] - b[3] > zona[1] || -b[1] + b[7] < zona[2] || -b[1] - b[7] > zona[3]) return;
   const ruta = join(TESELAS, t.content.uri), doc = await io.read(ruta), cambios = [];
   let techo = b[2] + b[11];
   for (const nodo of doc.getRoot().listNodes()) {
     const clave = nodo.getExtras().clave;
     if (!nodo.getMesh() || !CINTAS.test(clave)) continue;
-    const r = ajustarNodo(nodo);
+    const r = ajustarNodo(nodo, LEJOS), puestas = LEJOS && clave === 'calzada/calzada principal' ? ponerEnlaces(nodo) : [];
+    if (puestas.length) cambios.push(`${clave}: +${puestas.reduce((s, p) => s + p[1], 0)} triángulos, las vías ${puestas.map(p => p[0]).join(', ')}, que no se dibujaban`);
     if (!r) continue;
     cambios.push(`${clave}: −${r[0]} triángulos, ${r[1]} vértices movidos (hasta ${r[2].toFixed(2)} m)${r[3] ? `, ${r[3].toFixed(1)} m2 de andén recortados` : ''}`);
-    if (r[1]) techo = Math.max(techo, nodo.getTranslation()[1] + nodo.getScale()[1] * 65535);
+    if (r[1]) techo = Math.max(techo, nodo.getTranslation()[1] + nodo.getScale()[1] * nodo.getMesh().listPrimitives()[0].getAttribute('POSITION').getMax([])[1]);
   }
   if (!cambios.length) return;
   console.log(t.content.uri + '\n   ' + cambios.join('\n   '));
@@ -258,7 +313,7 @@ async function recorrer(t, nivel) {
 }
 await recorrer(tileset.root, 0);
 if (!VER && viejos.length) {
-  tileset.extras.desniveles = sello;
+  tileset.extras[SELLO] = sello;
   writeFileSync(rutaT, JSON.stringify(tileset));
   for (const v of viejos) rmSync(v);
   console.log(`${viejos.length} teselas reescritas`);
