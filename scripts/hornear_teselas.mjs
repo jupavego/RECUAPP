@@ -22,7 +22,7 @@
 // o solo su techo, y los árboles en su versión media o lejana (las mismas de T14).
 //
 // Uso:  node scripts/hornear_teselas.mjs [--volcado <carpeta>] [--salida <carpeta>] [--informe <archivo>]
-//       Después: node scripts/hornear_hlod.mjs y node scripts/compartir_arboles.mjs (un solo juego de modelos de árbol)
+//       Después, en orden: compartir_arboles, bosque_lejano, hornear_hlod, compartir_arboles y arbol_intermedio (.mjs)
 //       (memoria: ~3 GB con el volcado completo; en este equipo por la cola de TRADINGBOT)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { gzipSync, brotliCompressSync, constants as zc } from 'node:zlib';
@@ -63,14 +63,14 @@ const ERROR = [34, 32, 22, 11, 0];   // T44: raíz 34 y nivel 1 en 32 (antes 88 
 const POLITICA = [
   // la raíz no lleva contenido aquí: scripts/hornear_hlod.mjs (T44) le añade la unión de las 20 teselas del nivel 1
   null,
-  // nivel 1 (se ve a más de ~3,3 km): sin aceras (1,5-2 m de ancho, menos de medio píxel) y 1 de cada 8 árboles, más
-  // anchos para cubrir la misma copa; sin giro de los árboles en los niveles 1 y 2 (no se distingue a esa distancia)
+  // nivel 1 (se ve a más de ~3,3 km): sin aceras (1,5-2 m de ancho, menos de medio píxel); todos los árboles, con
+  // la copa que luego aligera scripts/bosque_lejano.mjs; sin giro de los árboles en los niveles 1 y 2 (no se distingue a esa distancia)
   // paso: la posición va en enteros de ese paso (m, en x/y/z): a 3 km medio metro es un quinto de píxel, y los enteros
   // chicos comprimen mucho mejor que los 6 cm de una tesela de 4 km en 16 bits. Las hojas guardan la precisión completa.
   // en el nivel 1 además: techos en pasos de 1 m (½ m de alto), colores en 32 tonos por canal, escala de los árboles en
   // 1/16 y sin coordenadas de textura (a 3,3 km un metro es un cuarto de píxel y la textura se ve en su mip más chico: la
   // app pinta esas cintas con el color medio de su textura)
-  { cintas: 8, edificios: 'techos', fachadas: false, franjas: false, aceras: false, arboles: 'lejana', arbolesCada: 8, giro: false,
+  { cintas: 8, edificios: 'techos', fachadas: false, franjas: false, aceras: false, arboles: 'lejana', giro: false,
     paso: [0.75, 0.25, 0.75], pasoEdificios: [1, 0.5, 1], pasoColor: 8 / 255, uv: false, pasoEscala: 1 / 16 },
   // las rayas de los carriles principales (45 mil triángulos en todo el municipio) se ven hasta ~3 km: van en los niveles
   // 2 y 3 sin simplificar (son trazos cortos); las locales, solo en las hojas
@@ -777,7 +777,7 @@ async function validar() {
   }
   for (const clave of Object.keys(hojas.porClave)) if (!(clave in hoy.porClave)) falla(`hojas: ${clave} no está en la escena de hoy`);
   if (hojas.rasgos.size !== hoy.rasgos) falla(`hojas: ${hojas.rasgos.size} construcciones y la escena de hoy ${hoy.rasgos}`);
-  // cada nivel lleva todos los árboles (cada uno en su versión; el nivel 1, 1 de cada 8)
+  // cada nivel lleva todos los árboles (cada uno en su versión)
   for (const [n, pn] of porNivel.entries()) {
     if (!pn || !pn.teselas) continue;
     const arboles = Object.entries(pn.porClave).filter(([k]) => k.startsWith('árboles/')).reduce((s, [, v]) => s + v, 0);
