@@ -41,7 +41,6 @@ Sobre `91520977`, contra `efc6e69f`. Alturas en metros del mapa.
 
 ## Qué queda
 
-- Al pie del viaducto se ven dos tonos de asfalto con borde escalonado, donde la rampa se junta con la calle vecina.
 - Por la autopista, junto al empalme del retorno (-1279, -887), el carro se separa hasta 2,1 del asfalto (antes 1,9).
 - En las teselas lejanas (más de ~2,6 km) siguen las cintas viejas, hasta el próximo horneado completo.
 
@@ -55,3 +54,13 @@ El andén de la calle vecina cruzaba la calzada de la rampa; se quitó a pedido 
 - `generar_calzada.py` hace lo mismo en el origen, para que la franja no vuelva con un horneado completo. En `calzada-49.json` se aplicó solo ese recorte: regenerarlo entero cambia además unos 8 000 m² de andenes y calzadas en otros puntos.
 - Huecos visibles e invasiones: iguales. Talud: +22 m².
 - Rehechos los precálculos que dependen de la calzada (`precalcular_sin_industrias.py`, `precalcular_anios.py`): sin ellos la carga tardaba unos 2,3 s más, también en `91520977`.
+
+## Borde escalonado entre los dos asfaltos
+
+![Antes y después del borde](entrada-girardota-4.jpg)
+
+Corregido a pedido del usuario el 2026-12-29. La calzada del viaducto se hundía, punto por punto, bajo la calle vecina, y eso dibujaba los escalones.
+
+- `utils/desniveles.ts`: junto a una calle local la obra va encima y su orilla baja hasta tocarla; el cambio de tono sigue ahora el borde recto. Siguen siendo dos tonos: son una vía principal y una local. Con las vías principales no cambia nada.
+- `ajustar_teselas_desniveles.mjs`: quita también las astillas de andén sin superficie; una se veía como un hilo sobre el asfalto. Cambia una tesela.
+- Recorridos del carro: mismas cifras que antes. Consola sin avisos. No se repitieron los medidores de huecos, invasiones y taludes.

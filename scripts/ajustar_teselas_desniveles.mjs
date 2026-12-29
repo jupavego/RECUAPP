@@ -109,9 +109,11 @@ function fueraDeObras(tri) {
       if (Math.abs(pol.reduce((s, v) => s + v[1], 0) / pol.length - y) > 1.2) return [pol];
       const fuera = []; let den = pol;
       for (let i = 0; i < 4 && den.length > 2; i++) { const [a, b] = partir(den, q[i], q[(i + 1) % 4]); den = giro > 0 ? a : b; const f = giro > 0 ? b : a; if (f.length > 2 && area(f) > 1e-3) fuera.push(f); }
-      if (den.length < 3 || area(den) < 0.01) return [pol];
+      // la astilla sin superficie que cae entera dentro también se va: de canto se ve como un hilo sobre el asfalto
+      const astilla = area(pol) < 0.05 && q.every((a, i) => { const b = q[(i + 1) % 4]; return pol.every(v => giro * ((b[0] - a[0]) * (v[2] - a[1]) - (b[1] - a[1]) * (v[0] - a[0])) > -0.05); });
+      if (!astilla && (den.length < 3 || area(den) < 0.01)) return [pol];
       toco = true;
-      return fuera;
+      return astilla ? [] : fuera;
     });
   }
   return toco ? quedan : null;

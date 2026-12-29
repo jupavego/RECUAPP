@@ -121,9 +121,9 @@ export function armarDesniveles(obras: Obra[], suelo: (x: number, z: number) => 
   const punto = (c: Corte, lat: number, h: number): V3 => [c.x - c.tz * lat, c.y + h, c.z + c.tx * lat];
 
   /** La vía a nivel (no una obra) cuya calzada pasa por el punto a esa altura: altura de su superficie, o null. */
-  const viaANivel = (x: number, y: number, z: number, margen: number): number | null => {
+  const viaANivel = (x: number, y: number, z: number, margen: number, soloLocal = false): number | null => {
     const c = ras.consultar(x, z);
-    if (!c || c.d > margen || filas.has(c.tramo)) return null;
+    if (!c || c.d > margen || filas.has(c.tramo) || (soloLocal && ras.tramos[c.tramo].clase !== 1)) return null;
     const h = ras.alturaCalzada(c);
     return Math.abs(h - y) < 1.2 ? h : null;
   };
@@ -173,14 +173,22 @@ export function armarDesniveles(obras: Obra[], suelo: (x: number, z: number) => 
       for (const s of [ss[0], ss[ss.length - 1]]) { const c = corteEn(o, s); obra.quad(punto(c, lat0, h0), punto(c, lat1, h0), punto(c, lat1, h1), punto(c, lat0, h1), color); }
     };
 
-    // ── calzada: siete puntos por corte; donde manda otra superficie (la obra a la que llega, la vía a nivel) se mete debajo
-    const F = 6, malla = o.s.map((_, k) => {
+    // ── calzada: siete puntos por corte; donde manda otra superficie (la obra a la que llega, la vía a nivel) se mete debajo.
+    // Junto a una calle local, de asfalto más claro, es al revés: la obra va encima y su orilla baja hasta tocarla, para que el
+    // cambio de tono siga el borde recto de la calzada y no el diente de sierra de los puntos hundidos
+    const F = 6, sobreLocal = o.s.map((_, k) => {
+      const c: Corte = { x: o.x[k], y: o.y[k], z: o.z[k], tx: o.tx[k], tz: o.tz[k] };
+      return Array.from({ length: F + 1 }, (_v, f) => punto(c, o.w * (1 - 2 * f / F), 0)).some(p => viaANivel(...p, 0, true) !== null);
+    });
+    const malla = o.s.map((_, k) => {
       const c: Corte = { x: o.x[k], y: o.y[k], z: o.z[k], tx: o.tx[k], tz: o.tz[k] };
       return Array.from({ length: F + 1 }, (_v, f): V3 => {
         const p = punto(c, o.w * (1 - 2 * f / F), 0);
         for (let j = 0; j < io; j++) { const e = sobreObra(obras[j], p[0], p[2]); if (e && Math.abs(e.lat) < obras[j].w && Math.abs(e.y - p[1]) < 1.5) return [p[0], e.y - 0.05, p[2]]; }
         const h = viaANivel(p[0], p[1], p[2], 0);
-        return h === null ? p : [p[0], Math.min(p[1], h - 0.05), p[2]];
+        if (h === null) return p;
+        if (sobreLocal[k] || sobreLocal[k - 1]) return [p[0], f === 0 || f === F ? h + 0.03 : Math.max(p[1], h + 0.03), p[2]];
+        return [p[0], Math.min(p[1], h - 0.05), p[2]];
       });
     });
     for (let k = 1; k < malla.length; k++) for (let f = 0; f < F; f++) asfalto.quad(malla[k - 1][f], malla[k][f], malla[k][f + 1], malla[k - 1][f + 1], '#3e4146');
