@@ -4,6 +4,7 @@ import { urlDatos } from '../../../core/datos/url-datos';
 import { VERSIONES_DATOS } from '../../../core/datos/versiones-datos.generado';
 import { DISTANCIA_SOMBRAS } from './ambiente';
 import { enderezarFachadas } from '../utils/fachadas';
+import { Caras, Faldones, MallaVia, pasosFaldones, tipoVia } from '../utils/faldones';
 
 /**
  * T41 · Mapa 3D desde teselas OGC 3D Tiles 1.1 + glTF (fase F9). Sucede a la prueba de T50 (`?tiles=poc`).
@@ -31,8 +32,8 @@ export const GRUPOS_TESELAS = ['calzada', 'aceras', 'franjas', 'vías', 'edifici
 type Modo = 'teselas' | 'volcar' | null;
 
 export type EntornoTeselas3d = Pick<Mapa3dComponent,
-  'ambiente' | 'camara' | 'capaAgua' | 'capaAmbiente' | 'capaEdificios' | 'capaRendimiento' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
-  'controles' | 'destruido' | 'edificiosPublicos' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'perfil' | 'renderer' | 'sombraSucia' | 'ultimaActividad'>;
+  'ambiente' | 'aX' | 'aZ' | 'camara' | 'capaAgua' | 'capaAmbiente' | 'capaEdificios' | 'capaRendimiento' | 'capaVegetacion' | 'capaVias' | 'cargarCatastro' | 'ceder' | 'conduciendo' | 'construido' |
+  'controles' | 'destruido' | 'edificiosPublicos' | 'eligiendoSalida' | 'enCapa' | 'edificiosBase' | 'gruposCapa' | 'perfil' | 'rasante' | 'relieve' | 'renderer' | 'sombraSucia' | 'sueloXZ' | 'terreno' | 'ultimaActividad'>;
 
 /** T47 · Con el ajuste en marcha en el escalón 2 o más, se acepta este múltiplo del error en pantalla del perfil. */
 const ERROR_AL_AJUSTAR = 1.6;
@@ -71,6 +72,12 @@ export interface CifrasTeselas {
 const CARPETA = 'data/mapa3d/teselas/';
 /** Los modelos de árbol, una sola vez para todas las teselas (scripts/compartir_arboles.mjs). */
 const MODELOS_ARBOLES = 'arboles.glb';
+
+/** Cierra los bordes de calzadas y andenes con bordillo, canto y talud (utils/faldones.ts). ?faldones=0 los apaga. */
+const CON_FALDONES = typeof location !== 'undefined' && new URLSearchParams(location.search).get('faldones') !== '0';
+/** ms por cuadro para armarlos */
+const MS_FALDONES = 5;
+const FALDON = 'faldón de vía';
 
 export class CapaTeselas3d {
   constructor(private readonly c: EntornoTeselas3d) {}
@@ -159,9 +166,11 @@ export class CapaTeselas3d {
     tiles.lruCache.minSize = 0;
     tiles.lruCache.maxSize = 10000;
     tiles.addEventListener('load-tileset', () => { if (!this.cifras!.tileset) this.cifras!.tileset = performance.now() - t0; });
-    tiles.addEventListener('load-model', (e: { scene: THREE.Object3D }) => {
+    tiles.addEventListener('load-model', (e: { scene: THREE.Object3D; tile?: { geometricError?: number } }) => {
       const r0 = performance.now();
       this.reconectar(e.scene);
+      // solo las hojas (de cerca): más lejos el hueco mide un par de píxeles
+      if (CON_FALDONES && e.tile?.geometricError === 0) this.sinFaldones.add(e.scene);
       const k = this.cifras!;
       k.reconectarMs += performance.now() - r0;
       k.teselas++;
@@ -262,6 +271,7 @@ export class CapaTeselas3d {
     this.tiles.errorTarget = this.c.perfil.errorTarget * (this.c.capaRendimiento.escalon >= 2 ? ERROR_AL_AJUSTAR : 1);
     this.tiles.update();
     const distancia = this.c.camara.position.distanceTo(this.c.controles.target);
+    if (this.sinFaldones.size || this.faldonEnCurso) this.avanzarFaldones();
     const cerca = distancia < DISTANCIA_SOMBRAS;
     for (const m of this.sombraDeCerca) m.castShadow = cerca;
     // T42: lo que hace falta de cerca, de noche o al conducir se pide la primera vez que hace falta
@@ -303,6 +313,78 @@ export class CapaTeselas3d {
     this.cajasPedidas = true;
     this.pedidosDeCerca.push({ nombre: 'catastro y cajas', ms: Math.round(performance.now() - (this.cifras?.inicio ?? 0)) });
     void this.armarCajas();
+  }
+
+  /** hojas cargadas a las que les faltan los faldones, y la que se está armando (por partes, para no trabar la cámara) */
+  private readonly sinFaldones = new Set<THREE.Object3D>();
+  private faldonEnCurso: { escena: THREE.Object3D; pasos: Generator<void, Faldones> } | null = null;
+  private matBordillo: THREE.MeshBasicMaterial | null = null;
+  readonly cifrasFaldones = { teselas: 0, triangulos: 0, ms: 0, tramoMax: 0 };
+  /** hojas con los faldones por armar, para las pruebas */
+  faldonesPendientes(): number { return this.sinFaldones.size + (this.faldonEnCurso ? 1 : 0); }
+
+  private avanzarFaldones(): void {
+    if (!this.c.construido || !this.c.terreno) return;       // la rasante y las plazas ya están niveladas
+    const t0 = performance.now();
+    while (performance.now() - t0 < MS_FALDONES) {
+      if (!this.faldonEnCurso) {
+        // primero las que se están viendo
+        let escena: THREE.Object3D | undefined;
+        for (const s of this.sinFaldones) { if (s.parent) { escena = s; break; } escena ??= s; }
+        if (!escena) break;
+        this.sinFaldones.delete(escena);
+        this.faldonEnCurso = { escena, pasos: pasosFaldones(viasDe(escena), { suelo: this.c.sueloXZ(), ras: this.c.rasante }) };
+      }
+      const r = this.faldonEnCurso.pasos.next();
+      if (!r.done) continue;
+      this.ponerFaldones(this.faldonEnCurso.escena, r.value);
+      this.faldonEnCurso = null;
+    }
+    const ms = performance.now() - t0;
+    this.cifrasFaldones.ms += ms;
+    this.cifrasFaldones.tramoMax = Math.max(this.cifrasFaldones.tramoMax, ms);
+    this.pedirCuadro();
+  }
+
+  private ponerFaldones(escena: THREE.Object3D, f: Faldones): void {
+    const malla = (c: Caras, mat: THREE.Material): void => {
+      if (!c.idx.length) return;
+      const g = new THREE.BufferGeometry(), n = c.pos.length / 3;
+      g.setAttribute('position', new THREE.Float32BufferAttribute(c.pos, 3));
+      if (c.color.length) g.setAttribute('color', new THREE.Float32BufferAttribute(c.color, 3));
+      else {
+        // el talud usa el material del terreno: la misma foto, luz y sombra de nubes
+        const [o, s, e, no] = this.c.relieve.bbox, x0 = this.c.aX(o), z0 = this.c.aZ(no), ancho = this.c.aX(e) - x0, alto = this.c.aZ(s) - z0;
+        const uv = new Float32Array(n * 2);
+        for (let k = 0; k < n; k++) { uv[k * 2] = (c.pos[k * 3] - x0) / ancho; uv[k * 2 + 1] = 1 - (c.pos[k * 3 + 2] - z0) / alto; }
+        g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        g.setAttribute('aCavidad', new THREE.BufferAttribute(new Float32Array(n).fill(1), 1));
+      }
+      g.setIndex(c.idx);
+      if (!c.color.length) {
+        // la normal se acerca a la vertical: el terreno de al lado es más plano y, con la luz rasante, el talud saldría de otro color
+        g.computeVertexNormals();
+        const nor = g.getAttribute('normal');
+        for (let k = 0; k < n; k++) {
+          const x = nor.getX(k), y = Math.abs(nor.getY(k)) + 2, z = nor.getZ(k), l = Math.hypot(x, y, z);
+          nor.setXYZ(k, x / l, y / l, z / l);
+        }
+      }
+      const m = new THREE.Mesh(g, mat);
+      m.name = FALDON;
+      m.receiveShadow = true;
+      m.raycast = () => undefined;       // el clic sigue siendo del terreno y las construcciones
+      escena.add(m);
+      this.cifrasFaldones.triangulos += c.idx.length / 3;
+    };
+    if (!this.matBordillo) {
+      this.matBordillo = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+      this.c.capaAmbiente.registrarSinLuz(this.matBordillo);
+    }
+    malla(f.bordillo, this.matBordillo);
+    malla(f.talud, this.c.terreno.material as THREE.Material);
+    escena.updateMatrixWorld(true);
+    this.cifrasFaldones.teselas++;
   }
 
   private pedirCuadro(): void {
@@ -479,6 +561,10 @@ export class CapaTeselas3d {
    * hasta perder el contexto, así que se sueltan aquí (InstancedMesh.dispose).
    */
   private desconectar(escena: THREE.Object3D): void {
+    this.sinFaldones.delete(escena);
+    if (this.faldonEnCurso?.escena === escena) this.faldonEnCurso = null;
+    // los faldones los puso la app: el cargador no los conoce y no los libera (el material sí es compartido y se queda)
+    for (const o of escena.children.filter(h => h.name === FALDON)) { escena.remove(o); (o as THREE.Mesh).geometry.dispose(); }
     escena.traverse(o => {
       this.sombraDeCerca.delete(o as THREE.Mesh);
       this.conRasgo.delete(o as THREE.Mesh);
@@ -572,6 +658,9 @@ export class CapaTeselas3d {
     window.clearTimeout(this.reintento);
     window.removeEventListener('online', this.alVolverLaRed);
     this.fallidas.clear();
+    this.sinFaldones.clear();
+    this.faldonEnCurso = null;
+    this.matBordillo?.dispose();
     this.tiles?.dispose();
     this.tiles = null;
     for (const g of this.modelosArboles?.values() ?? []) g.dispose();
@@ -711,4 +800,27 @@ function colorMedio(t: THREE.Texture): THREE.Color {
     r = sr / n; v = sv / n; b = sb / n;
   }
   return new THREE.Color().setRGB(r, v, b, t.colorSpace === THREE.SRGBColorSpace ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace);
+}
+
+/** Las mallas de vías de una hoja (y el agua, que los faldones no deben tapar), en metros de la escena. */
+function viasDe(escena: THREE.Object3D): MallaVia[] {
+  const out: MallaVia[] = [], v = new THREE.Vector3(), mat = new THREE.Matrix4();
+  escena.traverse(o => {
+    const m = o as THREE.Mesh, clave = (m.userData as { clave?: string }).clave;
+    if (!m.isMesh || !clave || !tipoVia(clave) || !m.geometry.index) return;
+    // hasta la escena de la tesela, sin su giro a Z arriba: ahí las coordenadas son las del mapa
+    mat.identity();
+    for (let p: THREE.Object3D | null = m; p && p !== escena; p = p.parent) { p.updateMatrix(); mat.premultiply(p.matrix); }
+    const P = m.geometry.getAttribute('position'), C = m.geometry.getAttribute('color'), I = m.geometry.index, pos = new Float32Array(P.count * 3);
+    for (let k = 0; k < P.count; k++) v.fromBufferAttribute(P, k).applyMatrix4(mat).toArray(pos, k * 3);
+    let idx: ArrayLike<number> = I.array;
+    if (C && clave === 'aceras/acera local') {
+      // la orilla de los ríos viene fundida con las aceras locales, con otro color: no es andén
+      const gris = (k: number) => Math.abs(C.getX(k) - C.getY(k)) < 0.03 && Math.abs(C.getY(k) - C.getZ(k)) < 0.04, q: number[] = [];
+      for (let k = 0; k < I.count; k += 3) if (gris(I.getX(k))) q.push(I.getX(k), I.getX(k + 1), I.getX(k + 2));
+      idx = q;
+    }
+    out.push({ clave, pos, idx });
+  });
+  return out;
 }

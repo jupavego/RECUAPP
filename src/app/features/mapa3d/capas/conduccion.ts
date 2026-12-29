@@ -1,14 +1,16 @@
 // T19 · Generado al separar mapa3d.component.ts por capas (entregables/linea-base-mapas/t19-capas/separar_capas.cjs); desde aquí se edita a mano.
 import * as THREE from 'three';
 import { Conduccion } from '../utils/conduccion';
+import { salidaDe } from '../utils/choque';
 import { Avioneta } from '../utils/avioneta';
 import { TESELA } from './comun';
+import type { Tablero } from './vias';
 import type { Mapa3dComponent } from '../pages/mapa3d/mapa3d.component';
 
 /** Lo que la capa toma del mapa: la lista exacta de miembros del componente que usa. */
 export type EntornoConduccion = Pick<Mapa3dComponent,
   'alTeclaSalida' | 'alternarFoto' | 'alto' | 'alturaEn' | 'alturaXZ' | 'alzado' | 'ancho' | 'avioneta' | 'cajasEquip' | 
-  'cajasViv' | 'camara' | 'carro' | 'cayo' | 'cerrarPin' | 'conduccion' | 'conduciendo' | 'controles' | 
+  'cajasViv' | 'camara' | 'capaVias' | 'carro' | 'cayo' | 'cerrarPin' | 'conduccion' | 'conduciendo' | 'controles' | 
   'eligiendoSalida' | 'enCapa' | 'fabricas' | 'holguraConduccion' | 'hudAltura' | 'hudVelocidad' | 'hudZona' | 'idEn' | 
   'lat0' | 'lon0' | 'mLat' | 'mLon' | 'modoFoto' | 'piezas' | 'proxy' | 'rasante' | 'raycaster' | 'renderer' | 
   'soltarPagina' | 'tipoDe' | 'vehiculo' | 'vuelo' | 'zona'>;
@@ -87,7 +89,11 @@ export class CapaConduccion {
       if (Math.abs(x) > this.c.ancho / 2 || Math.abs(z) > this.c.alto / 2) return -Infinity;
       const h = this.c.alturaEn(this.c.lon0 + x / this.c.mLon, this.c.lat0 - z / this.c.mLat);
       // con rasante, el carro va sobre la superficie real de la calzada o la acera (con su peralte y su bordillo)
-      if (this.c.rasante) return this.c.rasante.altura(x, z) ?? h;
+      if (this.c.rasante) {
+        const t = this.tablero(x, z);
+        if (t) return t.d <= t.media ? t.y : t.y + t.kerb;
+        return this.c.rasante.altura(x, z) ?? h;
+      }
       // sin ella, la calzada es una cinta plana a 3 m sobre el terreno de su eje (en laderas, su borde queda aún más alto que el
       // suelo de al lado): sobre ella el carro va a esa altura, y fuera sube o baja por una rampa de 4 m
       const [d, qx, qz] = this.c.holguraConduccion?.(x, z) ?? [Infinity, x, z, 0, 1];
@@ -213,7 +219,7 @@ export class CapaConduccion {
           }
         }
       }
-      return this.c.cajasEquip.some(e => y < e.top + (this.c.alzado[e.id] ?? 0) && Math.hypot(x - e.x, z - e.z) < e.r + m);
+      return this.c.cajasEquip.some(e => y < e.top + (this.c.alzado[e.id] ?? 0) && Math.hypot(x - e.x, z - e.z) < e.r + m && salidaDe(e, x, z).d < m);
     };
     const dx = cam.x - carro.x, dy = cam.y - (carro.y + 2), dz = cam.z - carro.z;
     for (let i = 1; i <= PASOS; i++) {
@@ -225,11 +231,33 @@ export class CapaConduccion {
     }
   }
 
+  /**
+   * El tablero del puente en (x, z), salvo que el vehículo venga por debajo de él. Se decide por la altura del vehículo y no por la vía
+   * más cercana: junto a un cruce o en una curva la más cercana puede ser otra.
+   */
+  private tablero(x: number, z: number): Tablero | null {
+    const en = (a: number, b: number): Tablero | null => { const t = this.c.capaVias.tableroEn(a, b, 0, 0, 6); return t && t.d <= t.media + 1.5 ? t : null; };
+    const t = en(x, z), p = this.c.conduccion?.posicion;
+    if (!t || !p || Math.hypot(p.x - x, p.z - z) > 15) return t;       // aparece ahí: sobre el puente
+    const suyo = en(p.x, p.z);
+    return (suyo ? p.y < suyo.y - 0.7 : p.y < t.y - 1.5) ? null : t;
+  }
+
   /** Saca al carro de conducción (círculo de radio `r`) de los edificios, equipamientos y fábricas que pisa; true si chocó. */
   private empujarCarro(p: THREE.Vector3, r: number): boolean {
     let choco = false;
-    // los predios del catastro a veces se montan sobre la calzada: mientras el carro va por el asfalto solo cuenta lo que lo roza
-    const enAsfalto = (this.c.holguraConduccion?.(p.x, p.z)[0] ?? 1) < -1.5;
+    // la baranda del puente no se atraviesa: el carro (1,7 m de medio ancho, con holgura) se desliza a lo largo de ella
+    const t = this.c.vehiculo() === 'carro' ? this.tablero(p.x, p.z) : null;
+    if (t && p.y < t.y + 1.5 && t.d > t.baranda - 1.7) {
+      const k = (t.baranda - 1.7) / t.d;
+      p.x = t.qx + (p.x - t.qx) * k;
+      p.z = t.qz + (p.z - t.qz) * k;
+    }
+    // sobre el tablero no hay edificios: el círculo que envuelve a un vecino alcanza a pisarlo y dejaría el carro trabado
+    if (t && t.d <= t.media && p.y > t.y - 1) return false;
+    // los predios del catastro a veces se montan sobre la calzada: mientras va por la calzada solo cuenta lo que lo roza
+    // (hasta su borde: pedir 1,5 m más adentro dejaba por fuera las calles angostas del casco, donde rebotaba yendo por el eje)
+    const enCalzada = (this.c.holguraConduccion?.(p.x, p.z)[0] ?? 1) < 0;
     const cx = Math.floor((p.x + this.c.ancho / 2) / TESELA), cz = Math.floor((p.z + this.c.alto / 2) / TESELA);
     for (let a = -1; a <= 1; a++) {
       for (let b = -1; b <= 1; b++) {
@@ -246,20 +274,25 @@ export class CapaConduccion {
             const px = ax + sx * t, pz = az + sz * t, d = Math.hypot(p.x - px, p.z - pz);
             if (d < minD) { minD = d; qx = px; qz = pz; }
           }
-          const rad = enAsfalto ? r * 0.4 : r;
-          if (enAsfalto ? dentro || minD >= rad : !dentro && minD >= rad) continue;
+          const rad = enCalzada ? r * 0.4 : r;
+          if (enCalzada ? dentro || minD >= rad : !dentro && minD >= rad) continue;
           const ux = dentro ? qx - p.x : p.x - qx, uz = dentro ? qz - p.z : p.z - qz, ul = Math.hypot(ux, uz);
           if (ul < 1e-6) { p.x = qx + rad; } else { p.x = qx + ux / ul * rad; p.z = qz + uz / ul * rad; }
           choco = true;
         }
       }
     }
-    const redondos = [...this.c.cajasEquip.map(e => ({ x: e.x, z: e.z, r: e.r, top: e.top + (this.c.alzado[e.id] ?? 0) })), ...this.c.fabricas.map(f => ({ x: f.x, z: f.z, r: f.r, top: Infinity }))];
-    for (const e of redondos) {
-      const rr = e.r + r, dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz);
-      if (p.y >= e.top - 0.5 || d >= rr) continue;
-      p.x = e.x + (d < 1e-3 ? rr : dx * rr / d);
-      p.z = e.z + (d < 1e-3 ? 0 : dz * rr / d);
+    // equipamientos y fábricas: contra su planta real. El círculo que envuelve al que no la tiene pisa a veces la calle de al lado,
+    // donde no hay edificio (el de la catedral cerraba la suya): desde la calzada no cuenta. Al avión le estorban como siempre
+    const carro = this.c.vehiculo() === 'carro';
+    const otros = [...this.c.cajasEquip.map(e => ({ ...e, r: carro ? e.nucleo ?? e.r : e.r, planta: carro ? e.planta : undefined, top: e.top + (this.c.alzado[e.id] ?? 0) })), ...this.c.fabricas.map(f => ({ x: f.x, z: f.z, r: f.r, top: Infinity, planta: undefined, sobreVia: false }))];
+    for (const e of otros) {
+      if (p.y >= e.top - 0.5 || Math.hypot(p.x - e.x, p.z - e.z) >= Math.max(e.r, e.planta ? Math.hypot(e.planta.ancho, e.planta.fondo) / 2 : 0) + r) continue;
+      if (carro && (e.sobreVia || (enCalzada && !e.planta))) continue;
+      const s = salidaDe(e, p.x, p.z), rad = carro && enCalzada ? r * 0.4 : r;
+      if (s.d >= rad) continue;
+      p.x += s.ux * (rad - s.d);
+      p.z += s.uz * (rad - s.d);
       choco = true;
     }
     return choco;

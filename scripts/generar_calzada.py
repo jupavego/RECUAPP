@@ -13,10 +13,12 @@ Pasos, en metros locales:
      rincón entre dos vías que llegan a un cruce, cualquiera sea su ángulo. Principal = cierre de las principales; local = el
      resto. Se quitan las construcciones (catastro ordenado).
   3. Acera = unión de los bordes de acera, con el mismo cierre (RADIO + ancho de acera), menos la calzada y las construcciones.
+     También se le quita la calzada de las obras a desnivel (desniveles-<id>.json) donde llegan al suelo: al pie de una rampa, el
+     andén de la calle vecina no la cruza.
   4. Recorte de cada vía en un cruce (3 o más vías en el nudo): donde su sección deja de estar cubierta por las otras vías del
      nudo (con su cierre). Ahí terminan su cinta y sus rayas de carril; dentro del cruce solo queda la unión, sin rayas.
 
-Entradas:  public/data/mapa3d/rasante-<id>.json, catastro-ordenado-<id>.json
+Entradas:  public/data/mapa3d/rasante-<id>.json, catastro-ordenado-<id>.json, desniveles-<id>.json (si existe)
 Salida:    public/data/mapa3d/calzada-<id>.json
              {"k": 1e6, "principal": [pol, ...], "local": [...], "acera": [...], "cortes": [[ini, fin], ...]}
              pol = [anillo exterior, huecos...], anillo = [lon0, lat0, dlon, dlat, ...] (enteros, × k, diferencias);
@@ -130,6 +132,26 @@ acer = {i: cinta(filas[i]['P'], np.maximum(filas[i]['aa'], filas[i]['wa']), np.m
 calz = {i: g for i, g in calz.items() if g is not None and not g.is_empty}
 print(f'{len(calz)} vías a nivel de {len(filas)} ({time.time() - t0:.0f} s)')
 
+# calzada de las obras a desnivel en los segmentos que van a menos de PIE_OBRA m de la vía a nivel más cercana
+PIE_OBRA = 0.75
+pies = []
+archivo_obras = DATOS / f'desniveles-{MUNICIPIO}.json'
+if archivo_obras.exists():
+    def cota(n):
+        return np.cumsum(np.array(ras['y'][n], float).reshape(-1, 4), axis=0)[:, :2].mean(axis=1) / 100
+    arbol_ejes = shapely.STRtree([LineString(filas[i]['P']) for i in suelo if len(filas[i]['P']) > 1])
+    ejes = [i for i in suelo if len(filas[i]['P']) > 1]
+    for n in json.loads(archivo_obras.read_text(encoding='utf-8'))['filas']:
+        f, y = filas[n], cota(n)
+        for k in range(len(f['P']) - 1):
+            medio = (f['P'][k] + f['P'][k + 1]) / 2
+            j = ejes[int(arbol_ejes.nearest(Point(medio)))]
+            cerca_y = cota(j)[np.argmin(np.hypot(*(filas[j]['P'] - medio).T))]
+            if abs((y[k] + y[k + 1]) / 2 - cerca_y) < PIE_OBRA:
+                pies.append(LineString(f['P'][k:k + 2]).buffer((f['wa'][k] + f['wb'][k]) / 2, cap_style='flat'))
+    print(f'{len(pies)} segmentos de obra a ras de suelo ({time.time() - t0:.0f} s)')
+pies = shapely.union_all(pies)
+
 # construcciones
 cas = json.loads((DATOS / f'catastro-ordenado-{MUNICIPIO}.json').read_text(encoding='utf-8'))
 huellas = []
@@ -177,6 +199,7 @@ for tx in np.arange(x0, x1, TESELA):
         lo = todo_c.difference(princ_c)
         if not casas.is_empty:
             princ_c, lo, ac = princ_c.difference(casas), lo.difference(casas), ac.difference(casas)
+        ac = ac.difference(pies)
         area_c += todo.intersection(caja).area
         area_e += todo_c.intersection(caja).area
         for g, dest in ((princ_c, principal), (lo, local), (ac, acera)):

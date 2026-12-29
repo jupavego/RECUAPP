@@ -19,10 +19,25 @@ export type FuncionObstaculo = (p: THREE.Vector3, radio: number) => boolean;
 
 /** Radio con el que el carro choca contra edificios y equipamientos (m del mundo). */
 const RADIO_CHOQUE = 3;
+/** Desde este coseno (45°) el golpe es de frente y rebota; por debajo el carro resbala junto al muro y pierde velocidad según ROCE (1/s). */
+const FRONTAL = 0.7;
+const ROCE = 3;
+
+/**
+ * Suspensión: mientras el carro se separa menos de esto (m) sigue apoyado, y los muelles lo devuelven al suelo con este tirón extra (m/s²).
+ * Los quiebres suaves y los escalones pequeños se absorben; una cresta o un barranco de verdad la vencen y el carro salta.
+ */
+const RECORRIDO = 0.3;
+const TIRON = 40;
+/**
+ * La rampa que lleva el carro es la pendiente mediana de los últimos MUESTRAS metros. No sale de un solo fotograma: ahí un escalón de
+ * 0,12 parece una pared y a 50 km/h daba 7 m/s hacia arriba. Un escalón suelto no mueve la mediana; tres metros de rampa sí.
+ */
+const MUESTRAS = 5;
 
 /**
  * Carro de conducción libre: va sobre la calzada (el suelo que recibe ya la incluye), choca contra edificios y equipamientos
- * (rebota y pierde velocidad), sigue el relieve mientras haya terreno, sale disparado por las crestas y, si se sale del mapa
+ * (de frente rebota y pierde velocidad; de refilón resbala), sigue el relieve mientras haya terreno, sale disparado por las crestas y, si se sale del mapa
  * o se despeña, cae al vacío. Árboles y agua no estorban.
  */
 export class Conduccion {
@@ -34,6 +49,9 @@ export class Conduccion {
   private velocidad = 0;
   private vy = 0;
   private enSuelo = true;
+  /** pendientes del suelo pisado, una por metro recorrido (la última al final), y dónde se tomó la última muestra */
+  private readonly pendientes: number[] = [];
+  private readonly muestra = new THREE.Vector3(0, NaN, 0);
   private volante = 0;
   private cabeceo = 0;
   private alabeo = 0;
@@ -69,6 +87,8 @@ export class Conduccion {
     this.velocidad = 0;
     this.vy = 0;
     this.enSuelo = true;
+    this.pendientes.length = 0;
+    this.muestra.set(x, g, z);
     this.volante = this.cabeceo = this.alabeo = 0;
     this.rumboCamara = rumbo;
     this.camaraLista = false;
@@ -111,33 +131,46 @@ export class Conduccion {
     this.rumbo += this.velocidad / DISTANCIA_EJES * Math.tan(this.volante) * dt * sentido;
 
     const dx = Math.sin(this.rumbo) * this.velocidad * dt, dz = Math.cos(this.rumbo) * this.velocidad * dt;
-    const y0 = this.pos.y;
+    const x0 = this.pos.x, y0 = this.pos.y, z0 = this.pos.z;
     this.pos.x += dx;
     this.pos.z += dz;
+    const x1 = this.pos.x, z1 = this.pos.z;
     if (this.obstaculo?.(this.pos, RADIO_CHOQUE)) {
-      // choque: rebota un poco y pierde casi toda la velocidad
-      if (Math.abs(this.velocidad) > 4) this.velocidad *= -0.3; else this.velocidad = 0;
+      // cuánto se opone el muro al avance: 1 de frente, 0 si solo lo roza
+      const ex = this.pos.x - x1, ez = this.pos.z - z1, l = Math.hypot(ex, ez) * Math.hypot(dx, dz);
+      const frontal = l > 0 ? -(ex * dx + ez * dz) / l : 0;
+      if (frontal > FRONTAL) {
+        // choque: rebota un poco y pierde casi toda la velocidad
+        if (Math.abs(this.velocidad) > 4) this.velocidad *= -0.3; else this.velocidad = 0;
+      } else this.velocidad *= Math.exp(-ROCE * Math.max(0, frontal) * dt);      // de refilón: resbala junto al muro
     }
     const g = this.suelo(this.pos.x, this.pos.z);
+    // el empujón de un muro puede moverlo varios metros en un fotograma: no es avance, y ladera arriba lo lanzaba por los aires
+    if (Math.hypot(this.pos.x - x1, this.pos.z - z1) > 0.5) {
+      this.pendientes.length = 0;
+      this.muestra.set(this.pos.x, g, this.pos.z);
+    }
+    const avance = Math.min(Math.abs(this.velocidad), Math.hypot(this.pos.x - x0, this.pos.z - z0) / Math.max(dt, 1e-4));
+    const vRampa = Math.min(60, Math.max(-60, this.rampa(g) * avance));      // lo que sube o baja por segundo siguiendo la rampa
 
     if (this.enSuelo) {
-      // trayectoria libre de este fotograma: si el terreno se hunde más rápido que ella, el carro despega
-      const yLibre = y0 + this.vy * dt - 0.5 * GRAVEDAD * dt * dt;
-      if (!Number.isFinite(g) || (g < yLibre - 0.05 && Math.abs(this.velocidad) > 3)) {
-        this.enSuelo = false;
-        this.vy -= GRAVEDAD * dt;
-        this.pos.y = yLibre;
-      } else {
+      // trayectoria libre de este fotograma: si el terreno se hunde más rápido que ella, primero cede la suspensión y luego despega
+      const yLibre = y0 + this.vy * dt - 0.5 * (GRAVEDAD + TIRON) * dt * dt;
+      if (Number.isFinite(g) && (g + 0.02 >= yLibre || Math.abs(this.velocidad) <= 3)) {
         this.pos.y = g + 0.02;
-        this.vy = Math.min(60, Math.max(-60, (this.pos.y - y0) / dt));
+        this.vy = vRampa;
+      } else {
+        this.pos.y = yLibre;
+        this.vy -= (GRAVEDAD + TIRON) * dt;
+        this.enSuelo = yLibre - g < RECORRIDO;
       }
     } else {
       this.vy = Math.max(-CAIDA_TERMINAL, this.vy - GRAVEDAD * dt);
       this.pos.y += this.vy * dt;
-      if (Number.isFinite(g) && this.pos.y <= g + 0.02 && this.vy <= 0) {
+      if (Number.isFinite(g) && this.pos.y <= g + 0.02) {
         this.pos.y = g + 0.02;
         this.enSuelo = true;
-        this.vy = 0;
+        this.vy = vRampa;
       }
     }
 
@@ -217,6 +250,27 @@ export class Conduccion {
     const a = this.suelo(this.pos.x + Math.sin(this.rumbo) * l, this.pos.z + Math.cos(this.rumbo) * l);
     const b = this.suelo(this.pos.x - Math.sin(this.rumbo) * l, this.pos.z - Math.cos(this.rumbo) * l);
     return Number.isFinite(a) && Number.isFinite(b) ? (a - b) / (2 * l) : 0;
+  }
+
+  /** Pendiente mediana del suelo recorrido, con la muestra nueva de altura `g` bajo el carro (una por metro, también en fotogramas largos). */
+  private rampa(g: number): number {
+    const m = this.muestra, dx = this.pos.x - m.x, dz = this.pos.z - m.z, d = Math.hypot(dx, dz);
+    if (!Number.isFinite(g) || !Number.isFinite(m.y)) {
+      this.pendientes.length = 0;
+      m.set(this.pos.x, g, this.pos.z);
+    } else if (d >= 1) {
+      const n = Math.min(12, Math.floor(d)), x = m.x, z = m.z;
+      for (let i = 1; i <= n; i++) {
+        const y = i === n ? g : this.suelo(x + dx * i / n, z + dz * i / n);
+        if (Number.isFinite(y)) {
+          this.pendientes.push((y - m.y) * n / d);
+          m.y = y;
+        }
+      }
+      m.set(this.pos.x, g, this.pos.z);
+      this.pendientes.splice(0, this.pendientes.length - MUESTRAS);
+    }
+    return this.pendientes.length < MUESTRAS ? 0 : [...this.pendientes].sort((a, b) => a - b)[MUESTRAS >> 1];
   }
 
   private colocar(): void {

@@ -335,7 +335,7 @@ if (tileset.extras?.niveles) {
   tileset.extras.niveles[0] = { ...tileset.extras.niveles[0], error: ERROR_RAIZ, contenido: 'unión del nivel 1 (T44)' };
   tileset.extras.niveles[1] = { ...tileset.extras.niveles[1], error: ERROR_NIVEL_1 };
 }
-tileset.asset.generator = (tileset.asset.generator ?? '').replace(/ \+ hornear_hlod.*/, '') + ' + scripts/hornear_hlod.mjs (T44)';
+tileset.asset.generator = (tileset.asset.generator ?? '').replace(/ \+ scripts\/hornear_hlod.*/, '') + ' + scripts/hornear_hlod.mjs (T44)';
 // errores que bajan de padre a hijo (estrictamente: ver ERROR_RAIZ)
 const bajan = (t, ge) => { if (t.geometricError >= ge) falla(`error geométrico ${t.geometricError} no baja respecto del padre (${ge}): el cargador lo trataría como «siempre se refina»`); for (const h of t.children ?? []) bajan(h, t.geometricError); };
 bajan(tileset.root, Infinity);

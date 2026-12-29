@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { Punto } from '../../../mapa/services/mapa.service';
 import { CATEGORIA } from '../../../mapa/utils/puntos';
 import { Aura, Icono, ItemAura, crearAuras, crearIcono } from '../aura';
+import type { Planta } from '../choque';
 import type { Modelo } from './ensamble';
 import { EntornoEspacio, EspacioPublico, mulberry32 } from './espacio';
 import { SitiosMunicipio, cargarSitios } from './sitios';
@@ -36,7 +37,15 @@ export interface SitioEquipamiento {
 export interface ValoresSitio { base: number; alto: number; b: number; id: number; h: number }
 
 /** Caja redonda de un equipamiento que la cámara no atraviesa: centro, radio, techo y vereda. */
-export interface CajaEquipamiento { x: number; z: number; r: number; top: number; id: number }
+export interface CajaEquipamiento {
+  x: number; z: number; r: number; top: number; id: number;
+  /** la losa del edificio, cuando se sabe su giro: contra ella choca el carro (el círculo alcanza a pisar la calle) */
+  planta?: Planta;
+  /** sin su giro: radio (m) del círculo que cabe dentro de la losa, donde seguro hay edificio */
+  nucleo?: number;
+  /** va encima de la vía (un peaje): el carro pasa */
+  sobreVia?: boolean;
+}
 
 /** Ladrillo a la vista (catedral): tamaño de cada ladrillo con su junta (m, un poco mayor que el real para que se lea a la distancia del mapa). */
 const LADRILLO_TAM = [0.62, 0.24];
@@ -198,7 +207,11 @@ export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Da
     const { base, alto, b, id } = v, cima = q.pin ? b + q.pin.alto : base + alto;
     if (q.pin) q.pin.base = b;
     const parteSuelta = !!q.sitio && q.sitio !== q.n;
-    this.cajas.push({ x: q.x, z: q.z, r: q.r, top: parteSuelta ? cima : base + alto, id });
+    const { losa, sobreVia } = q.datos.modelo;
+    this.cajas.push({
+      x: q.x, z: q.z, r: q.r, top: parteSuelta ? cima : base + alto, id, sobreVia,
+      ...(losa && q.yaw !== undefined ? { planta: { ancho: losa[0], fondo: losa[1], yaw: q.yaw } } : losa ? { nucleo: Math.min(...losa) / 2 } : {}),
+    });
     const color = CATEGORIA.get(q.datos.p.c)?.color ?? '#ffffff';
     items.push(q.pin && parteSuelta ? { x: q.x, y: b, z: q.z, radio: q.r + 2, alto: q.pin.alto * 1.15 + 4, color }
       : { x: q.x, y: base, z: q.z, radio: q.r + 2, alto: alto * 1.15 + 4, color });

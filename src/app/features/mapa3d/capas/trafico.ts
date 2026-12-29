@@ -220,14 +220,19 @@ export class CapaTrafico {
     const densificar = (l: [number, number][], capa = 0) => {
       const x: number[] = [], z: number[] = [], y: number[] = [], cum: number[] = [];
       let recorrido = 0;
-      const agregar = (px: number, pz: number) => {
+      const enTablero: ReturnType<typeof this.c.capaVias.tableroEn>[] = [];
+      const agregar = (px: number, pz: number, tablero: (typeof enTablero)[number]) => {
+        enTablero.push(tablero);
         if (x.length) recorrido += Math.hypot(px - x[x.length - 1], pz - z[z.length - 1]);
-        x.push(px); z.push(pz); y.push(this.c.capaVias.calzadaXZ(px, pz, capa)); cum.push(recorrido);
+        x.push(px); z.push(pz); y.push(tablero?.y ?? this.c.capaVias.calzadaXZ(px, pz, capa)); cum.push(recorrido);
       };
-      agregar(l[0][0], l[0][1]);
       for (let i = 1; i < l.length; i++) {
-        const n = Math.max(1, Math.ceil(Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]) / 15));
-        for (let j = 1; j <= n; j++) agregar(l[i - 1][0] + (l[i][0] - l[i - 1][0]) * j / n, l[i - 1][1] + (l[i][1] - l[i - 1][1]) * j / n);
+        const [ax, az] = l[i - 1], ux = l[i][0] - ax, uz = l[i][1] - az, L = Math.hypot(ux, uz) || 1;
+        const tablero = (t: number) => this.c.capaVias.tableroEn(ax + ux * t, az + uz * t, ux / L, uz / L, 3, capa);
+        let n = Math.max(1, Math.ceil(L / 15));
+        // sobre un puente se va por su tablero, que sube y baja: puntos cada ~4 m
+        for (let j = 0; j <= 2 * n; j++) if (tablero(j / (2 * n))) { n = Math.max(1, Math.ceil(L / 4)); break; }
+        for (let j = i === 1 ? 0 : 1; j <= n; j++) agregar(ax + ux * j / n, az + uz * j / n, tablero(j / n));
       }
       const c: Calzada = { x, z, y, cum, largo: recorrido };
       if (this.c.rasante) {
@@ -236,6 +241,8 @@ export class CapaTrafico {
         for (let i = 0; i < x.length; i++) {
           const a = Math.max(0, i - 1), b = Math.min(x.length - 1, i + 1), L = Math.hypot(x[b] - x[a], z[b] - z[a]) || 1;
           const w = this.c.rasante.anchos(x[i], z[i], (x[b] - x[a]) / L, (z[b] - z[a]) / L, capa);
+          const p = enTablero[i];
+          if (p) { c.lp.push(p.media); c.ln.push(p.media); c.ap.push(2 * p.pasoIzq - p.media); c.an.push(2 * p.pasoDer - p.media); continue; }
           c.lp.push(w?.[0] ?? Infinity); c.ln.push(w?.[1] ?? Infinity); c.ap.push(w?.[2] ?? Infinity); c.an.push(w?.[3] ?? Infinity);
         }
       }

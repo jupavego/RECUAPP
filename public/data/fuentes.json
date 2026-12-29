@@ -451,6 +451,34 @@
    "fecha_archivo": "2026-12-03"
   },
   {
+   "archivo": "data/mapa3d/desniveles-49.json",
+   "capa": "Intercambios a desnivel (rampas y viaductos perfilados)",
+   "script": "scripts/perfilar_desniveles.py",
+   "fuentes": [
+    {
+     "nombre": "OpenStreetMap (Overpass API)",
+     "entidad": "Colaboradores de OpenStreetMap / OpenStreetMap Foundation",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licencia": "ODbL-1.0",
+     "uso_comercial": true,
+     "atribucion": "© OpenStreetMap contributors (en español vale «© colaboradores de OpenStreetMap»), con enlace a https://www.openstreetmap.org/copyright",
+     "credito": "osm",
+     "nota": "ODbL: una base de datos derivada que se publique debe ofrecerse también bajo ODbL; las imágenes producidas (render) no."
+    },
+    {
+     "nombre": "Procesamiento y supuestos de RECUAPP",
+     "entidad": "Equipo RECUAPP",
+     "url": "",
+     "licencia": "propia",
+     "uso_comercial": true,
+     "atribucion": ""
+    }
+   ],
+   "usa": "mapa3d",
+   "fecha_archivo": "2026-12-28",
+   "nota": "La planta es la de OpenStreetMap. Cotas, anchos, andenes, pilas y postes son supuestos (scripts/desniveles/49.json), estimados mirando la vista de calle y cuadrados con el relieve; no se copian imágenes."
+  },
+  {
    "archivo": "data/mapa3d/rasante-49.bin",
    "capa": "Rasante de vías (ancho y altura por punto) · binario (T9)",
    "script": "scripts/binarizar_rasante_calzada.mjs",
