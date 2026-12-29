@@ -10,6 +10,7 @@
     "test": "ng test",
     "test:licencias": "node --test scripts/comprobar_licencias.test.mjs",
     "test:perfiles": "node --test scripts/perfil_equipo.test.mjs",
+    "test:conduccion": "node --test scripts/conduccion.test.mjs",
     "test:rendimiento": "powershell -NoProfile -ExecutionPolicy Bypass -File entregables/linea-base-mapas/t49-rendimiento/correr.ps1"
   },
   "private": true,

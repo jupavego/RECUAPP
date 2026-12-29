@@ -1,6 +1,7 @@
 // T19 · Generado al separar mapa3d.component.ts por capas (entregables/linea-base-mapas/t19-capas/separar_capas.cjs); desde aquí se edita a mano.
 import * as THREE from 'three';
 import { Conduccion } from '../utils/conduccion';
+import { salidaDe } from '../utils/choque';
 import { Avioneta } from '../utils/avioneta';
 import { TESELA } from './comun';
 import type { Tablero } from './vias';
@@ -218,7 +219,7 @@ export class CapaConduccion {
           }
         }
       }
-      return this.c.cajasEquip.some(e => y < e.top + (this.c.alzado[e.id] ?? 0) && Math.hypot(x - e.x, z - e.z) < e.r + m);
+      return this.c.cajasEquip.some(e => y < e.top + (this.c.alzado[e.id] ?? 0) && Math.hypot(x - e.x, z - e.z) < e.r + m && salidaDe(e, x, z).d < m);
     };
     const dx = cam.x - carro.x, dy = cam.y - (carro.y + 2), dz = cam.z - carro.z;
     for (let i = 1; i <= PASOS; i++) {
@@ -280,12 +281,17 @@ export class CapaConduccion {
         }
       }
     }
-    const redondos = [...this.c.cajasEquip.map(e => ({ x: e.x, z: e.z, r: e.r, top: e.top + (this.c.alzado[e.id] ?? 0) })), ...this.c.fabricas.map(f => ({ x: f.x, z: f.z, r: f.r, top: Infinity }))];
-    for (const e of redondos) {
-      const rr = e.r + r, dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz);
-      if (p.y >= e.top - 0.5 || d >= rr) continue;
-      p.x = e.x + (d < 1e-3 ? rr : dx * rr / d);
-      p.z = e.z + (d < 1e-3 ? 0 : dz * rr / d);
+    // equipamientos y fábricas: contra su planta real. El círculo que envuelve al que no la tiene pisa a veces la calle de al lado,
+    // donde no hay edificio (el de la catedral cerraba la suya): desde el asfalto no cuenta. Al avión le estorban como siempre
+    const carro = this.c.vehiculo() === 'carro';
+    const otros = [...this.c.cajasEquip.map(e => ({ ...e, planta: carro ? e.planta : undefined, top: e.top + (this.c.alzado[e.id] ?? 0) })), ...this.c.fabricas.map(f => ({ x: f.x, z: f.z, r: f.r, top: Infinity, planta: undefined, sobreVia: false }))];
+    for (const e of otros) {
+      if (p.y >= e.top - 0.5 || Math.hypot(p.x - e.x, p.z - e.z) >= Math.max(e.r, e.planta ? Math.hypot(e.planta.ancho, e.planta.fondo) / 2 : 0) + r) continue;
+      if (carro && (e.sobreVia || (enAsfalto && !e.planta))) continue;
+      const s = salidaDe(e, p.x, p.z), rad = carro && enAsfalto ? r * 0.4 : r;
+      if (s.d >= rad) continue;
+      p.x += s.ux * (rad - s.d);
+      p.z += s.uz * (rad - s.d);
       choco = true;
     }
     return choco;
