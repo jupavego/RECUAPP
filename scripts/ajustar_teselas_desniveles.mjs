@@ -63,12 +63,12 @@ const zona = [...cambiadas].map(i => cajas[i]).reduce((a, c) => [Math.min(a[0], 
 const vecinas = antes.tramos.map((_, i) => i).filter(i => cajas[i][0] < zona[1] && cajas[i][1] > zona[0] && cajas[i][2] < zona[3] && cajas[i][3] > zona[2]);
 
 /** ¿El vértice es de la cinta vieja de una obra? */
-const deObra = (x, y, z, holgura) => [...obras].some(i => { if (!dentro(cajas[i], x, z)) return false; const p = sobre(antes.tramos[i], x, z); return p.d < p.borde + 0.5 + holgura && Math.abs(p.y - y) < 0.6 + holgura; });
-/** La vía a la que pertenece el vértice: la más cercana, por su borde, a esa altura. */
-function duena(x, y, z) {
+const deObra = (x, y, z, holgura, clase) => [...obras].some(i => { if (antes.tramos[i].clase !== clase || !dentro(cajas[i], x, z)) return false; const p = sobre(antes.tramos[i], x, z); return p.d < p.borde + 0.5 + holgura && Math.abs(p.y - y) < 0.6 + holgura; });
+/** La vía a la que pertenece el vértice: de su clase (0 principal, 1 local), la más cercana, por su borde, a esa altura. */
+function duena(x, y, z, clase) {
   let mejor = null;
   for (const i of vecinas) {
-    if (!dentro(cajas[i], x, z)) continue;
+    if (antes.tramos[i].clase !== clase || !dentro(cajas[i], x, z)) continue;
     const p = sobre(antes.tramos[i], x, z), fuera = p.d - p.borde;
     if (fuera > 2.5 || Math.abs(p.y - y) > 1.3) continue;
     if (!mejor || fuera < mejor.fuera) mejor = { i, fuera, y: p.y };
@@ -110,14 +110,15 @@ function ajustarNodo(nodo) {
   const visto = new Map();
   for (let i = 0; i < nv; i++) { const k = [0, 1, 2].map(c => Math.round(P[i * 3 + c] * 20)).join(); if (visto.has(k)) padre[raiz(i)] = raiz(visto.get(k)); else visto.set(k, i); }
   for (let t = 0; t < idx.length; t += 3) { padre[raiz(idx[t + 1])] = raiz(idx[t]); padre[raiz(idx[t + 2])] = raiz(idx[t]); }
+  const clase = /local/.test(nodo.getExtras().clave) ? 1 : 0;
   const holgura = Math.max(S[0], S[2]) * 1.5, entero = new Map(), quitar = new Uint8Array(nv);
-  for (let i = 0; i < nv; i++) { const r = raiz(i); if (entero.get(r) !== false) entero.set(r, deObra(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], holgura)); }
+  for (let i = 0; i < nv; i++) { const r = raiz(i); if (entero.get(r) !== false) entero.set(r, deObra(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], holgura, clase)); }
   for (let i = 0; i < nv; i++) quitar[i] = entero.get(raiz(i)) ? 1 : 0;
   // dos cintas quedan soldadas donde comparten punta: de esas, los triángulos que son de la obra y no de la otra vía. La unión de la
   // calzada (donde la obra ya va a nivel) no se recorta: queda un poco por debajo de la calzada nueva, que la tapa; las puntas de acera
   // que comparten triángulo con otra vía se hunden bajo ella
   const union = nodo.getExtras().clave.startsWith('calzada/calzada'), due = new Map();
-  const de = i => { if (!due.has(i)) due.set(i, dentro(zona, P[i * 3], P[i * 3 + 2]) ? duena(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]) : null); return due.get(i); };
+  const de = i => { if (!due.has(i)) due.set(i, dentro(zona, P[i * 3], P[i * 3 + 2]) ? duena(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], clase) : null); return due.get(i); };
   const suya = i => { const d = de(i); return !!d && obras.has(d.i); };
   const queda = [];
   for (let t = 0; t < idx.length; t += 3) if (!quitar[idx[t]] && (union || ![0, 1, 2].every(c => suya(idx[t + c])))) queda.push(idx[t], idx[t + 1], idx[t + 2]);

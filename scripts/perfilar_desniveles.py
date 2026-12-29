@@ -35,6 +35,8 @@ EPS, PERALTE, BORDILLO, SUBIDA_ACERA = 0.35, 0.06, 0.15, 0.8      # los de asent
 PASO = 4.0                 # m entre puntos del eje de una obra
 MURO = 0.3                 # m de grueso del muro bajo
 JUNTO, LEJOS = 10.0, 18.0  # m entre ejes: hasta JUNTO la obra va a la altura de la otra; desde LEJOS, a la suya
+suave = lambda t: t * t * (3 - 2 * t)
+ABRE = 2.5, 14.0           # m de cada borde de una vía con «se_abre» al eje de la otra: hasta ahí, a su altura; desde ahí, en su terreno
 RELLENO = 1.0              # m que una vía a nivel puede subir sobre su terreno para suavizar
 
 leer = lambda n: json.loads((DATOS / n).read_text(encoding='utf-8'))
@@ -161,14 +163,15 @@ def suavizar(s, piso):
 
 
 # ── vías a nivel: vuelven a su terreno y comparten cota en cada nudo ─────────────────────────────────────────
-de_obra, nivel = {}, {}
+de_obra, nivel, abre = {}, {}, set()          # abre: la que se separa en ángulo agudo de otra vía ancha
 for o, ob in enumerate(cfg['obras']):
     for a, b in zip(ob['nudos'], ob['nudos'][1:]): de_obra[fila(a, b)[0]] = o
 for v in cfg['a_nivel']:
     i, inv = fila(*v['nudos']); W = anchos(i); Y = a_nivel(filas[i], W); c = Y[:, :2].mean(1); s = largos(filas[i])
     fijo = {}
     if 'cotas_fin' in v: fijo[0 if inv else -1] = v['cotas_fin'] - MIN
-    nivel[i] = [s, Y, suavizar(s, c), fijo]
+    nivel[i] = [s, Y, c if v.get('se_abre') else suavizar(s, c), fijo]
+    if v.get('se_abre'): abre.add(i)
 clave = lambda q: (round(q[0]), round(q[1]))
 nudo = {}
 for i, (s, Y, H, fijo) in nivel.items():
@@ -179,19 +182,26 @@ for i, (s, Y, H, fijo) in nivel.items():
 for i, P in enumerate(filas):          # la vía de afuera que ya llega ahí manda: no se toca
     if i in nivel or i in de_obra: continue
     for k, q in enumerate(P):
-        if clave(q) in nudo: nudo[clave(q)]['fijo'] = altos(i)[k][:2].mean()
+        if clave(q) in nudo: nudo[clave(q)].update(fijo=altos(i)[k][:2].mean(), via=i)
 for i, (s, Y, H, fijo) in nivel.items():
     delta = H - Y[:, :2].mean(1)
     for e in (0, -1):
         q = nudo[clave(filas[i][e])]; dif = (q['h'] if q['fijo'] is None else q['fijo']) - H[e]
+        if i in abre and 'via' in q: continue
         delta = delta + dif * np.clip(1 - np.abs(s - s[e]) / 45, 0, 1)
-    nivel[i][1] = Y + delta[:, None]
+    nivel[i][1] = Y = Y + delta[:, None]
+    if i in abre:                      # mientras se pisan, cada borde va a la altura de la otra vía; el de afuera sigue en su terreno
+        v = next(q['via'] for q in (nudo[clave(filas[i][e])] for e in (0, -1)) if 'via' in q); Q, sq, yq = LineString(filas[v]), largos(filas[v]), altos(v)[:, :2].mean(1)
+        T = rumbos(filas[i]); NA = np.c_[-T[:, 1], T[:, 0]]
+        for c, lado in enumerate((1, -1, 1, -1)):
+            pts = [Point(p) for p in filas[i] + NA * (lado * anchos(i)[:, c % 2])[:, None]]; d = np.array([Q.distance(p) for p in pts])
+            y = np.interp([Q.project(p) for p in pts], sq, yq) + (BORDILLO if c > 1 else 0)
+            Y[:, c] += (y - Y[:, c]) * (1 - suave(np.clip((d - ABRE[0]) / (ABRE[1] - ABRE[0]), 0, 1)))
     g = np.diff(nivel[i][1][:, :2].mean(1)) / np.maximum(np.diff(s), 1e-6)
-    tapa = (Y[:, :2].mean(1) - EPS - nivel[i][1][:, :2].mean(1)).max()
+    tapa = max(float((suelo(*(filas[i] + np.c_[-rumbos(filas[i])[:, 1], rumbos(filas[i])[:, 0]] * (f * anchos(i)[:, 0])[:, None]).T) - (Y[:, 1] + (Y[:, 0] - Y[:, 1]) * (f + 1) / 2)).max()) for f in (-1, -.5, 0, .5, 1))
     print(f'  a nivel #{i}: {len(s)} puntos, cotas {nivel[i][1][0, :2].mean():.2f} a {nivel[i][1][-1, :2].mean():.2f}, pendiente máx {abs(g).max() * 100:.1f} %, terreno por encima {max(0, tapa):.2f} m')
 
 # ── obras: eje suavizado, perfil y empalmes ──────────────────────────────────────────────────────────────────
-suave = lambda t: t * t * (3 - 2 * t)
 obras = []
 for ob in cfg['obras']:
     trozos, cortes = [], [0.0]

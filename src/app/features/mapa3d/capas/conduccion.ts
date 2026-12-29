@@ -252,6 +252,8 @@ export class CapaConduccion {
       p.x = t.qx + (p.x - t.qx) * k;
       p.z = t.qz + (p.z - t.qz) * k;
     }
+    // sobre el tablero no hay edificios: el círculo que envuelve a un vecino alcanza a pisarlo y dejaría el carro trabado
+    if (t && t.d <= t.media && p.y > t.y - 1) return false;
     // los predios del catastro a veces se montan sobre la calzada: mientras el carro va por el asfalto solo cuenta lo que lo roza
     const enAsfalto = (this.c.holguraConduccion?.(p.x, p.z)[0] ?? 1) < -1.5;
     const cx = Math.floor((p.x + this.c.ancho / 2) / TESELA), cz = Math.floor((p.z + this.c.alto / 2) / TESELA);

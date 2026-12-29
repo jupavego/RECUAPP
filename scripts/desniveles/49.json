@@ -26,7 +26,7 @@
   "a_nivel": [
     { "nombre": "vuelta alta al viaducto", "nudos": [[6.38484, -75.45718], [6.38497, -75.45756]] },
     { "nombre": "retorno, salida del viaducto", "nudos": [[6.38497, -75.45756], [6.38486, -75.45795]] },
-    { "nombre": "retorno, lazo a la autopista", "nudos": [[6.38486, -75.45795], [6.38438, -75.45767]] },
+    { "nombre": "retorno, lazo a la autopista", "nudos": [[6.38486, -75.45795], [6.38438, -75.45767]], "se_abre": true },
     { "nombre": "autopista al viaducto", "nudos": [[6.38497, -75.45756], [6.384366, -75.45892]] },
     { "nombre": "via paralela antes de la rampa", "nudos": [[6.384064, -75.45857], [6.38395, -75.45757]], "cotas_fin": 1349.4 },
     { "nombre": "via antigua antes de la rampa de salida", "nudos": [[6.384556, -75.456088], [6.385033, -75.454941]] },
