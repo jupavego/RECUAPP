@@ -62,11 +62,12 @@ const DESPEJE_MURO = 0.25;     // m: bajo esta altura sobre el terreno no hace f
 
 /**
  * Obras de las vías que van sobre el terreno: los puentes y viaductos de OSM y los accesos que suben a un paso a desnivel.
- * `suelo(x, z)` es la altura del terreno dibujado.
+ * `suelo(x, z)` es la altura del terreno dibujado; `sin`, las filas que arma otro (los intercambios perfilados, utils/desniveles.ts).
  */
-export function estructurasElevadas(ras: Rasante, suelo: (x: number, z: number) => number): Estructuras {
+export function estructurasElevadas(ras: Rasante, suelo: (x: number, z: number) => number, sin: ReadonlySet<number> = new Set()): Estructuras {
   const a = new Acum(), puentes: [number, number][] = [];
-  for (const t of ras.tramos) {
+  for (const [fila, t] of ras.tramos.entries()) {
+    if (sin.has(fila)) continue;
     const puente = (t.puente === 1 || t.puente === 2) && t.capa >= 1;
     if (!puente && t.levante < 0.3) continue;
     const n = t.x.length;

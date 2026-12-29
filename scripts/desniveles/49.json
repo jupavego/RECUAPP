@@ -1,0 +1,35 @@
+{
+  "nota": "Intercambios a desnivel que se perfilan a mano sobre la rasante (scripts/perfilar_desniveles.py). Los nudos y el trazado son los de OSM; las cotas (m sobre el nivel del mar) son SUPUESTAS: siguen la altura de camara que muestran los enlaces de vista de calle del usuario, ajustadas al relieve del mapa y al paso libre sobre las vias de abajo.",
+  "obras": [
+    {
+      "nombre": "Acceso a Girardota: viaducto",
+      "nudos": [[6.38484, -75.45718], [6.3838, -75.45612], [6.38368, -75.45604], [6.3833, -75.45581], [6.3828, -75.45555]],
+      "remate": [6.382801, -75.455523],
+      "cotas": [[0, 1368.6], [82, 1362.3], [165, 1355.9], [181, 1354.9], [230, 1351.8], [262, 1349.4], [284, 1348.0], [297, 1347.88]],
+      "calzada": 4.5, "raya": "doble-sentido", "andenes": [1.1, 1.1], "postes": "alternos", "radio": 60
+    },
+    {
+      "nombre": "Acceso a Girardota: rampa de entrada",
+      "nudos": [[6.38395, -75.45757], [6.3833, -75.45581]],
+      "cotas": [[0, 1349.4], [25, 1350.5], [62, 1353.0], [100, 1355.0], [135, 1355.2], [170, 1354.2]],
+      "calzada": 4.0, "raya": "un-sentido", "andenes": [1.1, 0], "postes": "a", "radio": 90,
+      "cede_a": 0, "llega": true
+    },
+    {
+      "nombre": "Acceso a Girardota: rampa de salida",
+      "nudos": [[6.3838, -75.45612], [6.38485, -75.45538], [6.385033, -75.454941]],
+      "cotas": [[0, 1355.9], [20, 1357.3], [38, 1358.0], [55, 1357.8], [75, 1356.8], [150, 1352.9]],
+      "calzada": 4.0, "raya": "un-sentido", "andenes": [1.1, 0], "postes": "a", "radio": 60,
+      "cede_a": 0, "sale": true, "llega_a_nivel": true
+    }
+  ],
+  "a_nivel": [
+    { "nombre": "vuelta alta al viaducto", "nudos": [[6.38484, -75.45718], [6.38497, -75.45756]] },
+    { "nombre": "retorno, salida del viaducto", "nudos": [[6.38497, -75.45756], [6.38486, -75.45795]] },
+    { "nombre": "retorno, lazo a la autopista", "nudos": [[6.38486, -75.45795], [6.38438, -75.45767]] },
+    { "nombre": "autopista al viaducto", "nudos": [[6.38497, -75.45756], [6.384366, -75.45892]] },
+    { "nombre": "via paralela antes de la rampa", "nudos": [[6.384064, -75.45857], [6.38395, -75.45757]], "cotas_fin": 1349.4 },
+    { "nombre": "via antigua antes de la rampa de salida", "nudos": [[6.384556, -75.456088], [6.385033, -75.454941]] },
+    { "nombre": "via antigua despues de la rampa de salida", "nudos": [[6.385033, -75.454941], [6.385361, -75.454189]] }
+  ]
+}

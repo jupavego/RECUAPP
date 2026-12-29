@@ -1,0 +1,194 @@
+// Pone al día las teselas del mapa 3D tras scripts/perfilar_desniveles.py, sin volver a hornear el municipio: de las pocas teselas que
+// toca un intercambio perfilado,
+//   · quita las cintas (calzada, acera, rayas, discos de cruce) de las filas que ahora dibuja la app (utils/desniveles.ts): se
+//     reconocen por trozo conexo, comparado con la rasante de ANTES, que es con la que se hornearon;
+//   · sube o baja las vías a nivel que empalman, lo mismo que cambió su rasante.
+// Lo demás (edificios, árboles, vías de abajo) queda idéntico. Solo los niveles 2 a 4: los niveles 0 y 1 se ven a más de 2,6 km.
+// La huella del nombre y tileset.json se actualizan y el GLB viejo se borra (queda en git).
+//
+// Un horneado nuevo y completo (hornear_teselas.mjs) ya parte de la rasante perfilada y deja fuera esas filas: tras él, este sobra.
+// Para probar otras cotas: devolver las teselas a su versión de git (git checkout -- public/data/mapa3d/teselas), perfilar y correr esto.
+//
+// Uso:  node scripts/ajustar_teselas_desniveles.mjs --antes <rasante con la que se hornearon> [id_municipio=49] [--ver]
+//       la de antes sale de git:  git show <commit>:public/data/mapa3d/rasante-49.json > antes.json      (~5 s, <500 MB)
+import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Extension, NodeIO } from '@gltf-transform/core';
+import { EXTMeshGPUInstancing, EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2), VER = args.includes('--ver'), iA = args.indexOf('--antes');
+const ANTES = iA >= 0 ? args[iA + 1] : null;
+const ID = args.find((a, i) => !a.startsWith('--') && i !== iA + 1) ?? '49';
+if (!ANTES || !existsSync(ANTES)) throw new Error('falta --antes <rasante con la que se hornearon las teselas>');
+const DATOS = join(RAIZ, 'public/data/mapa3d'), TESELAS = join(DATOS, 'teselas');
+const CINTAS = /^(calzada|aceras|franjas)\//;
+
+const paquete = await build({
+  stdin: { contents: `export { Rasante } from './utils/rasante';`, resolveDir: join(RAIZ, 'src/app/features/mapa3d'), loader: 'ts' },
+  bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'warning',
+});
+const { Rasante } = await import('data:text/javascript;base64,' + Buffer.from(paquete.outputFiles[0].text).toString('base64'));
+const leer = r => JSON.parse(readFileSync(r, 'utf8'));
+const [o, s, e, n] = leer(join(DATOS, `relieve-${ID}.json`)).bbox, lat0 = (s + n) / 2, lon0 = (o + e) / 2;
+const mLon = 111320 * Math.cos(lat0 * Math.PI / 180), mLat = 110574;
+const armar = r => new Rasante(leer(r), lon => (lon - lon0) * mLon, lat => -(lat - lat0) * mLat, 1.6);
+const rutaNueva = join(DATOS, `rasante-${ID}.json`), antes = armar(ANTES), despues = armar(rutaNueva);
+const obras = new Set(leer(join(DATOS, `desniveles-${ID}.json`)).filas);
+if (antes.tramos.length !== despues.tramos.length) throw new Error('las dos rasantes no tienen las mismas filas');
+const cambiadas = new Set(antes.tramos.map((t, i) => (JSON.stringify([t.ya, t.yb]) !== JSON.stringify([despues.tramos[i].ya, despues.tramos[i].yb]) ? i : -1)).filter(i => i >= 0));
+for (const i of obras) cambiadas.add(i);
+
+/** Punto más cercano del eje: distancia, desvío con signo hacia el lado a, altura de la calzada y borde de la vía ahí. */
+function sobre(t, x, z) {
+  let m = null, d = Infinity;
+  for (let i = 1; i < t.x.length; i++) {
+    const ux = t.x[i] - t.x[i - 1], uz = t.z[i] - t.z[i - 1], l2 = ux * ux + uz * uz || 1;
+    const k = Math.min(1, Math.max(0, ((x - t.x[i - 1]) * ux + (z - t.z[i - 1]) * uz) / l2)), ex = x - t.x[i - 1] - ux * k, ez = z - t.z[i - 1] - uz * k, q = Math.hypot(ex, ez);
+    if (q >= d) continue;
+    d = q;
+    const mz = a => a[i - 1] + (a[i] - a[i - 1]) * k, lado = -ex * uz + ez * ux >= 0 ? 1 : -1, wa = mz(t.wa), wb = mz(t.wb), ya = mz(t.ya), yb = mz(t.yb);
+    const f = Math.min(1, Math.max(0, (lado * q + wb) / (wa + wb || 1)));
+    m = { d: q, y: yb + (ya - yb) * f, w: lado > 0 ? wa : wb, borde: Math.max(lado > 0 ? wa : wb, lado > 0 ? mz(t.aa) : mz(t.ab)) };
+  }
+  return m;
+}
+const caja = t => [Math.min(...t.x) - 12, Math.max(...t.x) + 12, Math.min(...t.z) - 12, Math.max(...t.z) + 12];
+const cajas = antes.tramos.map(caja), dentro = (c, x, z) => x >= c[0] && x <= c[1] && z >= c[2] && z <= c[3];
+const zona = [...cambiadas].map(i => cajas[i]).reduce((a, c) => [Math.min(a[0], c[0]), Math.max(a[1], c[1]), Math.min(a[2], c[2]), Math.max(a[3], c[3])]);
+const vecinas = antes.tramos.map((_, i) => i).filter(i => cajas[i][0] < zona[1] && cajas[i][1] > zona[0] && cajas[i][2] < zona[3] && cajas[i][3] > zona[2]);
+
+/** ¿El vértice es de la cinta vieja de una obra? */
+const deObra = (x, y, z, holgura) => [...obras].some(i => { if (!dentro(cajas[i], x, z)) return false; const p = sobre(antes.tramos[i], x, z); return p.d < p.borde + 0.5 + holgura && Math.abs(p.y - y) < 0.6 + holgura; });
+/** La vía a la que pertenece el vértice: la más cercana, por su borde, a esa altura. */
+function duena(x, y, z) {
+  let mejor = null;
+  for (const i of vecinas) {
+    if (!dentro(cajas[i], x, z)) continue;
+    const p = sobre(antes.tramos[i], x, z), fuera = p.d - p.borde;
+    if (fuera > 2.5 || Math.abs(p.y - y) > 1.3) continue;
+    if (!mejor || fuera < mejor.fuera) mejor = { i, fuera, y: p.y };
+  }
+  return mejor;
+}
+
+/** EXT_mesh_features se conserva tal cual (gltf-transform no la trae): cuántos rasgos distintos lleva cada primitiva. */
+class EXTMeshFeatures extends Extension {
+  static EXTENSION_NAME = 'EXT_mesh_features';
+  extensionName = 'EXT_mesh_features';
+  read() { return this; }
+  write(ctx) {
+    for (const mesh of this.document.getRoot().listMeshes()) mesh.listPrimitives().forEach((prim, j) => {
+      const a = prim.getAttribute('_FEATURE_ID_0');
+      if (!a) return;
+      const p = ctx.jsonDoc.json.meshes[ctx.meshIndexMap.get(mesh)].primitives[j];
+      p.extensions = { ...(p.extensions ?? {}), EXT_mesh_features: { featureIds: [{ featureCount: new Set(a.getArray()).size, attribute: 0 }] } };
+    });
+    return this;
+  }
+}
+await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
+const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization, EXTMeshFeatures, EXTMeshGPUInstancing])
+  .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+
+/** Quita y mueve en un nodo de cinta. Devuelve [triángulos quitados, vértices movidos, subida mayor] o null si no cambió. */
+function ajustarNodo(nodo) {
+  const prim = nodo.getMesh().listPrimitives()[0], pos = prim.getAttribute('POSITION'), idx = prim.getIndices().getArray(), nv = pos.getCount();
+  const T = nodo.getTranslation(), S = nodo.getScale(), q = pos.getArray(), paso = q.length / nv, P = new Float64Array(nv * 3);
+  let cerca = false;
+  for (let i = 0; i < nv; i++) {
+    for (let k = 0; k < 3; k++) P[i * 3 + k] = q[i * paso + k] * S[k] + T[k];
+    if (dentro(zona, P[i * 3], P[i * 3 + 2])) cerca = true;
+  }
+  if (!cerca) return null;
+  // trozos conexos por posición
+  const padre = Int32Array.from({ length: nv }, (_, i) => i), raiz = i => { while (padre[i] !== i) i = padre[i] = padre[padre[i]]; return i; };
+  const visto = new Map();
+  for (let i = 0; i < nv; i++) { const k = [0, 1, 2].map(c => Math.round(P[i * 3 + c] * 20)).join(); if (visto.has(k)) padre[raiz(i)] = raiz(visto.get(k)); else visto.set(k, i); }
+  for (let t = 0; t < idx.length; t += 3) { padre[raiz(idx[t + 1])] = raiz(idx[t]); padre[raiz(idx[t + 2])] = raiz(idx[t]); }
+  const holgura = Math.max(S[0], S[2]) * 1.5, entero = new Map(), quitar = new Uint8Array(nv);
+  for (let i = 0; i < nv; i++) { const r = raiz(i); if (entero.get(r) !== false) entero.set(r, deObra(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], holgura)); }
+  for (let i = 0; i < nv; i++) quitar[i] = entero.get(raiz(i)) ? 1 : 0;
+  // dos cintas quedan soldadas donde comparten punta: de esas, los triángulos que son de la obra y no de la otra vía. La unión de la
+  // calzada (donde la obra ya va a nivel) no se recorta: queda un poco por debajo de la calzada nueva, que la tapa; las puntas de acera
+  // que comparten triángulo con otra vía se hunden bajo ella
+  const union = nodo.getExtras().clave.startsWith('calzada/calzada'), due = new Map();
+  const de = i => { if (!due.has(i)) due.set(i, dentro(zona, P[i * 3], P[i * 3 + 2]) ? duena(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]) : null); return due.get(i); };
+  const suya = i => { const d = de(i); return !!d && obras.has(d.i); };
+  const queda = [];
+  for (let t = 0; t < idx.length; t += 3) if (!quitar[idx[t]] && (union || ![0, 1, 2].every(c => suya(idx[t + c])))) queda.push(idx[t], idx[t + 1], idx[t + 2]);
+  let movidos = 0, mayor = 0;
+  const Y = Float64Array.from({ length: nv }, (_, i) => P[i * 3 + 1]), usado = new Uint8Array(nv);
+  for (const i of queda) usado[i] = 1;
+  for (let i = 0; i < nv; i++) {
+    const v = usado[i] ? de(i) : null;
+    if (!v || !cambiadas.has(v.i)) continue;
+    const d = sobre(despues.tramos[v.i], P[i * 3], P[i * 3 + 2]).y - v.y - (obras.has(v.i) ? (union ? 0.08 : 0.5) : 0);
+    if (Math.abs(d) < 0.01) continue;
+    Y[i] += d; movidos++; if (Math.abs(d) > Math.abs(mayor)) mayor = d;
+  }
+  const quitados = (idx.length - queda.length) / 3;
+  if (!quitados && !movidos) return null;
+  if (!queda.length) { nodo.dispose(); return [quitados, 0, 0]; }
+  if (movidos) {        // la altura se vuelve a cuantizar con su nuevo recorrido
+    let a = Infinity, b = -Infinity;
+    for (let i = 0; i < nv; i++) if (usado[i]) { a = Math.min(a, Y[i]); b = Math.max(b, Y[i]); }
+    const e = Math.max(1e-6, b - a) / 65535, out = q.slice();
+    for (let i = 0; i < nv; i++) out[i * paso + 1] = usado[i] ? Math.round((Y[i] - a) / e) : 0;
+    pos.setArray(out); nodo.setTranslation([T[0], a, T[2]]).setScale([S[0], e, S[2]]);
+  }
+  // vértices que ya nadie usa, fuera
+  const nuevo = new Int32Array(nv).fill(-1); let m = 0;
+  for (const i of queda) if (nuevo[i] < 0) nuevo[i] = m++;
+  for (const sem of prim.listSemantics()) {
+    const a = prim.getAttribute(sem), src = a.getArray(), k = src.length / a.getCount(), dst = new src.constructor(m * k);
+    for (let i = 0; i < nv; i++) if (nuevo[i] >= 0) for (let c = 0; c < k; c++) dst[nuevo[i] * k + c] = src[i * k + c];
+    a.setArray(dst);
+  }
+  prim.getIndices().setArray((m < 65536 ? Uint16Array : Uint32Array).from(queda, i => nuevo[i]));
+  return [quitados, movidos, mayor];
+}
+
+const rutaT = join(TESELAS, 'tileset.json'), tileset = leer(rutaT), sello = createHash('sha256').update(readFileSync(rutaNueva)).digest('hex').slice(0, 10);
+if (tileset.extras.desniveles) {
+  console.log(tileset.extras.desniveles === sello ? 'las teselas ya están al día' : 'las teselas ya se ajustaron a otra rasante: devuélvalas primero a la versión de git');
+  process.exit(tileset.extras.desniveles === sello ? 0 : 1);
+}
+const viejos = [];
+async function recorrer(t, nivel) {
+  for (const h of t.children ?? []) await recorrer(h, nivel + 1);
+  const b = t.boundingVolume.box;
+  if (!t.content || nivel < 2 || b[0] + b[3] < zona[0] || b[0] - b[3] > zona[1] || -b[1] + b[7] < zona[2] || -b[1] - b[7] > zona[3]) return;
+  const ruta = join(TESELAS, t.content.uri), doc = await io.read(ruta), cambios = [];
+  let techo = b[2] + b[11];
+  for (const nodo of doc.getRoot().listNodes()) {
+    const clave = nodo.getExtras().clave;
+    if (!nodo.getMesh() || !CINTAS.test(clave)) continue;
+    const r = ajustarNodo(nodo);
+    if (!r) continue;
+    cambios.push(`${clave}: −${r[0]} triángulos, ${r[1]} vértices movidos (hasta ${r[2].toFixed(2)} m)`);
+    if (r[1]) techo = Math.max(techo, nodo.getTranslation()[1] + nodo.getScale()[1] * 65535);
+  }
+  if (!cambios.length) return;
+  console.log(t.content.uri + '\n   ' + cambios.join('\n   '));
+  if (VER) return;
+  if (doc.getRoot().listMeshes().some(m => m.listPrimitives().some(p => p.getAttribute('_FEATURE_ID_0')))) doc.createExtension(EXTMeshFeatures);
+  doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+  const glb = await io.writeBinary(doc), nombre = t.content.uri.replace(/\.[0-9a-f]{10}\.glb$/, `.${createHash('sha256').update(glb).digest('hex').slice(0, 10)}.glb`);
+  writeFileSync(join(TESELAS, nombre), glb);
+  viejos.push(ruta);
+  t.content.uri = nombre;
+  const suelo = b[2] - b[11];
+  b[2] = +((techo + suelo) / 2).toFixed(2); b[11] = +((techo - suelo) / 2 + 0.01).toFixed(2);
+}
+await recorrer(tileset.root, 0);
+if (!VER && viejos.length) {
+  tileset.extras.desniveles = sello;
+  writeFileSync(rutaT, JSON.stringify(tileset));
+  for (const v of viejos) rmSync(v);
+  console.log(`${viejos.length} teselas reescritas`);
+}

@@ -7,6 +7,7 @@ import { Malla } from '../utils/calzada';
 import { techosDrapeado } from '../utils/cauces-cintas';
 import { Brazo, contornoCruce, limpiarBrazos } from '../utils/interseccion';
 import { Cruce, estructurasElevadas } from '../utils/senalizacion';
+import { DatosDesniveles, armarDesniveles, ladosLibres, leerDesniveles, pasosPeatonales } from '../utils/desniveles';
 import { ANCHO_MIN_CAUCE, ANCHO_VIA, COLUMNAS_CAUCE, EXAGERACION, FACTOR_ANCHO_CAUCE, MARGEN_VIA, SOBRE_TERRENO_AGUA, puntoEnPoligono } from './comun';
 import type { Cauces, Compacto, GrupoCinta } from './tipos';
 import type { CapaEdificios } from './edificios';
@@ -34,7 +35,11 @@ const ANCHO_MIN_PUENTE = 20;
 const PUENTE_LEJOS = { acera: 2.4, kerb: 1.2, pasamanos: [8.2, 2.4], travesano: [4.2, 1.8], poste: [2.6, 9.4], cada: 24 };
 const PUENTE_ESCALA = { acera: 1.5, kerb: 0.24, pasamanos: [1.3, 0.18], travesano: [0.7, 0.12], poste: [0.2, 1.3], cada: 4 };
 /** Un punto sobre el tablero de un puente a escala (CapaVias.tableroEn). */
-export interface Tablero { y: number; media: number; anden: number; baranda: number; kerb: number; qx: number; qz: number; d: number }
+export interface Tablero {
+  y: number; media: number; baranda: number; kerb: number; qx: number; qz: number; d: number;
+  /** del eje al centro del paso peatonal a la izquierda (-tz, tx) y a la derecha de quien consulta; negativo: ese lado no tiene y se va por el otro */
+  pasoIzq: number; pasoDer: number;
+}
 const A_ESCALA = typeof location !== 'undefined' && new URLSearchParams(location.search).get('puentes') !== 'lejos';
 const COLOR_BARANDA = '#f6c312';
 /** Escaleras peatonales (highway=steps): ancho libre supuesto entre las casas y sus pasamanos (alto y separación de postes, m). */
@@ -58,16 +63,25 @@ export class CapaVias {
   /** cuántos puentes genéricos sobre cauces dibujó construirPuentes (para revisar en lote) */
   private puentesCauce = 0;
   /** tableros de los puentes a escala: eje, altura de la calzada y media calzada (m) */
-  private readonly tableros: { pts: [number, number][]; y: number[]; media: number; caja: [number, number, number, number] }[] = [];
+  private readonly tableros: {
+    pts: [number, number][]; y: number[]; media: number; caja: [number, number, number, number];
+    /** solo en los intercambios perfilados: pasos peatonales de cada lado y dónde se puede salir por el costado */
+    pasos?: [number, number]; libre?: boolean[];
+  }[] = [];
+  /** intercambios perfilados a mano (desniveles-<id>.json) y las filas de la rasante que dibujan */
+  private desniveles: DatosDesniveles | null = null;
+  private filasDesnivel: ReadonlySet<number> = new Set();
 
   /**
    * Tablero del puente genérico que pasa por (x, z) en la dirección (tx, tz), o null. La dirección descarta las vías que lo cruzan
-   * por debajo; con (0, 0) no se mira. `anden` = distancia del eje al centro del paso peatonal, entre el bordillo y la baranda; `baranda`, hasta esta;
-   * (qx, qz) = punto del eje más cercano y `d` = distancia a él. `alcance` = hasta dónde del eje se busca (m).
+   * por debajo; con (0, 0) no se mira. `baranda` = distancia del eje a la baranda (infinita donde no hay);
+   * (qx, qz) = punto del eje más cercano y `d` = distancia a él. `alcance` = hasta dónde del eje se busca (m). `capa` = nivel OSM de la vía
+   * que consulta: una a nivel no sube a un intercambio perfilado aunque pase por debajo casi en su mismo rumbo.
    */
-  tableroEn(x: number, z: number, tx: number, tz: number, alcance = 3): Tablero | null {
+  tableroEn(x: number, z: number, tx: number, tz: number, alcance = 3, capa = 1): Tablero | null {
     let mejor: Tablero | null = null, d2 = alcance * alcance;
-    for (const { pts, y, media, caja } of this.tableros) {
+    for (const { pts, y, media, caja, pasos, libre } of this.tableros) {
+      if (pasos && capa < 1) continue;
       if (x < caja[0] - alcance || x > caja[1] + alcance || z < caja[2] - alcance || z > caja[3] + alcance) continue;
       for (let k = 1; k < pts.length; k++) {
         const [ax, az] = pts[k - 1], ux = pts[k][0] - ax, uz = pts[k][1] - az, l2 = ux * ux + uz * uz;
@@ -77,7 +91,9 @@ export class CapaVias {
         const e = (x - ax - ux * t) ** 2 + (z - az - uz * t) ** 2;
         if (e >= d2 || ((tx || tz) && Math.abs(ux * tx + uz * tz) < 0.8 * Math.sqrt(l2))) continue;
         d2 = e;
-        mejor = { y: y[k - 1] + (y[k] - y[k - 1]) * t, media, anden: media + PUENTE_ESCALA.acera * 0.25, baranda: media + PUENTE_ESCALA.acera * 0.55, kerb: PUENTE_ESCALA.kerb, qx: ax + ux * t, qz: az + uz * t, d: Math.sqrt(e) };
+        const [a, b] = pasos ?? [media + PUENTE_ESCALA.acera * 0.25, media + PUENTE_ESCALA.acera * 0.25], igual = ux * tx + uz * tz >= 0;
+        const baranda = !pasos ? media + PUENTE_ESCALA.acera * 0.55 : libre?.[t < 0.5 ? k - 1 : k] ? Infinity : media + 0.7;
+        mejor = { y: y[k - 1] + (y[k] - y[k - 1]) * t, media, pasoIzq: igual ? a : b, pasoDer: igual ? b : a, baranda, kerb: PUENTE_ESCALA.kerb, qx: ax + ux * t, qz: az + uz * t, d: Math.sqrt(e) };
       }
     }
     return mejor;
@@ -402,7 +418,7 @@ export class CapaVias {
     }
     // cruces con contorno propio: las vías que llegan se recortan en la boca del contorno, que cubre el resto (una vía que remata en
     // T no debe seguir hasta el eje de la otra: su acera atravesaría el asfalto del cruce)
-    const nodos = this.nodosViales(ras ? ras.datos : d);
+    const nodos = this.nodosViales(ras ? { ...ras.datos, v: ras.datos.v.filter((_, i) => !this.filasDesnivel.has(i)) } : d);
     const enHuella = this.crearTestHuellas();
     const contornos = new Map<string, { cortes: number[]; angs: number[] }>();
     const claveNodo = (x: number, z: number) => `${Math.round(x * 2)},${Math.round(z * 2)}`;
@@ -423,6 +439,7 @@ export class CapaVias {
     }
     if (ras) for (const [it, t] of ras.tramos.entries()) {
       if (performance.now() - t0 > 25) { if (await this.c.ceder()) return; t0 = performance.now(); }
+      if (this.filasDesnivel.has(it)) continue;            // la arma construirDesniveles, también con teselas
       const cu = union?.cortes[it];
       if (cu) {
         const tr = t.x.length >= 2 ? this.recortarTramo(t, cu[0] / 10, cu[1] / 10) : t;
@@ -1090,9 +1107,37 @@ export class CapaVias {
    */
   construirEstructurasViales(): void {
     if (!this.c.rasante) return;
-    const e = estructurasElevadas(this.c.rasante, (x, z) => this.c.alturaSuelo(this.c.lon0 + x / this.c.mLon, this.c.lat0 - z / this.c.mLat));
+    const e = estructurasElevadas(this.c.rasante, (x, z) => this.c.alturaSuelo(this.c.lon0 + x / this.c.mLon, this.c.lat0 - z / this.c.mLat), this.filasDesnivel);
     this.puentesOsm = e.puentes;
     if (e.concreto) this.c.enCapa('estructuras viales/concreto', this.agregarMallaVial(e.concreto, new THREE.MeshStandardMaterial({ color: '#c9c7c0', roughness: 0.9, side: THREE.DoubleSide })));
+  }
+
+  /** Qué filas de la rasante son de un intercambio perfilado. Va antes de construirVias. */
+  prepararDesniveles(d: DatosDesniveles | null): void {
+    this.desniveles = this.c.rasante && d?.obras?.length ? d : null;
+    this.filasDesnivel = new Set(this.desniveles?.filas ?? []);
+  }
+
+  /** Intercambios perfilados (utils/desniveles.ts): no van en las teselas; son una obra de pocas mallas que se arma en la app en los dos modos. */
+  construirDesniveles(): void {
+    const d = this.desniveles, ras = this.c.rasante;
+    if (!d || !ras) return;
+    const suelo = (x: number, z: number) => this.c.alturaSuelo(this.c.lon0 + x / this.c.mLon, this.c.lat0 - z / this.c.mLat);
+    const obras = leerDesniveles(d, lon => this.c.aX(lon), lat => this.c.aZ(lat), EXAGERACION);
+    for (const o of obras) {
+      this.tableros.push({
+        pts: o.x.map((x, i): [number, number] => [x, o.z[i]]), y: o.y, media: o.w, pasos: pasosPeatonales(o), libre: ladosLibres(o, suelo),
+        caja: [Math.min(...o.x), Math.max(...o.x), Math.min(...o.z), Math.max(...o.z)],
+      });
+    }
+    const m = armarDesniveles(obras, suelo, ras, this.filasDesnivel);
+    // calzada y pintura, sin luz propia y con el mismo desfase de profundidad que las cintas (crearCinta)
+    for (const [nombre, geo, orden] of [['calzada', m.asfalto, 1], ['pintura', m.pintura, 3]] as const) {
+      const mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3 - orden, polygonOffsetUnits: -3 - orden });
+      this.c.capaAmbiente.registrarSinLuz(mat);
+      this.c.enCapa(`estructuras viales/desnivel ${nombre}`, this.agregarMallaVial(geo, mat, false)).renderOrder = orden;
+    }
+    this.c.enCapa('estructuras viales/desnivel obra', this.agregarMallaVial(m.obra, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide })));
   }
 
   /** Textura de asfalto con rayas: u cruza la vía y v avanza a lo largo (un ciclo por repetición). */

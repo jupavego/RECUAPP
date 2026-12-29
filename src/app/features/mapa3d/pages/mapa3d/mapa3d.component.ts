@@ -18,6 +18,7 @@ import type { Balizas } from '../../utils/baliza';
 import { AgendaEspaciosService, type AgendaEspacio } from '../../services/agenda-espacios.service';
 import { Conduccion } from '../../utils/conduccion';
 import { Avioneta } from '../../utils/avioneta';
+import type { DatosDesniveles } from '../../utils/desniveles';
 import { Rasante } from '../../utils/rasante';
 import { CalzadaUnion } from '../../utils/calzada';
 import { CalzadaEnHilo } from '../../utils/calzada-hilo';
@@ -799,6 +800,7 @@ export class Mapa3dComponent implements AfterViewInit {
       cercas: this.ligero || teselas ? of(null) : pedirCercas(),
       cantera: this.http.get<DatosCantera>(`data/mapa3d/cantera-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       senales: this.http.get<Senales>(`data/mapa3d/senales-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
+      desniveles: this.http.get<DatosDesniveles>(`data/mapa3d/desniveles-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       viasMeta: this.http.get<ViasMeta>(`data/mapa3d/vias-meta-${ID_MUNICIPIO}.json`).pipe(catchError(() => of(null))),
       piscinas: this.piscinas.cargar(this.http, ID_MUNICIPIO),
       canchas: this.canchas.cargar(this.http, ID_MUNICIPIO),
@@ -818,7 +820,7 @@ export class Mapa3dComponent implements AfterViewInit {
       [k, (o as Observable<unknown>).pipe(tap({ complete: () => { this.medir.fuente(k); this.avanzar(++descargadas / total * 30); } }))])) as unknown as typeof fuentes;
     // al salir del mapa a media carga, las descargas pendientes se cancelan (antes seguían bajando datos que ya no se usan)
     forkJoin(contadas).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, anios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, viasMeta, piscinas, canchas, parcelas, equipamientos, ubicados, industriasCat, tanques, infra, instalaciones }) => {
+      next: async ({ relieve, muni, terr, foto, vias, viasEstado, edificios, anios, rasante, calzada, cauces, poblacion, edad, industrias, puntos, zonasPlan, jardines, cercas, cantera, senales, desniveles, viasMeta, piscinas, canchas, parcelas, equipamientos, ubicados, industriasCat, tanques, infra, instalaciones }) => {
         if (this.destruido) return;   // se salió del mapa antes de que terminara la descarga
         this.medir.datos();
         try {
@@ -865,6 +867,7 @@ export class Mapa3dComponent implements AfterViewInit {
           if (await this.ceder()) return;
           this.viasMeta = viasMeta;
           this.catastroVias = edificios;
+          this.capaVias.prepararDesniveles(desniveles);
           if (vias?.v) {
             if (!teselas) { await this.capaVias.construirVias(vias); if (this.destruido) return; }
             this.capaVias.construirEscaleras(vias);
@@ -882,6 +885,7 @@ export class Mapa3dComponent implements AfterViewInit {
           this.presentarCapas('Poniendo puentes y señales', true);
           if (await this.ceder()) return;
           this.capaVias.construirEstructurasViales();
+          this.capaVias.construirDesniveles();
           this.medir.hasta('estructuras viales');
           if (await this.ceder()) return;
           if (vias?.v && cauces?.c) this.capaVias.construirPuentes(vias, cauces);

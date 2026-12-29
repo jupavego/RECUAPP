@@ -1,6 +1,6 @@
 // GENERADO por scripts/generar_creditos.py desde public/data/fuentes.json (actualizado 2026-12-13). No editar a mano:
 // cambiar el manifiesto y volver a correr «python -I scripts/generar_creditos.py».
-// huella del manifiesto: sha256:0709f1bc87c8df3eafb02d4024773eb7ad7735a389ca2849f4174f3428601072
+// huella del manifiesto: sha256:5cb9109973664b19ae84a5c297e0caccf45f779cd178159895d1e197f3026f85
 
 export type VistaCreditos = 'mapa3d' | 'mapa-google' | 'mapa-libre';
 
@@ -357,6 +357,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Señalización (cruces peatonales, semáforos, pare, paraderos)",
         "Estado de las vías sin pavimentar",
         "Rasante de vías (ancho y altura por punto)",
+        "Intercambios a desnivel (rampas y viaductos perfilados)",
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",
@@ -531,6 +532,7 @@ export const CREDITOS_POR_VISTA: Record<VistaCreditos, CreditoEnVista[]> = {
         "Tanques del patio junto al Parque Industrial del Norte",
         "Señalización (cruces peatonales, semáforos, pare, paraderos)",
         "Rasante de vías (ancho y altura por punto)",
+        "Intercambios a desnivel (rampas y viaductos perfilados)",
         "Rasante de vías (ancho y altura por punto) · binario (T9)",
         "Calzada y aceras (unión de superficies)",
         "Calzada y aceras (unión de superficies) · binario (T9)",

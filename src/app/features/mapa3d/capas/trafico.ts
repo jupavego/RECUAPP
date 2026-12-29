@@ -228,7 +228,7 @@ export class CapaTrafico {
       };
       for (let i = 1; i < l.length; i++) {
         const [ax, az] = l[i - 1], ux = l[i][0] - ax, uz = l[i][1] - az, L = Math.hypot(ux, uz) || 1;
-        const tablero = (t: number) => this.c.capaVias.tableroEn(ax + ux * t, az + uz * t, ux / L, uz / L);
+        const tablero = (t: number) => this.c.capaVias.tableroEn(ax + ux * t, az + uz * t, ux / L, uz / L, 3, capa);
         let n = Math.max(1, Math.ceil(L / 15));
         // sobre un puente se va por su tablero, que sube y baja: puntos cada ~4 m
         for (let j = 0; j <= 2 * n; j++) if (tablero(j / (2 * n))) { n = Math.max(1, Math.ceil(L / 4)); break; }
@@ -242,7 +242,7 @@ export class CapaTrafico {
           const a = Math.max(0, i - 1), b = Math.min(x.length - 1, i + 1), L = Math.hypot(x[b] - x[a], z[b] - z[a]) || 1;
           const w = this.c.rasante.anchos(x[i], z[i], (x[b] - x[a]) / L, (z[b] - z[a]) / L, capa);
           const p = enTablero[i];
-          if (p) { const borde = 2 * p.anden - p.media; c.lp.push(p.media); c.ln.push(p.media); c.ap.push(borde); c.an.push(borde); continue; }
+          if (p) { c.lp.push(p.media); c.ln.push(p.media); c.ap.push(2 * p.pasoIzq - p.media); c.an.push(2 * p.pasoDer - p.media); continue; }
           c.lp.push(w?.[0] ?? Infinity); c.ln.push(w?.[1] ?? Infinity); c.ap.push(w?.[2] ?? Infinity); c.an.push(w?.[3] ?? Infinity);
         }
       }
