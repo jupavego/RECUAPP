@@ -2,6 +2,7 @@
 // toca un intercambio perfilado,
 //   · quita las cintas (calzada, acera, rayas, discos de cruce) de las filas que ahora dibuja la app (utils/desniveles.ts): se
 //     reconocen por trozo conexo, comparado con la rasante de ANTES, que es con la que se hornearon;
+//   · recorta el andén de las vías vecinas donde pisa la calzada de una obra que llega al suelo (al pie de una rampa);
 //   · sube o baja las vías a nivel que empalman, lo mismo que cambió su rasante.
 // Lo demás (edificios, árboles, vías de abajo) queda idéntico. Solo los niveles 2 a 4: los niveles 0 y 1 se ven a más de 2,6 km.
 // La huella del nombre y tileset.json se actualizan y el GLB viejo se borra (queda en git).
@@ -76,6 +77,46 @@ function duena(x, y, z, clase) {
   return mejor;
 }
 
+/** La calzada de las obras, un cuadrilátero convexo por segmento (con su altura): [[x, z] × 4, y]. */
+const pisos = [...obras].flatMap(i => {
+  const t = despues.tramos[i], n = t.x.length;
+  const lados = t.x.map((x, k) => {
+    const a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1), l = Math.hypot(t.x[b] - t.x[a], t.z[b] - t.z[a]) || 1, tx = (t.x[b] - t.x[a]) / l, tz = (t.z[b] - t.z[a]) / l;
+    return [[x - tz * t.wa[k], t.z[k] + tx * t.wa[k]], [x + tz * t.wb[k], t.z[k] - tx * t.wb[k]]];
+  });
+  return lados.slice(1).map((l, k) => ({ q: [lados[k][0], l[0], l[1], lados[k][1]], y: (t.ya[k] + t.yb[k] + t.ya[k + 1] + t.yb[k + 1]) / 4 }));
+});
+/** Parte un polígono convexo (vértices [x, y, z, pesos de los tres del triángulo]) por la recta a→b: [lado izquierdo, lado derecho]. */
+function partir(pol, a, b) {
+  const lado = v => (b[0] - a[0]) * (v[2] - a[1]) - (b[1] - a[1]) * (v[0] - a[0]), izq = [], der = [];
+  pol.forEach((v, i) => {
+    const w = pol[(i + 1) % pol.length], sv = lado(v), sw = lado(w);
+    if (sv >= 0) izq.push(v);
+    if (sv <= 0) der.push(v);
+    if (sv * sw < 0) { const k = sv / (sv - sw), m = v.map((c, j) => c + (w[j] - c) * k); izq.push(m); der.push(m); }
+  });
+  return [izq, der];
+}
+const area = p => Math.abs(p.reduce((s, v, i) => { const w = p[(i + 1) % p.length]; return s + v[0] * w[2] - w[0] * v[2]; }, 0)) / 2;
+/** Lo que queda de un triángulo de andén fuera de la calzada de las obras a su misma altura; null si no la toca. */
+function fueraDeObras(tri) {
+  const x0 = Math.min(...tri.map(v => v[0])), x1 = Math.max(...tri.map(v => v[0])), z0 = Math.min(...tri.map(v => v[2])), z1 = Math.max(...tri.map(v => v[2]));
+  let quedan = [tri], toco = false;
+  for (const { q, y } of pisos) {
+    if (Math.max(...q.map(p => p[0])) < x0 || Math.min(...q.map(p => p[0])) > x1 || Math.max(...q.map(p => p[1])) < z0 || Math.min(...q.map(p => p[1])) > z1) continue;
+    const giro = Math.sign(q.reduce((s, p, i) => { const w = q[(i + 1) % 4]; return s + p[0] * w[1] - w[0] * p[1]; }, 0));
+    quedan = quedan.flatMap(pol => {
+      if (Math.abs(pol.reduce((s, v) => s + v[1], 0) / pol.length - y) > 1.2) return [pol];
+      const fuera = []; let den = pol;
+      for (let i = 0; i < 4 && den.length > 2; i++) { const [a, b] = partir(den, q[i], q[(i + 1) % 4]); den = giro > 0 ? a : b; const f = giro > 0 ? b : a; if (f.length > 2 && area(f) > 1e-3) fuera.push(f); }
+      if (den.length < 3 || area(den) < 0.01) return [pol];
+      toco = true;
+      return fuera;
+    });
+  }
+  return toco ? quedan : null;
+}
+
 /** EXT_mesh_features se conserva tal cual (gltf-transform no la trae): cuántos rasgos distintos lleva cada primitiva. */
 class EXTMeshFeatures extends Extension {
   static EXTENSION_NAME = 'EXT_mesh_features';
@@ -133,8 +174,20 @@ function ajustarNodo(nodo) {
     Y[i] += d; movidos++; if (Math.abs(d) > Math.abs(mayor)) mayor = d;
   }
   const quitados = (idx.length - queda.length) / 3;
-  if (!quitados && !movidos) return null;
-  if (!queda.length) { nodo.dispose(); return [quitados, 0, 0]; }
+  // andén de una vía vecina sobre la calzada de una obra: se recorta por su borde
+  const nuevos = [];
+  let recortado = 0;
+  if (nodo.getExtras().clave.startsWith('aceras/')) for (let t = queda.length - 3; t >= 0; t -= 3) {
+    const v = [queda[t], queda[t + 1], queda[t + 2]], tri = v.map((i, c) => [P[i * 3], Y[i], P[i * 3 + 2], +(c === 0), +(c === 1), +(c === 2)]);
+    const r = fueraDeObras(tri);
+    if (!r) continue;
+    recortado += area(tri) - r.reduce((s, p) => s + area(p), 0);
+    queda.splice(t, 3);
+    for (const p of r) nuevos.push({ v, p });
+  }
+  if (!quitados && !movidos && !recortado) return null;
+  if (!queda.length && !nuevos.length) { nodo.dispose(); return [quitados, 0, 0, recortado]; }
+  for (const { v } of nuevos) for (const i of v) usado[i] = 1;
   if (movidos) {        // la altura se vuelve a cuantizar con su nuevo recorrido
     let a = Infinity, b = -Infinity;
     for (let i = 0; i < nv; i++) if (usado[i]) { a = Math.min(a, Y[i]); b = Math.max(b, Y[i]); }
@@ -145,13 +198,23 @@ function ajustarNodo(nodo) {
   // vértices que ya nadie usa, fuera
   const nuevo = new Int32Array(nv).fill(-1); let m = 0;
   for (const i of queda) if (nuevo[i] < 0) nuevo[i] = m++;
+  const extra = nuevos.reduce((s, r) => s + r.p.length, 0);
   for (const sem of prim.listSemantics()) {
-    const a = prim.getAttribute(sem), src = a.getArray(), k = src.length / a.getCount(), dst = new src.constructor(m * k);
+    const a = prim.getAttribute(sem), src = a.getArray(), k = src.length / a.getCount(), dst = new src.constructor((m + extra) * k);
     for (let i = 0; i < nv; i++) if (nuevo[i] >= 0) for (let c = 0; c < k; c++) dst[nuevo[i] * k + c] = src[i * k + c];
+    // los vértices del recorte toman la mezcla de los tres de su triángulo (el número de rasgo no se mezcla)
+    let j = m;
+    for (const { v, p } of nuevos) for (const w of p) {
+      for (let c = 0; c < k; c++) { const x = sem.startsWith('_FEATURE') ? src[v[0] * k + c] : v.reduce((s, i, n) => s + src[i * k + c] * w[3 + n], 0); dst[j * k + c] = src instanceof Float32Array ? x : Math.round(x); }
+      j++;
+    }
     a.setArray(dst);
   }
-  prim.getIndices().setArray((m < 65536 ? Uint16Array : Uint32Array).from(queda, i => nuevo[i]));
-  return [quitados, movidos, mayor];
+  const indices = queda.map(i => nuevo[i]);
+  let j = m;
+  for (const { p } of nuevos) { for (let i = 2; i < p.length; i++) indices.push(j, j + i - 1, j + i); j += p.length; }
+  prim.getIndices().setArray((j < 65536 ? Uint16Array : Uint32Array).from(indices));
+  return [quitados, movidos, mayor, recortado];
 }
 
 const rutaT = join(TESELAS, 'tileset.json'), tileset = leer(rutaT), sello = createHash('sha256').update(readFileSync(rutaNueva)).digest('hex').slice(0, 10);
@@ -171,7 +234,7 @@ async function recorrer(t, nivel) {
     if (!nodo.getMesh() || !CINTAS.test(clave)) continue;
     const r = ajustarNodo(nodo);
     if (!r) continue;
-    cambios.push(`${clave}: −${r[0]} triángulos, ${r[1]} vértices movidos (hasta ${r[2].toFixed(2)} m)`);
+    cambios.push(`${clave}: −${r[0]} triángulos, ${r[1]} vértices movidos (hasta ${r[2].toFixed(2)} m)${r[3] ? `, ${r[3].toFixed(1)} m2 de andén recortados` : ''}`);
     if (r[1]) techo = Math.max(techo, nodo.getTranslation()[1] + nodo.getScale()[1] * 65535);
   }
   if (!cambios.length) return;

@@ -41,6 +41,17 @@ Sobre `91520977`, contra `efc6e69f`. Alturas en metros del mapa.
 
 ## Qué queda
 
-- Al pie del viaducto, una franja de andén cruza la calzada en diagonal. Ya estaba; falta decidir si se quita.
+- Al pie del viaducto se ven dos tonos de asfalto con borde escalonado, donde la rampa se junta con la calle vecina.
 - Por la autopista, junto al empalme del retorno (-1279, -887), el carro se separa hasta 2,1 del asfalto (antes 1,9).
 - En las teselas lejanas (más de ~2,6 km) siguen las cintas viejas, hasta el próximo horneado completo.
+
+## Franja de andén al pie del viaducto
+
+![Antes y después de quitar la franja](entrada-girardota-3.jpg)
+
+El andén de la calle vecina cruzaba la calzada de la rampa; se quitó a pedido del usuario el 2026-12-29 (46 m² en los datos).
+
+- `ajustar_teselas_desniveles.mjs` recorta el andén por el borde de la calzada de la rampa, en los tres niveles de detalle.
+- `generar_calzada.py` hace lo mismo en el origen, para que la franja no vuelva con un horneado completo. En `calzada-49.json` se aplicó solo ese recorte: regenerarlo entero cambia además unos 8 000 m² de andenes y calzadas en otros puntos.
+- Huecos visibles e invasiones: iguales. Talud: +22 m².
+- Rehechos los precálculos que dependen de la calzada (`precalcular_sin_industrias.py`, `precalcular_anios.py`): sin ellos la carga tardaba unos 2,3 s más, también en `91520977`.
