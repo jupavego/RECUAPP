@@ -54,7 +54,8 @@ function sobre(t, x, z) {
     d = q;
     const mz = a => a[i - 1] + (a[i] - a[i - 1]) * k, lado = -ex * uz + ez * ux >= 0 ? 1 : -1, wa = mz(t.wa), wb = mz(t.wb), ya = mz(t.ya), yb = mz(t.yb);
     const f = Math.min(1, Math.max(0, (lado * q + wb) / (wa + wb || 1)));
-    m = { d: q, y: yb + (ya - yb) * f, w: lado > 0 ? wa : wb, borde: Math.max(lado > 0 ? wa : wb, lado > 0 ? mz(t.aa) : mz(t.ab)) };
+    const w = lado > 0 ? wa : wb, borde = Math.max(w, lado > 0 ? mz(t.aa) : mz(t.ab)), y = yb + (ya - yb) * f, pie = y + antes.bordillo;
+    m = { d: q, y, w, borde, anden: pie + ((lado > 0 ? mz(t.yaa) : mz(t.yab)) - pie) * Math.min(1, Math.max(0, (q - w) / (borde - w || 1))) };
   }
   return m;
 }
@@ -65,14 +66,17 @@ const vecinas = antes.tramos.map((_, i) => i).filter(i => cajas[i][0] < zona[1] 
 
 /** ¿El vértice es de la cinta vieja de una obra? */
 const deObra = (x, y, z, holgura, clase) => [...obras].some(i => { if (antes.tramos[i].clase !== clase || !dentro(cajas[i], x, z)) return false; const p = sobre(antes.tramos[i], x, z); return p.d < p.borde + 0.5 + holgura && Math.abs(p.y - y) < 0.6 + holgura; });
-/** La vía a la que pertenece el vértice: de su clase (0 principal, 1 local), la más cercana, por su borde, a esa altura. */
-function duena(x, y, z, clase) {
+/** La vía a la que pertenece el vértice: de su clase (0 principal, 1 local), la que pasa ahí a su altura (donde dos se montan en ángulo agudo, el
+ *  borde de una cae dentro de la otra); a igual altura, la más cercana por su borde. Los discos de cruce van por debajo: solo por cercanía.
+ *  El andén de algunas vías principales está horneado con los locales: en un andén vale cualquier clase, menos las obras de la otra. */
+function duena(x, y, z, clase, disco, acera) {
   let mejor = null;
   for (const i of vecinas) {
-    if (antes.tramos[i].clase !== clase || !dentro(cajas[i], x, z)) continue;
-    const p = sobre(antes.tramos[i], x, z), fuera = p.d - p.borde;
-    if (fuera > 2.5 || Math.abs(p.y - y) > 1.3) continue;
-    if (!mejor || fuera < mejor.fuera) mejor = { i, fuera, y: p.y };
+    if ((antes.tramos[i].clase !== clase && (!acera || obras.has(i))) || !dentro(cajas[i], x, z)) continue;
+    const p = sobre(antes.tramos[i], x, z), fuera = p.d - p.borde, salto = Math.abs((acera ? p.anden : p.y) - y);
+    if (fuera > 2.5 || salto > 1.3) continue;
+    const ajeno = salto + 0.2 * Math.max(0, fuera);
+    if (!mejor || (disco ? fuera < mejor.fuera : ajeno < mejor.ajeno - 0.02 || (ajeno < mejor.ajeno + 0.02 && fuera < mejor.fuera))) mejor = { i, fuera, ajeno, y: p.y };
   }
   return mejor;
 }
@@ -160,9 +164,10 @@ function ajustarNodo(nodo) {
   // dos cintas quedan soldadas donde comparten punta: de esas, los triángulos que son de la obra y no de la otra vía. La unión de la
   // calzada (donde la obra ya va a nivel) no se recorta: queda un poco por debajo de la calzada nueva, que la tapa; las puntas de acera
   // que comparten triángulo con otra vía se hunden bajo ella
-  const union = nodo.getExtras().clave.startsWith('calzada/calzada'), due = new Map();
-  const de = i => { if (!due.has(i)) due.set(i, dentro(zona, P[i * 3], P[i * 3 + 2]) ? duena(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], clase) : null); return due.get(i); };
-  const suya = i => { const d = de(i); return !!d && obras.has(d.i); };
+  const union = nodo.getExtras().clave.startsWith('calzada/calzada'), disco = nodo.getExtras().clave.startsWith('calzada/cruces'), acera = nodo.getExtras().clave.startsWith('aceras/'), due = new Map();
+  const de = i => { if (!due.has(i)) due.set(i, dentro(zona, P[i * 3], P[i * 3 + 2]) ? duena(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], clase, disco, acera) : null); return due.get(i); };
+  const enObra = d => !!d && obras.has(d.i), cercana = i => dentro(zona, P[i * 3], P[i * 3 + 2]) ? duena(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], clase, true) : null;
+  const suya = i => enObra(de(i)) || enObra(cercana(i));
   const queda = [];
   for (let t = 0; t < idx.length; t += 3) if (!quitar[idx[t]] && (union || ![0, 1, 2].every(c => suya(idx[t + c])))) queda.push(idx[t], idx[t + 1], idx[t + 2]);
   let movidos = 0, mayor = 0;

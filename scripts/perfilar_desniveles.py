@@ -36,8 +36,9 @@ PASO = 4.0                 # m entre puntos del eje de una obra
 MURO = 0.3                 # m de grueso del muro bajo
 JUNTO, LEJOS = 10.0, 18.0  # m entre ejes: hasta JUNTO la obra va a la altura de la otra; desde LEJOS, a la suya
 suave = lambda t: t * t * (3 - 2 * t)
-ABRE = 2.5, 14.0           # m de cada borde de una vía con «se_abre» al eje de la otra: hasta ahí, a su altura; desde ahí, en su terreno
+ABRE = 4.5, 14.0           # m de cada borde de una vía con «se_abre» al eje de la otra: hasta ahí, a su altura; desde ahí, en su terreno
 RELLENO = 1.0              # m que una vía a nivel puede subir sobre su terreno para suavizar
+PICO = 0.5                 # m que el nudo de una vía de afuera puede sobresalir de la recta entre sus vecinos: más es un pico del asentado
 
 leer = lambda n: json.loads((DATOS / n).read_text(encoding='utf-8'))
 cfg = json.loads((RAIZ / f'scripts/desniveles/{ID}.json').read_text(encoding='utf-8'))
@@ -73,6 +74,7 @@ def polilinea(v, k, desde=1):
 filas = [np.array(polilinea(v, ras['k'])) for v in ras['v']]
 anchos = lambda i: np.cumsum(np.array(ras['w'][i], float).reshape(-1, 4), 0) / 10
 altos = lambda i: np.cumsum(np.array(ras['y'][i], float).reshape(-1, 4), 0) / 100
+diferencias = lambda m: np.r_[m[:1], np.diff(m, axis=0)].ravel().tolist()
 largos = lambda P: np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
 
 
@@ -162,8 +164,17 @@ def suavizar(s, piso):
     return H
 
 
+def cuerda(s, piso):
+    """Cuerda tensa del primer al último punto, por encima de `piso`: la bajada más pareja que no se mete en el terreno."""
+    h = [0]
+    for k in range(1, len(s)):
+        while len(h) > 1 and (piso[h[-1]] - piso[h[-2]]) * (s[k] - s[h[-2]]) <= (piso[k] - piso[h[-2]]) * (s[h[-1]] - s[h[-2]]): h.pop()
+        h.append(k)
+    return np.interp(s, s[h], piso[h])
+
+
 # ── vías a nivel: vuelven a su terreno y comparten cota en cada nudo ─────────────────────────────────────────
-de_obra, nivel, abre = {}, {}, set()          # abre: la que se separa en ángulo agudo de otra vía ancha
+de_obra, nivel, abre, pisa = {}, {}, set(), set()     # abre: la que se separa en ángulo agudo de otra vía ancha; pisa: igual, pero conserva su perfil suavizado
 for o, ob in enumerate(cfg['obras']):
     for a, b in zip(ob['nudos'], ob['nudos'][1:]): de_obra[fila(a, b)[0]] = o
 for v in cfg['a_nivel']:
@@ -172,6 +183,7 @@ for v in cfg['a_nivel']:
     if 'cotas_fin' in v: fijo[0 if inv else -1] = v['cotas_fin'] - MIN
     nivel[i] = [s, Y, c if v.get('se_abre') else suavizar(s, c), fijo]
     if v.get('se_abre'): abre.add(i)
+    if v.get('se_abre') or v.get('pisa'): pisa.add(i)
 clave = lambda q: (round(q[0]), round(q[1]))
 nudo = {}
 for i, (s, Y, H, fijo) in nivel.items():
@@ -182,7 +194,15 @@ for i, (s, Y, H, fijo) in nivel.items():
 for i, P in enumerate(filas):          # la vía de afuera que ya llega ahí manda: no se toca
     if i in nivel or i in de_obra: continue
     for k, q in enumerate(P):
-        if clave(q) in nudo: nudo[clave(q)].update(fijo=altos(i)[k][:2].mean(), via=i)
+        if clave(q) not in nudo: continue
+        Y = altos(i)
+        if 1 < k < len(P) - 2:         # el asentado sube el nudo a la cota de la vía más alta que llega y deja abajo los puntos de al lado
+            t = largos(P)[k - 2:k + 3] - largos(P)[k]; v = [0, 1, 3, 4]; alza = Y[k, :2].mean() - np.interp(0, t[v], Y[k - 2:k + 3, :2].mean(1)[v])
+            if alza > PICO:            # vuelve a la curva que pasa por sus cuatro vecinos
+                bien = sum(Y[k - 2 + a] * math.prod(t[b] / (t[b] - t[a]) for b in v if b != a) for a in v)
+                Y[k] = bien; ras['y'][i] = diferencias(np.round(Y * 100).astype(int))
+                print(f'  pico quitado en #{i}, x{q[0]:.0f} z{q[1]:.0f}: {alza * EXAG:.2f} m del mapa')
+        n = nudo[clave(q)]; n['fijo'] = Y[k][:2].mean(); n.setdefault('via', []).append(i)
 for i, (s, Y, H, fijo) in nivel.items():
     delta = H - Y[:, :2].mean(1)
     for e in (0, -1):
@@ -190,13 +210,25 @@ for i, (s, Y, H, fijo) in nivel.items():
         if i in abre and 'via' in q: continue
         delta = delta + dif * np.clip(1 - np.abs(s - s[e]) / 45, 0, 1)
     nivel[i][1] = Y = Y + delta[:, None]
-    if i in abre:                      # mientras se pisan, cada borde va a la altura de la otra vía; el de afuera sigue en su terreno
-        v = next(q['via'] for q in (nudo[clave(filas[i][e])] for e in (0, -1)) if 'via' in q); Q, sq, yq = LineString(filas[v]), largos(filas[v]), altos(v)[:, :2].mean(1)
-        T = rumbos(filas[i]); NA = np.c_[-T[:, 1], T[:, 0]]
-        for c, lado in enumerate((1, -1, 1, -1)):
-            pts = [Point(p) for p in filas[i] + NA * (lado * anchos(i)[:, c % 2])[:, None]]; d = np.array([Q.distance(p) for p in pts])
-            y = np.interp([Q.project(p) for p in pts], sq, yq) + (BORDILLO if c > 1 else 0)
+    if i in pisa:                      # mientras se pisan, cada borde va a la altura de la otra vía; el de afuera sigue en su terreno
+        L = LineString(filas[i]); llegan = [v for e in (0, -1) for v in nudo[clave(filas[i][e])].get('via', [])]
+        v = max(llegan, key=lambda v: L.intersection(LineString(filas[v]).buffer(ABRE[1])).length); Q, sq, Yv, Wv, Nv = LineString(filas[v]), largos(filas[v]), altos(v), anchos(v), rumbos(filas[v]) @ [[0, 1], [-1, 0]]
+        T, W = rumbos(filas[i]), anchos(i); NA = np.c_[-T[:, 1], T[:, 0]]; Y0 = Y.copy()
+        lejos = []
+        for c, lado in enumerate((1, -1)):
+            borde = filas[i] + NA * (lado * W[:, c])[:, None]; pts = [Point(p) for p in borde]; d = np.array([Q.distance(p) for p in pts])
+            en = lambda m: np.interp([Q.project(p) for p in pts], sq, m)
+            de_lado = ((borde - np.c_[en(filas[v][:, 0]), en(filas[v][:, 1])]) * np.c_[en(Nv[:, 0]), en(Nv[:, 1])]).sum(1)        # con el peralte de la otra vía
+            y = en(Yv[:, 1]) + (en(Yv[:, 0]) - en(Yv[:, 1])) * (de_lado + en(Wv[:, 1])) / (en(Wv[:, 0]) + en(Wv[:, 1]))
             Y[:, c] += (y - Y[:, c]) * (1 - suave(np.clip((d - ABRE[0]) / (ABRE[1] - ABRE[0]), 0, 1)))
+            lejos.append(d > ABRE[0])
+        if i in abre:                  # ya fuera de la calzada ajena, sube parejo hasta su otro nudo, que no se mueve
+            sale = np.flatnonzero(~(lejos[0] & lejos[1])); q = slice(sale[-1], None) if sale[0] == 0 else slice(None, sale[0] + 1)
+            for c, lado in enumerate((1, -1)):
+                piso = np.where(lejos[c], np.minimum(Y[:, c], suelo(*(filas[i] + NA * (lado * W[:, c])[:, None]).T) + EPS), Y[:, c])
+                e = -1 if sale[0] == 0 else 0; piso[e] = Y[e, c]; Y[:, c] = piso; Y[q, c] = cuerda(s[q], piso[q])
+            for f in (-.5, 0, .5): Y[:, :2] += np.maximum(0, suelo(*(filas[i] + NA * (f * W[:, 0])[:, None]).T) + EPS / 2 - Y[:, 1] - (Y[:, 0] - Y[:, 1]) * (f + 1) / 2)[:, None]
+        Y[:, 2:] += Y[:, :2] - Y0[:, :2]
     g = np.diff(nivel[i][1][:, :2].mean(1)) / np.maximum(np.diff(s), 1e-6)
     tapa = max(float((suelo(*(filas[i] + np.c_[-rumbos(filas[i])[:, 1], rumbos(filas[i])[:, 0]] * (f * anchos(i)[:, 0])[:, None]).T) - (Y[:, 1] + (Y[:, 0] - Y[:, 1]) * (f + 1) / 2)).max()) for f in (-1, -.5, 0, .5, 1))
     print(f'  a nivel #{i}: {len(s)} puntos, cotas {nivel[i][1][0, :2].mean():.2f} a {nivel[i][1][-1, :2].mean():.2f}, pendiente máx {abs(g).max() * 100:.1f} %, terreno por encima {max(0, tapa):.2f} m')
@@ -251,25 +283,24 @@ for ob in cfg['obras']:
 if VER: sys.exit()
 
 # ── salidas ──────────────────────────────────────────────────────────────────────────────────────────────────
-dif = lambda m: np.r_[m[:1], np.diff(m, axis=0)].ravel().tolist()
 def codificar(P, k):
-    q = np.c_[np.round((P[:, 0] / MLON + LON0) * k), np.round((-P[:, 1] / MLAT + LAT0) * k)].astype(int); return dif(q)
+    q = np.c_[np.round((P[:, 0] / MLON + LON0) * k), np.round((-P[:, 1] / MLAT + LAT0) * k)].astype(int); return diferencias(q)
 for i, (s, Y, H, _f) in nivel.items():
-    ras['y'][i] = dif(np.round(Y * 100).astype(int)); ras['l'][i] = 0
+    ras['y'][i] = diferencias(np.round(Y * 100).astype(int)); ras['l'][i] = 0
 for o in obras:
     ob = o['cfg']; w = ob['calzada']; borde = [w + MURO + (a + 0.15 if a else 0) for a in ob['andenes']]
     for t, (a, b) in enumerate(zip(ob['nudos'], ob['nudos'][1:])):
         i, inv = fila(a, b); q = slice(o['cortes'][t], o['cortes'][t + 1] + 1); P, y = o['P'][q], o['y'][q]; ba, bb = borde
         if inv: P, y, ba, bb = P[::-1], y[::-1], bb, ba
         ras['v'][i] = [0] + codificar(P, ras['k'])
-        ras['w'][i] = dif(np.round(np.tile([w, w, ba, bb], (len(P), 1)) * 10).astype(int))
-        ras['y'][i] = dif(np.round(np.c_[y, y, y + BORDILLO, y + BORDILLO] * 100).astype(int))
+        ras['w'][i] = diferencias(np.round(np.tile([w, w, ba, bb], (len(P), 1)) * 10).astype(int))
+        ras['y'][i] = diferencias(np.round(np.c_[y, y, y + BORDILLO, y + BORDILLO] * 100).astype(int))
         ras['l'][i] = max(1, round(float((y - suelo(*P.T)).max()) * 100))
         ras['m'][i][:2] = [1, 1]          # puente, capa 1: OSM no marca así todas las rampas, y con eso el tráfico sabe por dónde va
 (DATOS / f'rasante-{ID}.json').write_text(json.dumps(ras, separators=(',', ':')), encoding='utf-8')
 K = 10_000_000
 (DATOS / f'desniveles-{ID}.json').write_text(json.dumps({'k': K, 'filas': sorted(de_obra), 'obras': [
-    {'n': o['cfg']['nombre'], 'p': codificar(o['P'], K), 'y': dif(np.round(o['y'] * 100).astype(int)[:, None]), 'w': o['cfg']['calzada'], 'andenes': o['cfg']['andenes'],
+    {'n': o['cfg']['nombre'], 'p': codificar(o['P'], K), 'y': diferencias(np.round(o['y'] * 100).astype(int)[:, None]), 'w': o['cfg']['calzada'], 'andenes': o['cfg']['andenes'],
      'raya': o['cfg']['raya'], 'postes': o['cfg']['postes'], 'cede': o['cfg'].get('cede_a'), 'llega': bool(o['cfg'].get('llega')), 'sale': bool(o['cfg'].get('sale'))}
     for o in obras]}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(f"listo: {len(obras)} obras ({len(de_obra)} filas) y {len(nivel)} vías a nivel")

@@ -20,7 +20,7 @@ La planta sale de los datos propios (OSM). **No se midió en terreno:** las cota
 
 ## Cómo está hecho
 
-1. `scripts/desniveles/49.json`: las obras (nudos de OSM, cotas, anchos, andenes, rayas, a cuál cede el paso) y las vías a nivel que empalman. Para otro intercambio se agrega ahí; el código no cambia. Una vía con `"se_abre"` (el lazo del retorno) sale a la altura de la autopista mientras la pisa y sube después; si no, dejaba un lomo de 2 m sobre el carril.
+1. `scripts/desniveles/49.json`: las obras (nudos de OSM, cotas, anchos, andenes, rayas, a cuál cede el paso) y las vías a nivel que empalman. Para otro intercambio se agrega ahí; el código no cambia. Una vía con `"se_abre"` (el lazo del retorno) sale a la altura de la autopista mientras la pisa y sube después; si no, dejaba un lomo de 2 m sobre el carril. `"pisa"` hace lo mismo sin tensar la subida (la vía que va de la autopista al viaducto).
 2. `scripts/perfilar_desniveles.py`: aplica los perfiles a `rasante-49.json` y escribe `desniveles-49.json`. Va después de `asentar_vias_edificios.py`, que los pisa: hay que repetirlo. Luego, `binarizar_rasante_calzada.mjs` y `precalcular_cauces.mjs`.
 3. `scripts/ajustar_teselas_desniveles.mjs`: en las 5 teselas de la zona quita las cintas viejas y mueve los empalmes, sin volver a hornear el municipio. Tras un horneado completo sobra.
 4. `utils/desniveles.ts` arma en la app calzada, pintura, muros, barandas, pilas y postes (~23 mil triángulos en tres mallas), y `vias.ts` › `construirDesniveles` los registra como tablero para el tráfico, los peatones y el carro.
@@ -41,7 +41,7 @@ Sobre `91520977`, contra `efc6e69f`. Alturas en metros del mapa.
 
 ## Qué queda
 
-- Por la autopista, junto al empalme del retorno (-1279, -887), el carro se separa hasta 2,1 del asfalto (antes 1,9).
+- El desnivel del retorno con la autopista ya se corrigió: ver la última sección, con lo que queda ahí.
 - En las teselas lejanas (más de ~2,6 km) siguen las cintas viejas, hasta el próximo horneado completo.
 
 ## Franja de andén al pie del viaducto
@@ -64,3 +64,43 @@ Corregido a pedido del usuario el 2026-12-29. La calzada del viaducto se hundía
 - `utils/desniveles.ts`: junto a una calle local la obra va encima y su orilla baja hasta tocarla; el cambio de tono sigue ahora el borde recto. Siguen siendo dos tonos: son una vía principal y una local. Con las vías principales no cambia nada.
 - `ajustar_teselas_desniveles.mjs`: quita también las astillas de andén sin superficie; una se veía como un hilo sobre el asfalto. Cambia una tesela.
 - Recorridos del carro: mismas cifras que antes. Consola sin avisos. No se repitieron los medidores de huecos, invasiones y taludes.
+
+## Desnivel del retorno con la autopista
+
+![Antes a la izquierda, después a la derecha](entrada-girardota-5.jpg)
+
+Corregido el 2026-12-29. Misma cámara, sobre `dda179ab`.
+
+**Causa.** La autopista tenía un pico de un solo punto en (-1274, -888): 2,5 m del mapa por encima de sus vecinos. Lo crea `asentar_vias_edificios.py` cuando da una cota única al cruce, y el retorno quedaba clavado a esa punta. Se sumaban tres fallas menores:
+
+- Los bordes del retorno que caen sobre la autopista no se movían con él en las teselas: quedaban cerca de 1 m más altos.
+- La vía de la autopista al viaducto iba cerca de 1 m por encima de la autopista mientras la pisa.
+- Los andenes de esas vías están horneados con los de las calles locales y tampoco se movían.
+
+**Qué cambió.** Solo alturas; la planta, los anchos y las obras (viaducto y rampas) siguen iguales.
+
+- `perfilar_desniveles.py`: quita el pico del nudo; el retorno y la vía al viaducto siguen el plano de la autopista mientras la pisan, y el retorno sube luego parejo.
+- `ajustar_teselas_desniveles.mjs`: cada vértice va con la vía que pasa a su altura, y los andenes se mueven con su vía. Cambian las 5 teselas de la zona.
+
+| Separación máxima entre el carro y el asfalto, en metros del mapa | Antes | Ahora |
+|---|---|---|
+| Viaducto → retorno → autopista, en el empalme | 0,92 | 0,43 |
+| El mismo recorrido, en la bajada del retorno (-1313, -916) | 0,57 | 0,56 |
+| Recto por la autopista, en el empalme | 2,1 | menos de 0,3 |
+| El mismo recorrido, fuera del empalme (-1051, -962) | 0,52 | 0,52 |
+| Autopista en sentido contrario | 2,34 | 0,1 |
+| Retorno y seguir de largo por la autopista | 20,7 | 1,67 |
+| Autopista → lazo → viaducto → bajada | 1,37 | 0,29 |
+| Rampa → viaducto → bajada | 0,51 | 0,26 |
+| Viaducto → rampa de salida · paralela | 0,42 · 0,05 | 0,42 · 0,05 |
+| Puntos del tráfico a más de 0,4 del asfalto, de 1068 | 31 | 22 |
+
+`medir_invasiones.mjs` da lo mismo. `medir_huecos.mjs` también, salvo una décima en las esquinas de andén con calzada (77,4 % → 77,5 %). Consola sin avisos.
+
+**Qué queda.**
+
+- La bajada del retorno pasa del límite de 0,5 por 0,06. Es empinada (33 a 35 %), porque el nudo alto y la planta no se movieron, y el carro da saltos cortos.
+- Al salir del retorno y seguir de largo, el carro salta 1,67: `utils/conduccion.ts` convierte un escalón de 0,12 en velocidad hacia arriba. No se tocó.
+- El talud rojizo junto al andén se ve más ancho en el empalme: el andén bajó a su sitio y dejó de taparlo.
+- El mismo tipo de pico está en otros cruces del municipio: 654 de más de 0,8 y 359 de más de 1,5. Corregirlos pide un horneado completo.
+- Las alturas nuevas de estas tres vías son supuestas, como las demás: no se midió en terreno.
