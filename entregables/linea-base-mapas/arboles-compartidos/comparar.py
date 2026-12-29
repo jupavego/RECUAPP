@@ -18,6 +18,7 @@ if '--informe' not in sys.argv:
     from playwright.sync_api import sync_playwright  # noqa: E402
 
 VISTAS = ['3d-01-general', '3d-02-parque-catedral', '3d-04-peaje-trapiche', '3d-05-cantera', '3d-08-calle-parque']
+VISTAS_PEDIDAS = False      # con --vistas se guarda la pantalla completa de todas
 ESCENAS = ('3d-02-parque-catedral', '3d-08-calle-parque')      # además, la pantalla completa, para verla
 MEDIR = """() => { const c = window.__mapa3d, k = c.capaTeselas3d, t = k.tiles;
   const vistos = new Set(); let bytes = 0, arboles = 0, instancias = 0, huecos = 0;
@@ -83,7 +84,7 @@ def sin_modelos(ctx, puerto):
     return {'pedidos': len(pedidos), 'instancias': m['instancias'], 'huecos': m['huecos']}
 
 
-def correr(p, dist, puerto, vistas, movil, probar_fallo=False):
+def correr(p, dist, puerto, vistas, movil, probar_fallo=False, consulta=''):
     srv = t49.servir(Path(dist).resolve(), puerto)
     errores, filas, fotos = [], {}, {}
     try:
@@ -100,7 +101,7 @@ def correr(p, dist, puerto, vistas, movil, probar_fallo=False):
                 pg = ctx.new_page()
                 pg.on('console', lambda m: errores.append(m.text[:200]) if m.type == 'error' else None)
                 pg.on('pageerror', lambda e: errores.append(str(e)[:200]))
-                pg.goto(f'http://127.0.0.1:{puerto}/mapa3d?perf&ajuste=0', wait_until='domcontentloaded')
+                pg.goto(f'http://127.0.0.1:{puerto}/mapa3d?perf&ajuste=0{consulta}', wait_until='domcontentloaded')
                 assert esperar(pg, t49.ESPERAR, 300), 'no llegó a «completo»'
                 carga = pg.evaluate('() => window.__cargaMapa3d')
                 quietas(pg)
@@ -115,7 +116,7 @@ def correr(p, dist, puerto, vistas, movil, probar_fallo=False):
                     filas[v['id']] = {**pg.evaluate(MEDIR), 'quieta': quieta, 'triangulos': cu['triangulos'], 'llamadas': cu['llamadas'],
                                       'cpu_p50_ms': t49.redondea(t49.pct(cu['cpu'], .5)), 'gl_p50_ms': t49.redondea(t49.pct(cu['tot'], .5), 1)}
                     fotos[v['id']] = base64.b64decode(pg.evaluate(IMAGEN).split(',', 1)[1])
-                    if v['id'] in ESCENAS:
+                    if VISTAS_PEDIDAS or v['id'] in ESCENAS:
                         pg.wait_for_timeout(500)
                         fotos[f"escena-{v['id']}"] = pg.screenshot()
                 filas['total'] = {'completo_s': round((carga['completo'] - carga['inicio']) / 1000, 1), 'heap_gc_MB': pg.evaluate(t49.HEAP_GC), 'pico_chromium_MB': round(g.pico_mb)}
@@ -134,12 +135,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dist')
     ap.add_argument('--corrida', choices=['antes', 'control', 'despues'])
+    ap.add_argument('--carpeta', help='dónde dejar los resultados (por defecto, aquí)')
+    ap.add_argument('--vistas', help='ids de camaras.json separados por comas')
+    ap.add_argument('--consulta', default='', help='parámetros extra de la página, p. ej. &arbolmedio=0')
     ap.add_argument('--movil', action='store_true')
     ap.add_argument('--informe', action='store_true')
     a = ap.parse_args()
     suf = '-movil' if a.movil else ''
-    carpeta, datos = AQUI / f'capturas{suf}', AQUI / f'comparacion{suf}.json'
-    carpeta.mkdir(exist_ok=True)
+    global VISTAS, VISTAS_PEDIDAS
+    if a.vistas:
+        VISTAS, VISTAS_PEDIDAS = a.vistas.split(','), True
+    base = Path(a.carpeta).resolve() if a.carpeta else AQUI
+    carpeta, datos = base / f'capturas{suf}', base / f'comparacion{suf}.json'
+    carpeta.mkdir(parents=True, exist_ok=True)
     if a.informe:
         return informe(carpeta, datos)
     cfg = json.loads((t49.RAIZ / 'scripts/linea_base/camaras.json').read_text(encoding='utf-8'))
@@ -147,7 +155,7 @@ def main():
         sys.exit(2)
     t0 = time.time()
     with sync_playwright() as p:
-        r, fotos = correr(p, a.dist, 4361, t49.cadena_vistas(cfg, VISTAS), a.movil, a.corrida == 'despues' and not a.movil)
+        r, fotos = correr(p, a.dist, 4361, t49.cadena_vistas(cfg, VISTAS), a.movil, a.corrida == 'despues' and not a.movil, a.consulta)
     if r['abortado'] or not all(f.get('quieta', True) for f in r['filas'].values()):
         sys.exit('corrida incompleta (poca memoria o teselas pendientes): no se guarda')
     for v, png in fotos.items():

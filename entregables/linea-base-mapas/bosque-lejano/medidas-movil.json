@@ -1,0 +1,108 @@
+{
+ "al_abrir": {
+  "antes": {
+   "bajadoMB": 1.06,
+   "geometriaMB": 5.5,
+   "instancias": 10537,
+   "huecos": 0
+  },
+  "despues": {
+   "bajadoMB": 1.53,
+   "geometriaMB": 10.7,
+   "instancias": 82559,
+   "huecos": 0
+  }
+ },
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "general": {
+  "antes": {
+   "gpu_ms": 7.1,
+   "rondas": [
+    6.9,
+    7.5,
+    7.8,
+    7.2,
+    7.0,
+    7.0
+   ],
+   "triangulos": 940428,
+   "llamadas": 118,
+   "bajadoMB": 1.06
+  },
+  "despues": {
+   "gpu_ms": 7.6,
+   "rondas": [
+    7.4,
+    7.35,
+    7.75,
+    7.5,
+    8.75,
+    7.7
+   ],
+   "triangulos": 1511456,
+   "llamadas": 124,
+   "bajadoMB": 1.53
+  }
+ },
+ "ladera-oriental": {
+  "antes": {
+   "gpu_ms": 8.075,
+   "rondas": [
+    7.85,
+    7.85,
+    8.1,
+    8.5,
+    8.35,
+    8.05
+   ],
+   "triangulos": 1687796,
+   "llamadas": 133,
+   "bajadoMB": 2.81
+  },
+  "despues": {
+   "gpu_ms": 5.625,
+   "rondas": [
+    5.4,
+    5.4,
+    5.85,
+    6.75,
+    5.2,
+    6.05
+   ],
+   "triangulos": 779607,
+   "llamadas": 134,
+   "bajadoMB": 3.76
+  }
+ },
+ "ladera-occidental": {
+  "antes": {
+   "gpu_ms": 6.875,
+   "rondas": [
+    6.85,
+    6.85,
+    7.15,
+    6.85,
+    6.9,
+    7.75
+   ],
+   "triangulos": 1268142,
+   "llamadas": 137,
+   "bajadoMB": 3.8
+  },
+  "despues": {
+   "gpu_ms": 5.45,
+   "rondas": [
+    5.45,
+    5.7,
+    5.45,
+    5.0,
+    5.55,
+    5.4
+   ],
+   "triangulos": 675895,
+   "llamadas": 138,
+   "bajadoMB": 4.76
+  }
+ },
+ "errores": []
+}

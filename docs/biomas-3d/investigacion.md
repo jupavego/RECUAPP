@@ -26,6 +26,15 @@ Son totales de todo el municipio, no lo que dibuja una vista.
 - **La media distancia es cara.** En el nivel 2 cada árbol lleva unos 163 triángulos; en el nivel 1, unos 20.
 - **Las posiciones casi no pesan.** Generarlas en la GPU ahorraría como mucho 2,3 MB en el nivel 4.
 
+## Estado al 29 de diciembre de 2026
+
+- **Paso 1, hecho:** un solo `arboles.glb`; las teselas bajan de 227 a 144 MB (`entregables/linea-base-mapas/arboles-compartidos`).
+- **Paso 2, hecho:** árbol intermedio de 35 a 80 triángulos (`entregables/linea-base-mapas/arbol-intermedio`).
+- **Añadido:** bosque completo de lejos, 82.559 árboles en vez de 10.537 (`entregables/linea-base-mapas/bosque-lejano`). Hace innecesario por ahora el paso 4.
+- **Pendientes:** paso 3 (biomas como datos) y paso 5 (impostores).
+
+Las cifras de «Qué hay hoy» son de antes de estos cambios.
+
 ## Qué hacer, en orden
 
 1. **Un solo juego de modelos de árbol para todas las teselas.** La tesela guarda qué modelo usa y dónde va cada árbol; la app pone la geometría compartida

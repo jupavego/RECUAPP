@@ -1,4 +1,4 @@
-// T44 · Vista lejana agrupada (HLOD), fase F9. Se corre DESPUÉS de scripts/hornear_teselas.mjs (T41).
+// T44 · Vista lejana agrupada (HLOD), fase F9. Se corre DESPUÉS de scripts/bosque_lejano.mjs.
 //
 // Problema: el nivel 1 del tileset son 20 teselas de 4 km con ~20 primitivas cada una (una por material de vía, una de techos,
 // ocho de árboles…): la vista general dibuja ~400 mallas, una llamada de dibujo cada una, aunque en pantalla casi todo mide
@@ -6,7 +6,7 @@
 //
 // Qué hace: agrupa las 20 teselas del nivel 1 en UNA tesela raíz (n0-0-0.<huella>.glb) con una primitiva por material y por
 // modelo de árbol (≈ 24 en total). Es el paso «cada nivel lejano une su tesela en una malla»: sin perder nada de lo que el
-// nivel 1 ya trae (cintas ya simplificadas a 8 m, construcciones como techo, 1 de cada 8 árboles), solo que todo el municipio
+// nivel 1 ya trae (cintas ya simplificadas a 8 m, construcciones como techo, todos los árboles con copa ligera), solo que todo el municipio
 // en un único archivo y en ≈ 24 llamadas. El cargador usa esa raíz cuando la cámara está lejos (error en pantalla del raíz
 // por debajo del umbral) y baja al nivel 1 y siguientes al acercarse.
 //

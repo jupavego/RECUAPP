@@ -206,11 +206,15 @@ export class CapaTeselas3d {
       const cargador = new GLTFLoader();
       cargador.setMeshoptDecoder(MeshoptDecoder);
       const { scene } = await cargador.loadAsync(urlDatos(CARPETA + MODELOS_ARBOLES));
-      const modelos = new Map<string, THREE.BufferGeometry>();
+      const modelos = new Map<string, THREE.BufferGeometry>(), intermedios = new Map<string, THREE.BufferGeometry>();
       scene.traverse(o => {
-        const m = o as THREE.Mesh, id = (m.userData as { modelo?: string }).modelo;
-        if (m.isMesh && id) modelos.set(id, m.geometry);
+        const m = o as THREE.Mesh, { modelo, sustituye } = m.userData as { modelo?: string; sustituye?: string };
+        if (!m.isMesh || !modelo) return;
+        if (sustituye) intermedios.set(sustituye, m.geometry);
+        else modelos.set(modelo, m.geometry);
       });
+      // a media distancia, los de scripts/arbol_intermedio.mjs en lugar de la versión media; con ?arbolmedio=0, la de antes
+      if (new URLSearchParams(location.search).get('arbolmedio') !== '0') for (const [id, g] of intermedios) modelos.set(id, g);
       if (!this.tiles) { for (const g of modelos.values()) g.dispose(); return; }     // se salió del mapa entretanto
       this.modelosArboles = modelos;
       for (const im of this.sinModelo) this.ponerModelo(im);
