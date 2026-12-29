@@ -100,7 +100,7 @@ Corregido el 2026-12-29. Misma cámara, sobre `dda179ab`.
 **Qué queda.**
 
 - La bajada del retorno pasa del límite de 0,5 por 0,06. Es empinada (33 a 35 %), porque el nudo alto y la planta no se movieron, y el carro da saltos cortos.
-- Al salir del retorno y seguir de largo, el carro salta 1,67: `utils/conduccion.ts` convierte un escalón de 0,12 en velocidad hacia arriba. No se tocó.
+- Al salir del retorno y seguir de largo, el carro saltaba 1,67. Corregido después en la conducción: ahora 0,44 ([carro-sin-saltos.md](carro-sin-saltos.md)).
 - El talud rojizo junto al andén se ve más ancho en el empalme: el andén bajó a su sitio y dejó de taparlo.
 - El mismo tipo de pico está en otros cruces del municipio: 654 de más de 0,8 y 359 de más de 1,5. Corregirlos pide un horneado completo.
 - Las alturas nuevas de estas tres vías son supuestas, como las demás: no se midió en terreno.
