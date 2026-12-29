@@ -1,0 +1,93 @@
+{
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x00001380) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "3d-05-cantera": {
+  "antes": {
+   "mediana_ms": 27.4,
+   "rondas": [
+    27.4,
+    28.3,
+    27.4,
+    27.7,
+    27.9,
+    27,
+    25.1,
+    27.2
+   ],
+   "triangulos": 3454638
+  },
+  "despues": {
+   "mediana_ms": 25.6,
+   "rondas": [
+    25.7,
+    25.5,
+    25.6,
+    24.9,
+    25.5,
+    25.7,
+    25.7,
+    25.6
+   ],
+   "triangulos": 2016605
+  }
+ },
+ "3d-08-calle-parque": {
+  "antes": {
+   "mediana_ms": 40.400000000000006,
+   "rondas": [
+    40.2,
+    40.6,
+    41,
+    39.1,
+    40.8,
+    39.9,
+    40.8,
+    39.4
+   ],
+   "triangulos": 5701977
+  },
+  "despues": {
+   "mediana_ms": 40.849999999999994,
+   "rondas": [
+    41.3,
+    41.3,
+    42,
+    40.8,
+    39.8,
+    40.1,
+    40.8,
+    40.9
+   ],
+   "triangulos": 3841476
+  }
+ },
+ "3d-02-parque-catedral": {
+  "antes": {
+   "mediana_ms": 33.0,
+   "rondas": [
+    31.9,
+    33,
+    33,
+    33,
+    34,
+    33.8,
+    30.3,
+    33.4
+   ],
+   "triangulos": 2678540
+  },
+  "despues": {
+   "mediana_ms": 34.05,
+   "rondas": [
+    33.8,
+    34,
+    33.6,
+    34.4,
+    34.1,
+    33.8,
+    34.3,
+    34.4
+   ],
+   "triangulos": 2397862
+  }
+ }
+}

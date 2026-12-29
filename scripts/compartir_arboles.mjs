@@ -1,5 +1,5 @@
 // Un solo juego de modelos de árbol para todo el tileset. Se corre AL FINAL: hornear_teselas.mjs (T41) → hornear_hlod.mjs
-// (T44) → este.
+// (T44) → este. Después, arbol_intermedio.mjs, que añade a arboles.glb los modelos de media distancia (aquí se quitan).
 //
 // Problema: cada tesela llevaba dentro los modelos de sus árboles. En las hojas eran 64,9 de 164,5 MB, copias de los mismos
 // 96 KB (docs/biomas-3d/investigacion.md): se bajaban y se subían a la GPU una vez por tesela.
