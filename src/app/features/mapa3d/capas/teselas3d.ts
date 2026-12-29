@@ -70,6 +70,8 @@ export interface CifrasTeselas {
 
 /** Carpeta del tileset del municipio (scripts/hornear_teselas.mjs). */
 const CARPETA = 'data/mapa3d/teselas/';
+/** Los modelos de árbol, una sola vez para todas las teselas (scripts/compartir_arboles.mjs). */
+const MODELOS_ARBOLES = 'arboles.glb';
 
 /** Cierra los bordes de calzadas y andenes con bordillo, canto y talud (utils/faldones.ts). ?faldones=0 los apaga. */
 const CON_FALDONES = typeof location !== 'undefined' && new URLSearchParams(location.search).get('faldones') !== '0';
@@ -93,6 +95,11 @@ export class CapaTeselas3d {
   private tiles: import('3d-tiles-renderer/three').TilesRenderer | null = null;
   /** material de la app por firma de su descripción (compartido entre teselas: nunca lo libera el cargador) */
   private readonly materiales = new Map<string, THREE.Material>();
+  /** geometría de cada modelo de árbol por su id, compartida entre teselas (null: aún no llega; nunca la libera el cargador) */
+  private modelosArboles: Map<string, THREE.BufferGeometry> | null = null;
+  private pidiendoModelos = false;
+  /** árboles de teselas que llegaron antes que los modelos */
+  private readonly sinModelo = new Set<THREE.InstancedMesh>();
   /** mallas que proyectan sombra solo de cerca, como hoy (ambiente.ts › actualizarSombras) */
   private readonly sombraDeCerca = new Set<THREE.Mesh>();
   /** mallas de construcciones de las teselas cargadas: su índice se filtra por el año */
@@ -183,7 +190,52 @@ export class CapaTeselas3d {
     window.addEventListener('online', this.alVolverLaRed);
     this.c.enCapa('teselas 3d/municipio', tiles.group);
     this.tiles = tiles;
+    void this.pedirModelos();
     this.pedirCuadro();
+  }
+
+  /** Los modelos de árbol. Las teselas no los esperan: si llegan antes, sus árboles aparecen en cuanto estén los modelos. */
+  private async pedirModelos(): Promise<void> {
+    if (this.modelosArboles || this.pidiendoModelos) return;
+    this.pidiendoModelos = true;
+    try {
+      const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
+        import('three/examples/jsm/loaders/GLTFLoader.js'),
+        import('three/examples/jsm/libs/meshopt_decoder.module.js'),
+      ]);
+      const cargador = new GLTFLoader();
+      cargador.setMeshoptDecoder(MeshoptDecoder);
+      const { scene } = await cargador.loadAsync(urlDatos(CARPETA + MODELOS_ARBOLES));
+      const modelos = new Map<string, THREE.BufferGeometry>();
+      scene.traverse(o => {
+        const m = o as THREE.Mesh, id = (m.userData as { modelo?: string }).modelo;
+        if (m.isMesh && id) modelos.set(id, m.geometry);
+      });
+      if (!this.tiles) { for (const g of modelos.values()) g.dispose(); return; }     // se salió del mapa entretanto
+      this.modelosArboles = modelos;
+      for (const im of this.sinModelo) this.ponerModelo(im);
+      this.sinModelo.clear();
+      this.pedirCuadro();
+    } catch {
+      if (this.tiles) this.programarReintento();
+    } finally {
+      this.pidiendoModelos = false;
+    }
+  }
+
+  /**
+   * Cambia el triángulo sin área con que llega el árbol por la geometría compartida de su modelo. El cargador ya anotó el
+   * triángulo como lo que tiene que liberar con la tesela, así que la compartida sigue viva al soltarla.
+   */
+  private ponerModelo(im: THREE.InstancedMesh): void {
+    const id = (im.userData as { modelo?: string }).modelo;
+    if (!id) return;
+    if (!this.modelosArboles) { this.sinModelo.add(im); return; }
+    const g = this.modelosArboles.get(id);
+    if (!g) { console.warn(`[teselas3d] falta el modelo de árbol ${id}: hay que correr scripts/compartir_arboles.mjs`); return; }
+    im.geometry = g;
+    im.boundingSphere = null;     // se calculan de nuevo con el modelo
+    im.boundingBox = null;
   }
 
   private programarReintento(): void {
@@ -197,6 +249,7 @@ export class CapaTeselas3d {
     window.clearTimeout(this.reintento);
     this.reintento = 0;
     if (!this.tiles) return;
+    void this.pedirModelos();
     // las fallidas siguen en la caché, y lo que está en la caché no se vuelve a pedir: hay que sacarlas
     for (const t of this.fallidas) this.tiles.lruCache.remove(t);
     this.fallidas.clear();
@@ -484,6 +537,7 @@ export class CapaTeselas3d {
         this.corregirNormales(m);
       }
       const im = m as THREE.InstancedMesh;
+      if (im.isInstancedMesh) this.ponerModelo(im);
       if (im.isInstancedMesh && im.instanceColor && im.instanceColor.itemSize !== 3) {
         // los colores de las instancias llegan en RGBA de 8 bits (alineados a 4 bytes): el sombreador de three los lee como RGB
         const c = im.instanceColor, n = im.count, rgb = new Float32Array(n * 3);
@@ -512,7 +566,7 @@ export class CapaTeselas3d {
       this.conRasgo.delete(o as THREE.Mesh);
       this.equipMallas.delete(o as THREE.Mesh);
       const im = o as THREE.InstancedMesh;
-      if (im.isInstancedMesh) im.dispose();
+      if (im.isInstancedMesh) { im.dispose(); this.sinModelo.delete(im); }
       const ud = o.userData as { indiceCompleto?: unknown; rasgos?: unknown };
       ud.indiceCompleto = undefined;
       ud.rasgos = undefined;
@@ -585,7 +639,7 @@ export class CapaTeselas3d {
         vistas.add(k);
         bytes += k.array.byteLength;
       }
-      if (geo.index) bytes += geo.index.array.byteLength;
+      if (geo.index && !vistas.has(geo.index)) { vistas.add(geo.index); bytes += geo.index.array.byteLength; }
       if (im.isInstancedMesh) bytes += im.instanceMatrix.array.byteLength + (im.instanceColor?.array.byteLength ?? 0);
     });
     const recursos = (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).filter(r => r.name.includes('/' + CARPETA));
@@ -605,6 +659,9 @@ export class CapaTeselas3d {
     this.matBordillo?.dispose();
     this.tiles?.dispose();
     this.tiles = null;
+    for (const g of this.modelosArboles?.values() ?? []) g.dispose();
+    this.modelosArboles = null;
+    this.sinModelo.clear();
     this.sombraDeCerca.clear();
     this.conRasgo.clear();
     this.deCerca.clear();
