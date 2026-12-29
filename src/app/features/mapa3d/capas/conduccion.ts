@@ -255,8 +255,9 @@ export class CapaConduccion {
     }
     // sobre el tablero no hay edificios: el círculo que envuelve a un vecino alcanza a pisarlo y dejaría el carro trabado
     if (t && t.d <= t.media && p.y > t.y - 1) return false;
-    // los predios del catastro a veces se montan sobre la calzada: mientras el carro va por el asfalto solo cuenta lo que lo roza
-    const enAsfalto = (this.c.holguraConduccion?.(p.x, p.z)[0] ?? 1) < -1.5;
+    // los predios del catastro a veces se montan sobre la calzada: mientras va por la calzada solo cuenta lo que lo roza
+    // (hasta su borde: pedir 1,5 m más adentro dejaba por fuera las calles angostas del casco, donde rebotaba yendo por el eje)
+    const enCalzada = (this.c.holguraConduccion?.(p.x, p.z)[0] ?? 1) < 0;
     const cx = Math.floor((p.x + this.c.ancho / 2) / TESELA), cz = Math.floor((p.z + this.c.alto / 2) / TESELA);
     for (let a = -1; a <= 1; a++) {
       for (let b = -1; b <= 1; b++) {
@@ -273,8 +274,8 @@ export class CapaConduccion {
             const px = ax + sx * t, pz = az + sz * t, d = Math.hypot(p.x - px, p.z - pz);
             if (d < minD) { minD = d; qx = px; qz = pz; }
           }
-          const rad = enAsfalto ? r * 0.4 : r;
-          if (enAsfalto ? dentro || minD >= rad : !dentro && minD >= rad) continue;
+          const rad = enCalzada ? r * 0.4 : r;
+          if (enCalzada ? dentro || minD >= rad : !dentro && minD >= rad) continue;
           const ux = dentro ? qx - p.x : p.x - qx, uz = dentro ? qz - p.z : p.z - qz, ul = Math.hypot(ux, uz);
           if (ul < 1e-6) { p.x = qx + rad; } else { p.x = qx + ux / ul * rad; p.z = qz + uz / ul * rad; }
           choco = true;
@@ -282,13 +283,13 @@ export class CapaConduccion {
       }
     }
     // equipamientos y fábricas: contra su planta real. El círculo que envuelve al que no la tiene pisa a veces la calle de al lado,
-    // donde no hay edificio (el de la catedral cerraba la suya): desde el asfalto no cuenta. Al avión le estorban como siempre
+    // donde no hay edificio (el de la catedral cerraba la suya): desde la calzada no cuenta. Al avión le estorban como siempre
     const carro = this.c.vehiculo() === 'carro';
-    const otros = [...this.c.cajasEquip.map(e => ({ ...e, planta: carro ? e.planta : undefined, top: e.top + (this.c.alzado[e.id] ?? 0) })), ...this.c.fabricas.map(f => ({ x: f.x, z: f.z, r: f.r, top: Infinity, planta: undefined, sobreVia: false }))];
+    const otros = [...this.c.cajasEquip.map(e => ({ ...e, r: carro ? e.nucleo ?? e.r : e.r, planta: carro ? e.planta : undefined, top: e.top + (this.c.alzado[e.id] ?? 0) })), ...this.c.fabricas.map(f => ({ x: f.x, z: f.z, r: f.r, top: Infinity, planta: undefined, sobreVia: false }))];
     for (const e of otros) {
       if (p.y >= e.top - 0.5 || Math.hypot(p.x - e.x, p.z - e.z) >= Math.max(e.r, e.planta ? Math.hypot(e.planta.ancho, e.planta.fondo) / 2 : 0) + r) continue;
-      if (carro && (e.sobreVia || (enAsfalto && !e.planta))) continue;
-      const s = salidaDe(e, p.x, p.z), rad = carro && enAsfalto ? r * 0.4 : r;
+      if (carro && (e.sobreVia || (enCalzada && !e.planta))) continue;
+      const s = salidaDe(e, p.x, p.z), rad = carro && enCalzada ? r * 0.4 : r;
       if (s.d >= rad) continue;
       p.x += s.ux * (rad - s.d);
       p.z += s.uz * (rad - s.d);

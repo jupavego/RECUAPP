@@ -18,7 +18,8 @@ function conducir(suelo, { kmh, fps, hasta = 300, obstaculo }) {
   let alto = 0, bajo = 0, volo = false, pasos = 0, lento = kmh;
   while (c.posicion.z < hasta && !c.cayo && pasos++ < 60 * fps) {
     c.teclas.clear();
-    if (c.velocidad < kmh / 3.6) { c.teclas.add('KeyW'); if (kmh > 162) c.teclas.add('ShiftLeft'); }
+    if (kmh > 162) c.teclas.add('ShiftLeft');
+    if (c.velocidad < kmh / 3.6) c.teclas.add('KeyW');
     c.actualizar(1 / fps);
     lento = Math.min(lento, c.kmh);
     if (c.posicion.z < 20) continue;
@@ -76,6 +77,54 @@ test('contra un edificio rebota y pierde la velocidad', () => {
   const muro = (p, radio) => p.z > 100 - radio ? (p.z = 100 - radio, true) : false;
   const q = conducir(() => 0, { kmh: 50, fps: 60, obstaculo: muro });
   assert.ok(!q.llega && !q.volo && q.lento < 16, JSON.stringify(q));
+});
+
+test('si solo roza una esquina, resbala y sigue; más metido, rebota', () => cada((m, n) => {
+  // esquina en (x, 100): el carro va por x = 0 y choca a 1,2 m
+  const esquina = x => p => {
+    const dx = p.x - x, dz = p.z - 100, d = Math.hypot(dx, dz);
+    if (d >= 1.2) return false;
+    p.x = x + dx / d * 1.2; p.z = 100 + dz / d * 1.2;
+    return true;
+  };
+  const roce = conducir(() => 0, { ...m, obstaculo: esquina(1) });
+  assert.ok(roce.llega && roce.lento > m.kmh * 0.6, `${n}: ${JSON.stringify(roce)}`);
+  if (m.kmh === 50) assert.ok(conducir(() => 0, { ...m, hasta: 150, obstaculo: esquina(0.2) }).lento < 16, n);
+}));
+
+test('contra un muro en ángulo: a 20° resbala, a 70° rebota', () => {
+  for (const fps of [60, 30]) for (const [grados, sigue] of [[20, true], [70, false]]) {
+    const a = grados * Math.PI / 180, nx = -Math.cos(a), nz = -Math.sin(a);     // muro inclinado `a` respecto al avance, por (0, 100)
+    const muro = (p, radio) => {
+      const d = p.x * nx + (p.z - 100) * nz;
+      if (d >= radio) return false;
+      p.x += nx * (radio - d); p.z += nz * (radio - d);
+      return true;
+    };
+    const q = conducir(() => 0, { kmh: 50, fps, hasta: 130, obstaculo: muro });
+    assert.equal(q.lento > 16, sigue, `${grados}° a ${fps}: ${JSON.stringify(q)}`);
+    if (sigue) assert.ok(q.llega);
+  }
+});
+
+test('si un muro lo saca varios metros ladera arriba, no sale volando', () => {
+  for (const fps of [60, 30]) {
+    // ladera del 60 % hacia +x; en z = 100 un edificio lo saca 6 m de lado, y luego lo sigue rozando
+    const c = new Conduccion((x) => 0.6 * x, p => {
+      const borde = p.z > 100 ? 6 + (p.z - 100) * 0.3 : -Infinity;
+      return p.x < borde ? (p.x = borde, true) : false;
+    });
+    c.aparecer(0, 0, 0);
+    c.velocidad = 14;
+    let alto = 0;
+    for (let i = 0; i < 12 * fps; i++) {
+      c.teclas.clear();
+      if (c.velocidad < 14) c.teclas.add('KeyW');
+      c.actualizar(1 / fps);
+      if (c.posicion.z > 20) alto = Math.max(alto, c.altura - 0.6 * c.posicion.x);
+    }
+    assert.ok(c.posicion.z > 110 && alto < 0.5, `${fps}: ${alto} en ${c.posicion.z}`);
+  }
 });
 
 test('se choca contra la planta girada del edificio, no contra el círculo que la envuelve', () => {

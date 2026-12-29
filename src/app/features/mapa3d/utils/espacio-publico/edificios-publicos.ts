@@ -41,6 +41,8 @@ export interface CajaEquipamiento {
   x: number; z: number; r: number; top: number; id: number;
   /** la losa del edificio, cuando se sabe su giro: contra ella choca el carro (el círculo alcanza a pisar la calle) */
   planta?: Planta;
+  /** sin su giro: radio (m) del círculo que cabe dentro de la losa, donde seguro hay edificio */
+  nucleo?: number;
   /** va encima de la vía (un peaje): el carro pasa */
   sobreVia?: boolean;
 }
@@ -208,7 +210,7 @@ export class EdificiosPublicos implements EspacioPublico<SitioEquipamiento[], Da
     const { losa, sobreVia } = q.datos.modelo;
     this.cajas.push({
       x: q.x, z: q.z, r: q.r, top: parteSuelta ? cima : base + alto, id, sobreVia,
-      ...(losa && q.yaw !== undefined ? { planta: { ancho: losa[0], fondo: losa[1], yaw: q.yaw } } : {}),
+      ...(losa && q.yaw !== undefined ? { planta: { ancho: losa[0], fondo: losa[1], yaw: q.yaw } } : losa ? { nucleo: Math.min(...losa) / 2 } : {}),
     });
     const color = CATEGORIA.get(q.datos.p.c)?.color ?? '#ffffff';
     items.push(q.pin && parteSuelta ? { x: q.x, y: b, z: q.z, radio: q.r + 2, alto: q.pin.alto * 1.15 + 4, color }

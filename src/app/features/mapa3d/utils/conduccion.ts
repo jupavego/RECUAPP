@@ -19,6 +19,9 @@ export type FuncionObstaculo = (p: THREE.Vector3, radio: number) => boolean;
 
 /** Radio con el que el carro choca contra edificios y equipamientos (m del mundo). */
 const RADIO_CHOQUE = 3;
+/** Desde este coseno (45°) el golpe es de frente y rebota; por debajo el carro resbala junto al muro y pierde velocidad según ROCE (1/s). */
+const FRONTAL = 0.7;
+const ROCE = 3;
 
 /**
  * Suspensión: mientras el carro se separa menos de esto (m) sigue apoyado, y los muelles lo devuelven al suelo con este tirón extra (m/s²).
@@ -34,7 +37,7 @@ const MUESTRAS = 5;
 
 /**
  * Carro de conducción libre: va sobre la calzada (el suelo que recibe ya la incluye), choca contra edificios y equipamientos
- * (rebota y pierde velocidad), sigue el relieve mientras haya terreno, sale disparado por las crestas y, si se sale del mapa
+ * (de frente rebota y pierde velocidad; de refilón resbala), sigue el relieve mientras haya terreno, sale disparado por las crestas y, si se sale del mapa
  * o se despeña, cae al vacío. Árboles y agua no estorban.
  */
 export class Conduccion {
@@ -131,12 +134,23 @@ export class Conduccion {
     const x0 = this.pos.x, y0 = this.pos.y, z0 = this.pos.z;
     this.pos.x += dx;
     this.pos.z += dz;
+    const x1 = this.pos.x, z1 = this.pos.z;
     if (this.obstaculo?.(this.pos, RADIO_CHOQUE)) {
-      // choque: rebota un poco y pierde casi toda la velocidad
-      if (Math.abs(this.velocidad) > 4) this.velocidad *= -0.3; else this.velocidad = 0;
+      // cuánto se opone el muro al avance: 1 de frente, 0 si solo lo roza
+      const ex = this.pos.x - x1, ez = this.pos.z - z1, l = Math.hypot(ex, ez) * Math.hypot(dx, dz);
+      const frontal = l > 0 ? -(ex * dx + ez * dz) / l : 0;
+      if (frontal > FRONTAL) {
+        // choque: rebota un poco y pierde casi toda la velocidad
+        if (Math.abs(this.velocidad) > 4) this.velocidad *= -0.3; else this.velocidad = 0;
+      } else this.velocidad *= Math.exp(-ROCE * Math.max(0, frontal) * dt);      // de refilón: resbala junto al muro
     }
     const g = this.suelo(this.pos.x, this.pos.z);
-    const avance = Math.hypot(this.pos.x - x0, this.pos.z - z0) / Math.max(dt, 1e-4);
+    // el empujón de un muro puede moverlo varios metros en un fotograma: no es avance, y ladera arriba lo lanzaba por los aires
+    if (Math.hypot(this.pos.x - x1, this.pos.z - z1) > 0.5) {
+      this.pendientes.length = 0;
+      this.muestra.set(this.pos.x, g, this.pos.z);
+    }
+    const avance = Math.min(Math.abs(this.velocidad), Math.hypot(this.pos.x - x0, this.pos.z - z0) / Math.max(dt, 1e-4));
     const vRampa = Math.min(60, Math.max(-60, this.rampa(g) * avance));      // lo que sube o baja por segundo siguiendo la rampa
 
     if (this.enSuelo) {
