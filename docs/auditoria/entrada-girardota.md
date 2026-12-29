@@ -20,7 +20,27 @@ La planta sale de los datos propios (OSM). **No se midió en terreno:** las cota
 
 ## Cómo está hecho
 
-1. `scripts/desniveles/49.json`: las obras (nudos de OSM, cotas, anchos, andenes, rayas, a cuál cede el paso) y las vías a nivel que empalman. Para otro intercambio se agrega ahí; el código no cambia.
+1. `scripts/desniveles/49.json`: las obras (nudos de OSM, cotas, anchos, andenes, rayas, a cuál cede el paso) y las vías a nivel que empalman. Para otro intercambio se agrega ahí; el código no cambia. Una vía con `"se_abre"` (el lazo del retorno) sale a la altura de la autopista mientras la pisa y sube después; si no, dejaba un lomo de 2 m sobre el carril.
 2. `scripts/perfilar_desniveles.py`: aplica los perfiles a `rasante-49.json` y escribe `desniveles-49.json`. Va después de `asentar_vias_edificios.py`, que los pisa: hay que repetirlo. Luego, `binarizar_rasante_calzada.mjs` y `precalcular_cauces.mjs`.
 3. `scripts/ajustar_teselas_desniveles.mjs`: en las 5 teselas de la zona quita las cintas viejas y mueve los empalmes, sin volver a hornear el municipio. Tras un horneado completo sobra.
 4. `utils/desniveles.ts` arma en la app calzada, pintura, muros, barandas, pilas y postes (~23 mil triángulos en tres mallas), y `vias.ts` › `construirDesniveles` los registra como tablero para el tráfico, los peatones y el carro.
+
+## Qué se comprobó
+
+Sobre `91520977`, contra `efc6e69f`. Alturas en metros del mapa.
+
+| Prueba | Antes | Ahora |
+|---|---|---|
+| Carro: rampa → viaducto → bajada | llega, hasta 28 sobre la calzada | llega, a 0,5 o menos |
+| Carro: autopista → lazo → viaducto → bajada | llega, volando hasta 57 | llega; 1,4 solo al aparecer |
+| Carro: viaducto → retorno → autopista | llega, volando hasta 54 | llega; hasta 0,9 en el empalme con la autopista |
+| Carro: viaducto → rampa de salida | llega, volando hasta 57 | llega, a 0,4 o menos |
+| Huecos visibles andén-calzada · andén-terreno · calzada-terreno | 1 % · 7,9 % · 21,2 % | 1,1 % · 7,9 % · 21,2 % |
+| Construcciones · equipamientos · árboles sobre la calzada | 1 · 5 · 0 | 1 · 5 · 0 |
+| Fachadas tapadas por taludes (de ellas, a la calle) | 3269 (9) | 3270 (9) |
+
+## Qué queda
+
+- Al pie del viaducto, una franja de andén cruza la calzada en diagonal. Ya estaba; falta decidir si se quita.
+- Por la autopista, junto al empalme del retorno (-1279, -887), el carro se separa hasta 2,1 del asfalto (antes 1,9).
+- En las teselas lejanas (más de ~2,6 km) siguen las cintas viejas, hasta el próximo horneado completo.
