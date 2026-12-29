@@ -22,7 +22,7 @@ La planta sale de los datos propios (OSM). **No se midió en terreno:** las cota
 
 1. `scripts/desniveles/49.json`: las obras (nudos de OSM, cotas, anchos, andenes, rayas, a cuál cede el paso) y las vías a nivel que empalman. Para otro intercambio se agrega ahí; el código no cambia. Una vía con `"se_abre"` (el lazo del retorno) sale a la altura de la autopista mientras la pisa y sube después; si no, dejaba un lomo de 2 m sobre el carril. `"pisa"` hace lo mismo sin tensar la subida (la vía que va de la autopista al viaducto).
 2. `scripts/perfilar_desniveles.py`: aplica los perfiles a `rasante-49.json` y escribe `desniveles-49.json`. Va después de `asentar_vias_edificios.py`, que los pisa: hay que repetirlo. Luego, `binarizar_rasante_calzada.mjs` y `precalcular_cauces.mjs`.
-3. `scripts/ajustar_teselas_desniveles.mjs`: en las 5 teselas de la zona quita las cintas viejas y mueve los empalmes, sin volver a hornear el municipio. Tras un horneado completo sobra.
+3. `scripts/ajustar_teselas_desniveles.mjs`: en las 5 teselas de la zona quita las cintas viejas y mueve los empalmes, sin volver a hornear el municipio. Tras un horneado completo sobra. Las lejanas llevan una segunda pasada con `--lejos`.
 4. `utils/desniveles.ts` arma en la app calzada, pintura, muros, barandas, pilas y postes (~23 mil triángulos en tres mallas), y `vias.ts` › `construirDesniveles` los registra como tablero para el tráfico, los peatones y el carro.
 
 ## Qué se comprobó
@@ -42,7 +42,7 @@ Sobre `91520977`, contra `efc6e69f`. Alturas en metros del mapa.
 ## Qué queda
 
 - El desnivel del retorno con la autopista ya se corrigió: ver la última sección, con lo que queda ahí.
-- En las teselas lejanas (más de ~2,6 km) siguen las cintas viejas, hasta el próximo horneado completo.
+- Las teselas lejanas (más de ~2,6 km) ya se corrigieron: ver «La entrada vista de lejos».
 
 ## Franja de andén al pie del viaducto
 
@@ -104,3 +104,40 @@ Corregido el 2026-12-29. Misma cámara, sobre `dda179ab`.
 - El talud rojizo junto al andén se ve más ancho en el empalme: el andén bajó a su sitio y dejó de taparlo.
 - El mismo tipo de pico está en otros cruces del municipio: 654 de más de 0,8 y 359 de más de 1,5. Corregirlos pide un horneado completo.
 - Las alturas nuevas de estas tres vías son supuestas, como las demás: no se midió en terreno.
+
+## La entrada vista de lejos
+
+![Antes a la izquierda, después a la derecha](entrada-girardota-6.jpg)
+
+Corregido el 2026-12-29. Arriba, la vista a 3 km; en el centro y abajo, el dibujo de los niveles 0 y 1 forzado de cerca para que se note.
+
+**Causa.** El viaducto y las rampas nuevos los dibuja la app a cualquier distancia. Lo viejo estaba en la tesela `n1-1-1` y en la raíz, que es su unión con las otras 19:
+
+- El retorno y la autopista seguían con las alturas de antes: hasta 6 m del mapa de más.
+- Faltaba el enlace de la autopista con el viaducto, que quedaba suelto. Esa vía solo se dibuja con las rayas, y el nivel 1 no las lleva.
+
+**Qué cambió.** `ajustar_teselas_desniveles.mjs --lejos` mueve 31 vértices a la rasante actual y añade 20 triángulos: el enlace (756 y 2467) y un tramo de la paralela (711) que faltaba igual. La raíz se rehace desde el nivel 1.
+
+| | Antes | Ahora |
+|---|---|---|
+| `n1-1-1` | 161 244 bytes | 161 368 bytes |
+| Raíz | 1 437 252 bytes | 1 437 384 bytes |
+| Mallas de la raíz · de `n1-1-1` | 25 · 22 | 25 · 22 |
+
+Con la misma cámara a 2,5, 3, 4 y 6 km, las llamadas de dibujo de las teselas son las mismas antes y después: 273, 215, 256 y 193. La raíz sola, 25. Consola sin avisos.
+
+Los triángulos distintos caen todos en la entrada (x de -1481 a -886, z de -1000 a -837). Techos, árboles, ríos y las demás vías son idénticos, dato por dato. Los niveles 2 a 4 no se tocaron.
+
+**Para repetirlo** (menos de un minuto), con las teselas de los niveles 0 y 1 en su versión de git anterior a `8cae26bb`:
+
+```
+git show c45f91c9^:public/data/mapa3d/rasante-49.json > antes.json
+node scripts/ajustar_teselas_desniveles.mjs --antes antes.json --lejos
+node scripts/hornear_hlod.mjs
+node scripts/compartir_arboles.mjs
+node scripts/generar_versiones_datos.mjs
+```
+
+La rasante de «antes» es la original del horneado, no la de los niveles 2 a 4, que ya se ajustaron más de una vez. Tras un horneado completo **no** se debe correr: las alturas ya saldrían bien y las movería dos veces. Pero el enlace volvería a faltar de lejos, salvo que `hornear_teselas.mjs` ponga en el nivel 1 las vías que solo se dibujan con las rayas.
+
+**Qué queda.** Otras vías principales del municipio que solo se dibujan con las rayas tampoco se ven de lejos. No se contaron ni se tocaron.
